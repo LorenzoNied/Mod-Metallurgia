@@ -19,14 +19,21 @@ public final class ModCreativeTabs {
             .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
             .icon(() -> ModItems.INGOTS.get(Metal.TIN).toStack())
             .displayItems((parameters, output) -> {
-                // Grouped by metal: ores, raw ore, raw block, nugget, ingot, metal block.
-                for (Metal metal : Metal.modded()) {
+                // Grouped by metal: ores, raw ore, raw block, nugget, ingot, metal block, molten bucket.
+                for (Metal metal : Metal.oreMetals()) {
                     ModBlocks.ORES.get(metal).values().forEach(output::accept);
                     output.accept(ModItems.RAW.get(metal));
                     output.accept(ModBlocks.RAW_BLOCKS.get(metal));
                     output.accept(ModItems.NUGGETS.get(metal));
                     output.accept(ModItems.INGOTS.get(metal));
                     output.accept(ModBlocks.STORAGE_BLOCKS.get(metal));
+                    output.accept(ModFluids.MOLTEN.get(metal).bucket);
+                }
+                // Buckets of molten vanilla metals and alloys.
+                for (Metal metal : Metal.values()) {
+                    if (metal.kind() != Metal.Kind.ORE) {
+                        output.accept(ModFluids.MOLTEN.get(metal).bucket);
+                    }
                 }
             })
             .build());

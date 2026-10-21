@@ -87,6 +87,26 @@ public class GenerateTextures {
             "................",
     };
 
+    // White mask over the opening of the vanilla bucket; the game paints it with the metal color.
+    static final String[] BUCKET_FLUID = {
+            "................",
+            "................",
+            "................",
+            "....mmmmmmmm....",
+            "...mmhhmmhmmm...",
+            ".....mmmmmm.....",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+    };
+
     public static void main(String[] args) throws IOException {
         File blockDir = new File("src/main/resources/assets/metallurgia/textures/block");
         File itemDir = new File("src/main/resources/assets/metallurgia/textures/item");
@@ -115,6 +135,10 @@ public class GenerateTextures {
             save(sprite(RAW, rawColor(color)), new File(itemDir, "raw_" + id + ".png"));
             System.out.println("Generated textures for " + id);
         }
+
+        generateMoltenMetal(blockDir);
+        save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
+        System.out.println("Generated molten metal textures");
     }
 
     // ---- blocks ----
@@ -196,6 +220,59 @@ public class GenerateTextures {
             }
         }
         return img;
+    }
+
+    // ---- molten metal (grayscale, tinted in game) ----
+
+    /**
+     * Writes molten_metal_still.png (16x16 frames) and molten_metal_flow.png (32x32 frames),
+     * each a vertical strip of animation frames, plus the .mcmeta files that make them animate.
+     * The pattern is built from sine waves whose periods divide the tile size, so it tiles
+     * seamlessly and the last frame loops back to the first.
+     */
+    static void generateMoltenMetal(File blockDir) throws IOException {
+        save(moltenStrip(16, 32, 0), new File(blockDir, "molten_metal_still.png"));
+        writeText(new File(blockDir, "molten_metal_still.png.mcmeta"), animation(3));
+        save(moltenStrip(32, 16, 1), new File(blockDir, "molten_metal_flow.png"));
+        writeText(new File(blockDir, "molten_metal_flow.png.mcmeta"), animation(2));
+    }
+
+    /** frametime = game ticks each frame stays on screen (20 ticks = 1 second). */
+    static String animation(int frametime) {
+        return """
+                {
+                  "animation": {
+                    "frametime": %d
+                  }
+                }
+                """.formatted(frametime);
+    }
+
+    /** @param scroll 0 = churning in place, 1 = also scrolls down one tile per loop (flowing). */
+    static BufferedImage moltenStrip(int size, int frames, int scroll) {
+        BufferedImage img = new BufferedImage(size, size * frames, BufferedImage.TYPE_INT_ARGB);
+        for (int f = 0; f < frames; f++) {
+            double t = (double) f / frames; // 0..1 over the whole loop
+            for (int y = 0; y < size; y++) {
+                for (int x = 0; x < size; x++) {
+                    double u = (double) x / size;
+                    double v = (double) y / size - t * scroll;
+                    double n = Math.sin(2 * Math.PI * (u + t))
+                            + Math.sin(2 * Math.PI * (2 * v - t))
+                            + 0.6 * Math.sin(2 * Math.PI * (u + 2 * v + 2 * t))
+                            + 0.4 * Math.sin(2 * Math.PI * (3 * u - v - t));
+                    // n is about -3..3; map to brightness 0.55 (cooler crust) .. 1.0 (hottest)
+                    double brightness = 0.775 + 0.075 * n;
+                    int gray = (int) Math.round(255 * Math.max(0.5, Math.min(1.0, brightness)));
+                    img.setRGB(x, f * size + y, opaque((gray << 16) | (gray << 8) | gray));
+                }
+            }
+        }
+        return img;
+    }
+
+    static void writeText(File file, String text) throws IOException {
+        java.nio.file.Files.writeString(file.toPath(), text);
     }
 
     // ---- color helpers ----

@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import com.metallurgia.gametest.ModGameTests;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModCreativeTabs;
+import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRegistries;
 import com.mojang.logging.LogUtils;
@@ -27,9 +28,9 @@ public class Metallurgia {
     // modEventBus: events about mod loading (registries, setup, data generation...).
     public Metallurgia(IEventBus modEventBus, ModContainer modContainer) {
         // Each DeferredRegister must be attached to the mod bus, or its entries are never registered.
-        // Blocks first: ModItems creates one item for every block already in ModBlocks.
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        ModFluids.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModRegistries.register(modEventBus);
         ModGameTests.register(modEventBus);

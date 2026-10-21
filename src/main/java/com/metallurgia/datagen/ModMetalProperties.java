@@ -28,7 +28,15 @@ public final class ModMetalProperties {
             Map.entry(Metal.BRASANIUM, new MetalProperties(2600, 4)),
             Map.entry(Metal.UMBRALIUM, new MetalProperties(3200, 4)),
             Map.entry(Metal.TUNGSTEN, new MetalProperties(3422, 4)),
-            Map.entry(Metal.ASTRALIUM, new MetalProperties(3800, 5))
+            Map.entry(Metal.ASTRALIUM, new MetalProperties(3800, 5)),
+            // alloys
+            Map.entry(Metal.BRONZE, new MetalProperties(950, 1)),
+            Map.entry(Metal.BRASS, new MetalProperties(930, 1)),
+            Map.entry(Metal.ELECTRUM, new MetalProperties(1000, 1)),
+            Map.entry(Metal.STEEL, new MetalProperties(1450, 2)),
+            Map.entry(Metal.NICKEL_STEEL, new MetalProperties(1450, 2)),
+            Map.entry(Metal.TUNGSTEN_CARBIDE, new MetalProperties(2870, 4)),
+            Map.entry(Metal.AURORITE, new MetalProperties(3600, 5))
     );
 
     public static void bootstrap(BootstrapContext<MetalProperties> context) {

@@ -237,7 +237,7 @@ Cada fase termina com o jogo compilando, abrindo e com algo testável.
 |---|---|---|---|
 | 0 | Ambiente: projeto pelo MDK oficial 26.3 + ModDevGradle, mod id, Git, traduções pt_br/en_us | Jogo abre com o mod listado | ✅ |
 | 1 | Metais e minérios: 12 metais novos, texturas provisórias, tags, loot tables, geração | Achar e minerar cada minério com a ferramenta certa | ✅ |
-| 2 | Fluidos: metal derretido de cada metal e liga, balde, textura animada | Colocar e pegar com balde | |
+| 2 | Fluidos: metal derretido de cada metal e liga, balde, textura animada | Colocar e pegar com balde | ✅ |
 | 3 | Moldes: mesa de modelagem, moldes crus e queima | Fazer e queimar molde de lingote | |
 | 4 | Forno nível 1 (3x3): estrutura, validação, controlador com tela, boca de fogo, combustível, temperatura, derretimento | Derreter cobre | |
 | 5 | Torneira e fundição: despejo, peça quente, tenaz | Lingote de cobre do zero | |
@@ -285,9 +285,18 @@ Trazer comigo antes da fase indicada.
 - Lingotes/blocos de liga só na fase 7.
 - Propriedades dos metais (fusão °C, nível de forno) no registro de datapack `metallurgia:metal` (`data/metallurgia/metallurgia/metal/*.json`), sincronizado com o cliente.
 
+### Fase 2 (21/10/2026)
+- 22 fluidos: 12 metais novos + ferro, ouro, cobre + 7 ligas (bronze, latão/brass, electrum, aço/steel, aço-níquel/nickel_steel, carbeto de tungstênio/tungsten_carbide, aurorita/aurorite). As ligas entraram no enum `Metal` (Kind.ALLOY) com fusão e nível de forno em JSON.
+- Cores das ligas: bronze CD7F32, latão E1C16E, electrum E6D98A, aço 8C929A, aço-níquel A7ADA8, carbeto 3E4047, aurorita B58CFF.
+- Comportamento igual à lava (espalha, brilha, queima, incendeia). Com água: fonte vira obsidiana, fluxo vira pedregulho, cair sobre água vira pedra; o metal é perdido.
+- Qualquer balde carrega qualquer metal; 1 balde = 1000 mB.
+- Nomes: "Estanho Fundido" / "Molten Tin"; feminino para Prata, Platina e Aurorita ("Fundida").
+- Textura: uma textura animada cinza (still + flow) pintada com a cor do metal (`RegisterFluidModelsEvent` + `FluidTintSources.constant`). Balde: modelo de 2 camadas (balde vanilla + máscara branca tingida).
+
 ## Estrutura do código
-- `metal/` — `Metal` (enum dos 15 metais), `OreBase` (rocha do minério), `MiningTier`, `MetalProperties` (record + Codec do JSON).
-- `registry/` — `ModBlocks`, `ModItems`, `ModCreativeTabs`, `ModRegistries` (registros de datapack).
+- `metal/` — `Metal` (enum dos 22 metais: ORE, VANILLA, ALLOY), `OreBase` (rocha do minério), `MiningTier`, `MetalProperties` (record + Codec do JSON).
+- `registry/` — `ModBlocks`, `ModItems`, `ModFluids`, `ModCreativeTabs`, `ModRegistries` (registros de datapack).
+- `fluid/` — `MoltenMetal` (agrupa tipo, fluidos, bloco e balde de um metal) e `MoltenMetalFluid` (comportamento de lava).
 - `datagen/` — gera os JSONs em `src/generated/resources` (`runData`). Valores padrão de balanceamento ficam aqui (`ModMetalProperties`, `ModOreGeneration`).
 - `gametest/` — `ModGameTests` (funções em `Registries.TEST_FUNCTION` + instâncias via `RegisterGameTestsEvent`).
 - `tools/GenerateTextures.java` — texturas provisórias: `java tools/GenerateTextures.java`.

@@ -7,6 +7,7 @@ import com.metallurgia.Metallurgia;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MiningTier;
 import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRegistries;
 
@@ -46,6 +47,8 @@ public final class ModGameTests {
             FUNCTIONS.register("pickaxe_tiers", () -> ModGameTests::pickaxeTiers);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ORES_DROP_RAW =
             FUNCTIONS.register("ores_drop_raw", () -> ModGameTests::oresDropRaw);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MOLTEN_METALS_LINKED =
+            FUNCTIONS.register("molten_metals_linked", () -> ModGameTests::moltenMetalsLinked);
 
     public static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
@@ -54,14 +57,14 @@ public final class ModGameTests {
 
     private static void registerTests(RegisterGameTestsEvent event) {
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"));
-        for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW)) {
+        for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW, MOLTEN_METALS_LINKED)) {
             // "minecraft:empty" is a 1x1x1 empty structure; these tests do not need to build anything.
             event.registerTest(function.getId(), new FunctionGameTestInstance(function.key(),
                     new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 20, 0, true)));
         }
     }
 
-    /** Every one of the 15 metals has its JSON loaded with sane values. */
+    /** Every one of the 22 metals (alloys included) has its JSON loaded with sane values. */
     private static void metalPropertiesLoaded(GameTestHelper helper) {
         var registry = helper.getLevel().registryAccess().lookupOrThrow(ModRegistries.METAL);
         for (Metal metal : Metal.values()) {
@@ -74,7 +77,7 @@ public final class ModGameTests {
 
     /** The right pickaxe mines each block; the tier just below does not. */
     private static void pickaxeTiers(GameTestHelper helper) {
-        for (Metal metal : Metal.modded()) {
+        for (Metal metal : Metal.oreMetals()) {
             ItemStack enough = new ItemStack(pickaxe(metal.tier()));
             ItemStack tooWeak = new ItemStack(pickaxeBelow(metal.tier()));
             for (Block block : blocksOf(metal)) {
@@ -89,7 +92,7 @@ public final class ModGameTests {
     /** Breaking an ore with the right pickaxe (no enchantments) drops exactly 1 raw ore. */
     private static void oresDropRaw(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(BlockPos.ZERO);
-        for (Metal metal : Metal.modded()) {
+        for (Metal metal : Metal.oreMetals()) {
             Item raw = ModItems.RAW.get(metal).get();
             ItemStack tool = new ItemStack(pickaxe(metal.tier()));
             for (var ore : ModBlocks.ORES.get(metal).values()) {
@@ -97,6 +100,22 @@ public final class ModGameTests {
                 helper.assertTrue(drops.size() == 1 && drops.getFirst().is(raw) && drops.getFirst().getCount() == 1,
                         ore.getId() + " dropped " + drops + " instead of 1 " + raw);
             }
+        }
+        helper.succeed();
+    }
+
+    /**
+     * Each of the 22 molten metals is wired correctly: the bucket places the source,
+     * the liquid block holds the source, and source and flowing share the same FluidType.
+     */
+    private static void moltenMetalsLinked(GameTestHelper helper) {
+        for (Metal metal : Metal.values()) {
+            var molten = ModFluids.MOLTEN.get(metal);
+            helper.assertTrue(molten != null, "No molten fluid for " + metal.id());
+            helper.assertTrue(molten.source.get().getBucket() == molten.bucket.get(), "Wrong bucket for " + metal.id());
+            helper.assertTrue(molten.block.get().defaultBlockState().getFluidState().getType() == molten.source.get(), "Wrong block fluid for " + metal.id());
+            helper.assertTrue(molten.flowing.get().getFluidType() == molten.type.get(), "Flowing has wrong type for " + metal.id());
+            helper.assertTrue(molten.source.get().getFluidType().getLightLevel() == 15, "Molten " + metal.id() + " should glow like lava");
         }
         helper.succeed();
     }

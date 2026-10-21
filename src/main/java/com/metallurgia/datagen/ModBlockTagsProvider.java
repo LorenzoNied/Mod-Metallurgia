@@ -26,7 +26,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        for (Metal metal : Metal.modded()) {
+        for (Metal metal : Metal.oreMetals()) {
             var tierTag = tag(metal.tier().tag());
             var pickaxe = tag(BlockTags.MINEABLE_WITH_PICKAXE);
             for (DeferredBlock<?> block : ModBlocks.ORES.get(metal).values()) {

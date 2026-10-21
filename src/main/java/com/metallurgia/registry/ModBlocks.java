@@ -31,7 +31,7 @@ public final class ModBlocks {
     public static final Map<Metal, DeferredBlock<Block>> STORAGE_BLOCKS = new EnumMap<>(Metal.class);
 
     static {
-        for (Metal metal : Metal.modded()) {
+        for (Metal metal : Metal.oreMetals()) {
             Map<OreBase, DeferredBlock<DropExperienceBlock>> ores = new EnumMap<>(OreBase.class);
             for (OreBase base : metal.oreBases()) {
                 // Like vanilla iron ore: no experience when mined.

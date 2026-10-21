@@ -24,7 +24,7 @@ public class ModBlockLoot extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        for (Metal metal : Metal.modded()) {
+        for (Metal metal : Metal.oreMetals()) {
             ModBlocks.ORES.get(metal).values().forEach(ore ->
                     add(ore.get(), createOreDrop(ore.get(), ModItems.RAW.get(metal).get())));
             dropSelf(ModBlocks.RAW_BLOCKS.get(metal).get());

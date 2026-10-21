@@ -1,9 +1,11 @@
 package com.metallurgia.datagen;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
 import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
 
 import net.minecraft.data.PackOutput;
@@ -26,7 +28,7 @@ public class ModLanguageProvider extends LanguageProvider {
     protected void addTranslations() {
         add("itemGroup.metallurgia", "Metallurgia");
 
-        for (Metal metal : Metal.modded()) {
+        for (Metal metal : Metal.oreMetals()) {
             if (portuguese) {
                 String n = metal.portugueseName();
                 ModBlocks.ORES.get(metal).forEach((base, ore) -> addBlock(ore, "Minério de " + n + switch (base) {
@@ -54,6 +56,21 @@ public class ModLanguageProvider extends LanguageProvider {
                 addItem(ModItems.INGOTS.get(metal), n + " Ingot");
                 addBlock(ModBlocks.STORAGE_BLOCKS.get(metal), "Block of " + n);
             }
+        }
+
+        // Molten metals (all 22). The block key is also the fluid's name (FluidType descriptionId).
+        for (MoltenMetal molten : ModFluids.MOLTEN.values()) {
+            String fluidName;
+            if (portuguese) {
+                String n = molten.metal.portugueseName();
+                // Prata, Platina and Aurorita are feminine words in Portuguese.
+                fluidName = n + (n.endsWith("a") ? " Fundida" : " Fundido");
+                addItem(molten.bucket, "Balde de " + fluidName);
+            } else {
+                fluidName = "Molten " + molten.metal.englishName();
+                addItem(molten.bucket, fluidName + " Bucket");
+            }
+            addBlock(molten.block, fluidName);
         }
     }
 }
