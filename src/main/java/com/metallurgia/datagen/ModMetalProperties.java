@@ -1,0 +1,41 @@
+package com.metallurgia.datagen;
+
+import java.util.Map;
+
+import com.metallurgia.metal.Metal;
+import com.metallurgia.metal.MetalProperties;
+import com.metallurgia.registry.ModRegistries;
+
+import net.minecraft.data.worldgen.BootstrapContext;
+
+/**
+ * Default balancing values of every metal (melting point in °C and minimum furnace level),
+ * written to data/metallurgia/metallurgia/metal/&lt;metal&gt;.json.
+ */
+public final class ModMetalProperties {
+    private static final Map<Metal, MetalProperties> DEFAULTS = Map.ofEntries(
+            Map.entry(Metal.TIN, new MetalProperties(232, 1)),
+            Map.entry(Metal.LEAD, new MetalProperties(327, 1)),
+            Map.entry(Metal.ZINC, new MetalProperties(420, 1)),
+            Map.entry(Metal.SILVER, new MetalProperties(962, 1)),
+            Map.entry(Metal.GOLD, new MetalProperties(1064, 1)),
+            Map.entry(Metal.COPPER, new MetalProperties(1085, 1)),
+            Map.entry(Metal.NICKEL, new MetalProperties(1455, 2)),
+            Map.entry(Metal.COBALT, new MetalProperties(1495, 2)),
+            Map.entry(Metal.IRON, new MetalProperties(1538, 2)),
+            Map.entry(Metal.TITANIUM, new MetalProperties(1668, 3)),
+            Map.entry(Metal.PLATINUM, new MetalProperties(1768, 3)),
+            Map.entry(Metal.BRASANIUM, new MetalProperties(2600, 4)),
+            Map.entry(Metal.UMBRALIUM, new MetalProperties(3200, 4)),
+            Map.entry(Metal.TUNGSTEN, new MetalProperties(3422, 4)),
+            Map.entry(Metal.ASTRALIUM, new MetalProperties(3800, 5))
+    );
+
+    public static void bootstrap(BootstrapContext<MetalProperties> context) {
+        for (Metal metal : Metal.values()) {
+            context.register(ModRegistries.key(metal), DEFAULTS.get(metal));
+        }
+    }
+
+    private ModMetalProperties() {}
+}

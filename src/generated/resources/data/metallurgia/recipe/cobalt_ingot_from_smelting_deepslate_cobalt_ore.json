@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:deepslate_cobalt_ore",
+  "result": {
+    "id": "metallurgia:cobalt_ingot"
+  }
+}

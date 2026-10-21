@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:raw_brasanium",
+  "result": {
+    "id": "metallurgia:brasanium_ingot"
+  }
+}

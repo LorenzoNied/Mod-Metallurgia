@@ -1,0 +1,40 @@
+package com.metallurgia.datagen;
+
+import java.util.Set;
+
+import com.metallurgia.metal.Metal;
+import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModItems;
+
+import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+/**
+ * Generates the loot tables (what drops when a block is broken).
+ * Ores drop 1 raw ore, more with Fortune, and the ore block itself with Silk Touch,
+ * exactly like vanilla iron ore. Raw and metal blocks drop themselves.
+ */
+public class ModBlockLoot extends BlockLootSubProvider {
+    public ModBlockLoot(LootTableSubProvider.Context context) {
+        super(Set.of(), FeatureFlags.REGISTRY.allFlags(), context);
+    }
+
+    @Override
+    protected void generate() {
+        for (Metal metal : Metal.modded()) {
+            ModBlocks.ORES.get(metal).values().forEach(ore ->
+                    add(ore.get(), createOreDrop(ore.get(), ModItems.RAW.get(metal).get())));
+            dropSelf(ModBlocks.RAW_BLOCKS.get(metal).get());
+            dropSelf(ModBlocks.STORAGE_BLOCKS.get(metal).get());
+        }
+    }
+
+    // Only check our own blocks; by default it would expect a loot table for every block in the game.
+    @Override
+    protected Iterable<Block> getKnownBlocks() {
+        return ModBlocks.BLOCKS.getEntries().stream().<Block>map(DeferredHolder::get).toList();
+    }
+}

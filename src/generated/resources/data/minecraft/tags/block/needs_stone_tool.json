@@ -1,0 +1,16 @@
+{
+  "values": [
+    "metallurgia:tin_ore",
+    "metallurgia:deepslate_tin_ore",
+    "metallurgia:raw_tin_block",
+    "metallurgia:tin_block",
+    "metallurgia:lead_ore",
+    "metallurgia:deepslate_lead_ore",
+    "metallurgia:raw_lead_block",
+    "metallurgia:lead_block",
+    "metallurgia:zinc_ore",
+    "metallurgia:deepslate_zinc_ore",
+    "metallurgia:raw_zinc_block",
+    "metallurgia:zinc_block"
+  ]
+}

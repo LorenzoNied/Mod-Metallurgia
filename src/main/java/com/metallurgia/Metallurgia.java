@@ -2,12 +2,16 @@ package com.metallurgia;
 
 import org.slf4j.Logger;
 
+import com.metallurgia.gametest.ModGameTests;
+import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModCreativeTabs;
+import com.metallurgia.registry.ModItems;
+import com.metallurgia.registry.ModRegistries;
 import com.mojang.logging.LogUtils;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 /**
  * Main mod class. NeoForge finds it through the @Mod annotation and calls the
@@ -22,11 +26,12 @@ public class Metallurgia {
     // NeoForge injects these parameters automatically.
     // modEventBus: events about mod loading (registries, setup, data generation...).
     public Metallurgia(IEventBus modEventBus, ModContainer modContainer) {
-        modEventBus.addListener(this::commonSetup);
-        // DeferredRegisters (blocks, items, fluids...) will be registered here starting in phase 1.
-    }
-
-    private void commonSetup(FMLCommonSetupEvent event) {
-        LOGGER.info("Metallurgia loaded");
+        // Each DeferredRegister must be attached to the mod bus, or its entries are never registered.
+        // Blocks first: ModItems creates one item for every block already in ModBlocks.
+        ModBlocks.BLOCKS.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
+        ModCreativeTabs.TABS.register(modEventBus);
+        ModRegistries.register(modEventBus);
+        ModGameTests.register(modEventBus);
     }
 }

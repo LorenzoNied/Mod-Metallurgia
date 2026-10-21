@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:deepslate_lead_ore",
+  "result": {
+    "id": "metallurgia:lead_ingot"
+  }
+}

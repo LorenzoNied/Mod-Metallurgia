@@ -1,0 +1,22 @@
+{
+  "values": [
+    "metallurgia:deepslate_cobalt_ore",
+    "metallurgia:raw_cobalt_block",
+    "metallurgia:cobalt_block",
+    "metallurgia:deepslate_titanium_ore",
+    "metallurgia:raw_titanium_block",
+    "metallurgia:titanium_block",
+    "metallurgia:deepslate_platinum_ore",
+    "metallurgia:raw_platinum_block",
+    "metallurgia:platinum_block",
+    "metallurgia:nether_brasanium_ore",
+    "metallurgia:raw_brasanium_block",
+    "metallurgia:brasanium_block",
+    "metallurgia:deepslate_umbralium_ore",
+    "metallurgia:raw_umbralium_block",
+    "metallurgia:umbralium_block",
+    "metallurgia:deepslate_tungsten_ore",
+    "metallurgia:raw_tungsten_block",
+    "metallurgia:tungsten_block"
+  ]
+}

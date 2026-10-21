@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:raw_silver",
+  "result": {
+    "id": "metallurgia:silver_ingot"
+  }
+}

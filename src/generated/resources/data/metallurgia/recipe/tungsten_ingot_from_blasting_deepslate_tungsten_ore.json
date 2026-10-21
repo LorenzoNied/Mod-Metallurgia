@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:deepslate_tungsten_ore",
+  "result": {
+    "id": "metallurgia:tungsten_ingot"
+  }
+}

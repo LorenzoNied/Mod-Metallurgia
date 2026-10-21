@@ -236,7 +236,7 @@ Cada fase termina com o jogo compilando, abrindo e com algo testável.
 | Fase | Conteúdo | Teste | Status |
 |---|---|---|---|
 | 0 | Ambiente: projeto pelo MDK oficial 26.3 + ModDevGradle, mod id, Git, traduções pt_br/en_us | Jogo abre com o mod listado | ✅ |
-| 1 | Metais e minérios: 12 metais novos, texturas provisórias, tags, loot tables, geração | Achar e minerar cada minério com a ferramenta certa | |
+| 1 | Metais e minérios: 12 metais novos, texturas provisórias, tags, loot tables, geração | Achar e minerar cada minério com a ferramenta certa | ✅ |
 | 2 | Fluidos: metal derretido de cada metal e liga, balde, textura animada | Colocar e pegar com balde | |
 | 3 | Moldes: mesa de modelagem, moldes crus e queima | Fazer e queimar molde de lingote | |
 | 4 | Forno nível 1 (3x3): estrutura, validação, controlador com tela, boca de fogo, combustível, temperatura, derretimento | Derreter cobre | |
@@ -254,7 +254,7 @@ Cada fase termina com o jogo compilando, abrindo e com algo testável.
 
 Trazer comigo antes da fase indicada.
 
-- [ ] Lista final de metais, nomes dos inventados e onde cada um aparece (fase 1)
+- [x] Lista final de metais, nomes dos inventados e onde cada um aparece (fase 1) — aprovada como na tabela; en_us: Brasanium, Umbralium, Astralium
 - [ ] Minério bruto rende mais que 1 lingote em fornos de nível alto? (fase 4)
 - [ ] Mesa de modelagem: desenhar numa grade ou escolher de uma lista? (fase 3)
 - [ ] Molde de cerâmica quebra depois de quantos usos? Molde refratário entra? (fase 3)
@@ -273,3 +273,21 @@ Trazer comigo antes da fase indicada.
 - Versões disponíveis: `https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml`.
 - No Git Bash deste PC o `./gradlew` sai sem fazer nada; rodar Gradle pelo PowerShell com `.\gradlew.bat`.
 - Comandos: `./gradlew build`, `./gradlew runClient`, `./gradlew runServer`, `./gradlew runGameTestServer`, `./gradlew runData`.
+
+## Decisões tomadas
+
+### Fase 1 (21/10/2026)
+- 15 metais como na tabela; ferro, ouro e cobre entram no enum `Metal` (com propriedades em JSON), sem itens novos.
+- Picareta mínima: estanho/zinco/chumbo = pedra; prata/níquel = ferro; cobalto/titânio/platina/tungstênio/brasânio/umbrálio = diamante; astrálio = netherite (tag `neoforge:needs_netherite_tool`).
+- Variantes: estanho/zinco/chumbo/prata/níquel em pedra + ardosiabissal; cobalto/titânio/platina/tungstênio/umbrálio só ardosiabissal; brasânio só netherrack (Nether, Y 10–40); astrálio só pedra do End (ilhas externas); umbrálio só no bioma Deep Dark.
+- Drop: 1 minério bruto, Fortuna como ferro, Toque de Seda devolve o minério.
+- Aba criativa própria "Metallurgia". Sem tags `c:` por enquanto (usuário não quis nesta fase).
+- Lingotes/blocos de liga só na fase 7.
+- Propriedades dos metais (fusão °C, nível de forno) no registro de datapack `metallurgia:metal` (`data/metallurgia/metallurgia/metal/*.json`), sincronizado com o cliente.
+
+## Estrutura do código
+- `metal/` — `Metal` (enum dos 15 metais), `OreBase` (rocha do minério), `MiningTier`, `MetalProperties` (record + Codec do JSON).
+- `registry/` — `ModBlocks`, `ModItems`, `ModCreativeTabs`, `ModRegistries` (registros de datapack).
+- `datagen/` — gera os JSONs em `src/generated/resources` (`runData`). Valores padrão de balanceamento ficam aqui (`ModMetalProperties`, `ModOreGeneration`).
+- `gametest/` — `ModGameTests` (funções em `Registries.TEST_FUNCTION` + instâncias via `RegisterGameTestsEvent`).
+- `tools/GenerateTextures.java` — texturas provisórias: `java tools/GenerateTextures.java`.

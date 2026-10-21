@@ -16,6 +16,7 @@ Mod para Minecraft 26.3 (NeoForge) que transforma a fabricação de ferramentas,
 | `./gradlew runServer` | Sobe um servidor dedicado com o mod |
 | `./gradlew runGameTestServer` | Roda os testes automáticos (GameTests) |
 | `./gradlew runData` | Gera JSONs (modelos, receitas, tags) em `src/generated/` |
+| `java tools/GenerateTextures.java` | Regera as texturas provisórias 16x16 |
 
 No Windows (PowerShell/cmd) use `gradlew.bat` no lugar de `./gradlew`.
 

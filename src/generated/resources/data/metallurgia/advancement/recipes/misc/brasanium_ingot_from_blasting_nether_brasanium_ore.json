@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_nether_brasanium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:nether_brasanium_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:brasanium_ingot_from_blasting_nether_brasanium_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_nether_brasanium_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:brasanium_ingot_from_blasting_nether_brasanium_ore"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_astralium_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:astralium_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:astralium_ingot_from_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_astralium_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:astralium_ingot_from_block"
+    ]
+  }
+}

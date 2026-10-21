@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:end_astralium_ore",
+  "result": {
+    "id": "metallurgia:astralium_ingot"
+  }
+}

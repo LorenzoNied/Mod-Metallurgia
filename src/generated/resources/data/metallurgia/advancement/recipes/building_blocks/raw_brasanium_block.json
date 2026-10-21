@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_brasanium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:raw_brasanium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:raw_brasanium_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_brasanium"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:raw_brasanium_block"
+    ]
+  }
+}

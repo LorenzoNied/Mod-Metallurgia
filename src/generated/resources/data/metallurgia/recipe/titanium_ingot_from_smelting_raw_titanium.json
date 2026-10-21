@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:raw_titanium",
+  "result": {
+    "id": "metallurgia:titanium_ingot"
+  }
+}

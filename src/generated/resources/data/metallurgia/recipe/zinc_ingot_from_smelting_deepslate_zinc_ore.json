@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:deepslate_zinc_ore",
+  "result": {
+    "id": "metallurgia:zinc_ingot"
+  }
+}

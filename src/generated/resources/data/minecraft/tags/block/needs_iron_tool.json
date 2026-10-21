@@ -1,0 +1,12 @@
+{
+  "values": [
+    "metallurgia:silver_ore",
+    "metallurgia:deepslate_silver_ore",
+    "metallurgia:raw_silver_block",
+    "metallurgia:silver_block",
+    "metallurgia:nickel_ore",
+    "metallurgia:deepslate_nickel_ore",
+    "metallurgia:raw_nickel_block",
+    "metallurgia:nickel_block"
+  ]
+}

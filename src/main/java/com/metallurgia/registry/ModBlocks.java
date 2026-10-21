@@ -1,0 +1,54 @@
+package com.metallurgia.registry;
+
+import java.util.EnumMap;
+import java.util.Map;
+
+import com.metallurgia.Metallurgia;
+import com.metallurgia.metal.Metal;
+import com.metallurgia.metal.OreBase;
+
+import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * All blocks of the mod. A DeferredRegister collects the blocks here and hands them
+ * to Minecraft at the right moment of game loading.
+ *
+ * For each of the 12 new metals this creates: the ore blocks (one per rock in
+ * {@link Metal#oreBases()}), the raw ore block and the metal storage block.
+ */
+public final class ModBlocks {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Metallurgia.MODID);
+
+    public static final Map<Metal, Map<OreBase, DeferredBlock<DropExperienceBlock>>> ORES = new EnumMap<>(Metal.class);
+    public static final Map<Metal, DeferredBlock<Block>> RAW_BLOCKS = new EnumMap<>(Metal.class);
+    public static final Map<Metal, DeferredBlock<Block>> STORAGE_BLOCKS = new EnumMap<>(Metal.class);
+
+    static {
+        for (Metal metal : Metal.modded()) {
+            Map<OreBase, DeferredBlock<DropExperienceBlock>> ores = new EnumMap<>(OreBase.class);
+            for (OreBase base : metal.oreBases()) {
+                // Like vanilla iron ore: no experience when mined.
+                ores.put(base, BLOCKS.registerBlock(base.oreId(metal),
+                        p -> new DropExperienceBlock(ConstantInt.of(0), p), base::properties));
+            }
+            ORES.put(metal, ores);
+
+            RAW_BLOCKS.put(metal, BLOCKS.registerSimpleBlock("raw_" + metal.id() + "_block", () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.RAW_IRON).instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops().strength(5.0F, 6.0F)));
+
+            STORAGE_BLOCKS.put(metal, BLOCKS.registerSimpleBlock(metal.id() + "_block", () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                    .requiresCorrectToolForDrops().strength(5.0F, 6.0F)));
+        }
+    }
+
+    private ModBlocks() {}
+}

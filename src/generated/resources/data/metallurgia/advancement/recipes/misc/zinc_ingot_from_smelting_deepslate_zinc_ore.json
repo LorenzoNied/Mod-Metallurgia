@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_deepslate_zinc_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:deepslate_zinc_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:zinc_ingot_from_smelting_deepslate_zinc_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_deepslate_zinc_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:zinc_ingot_from_smelting_deepslate_zinc_ore"
+    ]
+  }
+}

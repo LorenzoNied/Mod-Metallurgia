@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:deepslate_platinum_ore",
+  "result": {
+    "id": "metallurgia:platinum_ingot"
+  }
+}
