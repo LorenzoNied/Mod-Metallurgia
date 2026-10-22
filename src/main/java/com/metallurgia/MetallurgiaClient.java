@@ -1,21 +1,34 @@
 package com.metallurgia;
 
+import com.metallurgia.casting.Heat;
+import com.metallurgia.client.CastingMoldRenderer;
 import com.metallurgia.client.FurnaceScreen;
+import com.metallurgia.client.GuideScreen;
 import com.metallurgia.client.ShapingTableScreen;
 import com.metallurgia.fluid.MoltenMetal;
+import com.metallurgia.guide.OpenGuidePayload;
+import com.metallurgia.registry.ModBlockEntities;
+import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModMenus;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.fluid.FluidTintSources;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * Client-only entry point. Because of dist = Dist.CLIENT, this class is never loaded
@@ -31,6 +44,24 @@ public class MetallurgiaClient {
     public MetallurgiaClient(IEventBus modEventBus, ModContainer container) {
         modEventBus.addListener(MetallurgiaClient::registerFluidModels);
         modEventBus.addListener(MetallurgiaClient::registerScreens);
+        modEventBus.addListener(MetallurgiaClient::registerRenderers);
+        // When the server says "open the manual", open the book screen.
+        modEventBus.addListener((RegisterClientPayloadHandlersEvent event) -> event.register(OpenGuidePayload.TYPE,
+                (payload, context) -> Minecraft.getInstance().gui.setScreen(new GuideScreen(payload))));
+        NeoForge.EVENT_BUS.addListener(MetallurgiaClient::addHeatTooltip);
+    }
+
+    private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.CASTING_MOLD.get(), context -> new CastingMoldRenderer());
+    }
+
+    /** Hot pieces show their current temperature (calculated from the world clock). */
+    private static void addHeatTooltip(ItemTooltipEvent event) {
+        Heat heat = event.getItemStack().get(ModDataComponents.HEAT.get());
+        if (heat != null && event.getEntity() != null) {
+            int temperature = heat.temperature(event.getEntity().level().getGameTime());
+            event.getToolTip().add(Component.translatable("tooltip.metallurgia.temperature", temperature).withStyle(ChatFormatting.GOLD));
+        }
     }
 
     /** Links each menu type to the screen class that draws it. */

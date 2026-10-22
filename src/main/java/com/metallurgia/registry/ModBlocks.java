@@ -4,6 +4,8 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.casting.CastingMoldBlock;
+import com.metallurgia.casting.FaucetBlock;
 import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.furnace.FurnaceControllerBlock;
 import com.metallurgia.metal.Metal;
@@ -74,6 +76,15 @@ public final class ModBlocks {
     public static final DeferredBlock<FireboxBlock> FIREBOX = BLOCKS.registerBlock("firebox", FireboxBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops().strength(3.5F).lightLevel(state -> state.getValue(FireboxBlock.LIT) ? 13 : 0));
+
+    // ---- casting (phase 5) ----
+
+    // Placed mold: no loot table, its block entity drops the mold item (and the piece) itself.
+    public static final DeferredBlock<CastingMoldBlock> CASTING_MOLD = BLOCKS.registerBlock("casting_mold", CastingMoldBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(0.5F).sound(SoundType.DECORATED_POT).noOcclusion().noLootTable());
+    public static final DeferredBlock<FaucetBlock> FAUCET = BLOCKS.registerBlock("faucet", FaucetBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.COPPER).noOcclusion());
 
     private ModBlocks() {}
 }

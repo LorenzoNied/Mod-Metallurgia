@@ -1,9 +1,12 @@
 package com.metallurgia.furnace;
 
-import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import com.metallurgia.casting.CastingMoldBlockEntity;
+import com.metallurgia.casting.FaucetBlock;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MetalProperties;
@@ -12,6 +15,8 @@ import com.metallurgia.registry.ModDataMaps;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModRecipes;
 import com.metallurgia.registry.ModRegistries;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -42,7 +47,8 @@ import org.jspecify.annotations.Nullable;
  * 2. takes fuel from the firebox and burns it;
  * 3. moves the temperature towards the fuel temperature (or cools down);
  * 4. cracks the walls while the temperature is above their limit;
- * 5. melts the items in its slots into the metal tank.
+ * 5. melts the items in its slots into the metal tank;
+ * 6. pours the selected metal through open faucets into the molds below them.
  * If a wall goes missing while there is metal inside, the metal spills into the world.
  *
  * The 9 item slots are a Container (shown by {@link FurnaceMenu}); only
@@ -52,7 +58,9 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
     public static final int MAX_SLOTS = 9;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(MAX_SLOTS, ItemStack.EMPTY);
-    private final Map<Metal, Integer> tank = new EnumMap<>(Metal.class);
+    // LinkedHashMap keeps the order metals entered: by default the first one is poured first.
+    private final Map<Metal, Integer> tank = new LinkedHashMap<>();
+    private @Nullable Metal selectedMetal;
     private final int[] meltProgress = new int[MAX_SLOTS];
     private final int[] meltNeeded = new int[MAX_SLOTS];
 
@@ -107,6 +115,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
             changed |= crackWalls(level);
             if (structure != null) {
                 changed |= melt(level);
+                changed |= pour(level);
             }
         }
         if (changed) setChanged();
@@ -246,6 +255,84 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         return tank.values().stream().mapToInt(Integer::intValue).sum();
     }
 
+    // ---- pouring (phase 5) ----
+
+    /** One tank entry when saving: the metal and its amount, in the order it entered. */
+    private record TankEntry(Metal metal, int amount) {
+        static final Codec<TankEntry> CODEC =
+                RecordCodecBuilder.create(i -> i.group(
+                        Metal.CODEC.fieldOf("metal").forGetter(TankEntry::metal),
+                        Codec.INT.fieldOf("amount").forGetter(TankEntry::amount)
+                ).apply(i, TankEntry::new));
+    }
+
+    /** The metal that comes out of the faucets: the one selected in the screen, or else the first that entered. */
+    public @Nullable Metal pourMetal() {
+        if (selectedMetal != null && tank.getOrDefault(selectedMetal, 0) > 0) {
+            return selectedMetal;
+        }
+        return tank.keySet().stream().findFirst().orElse(null);
+    }
+
+    /** Called when the player clicks a metal in the tank (server side, through the menu). */
+    public void select(Metal metal) {
+        selectedMetal = metal;
+        setChanged();
+    }
+
+    /** Returns a reason key ("empty", "mold_busy", "needs_refractory") or null if the mold can receive metal now. */
+    public @Nullable String whyCannotPourInto(ServerLevel level, CastingMoldBlockEntity mold) {
+        Metal metal = pourMetal();
+        if (metal == null) return "empty";
+        if (!mold.accepts(metal)) return "mold_busy";
+        int meltingPoint = level.registryAccess().lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal))
+                .map(h -> h.value().meltingPoint()).orElse(0);
+        if (meltingPoint > 2000 && !mold.isRefractory()) return "needs_refractory";
+        return null;
+    }
+
+    /** Moves metal from the tank into the mold under each open faucet; closes faucets that cannot pour. */
+    private boolean pour(ServerLevel level) {
+        boolean changed = false;
+        for (BlockPos faucetPos : structure.faucets()) {
+            BlockState faucet = level.getBlockState(faucetPos);
+            if (!(faucet.getBlock() instanceof FaucetBlock) || !faucet.getValue(FaucetBlock.OPEN)) {
+                continue;
+            }
+            if (!(level.getBlockEntity(faucetPos.below()) instanceof CastingMoldBlockEntity mold)
+                    || whyCannotPourInto(level, mold) != null) {
+                FaucetBlock.setOpen(level, faucetPos, faucet, false);
+                continue;
+            }
+            Metal metal = pourMetal();
+            int available = tank.getOrDefault(metal, 0);
+            int accepted = mold.fill(level, metal, Math.min(FurnaceConfig.POUR_RATE.get(), available));
+            if (accepted > 0) {
+                if (available - accepted <= 0) tank.remove(metal);
+                else tank.put(metal, available - accepted);
+                changed = true;
+            }
+            if (mold.isFull()) {
+                FaucetBlock.setOpen(level, faucetPos, faucet, false); // a full mold closes the faucet
+            }
+        }
+        return changed;
+    }
+
+    /** Finds the furnace whose wall this faucet is attached to (searching nearby controllers). */
+    public static @Nullable FurnaceControllerBlockEntity findForFaucet(ServerLevel level, BlockPos faucet) {
+        for (BlockPos p : BlockPos.betweenClosed(faucet.offset(-3, -4, -3), faucet.offset(3, 4, 3))) {
+            if (level.getBlockEntity(p) instanceof FurnaceControllerBlockEntity furnace) {
+                // Re-check now: the faucet may have been placed after the last check.
+                furnace.revalidate(level, furnace.getBlockState());
+                if (furnace.structure != null && furnace.structure.faucets().contains(faucet)) {
+                    return furnace;
+                }
+            }
+        }
+        return null;
+    }
+
     // =====================================================================
     // Read by the menu, the controller block and the GameTests
     // =====================================================================
@@ -276,6 +363,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
                 case FurnaceMenu.DATA_SLOTS -> structure == null ? 0 : structure.itemSlots();
                 case FurnaceMenu.DATA_CAPACITY_HI -> (structure == null ? 0 : structure.capacity()) >> 15;
                 case FurnaceMenu.DATA_CAPACITY_LO -> (structure == null ? 0 : structure.capacity()) & 0x7FFF;
+                case FurnaceMenu.DATA_SELECTED -> pourMetal() == null ? -1 : pourMetal().ordinal();
                 default -> {
                     if (index >= FurnaceMenu.DATA_PROGRESS && index < FurnaceMenu.DATA_PROGRESS + MAX_SLOTS) {
                         int i = index - FurnaceMenu.DATA_PROGRESS;
@@ -329,11 +417,9 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         burnTime = input.getIntOr("burn_time", 0);
         burnTimeTotal = input.getIntOr("burn_time_total", 0);
         tank.clear();
-        ValueInput tankData = input.childOrEmpty("tank");
-        for (Metal metal : Metal.values()) {
-            int amount = tankData.getIntOr(metal.id(), 0);
-            if (amount > 0) tank.put(metal, amount);
-        }
+        // Saved as a list to keep the order the metals entered.
+        input.read("tank", TankEntry.CODEC.listOf()).orElse(List.of()).forEach(e -> tank.put(e.metal(), e.amount()));
+        selectedMetal = input.read("selected_metal", Metal.CODEC).orElse(null);
     }
 
     @Override
@@ -344,8 +430,8 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         output.putInt("fuel_temperature", fuelTemperature);
         output.putInt("burn_time", burnTime);
         output.putInt("burn_time_total", burnTimeTotal);
-        ValueOutput tankData = output.child("tank");
-        tank.forEach((metal, amount) -> tankData.putInt(metal.id(), amount));
+        output.store("tank", TankEntry.CODEC.listOf(), tank.entrySet().stream().map(e -> new TankEntry(e.getKey(), e.getValue())).toList());
+        if (selectedMetal != null) output.store("selected_metal", Metal.CODEC, selectedMetal);
     }
 
     // =====================================================================

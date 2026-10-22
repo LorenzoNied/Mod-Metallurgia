@@ -77,6 +77,50 @@ public class ModLanguageProvider extends LanguageProvider {
 
         moldTranslations();
         furnaceTranslations();
+        castingTranslations();
+        ModGuideTexts.add(this::add, portuguese);
+    }
+
+    // ---- casting (phase 5) ----
+
+    private void castingTranslations() {
+        for (Metal metal : Metal.values()) {
+            add("metal.metallurgia." + metal.id(), portuguese ? metal.portugueseName() : metal.englishName());
+        }
+        String f = "metallurgia.faucet.";
+        if (portuguese) {
+            addBlock(ModBlocks.FAUCET, "Torneira");
+            addBlock(ModBlocks.CASTING_MOLD, "Molde");
+            addItem(ModItems.TONGS, "Tenaz");
+            addItem(ModItems.HOT_PIECE, "Peça Quente");
+            add(ModItems.HOT_PIECE.get().getDescriptionId() + ".shaped", "%s de %s (quente)");
+            addItem(ModItems.CAST_PIECE, "Peça Fundida");
+            add(ModItems.CAST_PIECE.get().getDescriptionId() + ".shaped", "%s de %s");
+            add("tooltip.metallurgia.temperature", "Temperatura: %s °C");
+            add("gui.metallurgia.furnace.tank_line_selected", "▶ %s: %s mB (sai pela torneira)");
+            add("gui.metallurgia.furnace.tank_hint", "Clique num metal para escolher o que sai pela torneira");
+            add(f + "no_furnace", "A torneira precisa estar encostada num forno válido, virada para fora.");
+            add(f + "no_mold", "Coloque um molde queimado logo abaixo da torneira.");
+            add(f + "empty", "O forno não tem metal fundido.");
+            add(f + "mold_busy", "O molde já tem outro metal ou uma peça dentro.");
+            add(f + "needs_refractory", "Esse metal passa de 2.000 °C: use um molde refratário.");
+        } else {
+            addBlock(ModBlocks.FAUCET, "Faucet");
+            addBlock(ModBlocks.CASTING_MOLD, "Mold");
+            addItem(ModItems.TONGS, "Tongs");
+            addItem(ModItems.HOT_PIECE, "Hot Piece");
+            add(ModItems.HOT_PIECE.get().getDescriptionId() + ".shaped", "Hot %2$s %1$s");
+            addItem(ModItems.CAST_PIECE, "Cast Piece");
+            add(ModItems.CAST_PIECE.get().getDescriptionId() + ".shaped", "%2$s %1$s");
+            add("tooltip.metallurgia.temperature", "Temperature: %s °C");
+            add("gui.metallurgia.furnace.tank_line_selected", "▶ %s: %s mB (poured by faucets)");
+            add("gui.metallurgia.furnace.tank_hint", "Click a metal to choose what the faucets pour");
+            add(f + "no_furnace", "The faucet must be attached to a valid furnace, pointing outwards.");
+            add(f + "no_mold", "Place a fired mold right below the faucet.");
+            add(f + "empty", "The furnace has no molten metal.");
+            add(f + "mold_busy", "The mold already holds another metal or a piece.");
+            add(f + "needs_refractory", "This metal is above 2,000 °C: use a refractory mold.");
+        }
     }
 
     // ---- furnace (phase 4) ----

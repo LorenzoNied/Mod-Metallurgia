@@ -1,6 +1,8 @@
 package com.metallurgia.registry;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.casting.Heat;
+import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
 
 import net.minecraft.core.component.DataComponentType;
@@ -23,6 +25,18 @@ public final class ModDataComponents {
             COMPONENTS.registerComponentType("mold_shape", builder -> builder
                     .persistent(ResourceKey.codec(ModRegistries.MOLD_SHAPE))
                     .networkSynchronized(ResourceKey.streamCodec(ModRegistries.MOLD_SHAPE)));
+
+    /** Which metal a cast piece is made of. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Metal>> CAST_METAL =
+            COMPONENTS.registerComponentType("cast_metal", builder -> builder
+                    .persistent(Metal.CODEC)
+                    .networkSynchronized(Metal.STREAM_CODEC));
+
+    /** When a hot piece solidified and how hot it was (see {@link Heat}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Heat>> HEAT =
+            COMPONENTS.registerComponentType("heat", builder -> builder
+                    .persistent(Heat.CODEC)
+                    .networkSynchronized(Heat.STREAM_CODEC));
 
     private ModDataComponents() {}
 }

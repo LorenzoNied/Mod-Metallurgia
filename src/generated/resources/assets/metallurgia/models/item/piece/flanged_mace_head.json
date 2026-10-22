@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "metallurgia:item/piece/flanged_mace_head"
+  }
+}

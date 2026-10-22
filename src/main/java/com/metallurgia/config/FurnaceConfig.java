@@ -30,6 +30,26 @@ public final class FurnaceConfig {
             .comment("Seconds above the wall limit before a wall block cracks (a cracked block breaks on the next crack).")
             .defineInRange("crackIntervalSeconds", 10, 1, 100000);
 
+    // ---- casting (phase 5) ----
+
+    public static final ModConfigSpec.IntValue POUR_RATE = BUILDER
+            .comment("mB of molten metal an open faucet pours per tick (20 ticks = 1 s).")
+            .defineInRange("pourRate", 10, 1, 10000);
+
+    public static final ModConfigSpec.IntValue SOLIDIFY_TICKS = BUILDER
+            .comment("Ticks a full mold takes to solidify into a hot piece.")
+            .defineInRange("solidifyTicks", 60, 1, 100000);
+
+    public static final ModConfigSpec.IntValue COOL_TICKS = BUILDER
+            .comment("Ticks a hot piece takes to cool down by itself (in the mold or in an inventory).")
+            .defineInRange("coolTicks", 1200, 1, 1000000);
+
+    // ---- general ----
+
+    public static final ModConfigSpec.BooleanValue GIVE_GUIDE_ON_FIRST_JOIN = BUILDER
+            .comment("Give each player the Smith's Manual the first time they join the world.")
+            .define("giveGuideOnFirstJoin", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private FurnaceConfig() {}

@@ -29,7 +29,8 @@ public class FurnaceMenu extends AbstractContainerMenu {
     public static final int DATA_SLOTS = 6;
     public static final int DATA_CAPACITY_HI = 7;
     public static final int DATA_CAPACITY_LO = 8;
-    public static final int DATA_PROGRESS = 9;                                     // 9 values, 0..1000
+    public static final int DATA_SELECTED = 9;                                     // metal ordinal poured by faucets, -1 = none
+    public static final int DATA_PROGRESS = 10;                                    // 9 values, 0..1000
     public static final int DATA_FLUIDS = DATA_PROGRESS + FurnaceControllerBlockEntity.MAX_SLOTS; // 2 per metal
     public static final int DATA_COUNT = DATA_FLUIDS + Metal.values().length * 2;
 
@@ -90,6 +91,16 @@ public class FurnaceMenu extends AbstractContainerMenu {
     }
 
     // ---- rules ----
+
+    /** Button id = metal ordinal: clicking a metal in the tank selects it for the faucets. */
+    @Override
+    public boolean clickMenuButton(Player player, int buttonId) {
+        if (buttonId < 0 || buttonId >= Metal.values().length) return false;
+        if (container instanceof FurnaceControllerBlockEntity furnace) {
+            furnace.select(Metal.values()[buttonId]); // only the server copy has the real controller
+        }
+        return true;
+    }
 
     @Override
     public boolean stillValid(Player player) {

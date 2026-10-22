@@ -138,6 +138,7 @@ public class GenerateTextures {
 
         generateMolds(blockDir, itemDir);
         generateFurnace(blockDir, itemDir);
+        generateCasting(blockDir, itemDir);
         generateMoltenMetal(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         System.out.println("Generated molten metal textures");
@@ -443,6 +444,98 @@ public class GenerateTextures {
                     color = shade(base, (random.nextFloat() - 0.5F) * 0.2F);
                 }
                 img.setRGB(x, y, opaque(color));
+            }
+        }
+        return img;
+    }
+
+    // ---- casting (phase 5) and the manual ----
+
+    static final String[] TONGS = {
+            "................",
+            "..oo........oo..",
+            "..ohs......sho..",
+            "...oms....smo...",
+            "....oms..smo....",
+            ".....omssmo.....",
+            "......ohho......",
+            "......omso......",
+            ".....oms.so.....",
+            "....oms...so....",
+            "...oms.....so...",
+            "..oms.......so..",
+            "..oo.........o..",
+            "................",
+            "................",
+            "................",
+    };
+    static final String[] BOOK = {
+            "................",
+            "..ooooooooooo...",
+            "..ohhhhhhhhhmo..",
+            "..ohmmmmmmmmmo..",
+            "..ohmmsssssmmo..",
+            "..ohmmmmmmmmmo..",
+            "..ohmmsssssmmo..",
+            "..ohmmmmmmmmmo..",
+            "..ohmmmmmmmmmo..",
+            "..ohmmmmmmmmmo..",
+            "..ohmmmmmmmmmo..",
+            "..ohmmmmmmmmmo..",
+            "..ossssssssssso.",
+            "..oooooooooooooo",
+            "................",
+            "................",
+    };
+
+    static void generateCasting(File blockDir, File itemDir) throws IOException {
+        Random random = new Random(11);
+        // Faucet: worn copper.
+        BufferedImage faucet = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                faucet.setRGB(x, y, opaque(shade(0xC87850, (random.nextFloat() - 0.5F) * 0.2F + (y < 2 ? 0.2F : 0))));
+            }
+        }
+        save(faucet, new File(blockDir, "faucet.png"));
+        // Placed molds: side and inside, in the ceramic and refractory colors.
+        for (Object[] kind : new Object[][]{{"ceramic", 0xC2703F}, {"refractory", 0xE7D8B5}}) {
+            int color = (int) kind[1];
+            BufferedImage side = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            BufferedImage inside = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            for (int y = 0; y < 16; y++) {
+                for (int x = 0; x < 16; x++) {
+                    side.setRGB(x, y, opaque(shade(color, (random.nextFloat() - 0.5F) * 0.12F)));
+                    inside.setRGB(x, y, opaque(shade(color, -0.3F + (random.nextFloat() - 0.5F) * 0.1F)));
+                }
+            }
+            save(side, new File(blockDir, kind[0] + "_mold_side.png"));
+            save(inside, new File(blockDir, kind[0] + "_mold_inside.png"));
+        }
+        save(sprite(TONGS, 0x9A9AA0), new File(itemDir, "tongs.png"));
+        save(sprite(BOOK, 0x8A4A2A), new File(itemDir, "guide_book.png"));
+
+        // Pieces: the cavity drawings filled with metal (grayscale, tinted in game).
+        File pieceDir = new File(itemDir, "piece");
+        pieceDir.mkdirs();
+        save(pieceTexture(grid(3, "....####....", "...######...", "..########..", "..########..", "...######...", "....####....")),
+                new File(pieceDir, "generic.png"));
+        for (var e : CAVITIES.entrySet()) {
+            save(pieceTexture(e.getValue()), new File(pieceDir, e.getKey() + ".png"));
+        }
+        System.out.println("Generated casting textures");
+    }
+
+    /** The shape itself (where the mold has its cavity), with light on top and shade below. */
+    static BufferedImage pieceTexture(String[] cavity) {
+        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int cy = 0; cy < 12; cy++) {
+            for (int cx = 0; cx < 12; cx++) {
+                if (cavity[cy].charAt(cx) != '#') continue;
+                boolean top = cy == 0 || cavity[cy - 1].charAt(cx) != '#';
+                boolean bottom = cy == 11 || cavity[cy + 1].charAt(cx) != '#';
+                int gray = top ? 0xFF : bottom ? 0x9A : 0xD8;
+                img.setRGB(cx + 2, cy + 2, opaque((gray << 16) | (gray << 8) | gray));
             }
         }
         return img;

@@ -12,7 +12,10 @@ import com.metallurgia.registry.ModFluids;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
@@ -84,20 +87,56 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
         // Tank: bands stacked from the bottom, each metal in its own color.
         int ax = x + TANK_X, ay = y + TANK_Y;
         graphics.fill(ax, ay, ax + TANK_W, ay + TANK_H, DARK);
-        int capacity = Math.max(1, menu.capacity());
-        int bottom = ay + TANK_H;
-        for (Metal metal : Metal.values()) {
-            int amount = menu.fluid(metal);
-            if (amount <= 0) continue;
-            int band = Math.max(1, (int) Math.round((double) TANK_H * amount / capacity));
-            int top = Math.max(ay, bottom - band);
-            graphics.fill(ax + 1, top, ax + TANK_W - 1, bottom, 0xFF000000 | metal.color());
-            bottom = top;
+        int selected = menu.get(FurnaceMenu.DATA_SELECTED);
+        for (Band band : bands()) {
+            graphics.fill(ax + 1, y + band.top, ax + TANK_W - 1, y + band.bottom, 0xFF000000 | band.metal.color());
+            if (band.metal.ordinal() == selected) {
+                // White frame = the metal that comes out of the faucets.
+                graphics.outline(ax + 1, y + band.top, TANK_W - 2, band.bottom - band.top, 0xFFFFFFFF);
+            }
         }
 
         // Numbers under the thermometer and the tank.
         graphics.text(font, temp + " °C", x + 8, y + 78, 0xFF404040, false);
         graphics.text(font, totalFluid() + "/" + menu.capacity() + " mB", x + TANK_X, y + 78, 0xFF404040, false);
+    }
+
+    /** One colored band of the tank, in screen coordinates relative to topPos. */
+    private record Band(Metal metal, int top, int bottom) {}
+
+    /** The tank bands, stacked from the bottom, one per metal with metal in it. */
+    private List<Band> bands() {
+        List<Band> bands = new ArrayList<>();
+        int capacity = Math.max(1, menu.capacity());
+        int bottom = TANK_Y + TANK_H;
+        for (Metal metal : Metal.values()) {
+            int amount = menu.fluid(metal);
+            if (amount <= 0) continue;
+            int height = Math.max(2, (int) Math.round((double) TANK_H * amount / capacity));
+            int top = Math.max(TANK_Y, bottom - height);
+            bands.add(new Band(metal, top, bottom));
+            bottom = top;
+        }
+        return bands;
+    }
+
+    /** Clicking a band selects that metal for the faucets (sent to the server as a menu button). */
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mx = event.x() - leftPos, my = event.y() - topPos;
+        if (mx >= TANK_X && mx < TANK_X + TANK_W) {
+            for (Band band : bands()) {
+                if (my >= band.top && my < band.bottom) {
+                    int id = band.metal.ordinal();
+                    if (menu.clickMenuButton(minecraft.player, id)) {
+                        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
+                        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                    }
+                    return true;
+                }
+            }
+        }
+        return super.mouseClicked(event, doubleClick);
     }
 
     private void drawMark(GuiGraphicsExtractor graphics, int tx, int ty, int value, int scale, int color) {
@@ -135,12 +174,18 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
             }
         } else if (mx >= TANK_X && mx < TANK_X + TANK_W && my >= TANK_Y && my < TANK_Y + TANK_H) {
             lines.add(Component.translatable("gui.metallurgia.furnace.tank", totalFluid(), menu.capacity()));
+            int selected = menu.get(FurnaceMenu.DATA_SELECTED);
             for (Metal metal : Metal.values()) {
                 int amount = menu.fluid(metal);
                 if (amount > 0) {
-                    lines.add(Component.translatable("gui.metallurgia.furnace.tank_line",
-                            ModFluids.MOLTEN.get(metal).block.get().getName(), amount).withStyle(ChatFormatting.GRAY));
+                    boolean isSelected = metal.ordinal() == selected;
+                    lines.add(Component.translatable(isSelected ? "gui.metallurgia.furnace.tank_line_selected" : "gui.metallurgia.furnace.tank_line",
+                            ModFluids.MOLTEN.get(metal).block.get().getName(), amount)
+                            .withStyle(isSelected ? ChatFormatting.WHITE : ChatFormatting.GRAY));
                 }
+            }
+            if (totalFluid() > 0) {
+                lines.add(Component.translatable("gui.metallurgia.furnace.tank_hint").withStyle(ChatFormatting.DARK_GRAY));
             }
         }
         if (!lines.isEmpty()) {

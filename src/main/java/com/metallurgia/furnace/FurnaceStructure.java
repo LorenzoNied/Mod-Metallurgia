@@ -3,6 +3,7 @@ package com.metallurgia.furnace;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.metallurgia.casting.FaucetBlock;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModDataMaps;
 
@@ -25,7 +26,8 @@ import org.jspecify.annotations.Nullable;
  * </pre>
  * The controller faces outwards, so the empty center is right behind it.
  * A wall block is any block with "metallurgia:furnace_wall" data; the furnace
- * level and temperature limit come from the weakest wall.
+ * level and temperature limit come from the weakest wall. Faucets attached to the body
+ * walls are found too, so the controller knows where to pour.
  */
 public final class FurnaceStructure {
     public static final int MAX_BODY_LAYERS = 3;
@@ -33,7 +35,7 @@ public final class FurnaceStructure {
     /** What a check found. Either {@link #valid()} or it has an error message and position. */
     public record Result(@Nullable Component error, @Nullable BlockPos errorPos, boolean wallMissing,
                          List<BlockPos> interior, List<BlockPos> walls, @Nullable BlockPos firebox,
-                         int level, int maxTemperature) {
+                         List<BlockPos> faucets, int level, int maxTemperature) {
         public boolean valid() {
             return error == null;
         }
@@ -50,12 +52,12 @@ public final class FurnaceStructure {
             Component message = pos == null
                     ? Component.translatable("metallurgia.furnace.error." + key)
                     : Component.translatable("metallurgia.furnace.error." + key, pos.getX(), pos.getY(), pos.getZ());
-            return new Result(message, pos, wallMissing, List.of(), List.of(), null, 0, 0);
+            return new Result(message, pos, wallMissing, List.of(), List.of(), null, List.of(), 0, 0);
         }
     }
 
     /** Returned when part of the structure is in an unloaded chunk: keep the previous state. */
-    public static final Result UNLOADED = new Result(Component.empty(), null, false, List.of(), List.of(), null, 0, 0);
+    public static final Result UNLOADED = new Result(Component.empty(), null, false, List.of(), List.of(), null, List.of(), 0, 0);
 
     public static Result check(Level level, BlockPos controller, Direction facing) {
         BlockPos center = controller.relative(facing.getOpposite());
@@ -138,7 +140,23 @@ public final class FurnaceStructure {
         }
         if (firebox == null) return Result.error("firebox_missing", baseCenter, false);
 
-        return new Result(null, null, false, List.copyOf(interior), List.copyOf(walls), firebox, minLevel[0], minTemp[0]);
+        // 4. Faucets: attached to the outside of a body wall (or the controller), pointing away from the furnace.
+        List<BlockPos> faucets = new ArrayList<>();
+        for (BlockPos c : interior) {
+            for (BlockPos wall : ring(c)) {
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    BlockPos p = wall.relative(dir);
+                    if (p.distManhattan(c) <= wall.distManhattan(c)) continue; // only outward
+                    if (!level.isLoaded(p)) continue;
+                    BlockState state = level.getBlockState(p);
+                    if (state.is(ModBlocks.FAUCET.get()) && state.getValue(FaucetBlock.FACING) == dir && !faucets.contains(p)) {
+                        faucets.add(p);
+                    }
+                }
+            }
+        }
+
+        return new Result(null, null, false, List.copyOf(interior), List.copyOf(walls), firebox, List.copyOf(faucets), minLevel[0], minTemp[0]);
     }
 
     /** The 8 positions around a center on the same layer. */

@@ -4,7 +4,11 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.casting.CastPieceItem;
+import com.metallurgia.casting.HotPieceItem;
+import com.metallurgia.casting.TongsItem;
 import com.metallurgia.config.StartupConfig;
+import com.metallurgia.guide.GuideBookItem;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldItem;
 
@@ -68,6 +72,18 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CRACKED_FURNACE_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_FURNACE_BRICKS);
     public static final DeferredItem<BlockItem> FURNACE_CONTROLLER = ITEMS.registerSimpleBlockItem(ModBlocks.FURNACE_CONTROLLER);
     public static final DeferredItem<BlockItem> FIREBOX = ITEMS.registerSimpleBlockItem(ModBlocks.FIREBOX);
+
+    // ---- casting (phase 5) ----
+
+    public static final DeferredItem<BlockItem> FAUCET = ITEMS.registerSimpleBlockItem(ModBlocks.FAUCET);
+    public static final DeferredItem<TongsItem> TONGS = ITEMS.registerItem("tongs", TongsItem::new, p -> p.durability(250));
+    // One hot piece per stack: each has its own heat.
+    public static final DeferredItem<HotPieceItem> HOT_PIECE = ITEMS.registerItem("hot_piece", HotPieceItem::new, p -> p.stacksTo(1));
+    public static final DeferredItem<CastPieceItem> CAST_PIECE = ITEMS.registerItem("cast_piece", CastPieceItem::new, p -> p.stacksTo(16));
+
+    // ---- guide ----
+
+    public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book", GuideBookItem::new, p -> p.stacksTo(1));
 
     private ModItems() {}
 }

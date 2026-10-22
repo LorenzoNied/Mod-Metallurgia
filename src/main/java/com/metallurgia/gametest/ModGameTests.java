@@ -5,11 +5,16 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.casting.CastPieces;
+import com.metallurgia.casting.CastingMoldBlockEntity;
+import com.metallurgia.casting.FaucetBlock;
 import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.furnace.FireboxBlockEntity;
 import com.metallurgia.furnace.FurnaceControllerBlock;
 import com.metallurgia.furnace.FurnaceControllerBlockEntity;
 import com.metallurgia.furnace.FurnaceStructure;
+import com.metallurgia.guide.GuideBook;
+import com.metallurgia.guide.GuideBookItem;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MiningTier;
 import com.metallurgia.mold.MoldItem;
@@ -74,6 +79,12 @@ public final class ModGameTests {
             FUNCTIONS.register("furnace_validation", () -> ModGameTests::furnaceValidation);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> FURNACE_MELTS_TIN =
             FUNCTIONS.register("furnace_melts_tin", () -> ModGameTests::furnaceMeltsTin);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CAST_PIECE_RESULTS =
+            FUNCTIONS.register("cast_piece_results", () -> ModGameTests::castPieceResults);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GUIDE_RECIPES_EXIST =
+            FUNCTIONS.register("guide_recipes_exist", () -> ModGameTests::guideRecipesExist);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CASTING_TIN_INGOT =
+            FUNCTIONS.register("casting_tin_ingot", () -> ModGameTests::castingTinIngot);
 
     public static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
@@ -83,7 +94,8 @@ public final class ModGameTests {
     private static void registerTests(RegisterGameTestsEvent event) {
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"));
         for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW, MOLTEN_METALS_LINKED,
-                MOLD_SHAPES_LOADED, MOLD_FIRING_KEEPS_SHAPE, MELTING_RECIPES, FURNACE_VALIDATION)) {
+                MOLD_SHAPES_LOADED, MOLD_FIRING_KEEPS_SHAPE, MELTING_RECIPES, FURNACE_VALIDATION, CAST_PIECE_RESULTS,
+                GUIDE_RECIPES_EXIST)) {
             // "minecraft:empty" is a 1x1x1 empty structure; these tests run in a single tick.
             event.registerTest(function.getId(), new FunctionGameTestInstance(function.key(),
                     new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 20, 0, true)));
@@ -91,6 +103,8 @@ public final class ModGameTests {
         // The melting test needs time: heat up, then melt (up to 1 minute of game time).
         event.registerTest(FURNACE_MELTS_TIN.getId(), new FunctionGameTestInstance(FURNACE_MELTS_TIN.key(),
                 new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 1200, 0, true)));
+        event.registerTest(CASTING_TIN_INGOT.getId(), new FunctionGameTestInstance(CASTING_TIN_INGOT.key(),
+                new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 1600, 0, true)));
     }
 
     /** Every one of the 22 metals (alloys included) has its JSON loaded with sane values. */
@@ -243,6 +257,57 @@ public final class ModGameTests {
         furnace.setItem(0, new ItemStack(ModItems.INGOTS.get(Metal.TIN).get()));
         helper.succeedWhen(() -> helper.assertTrue(furnace.fluidAmount(Metal.TIN) == 90,
                 "Tin in tank: " + furnace.fluidAmount(Metal.TIN) + " mB at " + furnace.temperature() + " °C"));
+    }
+
+    /** Cooling results: ingot molds give real ingots, other shapes give a cast piece of that metal. */
+    private static void castPieceResults(GameTestHelper helper) {
+        helper.assertTrue(CastPieces.cold(Metal.TIN, CastPieces.INGOT).is(ModItems.INGOTS.get(Metal.TIN).get()), "Tin ingot mold should give a tin ingot");
+        helper.assertTrue(CastPieces.cold(Metal.COPPER, CastPieces.NUGGET).is(Items.COPPER_NUGGET), "Copper nugget mold should give a copper nugget");
+        ItemStack blade = CastPieces.cold(Metal.TIN, ModRegistries.shapeKey("katana_blade"));
+        helper.assertTrue(blade.is(ModItems.CAST_PIECE.get()) && blade.get(ModDataComponents.CAST_METAL.get()) == Metal.TIN,
+                "Katana mold should give a tin cast piece, got " + blade);
+        ItemStack bronze = CastPieces.cold(Metal.BRONZE, CastPieces.INGOT);
+        helper.assertTrue(bronze.is(ModItems.CAST_PIECE.get()), "Bronze has no ingot item yet (phase 7): expected a cast piece");
+        helper.succeed();
+    }
+
+    /**
+     * The whole casting chain: furnace melts a tin ingot, a faucet on the west wall pours it into a
+     * ceramic ingot mold below, the mold solidifies, and the piece taken out cools into a tin ingot.
+     */
+    private static void castingTinIngot(GameTestHelper helper) {
+        BlockPos controllerPos = buildFurnace(helper);
+        BlockPos faucetPos = new BlockPos(-1, 1, 1);
+        BlockPos moldPos = faucetPos.below();
+        helper.setBlock(faucetPos, ModBlocks.FAUCET.get().defaultBlockState().setValue(FaucetBlock.FACING, Direction.WEST));
+        helper.setBlock(moldPos, ModBlocks.CASTING_MOLD.get().defaultBlockState());
+        var mold = helper.getBlockEntity(moldPos, CastingMoldBlockEntity.class);
+        mold.setMold(ModItems.CERAMIC_MOLD.get().withShape(CastPieces.INGOT));
+        helper.getBlockEntity(new BlockPos(1, 0, 0), FireboxBlockEntity.class).setItem(0, new ItemStack(Items.COAL, 4));
+        var furnace = helper.getBlockEntity(controllerPos, FurnaceControllerBlockEntity.class);
+        furnace.setItem(0, new ItemStack(ModItems.INGOTS.get(Metal.TIN).get()));
+
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(furnace.fluidAmount(Metal.TIN) == 90, "Waiting for tin to melt"))
+                .thenExecute(() -> helper.setBlock(faucetPos, helper.getBlockState(faucetPos).setValue(FaucetBlock.OPEN, true)))
+                .thenWaitUntil(() -> helper.assertTrue(mold.phase() == CastingMoldBlockEntity.Phase.HOT, "Waiting for the piece: " + mold.phase()))
+                .thenExecute(() -> {
+                    helper.assertTrue(furnace.fluidAmount(Metal.TIN) == 0, "The tank should be empty after pouring");
+                    helper.assertFalse(helper.getBlockState(faucetPos).getValue(FaucetBlock.OPEN), "A full mold should close the faucet");
+                    ItemStack hot = mold.takePiece(helper.getLevel());
+                    helper.assertTrue(hot.is(ModItems.HOT_PIECE.get()), "Expected a hot piece, got " + hot);
+                    helper.assertTrue(CastPieces.cooled(hot).is(ModItems.INGOTS.get(Metal.TIN).get()), "The hot piece should cool into a tin ingot");
+                    helper.assertTrue(mold.mold().getDamageValue() == 1, "Casting should use 1 durability of the mold");
+                })
+                .thenSucceed();
+    }
+
+    /** Every recipe the Smith's Manual shows exists and can be drawn. */
+    private static void guideRecipesExist(GameTestHelper helper) {
+        var payload = GuideBookItem.createPayload(helper.getLevel());
+        helper.assertTrue(payload.recipes().size() == GuideBook.recipeIds().size(),
+                "The manual references " + GuideBook.recipeIds().size() + " recipes but only " + payload.recipes().size() + " exist");
+        helper.succeed();
     }
 
     private static List<Block> blocksOf(Metal metal) {

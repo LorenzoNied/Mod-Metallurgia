@@ -74,6 +74,33 @@ public class ModRecipeProvider extends RecipeProvider {
         moldRecipes();
         furnaceRecipes();
         meltingRecipes();
+        castingRecipes();
+    }
+
+    // ---- casting (phase 5) and the manual ----
+
+    private void castingRecipes() {
+        // Faucet: an L-shaped copper pipe.
+        shaped(RecipeCategory.DECORATIONS, ModItems.FAUCET.get())
+                .define('C', Items.COPPER_INGOT)
+                .pattern("CCC")
+                .pattern("C  ")
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                .save(output);
+        // Tongs: 2 copper ingots on a stick.
+        shaped(RecipeCategory.TOOLS, ModItems.TONGS.get())
+                .define('C', Items.COPPER_INGOT)
+                .define('S', Items.STICK)
+                .pattern("C C")
+                .pattern(" S ")
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                .save(output);
+        // The Smith's Manual: a book and a clay ball.
+        shapeless(RecipeCategory.MISC, ModItems.GUIDE_BOOK.get())
+                .requires(Items.BOOK)
+                .requires(Items.CLAY_BALL)
+                .unlockedBy("has_clay_ball", has(Items.CLAY_BALL))
+                .save(output);
     }
 
     // ---- furnace (phase 4) ----

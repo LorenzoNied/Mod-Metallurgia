@@ -3,6 +3,13 @@ package com.metallurgia.metal;
 import java.util.Arrays;
 import java.util.List;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+
 /**
  * The fixed list of metals the mod knows about: 12 new ore metals, the 3 vanilla
  * metals (iron, gold, copper) and the 7 alloys.
@@ -113,6 +120,11 @@ public enum Metal {
     public static List<Metal> alloys() {
         return byKind(Kind.ALLOY);
     }
+
+    /** Saves a metal as its id ("tin") in JSON and in item data. */
+    public static final Codec<Metal> CODEC = Codec.STRING.comapFlatMap(
+            id -> byId(id) != null ? DataResult.success(byId(id)) : DataResult.error(() -> "Unknown metal: " + id), Metal::id);
+    public static final StreamCodec<ByteBuf, Metal> STREAM_CODEC = ByteBufCodecs.STRING_UTF8.map(Metal::byId, Metal::id);
 
     /** Finds a metal by its id ("tin", "steel"...), or null. */
     public static Metal byId(String id) {

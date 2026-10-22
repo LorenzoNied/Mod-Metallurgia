@@ -35,6 +35,7 @@ public class ModBlockLoot extends BlockLootSubProvider {
         dropSelf(ModBlocks.CRACKED_FURNACE_BRICKS.get());
         dropSelf(ModBlocks.FURNACE_CONTROLLER.get());
         dropSelf(ModBlocks.FIREBOX.get());
+        dropSelf(ModBlocks.FAUCET.get());
     }
 
     // Only check our own blocks; by default it would expect a loot table for every block in the game.

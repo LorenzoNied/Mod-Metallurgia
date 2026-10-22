@@ -240,7 +240,7 @@ Cada fase termina com o jogo compilando, abrindo e com algo testável.
 | 2 | Fluidos: metal derretido de cada metal e liga, balde, textura animada | Colocar e pegar com balde | ✅ |
 | 3 | Moldes: mesa de modelagem, moldes crus e queima | Fazer e queimar molde de lingote | ✅ |
 | 4 | Forno nível 1 (3x3): estrutura, validação, controlador com tela, boca de fogo, combustível, temperatura, derretimento | Derreter cobre | ✅ |
-| 5 | Torneira e fundição: despejo, peça quente, tenaz | Lingote de cobre do zero | |
+| 5 | Torneira e fundição: despejo, peça quente, tenaz | Lingote de cobre do zero | ✅ |
 | 6 | Fole: manual e depois mecânico | Temperatura passa do limite do combustível | |
 | 7 | Ligas: receitas com proporções, pó de carvão | Bronze certo e proporção errada que não forma | |
 | 8 | Níveis 2 a 5 e forno 5x5: novos tijolos, capacidade | Titânio só derrete com paredes nível 3 | |
@@ -259,7 +259,7 @@ Trazer comigo antes da fase indicada.
 - [x] Mesa de modelagem: desenhar numa grade ou escolher de uma lista? (fase 3) — lista com ícones
 - [x] Molde de cerâmica quebra depois de quantos usos? Molde refratário entra? (fase 3) — 10 usos; refratário entra (20 usos)
 - [x] Chaminé no topo do forno? Forno racha se passar do limite? (fase 4) — sem chaminé; racha sim
-- [ ] Pegar peça quente sem tenaz causa dano? (fase 5)
+- [x] Pegar peça quente sem tenaz causa dano? (fase 5) — sim: pega fogo 2 s e a peça cai
 - [ ] Proporção fora da faixa: não forma liga, ou forma "liga impura"? (fase 7)
 - [ ] Valores de pureza, qualidade e reaquecimentos (fase 9)
 - [ ] Peças de metais diferentes na mesma arma dão bônus? (fase 10)
@@ -312,11 +312,24 @@ Trazer comigo antes da fase indicada.
 - Boca de Fogo com 1 espaço (clique, funil e tela). Metal dentro do forno só aparece na tela (desenho 3D na fase 13).
 - Velocidades em config SYNCED `metallurgia-furnace.toml`: aquece 15 °C/s, esfria 10 °C/s, 100 ticks por lingote a +200 °C, rachadura a cada 10 s.
 
+### Fase 5 + Manual (22/10/2026)
+- Torneira: bloco encostado na parede do CORPO, virado para fora; clique abre/fecha; recusa abrir com mensagem (sem forno, sem molde, sem metal, molde ocupado, precisa refratário). Molde cheio fecha sozinha. Despeja 10 mB/tick.
+- Molde queimado é colocado no chão (bloco `casting_mold`, propriedade refractory). Fases: vazio → enchendo → solidificando (3 s) → quente → fria (60 s). Retirar a peça gasta 1 uso do molde; agachar com mão vazia recolhe molde vazio.
+- Metal escolhido na tela do forno clicando no tanque (contorno branco); padrão = o que entrou primeiro (tanque guardado em ordem).
+- Peça quente (`hot_piece`, componentes cast_metal + mold_shape + heat) esfria em 60 s, inclusive no inventário; sem tenaz no inventário queima o jogador e cai. Esfriada: molde de lingote → lingote; pepita → pepita; outras formas → `cast_piece` (cor via custom_model_data). Ligas ainda sem lingote: viram cast_piece.
+- Tenaz: 2 lingotes de cobre + graveto ("C C"/" S "), 250 usos, 1 por peça quente pega. Torneira: 4 lingotes de cobre em L ("CCC"/"C  ") — receita escolhida por mim.
+- Metais acima de 2.000 °C só em molde refratário.
+- Volumes por forma (mB) no JSON `mold_shape` (campo amount): pepita 10, lingote 90, placa 180, cabo 45, guarda 90, picareta 270, machado 270, pá 90, enxada 180, martelo de ferreiro 450, espada longa 270, katana 180, rapieira 180, montante 450, adaga 90, punhal 90, faca 90, lança 180, alabarda 360, glaive 270, maça 270, martelo de guerra 450, machado de guerra 360.
+- Animação: renderizador do molde (superfície do metal + filete da torneira), cor quente/fria.
+- **Manual do Ferreiro** (antes previsto para a fase 13, pedido agora): item `guide_book` (livro + argila; dado 1x no primeiro login, config `giveGuideOnFirstJoin`). Capítulos em `guide/GuideBook.java`, texto em `datagen/ModGuideTexts.java`, receitas reais enviadas pelo servidor ao abrir (pacote `OpenGuidePayload`). **A cada fase nova: acrescentar capítulo.**
+
 ## Estrutura do código
 - `metal/` — `Metal` (enum dos 22 metais: ORE, VANILLA, ALLOY), `OreBase` (rocha do minério), `MiningTier`, `MetalProperties` (record + Codec do JSON).
 - `registry/` — `ModBlocks`, `ModItems`, `ModFluids`, `ModDataComponents`, `ModMenus`, `ModRecipes`, `ModBlockEntities`, `ModDataMaps`, `ModCreativeTabs`, `ModRegistries` (registros de datapack).
 - `mold/` — `MoldShape`, `MoldItem`, `MoldFiringRecipe`, `ShapingTableBlock`, `ShapingTableMenu`. Tela em `client/ShapingTableScreen`.
-- `config/` — `StartupConfig` (usos dos moldes), `FurnaceConfig` (velocidades do forno).
+- `config/` — `StartupConfig` (usos dos moldes), `FurnaceConfig` (forno, fundição, livro).
+- `casting/` — `FaucetBlock`, `CastingMoldBlock(Entity)`, `Heat`, `CastPieces`, `HotPieceItem`, `CastPieceItem`, `TongsItem`. Renderizador em `client/CastingMoldRenderer`.
+- `guide/` — `GuideBook` (capítulos), `GuideBookItem`, `OpenGuidePayload`, `GuideEvents`. Tela em `client/GuideScreen`.
 - `furnace/` — `FurnaceStructure` (validação), `FurnaceControllerBlock(Entity)`, `FireboxBlock(Entity)`, `FurnaceMenu`, `MeltingRecipe`, `FurnaceWall`/`FurnaceFuel` (data maps). Tela em `client/FurnaceScreen`.
 - `fluid/` — `MoltenMetal` (agrupa tipo, fluidos, bloco e balde de um metal) e `MoltenMetalFluid` (comportamento de lava).
 - `datagen/` — gera os JSONs em `src/generated/resources` (`runData`). Valores padrão de balanceamento ficam aqui (`ModMetalProperties`, `ModOreGeneration`).

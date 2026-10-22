@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
@@ -15,9 +16,13 @@ import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRegistries;
 
+import net.minecraft.client.color.item.CustomModelDataSource;
+import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
@@ -75,6 +80,44 @@ public class ModModelProvider extends ModelProvider {
 
         moldModels(blockModels, itemModels);
         furnaceModels(blockModels, itemModels);
+        castingModels(blockModels, itemModels);
+    }
+
+    // ---- casting (phase 5) and the manual ----
+
+    private void castingModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        // The faucet and mold models are written by hand (models/block/faucet.json, casting_mold_*.json)
+        // because they are not simple cubes; here we only generate the blockstates pointing at them.
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FAUCET.get(),
+                BlockModelGenerators.plainVariant(id("block/faucet"))).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        itemModels.itemModelOutput.accept(ModItems.FAUCET.get(), ItemModelUtils.plainModel(id("block/faucet")));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.CASTING_MOLD.get()).with(
+                PropertyDispatch.initial(CastingMoldBlock.REFRACTORY)
+                        .select(false, BlockModelGenerators.plainVariant(id("block/casting_mold_ceramic")))
+                        .select(true, BlockModelGenerators.plainVariant(id("block/casting_mold_refractory")))));
+
+        itemModels.generateFlatItem(ModItems.TONGS.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.GUIDE_BOOK.get(), ModelTemplates.FLAT_ITEM);
+
+        // Pieces: one picture per shape (item/piece/<shape>.png). Hot pieces glow orange;
+        // cold pieces take the metal color stored in custom_model_data (set when the piece cools).
+        Identifier generic = ModelTemplates.FLAT_ITEM.create(id("item/piece/generic"),
+                TextureMapping.layer0(new Material(id("item/piece/generic"))), itemModels.modelOutput);
+        Map<String, Identifier> pieceModels = new LinkedHashMap<>();
+        for (ModMoldShapes.Entry shape : ModMoldShapes.SHAPES) {
+            Identifier model = id("item/piece/" + shape.id());
+            ModelTemplates.FLAT_ITEM.create(model, TextureMapping.layer0(new Material(model)), itemModels.modelOutput);
+            pieceModels.put(shape.id(), model);
+        }
+        pieceItem(itemModels, ModItems.HOT_PIECE.get(), ItemModelUtils.constantTint(0xFF8A3A), generic, pieceModels);
+        pieceItem(itemModels, ModItems.CAST_PIECE.get(), new CustomModelDataSource(0, 0xA0A0A0), generic, pieceModels);
+    }
+
+    private static void pieceItem(ItemModelGenerators itemModels, Item item, ItemTintSource tint, Identifier generic, Map<String, Identifier> models) {
+        List<SelectItemModel.SwitchCase<ResourceKey<MoldShape>>> cases = new ArrayList<>();
+        models.forEach((shape, model) -> cases.add(ItemModelUtils.when(ModRegistries.shapeKey(shape), ItemModelUtils.tintedModel(model, tint))));
+        itemModels.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModDataComponents.MOLD_SHAPE.get()),
+                ItemModelUtils.tintedModel(generic, tint), cases));
     }
 
     // ---- furnace (phase 4) ----

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "refractory=false": {
+      "model": "metallurgia:block/casting_mold_ceramic"
+    },
+    "refractory=true": {
+      "model": "metallurgia:block/casting_mold_refractory"
+    }
+  }
+}

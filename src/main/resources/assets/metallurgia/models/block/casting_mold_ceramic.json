@@ -1,0 +1,8 @@
+{
+  "parent": "metallurgia:block/casting_mold_template",
+  "textures": {
+    "side": "metallurgia:block/ceramic_mold_side",
+    "top": "metallurgia:block/ceramic_mold_side",
+    "inside": "metallurgia:block/ceramic_mold_inside"
+  }
+}

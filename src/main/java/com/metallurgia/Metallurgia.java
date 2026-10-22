@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.config.StartupConfig;
 import com.metallurgia.gametest.ModGameTests;
+import com.metallurgia.guide.GuideEvents;
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModCreativeTabs;
@@ -52,6 +53,7 @@ public class Metallurgia {
         ModDataMaps.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModRegistries.register(modEventBus);
+        GuideEvents.register(modEventBus);
         ModGameTests.register(modEventBus);
     }
 }
