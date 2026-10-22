@@ -41,6 +41,15 @@ public final class ModCreativeTabs {
                     }
                 }
                 // Molds: the table, the refractory clay, then every shape in each of the 4 mold states.
+                // Furnace blocks and materials.
+                output.accept(ModItems.FURNACE_CLAY);
+                output.accept(ModItems.FURNACE_BRICK);
+                output.accept(ModItems.FURNACE_BRICKS);
+                output.accept(ModItems.CRACKED_FURNACE_BRICKS);
+                output.accept(ModItems.FURNACE_CONTROLLER);
+                output.accept(ModItems.FIREBOX);
+                output.accept(ModItems.COKE);
+                output.accept(ModItems.BRASANIUM_DUST);
                 output.accept(ModItems.SHAPING_TABLE);
                 output.accept(ModItems.REFRACTORY_CLAY_BALL);
                 parameters.holders().lookup(ModRegistries.MOLD_SHAPE).ifPresent(shapes -> {

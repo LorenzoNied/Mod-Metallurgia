@@ -114,6 +114,16 @@ public enum Metal {
         return byKind(Kind.ALLOY);
     }
 
+    /** Finds a metal by its id ("tin", "steel"...), or null. */
+    public static Metal byId(String id) {
+        for (Metal metal : values()) {
+            if (metal.id.equals(id)) {
+                return metal;
+            }
+        }
+        return null;
+    }
+
     private static List<Metal> byKind(Kind kind) {
         return Arrays.stream(values()).filter(m -> m.kind == kind).toList();
     }

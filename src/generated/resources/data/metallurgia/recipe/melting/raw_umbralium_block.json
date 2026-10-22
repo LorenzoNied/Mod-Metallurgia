@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 1080,
+  "ingredient": "metallurgia:raw_umbralium_block",
+  "metal": "metallurgia:umbralium"
+}

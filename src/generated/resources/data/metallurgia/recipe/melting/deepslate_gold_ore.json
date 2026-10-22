@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 120,
+  "ingredient": "minecraft:deepslate_gold_ore",
+  "metal": "metallurgia:gold"
+}

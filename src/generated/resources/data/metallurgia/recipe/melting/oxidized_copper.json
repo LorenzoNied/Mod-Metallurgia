@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 810,
+  "ingredient": "minecraft:oxidized_copper",
+  "metal": "metallurgia:copper"
+}

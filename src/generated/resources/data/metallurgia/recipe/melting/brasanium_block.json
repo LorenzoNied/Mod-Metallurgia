@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 810,
+  "ingredient": "metallurgia:brasanium_block",
+  "metal": "metallurgia:brasanium"
+}

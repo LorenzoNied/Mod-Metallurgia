@@ -58,5 +58,16 @@ public final class ModItems {
     public static final DeferredItem<MoldItem> REFRACTORY_MOLD =
             ITEMS.registerItem("refractory_mold", MoldItem::new, p -> p.durability(StartupConfig.REFRACTORY_MOLD_USES.get()));
 
+    // ---- furnace (phase 4) ----
+
+    public static final DeferredItem<Item> FURNACE_CLAY = ITEMS.registerSimpleItem("furnace_clay");
+    public static final DeferredItem<Item> FURNACE_BRICK = ITEMS.registerSimpleItem("furnace_brick");
+    public static final DeferredItem<Item> COKE = ITEMS.registerSimpleItem("coke");
+    public static final DeferredItem<Item> BRASANIUM_DUST = ITEMS.registerSimpleItem("brasanium_dust");
+    public static final DeferredItem<BlockItem> FURNACE_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.FURNACE_BRICKS);
+    public static final DeferredItem<BlockItem> CRACKED_FURNACE_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_FURNACE_BRICKS);
+    public static final DeferredItem<BlockItem> FURNACE_CONTROLLER = ITEMS.registerSimpleBlockItem(ModBlocks.FURNACE_CONTROLLER);
+    public static final DeferredItem<BlockItem> FIREBOX = ITEMS.registerSimpleBlockItem(ModBlocks.FIREBOX);
+
     private ModItems() {}
 }

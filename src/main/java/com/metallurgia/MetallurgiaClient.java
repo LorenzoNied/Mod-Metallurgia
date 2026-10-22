@@ -1,5 +1,6 @@
 package com.metallurgia;
 
+import com.metallurgia.client.FurnaceScreen;
 import com.metallurgia.client.ShapingTableScreen;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.registry.ModFluids;
@@ -35,6 +36,7 @@ public class MetallurgiaClient {
     /** Links each menu type to the screen class that draws it. */
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.SHAPING_TABLE.get(), ShapingTableScreen::new);
+        event.register(ModMenus.FURNACE.get(), FurnaceScreen::new);
     }
 
     /** Tells the renderer which textures and color to use for each molten fluid. */

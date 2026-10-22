@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 810,
+  "ingredient": "minecraft:weathered_copper",
+  "metal": "metallurgia:copper"
+}

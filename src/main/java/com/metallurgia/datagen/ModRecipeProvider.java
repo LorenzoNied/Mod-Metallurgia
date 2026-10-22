@@ -4,10 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.furnace.MeltingRecipe;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldFiringRecipe;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModItems;
+import com.metallurgia.registry.ModRegistries;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.Registries;
@@ -37,7 +39,7 @@ import net.minecraft.world.level.ItemLike;
  * The vanilla furnace route is temporary: from phase 4 on the mod's own furnace
  * becomes the main way to obtain ingots.
  *
- * Also the mold recipes: shaping table, refractory clay and mold firing.
+ * Also the mold recipes (phase 3) and the furnace and melting recipes (phase 4).
  */
 public class ModRecipeProvider extends RecipeProvider {
     public ModRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
@@ -70,6 +72,90 @@ public class ModRecipeProvider extends RecipeProvider {
         }
 
         moldRecipes();
+        furnaceRecipes();
+        meltingRecipes();
+    }
+
+    // ---- furnace (phase 4) ----
+
+    private void furnaceRecipes() {
+        // Furnace clay: 1 clay ball + 1 sand = 2. Fired in a vanilla furnace it becomes a furnace brick.
+        shapeless(RecipeCategory.MISC, ModItems.FURNACE_CLAY.get(), 2)
+                .requires(Items.CLAY_BALL)
+                .requires(Items.SAND)
+                .unlockedBy("has_clay_ball", has(Items.CLAY_BALL))
+                .save(output);
+        cook(SmeltingRecipe::new, ModItems.FURNACE_CLAY.get(), ModItems.FURNACE_BRICK.get(), 200, "_from_smelting_");
+        // 4 bricks = 1 block, like vanilla bricks.
+        twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModItems.FURNACE_BRICKS.get(), ModItems.FURNACE_BRICK.get());
+
+        // Controller: bricks around a glass window. Firebox: bricks around an opening.
+        shaped(RecipeCategory.DECORATIONS, ModItems.FURNACE_CONTROLLER.get())
+                .define('B', ModItems.FURNACE_BRICK.get())
+                .define('G', Items.GLASS)
+                .pattern("BBB")
+                .pattern("BGB")
+                .pattern("BBB")
+                .unlockedBy("has_furnace_brick", has(ModItems.FURNACE_BRICK.get()))
+                .save(output);
+        shaped(RecipeCategory.DECORATIONS, ModItems.FIREBOX.get())
+                .define('B', ModItems.FURNACE_BRICK.get())
+                .pattern("BBB")
+                .pattern("B B")
+                .pattern("BBB")
+                .unlockedBy("has_furnace_brick", has(ModItems.FURNACE_BRICK.get()))
+                .save(output);
+
+        // Fuels: coke = coal baked in a furnace; brasanium dust = crushed raw brasanium.
+        cook(SmeltingRecipe::new, Items.COAL, ModItems.COKE.get(), 200, "_from_smelting_");
+        shapeless(RecipeCategory.MISC, ModItems.BRASANIUM_DUST.get(), 2)
+                .requires(ModItems.RAW.get(Metal.BRASANIUM).get())
+                .unlockedBy("has_raw_brasanium", has(ModItems.RAW.get(Metal.BRASANIUM).get()))
+                .save(output);
+    }
+
+    /**
+     * What melts into how many mB: ingot 90, nugget 10, block 810,
+     * raw ore and ore blocks 120 (bonus for using the furnace), raw ore block 1080 (9 x 120).
+     */
+    private void meltingRecipes() {
+        for (Metal metal : Metal.oreMetals()) {
+            String m = metal.id();
+            melting(m + "_ingot", ModItems.INGOTS.get(metal).get(), metal, 90);
+            melting(m + "_nugget", ModItems.NUGGETS.get(metal).get(), metal, 10);
+            melting(m + "_block", ModBlocks.STORAGE_BLOCKS.get(metal).get(), metal, 810);
+            melting("raw_" + m, ModItems.RAW.get(metal).get(), metal, 120);
+            melting("raw_" + m + "_block", ModBlocks.RAW_BLOCKS.get(metal).get(), metal, 1080);
+            ModBlocks.ORES.get(metal).values().forEach(ore -> melting(getItemName(ore.get()), ore.get(), metal, 120));
+        }
+        vanillaMelting(Metal.IRON, Items.IRON_INGOT, Items.IRON_NUGGET, Items.IRON_BLOCK, Items.RAW_IRON, Items.RAW_IRON_BLOCK,
+                Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE);
+        vanillaMelting(Metal.GOLD, Items.GOLD_INGOT, Items.GOLD_NUGGET, Items.GOLD_BLOCK, Items.RAW_GOLD, Items.RAW_GOLD_BLOCK,
+                Items.GOLD_ORE, Items.DEEPSLATE_GOLD_ORE);
+        vanillaMelting(Metal.COPPER, Items.COPPER_INGOT, Items.COPPER_NUGGET, Items.COPPER_BLOCK.weathering().unaffected(),
+                Items.RAW_COPPER, Items.RAW_COPPER_BLOCK, Items.COPPER_ORE, Items.DEEPSLATE_COPPER_ORE);
+        // Oxidized and waxed copper blocks melt too.
+        for (Item block : Items.COPPER_BLOCK.asList()) {
+            if (block != Items.COPPER_BLOCK.weathering().unaffected()) {
+                melting(getItemName(block), block, Metal.COPPER, 810);
+            }
+        }
+    }
+
+    private void vanillaMelting(Metal metal, ItemLike ingot, ItemLike nugget, ItemLike block, ItemLike raw, ItemLike rawBlock,
+                                ItemLike ore, ItemLike deepslateOre) {
+        melting(getItemName(ingot), ingot, metal, 90);
+        melting(getItemName(nugget), nugget, metal, 10);
+        melting(getItemName(block), block, metal, 810);
+        melting(getItemName(raw), raw, metal, 120);
+        melting(getItemName(rawBlock), rawBlock, metal, 1080);
+        melting(getItemName(ore), ore, metal, 120);
+        melting(getItemName(deepslateOre), deepslateOre, metal, 120);
+    }
+
+    private void melting(String name, ItemLike input, Metal metal, int amount) {
+        output.accept(ResourceKey.create(Registries.RECIPE, Identifier.parse(id("melting/" + name))),
+                new MeltingRecipe(Ingredient.of(input), ModRegistries.key(metal), amount), null);
     }
 
     // ---- molds (phase 3) ----

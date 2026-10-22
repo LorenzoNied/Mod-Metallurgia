@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 10,
+  "ingredient": "metallurgia:lead_nugget",
+  "metal": "metallurgia:lead"
+}

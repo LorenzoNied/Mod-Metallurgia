@@ -76,6 +76,62 @@ public class ModLanguageProvider extends LanguageProvider {
         }
 
         moldTranslations();
+        furnaceTranslations();
+    }
+
+    // ---- furnace (phase 4) ----
+
+    private void furnaceTranslations() {
+        String p = "metallurgia.furnace.error.";
+        if (portuguese) {
+            addItem(ModItems.FURNACE_CLAY, "Barro");
+            addItem(ModItems.FURNACE_BRICK, "Tijolo de Barro");
+            addBlock(ModBlocks.FURNACE_BRICKS, "Bloco de Tijolos de Barro");
+            addBlock(ModBlocks.CRACKED_FURNACE_BRICKS, "Bloco de Tijolos de Barro Rachado");
+            addBlock(ModBlocks.FURNACE_CONTROLLER, "Controlador do Forno");
+            addBlock(ModBlocks.FIREBOX, "Boca de Fogo");
+            addItem(ModItems.COKE, "Coque");
+            addItem(ModItems.BRASANIUM_DUST, "Pó de Brasânio");
+            add("container.metallurgia.furnace", "Forno de Fundição");
+            add("gui.metallurgia.furnace.temperature", "Temperatura: %s °C");
+            add("gui.metallurgia.furnace.limit", "Nível %s, paredes aguentam até %s °C");
+            add("gui.metallurgia.furnace.fuel", "Combustível: até %s °C");
+            add("gui.metallurgia.furnace.no_fuel", "Sem combustível queimando");
+            add("gui.metallurgia.furnace.cracking", "Acima do limite: as paredes estão rachando!");
+            add("gui.metallurgia.furnace.tank", "Metal: %s / %s mB");
+            add("gui.metallurgia.furnace.tank_line", "%s: %s mB");
+            add(p + "no_base", "Falta a base do forno embaixo do interior (camada cheia de tijolos com a Boca de Fogo).");
+            add(p + "wall", "Falta parede de forno em %s, %s, %s.");
+            add(p + "interior", "O interior do forno em %s, %s, %s precisa estar vazio.");
+            add(p + "too_tall", "O forno 3x3 pode ter no máximo 3 camadas acima da base (em %s, %s, %s).");
+            add(p + "firebox_missing", "A base precisa de uma Boca de Fogo no meio de um dos lados.");
+            add(p + "firebox_many", "A base só pode ter uma Boca de Fogo (outra em %s, %s, %s).");
+            add(p + "firebox_position", "A Boca de Fogo em %s, %s, %s precisa ficar no meio de um lado, não no canto.");
+        } else {
+            addItem(ModItems.FURNACE_CLAY, "Furnace Clay");
+            addItem(ModItems.FURNACE_BRICK, "Furnace Brick");
+            addBlock(ModBlocks.FURNACE_BRICKS, "Furnace Bricks");
+            addBlock(ModBlocks.CRACKED_FURNACE_BRICKS, "Cracked Furnace Bricks");
+            addBlock(ModBlocks.FURNACE_CONTROLLER, "Furnace Controller");
+            addBlock(ModBlocks.FIREBOX, "Firebox");
+            addItem(ModItems.COKE, "Coke");
+            addItem(ModItems.BRASANIUM_DUST, "Brasanium Dust");
+            add("container.metallurgia.furnace", "Smelting Furnace");
+            add("gui.metallurgia.furnace.temperature", "Temperature: %s °C");
+            add("gui.metallurgia.furnace.limit", "Level %s, walls hold up to %s °C");
+            add("gui.metallurgia.furnace.fuel", "Fuel: up to %s °C");
+            add("gui.metallurgia.furnace.no_fuel", "No fuel burning");
+            add("gui.metallurgia.furnace.cracking", "Above the limit: the walls are cracking!");
+            add("gui.metallurgia.furnace.tank", "Metal: %s / %s mB");
+            add("gui.metallurgia.furnace.tank_line", "%s: %s mB");
+            add(p + "no_base", "The furnace base is missing below the interior (a full layer of bricks with the firebox).");
+            add(p + "wall", "Furnace wall missing at %s, %s, %s.");
+            add(p + "interior", "The furnace interior at %s, %s, %s must be empty.");
+            add(p + "too_tall", "A 3x3 furnace can have at most 3 layers above the base (at %s, %s, %s).");
+            add(p + "firebox_missing", "The base needs a firebox in the middle of one side.");
+            add(p + "firebox_many", "The base can only have one firebox (another at %s, %s, %s).");
+            add(p + "firebox_position", "The firebox at %s, %s, %s must be in the middle of a side, not in a corner.");
+        }
     }
 
     // ---- molds (phase 3) ----

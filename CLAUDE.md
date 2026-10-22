@@ -239,7 +239,7 @@ Cada fase termina com o jogo compilando, abrindo e com algo testável.
 | 1 | Metais e minérios: 12 metais novos, texturas provisórias, tags, loot tables, geração | Achar e minerar cada minério com a ferramenta certa | ✅ |
 | 2 | Fluidos: metal derretido de cada metal e liga, balde, textura animada | Colocar e pegar com balde | ✅ |
 | 3 | Moldes: mesa de modelagem, moldes crus e queima | Fazer e queimar molde de lingote | ✅ |
-| 4 | Forno nível 1 (3x3): estrutura, validação, controlador com tela, boca de fogo, combustível, temperatura, derretimento | Derreter cobre | |
+| 4 | Forno nível 1 (3x3): estrutura, validação, controlador com tela, boca de fogo, combustível, temperatura, derretimento | Derreter cobre | ✅ |
 | 5 | Torneira e fundição: despejo, peça quente, tenaz | Lingote de cobre do zero | |
 | 6 | Fole: manual e depois mecânico | Temperatura passa do limite do combustível | |
 | 7 | Ligas: receitas com proporções, pó de carvão | Bronze certo e proporção errada que não forma | |
@@ -255,10 +255,10 @@ Cada fase termina com o jogo compilando, abrindo e com algo testável.
 Trazer comigo antes da fase indicada.
 
 - [x] Lista final de metais, nomes dos inventados e onde cada um aparece (fase 1) — aprovada como na tabela; en_us: Brasanium, Umbralium, Astralium
-- [ ] Minério bruto rende mais que 1 lingote em fornos de nível alto? (fase 4)
+- [x] Minério bruto rende mais que 1 lingote em fornos de nível alto? (fase 4) — 120 mB fixo no forno (bônus), qualquer nível
 - [x] Mesa de modelagem: desenhar numa grade ou escolher de uma lista? (fase 3) — lista com ícones
 - [x] Molde de cerâmica quebra depois de quantos usos? Molde refratário entra? (fase 3) — 10 usos; refratário entra (20 usos)
-- [ ] Chaminé no topo do forno? Forno racha se passar do limite? (fase 4)
+- [x] Chaminé no topo do forno? Forno racha se passar do limite? (fase 4) — sem chaminé; racha sim
 - [ ] Pegar peça quente sem tenaz causa dano? (fase 5)
 - [ ] Proporção fora da faixa: não forma liga, ou forma "liga impura"? (fase 7)
 - [ ] Valores de pureza, qualidade e reaquecimentos (fase 9)
@@ -302,11 +302,22 @@ Trazer comigo antes da fase indicada.
 - Queima: fornalha 10 s e fogueira 30 s, receitas próprias `metallurgia:mold_firing` / `mold_firing_campfire` que copiam a forma. Não são subclasse de SmeltingRecipe: buscar via `RecipeType<AbstractCookingRecipe>`.
 - Molde como bloco embaixo da torneira e a regra "acima de 2.000 °C exige refratário" ficam para a fase 5.
 
+### Fase 4 (21/10/2026)
+- **Mudança na regra do prompt:** a temperatura sobe até o limite do COMBUSTÍVEL, mesmo acima do limite das paredes; acima do limite, a cada 10 s um tijolo aleatório racha (vira "rachado"); um tijolo rachado que racha de novo quebra. Sem chaminé.
+- Parede quebrada (por rachadura ou pelo jogador) com metal dentro: o metal derrama (1 bloco-fonte por 1000 mB de cada metal, no buraco e no interior; o resto se perde).
+- Tijolo: argila + areia = 2 Barro (furnace_clay) → fornalha → Tijolo de Barro (furnace_brick) → 2x2 = Bloco de Tijolos de Barro (furnace_bricks). Nome em pt evita confusão com "Tijolos de Barro" vanilla (mud bricks).
+- Receitas definidas por mim (não perguntadas): Controlador = 8 tijolos + vidro; Boca de Fogo = 8 tijolos em anel; Coque = carvão na fornalha; Pó de brasânio = 1 brasânio bruto → 2.
+- Minério bruto e bloco de minério = 120 mB; bloco de minério bruto = 1080 mB; lingote 90, pepita 10, bloco 810. Receitas `metallurgia:melting` em JSON.
+- Combustíveis (data map `metallurgia:furnace_fuel`): madeira/tábuas 900 °C, carvão vegetal 1150, carvão e bloco de carvão 1300, coque 1700, vara de blaze 2400, pó de brasânio 3000. Paredes (data map `metallurgia:furnace_wall`): nível, temperatura máxima, bloco rachado.
+- Boca de Fogo com 1 espaço (clique, funil e tela). Metal dentro do forno só aparece na tela (desenho 3D na fase 13).
+- Velocidades em config SYNCED `metallurgia-furnace.toml`: aquece 15 °C/s, esfria 10 °C/s, 100 ticks por lingote a +200 °C, rachadura a cada 10 s.
+
 ## Estrutura do código
 - `metal/` — `Metal` (enum dos 22 metais: ORE, VANILLA, ALLOY), `OreBase` (rocha do minério), `MiningTier`, `MetalProperties` (record + Codec do JSON).
-- `registry/` — `ModBlocks`, `ModItems`, `ModFluids`, `ModDataComponents`, `ModMenus`, `ModRecipes`, `ModCreativeTabs`, `ModRegistries` (registros de datapack).
+- `registry/` — `ModBlocks`, `ModItems`, `ModFluids`, `ModDataComponents`, `ModMenus`, `ModRecipes`, `ModBlockEntities`, `ModDataMaps`, `ModCreativeTabs`, `ModRegistries` (registros de datapack).
 - `mold/` — `MoldShape`, `MoldItem`, `MoldFiringRecipe`, `ShapingTableBlock`, `ShapingTableMenu`. Tela em `client/ShapingTableScreen`.
-- `config/` — `StartupConfig` (usos dos moldes).
+- `config/` — `StartupConfig` (usos dos moldes), `FurnaceConfig` (velocidades do forno).
+- `furnace/` — `FurnaceStructure` (validação), `FurnaceControllerBlock(Entity)`, `FireboxBlock(Entity)`, `FurnaceMenu`, `MeltingRecipe`, `FurnaceWall`/`FurnaceFuel` (data maps). Tela em `client/FurnaceScreen`.
 - `fluid/` — `MoltenMetal` (agrupa tipo, fluidos, bloco e balde de um metal) e `MoltenMetalFluid` (comportamento de lava).
 - `datagen/` — gera os JSONs em `src/generated/resources` (`runData`). Valores padrão de balanceamento ficam aqui (`ModMetalProperties`, `ModOreGeneration`).
 - `gametest/` — `ModGameTests` (funções em `Registries.TEST_FUNCTION` + instâncias via `RegisterGameTestsEvent`).

@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 810,
+  "ingredient": "metallurgia:nickel_block",
+  "metal": "metallurgia:nickel"
+}

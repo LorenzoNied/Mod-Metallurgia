@@ -1,0 +1,36 @@
+{
+  "values": {
+    "#minecraft:logs_that_burn": {
+      "burn_time": 300,
+      "temperature": 900
+    },
+    "#minecraft:planks": {
+      "burn_time": 300,
+      "temperature": 900
+    },
+    "metallurgia:brasanium_dust": {
+      "burn_time": 800,
+      "temperature": 3000
+    },
+    "metallurgia:coke": {
+      "burn_time": 1600,
+      "temperature": 1700
+    },
+    "minecraft:blaze_rod": {
+      "burn_time": 2400,
+      "temperature": 2400
+    },
+    "minecraft:charcoal": {
+      "burn_time": 1600,
+      "temperature": 1150
+    },
+    "minecraft:coal": {
+      "burn_time": 1600,
+      "temperature": 1300
+    },
+    "minecraft:coal_block": {
+      "burn_time": 16000,
+      "temperature": 1300
+    }
+  }
+}

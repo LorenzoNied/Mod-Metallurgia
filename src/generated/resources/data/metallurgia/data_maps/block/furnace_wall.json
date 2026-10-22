@@ -1,0 +1,13 @@
+{
+  "values": {
+    "metallurgia:cracked_furnace_bricks": {
+      "level": 1,
+      "max_temperature": 1200
+    },
+    "metallurgia:furnace_bricks": {
+      "cracks_into": "metallurgia:cracked_furnace_bricks",
+      "level": 1,
+      "max_temperature": 1200
+    }
+  }
+}

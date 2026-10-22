@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 810,
+  "ingredient": "minecraft:waxed_exposed_copper",
+  "metal": "metallurgia:copper"
+}

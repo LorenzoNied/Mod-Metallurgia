@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 10,
+  "ingredient": "metallurgia:astralium_nugget",
+  "metal": "metallurgia:astralium"
+}

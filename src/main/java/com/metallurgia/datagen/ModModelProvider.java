@@ -74,6 +74,21 @@ public class ModModelProvider extends ModelProvider {
         }
 
         moldModels(blockModels, itemModels);
+        furnaceModels(blockModels, itemModels);
+    }
+
+    // ---- furnace (phase 4) ----
+
+    private void furnaceModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        blockModels.createTrivialCube(ModBlocks.FURNACE_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.CRACKED_FURNACE_BRICKS.get());
+        // Like the vanilla furnace: front / side / top textures, rotated to face the player.
+        blockModels.createHorizontallyRotatedBlock(ModBlocks.FURNACE_CONTROLLER.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        // The firebox also has a lit front (firebox_front_on) while fuel burns.
+        blockModels.createFurnace(ModBlocks.FIREBOX.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        for (Item item : List.of(ModItems.FURNACE_CLAY.get(), ModItems.FURNACE_BRICK.get(), ModItems.COKE.get(), ModItems.BRASANIUM_DUST.get())) {
+            itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+        }
     }
 
     // ---- molds (phase 3) ----

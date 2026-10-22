@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 10,
+  "ingredient": "metallurgia:umbralium_nugget",
+  "metal": "metallurgia:umbralium"
+}

@@ -1,0 +1,150 @@
+package com.metallurgia.client;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import com.metallurgia.furnace.FurnaceControllerBlockEntity;
+import com.metallurgia.furnace.FurnaceMenu;
+import com.metallurgia.metal.Metal;
+import com.metallurgia.registry.ModFluids;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+
+/**
+ * Draws the furnace screen with plain rectangles (placeholder look, final art later):
+ * fuel slot with a flame bar on the left, thermometer, 3x3 melting slots with progress
+ * bars, and the metal tank on the right with one colored band per metal.
+ * Hovering the thermometer or the tank shows the exact numbers.
+ */
+public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
+    private static final int BG = 0xFFC6C6C6;
+    private static final int DARK = 0xFF373737;
+    private static final int SLOT = 0xFF8B8B8B;
+    private static final int THERMO_X = 30, THERMO_Y = 18, THERMO_W = 10, THERMO_H = 54;
+    private static final int TANK_X = 116, TANK_Y = 18, TANK_W = 52, TANK_H = 54;
+    private static final int FLAME_X = 9, FLAME_Y = 44, FLAME_SIZE = 14;
+
+    public FurnaceScreen(FurnaceMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title, 176, 186); // taller than the default 166 to fit the tank row
+    }
+
+    @Override
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        int x = leftPos, y = topPos;
+        // Panel with a light top-left edge and a dark bottom-right edge.
+        graphics.fill(x, y, x + imageWidth, y + imageHeight, BG);
+        graphics.fill(x, y, x + imageWidth, y + 1, 0xFFFFFFFF);
+        graphics.fill(x, y, x + 1, y + imageHeight, 0xFFFFFFFF);
+        graphics.fill(x, y + imageHeight - 1, x + imageWidth, y + imageHeight, 0xFF555555);
+        graphics.fill(x + imageWidth - 1, y, x + imageWidth, y + imageHeight, 0xFF555555);
+
+        // Slots (inactive melting slots are drawn dark and hold nothing).
+        int usable = menu.get(FurnaceMenu.DATA_SLOTS);
+        for (int i = 0; i < menu.slots.size(); i++) {
+            Slot slot = menu.slots.get(i);
+            boolean melting = i < FurnaceControllerBlockEntity.MAX_SLOTS;
+            int sx = x + slot.x - 1, sy = y + slot.y - 1;
+            graphics.fill(sx, sy, sx + 18, sy + 18, DARK);
+            graphics.fill(sx + 1, sy + 1, sx + 18, sy + 18, 0xFFFFFFFF);
+            graphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, melting && i >= usable ? 0xFF5A5A5A : SLOT);
+            if (melting && i < usable) {
+                int progress = menu.get(FurnaceMenu.DATA_PROGRESS + i);
+                if (progress > 0) {
+                    graphics.fill(sx + 1, sy + 15, sx + 1 + 16 * progress / 1000, sy + 17, 0xFFFF8A1E);
+                }
+            }
+        }
+
+        // Flame: how much of the current fuel item is left.
+        graphics.fill(x + FLAME_X, y + FLAME_Y, x + FLAME_X + FLAME_SIZE, y + FLAME_Y + FLAME_SIZE, 0xFF6B6B6B);
+        int burnTotal = menu.get(FurnaceMenu.DATA_BURN_TOTAL);
+        int burn = menu.get(FurnaceMenu.DATA_BURN);
+        if (burn > 0 && burnTotal > 0) {
+            int h = Math.max(1, FLAME_SIZE * burn / burnTotal);
+            graphics.fill(x + FLAME_X, y + FLAME_Y + FLAME_SIZE - h, x + FLAME_X + FLAME_SIZE, y + FLAME_Y + FLAME_SIZE, 0xFFFF7A00);
+        }
+
+        // Thermometer: red column = current temperature; yellow line = wall limit; orange line = fuel target.
+        int scale = thermometerScale();
+        int tx = x + THERMO_X, ty = y + THERMO_Y;
+        graphics.fill(tx, ty, tx + THERMO_W, ty + THERMO_H, DARK);
+        int temp = menu.get(FurnaceMenu.DATA_TEMPERATURE);
+        int h = Math.min(THERMO_H, THERMO_H * temp / scale);
+        graphics.fill(tx + 1, ty + THERMO_H - h, tx + THERMO_W - 1, ty + THERMO_H, 0xFFE02020);
+        drawMark(graphics, tx, ty, menu.get(FurnaceMenu.DATA_MAX_TEMPERATURE), scale, 0xFFFFE040);
+        drawMark(graphics, tx, ty, menu.get(FurnaceMenu.DATA_FUEL_TEMPERATURE), scale, 0xFFFF9020);
+
+        // Tank: bands stacked from the bottom, each metal in its own color.
+        int ax = x + TANK_X, ay = y + TANK_Y;
+        graphics.fill(ax, ay, ax + TANK_W, ay + TANK_H, DARK);
+        int capacity = Math.max(1, menu.capacity());
+        int bottom = ay + TANK_H;
+        for (Metal metal : Metal.values()) {
+            int amount = menu.fluid(metal);
+            if (amount <= 0) continue;
+            int band = Math.max(1, (int) Math.round((double) TANK_H * amount / capacity));
+            int top = Math.max(ay, bottom - band);
+            graphics.fill(ax + 1, top, ax + TANK_W - 1, bottom, 0xFF000000 | metal.color());
+            bottom = top;
+        }
+
+        // Numbers under the thermometer and the tank.
+        graphics.text(font, temp + " °C", x + 8, y + 78, 0xFF404040, false);
+        graphics.text(font, totalFluid() + "/" + menu.capacity() + " mB", x + TANK_X, y + 78, 0xFF404040, false);
+    }
+
+    private void drawMark(GuiGraphicsExtractor graphics, int tx, int ty, int value, int scale, int color) {
+        if (value <= 0) return;
+        int my = ty + THERMO_H - Math.min(THERMO_H, THERMO_H * value / scale);
+        graphics.fill(tx - 2, my, tx + THERMO_W + 2, my + 1, color);
+    }
+
+    private int thermometerScale() {
+        int max = Math.max(menu.get(FurnaceMenu.DATA_MAX_TEMPERATURE) * 5 / 4, menu.get(FurnaceMenu.DATA_FUEL_TEMPERATURE));
+        return Math.max(100, Math.max(max, menu.get(FurnaceMenu.DATA_TEMPERATURE)));
+    }
+
+    private int totalFluid() {
+        int total = 0;
+        for (Metal metal : Metal.values()) total += menu.fluid(metal);
+        return total;
+    }
+
+    @Override
+    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        super.extractTooltip(graphics, mouseX, mouseY);
+        int mx = mouseX - leftPos, my = mouseY - topPos;
+        List<Component> lines = new ArrayList<>();
+        if (mx >= THERMO_X && mx < THERMO_X + THERMO_W && my >= THERMO_Y && my < THERMO_Y + THERMO_H) {
+            lines.add(Component.translatable("gui.metallurgia.furnace.temperature", menu.get(FurnaceMenu.DATA_TEMPERATURE)));
+            lines.add(Component.translatable("gui.metallurgia.furnace.limit", menu.get(FurnaceMenu.DATA_LEVEL),
+                    menu.get(FurnaceMenu.DATA_MAX_TEMPERATURE)).withStyle(ChatFormatting.YELLOW));
+            int fuel = menu.get(FurnaceMenu.DATA_FUEL_TEMPERATURE);
+            lines.add(fuel > 0
+                    ? Component.translatable("gui.metallurgia.furnace.fuel", fuel).withStyle(ChatFormatting.GOLD)
+                    : Component.translatable("gui.metallurgia.furnace.no_fuel").withStyle(ChatFormatting.GRAY));
+            if (menu.get(FurnaceMenu.DATA_TEMPERATURE) > menu.get(FurnaceMenu.DATA_MAX_TEMPERATURE)) {
+                lines.add(Component.translatable("gui.metallurgia.furnace.cracking").withStyle(ChatFormatting.RED));
+            }
+        } else if (mx >= TANK_X && mx < TANK_X + TANK_W && my >= TANK_Y && my < TANK_Y + TANK_H) {
+            lines.add(Component.translatable("gui.metallurgia.furnace.tank", totalFluid(), menu.capacity()));
+            for (Metal metal : Metal.values()) {
+                int amount = menu.fluid(metal);
+                if (amount > 0) {
+                    lines.add(Component.translatable("gui.metallurgia.furnace.tank_line",
+                            ModFluids.MOLTEN.get(metal).block.get().getName(), amount).withStyle(ChatFormatting.GRAY));
+                }
+            }
+        }
+        if (!lines.isEmpty()) {
+            graphics.setTooltipForNextFrame(font, lines, Optional.empty(), mouseX, mouseY);
+        }
+    }
+}

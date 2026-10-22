@@ -1,6 +1,7 @@
 package com.metallurgia.registry;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.furnace.FurnaceMenu;
 import com.metallurgia.mold.ShapingTableMenu;
 
 import net.minecraft.core.registries.Registries;
@@ -15,6 +16,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ShapingTableMenu>> SHAPING_TABLE =
             MENUS.register("shaping_table", () -> new MenuType<>(ShapingTableMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<FurnaceMenu>> FURNACE =
+            MENUS.register("furnace", () -> new MenuType<>(FurnaceMenu::new, FeatureFlags.VANILLA_SET));
 
     private ModMenus() {}
 }

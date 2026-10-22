@@ -40,6 +40,10 @@
     "metallurgia:tungsten_block",
     "metallurgia:end_astralium_ore",
     "metallurgia:raw_astralium_block",
-    "metallurgia:astralium_block"
+    "metallurgia:astralium_block",
+    "metallurgia:furnace_bricks",
+    "metallurgia:cracked_furnace_bricks",
+    "metallurgia:furnace_controller",
+    "metallurgia:firebox"
   ]
 }

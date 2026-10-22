@@ -39,5 +39,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             }
         }
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SHAPING_TABLE.key());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FURNACE_BRICKS.key(), ModBlocks.CRACKED_FURNACE_BRICKS.key(),
+                ModBlocks.FURNACE_CONTROLLER.key(), ModBlocks.FIREBOX.key());
     }
 }

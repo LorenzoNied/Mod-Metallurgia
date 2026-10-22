@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "metallurgia:block/furnace_controller_front",
+    "side": "metallurgia:block/furnace_controller_side",
+    "top": "metallurgia:block/furnace_controller_top"
+  }
+}

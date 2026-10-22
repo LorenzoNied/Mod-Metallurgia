@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "metallurgia:block/firebox_front_on",
+    "side": "metallurgia:block/firebox_side",
+    "top": "metallurgia:block/firebox_top"
+  }
+}

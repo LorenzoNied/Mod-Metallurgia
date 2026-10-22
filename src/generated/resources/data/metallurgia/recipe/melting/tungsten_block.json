@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 810,
+  "ingredient": "metallurgia:tungsten_block",
+  "metal": "metallurgia:tungsten"
+}

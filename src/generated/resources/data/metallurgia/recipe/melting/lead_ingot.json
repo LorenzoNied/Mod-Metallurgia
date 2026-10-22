@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 90,
+  "ingredient": "metallurgia:lead_ingot",
+  "metal": "metallurgia:lead"
+}

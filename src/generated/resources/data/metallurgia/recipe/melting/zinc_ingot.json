@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 90,
+  "ingredient": "metallurgia:zinc_ingot",
+  "metal": "metallurgia:zinc"
+}

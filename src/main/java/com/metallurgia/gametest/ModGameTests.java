@@ -5,6 +5,11 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.furnace.FireboxBlock;
+import com.metallurgia.furnace.FireboxBlockEntity;
+import com.metallurgia.furnace.FurnaceControllerBlock;
+import com.metallurgia.furnace.FurnaceControllerBlockEntity;
+import com.metallurgia.furnace.FurnaceStructure;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MiningTier;
 import com.metallurgia.mold.MoldItem;
@@ -12,9 +17,11 @@ import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
+import com.metallurgia.registry.ModRecipes;
 import com.metallurgia.registry.ModRegistries;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
@@ -30,6 +37,7 @@ import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -60,6 +68,12 @@ public final class ModGameTests {
             FUNCTIONS.register("mold_shapes_loaded", () -> ModGameTests::moldShapesLoaded);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MOLD_FIRING_KEEPS_SHAPE =
             FUNCTIONS.register("mold_firing_keeps_shape", () -> ModGameTests::moldFiringKeepsShape);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MELTING_RECIPES =
+            FUNCTIONS.register("melting_recipes", () -> ModGameTests::meltingRecipes);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> FURNACE_VALIDATION =
+            FUNCTIONS.register("furnace_validation", () -> ModGameTests::furnaceValidation);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> FURNACE_MELTS_TIN =
+            FUNCTIONS.register("furnace_melts_tin", () -> ModGameTests::furnaceMeltsTin);
 
     public static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
@@ -69,11 +83,14 @@ public final class ModGameTests {
     private static void registerTests(RegisterGameTestsEvent event) {
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"));
         for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW, MOLTEN_METALS_LINKED,
-                MOLD_SHAPES_LOADED, MOLD_FIRING_KEEPS_SHAPE)) {
-            // "minecraft:empty" is a 1x1x1 empty structure; these tests do not need to build anything.
+                MOLD_SHAPES_LOADED, MOLD_FIRING_KEEPS_SHAPE, MELTING_RECIPES, FURNACE_VALIDATION)) {
+            // "minecraft:empty" is a 1x1x1 empty structure; these tests run in a single tick.
             event.registerTest(function.getId(), new FunctionGameTestInstance(function.key(),
                     new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 20, 0, true)));
         }
+        // The melting test needs time: heat up, then melt (up to 1 minute of game time).
+        event.registerTest(FURNACE_MELTS_TIN.getId(), new FunctionGameTestInstance(FURNACE_MELTS_TIN.key(),
+                new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 1200, 0, true)));
     }
 
     /** Every one of the 22 metals (alloys included) has its JSON loaded with sane values. */
@@ -165,6 +182,67 @@ public final class ModGameTests {
             });
         }
         helper.succeed();
+    }
+
+    /** The melting recipes give the agreed amounts (ingot 90, raw ore 120, block 810). */
+    private static void meltingRecipes(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        checkMelting(helper, level, ModItems.INGOTS.get(Metal.TIN).get(), Metal.TIN, 90);
+        checkMelting(helper, level, ModItems.RAW.get(Metal.TIN).get(), Metal.TIN, 120);
+        checkMelting(helper, level, Items.RAW_IRON, Metal.IRON, 120);
+        checkMelting(helper, level, Items.COPPER_BLOCK.weathering().unaffected(), Metal.COPPER, 810);
+        helper.succeed();
+    }
+
+    private static void checkMelting(GameTestHelper helper, ServerLevel level, Item item, Metal metal, int amount) {
+        var recipe = level.recipeAccess().getRecipeFor(ModRecipes.MELTING.get(), new SingleRecipeInput(new ItemStack(item)), level);
+        helper.assertTrue(recipe.isPresent(), "No melting recipe for " + item);
+        helper.assertTrue(recipe.get().value().metal() == metal && recipe.get().value().amount() == amount,
+                item + " melts into " + recipe.get().value().amount() + " mB of " + recipe.get().value().metal());
+    }
+
+    /**
+     * Builds a 3x3 furnace with 1 body layer, relative to the test origin:
+     * base at y=0 (firebox at 1,0,0), body at y=1 (controller at 1,1,0 facing north).
+     * Returns the controller position (relative).
+     */
+    private static BlockPos buildFurnace(GameTestHelper helper) {
+        BlockState bricks = ModBlocks.FURNACE_BRICKS.get().defaultBlockState();
+        for (int x = 0; x < 3; x++) {
+            for (int z = 0; z < 3; z++) {
+                helper.setBlock(new BlockPos(x, 0, z), bricks);
+                helper.setBlock(new BlockPos(x, 1, z), x == 1 && z == 1 ? Blocks.AIR.defaultBlockState() : bricks);
+                helper.setBlock(new BlockPos(x, 2, z), Blocks.AIR.defaultBlockState());
+            }
+        }
+        helper.setBlock(new BlockPos(1, 0, 0), ModBlocks.FIREBOX.get().defaultBlockState().setValue(FireboxBlock.FACING, Direction.NORTH));
+        BlockPos controller = new BlockPos(1, 1, 0);
+        helper.setBlock(controller, ModBlocks.FURNACE_CONTROLLER.get().defaultBlockState().setValue(FurnaceControllerBlock.FACING, Direction.NORTH));
+        return controller;
+    }
+
+    /** A complete furnace is valid (level 1, 1200 °C, 1000 mB); removing a wall gives a "wall missing" error. */
+    private static void furnaceValidation(GameTestHelper helper) {
+        BlockPos controller = helper.absolutePos(buildFurnace(helper));
+        var result = FurnaceStructure.check(helper.getLevel(), controller, Direction.NORTH);
+        helper.assertTrue(result.valid(), "Furnace should be valid: " + result.error());
+        helper.assertTrue(result.level() == 1 && result.maxTemperature() == 1200 && result.capacity() == 1000,
+                "Unexpected level/limit/capacity: " + result.level() + " " + result.maxTemperature() + " " + result.capacity());
+        helper.setBlock(new BlockPos(0, 1, 1), Blocks.AIR.defaultBlockState());
+        var broken = FurnaceStructure.check(helper.getLevel(), controller, Direction.NORTH);
+        helper.assertTrue(!broken.valid() && broken.wallMissing(), "Removing a wall should break the furnace");
+        helper.succeed();
+    }
+
+    /** With coal in the firebox, a tin ingot melts into 90 mB of molten tin. */
+    private static void furnaceMeltsTin(GameTestHelper helper) {
+        BlockPos controllerPos = buildFurnace(helper);
+        var firebox = helper.getBlockEntity(new BlockPos(1, 0, 0), FireboxBlockEntity.class);
+        firebox.setItem(0, new ItemStack(Items.COAL, 4));
+        var furnace = helper.getBlockEntity(controllerPos, FurnaceControllerBlockEntity.class);
+        furnace.setItem(0, new ItemStack(ModItems.INGOTS.get(Metal.TIN).get()));
+        helper.succeedWhen(() -> helper.assertTrue(furnace.fluidAmount(Metal.TIN) == 90,
+                "Tin in tank: " + furnace.fluidAmount(Metal.TIN) + " mB at " + furnace.temperature() + " °C"));
     }
 
     private static List<Block> blocksOf(Metal metal) {

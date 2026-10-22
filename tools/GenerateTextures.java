@@ -137,6 +137,7 @@ public class GenerateTextures {
         }
 
         generateMolds(blockDir, itemDir);
+        generateFurnace(blockDir, itemDir);
         generateMoltenMetal(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         System.out.println("Generated molten metal textures");
@@ -346,6 +347,100 @@ public class GenerateTextures {
                 }
                 if (face.equals("side") && (x == 0 || x == 15)) {
                     color = shade(0x6B5232, 0); // dark corner posts
+                }
+                img.setRGB(x, y, opaque(color));
+            }
+        }
+        return img;
+    }
+
+    // ---- furnace (phase 4) ----
+
+    static final String[] DUST = {
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "........h.......",
+            ".....h.mm..h....",
+            "....mmmmmmm.....",
+            "...hmmmmmmmmh...",
+            "..mmmmmmmmmmmm..",
+            "..smmmmmmmmmms..",
+            "...sssssssssss..",
+            "................",
+            "................",
+            "................",
+    };
+
+    static final int BRICK = 0xB4683E;
+    static final int MORTAR = 0xCDBFAE;
+
+    static void generateFurnace(File blockDir, File itemDir) throws IOException {
+        Random random = new Random(7);
+        save(bricks(random, false), new File(blockDir, "furnace_bricks.png"));
+        save(bricks(random, true), new File(blockDir, "cracked_furnace_bricks.png"));
+        save(bricks(random, false), new File(blockDir, "furnace_controller_side.png"));
+        save(bricks(random, false), new File(blockDir, "furnace_controller_top.png"));
+        save(bricks(random, false), new File(blockDir, "firebox_side.png"));
+        save(bricks(random, false), new File(blockDir, "firebox_top.png"));
+
+        // Controller front: bricks with a glass window to look inside.
+        BufferedImage controller = bricks(random, false);
+        for (int y = 4; y < 11; y++) {
+            for (int x = 3; x < 13; x++) {
+                boolean frame = x == 3 || x == 12 || y == 4 || y == 10;
+                controller.setRGB(x, y, opaque(frame ? 0x4A3A2E : shade(0x9FD6E8, (x + y) % 5 == 0 ? 0.4F : 0)));
+            }
+        }
+        save(controller, new File(blockDir, "furnace_controller_front.png"));
+
+        // Firebox front: an arched opening, dark when cold, fire when lit.
+        save(firebox(random, false), new File(blockDir, "firebox_front.png"));
+        save(firebox(random, true), new File(blockDir, "firebox_front_on.png"));
+
+        save(sprite(RAW, 0xA88E78), new File(itemDir, "furnace_clay.png"));
+        save(sprite(INGOT, BRICK), new File(itemDir, "furnace_brick.png"));
+        save(sprite(RAW, 0x3E3E44), new File(itemDir, "coke.png"));
+        save(sprite(DUST, 0xFF6A1A), new File(itemDir, "brasanium_dust.png"));
+        System.out.println("Generated furnace textures");
+    }
+
+    /** Brick wall: rows 4 pixels tall, bricks 8 wide, joints shifted every other row. */
+    static BufferedImage bricks(Random random, boolean cracked) {
+        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) {
+            int row = y / 4;
+            for (int x = 0; x < 16; x++) {
+                boolean mortar = y % 4 == 3 || (x + (row % 2) * 4) % 8 == 7;
+                int color = mortar ? shade(MORTAR, (random.nextFloat() - 0.5F) * 0.1F)
+                        : shade(BRICK, (random.nextFloat() - 0.5F) * 0.18F + (y % 4 == 0 ? 0.08F : 0));
+                img.setRGB(x, y, opaque(color));
+            }
+        }
+        if (cracked) {
+            int[][] crack = {{3, 1}, {4, 2}, {4, 3}, {5, 4}, {6, 5}, {6, 6}, {7, 7}, {9, 8}, {10, 9}, {10, 10}, {11, 11}, {12, 12}, {11, 13}, {5, 9}, {4, 10}, {3, 11}};
+            for (int[] p : crack) img.setRGB(p[0], p[1], opaque(0x2A1A12));
+        }
+        return img;
+    }
+
+    static BufferedImage firebox(Random random, boolean lit) {
+        BufferedImage img = bricks(random, false);
+        for (int y = 6; y < 16; y++) {
+            for (int x = 3; x < 13; x++) {
+                boolean arch = (y == 6 && (x < 5 || x > 10)) || (y == 7 && (x < 4 || x > 11));
+                if (arch) continue;
+                boolean edge = x == 3 || x == 12 || y == 6 || (y == 7 && (x == 4 || x == 11));
+                int color;
+                if (edge) color = 0x3A2A20;
+                else if (!lit) color = shade(0x1A1412, (random.nextFloat() - 0.5F) * 0.2F);
+                else {
+                    float heat = (y - 7) / 8F; // hotter at the bottom
+                    int base = random.nextFloat() < heat * 0.7F ? 0xFFD040 : 0xFF6A10;
+                    color = shade(base, (random.nextFloat() - 0.5F) * 0.2F);
                 }
                 img.setRGB(x, y, opaque(color));
             }

@@ -4,6 +4,8 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.furnace.FireboxBlock;
+import com.metallurgia.furnace.FurnaceControllerBlock;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
 import com.metallurgia.mold.ShapingTableBlock;
@@ -24,7 +26,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *
  * For each of the 12 new metals this creates: the ore blocks (one per rock in
  * {@link Metal#oreBases()}), the raw ore block and the metal storage block.
- * Also the shaping table (phase 3). Molten metal blocks are registered in {@link ModFluids}.
+ * Also the shaping table (phase 3) and the furnace blocks (phase 4).
+ * Molten metal blocks are registered in {@link ModFluids}.
  */
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Metallurgia.MODID);
@@ -57,6 +60,20 @@ public final class ModBlocks {
     public static final DeferredBlock<ShapingTableBlock> SHAPING_TABLE = BLOCKS.registerBlock("shaping_table", ShapingTableBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
                     .strength(2.5F).sound(SoundType.WOOD).ignitedByLava());
+
+    // ---- furnace (phase 4) ----
+
+    // Furnace bricks: hardness like vanilla bricks; wall data (level 1, 1200 °C) is in the furnace_wall data map.
+    public static final DeferredBlock<Block> FURNACE_BRICKS = BLOCKS.registerSimpleBlock("furnace_bricks", () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F));
+    public static final DeferredBlock<Block> CRACKED_FURNACE_BRICKS = BLOCKS.registerSimpleBlock("cracked_furnace_bricks", () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 3.0F));
+    public static final DeferredBlock<FurnaceControllerBlock> FURNACE_CONTROLLER = BLOCKS.registerBlock("furnace_controller", FurnaceControllerBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops().strength(3.5F));
+    public static final DeferredBlock<FireboxBlock> FIREBOX = BLOCKS.registerBlock("firebox", FireboxBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops().strength(3.5F).lightLevel(state -> state.getValue(FireboxBlock.LIT) ? 13 : 0));
 
     private ModBlocks() {}
 }
