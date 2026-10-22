@@ -1,7 +1,9 @@
 package com.metallurgia;
 
+import com.metallurgia.client.ShapingTableScreen;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.registry.ModFluids;
+import com.metallurgia.registry.ModMenus;
 
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -11,6 +13,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.fluid.FluidTintSources;
 
 /**
@@ -26,6 +29,12 @@ public class MetallurgiaClient {
 
     public MetallurgiaClient(IEventBus modEventBus, ModContainer container) {
         modEventBus.addListener(MetallurgiaClient::registerFluidModels);
+        modEventBus.addListener(MetallurgiaClient::registerScreens);
+    }
+
+    /** Links each menu type to the screen class that draws it. */
+    private static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenus.SHAPING_TABLE.get(), ShapingTableScreen::new);
     }
 
     /** Tells the renderer which textures and color to use for each molten fluid. */

@@ -1,8 +1,13 @@
 package com.metallurgia.registry;
 
+import java.util.Comparator;
+import java.util.List;
+
 import com.metallurgia.Metallurgia;
 import com.metallurgia.metal.Metal;
+import com.metallurgia.mold.MoldShape;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -35,6 +40,18 @@ public final class ModCreativeTabs {
                         output.accept(ModFluids.MOLTEN.get(metal).bucket);
                     }
                 }
+                // Molds: the table, the refractory clay, then every shape in each of the 4 mold states.
+                output.accept(ModItems.SHAPING_TABLE);
+                output.accept(ModItems.REFRACTORY_CLAY_BALL);
+                parameters.holders().lookup(ModRegistries.MOLD_SHAPE).ifPresent(shapes -> {
+                    var sorted = shapes.listElements()
+                            .sorted(Comparator.comparingInt((Holder.Reference<MoldShape> h) -> h.value().order())
+                                    .thenComparing(h -> h.key().identifier()))
+                            .toList();
+                    for (var mold : List.of(ModItems.UNFIRED_MOLD, ModItems.CERAMIC_MOLD, ModItems.UNFIRED_REFRACTORY_MOLD, ModItems.REFRACTORY_MOLD)) {
+                        sorted.forEach(shape -> output.accept(mold.get().withShape(shape.key())));
+                    }
+                });
             })
             .build());
 

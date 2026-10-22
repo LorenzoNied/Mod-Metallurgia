@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:clay_ball",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "CC",
+    "PP"
+  ],
+  "result": {
+    "id": "metallurgia:shaping_table"
+  }
+}

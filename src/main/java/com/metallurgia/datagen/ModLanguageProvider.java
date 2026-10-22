@@ -9,7 +9,9 @@ import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
 
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.LanguageProvider;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
  * Generates assets/metallurgia/lang/en_us.json and pt_br.json.
@@ -72,5 +74,40 @@ public class ModLanguageProvider extends LanguageProvider {
             }
             addBlock(molten.block, fluidName);
         }
+
+        moldTranslations();
+    }
+
+    // ---- molds (phase 3) ----
+
+    private void moldTranslations() {
+        // "<item key>" is the name without a shape; "<item key>.shaped" has %s for the shape name.
+        if (portuguese) {
+            addBlock(ModBlocks.SHAPING_TABLE, "Mesa de Modelagem");
+            add("container.metallurgia.shaping_table", "Mesa de Modelagem");
+            add("gui.metallurgia.shaping_table.cost", "Custo: %s argila");
+            addItem(ModItems.REFRACTORY_CLAY_BALL, "Argila Refratária");
+            mold(ModItems.UNFIRED_MOLD, "Molde Cru", "Molde Cru de %s");
+            mold(ModItems.CERAMIC_MOLD, "Molde de Cerâmica", "Molde de Cerâmica de %s");
+            mold(ModItems.UNFIRED_REFRACTORY_MOLD, "Molde Refratário Cru", "Molde Refratário Cru de %s");
+            mold(ModItems.REFRACTORY_MOLD, "Molde Refratário", "Molde Refratário de %s");
+        } else {
+            addBlock(ModBlocks.SHAPING_TABLE, "Shaping Table");
+            add("container.metallurgia.shaping_table", "Shaping Table");
+            add("gui.metallurgia.shaping_table.cost", "Cost: %s clay");
+            addItem(ModItems.REFRACTORY_CLAY_BALL, "Refractory Clay");
+            mold(ModItems.UNFIRED_MOLD, "Unfired Mold", "Unfired %s Mold");
+            mold(ModItems.CERAMIC_MOLD, "Ceramic Mold", "Ceramic %s Mold");
+            mold(ModItems.UNFIRED_REFRACTORY_MOLD, "Unfired Refractory Mold", "Unfired Refractory %s Mold");
+            mold(ModItems.REFRACTORY_MOLD, "Refractory Mold", "Refractory %s Mold");
+        }
+        for (ModMoldShapes.Entry shape : ModMoldShapes.SHAPES) {
+            add("mold_shape.metallurgia." + shape.id(), portuguese ? shape.portuguese() : shape.english());
+        }
+    }
+
+    private void mold(DeferredItem<? extends Item> item, String plain, String shaped) {
+        addItem(item, plain);
+        add(item.get().getDescriptionId() + ".shaped", shaped);
     }
 }

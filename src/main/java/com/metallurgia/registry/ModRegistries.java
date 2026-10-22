@@ -3,6 +3,7 @@ package com.metallurgia.registry;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MetalProperties;
+import com.metallurgia.mold.MoldShape;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
@@ -12,18 +13,25 @@ import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
 /**
  * Registries whose contents come from JSON files (datapack registries) instead of Java code.
+ * They are loaded on the server when a world starts and sent to every client that joins.
  *
- * "metallurgia:metal" holds one {@link MetalProperties} per metal, read from
- * data/metallurgia/metallurgia/metal/&lt;metal&gt;.json. It is loaded on the server
- * when a world starts and sent to every client that joins (so screens in later
- * phases can show melting points).
+ * - "metallurgia:metal": one {@link MetalProperties} per metal,
+ *   from data/metallurgia/metallurgia/metal/&lt;metal&gt;.json;
+ * - "metallurgia:mold_shape": one {@link MoldShape} per mold shape,
+ *   from data/&lt;namespace&gt;/metallurgia/mold_shape/&lt;shape&gt;.json.
  */
 public final class ModRegistries {
     public static final ResourceKey<Registry<MetalProperties>> METAL =
             ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "metal"));
+    public static final ResourceKey<Registry<MoldShape>> MOLD_SHAPE =
+            ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "mold_shape"));
 
     public static ResourceKey<MetalProperties> key(Metal metal) {
         return ResourceKey.create(METAL, Identifier.fromNamespaceAndPath(Metallurgia.MODID, metal.id()));
+    }
+
+    public static ResourceKey<MoldShape> shapeKey(String shape) {
+        return ResourceKey.create(MOLD_SHAPE, Identifier.fromNamespaceAndPath(Metallurgia.MODID, shape));
     }
 
     public static void register(IEventBus modEventBus) {
@@ -33,6 +41,7 @@ public final class ModRegistries {
     private static void onNewDatapackRegistries(NewDatapackRegistryEvent event) {
         // Second codec = network codec: the data is synced to clients.
         event.worldRegistry(METAL, MetalProperties.CODEC, MetalProperties.CODEC);
+        event.worldRegistry(MOLD_SHAPE, MoldShape.CODEC, MoldShape.CODEC);
     }
 
     private ModRegistries() {}

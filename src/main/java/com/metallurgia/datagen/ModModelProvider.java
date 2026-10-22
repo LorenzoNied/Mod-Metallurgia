@@ -1,11 +1,19 @@
 package com.metallurgia.datagen;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import com.metallurgia.Metallurgia;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.metal.Metal;
+import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
+import com.metallurgia.registry.ModRegistries;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -13,9 +21,14 @@ import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.renderer.item.SelectItemModel;
+import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 
 /**
  * Generates the JSON files that tell the client how to draw each block and item:
@@ -59,6 +72,42 @@ public class ModModelProvider extends ModelProvider {
             itemModels.itemModelOutput.accept(molten.bucket.get(), ItemModelUtils.tintedModel(MOLTEN_BUCKET,
                     ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(molten.metal.color())));
         }
+
+        moldModels(blockModels, itemModels);
+    }
+
+    // ---- molds (phase 3) ----
+
+    private void moldModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        blockModels.createTrivialBlock(ModBlocks.SHAPING_TABLE.get(), TexturedModel.CUBE_BOTTOM_TOP);
+        itemModels.generateFlatItem(ModItems.REFRACTORY_CLAY_BALL.get(), ModelTemplates.FLAT_ITEM);
+
+        // One grayscale picture per shape (item/mold/<shape>.png), shared by the 4 mold items.
+        // Each mold item tints it with its material color and picks the picture from the
+        // "metallurgia:mold_shape" component. Unknown shapes (from datapacks) use item/mold/generic.
+        Identifier generic = ModelTemplates.FLAT_ITEM.create(id("item/mold/generic"),
+                TextureMapping.layer0(new Material(id("item/mold/generic"))), itemModels.modelOutput);
+        Map<String, Identifier> shapeModels = new LinkedHashMap<>();
+        for (ModMoldShapes.Entry shape : ModMoldShapes.SHAPES) {
+            Identifier model = id("item/mold/" + shape.id());
+            ModelTemplates.FLAT_ITEM.create(model, TextureMapping.layer0(new Material(model)), itemModels.modelOutput);
+            shapeModels.put(shape.id(), model);
+        }
+
+        moldItem(itemModels, ModItems.UNFIRED_MOLD.get(), 0xA4A8B8, generic, shapeModels);            // gray-blue raw clay
+        moldItem(itemModels, ModItems.CERAMIC_MOLD.get(), 0xC2703F, generic, shapeModels);            // fired terracotta
+        moldItem(itemModels, ModItems.UNFIRED_REFRACTORY_MOLD.get(), 0xD9D4C7, generic, shapeModels); // pale raw refractory
+        moldItem(itemModels, ModItems.REFRACTORY_MOLD.get(), 0xE7D8B5, generic, shapeModels);         // fired refractory
+    }
+
+    private static void moldItem(ItemModelGenerators itemModels, Item item, int color, Identifier generic, Map<String, Identifier> shapeModels) {
+        List<SelectItemModel.SwitchCase<ResourceKey<MoldShape>>> cases = new ArrayList<>();
+        shapeModels.forEach((shape, model) -> cases.add(ItemModelUtils.when(ModRegistries.shapeKey(shape),
+                ItemModelUtils.tintedModel(model, ItemModelUtils.constantTint(color)))));
+        itemModels.itemModelOutput.accept(item, ItemModelUtils.select(
+                new ComponentContents<>(ModDataComponents.MOLD_SHAPE.get()),
+                ItemModelUtils.tintedModel(generic, ItemModelUtils.constantTint(color)),
+                cases));
     }
 
     private static Identifier id(String path) {

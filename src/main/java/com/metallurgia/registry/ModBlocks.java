@@ -6,10 +6,12 @@ import java.util.Map;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
+import com.metallurgia.mold.ShapingTableBlock;
 
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -22,6 +24,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *
  * For each of the 12 new metals this creates: the ore blocks (one per rock in
  * {@link Metal#oreBases()}), the raw ore block and the metal storage block.
+ * Also the shaping table (phase 3). Molten metal blocks are registered in {@link ModFluids}.
  */
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Metallurgia.MODID);
@@ -49,6 +52,11 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops().strength(5.0F, 6.0F)));
         }
     }
+
+    // Wooden table, like a crafting table (axe, burns).
+    public static final DeferredBlock<ShapingTableBlock> SHAPING_TABLE = BLOCKS.registerBlock("shaping_table", ShapingTableBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
+                    .strength(2.5F).sound(SoundType.WOOD).ignitedByLava());
 
     private ModBlocks() {}
 }

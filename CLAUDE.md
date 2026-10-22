@@ -238,7 +238,7 @@ Cada fase termina com o jogo compilando, abrindo e com algo testável.
 | 0 | Ambiente: projeto pelo MDK oficial 26.3 + ModDevGradle, mod id, Git, traduções pt_br/en_us | Jogo abre com o mod listado | ✅ |
 | 1 | Metais e minérios: 12 metais novos, texturas provisórias, tags, loot tables, geração | Achar e minerar cada minério com a ferramenta certa | ✅ |
 | 2 | Fluidos: metal derretido de cada metal e liga, balde, textura animada | Colocar e pegar com balde | ✅ |
-| 3 | Moldes: mesa de modelagem, moldes crus e queima | Fazer e queimar molde de lingote | |
+| 3 | Moldes: mesa de modelagem, moldes crus e queima | Fazer e queimar molde de lingote | ✅ |
 | 4 | Forno nível 1 (3x3): estrutura, validação, controlador com tela, boca de fogo, combustível, temperatura, derretimento | Derreter cobre | |
 | 5 | Torneira e fundição: despejo, peça quente, tenaz | Lingote de cobre do zero | |
 | 6 | Fole: manual e depois mecânico | Temperatura passa do limite do combustível | |
@@ -256,8 +256,8 @@ Trazer comigo antes da fase indicada.
 
 - [x] Lista final de metais, nomes dos inventados e onde cada um aparece (fase 1) — aprovada como na tabela; en_us: Brasanium, Umbralium, Astralium
 - [ ] Minério bruto rende mais que 1 lingote em fornos de nível alto? (fase 4)
-- [ ] Mesa de modelagem: desenhar numa grade ou escolher de uma lista? (fase 3)
-- [ ] Molde de cerâmica quebra depois de quantos usos? Molde refratário entra? (fase 3)
+- [x] Mesa de modelagem: desenhar numa grade ou escolher de uma lista? (fase 3) — lista com ícones
+- [x] Molde de cerâmica quebra depois de quantos usos? Molde refratário entra? (fase 3) — 10 usos; refratário entra (20 usos)
 - [ ] Chaminé no topo do forno? Forno racha se passar do limite? (fase 4)
 - [ ] Pegar peça quente sem tenaz causa dano? (fase 5)
 - [ ] Proporção fora da faixa: não forma liga, ou forma "liga impura"? (fase 7)
@@ -293,9 +293,20 @@ Trazer comigo antes da fase indicada.
 - Nomes: "Estanho Fundido" / "Molten Tin"; feminino para Prata, Platina e Aurorita ("Fundida").
 - Textura: uma textura animada cinza (still + flow) pintada com a cor do metal (`RegisterFluidModelsEvent` + `FluidTintSources.constant`). Balde: modelo de 2 camadas (balde vanilla + máscara branca tingida).
 
+### Fase 3 (21/10/2026)
+- Mesa de modelagem com lista de formas (tela igual à do cortador de pedras). Argila comum gera molde cru; argila refratária gera molde refratário cru.
+- 4 itens de molde (`unfired_mold`, `ceramic_mold`, `unfired_refractory_mold`, `refractory_mold`); a forma fica no Data Component `metallurgia:mold_shape`. Formas no registro de datapack `metallurgia:mold_shape` (23 formas, campos `clay_cost` e `order`). Nome traduzido: `mold_shape.<ns>.<forma>`.
+- Custo de argila: pequenas 1; lingote/placa/cabeças de ferramenta/armas leves 2; espadas, hastes e maça flangeada 3; montante, martelo de guerra, machado de guerra 4.
+- Usos: cerâmica 10, refratário 20 (config STARTUP `config/metallurgia-startup.toml`).
+- Argila refratária: 4 argila + 4 areia + 1 quartzo = 4. Mesa: CC/PP (argila sobre tábuas).
+- Queima: fornalha 10 s e fogueira 30 s, receitas próprias `metallurgia:mold_firing` / `mold_firing_campfire` que copiam a forma. Não são subclasse de SmeltingRecipe: buscar via `RecipeType<AbstractCookingRecipe>`.
+- Molde como bloco embaixo da torneira e a regra "acima de 2.000 °C exige refratário" ficam para a fase 5.
+
 ## Estrutura do código
 - `metal/` — `Metal` (enum dos 22 metais: ORE, VANILLA, ALLOY), `OreBase` (rocha do minério), `MiningTier`, `MetalProperties` (record + Codec do JSON).
-- `registry/` — `ModBlocks`, `ModItems`, `ModFluids`, `ModCreativeTabs`, `ModRegistries` (registros de datapack).
+- `registry/` — `ModBlocks`, `ModItems`, `ModFluids`, `ModDataComponents`, `ModMenus`, `ModRecipes`, `ModCreativeTabs`, `ModRegistries` (registros de datapack).
+- `mold/` — `MoldShape`, `MoldItem`, `MoldFiringRecipe`, `ShapingTableBlock`, `ShapingTableMenu`. Tela em `client/ShapingTableScreen`.
+- `config/` — `StartupConfig` (usos dos moldes).
 - `fluid/` — `MoltenMetal` (agrupa tipo, fluidos, bloco e balde de um metal) e `MoltenMetalFluid` (comportamento de lava).
 - `datagen/` — gera os JSONs em `src/generated/resources` (`runData`). Valores padrão de balanceamento ficam aqui (`ModMetalProperties`, `ModOreGeneration`).
 - `gametest/` — `ModGameTests` (funções em `Registries.TEST_FUNCTION` + instâncias via `RegisterGameTestsEvent`).

@@ -1,0 +1,20 @@
+package com.metallurgia.registry;
+
+import com.metallurgia.Metallurgia;
+import com.metallurgia.mold.ShapingTableMenu;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** Menu types: the link between a server-side menu and the client screen that draws it. */
+public final class ModMenus {
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, Metallurgia.MODID);
+
+    public static final DeferredHolder<MenuType<?>, MenuType<ShapingTableMenu>> SHAPING_TABLE =
+            MENUS.register("shaping_table", () -> new MenuType<>(ShapingTableMenu::new, FeatureFlags.VANILLA_SET));
+
+    private ModMenus() {}
+}

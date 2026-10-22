@@ -136,6 +136,7 @@ public class GenerateTextures {
             System.out.println("Generated textures for " + id);
         }
 
+        generateMolds(blockDir, itemDir);
         generateMoltenMetal(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         System.out.println("Generated molten metal textures");
@@ -217,6 +218,136 @@ public class GenerateTextures {
                     default -> 0; // transparent
                 };
                 img.setRGB(x, y, argb);
+            }
+        }
+        return img;
+    }
+
+    // ---- molds (phase 3) ----
+
+    // Cavity drawings on a 12x12 grid ('#' = hollow where the metal goes).
+    // Blades are drawn by blade() instead, along the diagonal like Minecraft swords.
+    static final java.util.Map<String, String[]> CAVITIES = new java.util.LinkedHashMap<>();
+    static {
+        CAVITIES.put("ingot", grid(4, "...######...", "..########..", "..########..", "..########..", "...######..."));
+        CAVITIES.put("nugget", grid(4, ".....##.....", "....####....", "....####....", ".....##....."));
+        CAVITIES.put("plate", grid(1, ".##########.", ".##########.", ".##########.", ".##########.", ".##########.",
+                ".##########.", ".##########.", ".##########.", ".##########.", ".##########."));
+        CAVITIES.put("handle", grid(1, ".....##.....", ".....##.....", ".....##.....", ".....##.....", ".....##.....",
+                ".....##.....", ".....##.....", ".....##.....", "....####....", "....####...."));
+        CAVITIES.put("guard", grid(4, ".....##.....", ".##########.", ".##########.", ".....##....."));
+        CAVITIES.put("pickaxe_head", grid(2, "...######...", ".##########.", "##...##...##", "#....##....#", ".....##....."));
+        CAVITIES.put("axe_head", grid(2, "....####....", "...######...", "..#######...", "..########..", "..########..",
+                "..#######...", "...######...", "....####...."));
+        CAVITIES.put("shovel_head", grid(2, "...######...", "..########..", "..########..", "..########..", "..########..",
+                "..########..", "...######...", "....####....", ".....##....."));
+        CAVITIES.put("hoe_head", grid(3, "..########..", "..########..", "........##..", "........##.."));
+        CAVITIES.put("hammer_head", grid(4, ".##########.", ".##########.", ".##########.", ".##########."));
+        CAVITIES.put("spear_head", grid(1, "........###.", ".......####.", "......####..", ".....####...", "....###.....",
+                "...##.......", "..##........", ".##........."));
+        CAVITIES.put("halberd_head", grid(1, "......##....", "......##....", "..######....", ".#######....", ".#######....",
+                "..######....", "......##....", "......##....", "......##...."));
+        CAVITIES.put("flanged_mace_head", grid(2, ".#...##...#.", "..#.####.#..", "...######...", "..########..", "..########..",
+                "...######...", "..#.####.#..", ".#...##...#."));
+        CAVITIES.put("warhammer_head", grid(3, ".......##...", "#########...", "##########..", "#########...", ".......##..."));
+        CAVITIES.put("war_axe_head", grid(1, "...##..##...", "..###..###..", ".####..####.", "#####..#####", "#####..#####",
+                ".####..####.", "..###..###..", "...##..##..."));
+        // name -> {length, width, curve}
+        CAVITIES.put("longsword_blade", blade(10, 2, 0));
+        CAVITIES.put("katana_blade", blade(10, 2, 1));
+        CAVITIES.put("rapier_blade", blade(11, 1, 0));
+        CAVITIES.put("greatsword_blade", blade(11, 3, 0));
+        CAVITIES.put("dagger_blade", blade(6, 2, 0));
+        CAVITIES.put("stiletto_blade", blade(6, 1, 0));
+        CAVITIES.put("throwing_knife_blade", blade(4, 2, 0));
+        CAVITIES.put("glaive_blade", blade(8, 3, 1));
+    }
+
+    /** Builds a 12-row grid with the given rows starting at row 'top'. */
+    static String[] grid(int top, String... rows) {
+        String[] g = new String[12];
+        java.util.Arrays.fill(g, "............");
+        System.arraycopy(rows, 0, g, top, rows.length);
+        return g;
+    }
+
+    /** A blade from the bottom-left corner towards the top-right; curve bends the tip sideways. */
+    static String[] blade(int length, int width, int curve) {
+        char[][] g = new char[12][12];
+        for (char[] row : g) java.util.Arrays.fill(row, '.');
+        for (int i = 0; i < length; i++) {
+            int x = 1 + i;
+            int y = 10 - i + (curve > 0 && i > length / 2 ? (i - length / 2) / 2 : 0);
+            for (int w = 0; w < width && i < length - 1; w++) {
+                set(g, x + w, y);
+                set(g, x, y + w);
+            }
+            set(g, x, y); // the tip stays one pixel wide
+        }
+        String[] out = new String[12];
+        for (int y = 0; y < 12; y++) out[y] = new String(g[y]);
+        return out;
+    }
+
+    static void set(char[][] g, int x, int y) {
+        if (x >= 0 && x < 12 && y >= 0 && y < 12) g[y][x] = '#';
+    }
+
+    static void generateMolds(File blockDir, File itemDir) throws IOException {
+        File moldDir = new File(itemDir, "mold");
+        moldDir.mkdirs();
+        save(moldTexture(grid(0)), new File(moldDir, "generic.png"));
+        for (var e : CAVITIES.entrySet()) {
+            save(moldTexture(e.getValue()), new File(moldDir, e.getKey() + ".png"));
+        }
+
+        Random random = new Random(42);
+        save(sprite(NUGGET, 0xD9D4C7), new File(itemDir, "refractory_clay_ball.png"));
+        save(shapingTable("top", random), new File(blockDir, "shaping_table_top.png"));
+        save(shapingTable("side", random), new File(blockDir, "shaping_table_side.png"));
+        save(shapingTable("bottom", random), new File(blockDir, "shaping_table_bottom.png"));
+        System.out.println("Generated mold textures");
+    }
+
+    /** Grayscale clay slab with the cavity sunk into it; the game tints it per mold material. */
+    static BufferedImage moldTexture(String[] cavity) {
+        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 1; y < 15; y++) {
+            for (int x = 1; x < 15; x++) {
+                int gray;
+                if (x == 1 || y == 1) gray = 0xF0;           // lit top/left edge
+                else if (x == 14 || y == 14) gray = 0x8C;    // shadowed bottom/right edge
+                else gray = 0xD6;
+                int cx = x - 2, cy = y - 2;
+                if (cx >= 0 && cx < 12 && cy >= 0 && cy < 12 && cavity[cy].charAt(cx) == '#') {
+                    // Inside the cavity: dark, a bit darker where the wall above casts a shadow.
+                    boolean wallAbove = cy == 0 || cavity[cy - 1].charAt(cx) != '#';
+                    gray = wallAbove ? 0x5A : 0x74;
+                }
+                img.setRGB(x, y, opaque((gray << 16) | (gray << 8) | gray));
+            }
+        }
+        return img;
+    }
+
+    static BufferedImage shapingTable(String face, Random random) {
+        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                // Planks: brown with darker lines between boards.
+                int color = shade(0x9C7A4B, (random.nextFloat() - 0.5F) * 0.12F + (y % 4 == 3 ? -0.25F : 0));
+                if (face.equals("top") && x >= 2 && x < 14 && y >= 2 && y < 14) {
+                    color = shade(0xA4A8B8, (random.nextFloat() - 0.5F) * 0.1F); // clay slab on top
+                    if (x == 2 || y == 2) color = shade(0xA4A8B8, 0.2F);
+                    if (x == 13 || y == 13) color = shade(0xA4A8B8, -0.25F);
+                }
+                if (face.equals("side") && y < 3) {
+                    color = shade(0xA4A8B8, y == 0 ? 0.15F : -0.1F); // clay visible at the top edge
+                }
+                if (face.equals("side") && (x == 0 || x == 15)) {
+                    color = shade(0x6B5232, 0); // dark corner posts
+                }
+                img.setRGB(x, y, opaque(color));
             }
         }
         return img;

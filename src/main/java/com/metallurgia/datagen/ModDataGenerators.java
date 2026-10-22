@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * Entry point of data generation for "registry" data: loot tables, recipes,
- * world generation and metal properties. Runs only with ./gradlew runData.
+ * world generation, metal properties and mold shapes. Runs only with ./gradlew runData.
  * Output goes to src/generated/resources/ (never edit those files by hand).
  */
 @EventBusSubscriber(modid = Metallurgia.MODID)
@@ -21,6 +21,7 @@ public final class ModDataGenerators {
     @SubscribeEvent
     static void gatherRegistries(GatherDataRegistryEntriesEvent event) {
         event.add(ModRegistries.METAL, ModMetalProperties::bootstrap)
+                .add(ModRegistries.MOLD_SHAPE, ModMoldShapes::bootstrap)
                 .add(Registries.FEATURE, ModOreGeneration::features)
                 .add(Registries.PLACED_FEATURE, ModOreGeneration::placedFeatures)
                 .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModOreGeneration::biomeModifiers)

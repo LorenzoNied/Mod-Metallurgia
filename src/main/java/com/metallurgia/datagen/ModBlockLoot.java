@@ -30,6 +30,7 @@ public class ModBlockLoot extends BlockLootSubProvider {
             dropSelf(ModBlocks.RAW_BLOCKS.get(metal).get());
             dropSelf(ModBlocks.STORAGE_BLOCKS.get(metal).get());
         }
+        dropSelf(ModBlocks.SHAPING_TABLE.get());
     }
 
     // Only check our own blocks; by default it would expect a loot table for every block in the game.

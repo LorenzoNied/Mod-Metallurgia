@@ -1,12 +1,15 @@
 package com.metallurgia.gametest;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MiningTier;
+import com.metallurgia.mold.MoldItem;
 import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRegistries;
@@ -19,9 +22,13 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
@@ -49,6 +56,10 @@ public final class ModGameTests {
             FUNCTIONS.register("ores_drop_raw", () -> ModGameTests::oresDropRaw);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MOLTEN_METALS_LINKED =
             FUNCTIONS.register("molten_metals_linked", () -> ModGameTests::moltenMetalsLinked);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MOLD_SHAPES_LOADED =
+            FUNCTIONS.register("mold_shapes_loaded", () -> ModGameTests::moldShapesLoaded);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MOLD_FIRING_KEEPS_SHAPE =
+            FUNCTIONS.register("mold_firing_keeps_shape", () -> ModGameTests::moldFiringKeepsShape);
 
     public static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
@@ -57,7 +68,8 @@ public final class ModGameTests {
 
     private static void registerTests(RegisterGameTestsEvent event) {
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"));
-        for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW, MOLTEN_METALS_LINKED)) {
+        for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW, MOLTEN_METALS_LINKED,
+                MOLD_SHAPES_LOADED, MOLD_FIRING_KEEPS_SHAPE)) {
             // "minecraft:empty" is a 1x1x1 empty structure; these tests do not need to build anything.
             event.registerTest(function.getId(), new FunctionGameTestInstance(function.key(),
                     new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 20, 0, true)));
@@ -116,6 +128,41 @@ public final class ModGameTests {
             helper.assertTrue(molten.block.get().defaultBlockState().getFluidState().getType() == molten.source.get(), "Wrong block fluid for " + metal.id());
             helper.assertTrue(molten.flowing.get().getFluidType() == molten.type.get(), "Flowing has wrong type for " + metal.id());
             helper.assertTrue(molten.source.get().getFluidType().getLightLevel() == 15, "Molten " + metal.id() + " should glow like lava");
+        }
+        helper.succeed();
+    }
+
+    /** The 23 default mold shapes are loaded from JSON, each with a clay cost. */
+    private static void moldShapesLoaded(GameTestHelper helper) {
+        var registry = helper.getLevel().registryAccess().lookupOrThrow(ModRegistries.MOLD_SHAPE);
+        for (String shape : List.of("ingot", "nugget", "plate", "pickaxe_head", "katana_blade", "greatsword_blade", "war_axe_head")) {
+            var entry = registry.get(ModRegistries.shapeKey(shape));
+            helper.assertTrue(entry.isPresent(), "Missing mold shape " + shape);
+            helper.assertTrue(entry.get().value().clayCost() >= 1, "Clay cost must be at least 1: " + shape);
+        }
+        helper.assertTrue(registry.size() >= 23, "Expected at least 23 mold shapes, found " + registry.size());
+        helper.succeed();
+    }
+
+    /** Furnace and campfire turn an unfired mold into a fired one of the SAME shape. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void moldFiringKeepsShape(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var shape = ModRegistries.shapeKey("katana_blade");
+        // Our recipes are not SmeltingRecipe subclasses, so look them up through the common parent type.
+        List<RecipeType<AbstractCookingRecipe>> types = List.of((RecipeType) RecipeType.SMELTING, (RecipeType) RecipeType.CAMPFIRE_COOKING);
+        Map<MoldItem, MoldItem> firing = Map.of(
+                ModItems.UNFIRED_MOLD.get(), ModItems.CERAMIC_MOLD.get(),
+                ModItems.UNFIRED_REFRACTORY_MOLD.get(), ModItems.REFRACTORY_MOLD.get());
+        for (var type : types) {
+            firing.forEach((unfired, fired) -> {
+                var input = new SingleRecipeInput(unfired.withShape(shape));
+                var recipe = level.recipeAccess().getRecipeFor(type, input, level);
+                helper.assertTrue(recipe.isPresent(), "No " + type + " recipe for " + unfired);
+                ItemStack result = recipe.get().value().assemble(input);
+                helper.assertTrue(result.is(fired), unfired + " fired into " + result);
+                helper.assertTrue(shape.equals(result.get(ModDataComponents.MOLD_SHAPE.get())), "Shape lost when firing " + unfired);
+            });
         }
         helper.succeed();
     }

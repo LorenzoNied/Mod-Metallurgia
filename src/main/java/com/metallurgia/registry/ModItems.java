@@ -4,8 +4,11 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.config.StartupConfig;
 import com.metallurgia.metal.Metal;
+import com.metallurgia.mold.MoldItem;
 
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -36,6 +39,24 @@ public final class ModItems {
             ITEMS.registerSimpleBlockItem(ModBlocks.STORAGE_BLOCKS.get(metal));
         }
     }
+
+    // ---- molds (phase 3) ----
+
+    public static final DeferredItem<Item> REFRACTORY_CLAY_BALL = ITEMS.registerSimpleItem("refractory_clay_ball");
+    public static final DeferredItem<BlockItem> SHAPING_TABLE = ITEMS.registerSimpleBlockItem(ModBlocks.SHAPING_TABLE);
+
+    // Unfired molds are fragile clay: they stack to 16 and can only be fired.
+    public static final DeferredItem<MoldItem> UNFIRED_MOLD =
+            ITEMS.registerItem("unfired_mold", MoldItem::new, p -> p.stacksTo(16));
+    public static final DeferredItem<MoldItem> UNFIRED_REFRACTORY_MOLD =
+            ITEMS.registerItem("unfired_refractory_mold", MoldItem::new, p -> p.stacksTo(16));
+
+    // Fired molds wear out: durability = number of castings (from config/metallurgia-startup.toml).
+    // The lambda runs when the item is created, after the startup config has been read.
+    public static final DeferredItem<MoldItem> CERAMIC_MOLD =
+            ITEMS.registerItem("ceramic_mold", MoldItem::new, p -> p.durability(StartupConfig.CERAMIC_MOLD_USES.get()));
+    public static final DeferredItem<MoldItem> REFRACTORY_MOLD =
+            ITEMS.registerItem("refractory_mold", MoldItem::new, p -> p.durability(StartupConfig.REFRACTORY_MOLD_USES.get()));
 
     private ModItems() {}
 }

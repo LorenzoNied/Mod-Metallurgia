@@ -38,5 +38,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 pickaxe.add(block.key());
             }
         }
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SHAPING_TABLE.key());
     }
 }

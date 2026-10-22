@@ -1,0 +1,9 @@
+{
+  "type": "metallurgia:mold_firing_campfire",
+  "cookingtime": 600,
+  "experience": 0.1,
+  "ingredient": "metallurgia:unfired_refractory_mold",
+  "result": {
+    "id": "metallurgia:refractory_mold"
+  }
+}
