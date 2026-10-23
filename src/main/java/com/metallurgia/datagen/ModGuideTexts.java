@@ -146,10 +146,8 @@ public final class ModGuideTexts {
                 : "Each strike cools the piece. Below 60% of the melting point it is too cold: put it on a Heating Slab on top of the furnace wall (up to 3 times).\nQuality by purity: Rustic up to 19%, Common 20%, Good 50%, Excellent 75%, Masterwork 95%.");
 
         add.accept(p + "anvil.4", pt
-                ? "Martelos: o básico é de cobre. Monte martelos forjados (cabeça de martelo + graveto) de qualquer metal: quanto melhor o metal, maior a zona, mais lento o marcador e, nos melhores, +1 ou +2 de pureza no perfeito.
-Sequência: golpes perfeitos seguidos somam +1% nos atributos do item final (até +15%). Obra-prima ganha +1 de dano, +2 de mineração e +1 de armadura."
-                : "Hammers: the basic one is copper. Assemble forged hammers (hammer head + stick) of any metal: the better the metal, the wider the zone, the slower the marker and, for the best ones, +1 or +2 purity on perfect strikes.
-Streak: perfect strikes in a row add +1% to the final item's stats (up to +15%). Masterwork gets +1 damage, +2 mining speed and +1 armor.");
+                ? "Martelos: o básico é de cobre. Monte martelos forjados (cabeça de martelo + graveto) de qualquer metal: quanto melhor o metal, maior a zona, mais lento o marcador e, nos melhores, +1 ou +2 de pureza no perfeito.\nSequência: golpes perfeitos seguidos somam +1% nos atributos do item final (até +15%). Obra-prima ganha +1 de dano, +2 de mineração e +1 de armadura."
+                : "Hammers: the basic one is copper. Assemble forged hammers (hammer head + stick) of any metal: the better the metal, the wider the zone, the slower the marker and, for the best ones, +1 or +2 purity on perfect strikes.\nStreak: perfect strikes in a row add +1% to the final item's stats (up to +15%). Masterwork gets +1 damage, +2 mining speed and +1 armor.");
 
         add.accept(p + "assembly.title", pt ? "Têmpera e Montagem" : "Quenching and Assembly");
         add.accept(p + "assembly.1", pt
