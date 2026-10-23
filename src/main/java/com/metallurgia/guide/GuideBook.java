@@ -2,48 +2,60 @@ package com.metallurgia.guide;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.metal.Metal;
+import com.metallurgia.registry.ModItems;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
- * The contents of the Smith's Manual: chapters made of blocks (text, a recipe, a diagram).
+ * The contents of the Smith's Manual: chapters made of blocks (heading, text, recipe, picture, diagram).
  * The words live in the language files ("guide.metallurgia.&lt;chapter&gt;.&lt;n&gt;"), so the
  * book follows the player's language. Recipes are referenced by id and drawn from the
  * server's real recipes, so they are always up to date.
- * New phases add chapters here (and their text in ModGuideTexts).
+ * New features add chapters here (and their text in ModGuideTexts).
  */
 public final class GuideBook {
-    public sealed interface Block permits Text, Recipe, Diagram, Image {}
+    public sealed interface Block permits Heading, Text, Recipe, Diagram, Image {}
+
+    /** A small title inside a chapter; translation key "guide.metallurgia.&lt;key&gt;". */
+    public record Heading(String key) implements Block {}
 
     /** A paragraph; translation key "guide.metallurgia.&lt;key&gt;". Line breaks with \n. */
     public record Text(String key) implements Block {}
 
-    /** A recipe drawn as a crafting grid / furnace. */
+    /** A recipe drawn as a crafting grid (3x3 or the 4x4 Metalworking Table) or a furnace. */
     public record Recipe(Identifier id) implements Block {}
 
-    /** A picture from assets/metallurgia/textures/gui/guide/&lt;name&gt;.png (made by tools/GenerateTextures.java), drawn 1:1 and centered. */
+    /** A picture from assets/metallurgia/textures/gui/guide/&lt;name&gt;.png (made by tools/GenerateTextures.java). */
     public record Image(String name, int width, int height) implements Block {}
 
     /** A drawing made by the screen (e.g. the furnace layers). */
     public record Diagram(String type) implements Block {}
 
-    public record Chapter(String id, List<Block> blocks) {
+    /** A chapter: its icon in the chapter list, and its blocks. */
+    public record Chapter(String id, Supplier<ItemStack> icon, List<Block> blocks) {
         public String titleKey() {
             return "guide.metallurgia." + id + ".title";
         }
     }
 
     public static final List<Chapter> CHAPTERS = List.of(
-            chapter("intro", text("intro.1"), text("intro.2"), text("intro.3"), recipe("metalworking_table")),
-            chapter("metals", text("metals.1"), text("metals.2"), text("metals.3")),
-            chapter("molten", text("molten.1"), text("molten.2")),
-            chapter("molds",
+            chapter("intro", () -> ModItems.GUIDE_BOOK.toStack(),
+                    text("intro.1"), text("intro.2"), text("intro.3"), recipe("metalworking_table")),
+            chapter("metals", () -> ModItems.RAW.get(Metal.TIN).toStack(), text("metals.1"), text("metals.2"), text("metals.3")),
+            chapter("melting_table", () -> ModItems.INGOTS.get(Metal.COBALT).toStack(), text("melting_table.1"), text("melting_table.2")),
+            chapter("molten", () -> new ItemStack(Items.LAVA_BUCKET), text("molten.1"), text("molten.2")),
+            chapter("molds", () -> ModItems.SHAPING_TABLE.toStack(),
                     text("molds.1"), recipe("shaping_table"),
                     text("molds.2"), recipe("refractory_clay_ball"),
                     text("molds.3"), recipe("ceramic_mold_from_firing")),
-            chapter("furnace",
+            chapter("furnace", () -> ModItems.FURNACE_CONTROLLER.toStack(),
                     image("furnace_built", 74, 61), text("furnace.0"),
                     text("furnace.1"), new Diagram("brick_chain"),
                     text("furnace.1a"), recipe("furnace_clay"),
@@ -53,31 +65,45 @@ public final class GuideBook {
                     text("furnace.2"), image("furnace_layers", 74, 73), new Diagram("furnace"),
                     text("furnace.3"), recipe("coke_from_smelting_coal"), recipe("brasanium_dust"),
                     text("furnace.4"), text("furnace.5")),
-            chapter("casting",
+            chapter("furnaces", () -> ModItems.ASTRAL_BRICKS.toStack(),
+                    text("furnaces.intro"),
+                    heading("furnaces.l1"), image("furnace_level_1", 74, 61), text("furnaces.l1.text"), recipe("furnace_bricks"),
+                    heading("furnaces.l2"), image("furnace_level_2", 74, 61), text("furnaces.l2.text"), vanillaRecipe("bricks"),
+                    heading("furnaces.l3"), image("furnace_level_3", 74, 61), text("furnaces.l3.text"),
+                    recipe("refractory_brick_from_smelting_refractory_clay_ball"), recipe("refractory_bricks"),
+                    heading("furnaces.l4"), image("furnace_level_4", 74, 61), text("furnaces.l4.text"), recipe("nether_basalt_bricks"),
+                    heading("furnaces.l5"), image("furnace_level_5", 74, 61), text("furnaces.l5.text"), recipe("astral_brick"), recipe("astral_bricks")),
+            chapter("casting", () -> ModItems.FAUCET.toStack(),
                     text("casting.1"), recipe("faucet"),
                     text("casting.2"),
                     text("casting.3"), recipe("tongs"),
                     text("casting.4")),
-            chapter("bellows",
-                    text("bellows.1"), recipe("bellows"),
-                    recipe("blower"),
-                    text("bellows.2"), recipe("mechanical_bellows")),
-            chapter("alloys",
+            chapter("bellows", () -> ModItems.BLOWER.toStack(),
+                    text("bellows.1"), recipe("blower"),
+                    text("bellows.2"), recipe("bellows"), recipe("mechanical_bellows")),
+            chapter("alloys", () -> ModItems.INGOTS.get(Metal.BRONZE).toStack(),
                     text("alloys.1"), recipe("coal_dust_from_coal"),
                     text("alloys.2"), text("alloys.3")),
-            chapter("levels",
+            chapter("levels", () -> ModItems.REFRACTORY_BRICKS.toStack(),
                     text("levels.1"), image("furnace_5x5", 82, 65),
-                    text("levels.2"), recipe("refractory_bricks"), recipe("nether_basalt_bricks"), recipe("astral_bricks"),
-                    text("levels.3")),
-            chapter("anvil",
+                    text("levels.2"), text("levels.3")),
+            chapter("anvil", () -> ModItems.FORGING_ANVIL.toStack(),
                     text("anvil.1"), recipe("forging_anvil"), recipe("smith_hammer"),
                     text("anvil.2"), text("anvil.3"), recipe("heating_slab"), text("anvil.4")),
-            chapter("assembly",
+            chapter("assembly", () -> ModItems.SMITHING_BENCH.toStack(),
                     text("assembly.1"), text("assembly.2"), recipe("smithing_bench"),
                     text("assembly.3")),
-            chapter("weapons", text("weapons.1"), text("weapons.2"), text("weapons.3")),
-            chapter("armor", text("armor.1"), text("armor.2")),
-            chapter("recycling", text("recycling.1"))
+            chapter("weapons", () -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack(), text("weapons.1"), text("weapons.2"), text("weapons.3")),
+            chapter("armor", () -> ModItems.FORGED.get(ForgedKind.CHESTPLATE).toStack(), text("armor.1"), text("armor.2")),
+            chapter("recycling", () -> new ItemStack(Items.IRON_PICKAXE), text("recycling.1")),
+            chapter("all_recipes", () -> ModItems.METALWORKING_TABLE.toStack(),
+                    text("all_recipes.1"),
+                    recipe("metalworking_table"), recipe("shaping_table"), recipe("refractory_clay_ball"), recipe("furnace_clay"),
+                    recipe("furnace_bricks"), recipe("furnace_controller"), recipe("firebox"), recipe("refractory_bricks"),
+                    recipe("nether_basalt_bricks"), recipe("astral_brick"), recipe("astral_bricks"), recipe("bellows"),
+                    recipe("mechanical_bellows"), recipe("blower"), recipe("heating_slab"), recipe("faucet"), recipe("tongs"),
+                    recipe("smith_hammer"), recipe("forging_anvil"), recipe("smithing_bench"), recipe("coal_dust_from_coal"),
+                    recipe("coal_dust_from_charcoal"), recipe("brasanium_dust"))
     );
 
     /** Every recipe id the book shows (the server sends these when the book opens). */
@@ -85,14 +111,18 @@ public final class GuideBook {
         List<Identifier> ids = new ArrayList<>();
         for (Chapter chapter : CHAPTERS) {
             for (Block block : chapter.blocks()) {
-                if (block instanceof Recipe recipe) ids.add(recipe.id());
+                if (block instanceof Recipe recipe && !ids.contains(recipe.id())) ids.add(recipe.id());
             }
         }
         return ids;
     }
 
-    private static Chapter chapter(String id, Block... blocks) {
-        return new Chapter(id, List.of(blocks));
+    private static Chapter chapter(String id, Supplier<ItemStack> icon, Block... blocks) {
+        return new Chapter(id, icon, List.of(blocks));
+    }
+
+    private static Heading heading(String key) {
+        return new Heading(key);
     }
 
     private static Text text(String key) {
@@ -105,6 +135,10 @@ public final class GuideBook {
 
     private static Recipe recipe(String path) {
         return new Recipe(Identifier.fromNamespaceAndPath(Metallurgia.MODID, path));
+    }
+
+    private static Recipe vanillaRecipe(String path) {
+        return new Recipe(Identifier.withDefaultNamespace(path));
     }
 
     private GuideBook() {}

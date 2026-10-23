@@ -127,14 +127,13 @@ public class GenerateTextures {
             String rocks = (String) m[2];
             Random random = new Random(id.hashCode()); // same input -> same image every run
 
-            for (char rock : rocks.toCharArray()) {
-                String prefix = switch (rock) {
-                    case 'D' -> "deepslate_";
-                    case 'N' -> "nether_";
-                    case 'E' -> "end_";
-                    default -> "";
-                };
-                save(ore(rock, color, random), new File(blockDir, prefix + id + "_ore.png"));
+            // Ores: only the ore is drawn (transparent elsewhere); the game puts it over the real
+            // vanilla stone / deepslate / netherrack / end stone (models/block/ore_template.json).
+            File overlays = new File(blockDir, "ore_overlay");
+            overlays.mkdirs();
+            if (!rocks.isEmpty()) {
+                save(oreOverlay(color, new Random(id.hashCode() + 1L), false), new File(overlays, id + ".png"));
+                save(oreOverlay(color, new Random(id.hashCode() + 2L), true), new File(overlays, "deepslate_" + id + ".png"));
             }
             save(storageBlock(color, random), new File(blockDir, id + "_block.png"));
             boolean hasOre = !rocks.isEmpty();
@@ -209,6 +208,47 @@ public class GenerateTextures {
                 boolean darkEdge = y == 15 || !vein[y + 1][x] || x == 15 || !vein[y][x + 1];
                 float s = litEdge ? 0.3F : darkEdge ? -0.28F : (random.nextFloat() - 0.5F) * 0.1F;
                 img.setRGB(x, y, opaque(hueShade(color, s)));
+            }
+        }
+        return img;
+    }
+
+    /**
+     * Vanilla-style ore overlay: 6 or 7 small nuggets spread over the face (one per cell of a
+     * jittered 3x3 grid), each lit on its top-left and shaded on its bottom-right, with a dark
+     * rim under and to the right of it so it looks set into the rock. Transparent elsewhere.
+     */
+    static BufferedImage oreOverlay(int color, Random random, boolean deepslate) {
+        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        boolean[][] ore = new boolean[16][16];
+        int[][][] shapes = {
+                {{0, 0}, {1, 0}, {0, 1}, {1, 1}},
+                {{0, 0}, {1, 0}, {2, 0}, {0, 1}, {1, 1}},
+                {{0, 0}, {1, 0}, {1, 1}},
+                {{1, 0}, {0, 1}, {1, 1}, {2, 1}, {1, 2}},
+                {{0, 0}, {0, 1}, {1, 1}, {1, 2}},
+                {{0, 0}, {1, 0}, {0, 1}, {1, 1}, {2, 1}, {1, 2}},
+        };
+        int skip = random.nextInt(9); // one empty cell keeps it from looking like a grid
+        for (int cell = 0; cell < 9; cell++) {
+            if (cell == skip && random.nextBoolean()) continue;
+            int cx = (cell % 3) * 5 + 1 + random.nextInt(2), cy = (cell / 3) * 5 + 1 + random.nextInt(2);
+            for (int[] p : shapes[random.nextInt(shapes.length)]) {
+                int x = cx + p[0], y = cy + p[1];
+                if (x < 15 && y < 15) ore[y][x] = true;
+            }
+        }
+        int rim = mix(deepslate ? 0x1A1A1E : 0x3A3A3C, hueShade(color, -0.6F), 0.25F);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                if (ore[y][x]) {
+                    boolean lit = y == 0 || !ore[y - 1][x] || x == 0 || !ore[y][x - 1];
+                    boolean dark = y == 15 || !ore[y + 1][x] || x == 15 || !ore[y][x + 1];
+                    float s = lit && !dark ? 0.32F : dark && !lit ? -0.28F : lit ? 0.12F : 0F;
+                    img.setRGB(x, y, opaque(hueShade(color, s + (random.nextFloat() - 0.5F) * 0.06F)));
+                } else if ((y > 0 && ore[y - 1][x]) || (x > 0 && ore[y][x - 1])) {
+                    img.setRGB(x, y, opaque(rim)); // shadow under / right of the ore
+                }
             }
         }
         return img;
@@ -1175,6 +1215,17 @@ public class GenerateTextures {
         furnace(big, 5, 0, 1, 2, t);
         big.add(new Box(5, 0, 2, 6, 1, 3, bellowsTop, bellowsSide, bellowsFront));
         save(isometric(big, 8), new File(out, "furnace_5x5.png"));
+
+        // 4. The same 3x3 furnace with the wall of each level (1 to 5).
+        String[] walls = {"furnace_bricks", null, "refractory_bricks", "nether_basalt_bricks", "astral_bricks"};
+        for (int level = 1; level <= 5; level++) {
+            String wall = walls[level - 1];
+            // Level 2 uses the vanilla bricks, which are not in this project: draw look-alike red bricks.
+            t.put("bricks", wall == null ? bricks(new Random(2), false, 0x96503C, 0xA8A090) : ImageIO.read(new File(blockDir, wall + ".png")));
+            java.util.List<Box> boxes = new java.util.ArrayList<>();
+            furnace(boxes, 3, 0, 1, 1, t);
+            save(isometric(boxes, 12), new File(out, "furnace_level_" + level + ".png"));
+        }
         System.out.println("Generated guide illustrations");
     }
 }

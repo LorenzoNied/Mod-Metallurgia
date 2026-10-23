@@ -9,11 +9,11 @@ import com.metallurgia.Metallurgia;
 import com.metallurgia.guide.GuideBook;
 import com.metallurgia.guide.OpenGuidePayload;
 import com.metallurgia.registry.ModItems;
+import com.mojang.blaze3d.platform.InputConstants;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.PageButton;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
@@ -31,32 +31,34 @@ import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The Smith's Manual screen. It uses the vanilla book background and lays the chapters
- * out automatically: text is wrapped to the page width and flows to the next page when
- * a page is full; recipes and diagrams take a fixed height. Page 0 is the index
- * (click a chapter to jump to it).
+ * The Smith's Manual: a big open book (about 85% of the screen).
+ * - Left: the chapter list with an icon per chapter (click to jump; the current one is marked).
+ * - Right: two parchment pages side by side. Chapters flow over the pages; every chapter starts
+ *   on a new page. Text is wrapped to the page width; recipes, pictures and diagrams are centered,
+ *   and pictures are drawn as big as the page allows.
+ * - Turn pages with the arrows at the bottom, the mouse wheel or the left/right keys.
  */
 public class GuideScreen extends Screen {
-    private static final Identifier BOOK = Identifier.withDefaultNamespace("textures/gui/book.png");
-    private static final int BOOK_W = 192;
-    private static final int TEXT_X = 36, TEXT_Y = 30, TEXT_W = 114, TEXT_H = 128;
-    private static final int LINE = 9, RECIPE_H = 78, DIAGRAM_H = 74, CHAIN_H = 30;
-    private static final int TEXT_COLOR = 0xFF000000;
+    // Colors: leather cover, parchment, ink.
+    private static final int COVER = 0xFF4A2E1A, COVER_EDGE = 0xFF2A180C, COVER_LIGHT = 0xFF6B4528;
+    private static final int PAGE = 0xFFF4E8CC, PAGE_SHADE = 0xFFE2D2AE, INK = 0xFF3B2A1A, TITLE = 0xFF8A2A10, HEADING = 0xFF6A3A12;
+    private static final int SIDEBAR_W = 132, MARGIN = 10, PAD = 12, FOOTER = 22, LINE = 11, ROW = 20;
 
-    /** Something placed on a page at a vertical offset. */
-    private sealed interface Element permits TextLine, RecipeElement, DiagramElement, ImageElement, ChapterLink {}
+    /** Something placed on a page at a vertical offset (relative to the page's text area). */
+    private sealed interface Element permits Title, TextLine, HeadingLine, RecipeElement, DiagramElement, ImageElement {}
+    private record Title(Component text, int y) implements Element {}
     private record TextLine(FormattedCharSequence text, int y) implements Element {}
+    private record HeadingLine(Component text, int y) implements Element {}
     private record RecipeElement(RecipeDisplay display, int y) implements Element {}
     private record DiagramElement(String type, int y) implements Element {}
-    private record ImageElement(GuideBook.Image image, int y) implements Element {}
-    private record ChapterLink(Component title, int page, int y) implements Element {}
+    private record ImageElement(GuideBook.Image image, int scale, int y) implements Element {}
 
     private final Map<Identifier, RecipeDisplay> recipes = new HashMap<>();
     private final List<List<Element>> pages = new ArrayList<>();
-    private int page;
-    private PageButton forward;
-    private PageButton back;
-    // Stack shown under the mouse this frame, for the tooltip.
+    private final List<Integer> chapterStart = new ArrayList<>();
+    private int spread; // index of the left page shown (always even)
+    // Book geometry, computed in init().
+    private int bookX, bookY, bookW, bookH, pageW, pageH, leftPageX, rightPageX, pageY;
     private @Nullable ItemStack hovered;
 
     public GuideScreen(OpenGuidePayload payload) {
@@ -66,67 +68,67 @@ public class GuideScreen extends Screen {
 
     @Override
     protected void init() {
+        bookW = Math.min(width - 16, Math.max(420, (int) (width * 0.85)));
+        bookH = Math.min(height - 12, Math.max(220, (int) (height * 0.88)));
+        bookX = (width - bookW) / 2;
+        bookY = (height - bookH) / 2;
+        int pagesX = bookX + SIDEBAR_W + MARGIN;
+        pageW = (bookW - SIDEBAR_W - MARGIN * 3) / 2;
+        pageH = bookH - MARGIN * 2 - FOOTER;
+        leftPageX = pagesX;
+        rightPageX = pagesX + pageW + MARGIN;
+        pageY = bookY + MARGIN;
         layoutPages();
-        int left = (width - BOOK_W) / 2;
-        forward = addRenderableWidget(new PageButton(left + 116, 159, true, b -> turn(1), true));
-        back = addRenderableWidget(new PageButton(left + 43, 159, false, b -> turn(-1), true));
-        updateButtons();
+        spread = Math.min(spread, Math.max(0, (pages.size() - 1) & ~1));
     }
 
-    private void turn(int delta) {
-        page = Math.max(0, Math.min(pages.size() - 1, page + delta));
-        updateButtons();
+    private int textW() {
+        return pageW - PAD * 2;
     }
 
-    private void updateButtons() {
-        forward.visible = page < pages.size() - 1;
-        back.visible = page > 0;
+    private int textH() {
+        return pageH - PAD * 2;
     }
 
     // ---- layout ----
 
     private void layoutPages() {
         pages.clear();
-        List<Element> index = new ArrayList<>();
-        pages.add(index);
-        List<int[]> links = new ArrayList<>(); // filled after the chapter pages are known
-
+        chapterStart.clear();
         for (GuideBook.Chapter chapter : GuideBook.CHAPTERS) {
-            int firstPage = pages.size();
-            links.add(new int[]{firstPage});
             Layout layout = new Layout();
-            layout.text(Component.translatable(chapter.titleKey()).withStyle(ChatFormatting.BOLD, ChatFormatting.UNDERLINE));
-            layout.y += 4;
+            chapterStart.add(pages.size() - 1);
+            layout.place(18, y -> new Title(Component.translatable(chapter.titleKey()), y));
+            layout.y += 6;
             for (GuideBook.Block block : chapter.blocks()) {
                 switch (block) {
+                    case GuideBook.Heading heading -> {
+                        layout.y += 4;
+                        layout.place(LINE + 4, y -> new HeadingLine(Component.translatable("guide.metallurgia." + heading.key()), y));
+                    }
                     case GuideBook.Text text -> {
                         for (String paragraph : Component.translatable("guide.metallurgia." + text.key()).getString().split("\n")) {
                             layout.text(Component.literal(paragraph));
+                            layout.y += 2;
                         }
-                        layout.y += 4;
+                        layout.y += 5;
                     }
                     case GuideBook.Recipe recipe -> {
                         RecipeDisplay display = recipes.get(recipe.id());
-                        if (display != null) layout.fixed(RECIPE_H, y -> new RecipeElement(display, y));
+                        if (display != null) layout.place(recipeHeight(display) + 8, y -> new RecipeElement(display, y));
                     }
-                    case GuideBook.Diagram diagram -> layout.fixed(diagram.type().equals("brick_chain") ? CHAIN_H : DIAGRAM_H,
+                    case GuideBook.Diagram diagram -> layout.place(diagram.type().equals("brick_chain") ? 34 : 80,
                             y -> new DiagramElement(diagram.type(), y));
-                    case GuideBook.Image image -> layout.fixed(image.height() + 4, y -> new ImageElement(image, y));
+                    case GuideBook.Image image -> {
+                        int scale = Math.max(1, Math.min(3, Math.min(textW() / image.width(), (textH() - 20) / image.height())));
+                        layout.place(image.height() * scale + 8, y -> new ImageElement(image, scale, y));
+                    }
                 }
             }
         }
-
-        // Index page: title and one clickable line per chapter.
-        index.add(new TextLine(Component.translatable("guide.metallurgia.index").withStyle(ChatFormatting.BOLD).getVisualOrderText(), 0));
-        int y = 16;
-        for (int i = 0; i < GuideBook.CHAPTERS.size(); i++) {
-            Component title = Component.literal((i + 1) + ". ").append(Component.translatable(GuideBook.CHAPTERS.get(i).titleKey()));
-            index.add(new ChapterLink(title, links.get(i)[0], y));
-            y += LINE + 3;
-        }
     }
 
-    /** Places elements top to bottom and opens a new page when one does not fit. */
+    /** Places elements top to bottom; opens a new page when one does not fit. */
     private final class Layout {
         List<Element> current;
         int y;
@@ -142,20 +144,15 @@ public class GuideScreen extends Screen {
         }
 
         void text(Component component) {
-            List<FormattedCharSequence> lines = font.split(component, TEXT_W);
-            if (lines.isEmpty()) {
-                y += LINE / 2;
-                return;
-            }
-            for (FormattedCharSequence line : lines) {
-                if (y + LINE > TEXT_H) newPage();
+            for (FormattedCharSequence line : font.split(component, textW())) {
+                if (y + LINE > textH()) newPage();
                 current.add(new TextLine(line, y));
                 y += LINE;
             }
         }
 
-        void fixed(int height, java.util.function.IntFunction<Element> factory) {
-            if (y + height > TEXT_H) newPage();
+        void place(int height, java.util.function.IntFunction<Element> factory) {
+            if (y + height > textH() && y > 0) newPage();
             current.add(factory.apply(y));
             y += height;
         }
@@ -164,52 +161,148 @@ public class GuideScreen extends Screen {
     // ---- drawing ----
 
     @Override
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        // Leather cover with a lighter rim.
+        graphics.fill(bookX - 3, bookY - 3, bookX + bookW + 3, bookY + bookH + 3, COVER_EDGE);
+        graphics.fill(bookX - 1, bookY - 1, bookX + bookW + 1, bookY + bookH + 1, COVER_LIGHT);
+        graphics.fill(bookX, bookY, bookX + bookW, bookY + bookH, COVER);
+        // Sidebar strip (chapter list) on the cover.
+        graphics.fill(bookX + 6, bookY + 6, bookX + SIDEBAR_W - 2, bookY + bookH - 6, 0xFF3A2212);
+        // Two pages with a shadow towards the spine.
+        drawPage(graphics, leftPageX, true);
+        drawPage(graphics, rightPageX, false);
+    }
+
+    private void drawPage(GuiGraphicsExtractor graphics, int x, boolean left) {
+        graphics.fill(x + 2, pageY + 2, x + pageW + 2, pageY + pageH + 2, 0x60000000);
+        graphics.fill(x, pageY, x + pageW, pageY + pageH, PAGE);
+        int spineX = left ? x + pageW - 14 : x;
+        graphics.fillGradient(spineX, pageY, spineX + 14, pageY + pageH, PAGE_SHADE, PAGE_SHADE);
+        if (left) graphics.fill(x + pageW - 2, pageY, x + pageW, pageY + pageH, 0xFFC8B48C);
+        else graphics.fill(x, pageY, x + 2, pageY + pageH, 0xFFC8B48C);
+        graphics.outline(x, pageY, pageW, pageH, 0xFFB09870);
+    }
+
+    @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        int left = (width - BOOK_W) / 2;
-        int x0 = left + TEXT_X, y0 = 2 + TEXT_Y;
         hovered = null;
+        drawSidebar(graphics, mouseX, mouseY);
         ContextMap context = SlotDisplayContext.fromLevel(minecraft.level);
-
-        for (Element element : pages.get(page)) {
-            switch (element) {
-                case TextLine line -> graphics.text(font, line.text(), x0, y0 + line.y(), TEXT_COLOR, false);
-                case ChapterLink link -> {
-                    boolean over = mouseX >= x0 && mouseX < x0 + TEXT_W && mouseY >= y0 + link.y() && mouseY < y0 + link.y() + LINE;
-                    graphics.text(font, link.title().copy().withStyle(over ? ChatFormatting.DARK_RED : ChatFormatting.DARK_BLUE),
-                            x0, y0 + link.y(), TEXT_COLOR, false);
-                }
-                case RecipeElement recipe -> drawRecipe(graphics, recipe.display(), x0, y0 + recipe.y(), mouseX, mouseY, context);
-                case DiagramElement diagram -> {
-                    if (diagram.type().equals("brick_chain")) drawBrickChain(graphics, x0, y0 + diagram.y(), mouseX, mouseY);
-                    else drawFurnaceDiagram(graphics, x0, y0 + diagram.y(), mouseX, mouseY);
-                }
-                case ImageElement image -> {
-                    GuideBook.Image img = image.image();
-                    Identifier texture = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/gui/guide/" + img.name() + ".png");
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x0 + (TEXT_W - img.width()) / 2, y0 + image.y() + 2,
-                            0.0F, 0.0F, img.width(), img.height(), img.width(), img.height());
-                }
-            }
-        }
-        String pageText = (page + 1) + " / " + pages.size();
-        graphics.text(font, pageText, left + 148 - font.width(pageText), 18, TEXT_COLOR, false);
+        drawPageContent(graphics, spread, leftPageX, mouseX, mouseY, context);
+        drawPageContent(graphics, spread + 1, rightPageX, mouseX, mouseY, context);
+        drawFooter(graphics, mouseX, mouseY);
         if (hovered != null && !hovered.isEmpty()) {
             graphics.setTooltipForNextFrame(font, hovered, mouseX, mouseY);
         }
     }
 
-    @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK, (width - BOOK_W) / 2, 2, 0.0F, 0.0F, BOOK_W, BOOK_W, 256, 256);
+    private void drawSidebar(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        int x = bookX + 10, y = bookY + 12;
+        graphics.text(font, Component.translatable("guide.metallurgia.index"), x, y, 0xFFF0D8A0, false);
+        y += 14;
+        int current = currentChapter();
+        int row = rowHeight();
+        float iconScale = Math.min(1F, (row - 1) / 16F);
+        for (int i = 0; i < GuideBook.CHAPTERS.size(); i++) {
+            int rowY = y + i * row;
+            boolean over = mouseX >= x - 2 && mouseX < bookX + SIDEBAR_W - 4 && mouseY >= rowY && mouseY < rowY + row;
+            if (i == current) graphics.fill(x - 2, rowY, bookX + SIDEBAR_W - 4, rowY + row, 0xFF6B4528);
+            else if (over) graphics.fill(x - 2, rowY, bookX + SIDEBAR_W - 4, rowY + row, 0xFF553420);
+            graphics.pose().pushMatrix();
+            graphics.pose().translate(x, rowY + (row - 16 * iconScale) / 2);
+            graphics.pose().scale(iconScale, iconScale);
+            graphics.item(GuideBook.CHAPTERS.get(i).icon().get(), 0, 0);
+            graphics.pose().popMatrix();
+            String title = Component.translatable(GuideBook.CHAPTERS.get(i).titleKey()).getString();
+            int maxW = SIDEBAR_W - 34;
+            if (font.width(title) > maxW) title = font.plainSubstrByWidth(title, maxW - font.width("…")) + "…";
+            graphics.text(font, title, x + 20, rowY + (row - 8) / 2, i == current ? 0xFFFFE8B0 : 0xFFE0C898, false);
+        }
     }
 
-    /** Crafting grid (3x3) or furnace (input + fuel), an arrow, and the result. */
+    /** Height of one chapter row: up to 20 pixels, smaller when the list would not fit. */
+    private int rowHeight() {
+        return Math.max(10, Math.min(ROW, (bookH - 34) / Math.max(1, GuideBook.CHAPTERS.size())));
+    }
+
+    private int currentChapter() {
+        int current = 0;
+        for (int i = 0; i < chapterStart.size(); i++) {
+            if (chapterStart.get(i) <= spread + 1) current = i;
+        }
+        return current;
+    }
+
+    private void drawPageContent(GuiGraphicsExtractor graphics, int page, int pageX, int mouseX, int mouseY, ContextMap context) {
+        if (page < 0 || page >= pages.size()) return;
+        int x0 = pageX + PAD, y0 = pageY + PAD, w = textW();
+        for (Element element : pages.get(page)) {
+            switch (element) {
+                case Title title -> {
+                    graphics.pose().pushMatrix();
+                    graphics.pose().translate(x0, y0 + title.y());
+                    graphics.pose().scale(1.5F, 1.5F);
+                    graphics.text(font, title.text(), 0, 0, TITLE, false);
+                    graphics.pose().popMatrix();
+                    graphics.fill(x0, y0 + title.y() + 15, x0 + w, y0 + title.y() + 16, 0xFFB08050);
+                }
+                case HeadingLine heading -> {
+                    graphics.text(font, heading.text(), x0, y0 + heading.y() + 2, HEADING, false);
+                    graphics.fill(x0, y0 + heading.y() + 12, x0 + font.width(heading.text()), y0 + heading.y() + 13, 0xFFC09060);
+                }
+                case TextLine line -> graphics.text(font, line.text(), x0, y0 + line.y(), INK, false);
+                case RecipeElement recipe -> {
+                    int rw = recipeWidth(recipe.display());
+                    drawRecipe(graphics, recipe.display(), x0 + (w - rw) / 2, y0 + recipe.y() + 4, mouseX, mouseY, context);
+                }
+                case DiagramElement diagram -> {
+                    if (diagram.type().equals("brick_chain")) drawBrickChain(graphics, x0 + (w - 114) / 2, y0 + diagram.y(), mouseX, mouseY);
+                    else drawFurnaceDiagram(graphics, x0 + (w - 111) / 2, y0 + diagram.y(), mouseX, mouseY);
+                }
+                case ImageElement image -> {
+                    GuideBook.Image img = image.image();
+                    int iw = img.width() * image.scale(), ih = img.height() * image.scale();
+                    Identifier texture = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/gui/guide/" + img.name() + ".png");
+                    graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x0 + (w - iw) / 2, y0 + image.y() + 4,
+                            0.0F, 0.0F, iw, ih, img.width(), img.height(), img.width(), img.height());
+                }
+            }
+        }
+    }
+
+    private void drawFooter(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        int y = bookY + bookH - FOOTER + 4;
+        String counter = (spread + 1) + "-" + Math.min(pages.size(), spread + 2) + " / " + pages.size();
+        int pagesCenter = (leftPageX + rightPageX + pageW) / 2;
+        graphics.text(font, counter, pagesCenter - font.width(counter) / 2, y + 3, 0xFFF0D8A0, false);
+        if (spread > 0) arrowButton(graphics, leftPageX, y, "◀", mouseX, mouseY);
+        if (spread + 2 < pages.size()) arrowButton(graphics, rightPageX + pageW - 24, y, "▶", mouseX, mouseY);
+    }
+
+    private void arrowButton(GuiGraphicsExtractor graphics, int x, int y, String label, int mouseX, int mouseY) {
+        boolean over = mouseX >= x && mouseX < x + 24 && mouseY >= y && mouseY < y + 14;
+        graphics.fill(x, y, x + 24, y + 14, over ? 0xFF8A5A30 : 0xFF6B4528);
+        graphics.outline(x, y, 24, 14, 0xFF2A180C);
+        graphics.text(font, label, x + 12 - font.width(label) / 2, y + 3, 0xFFFFE8B0, false);
+    }
+
+    // ---- recipes ----
+
+    private static int recipeWidth(RecipeDisplay display) {
+        return display instanceof FurnaceRecipeDisplay ? 96 : gridSize(display) * 18 + 42;
+    }
+
+    private static int recipeHeight(RecipeDisplay display) {
+        return display instanceof FurnaceRecipeDisplay ? 56 : gridSize(display) * 18;
+    }
+
+    /** Crafting grid (3x3, or 4x4 for the Metalworking Table) or furnace (input + fuel), an arrow, and the result. */
     private void drawRecipe(GuiGraphicsExtractor graphics, RecipeDisplay display, int x, int y, int mx, int my, ContextMap context) {
-        // Metalworking Table recipes use a 4x4 grid; the result moves right to make room.
         int n = gridSize(display);
-        int resultX = x + n * 18 + 24, resultY = y + n * 9 - 8;
+        boolean furnace = display instanceof FurnaceRecipeDisplay;
+        int resultX = furnace ? x + 78 : x + n * 18 + 24, resultY = furnace ? y + 19 : y + n * 9 - 8;
         switch (display) {
             case ShapedCraftingRecipeDisplay shaped -> {
                 grid(graphics, x, y, n);
@@ -227,18 +320,18 @@ public class GuideScreen extends Screen {
                 }
                 arrow(graphics, x + n * 18 + 4, resultY + 4);
             }
-            case FurnaceRecipeDisplay furnace -> {
+            case FurnaceRecipeDisplay f -> {
                 cell(graphics, x + 19, y + 1);
-                slot(graphics, furnace.ingredient(), x + 20, y + 2, mx, my, context);
-                slot(graphics, furnace.craftingStation(), x + 20, y + 20, mx, my, context);
+                slot(graphics, f.ingredient(), x + 20, y + 2, mx, my, context);
+                slot(graphics, f.craftingStation(), x + 20, y + 20, mx, my, context);
                 cell(graphics, x + 19, y + 37);
-                slot(graphics, furnace.fuel(), x + 20, y + 38, mx, my, context);
+                slot(graphics, f.fuel(), x + 20, y + 38, mx, my, context);
                 arrow(graphics, x + 58, y + 23);
             }
-            default -> graphics.text(font, "?", x, y, TEXT_COLOR, false);
+            default -> graphics.text(font, "?", x, y, INK, false);
         }
+        graphics.fill(resultX - 4, resultY - 4, resultX + 20, resultY + 20, 0xFF8B6A40);
         cell(graphics, resultX - 1, resultY - 1);
-        // The result cell is drawn last, then the result on top of it.
         slot(graphics, resultSlot(display), resultX, resultY, mx, my, context);
     }
 
@@ -265,6 +358,7 @@ public class GuideScreen extends Screen {
     }
 
     private void grid(GuiGraphicsExtractor graphics, int x, int y, int n) {
+        graphics.fill(x - 2, y - 2, x + n * 18 + 2, y + n * 18 + 2, 0xFF8B6A40);
         for (int row = 0; row < n; row++) {
             for (int col = 0; col < n; col++) {
                 cell(graphics, x + col * 18, y + row * 18);
@@ -274,7 +368,7 @@ public class GuideScreen extends Screen {
 
     private static void cell(GuiGraphicsExtractor graphics, int x, int y) {
         graphics.fill(x, y, x + 18, y + 18, 0xFF8B7355);
-        graphics.fill(x + 1, y + 1, x + 17, y + 17, 0xFFD9C9A3);
+        graphics.fill(x + 1, y + 1, x + 17, y + 17, 0xFFE6D8B4);
     }
 
     private void arrow(GuiGraphicsExtractor graphics, int x, int y) {
@@ -292,6 +386,8 @@ public class GuideScreen extends Screen {
         if (mx >= x && mx < x + 16 && my >= y && my < y + 16) hovered = stack;
     }
 
+    // ---- diagrams ----
+
     /** Clay + sand -> furnace clay -> (fired) furnace brick -> (x4) furnace bricks block, as icons with arrows. */
     private void drawBrickChain(GuiGraphicsExtractor graphics, int x, int y, int mx, int my) {
         icon(graphics, new ItemStack(Items.CLAY_BALL), x, y + 2, mx, my);
@@ -300,10 +396,10 @@ public class GuideScreen extends Screen {
         arrow(graphics, x + 36, y + 6);
         icon(graphics, ModItems.FURNACE_CLAY.toStack(), x + 48, y + 2, mx, my);
         arrow(graphics, x + 62, y + 6);
-        graphics.text(font, Component.translatable("guide.metallurgia.diagram.fire"), x + 60, y + 19, 0xFF8A3A10, false);
+        graphics.text(font, Component.translatable("guide.metallurgia.diagram.fire"), x + 60, y + 21, 0xFF8A3A10, false);
         icon(graphics, ModItems.FURNACE_BRICK.toStack(), x + 74, y + 2, mx, my);
         arrow(graphics, x + 86, y + 6);
-        graphics.text(font, "x4", x + 89, y + 19, 0xFF5A4A30, false);
+        graphics.text(font, "x4", x + 89, y + 21, 0xFF5A4A30, false);
         icon(graphics, ModItems.FURNACE_BRICKS.toStack(), x + 98, y + 2, mx, my);
     }
 
@@ -319,16 +415,16 @@ public class GuideScreen extends Screen {
         ItemStack[][] body = {{brick, brick, brick}, {brick, ItemStack.EMPTY, brick}, {brick, ModItems.FURNACE_CONTROLLER.toStack(), brick}};
         layer(graphics, Component.translatable("guide.metallurgia.diagram.body"), body, x, y, mx, my);
         layer(graphics, Component.translatable("guide.metallurgia.diagram.base"), base, x + 60, y, mx, my);
-        graphics.text(font, Component.translatable("guide.metallurgia.diagram.front"), x, y + 66, 0xFF5A4A30, false);
+        graphics.text(font, Component.translatable("guide.metallurgia.diagram.front"), x, y + 68, 0xFF5A4A30, false);
     }
 
     private void layer(GuiGraphicsExtractor graphics, Component label, ItemStack[][] cells, int x, int y, int mx, int my) {
-        graphics.text(font, label, x, y, TEXT_COLOR, false);
+        graphics.text(font, label, x, y, INK, false);
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 int cx = x + col * 17, cy = y + 10 + row * 17;
                 graphics.fill(cx, cy, cx + 17, cy + 17, 0xFF8B7355);
-                graphics.fill(cx + 1, cy + 1, cx + 16, cy + 16, 0xFFD9C9A3);
+                graphics.fill(cx + 1, cy + 1, cx + 16, cy + 16, 0xFFE6D8B4);
                 ItemStack stack = cells[row][col];
                 if (!stack.isEmpty()) {
                     graphics.item(stack, cx, cy);
@@ -340,18 +436,55 @@ public class GuideScreen extends Screen {
 
     // ---- input ----
 
+    private void turn(int delta) {
+        int last = Math.max(0, (pages.size() - 1) & ~1);
+        spread = Math.max(0, Math.min(last, spread + delta * 2));
+    }
+
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        int x0 = (width - BOOK_W) / 2 + TEXT_X, y0 = 2 + TEXT_Y;
-        for (Element element : pages.get(page)) {
-            if (element instanceof ChapterLink link && event.x() >= x0 && event.x() < x0 + TEXT_W
-                    && event.y() >= y0 + link.y() && event.y() < y0 + link.y() + LINE) {
-                page = link.page();
-                updateButtons();
+        double mx = event.x(), my = event.y();
+        // Chapter list.
+        int x = bookX + 10, y = bookY + 26;
+        if (mx >= x - 2 && mx < bookX + SIDEBAR_W - 4 && my >= y) {
+            int i = (int) ((my - y) / rowHeight());
+            if (i >= 0 && i < chapterStart.size()) {
+                spread = chapterStart.get(i) & ~1;
+                return true;
+            }
+        }
+        // Arrows.
+        int fy = bookY + bookH - FOOTER + 4;
+        if (my >= fy && my < fy + 14) {
+            if (spread > 0 && mx >= leftPageX && mx < leftPageX + 24) {
+                turn(-1);
+                return true;
+            }
+            if (spread + 2 < pages.size() && mx >= rightPageX + pageW - 24 && mx < rightPageX + pageW) {
+                turn(1);
                 return true;
             }
         }
         return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        if (scrollY != 0) turn(scrollY < 0 ? 1 : -1);
+        return true;
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        if (event.key() == InputConstants.KEY_RIGHT || event.key() == InputConstants.KEY_PAGEDOWN) {
+            turn(1);
+            return true;
+        }
+        if (event.key() == InputConstants.KEY_LEFT || event.key() == InputConstants.KEY_PAGEUP) {
+            turn(-1);
+            return true;
+        }
+        return super.keyPressed(event);
     }
 
     @Override

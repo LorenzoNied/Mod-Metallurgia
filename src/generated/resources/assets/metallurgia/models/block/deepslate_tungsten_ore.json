@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "metallurgia:block/ore_template",
   "textures": {
-    "all": "metallurgia:block/deepslate_tungsten_ore"
+    "base": "minecraft:block/deepslate",
+    "overlay": "metallurgia:block/ore_overlay/deepslate_tungsten"
   }
 }

@@ -11,6 +11,7 @@ import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.metal.Metal;
+import com.metallurgia.metal.OreBase;
 import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModDataComponents;
@@ -59,7 +60,21 @@ public class ModModelProvider extends ModelProvider {
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         for (Metal metal : Metal.oreMetals()) {
-            ModBlocks.ORES.get(metal).values().forEach(ore -> blockModels.createTrivialCube(ore.get()));
+            // Ores: the vanilla stone texture with the ore drawn on top (models/block/ore_template.json).
+            ModBlocks.ORES.get(metal).forEach((base, ore) -> {
+                String rock = switch (base) {
+                    case STONE -> "stone";
+                    case DEEPSLATE -> "deepslate";
+                    case NETHERRACK -> "netherrack";
+                    case END_STONE -> "end_stone";
+                };
+                Identifier model = ORE_TEMPLATE.create(ore.get(), new TextureMapping()
+                        .put(ORE_BASE, new Material(Identifier.withDefaultNamespace("block/" + rock)))
+                        .put(ORE_OVERLAY, new Material(id("block/ore_overlay/" + (base == OreBase.DEEPSLATE ? "deepslate_" : "") + metal.id()))),
+                        blockModels.modelOutput);
+                blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ore.get(), BlockModelGenerators.plainVariant(model)));
+                blockModels.registerSimpleItemModel(ore.get(), model);
+            });
             blockModels.createTrivialCube(ModBlocks.RAW_BLOCKS.get(metal).get());
             blockModels.createTrivialCube(ModBlocks.STORAGE_BLOCKS.get(metal).get());
 
@@ -192,6 +207,11 @@ public class ModModelProvider extends ModelProvider {
         }
         itemModels.itemModelOutput.accept(item, byShape);
     }
+
+    private static final TextureSlot ORE_BASE = TextureSlot.create("base");
+    private static final TextureSlot ORE_OVERLAY = TextureSlot.create("overlay");
+    private static final ModelTemplate ORE_TEMPLATE = new ModelTemplate(Optional.of(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/ore_template")),
+            Optional.empty(), ORE_BASE, ORE_OVERLAY);
 
     /** The copper of the basic hammer and tongs. */
     private static final int COPPER = 0xE77C56;

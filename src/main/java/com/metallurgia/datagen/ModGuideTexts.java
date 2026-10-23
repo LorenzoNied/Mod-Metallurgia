@@ -38,6 +38,44 @@ public final class ModGuideTexts {
                 ? "Ferro, ouro e cobre funcionam como no Minecraft normal e também derretem no forno.\nO minério bruto ainda vai à fornalha comum, mas no forno de fundição rende mais: 120 mB em vez de 90."
                 : "Iron, gold and copper work as in normal Minecraft and also melt in the furnace.\nRaw ore still works in a vanilla furnace, but the smelting furnace gives more: 120 mB instead of 90.");
 
+        add.accept(p + "melting_table.title", pt ? "Tabela de Fusão" : "Melting Table");
+        add.accept(p + "melting_table.1", pt
+                ? "Temperatura de fusão e nível mínimo do forno:\nEstanho 232 °C (nv 1)\nChumbo 327 °C (nv 1)\nZinco 420 °C (nv 1)\nLatão 930 °C (nv 1)\nBronze 950 °C (nv 1)\nPrata 962 °C (nv 1)\nElectrum 1.000 °C (nv 1)\nOuro 1.064 °C (nv 1)\nCobre 1.085 °C (nv 1)"
+                : "Melting point and minimum furnace level:\nTin 232 °C (lv 1)\nLead 327 °C (lv 1)\nZinc 420 °C (lv 1)\nBrass 930 °C (lv 1)\nBronze 950 °C (lv 1)\nSilver 962 °C (lv 1)\nElectrum 1,000 °C (lv 1)\nGold 1,064 °C (lv 1)\nCopper 1,085 °C (lv 1)");
+        add.accept(p + "melting_table.2", pt
+                ? "Aço 1.450 °C (nv 2)\nAço-níquel 1.450 °C (nv 2)\nNíquel 1.455 °C (nv 2)\nCobalto 1.495 °C (nv 2)\nFerro 1.538 °C (nv 2)\nTitânio 1.668 °C (nv 3)\nPlatina 1.768 °C (nv 3)\nBrasânio 2.600 °C (nv 4)\nCarbeto de tungstênio 2.870 °C (nv 4)\nUmbrálio 3.200 °C (nv 4)\nTungstênio 3.422 °C (nv 4)\nAurorita 3.600 °C (nv 5)\nAstrálio 3.800 °C (nv 5)\nLembre: sem soprador o fogo só chega a 60% do combustível!"
+                : "Steel 1,450 °C (lv 2)\nNickel steel 1,450 °C (lv 2)\nNickel 1,455 °C (lv 2)\nCobalt 1,495 °C (lv 2)\nIron 1,538 °C (lv 2)\nTitanium 1,668 °C (lv 3)\nPlatinum 1,768 °C (lv 3)\nBrasanium 2,600 °C (lv 4)\nTungsten carbide 2,870 °C (lv 4)\nUmbralium 3,200 °C (lv 4)\nTungsten 3,422 °C (lv 4)\nAurorite 3,600 °C (lv 5)\nAstralium 3,800 °C (lv 5)\nRemember: without a blower the fire only reaches 60% of the fuel!");
+
+        add.accept(p + "furnaces.title", pt ? "Os 5 Fornos" : "The 5 Furnaces");
+        add.accept(p + "furnaces.intro", pt
+                ? "O forno é sempre igual (base com boca de fogo, anéis de parede, controlador). O que muda é o bloco das paredes: ele decide o nível e a temperatura máxima. Acima dela as paredes racham."
+                : "The furnace is always built the same way (base with firebox, rings of wall, controller). What changes is the wall block: it decides the level and the maximum temperature. Above it the walls crack.");
+        add.accept(p + "furnaces.l1", pt ? "Nível 1: Tijolos de Barro" : "Level 1: Furnace Bricks");
+        add.accept(p + "furnaces.l1.text", pt
+                ? "Máximo 1.200 °C. Derrete estanho, chumbo, zinco, prata, ouro, cobre, bronze, latão e electrum."
+                : "Up to 1,200 °C. Melts tin, lead, zinc, silver, gold, copper, bronze, brass and electrum.");
+        add.accept(p + "furnaces.l2", pt ? "Nível 2: Tijolos comuns" : "Level 2: Bricks");
+        add.accept(p + "furnaces.l2.text", pt
+                ? "Máximo 1.600 °C. Os tijolos normais do Minecraft. Libera ferro, níquel, cobalto e aço."
+                : "Up to 1,600 °C. The normal Minecraft bricks. Unlocks iron, nickel, cobalt and steel.");
+        add.accept(p + "furnaces.l3", pt ? "Nível 3: Tijolos Refratários" : "Level 3: Refractory Bricks");
+        add.accept(p + "furnaces.l3.text", pt
+                ? "Máximo 2.200 °C. Argila refratária queimada vira tijolo refratário; 4 fazem um bloco. Libera titânio e platina."
+                : "Up to 2,200 °C. Fired refractory clay becomes a refractory brick; 4 make a block. Unlocks titanium and platinum.");
+        add.accept(p + "furnaces.l4", pt ? "Nível 4: Basalto do Nether" : "Level 4: Nether Basalt Bricks");
+        add.accept(p + "furnaces.l4.text", pt
+                ? "Máximo 3.500 °C. Basalto polido com pó de blaze. Libera brasânio, umbrálio, tungstênio e carbeto de tungstênio."
+                : "Up to 3,500 °C. Polished basalt with blaze powder. Unlocks brasanium, umbralium, tungsten and tungsten carbide.");
+        add.accept(p + "furnaces.l5", pt ? "Nível 5: Tijolos Astrais" : "Level 5: Astral Bricks");
+        add.accept(p + "furnaces.l5.text", pt
+                ? "Máximo 4.000 °C. Tijolo refratário + pepita de astrálio. Libera astrálio e aurorita."
+                : "Up to 4,000 °C. Refractory brick + astralium nugget. Unlocks astralium and aurorite.");
+
+        add.accept(p + "all_recipes.title", pt ? "Todas as Receitas" : "All Recipes");
+        add.accept(p + "all_recipes.1", pt
+                ? "Todas as receitas de blocos e ferramentas do mod, na Bancada de Metalurgia (4x4). Passe o mouse sobre um item para ver o nome."
+                : "Every block and tool recipe of the mod, in the Metalworking Table (4x4). Hover over an item to see its name.");
+
         add.accept(p + "molten.title", pt ? "Metal Fundido" : "Molten Metal");
         add.accept(p + "molten.1", pt
                 ? "Todo metal (e liga) tem versão fundida, com balde. A medida é o mB: 1 lingote = 90 mB, 1 pepita = 10 mB, 1 bloco = 810 mB, 1 balde = 1000 mB."

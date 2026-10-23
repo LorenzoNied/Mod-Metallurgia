@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "metallurgia:block/ore_template",
   "textures": {
-    "all": "metallurgia:block/tin_ore"
+    "base": "minecraft:block/stone",
+    "overlay": "metallurgia:block/ore_overlay/tin"
   }
 }
