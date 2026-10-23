@@ -87,6 +87,7 @@ public class ModLanguageProvider extends LanguageProvider {
         furnaceTranslations();
         castingTranslations();
         laterTranslations();
+        ModForgingTexts.add(this::add, portuguese);
         ModGuideTexts.add(this::add, portuguese);
     }
 

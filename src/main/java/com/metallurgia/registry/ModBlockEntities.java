@@ -2,6 +2,7 @@ package com.metallurgia.registry;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlockEntity;
+import com.metallurgia.forging.ForgingAnvilBlockEntity;
 import com.metallurgia.furnace.FireboxBlockEntity;
 import com.metallurgia.furnace.FurnaceControllerBlockEntity;
 
@@ -28,6 +29,9 @@ public final class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CastingMoldBlockEntity>> CASTING_MOLD =
             BLOCK_ENTITIES.register("casting_mold", () -> new BlockEntityType<>(CastingMoldBlockEntity::new, ModBlocks.CASTING_MOLD.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ForgingAnvilBlockEntity>> FORGING_ANVIL =
+            BLOCK_ENTITIES.register("forging_anvil", () -> new BlockEntityType<>(ForgingAnvilBlockEntity::new, ModBlocks.FORGING_ANVIL.get()));
 
     public static void register(IEventBus modEventBus) {
         BLOCK_ENTITIES.register(modEventBus);

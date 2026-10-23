@@ -2,19 +2,25 @@ package com.metallurgia;
 
 import com.metallurgia.casting.Heat;
 import com.metallurgia.client.CastingMoldRenderer;
+import com.metallurgia.client.ForgingAnvilRenderer;
+import com.metallurgia.client.ForgingScreen;
 import com.metallurgia.client.FurnaceScreen;
 import com.metallurgia.client.GuideScreen;
 import com.metallurgia.client.ShapingTableScreen;
+import com.metallurgia.client.SmithingBenchScreen;
 import com.metallurgia.fluid.MoltenMetal;
+import com.metallurgia.forging.Quality;
 import com.metallurgia.guide.OpenGuidePayload;
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModEntities;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModMenus;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -53,6 +59,8 @@ public class MetallurgiaClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.CASTING_MOLD.get(), context -> new CastingMoldRenderer());
+        event.registerBlockEntityRenderer(ModBlockEntities.FORGING_ANVIL.get(), ForgingAnvilRenderer::new);
+        event.registerEntityRenderer(ModEntities.THROWING_KNIFE.get(), ThrownItemRenderer::new);
     }
 
     /** Hot pieces show their current temperature (calculated from the world clock). */
@@ -62,12 +70,22 @@ public class MetallurgiaClient {
             int temperature = heat.temperature(event.getEntity().level().getGameTime());
             event.getToolTip().add(Component.translatable("tooltip.metallurgia.temperature", temperature).withStyle(ChatFormatting.GOLD));
         }
+        // Forged pieces and items: quality from purity, and whether they were quenched.
+        Integer purity = event.getItemStack().get(ModDataComponents.PURITY.get());
+        if (purity != null) {
+            event.getToolTip().add(Component.translatable("tooltip.metallurgia.quality", Quality.of(purity).displayName(), purity));
+        }
+        if (Boolean.TRUE.equals(event.getItemStack().get(ModDataComponents.QUENCHED.get()))) {
+            event.getToolTip().add(Component.translatable("tooltip.metallurgia.quenched").withStyle(ChatFormatting.BLUE));
+        }
     }
 
     /** Links each menu type to the screen class that draws it. */
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.SHAPING_TABLE.get(), ShapingTableScreen::new);
         event.register(ModMenus.FURNACE.get(), FurnaceScreen::new);
+        event.register(ModMenus.FORGING.get(), ForgingScreen::new);
+        event.register(ModMenus.SMITHING_BENCH.get(), SmithingBenchScreen::new);
     }
 
     /** Tells the renderer which textures and color to use for each molten fluid. */

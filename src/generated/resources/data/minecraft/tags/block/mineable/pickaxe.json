@@ -60,6 +60,7 @@
     "metallurgia:nether_basalt_bricks",
     "metallurgia:cracked_nether_basalt_bricks",
     "metallurgia:astral_bricks",
-    "metallurgia:cracked_astral_bricks"
+    "metallurgia:cracked_astral_bricks",
+    "metallurgia:forging_anvil"
   ]
 }

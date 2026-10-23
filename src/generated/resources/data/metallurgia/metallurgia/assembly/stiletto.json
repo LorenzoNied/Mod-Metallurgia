@@ -1,0 +1,9 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:leather"
+    }
+  ],
+  "main_shape": "metallurgia:stiletto_blade",
+  "result": "metallurgia:forged_stiletto"
+}

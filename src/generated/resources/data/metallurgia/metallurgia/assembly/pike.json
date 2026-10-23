@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "main_shape": "metallurgia:spear_head",
+  "result": "metallurgia:forged_pike"
+}

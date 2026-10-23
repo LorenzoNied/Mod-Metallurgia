@@ -1,9 +1,11 @@
 package com.metallurgia.registry;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.forging.AssemblyRecipe;
 import com.metallurgia.furnace.Alloy;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MetalProperties;
+import com.metallurgia.metal.MetalStats;
 import com.metallurgia.mold.MoldShape;
 
 import net.minecraft.core.Registry;
@@ -31,6 +33,15 @@ public final class ModRegistries {
     public static final ResourceKey<Registry<Alloy>> ALLOY =
             ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "alloy"));
 
+    public static final ResourceKey<Registry<MetalStats>> METAL_STATS =
+            ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "metal_stats"));
+    public static final ResourceKey<Registry<AssemblyRecipe>> ASSEMBLY =
+            ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "assembly"));
+
+    public static ResourceKey<MetalStats> statsKey(Metal metal) {
+        return ResourceKey.create(METAL_STATS, Identifier.fromNamespaceAndPath(Metallurgia.MODID, metal.id()));
+    }
+
     public static ResourceKey<MetalProperties> key(Metal metal) {
         return ResourceKey.create(METAL, Identifier.fromNamespaceAndPath(Metallurgia.MODID, metal.id()));
     }
@@ -48,6 +59,8 @@ public final class ModRegistries {
         event.worldRegistry(METAL, MetalProperties.CODEC, MetalProperties.CODEC);
         event.worldRegistry(MOLD_SHAPE, MoldShape.CODEC, MoldShape.CODEC);
         event.worldRegistry(ALLOY, Alloy.CODEC, Alloy.CODEC);
+        event.worldRegistry(METAL_STATS, MetalStats.CODEC, MetalStats.CODEC);
+        event.worldRegistry(ASSEMBLY, AssemblyRecipe.CODEC, AssemblyRecipe.CODEC);
     }
 
     private ModRegistries() {}

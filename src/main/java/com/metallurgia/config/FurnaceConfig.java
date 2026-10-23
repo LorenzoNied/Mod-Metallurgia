@@ -1,5 +1,7 @@
 package com.metallurgia.config;
 
+import java.util.List;
+
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
@@ -85,6 +87,18 @@ public final class FurnaceConfig {
     public static final ModConfigSpec.DoubleValue QUENCH_DURABILITY_BONUS = BUILDER
             .comment("Extra durability for pieces quenched in water while hot (0.1 = +10%).")
             .defineInRange("quenchDurabilityBonus", 0.10, 0.0, 10.0);
+
+    // ---- quality (phase 9) ----
+
+    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> QUALITY_THRESHOLDS = BUILDER
+            .comment("Minimum purity (%) for Common, Good, Excellent and Masterwork (below the first = Rustic).")
+            .defineList("qualityThresholds", List.of(20, 50, 75, 95), () -> 50, o -> o instanceof Integer);
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> QUALITY_DURABILITY = BUILDER
+            .comment("Durability multiplier for Rustic, Common, Good, Excellent, Masterwork.")
+            .defineList("qualityDurability", List.of(0.8, 1.0, 1.15, 1.35, 1.6), () -> 1.0, o -> o instanceof Double);
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> QUALITY_STATS = BUILDER
+            .comment("Damage / mining speed / protection bonus for Rustic, Common, Good, Excellent, Masterwork (0.1 = +10%).")
+            .defineList("qualityStats", List.of(-0.10, 0.0, 0.05, 0.10, 0.15), () -> 0.0, o -> o instanceof Double);
 
     // ---- general ----
 

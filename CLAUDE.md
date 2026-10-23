@@ -244,10 +244,10 @@ Cada fase termina com o jogo compilando, abrindo e com algo testável.
 | 6 | Fole: manual e depois mecânico | Temperatura passa do limite do combustível | ✅ |
 | 7 | Ligas: receitas com proporções, pó de carvão | Bronze certo e proporção errada que não forma | ✅ |
 | 8 | Níveis 2 a 5 e forno 5x5: novos tijolos, capacidade | Titânio só derrete com paredes nível 3 | ✅ |
-| 9 | Bigorna e qualidade: minigame, pureza, reaquecimento, Data Components | Peça Rústica e peça Excelente | |
-| 10 | Têmpera e montagem: caldeirão, bancada, ferramentas forjadas | Comparar picareta forjada com vanilla | |
-| 11 | Armas novas: 13 armas, duas mãos, efeitos dos metais | Cada arma em combate | |
-| 12 | Armaduras: placas, rebites, montagem, perfis | Proteção por qualidade | |
+| 9 | Bigorna e qualidade: minigame, pureza, reaquecimento, Data Components | Peça Rústica e peça Excelente | ✅ |
+| 10 | Têmpera e montagem: caldeirão, bancada, ferramentas forjadas | Comparar picareta forjada com vanilla | ✅ |
+| 11 | Armas novas: 13 armas, duas mãos, efeitos dos metais | Cada arma em combate | ✅ |
+| 12 | Armaduras: placas, rebites, montagem, perfis | Proteção por qualidade | ✅ |
 | 13 | Acabamento: reciclagem vanilla, JEI/EMI (se eu quiser), manual no jogo, balanceamento, arte final | — | |
 
 ## Perguntas em aberto
@@ -261,10 +261,10 @@ Trazer comigo antes da fase indicada.
 - [x] Chaminé no topo do forno? Forno racha se passar do limite? (fase 4) — sem chaminé; racha sim
 - [x] Pegar peça quente sem tenaz causa dano? (fase 5) — sim: pega fogo 2 s e a peça cai
 - [x] Proporção fora da faixa: não forma liga, ou forma "liga impura"? (fase 7) — não forma liga
-- [ ] Valores de pureza, qualidade e reaquecimentos (fase 9)
-- [ ] Peças de metais diferentes na mesma arma dão bônus? (fase 10)
-- [ ] Diamante e netherite: vanilla ou integração? (fase 10)
-- [ ] Regra de duas mãos e integração com lança e maça vanilla (fase 11)
+- [x] Valores de pureza, qualidade e reaquecimentos (fase 9) — perfeito +8, bom +3, erro −5, início 10%, 3 reaquecimentos, tabela do prompt (config)
+- [x] Peças de metais diferentes na mesma arma dão bônus? (fase 10) — não; só a peça principal conta
+- [x] Diamante e netherite: vanilla ou integração? (fase 10) — ficam vanilla
+- [x] Regra de duas mãos e integração com lança e maça vanilla (fase 11) — mão secundária ocupada = −50% velocidade; nossa lança virou Pique
 - [ ] Compatibilidade com outros mods (JEI/EMI, Create) e manual no jogo (fase 13)
 
 ## Notas técnicas do projeto

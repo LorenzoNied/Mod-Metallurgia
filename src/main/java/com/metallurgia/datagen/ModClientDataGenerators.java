@@ -21,6 +21,7 @@ public final class ModClientDataGenerators {
         event.createProvider(output -> new ModLanguageProvider(output, "pt_br"));
         event.createProvider(ModBlockTagsProvider::new);
         event.createProvider(ModDataMapProvider::new);
+        event.createProvider(ModItemTagsProvider::new);
     }
 
     private ModClientDataGenerators() {}

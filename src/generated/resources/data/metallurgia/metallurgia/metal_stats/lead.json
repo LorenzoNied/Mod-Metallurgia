@@ -1,0 +1,17 @@
+{
+  "armor": [
+    2,
+    5,
+    4,
+    2
+  ],
+  "armor_durability": 12,
+  "attack_bonus": 1.5,
+  "durability": 180,
+  "enchantability": 6,
+  "incorrect_blocks": "#minecraft:incorrect_for_stone_tool",
+  "knockback_bonus": 0.5,
+  "knockback_resistance": 0.125,
+  "mining_speed": 3.5,
+  "movement_speed": -0.025
+}

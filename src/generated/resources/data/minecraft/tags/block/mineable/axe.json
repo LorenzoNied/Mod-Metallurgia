@@ -1,6 +1,7 @@
 {
   "values": [
     "metallurgia:shaping_table",
-    "metallurgia:bellows"
+    "metallurgia:bellows",
+    "metallurgia:smithing_bench"
   ]
 }

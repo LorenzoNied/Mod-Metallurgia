@@ -1,0 +1,101 @@
+package com.metallurgia.forging;
+
+import com.metallurgia.registry.ModMenus;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * The hammering minigame. The client draws the moving marker and decides, at click time,
+ * whether the strike was perfect, good or a miss; it sends that as a menu button
+ * (0 miss, 1 good, 2 perfect). The server checks the piece is still hot and applies it.
+ */
+public class ForgingMenu extends AbstractContainerMenu {
+    public static final int DATA_PURITY = 0;
+    public static final int DATA_TEMPERATURE = 1;
+    public static final int DATA_WORK_TEMPERATURE = 2;
+    public static final int DATA_MELTING_POINT = 3;
+    public static final int DATA_DIFFICULTY = 4;
+    public static final int DATA_HAMMER_BONUS = 5;   // thousandths
+    public static final int DATA_HAS_PIECE = 6;
+    public static final int DATA_COUNT = 7;
+
+    private final @Nullable ForgingAnvilBlockEntity anvil;
+    private final ContainerData data;
+
+    // Client side
+    public ForgingMenu(int containerId, Inventory inventory) {
+        super(ModMenus.FORGING.get(), containerId);
+        this.anvil = null;
+        this.data = new SimpleContainerData(DATA_COUNT);
+        addDataSlots(data);
+    }
+
+    // Server side
+    public ForgingMenu(int containerId, Inventory inventory, ForgingAnvilBlockEntity anvil, float hammerBonus) {
+        super(ModMenus.FORGING.get(), containerId);
+        this.anvil = anvil;
+        ServerLevel level = (ServerLevel) anvil.getLevel();
+        this.data = new ContainerData() {
+            @Override
+            public int get(int index) {
+                ItemStack piece = anvil.piece();
+                return switch (index) {
+                    case DATA_PURITY -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.PURITY.get(), 0);
+                    case DATA_TEMPERATURE -> anvil.temperature(level);
+                    case DATA_WORK_TEMPERATURE -> anvil.workTemperature(level);
+                    case DATA_MELTING_POINT -> anvil.meltingPoint(level);
+                    case DATA_DIFFICULTY -> anvil.difficulty(level);
+                    case DATA_HAMMER_BONUS -> Math.round(hammerBonus * 1000);
+                    case DATA_HAS_PIECE -> piece.isEmpty() ? 0 : 1;
+                    default -> 0;
+                };
+            }
+
+            @Override
+            public void set(int index, int value) {}
+
+            @Override
+            public int getCount() {
+                return DATA_COUNT;
+            }
+        };
+        addDataSlots(data);
+    }
+
+    public int get(int index) {
+        return data.get(index);
+    }
+
+    /** A strike from the client: 0 miss, 1 good, 2 perfect. */
+    @Override
+    public boolean clickMenuButton(Player player, int buttonId) {
+        if (anvil == null || buttonId < 0 || buttonId > 2 || !(player.level() instanceof ServerLevel level)) {
+            return buttonId >= 0 && buttonId <= 2;
+        }
+        ItemStack hammer = player.getMainHandItem();
+        if (!SmithHammerItem.isHammer(hammer)) return false;
+        if (anvil.strike(level, buttonId)) {
+            hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
+        }
+        return true;
+    }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int slotIndex) {
+        return ItemStack.EMPTY;
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return anvil == null || (!anvil.isRemoved() && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(anvil.getBlockPos())) < 64
+                && SmithHammerItem.isHammer(player.getMainHandItem()));
+    }
+}

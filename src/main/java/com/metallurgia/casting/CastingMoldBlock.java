@@ -63,7 +63,7 @@ public class CastingMoldBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (!(stack.getItem() instanceof TongsItem) || !(level.getBlockEntity(pos) instanceof CastingMoldBlockEntity mold)) {
+        if (!TongsItem.isTongs(stack) || !(level.getBlockEntity(pos) instanceof CastingMoldBlockEntity mold)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (level instanceof ServerLevel serverLevel) {

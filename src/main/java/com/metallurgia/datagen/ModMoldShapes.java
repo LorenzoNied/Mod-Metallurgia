@@ -35,7 +35,7 @@ public final class ModMoldShapes {
             new Entry("dagger_blade", 2, 90, "Dagger Blade", "Lâmina de Adaga"),
             new Entry("stiletto_blade", 2, 90, "Stiletto Blade", "Lâmina de Punhal"),
             new Entry("throwing_knife_blade", 2, 90, "Throwing Knife Blade", "Lâmina de Faca de Arremesso"),
-            new Entry("spear_head", 3, 180, "Spearhead", "Ponta de Lança"),
+            new Entry("spear_head", 3, 180, "Pike Head", "Ponta de Pique"),
             new Entry("halberd_head", 3, 360, "Halberd Head", "Cabeça de Alabarda"),
             new Entry("glaive_blade", 3, 270, "Glaive Blade", "Lâmina de Glaive"),
             new Entry("flanged_mace_head", 3, 270, "Flanged Mace Head", "Cabeça de Maça Flangeada"),

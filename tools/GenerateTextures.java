@@ -149,6 +149,7 @@ public class GenerateTextures {
         generateFurnace(blockDir, itemDir);
         generateCasting(blockDir, itemDir);
         generateLaterPhases(blockDir, itemDir);
+        generateForging(blockDir, itemDir);
         generateMoltenMetal(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         System.out.println("Generated molten metal textures");
@@ -605,6 +606,170 @@ public class GenerateTextures {
         }
         System.out.println("Generated phase 6-8 textures");
     }
+    // ---- forging, tools, weapons and armor (phases 9 to 12) ----
+
+    static final int WOOD = 0x7A5A34, LEATHER_GRIP = 0x5A3A22;
+
+    static void generateForging(File blockDir, File itemDir) throws IOException {
+        Random random = new Random(33);
+        // Forging anvil: dark iron.
+        BufferedImage anvil = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage anvilTop = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                anvil.setRGB(x, y, opaque(shade(0x4A4A50, (random.nextFloat() - 0.5F) * 0.15F)));
+                anvilTop.setRGB(x, y, opaque(shade(0x5C5C64, (random.nextFloat() - 0.5F) * 0.1F + (y == 4 || y == 11 ? -0.3F : 0.1F))));
+            }
+        }
+        save(anvil, new File(blockDir, "forging_anvil.png"));
+        save(anvilTop, new File(blockDir, "forging_anvil_top.png"));
+        // Smithing bench: planks with tools lying on top.
+        save(shapingTable("bottom", random), new File(blockDir, "smithing_bench_bottom.png"));
+        save(shapingTable("side", random), new File(blockDir, "smithing_bench_side.png"));
+        BufferedImage benchTop = shapingTable("bottom", random);
+        for (int i = 3; i < 13; i++) benchTop.setRGB(i, 5, opaque(0x6A6A70));
+        for (int i = 4; i < 12; i++) benchTop.setRGB(4 + (i - 4) / 2, i, opaque(0x5A3A22));
+        for (int x = 9; x < 13; x++) for (int y = 9; y < 11; y++) benchTop.setRGB(x, y, opaque(0x8A8A90));
+        save(benchTop, new File(blockDir, "smithing_bench_top.png"));
+
+        File forged = new File(itemDir, "forged");
+        forged.mkdirs();
+        // Basic hammer (copper head) in real colors.
+        BufferedImage hammer = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        drawLine(hammer, 3, 13, 9, 7, WOOD);
+        stamp(hammer, HEADS.get("smith_hammer"), 0xE77C56);
+        save(hammer, new File(itemDir, "smith_hammer.png"));
+
+        for (var e : HEADS.entrySet()) {
+            String id = e.getKey();
+            BufferedImage handle = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            BufferedImage head = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            switch (HANDLES.getOrDefault(id, "stick")) {
+                case "stick" -> drawLine(handle, 3, 13, 9, 7, WOOD);
+                case "long" -> drawLine(handle, 1, 14, 11, 4, WOOD);
+                case "grip" -> drawLine(handle, 2, 13, 5, 10, LEATHER_GRIP);
+                default -> { }
+            }
+            stamp(head, e.getValue(), 0xD8D8D8);
+            save(handle, new File(forged, id + "_handle.png"));
+            save(head, new File(forged, id + "_head.png"));
+        }
+        for (var e : ARMOR.entrySet()) {
+            BufferedImage icon = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            stamp(icon, e.getValue(), 0xD8D8D8);
+            save(icon, new File(forged, e.getKey() + ".png"));
+        }
+
+        // Worn armor: 64x32 grayscale (tinted with the metal color in game).
+        File humanoid = new File(itemDir.getParentFile(), "entity/equipment/humanoid");
+        File leggings = new File(itemDir.getParentFile(), "entity/equipment/humanoid_leggings");
+        humanoid.mkdirs();
+        leggings.mkdirs();
+        save(armorTexture(random), new File(humanoid, "forged.png"));
+        save(armorTexture(random), new File(leggings, "forged.png"));
+        System.out.println("Generated forging textures");
+    }
+
+    static BufferedImage armorTexture(Random random) {
+        BufferedImage img = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 32; y++) {
+            for (int x = 0; x < 64; x++) {
+                int gray = 0xC8 + Math.round((random.nextFloat() - 0.5F) * 20) - (x % 4 == 0 || y % 4 == 0 ? 0x30 : 0);
+                img.setRGB(x, y, opaque((gray << 16) | (gray << 8) | gray));
+            }
+        }
+        return img;
+    }
+
+    /** Draws a 1-pixel line with a darker pixel under it for depth. */
+    static void drawLine(BufferedImage img, int x0, int y0, int x1, int y1, int color) {
+        int steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+        for (int i = 0; i <= steps; i++) {
+            int x = x0 + Math.round((x1 - x0) * i / (float) steps);
+            int y = y0 + Math.round((y1 - y0) * i / (float) steps);
+            img.setRGB(x, y, opaque(color));
+            if (y + 1 < 16) img.setRGB(x, y + 1, opaque(shade(color, -0.4F)));
+        }
+    }
+
+    /** Copies a template (o = outline, h = light, m = mid, s = shade) onto an image in a color. */
+    static void stamp(BufferedImage img, String[] template, int color) {
+        BufferedImage sprite = sprite(template, color);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int p = sprite.getRGB(x, y);
+                if ((p >>> 24) != 0) img.setRGB(x, y, p);
+            }
+        }
+    }
+
+    static final java.util.Map<String, String> HANDLES = java.util.Map.ofEntries(
+            java.util.Map.entry("tongs", "none"),
+            java.util.Map.entry("longsword", "grip"), java.util.Map.entry("katana", "grip"), java.util.Map.entry("rapier", "grip"),
+            java.util.Map.entry("greatsword", "grip"), java.util.Map.entry("dagger", "grip"), java.util.Map.entry("stiletto", "grip"),
+            java.util.Map.entry("throwing_knife", "none"),
+            java.util.Map.entry("pike", "long"), java.util.Map.entry("halberd", "long"), java.util.Map.entry("glaive", "long"),
+            java.util.Map.entry("warhammer", "long"), java.util.Map.entry("war_axe", "long"));
+
+    static final java.util.Map<String, String[]> HEADS = new java.util.LinkedHashMap<>();
+    static final java.util.Map<String, String[]> ARMOR = new java.util.LinkedHashMap<>();
+    static {
+        HEADS.put("pickaxe", rows(1, "...ooooooo......", "..ohhhhhhmo.....", ".ohmmo...omo....", ".oms.......omo..", "..o..........o.."));
+        HEADS.put("axe", rows(1, ".......ooo......", "......ohhmo.....", ".....ohmmmo.....", ".....ommmso.....", "......osso......"));
+        HEADS.put("shovel", rows(1, "..........ooo...", ".........ohhmo..", ".........ommmo..", "..........osso.."));
+        HEADS.put("hoe", rows(2, ".......ooooo....", "......ohhhmmo...", "......oso..oo..."));
+        HEADS.put("smith_hammer", rows(2, ".......oooooo...", "......ohhhhmmo..", "......ommmmsso..", ".......oooooo..."));
+        HEADS.put("tongs", rows(1, "..oo........oo..", "..ohs......sho..", "...oms....smo...", "....oms..smo....", ".....omssmo.....",
+                "......ohho......", "......omso......", ".....oms.so.....", "....oms...so....", "...oms.....so...", "..oms.......so..", "..oo.........o.."));
+        HEADS.put("longsword", diagonalBlade(6, 2, 13, true));
+        HEADS.put("katana", diagonalBlade(6, 1, 13, true));
+        HEADS.put("rapier", diagonalBlade(6, 1, 14, true));
+        HEADS.put("greatsword", diagonalBlade(6, 2, 14, true));
+        HEADS.put("dagger", diagonalBlade(5, 1, 10, true));
+        HEADS.put("stiletto", diagonalBlade(5, 1, 9, false));
+        HEADS.put("throwing_knife", diagonalBlade(4, 1, 10, false));
+        HEADS.put("pike", rows(0, "..............oo", ".............ohm", "............ohmo", "............omo."));
+        HEADS.put("halberd", rows(1, "..........o.....", ".........ohoo...", "........ohmmmo..", "........ommmso..", ".........ooso...", "..........o....."));
+        HEADS.put("glaive", rows(0, "..............o.", ".............oho", "............ohmo", "...........ohmo.", "..........omso.."));
+        HEADS.put("flanged_mace", rows(3, "........o.o.o...", ".......ohhmmo...", "......ohmmmmso..", ".......ommmso...", "........o.o.o..."));
+        HEADS.put("warhammer", rows(2, "........oooooo..", ".......ohhhhmmo.", ".......ommmmsso.", "........oooooo.."));
+        HEADS.put("war_axe", rows(1, "........o...o...", ".......ohoooho..", "......ohmmmmmo..", "......ommmmmso..", ".......osooso...", "........o...o..."));
+        ARMOR.put("helmet", rows(3, "....oooooooo....", "...ohhhhhhmmo...", "..ohmmmmmmmmso..", "..omo......omo..", "..oso......oso..", "..oo........oo.."));
+        ARMOR.put("chestplate", rows(1, "..ooo......ooo..", ".ohho......ohmo.", ".ohmooooooooomo.", ".ommmhhhhhmmmso.", "..ommmmmmmmmso..",
+                "..ommmmmmmmmso..", "..ommmmmmmmmso..", "..ommmmmmmmmso..", "..osssssssssso..", "..oooooooooooo.."));
+        ARMOR.put("leggings", rows(2, "...oooooooooo...", "...ohhhhhhhmo...", "...ommmmmmmso...", "...ommo..omso...", "...ommo..omso...",
+                "...ommo..omso...", "...osso..osso...", "...oooo..oooo..."));
+        ARMOR.put("boots", rows(7, "...ooo....ooo...", "...ohmo...ohmo..", "...ommo...ommo..", "..ommmo..ommmo..", "..ossso..ossso..", "..ooooo..ooooo.."));
+    }
+
+    static String[] rows(int top, String... lines) {
+        String[] g = new String[16];
+        java.util.Arrays.fill(g, "................");
+        System.arraycopy(lines, 0, g, top, lines.length);
+        return g;
+    }
+
+    /** A blade going up-right from (start, 15 - start), with an optional crossguard. */
+    static String[] diagonalBlade(int start, int width, int end, boolean guard) {
+        char[][] g = new char[16][16];
+        for (char[] r : g) java.util.Arrays.fill(r, '.');
+        for (int x = start; x <= end; x++) {
+            int y = 15 - x;
+            for (int w = 0; w <= width; w++) {
+                if (y + w < 16) g[y + w][x] = w == 0 ? 'h' : w == width ? 's' : 'm';
+            }
+        }
+        if (guard) {
+            for (int i = -2; i <= 2; i++) {
+                int gx = start - 1 + i, gy = 15 - start + i;
+                if (gx >= 0 && gx < 16 && gy >= 0 && gy < 16) g[gy][gx] = 'o';
+            }
+        }
+        String[] out = new String[16];
+        for (int y = 0; y < 16; y++) out[y] = new String(g[y]);
+        return out;
+    }
+
     // ---- molten metal (grayscale, tinted in game) ----
 
     /**

@@ -1,0 +1,9 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "main_shape": "metallurgia:hoe_head",
+  "result": "metallurgia:forged_hoe"
+}

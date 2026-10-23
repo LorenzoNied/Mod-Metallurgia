@@ -1,0 +1,12 @@
+{
+  "extras": [
+    {
+      "shape": "metallurgia:guard"
+    },
+    {
+      "ingredient": "minecraft:leather"
+    }
+  ],
+  "main_shape": "metallurgia:rapier_blade",
+  "result": "metallurgia:forged_rapier"
+}

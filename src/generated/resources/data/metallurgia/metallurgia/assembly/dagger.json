@@ -1,0 +1,9 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:leather"
+    }
+  ],
+  "main_shape": "metallurgia:dagger_blade",
+  "result": "metallurgia:forged_dagger"
+}

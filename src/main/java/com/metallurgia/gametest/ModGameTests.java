@@ -8,6 +8,10 @@ import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastPieces;
 import com.metallurgia.casting.CastingMoldBlockEntity;
 import com.metallurgia.casting.FaucetBlock;
+import com.metallurgia.casting.Heat;
+import com.metallurgia.forging.AssemblyRecipe;
+import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.forging.ForgingAnvilBlockEntity;
 import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.furnace.FireboxBlockEntity;
 import com.metallurgia.furnace.FurnaceControllerBlock;
@@ -90,6 +94,10 @@ public final class ModGameTests {
             FUNCTIONS.register("alloy_proportions", () -> ModGameTests::alloyProportions);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> FURNACE_5X5 =
             FUNCTIONS.register("furnace_5x5", () -> ModGameTests::furnace5x5);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ANVIL_STRIKE =
+            FUNCTIONS.register("anvil_strike", () -> ModGameTests::anvilStrike);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ASSEMBLY_STATS =
+            FUNCTIONS.register("assembly_stats", () -> ModGameTests::assemblyStats);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CASTING_TIN_INGOT =
             FUNCTIONS.register("casting_tin_ingot", () -> ModGameTests::castingTinIngot);
 
@@ -102,7 +110,7 @@ public final class ModGameTests {
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"));
         for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW, MOLTEN_METALS_LINKED,
                 MOLD_SHAPES_LOADED, MOLD_FIRING_KEEPS_SHAPE, MELTING_RECIPES, FURNACE_VALIDATION, CAST_PIECE_RESULTS,
-                GUIDE_RECIPES_EXIST, BELLOWS_BONUS, ALLOY_PROPORTIONS, FURNACE_5X5)) {
+                GUIDE_RECIPES_EXIST, BELLOWS_BONUS, ALLOY_PROPORTIONS, FURNACE_5X5, ANVIL_STRIKE, ASSEMBLY_STATS)) {
             // "minecraft:empty" is a 1x1x1 empty structure; these tests run in a single tick.
             event.registerTest(function.getId(), new FunctionGameTestInstance(function.key(),
                     new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 20, 0, true)));
@@ -365,6 +373,68 @@ public final class ModGameTests {
                         && result.maxTemperature() == 1600,
                 "Unexpected 5x5 values: size " + result.size() + ", " + result.capacity() + " mB, " + result.itemSlots() + " slots, level " + result.level());
         helper.succeed();
+    }
+
+    /** A perfect strike on a hot piece raises purity by 8 and cools it; a strike right after is refused. */
+    private static void anvilStrike(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(0, 0, 0);
+        helper.setBlock(pos, ModBlocks.FORGING_ANVIL.get().defaultBlockState());
+        var anvil = helper.getBlockEntity(pos, ForgingAnvilBlockEntity.class);
+        ServerLevel level = helper.getLevel();
+        anvil.setPiece(CastPieces.hot(Metal.IRON, ModRegistries.shapeKey("katana_blade"), new Heat(level.getGameTime(), 1538)));
+        int before = anvil.temperature(level);
+        helper.assertTrue(anvil.canStrike(level), "A fresh hot piece should be workable");
+        helper.assertTrue(anvil.strike(level, 2), "Strike should be accepted");
+        helper.assertTrue(anvil.piece().get(ModDataComponents.PURITY.get()) == 18, "10 + 8 = 18 purity, got " + anvil.piece().get(ModDataComponents.PURITY.get()));
+        helper.assertTrue(anvil.temperature(level) < before, "A strike should cool the piece");
+        helper.assertFalse(anvil.strike(level, 2), "A second strike in the same tick should be refused");
+        helper.succeed();
+    }
+
+    /** Assembling forged items applies metal stats, quality and quenching exactly as designed. */
+    private static void assemblyStats(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        // Iron pickaxe head, Common quality (purity 30), not quenched = vanilla iron pickaxe: 250 uses, 3 attack.
+        ItemStack head = part(Metal.IRON, "pickaxe_head", 30, false, 1);
+        ItemStack pickaxe = AssemblyRecipe.find(List.of(head, new ItemStack(Items.STICK)), registries);
+        helper.assertTrue(pickaxe != null && pickaxe.is(ModItems.FORGED.get(ForgedKind.PICKAXE).get()), "Pickaxe head + stick should make a forged pickaxe");
+        helper.assertTrue(pickaxe.getMaxDamage() == 250, "Common iron pickaxe should have 250 uses, got " + pickaxe.getMaxDamage());
+        helper.assertTrue(attack(pickaxe) == 3.0, "Common iron pickaxe attack modifier should be 3, got " + attack(pickaxe));
+        helper.assertTrue(pickaxe.get(net.minecraft.core.component.DataComponents.TOOL) != null, "Pickaxe should be a mining tool");
+
+        // Excellent (purity 80) and quenched: 250 x 1.35 x 1.10 = 371 uses.
+        ItemStack fine = AssemblyRecipe.find(List.of(part(Metal.IRON, "pickaxe_head", 80, true, 1), new ItemStack(Items.STICK)), registries);
+        helper.assertTrue(fine != null && fine.getMaxDamage() == 371, "Excellent quenched pickaxe should have 371 uses, got " + (fine == null ? "none" : fine.getMaxDamage()));
+
+        // Iron longsword, Common: (3 + 2) x 1.15 = 5.75 attack.
+        ItemStack sword = AssemblyRecipe.find(List.of(part(Metal.IRON, "longsword_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1),
+                new ItemStack(Items.LEATHER)), registries);
+        helper.assertTrue(sword != null && Math.abs(attack(sword) - 5.75) < 0.001, "Common iron longsword attack should be 5.75, got " + (sword == null ? "none" : attack(sword)));
+
+        // Iron chestplate: 4 plates + 4 nuggets + 2 leather -> 6 armor.
+        ItemStack chest = AssemblyRecipe.find(List.of(part(Metal.IRON, "plate", 30, false, 4), new ItemStack(Items.IRON_NUGGET, 4),
+                new ItemStack(Items.LEATHER, 2)), registries);
+        helper.assertTrue(chest != null && chest.get(net.minecraft.core.component.DataComponents.EQUIPPABLE) != null, "Plates should make a wearable chestplate");
+
+        // Wrong extras: no result.
+        helper.assertTrue(AssemblyRecipe.find(List.of(head, new ItemStack(Items.DIRT)), registries) == null, "Dirt is not part of any recipe");
+        helper.succeed();
+    }
+
+    private static ItemStack part(Metal metal, String shape, int purity, boolean quenched, int count) {
+        ItemStack stack = CastPieces.cold(metal, ModRegistries.shapeKey(shape)).copyWithCount(count);
+        stack.set(ModDataComponents.PURITY.get(), purity);
+        if (quenched) stack.set(ModDataComponents.QUENCHED.get(), true);
+        return stack;
+    }
+
+    private static double attack(ItemStack stack) {
+        var modifiers = stack.getOrDefault(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS,
+                net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY);
+        for (var entry : modifiers.modifiers()) {
+            if (entry.attribute().equals(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)) return entry.modifier().amount();
+        }
+        return 0;
     }
 
     private static List<Block> blocksOf(Metal metal) {

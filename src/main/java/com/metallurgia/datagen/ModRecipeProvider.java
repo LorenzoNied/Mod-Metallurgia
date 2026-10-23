@@ -85,6 +85,40 @@ public class ModRecipeProvider extends RecipeProvider {
         meltingRecipes();
         castingRecipes();
         wallRecipes();
+        forgingRecipes();
+    }
+
+    // ---- forging and assembly (phases 9 and 10) ----
+
+    private void forgingRecipes() {
+        // Basic smith's hammer: copper head on a stick (forged hammers come from the smithing bench).
+        shaped(RecipeCategory.TOOLS, ModItems.SMITH_HAMMER.get())
+                .define('C', Items.COPPER_INGOT)
+                .define('S', Items.STICK)
+                .pattern("CCC")
+                .pattern(" S ")
+                .pattern(" S ")
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                .save(output);
+        // Forging anvil: iron blocks on an iron foot.
+        shaped(RecipeCategory.DECORATIONS, ModItems.FORGING_ANVIL.get())
+                .define('B', Items.IRON_BLOCK)
+                .define('I', Items.IRON_INGOT)
+                .pattern("BBB")
+                .pattern(" I ")
+                .pattern("III")
+                .unlockedBy("has_iron_block", has(Items.IRON_BLOCK))
+                .save(output);
+        // Smithing bench: iron and leather on planks.
+        shaped(RecipeCategory.DECORATIONS, ModItems.SMITHING_BENCH.get())
+                .define('I', Items.IRON_INGOT)
+                .define('L', Items.LEATHER)
+                .define('P', ItemTags.PLANKS)
+                .pattern("ILI")
+                .pattern("PPP")
+                .pattern("PPP")
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .save(output);
     }
 
     // ---- furnace levels 2 to 5 (phase 8) ----

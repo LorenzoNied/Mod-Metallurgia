@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "metallurgia:block/forging_anvil",
+    "metal": "metallurgia:block/forging_anvil",
+    "top": "metallurgia:block/forging_anvil_top"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 3], "to": [14, 3, 13],
+      "faces": {
+        "north": {"uv": [2, 13, 14, 16], "texture": "#metal"},
+        "south": {"uv": [2, 13, 14, 16], "texture": "#metal"},
+        "east":  {"uv": [3, 13, 13, 16], "texture": "#metal"},
+        "west":  {"uv": [3, 13, 13, 16], "texture": "#metal"},
+        "up":    {"uv": [2, 3, 14, 13], "texture": "#metal"},
+        "down":  {"uv": [2, 3, 14, 13], "texture": "#metal", "cullface": "down"}
+      }
+    },
+    {
+      "from": [5, 3, 5], "to": [11, 7, 11],
+      "faces": {
+        "north": {"uv": [5, 9, 11, 13], "texture": "#metal"},
+        "south": {"uv": [5, 9, 11, 13], "texture": "#metal"},
+        "east":  {"uv": [5, 9, 11, 13], "texture": "#metal"},
+        "west":  {"uv": [5, 9, 11, 13], "texture": "#metal"}
+      }
+    },
+    {
+      "from": [1, 7, 4], "to": [15, 10, 12],
+      "faces": {
+        "north": {"uv": [1, 6, 15, 9], "texture": "#metal"},
+        "south": {"uv": [1, 6, 15, 9], "texture": "#metal"},
+        "east":  {"uv": [4, 6, 12, 9], "texture": "#metal"},
+        "west":  {"uv": [4, 6, 12, 9], "texture": "#metal"},
+        "up":    {"uv": [1, 4, 15, 12], "texture": "#top"},
+        "down":  {"uv": [1, 4, 15, 12], "texture": "#metal"}
+      }
+    }
+  ]
+}

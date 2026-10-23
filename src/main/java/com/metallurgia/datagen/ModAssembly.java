@@ -1,0 +1,87 @@
+package com.metallurgia.datagen;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import com.metallurgia.Metallurgia;
+import com.metallurgia.forging.AssemblyRecipe;
+import com.metallurgia.forging.AssemblyRecipe.Extra;
+import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.metal.Metal;
+import com.metallurgia.registry.ModItems;
+import com.metallurgia.registry.ModRegistries;
+
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
+
+/**
+ * Default smithing bench recipes (data/metallurgia/metallurgia/assembly/*.json).
+ * Tools: head + stick. Swords: blade + guard + leather grip. Polearms: head + 2 sticks.
+ * Armor: plates + rivets (any nugget) + leather lining (phase 12 table).
+ */
+public final class ModAssembly {
+    public static void bootstrap(BootstrapContext<AssemblyRecipe> context) {
+        Extra stick = item(Items.STICK, 1);
+        Extra twoSticks = item(Items.STICK, 2);
+        Extra leather = item(Items.LEATHER, 1);
+        Extra guard = shape("guard", 1);
+
+        add(context, ForgedKind.PICKAXE, "pickaxe_head", 1, stick);
+        add(context, ForgedKind.AXE, "axe_head", 1, stick);
+        add(context, ForgedKind.SHOVEL, "shovel_head", 1, stick);
+        add(context, ForgedKind.HOE, "hoe_head", 1, stick);
+        add(context, ForgedKind.HAMMER, "hammer_head", 1, stick);
+        add(context, ForgedKind.TONGS, "handle", 2);
+
+        add(context, ForgedKind.LONGSWORD, "longsword_blade", 1, guard, leather);
+        add(context, ForgedKind.KATANA, "katana_blade", 1, guard, leather);
+        add(context, ForgedKind.RAPIER, "rapier_blade", 1, guard, leather);
+        add(context, ForgedKind.GREATSWORD, "greatsword_blade", 1, guard, leather);
+        add(context, ForgedKind.DAGGER, "dagger_blade", 1, leather);
+        add(context, ForgedKind.STILETTO, "stiletto_blade", 1, leather);
+        add(context, ForgedKind.THROWING_KNIFE, "throwing_knife_blade", 1, 4);
+        add(context, ForgedKind.PIKE, "spear_head", 1, twoSticks);
+        add(context, ForgedKind.HALBERD, "halberd_head", 1, twoSticks);
+        add(context, ForgedKind.GLAIVE, "glaive_blade", 1, twoSticks);
+        add(context, ForgedKind.FLANGED_MACE, "flanged_mace_head", 1, shape("handle", 1));
+        add(context, ForgedKind.WARHAMMER, "warhammer_head", 1, twoSticks);
+        add(context, ForgedKind.WAR_AXE, "war_axe_head", 1, twoSticks);
+
+        add(context, ForgedKind.HELMET, "plate", 3, rivets(2), item(Items.LEATHER, 1));
+        add(context, ForgedKind.CHESTPLATE, "plate", 4, rivets(4), item(Items.LEATHER, 2));
+        add(context, ForgedKind.LEGGINGS, "plate", 4, rivets(4), item(Items.LEATHER, 2));
+        add(context, ForgedKind.BOOTS, "plate", 2, rivets(2), item(Items.LEATHER, 1));
+    }
+
+    private static void add(BootstrapContext<AssemblyRecipe> context, ForgedKind kind, String mainShape, int mainCount, Extra... extras) {
+        add(context, kind, mainShape, mainCount, 1, extras);
+    }
+
+    private static void add(BootstrapContext<AssemblyRecipe> context, ForgedKind kind, String mainShape, int mainCount, int count, Extra... extras) {
+        context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, kind.id)),
+                new AssemblyRecipe(ModRegistries.shapeKey(mainShape), mainCount, List.of(extras), ModItems.FORGED.get(kind).get(), count));
+    }
+
+    private static Extra item(ItemLike item, int count) {
+        return new Extra(Optional.empty(), Optional.of(Ingredient.of(item)), count);
+    }
+
+    private static Extra shape(String shape, int count) {
+        return new Extra(Optional.of(ModRegistries.shapeKey(shape)), Optional.empty(), count);
+    }
+
+    /** Rivets: nuggets of any metal (vanilla iron, gold, copper and every mod metal). */
+    private static Extra rivets(int count) {
+        List<Item> nuggets = new ArrayList<>(List.of(Items.IRON_NUGGET, Items.GOLD_NUGGET, Items.COPPER_NUGGET));
+        for (Metal metal : Metal.ingotMetals()) nuggets.add(ModItems.NUGGETS.get(metal).get());
+        return new Extra(Optional.empty(), Optional.of(Ingredient.of(nuggets.stream())), count);
+    }
+
+    private ModAssembly() {}
+}

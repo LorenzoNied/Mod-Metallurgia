@@ -4,10 +4,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.fluid.MoltenMetal;
+import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModBlocks;
@@ -24,8 +26,10 @@ import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
@@ -88,6 +92,37 @@ public class ModModelProvider extends ModelProvider {
         furnaceModels(blockModels, itemModels);
         castingModels(blockModels, itemModels);
         laterPhaseModels(blockModels, itemModels);
+        forgingModels(blockModels, itemModels);
+    }
+
+    // ---- forging, assembly, weapons and armor (phases 9 to 12) ----
+
+    /** A handheld item with two layers: layer0 = handle (not tinted), layer1 = metal part (tinted). */
+    private static final ModelTemplate TWO_LAYERED_HANDHELD = new ModelTemplate(
+            Optional.of(Identifier.withDefaultNamespace("item/handheld")), Optional.empty(), TextureSlot.LAYER0, TextureSlot.LAYER1);
+
+    private void forgingModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        // Hand-made anvil model (models/block/forging_anvil.json).
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FORGING_ANVIL.get(),
+                BlockModelGenerators.plainVariant(id("block/forging_anvil"))));
+        itemModels.itemModelOutput.accept(ModItems.FORGING_ANVIL.get(), ItemModelUtils.plainModel(id("block/forging_anvil")));
+        blockModels.createTrivialBlock(ModBlocks.SMITHING_BENCH.get(), TexturedModel.CUBE_BOTTOM_TOP);
+        itemModels.generateFlatItem(ModItems.SMITH_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+
+        // Forged items: the metal part takes the color stored in custom_model_data (set when assembled).
+        ItemTintSource metalTint = new CustomModelDataSource(0, 0xA0A0A0);
+        for (ForgedKind kind : ForgedKind.values()) {
+            Item item = ModItems.FORGED.get(kind).get();
+            Identifier model = id("item/forged/" + kind.id);
+            if (kind.category == ForgedKind.Category.ARMOR) {
+                ModelTemplates.FLAT_ITEM.create(model, TextureMapping.layer0(new Material(model)), itemModels.modelOutput);
+                itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, metalTint));
+            } else {
+                TWO_LAYERED_HANDHELD.create(model, TextureMapping.layered(new Material(id("item/forged/" + kind.id + "_handle")),
+                        new Material(id("item/forged/" + kind.id + "_head"))), itemModels.modelOutput);
+                itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, ItemModelUtils.constantTint(0xFFFFFF), metalTint));
+            }
+        }
     }
 
     // ---- bellows (phase 6), alloys (phase 7), furnace levels (phase 8) ----

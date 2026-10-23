@@ -8,6 +8,10 @@ import com.metallurgia.casting.CastPieceItem;
 import com.metallurgia.casting.HotPieceItem;
 import com.metallurgia.casting.TongsItem;
 import com.metallurgia.config.StartupConfig;
+import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.forging.SmithHammerItem;
+import com.metallurgia.forging.ThrowingKnifeItem;
 import com.metallurgia.guide.GuideBookItem;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldItem;
@@ -104,6 +108,26 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS);
     public static final DeferredItem<BlockItem> MECHANICAL_BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_BELLOWS);
     public static final DeferredItem<Item> COAL_DUST = ITEMS.registerSimpleItem("coal_dust");
+
+    // ---- forging (phase 9) ----
+
+    public static final DeferredItem<BlockItem> FORGING_ANVIL = ITEMS.registerSimpleBlockItem(ModBlocks.FORGING_ANVIL);
+    public static final DeferredItem<SmithHammerItem> SMITH_HAMMER = ITEMS.registerItem("smith_hammer", SmithHammerItem::new, p -> p.durability(200));
+
+    // ---- assembly (phase 10), weapons (phase 11), armor (phase 12) ----
+
+    public static final DeferredItem<BlockItem> SMITHING_BENCH = ITEMS.registerSimpleBlockItem(ModBlocks.SMITHING_BENCH);
+    public static final Map<ForgedKind, DeferredItem<? extends ForgedItem>> FORGED = new EnumMap<>(ForgedKind.class);
+
+    static {
+        for (ForgedKind kind : ForgedKind.values()) {
+            if (kind == ForgedKind.THROWING_KNIFE) {
+                FORGED.put(kind, ITEMS.registerItem(kind.itemId(), ThrowingKnifeItem::new, p -> p.stacksTo(16)));
+            } else {
+                FORGED.put(kind, ITEMS.registerItem(kind.itemId(), p -> new ForgedItem(p, kind), p -> p.stacksTo(1)));
+            }
+        }
+    }
 
     // ---- guide ----
 

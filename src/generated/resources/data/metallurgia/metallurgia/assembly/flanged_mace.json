@@ -1,0 +1,9 @@
+{
+  "extras": [
+    {
+      "shape": "metallurgia:handle"
+    }
+  ],
+  "main_shape": "metallurgia:flanged_mace_head",
+  "result": "metallurgia:forged_flanged_mace"
+}

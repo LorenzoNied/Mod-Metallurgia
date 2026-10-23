@@ -2,13 +2,23 @@ package com.metallurgia.casting;
 
 import com.metallurgia.registry.ModDataComponents;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -38,6 +48,35 @@ public class HotPieceItem extends CastPieceItem {
             replace(player.getInventory(), stack, ItemStack.EMPTY);
             player.drop(dropped, false, Prediction.SERVER_ONLY);
         }
+    }
+
+    /**
+     * Quenching (phase 10): using a hot piece on a water cauldron cools it at once, uses one
+     * level of water, and marks the part as quenched (extra durability for the finished item).
+     */
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(Blocks.WATER_CAULDRON)) {
+            return InteractionResult.PASS;
+        }
+        if (level instanceof ServerLevel serverLevel) {
+            ItemStack hot = context.getItemInHand();
+            Heat heat = hot.get(ModDataComponents.HEAT.get());
+            ItemStack cooled = CastPieces.cooled(hot);
+            if (heat != null && !heat.isCold(level.getGameTime()) && cooled.is(com.metallurgia.registry.ModItems.CAST_PIECE.get())) {
+                cooled.set(ModDataComponents.QUENCHED.get(), true);
+            }
+            if (context.getPlayer() != null) {
+                context.getPlayer().setItemInHand(context.getHand(), cooled);
+            }
+            LayeredCauldronBlock.lowerFillLevel(state, level, pos);
+            level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
+            serverLevel.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 12, 0.25, 0.2, 0.25, 0.02);
+        }
+        return InteractionResult.SUCCESS;
     }
 
     /** Burning: like stepping into fire for a moment. */

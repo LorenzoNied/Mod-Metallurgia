@@ -1,0 +1,116 @@
+package com.metallurgia.forging;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import com.metallurgia.metal.Metal;
+import com.metallurgia.mold.MoldShape;
+import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModItems;
+import com.metallurgia.registry.ModRegistries;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * A smithing bench recipe, from data/&lt;namespace&gt;/metallurgia/assembly/&lt;name&gt;.json.
+ * The main part (cast pieces of one shape, all the same metal) decides the metal and quality
+ * of the result; extras are other cast pieces (any metal) or plain items (sticks, leather...).
+ * The bench grid must hold exactly these things.
+ *
+ * @param mainShape cast shape of the main part (e.g. pickaxe_head)
+ * @param mainCount how many main pieces (armor needs several plates)
+ * @param extras    the other ingredients
+ * @param result    the forged item made
+ * @param count     how many (throwing knives: 4)
+ */
+public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, List<Extra> extras, Item result, int count) {
+    /** Either a cast piece of a shape (any metal) or an ingredient, with a count. */
+    public record Extra(Optional<ResourceKey<MoldShape>> shape, Optional<Ingredient> ingredient, int count) {
+        public static final Codec<Extra> CODEC = RecordCodecBuilder.create(i -> i.group(
+                ResourceKey.codec(ModRegistries.MOLD_SHAPE).optionalFieldOf("shape").forGetter(Extra::shape),
+                Ingredient.CODEC.optionalFieldOf("ingredient").forGetter(Extra::ingredient),
+                Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(Extra::count)
+        ).apply(i, Extra::new));
+
+        public boolean matches(ItemStack stack) {
+            if (shape.isPresent()) {
+                return stack.is(ModItems.CAST_PIECE.get()) && shape.get().equals(stack.get(ModDataComponents.MOLD_SHAPE.get()));
+            }
+            return ingredient.isPresent() && ingredient.get().test(stack);
+        }
+    }
+
+    public static final Codec<AssemblyRecipe> CODEC = RecordCodecBuilder.create(i -> i.group(
+            ResourceKey.codec(ModRegistries.MOLD_SHAPE).fieldOf("main_shape").forGetter(AssemblyRecipe::mainShape),
+            Codec.intRange(1, 64).optionalFieldOf("main_count", 1).forGetter(AssemblyRecipe::mainCount),
+            Extra.CODEC.listOf().optionalFieldOf("extras", List.of()).forGetter(AssemblyRecipe::extras),
+            BuiltInRegistries.ITEM.byNameCodec().fieldOf("result").forGetter(AssemblyRecipe::result),
+            Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(AssemblyRecipe::count)
+    ).apply(i, AssemblyRecipe::new));
+
+    private boolean isMain(ItemStack stack) {
+        return stack.is(ModItems.CAST_PIECE.get()) && mainShape.equals(stack.get(ModDataComponents.MOLD_SHAPE.get()));
+    }
+
+    /**
+     * If the grid holds exactly this recipe's ingredients, returns the finished item
+     * (metal from the main parts, purity = their average, quenched only if all were). Otherwise null.
+     */
+    public @Nullable ItemStack assemble(List<ItemStack> grid, HolderLookup.Provider registries) {
+        Metal metal = null;
+        int mainFound = 0;
+        int puritySum = 0;
+        boolean allQuenched = true;
+        int[] extraFound = new int[extras.size()];
+        for (ItemStack stack : grid) {
+            if (stack.isEmpty()) continue;
+            if (isMain(stack)) {
+                Metal pieceMetal = stack.get(ModDataComponents.CAST_METAL.get());
+                if (pieceMetal == null || (metal != null && metal != pieceMetal)) return null; // main parts must match
+                metal = pieceMetal;
+                mainFound += stack.getCount();
+                puritySum += stack.getOrDefault(ModDataComponents.PURITY.get(), 0) * stack.getCount();
+                allQuenched &= Boolean.TRUE.equals(stack.get(ModDataComponents.QUENCHED.get()));
+                continue;
+            }
+            boolean used = false;
+            for (int e = 0; e < extras.size(); e++) {
+                if (extras.get(e).matches(stack)) {
+                    extraFound[e] += stack.getCount();
+                    used = true;
+                    break;
+                }
+            }
+            if (!used) return null; // something that does not belong here
+        }
+        if (metal == null || mainFound != mainCount) return null;
+        for (int e = 0; e < extras.size(); e++) {
+            if (extraFound[e] != extras.get(e).count()) return null;
+        }
+        ItemStack result = new ItemStack(this.result, count);
+        if (this.result instanceof ForgedItem forged) {
+            ForgedStats.apply(result, forged.kind(), metal, puritySum / mainCount, allQuenched, registries);
+        }
+        return result;
+    }
+
+    /** Finds the recipe the grid matches, among all assembly recipes. */
+    public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries) {
+        var recipes = registries.lookupOrThrow(ModRegistries.ASSEMBLY);
+        List<AssemblyRecipe> all = new ArrayList<>(recipes.listElements().map(h -> h.value()).toList());
+        for (AssemblyRecipe recipe : all) {
+            ItemStack result = recipe.assemble(grid, registries);
+            if (result != null) return result;
+        }
+        return null;
+    }
+}

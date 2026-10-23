@@ -6,6 +6,8 @@ import java.util.Map;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.casting.FaucetBlock;
+import com.metallurgia.forging.ForgingAnvilBlock;
+import com.metallurgia.forging.SmithingBenchBlock;
 import com.metallurgia.furnace.BellowsBlock;
 import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.furnace.FurnaceControllerBlock;
@@ -109,6 +111,17 @@ public final class ModBlocks {
         return BLOCKS.registerSimpleBlock(name, () -> BlockBehaviour.Properties.of().mapColor(color)
                 .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(hardness, 6.0F));
     }
+
+    // ---- forging (phase 9) ----
+
+    public static final DeferredBlock<ForgingAnvilBlock> FORGING_ANVIL = BLOCKS.registerBlock("forging_anvil", ForgingAnvilBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 1200.0F)
+                    .sound(SoundType.ANVIL).noOcclusion());
+
+    // ---- assembly (phase 10) ----
+
+    public static final DeferredBlock<SmithingBenchBlock> SMITHING_BENCH = BLOCKS.registerBlock("smithing_bench", SmithingBenchBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD));
 
     // ---- bellows (phase 6) ----
 

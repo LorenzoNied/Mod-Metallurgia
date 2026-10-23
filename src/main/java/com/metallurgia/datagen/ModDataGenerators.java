@@ -23,6 +23,8 @@ public final class ModDataGenerators {
         event.add(ModRegistries.METAL, ModMetalProperties::bootstrap)
                 .add(ModRegistries.MOLD_SHAPE, ModMoldShapes::bootstrap)
                 .add(ModRegistries.ALLOY, ModAlloys::bootstrap)
+                .add(ModRegistries.METAL_STATS, ModMetalStats::bootstrap)
+                .add(ModRegistries.ASSEMBLY, ModAssembly::bootstrap)
                 .add(Registries.FEATURE, ModOreGeneration::features)
                 .add(Registries.PLACED_FEATURE, ModOreGeneration::placedFeatures)
                 .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModOreGeneration::biomeModifiers)

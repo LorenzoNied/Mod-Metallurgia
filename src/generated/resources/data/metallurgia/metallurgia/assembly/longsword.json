@@ -1,0 +1,12 @@
+{
+  "extras": [
+    {
+      "shape": "metallurgia:guard"
+    },
+    {
+      "ingredient": "minecraft:leather"
+    }
+  ],
+  "main_shape": "metallurgia:longsword_blade",
+  "result": "metallurgia:forged_longsword"
+}

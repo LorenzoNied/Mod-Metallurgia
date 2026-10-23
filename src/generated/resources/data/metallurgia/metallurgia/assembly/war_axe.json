@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "main_shape": "metallurgia:war_axe_head",
+  "result": "metallurgia:forged_war_axe"
+}

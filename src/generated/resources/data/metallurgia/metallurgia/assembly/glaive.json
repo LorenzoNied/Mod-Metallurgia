@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "main_shape": "metallurgia:glaive_blade",
+  "result": "metallurgia:forged_glaive"
+}

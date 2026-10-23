@@ -1,0 +1,71 @@
+package com.metallurgia.datagen;
+
+import java.util.Map;
+import java.util.function.BiConsumer;
+
+import com.metallurgia.forging.ForgedKind;
+
+/** Names and messages of phases 9 to 12 (forging, assembly, weapons, armor), in Portuguese and English. */
+public final class ModForgingTexts {
+    // kind -> {Portuguese with %s = metal, English with %s = metal, Portuguese base name, English base name}
+    private static final Map<ForgedKind, String[]> NAMES = Map.ofEntries(
+            Map.entry(ForgedKind.PICKAXE, new String[]{"Picareta de %s", "%s Pickaxe", "Picareta Forjada", "Forged Pickaxe"}),
+            Map.entry(ForgedKind.AXE, new String[]{"Machado de %s", "%s Axe", "Machado Forjado", "Forged Axe"}),
+            Map.entry(ForgedKind.SHOVEL, new String[]{"Pá de %s", "%s Shovel", "Pá Forjada", "Forged Shovel"}),
+            Map.entry(ForgedKind.HOE, new String[]{"Enxada de %s", "%s Hoe", "Enxada Forjada", "Forged Hoe"}),
+            Map.entry(ForgedKind.HAMMER, new String[]{"Martelo de Ferreiro de %s", "%s Smith's Hammer", "Martelo de Ferreiro Forjado", "Forged Smith's Hammer"}),
+            Map.entry(ForgedKind.TONGS, new String[]{"Tenaz de %s", "%s Tongs", "Tenaz Forjada", "Forged Tongs"}),
+            Map.entry(ForgedKind.LONGSWORD, new String[]{"Espada Longa de %s", "%s Longsword", "Espada Longa", "Longsword"}),
+            Map.entry(ForgedKind.KATANA, new String[]{"Katana de %s", "%s Katana", "Katana", "Katana"}),
+            Map.entry(ForgedKind.RAPIER, new String[]{"Rapieira de %s", "%s Rapier", "Rapieira", "Rapier"}),
+            Map.entry(ForgedKind.GREATSWORD, new String[]{"Montante de %s", "%s Greatsword", "Montante", "Greatsword"}),
+            Map.entry(ForgedKind.DAGGER, new String[]{"Adaga de %s", "%s Dagger", "Adaga", "Dagger"}),
+            Map.entry(ForgedKind.STILETTO, new String[]{"Punhal de %s", "%s Stiletto", "Punhal", "Stiletto"}),
+            Map.entry(ForgedKind.THROWING_KNIFE, new String[]{"Faca de Arremesso de %s", "%s Throwing Knife", "Faca de Arremesso", "Throwing Knife"}),
+            Map.entry(ForgedKind.PIKE, new String[]{"Pique de %s", "%s Pike", "Pique", "Pike"}),
+            Map.entry(ForgedKind.HALBERD, new String[]{"Alabarda de %s", "%s Halberd", "Alabarda", "Halberd"}),
+            Map.entry(ForgedKind.GLAIVE, new String[]{"Glaive de %s", "%s Glaive", "Glaive", "Glaive"}),
+            Map.entry(ForgedKind.FLANGED_MACE, new String[]{"Maça Flangeada de %s", "%s Flanged Mace", "Maça Flangeada", "Flanged Mace"}),
+            Map.entry(ForgedKind.WARHAMMER, new String[]{"Martelo de Guerra de %s", "%s Warhammer", "Martelo de Guerra", "Warhammer"}),
+            Map.entry(ForgedKind.WAR_AXE, new String[]{"Machado de Guerra de %s", "%s War Axe", "Machado de Guerra", "War Axe"}),
+            Map.entry(ForgedKind.HELMET, new String[]{"Capacete de %s", "%s Helmet", "Capacete Forjado", "Forged Helmet"}),
+            Map.entry(ForgedKind.CHESTPLATE, new String[]{"Peitoral de %s", "%s Chestplate", "Peitoral Forjado", "Forged Chestplate"}),
+            Map.entry(ForgedKind.LEGGINGS, new String[]{"Calças de %s", "%s Leggings", "Calças Forjadas", "Forged Leggings"}),
+            Map.entry(ForgedKind.BOOTS, new String[]{"Botas de %s", "%s Boots", "Botas Forjadas", "Forged Boots"})
+    );
+
+    public static void add(BiConsumer<String, String> add, boolean pt) {
+        for (ForgedKind kind : ForgedKind.values()) {
+            String[] n = NAMES.get(kind);
+            String key = "item.metallurgia." + kind.itemId();
+            add.accept(key, pt ? n[2] : n[3]);
+            add.accept(key + ".named", pt ? n[0] : n[1]);
+        }
+        add.accept("entity.metallurgia.throwing_knife", pt ? "Faca de Arremesso" : "Throwing Knife");
+        add.accept("item.metallurgia.smith_hammer", pt ? "Martelo de Ferreiro" : "Smith's Hammer");
+        add.accept("block.metallurgia.forging_anvil", pt ? "Bigorna de Forja" : "Forging Anvil");
+        add.accept("block.metallurgia.smithing_bench", pt ? "Bancada de Ferreiro" : "Smithing Bench");
+        add.accept("container.metallurgia.forging", pt ? "Martelando" : "Hammering");
+        add.accept("container.metallurgia.smithing_bench", pt ? "Bancada de Ferreiro" : "Smithing Bench");
+
+        add.accept("quality.metallurgia.rustic", pt ? "Rústica" : "Rustic");
+        add.accept("quality.metallurgia.common", pt ? "Comum" : "Common");
+        add.accept("quality.metallurgia.good", pt ? "Boa" : "Good");
+        add.accept("quality.metallurgia.excellent", pt ? "Excelente" : "Excellent");
+        add.accept("quality.metallurgia.masterwork", pt ? "Obra-prima" : "Masterwork");
+        add.accept("tooltip.metallurgia.quality", pt ? "Qualidade: %s (pureza %s%%)" : "Quality: %s (purity %s%%)");
+        add.accept("tooltip.metallurgia.quenched", pt ? "Temperado" : "Quenched");
+
+        add.accept("metallurgia.anvil.empty", pt ? "Coloque uma peça fundida na bigorna primeiro." : "Put a cast piece on the anvil first.");
+        add.accept("metallurgia.anvil.too_cold", pt ? "A peça esfriou demais: reaqueça no forno." : "The piece is too cold: reheat it in the furnace.");
+        add.accept("gui.metallurgia.forging.help", pt ? "Clique ou aperte Espaço no amarelo!" : "Click or press Space on the yellow!");
+        add.accept("gui.metallurgia.forging.purity", pt ? "Pureza: %s%%" : "Purity: %s%%");
+        add.accept("gui.metallurgia.forging.temperature", pt ? "Temperatura: %s °C" : "Temperature: %s °C");
+        add.accept("gui.metallurgia.forging.too_cold", pt ? "Fria demais! Reaqueça no forno." : "Too cold! Reheat it in the furnace.");
+        add.accept("gui.metallurgia.forging.result.0", pt ? "Errou! -pureza" : "Miss! -purity");
+        add.accept("gui.metallurgia.forging.result.1", pt ? "Bom!" : "Good!");
+        add.accept("gui.metallurgia.forging.result.2", pt ? "Perfeito!" : "Perfect!");
+    }
+
+    private ModForgingTexts() {}
+}

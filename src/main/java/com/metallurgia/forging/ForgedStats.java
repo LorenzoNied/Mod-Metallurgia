@@ -1,0 +1,134 @@
+package com.metallurgia.forging;
+
+import java.util.List;
+
+import com.metallurgia.Metallurgia;
+import com.metallurgia.config.FurnaceConfig;
+import com.metallurgia.metal.Metal;
+import com.metallurgia.metal.MetalStats;
+import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModRegistries;
+
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.component.Weapon;
+import net.minecraft.world.item.enchantment.Enchantable;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
+
+/**
+ * Turns a plain forged item into a real tool, weapon or armor piece by setting its Data
+ * Components from the metal's stats (metal_stats JSON), the quality (purity) and quenching.
+ * Called once, when the item is assembled on the smithing bench.
+ */
+public final class ForgedStats {
+    /** One equipment model for all forged armor; the metal color comes from DYED_COLOR. */
+    public static final ResourceKey<EquipmentAsset> FORGED_ARMOR_ASSET =
+            ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged"));
+
+    public static MetalStats stats(HolderLookup.Provider registries, Metal metal) {
+        return registries.lookupOrThrow(ModRegistries.METAL_STATS).get(ModRegistries.statsKey(metal)).map(h -> h.value()).orElse(null);
+    }
+
+    public static void apply(ItemStack stack, ForgedKind kind, Metal metal, int purity, boolean quenched, HolderLookup.Provider registries) {
+        MetalStats stats = stats(registries, metal);
+        if (stats == null) return;
+        Quality quality = Quality.of(purity);
+        double bonus = 1 + quality.statBonus();
+        double durability = quality.durability() * (quenched ? 1 + FurnaceConfig.QUENCH_DURABILITY_BONUS.get() : 1);
+
+        stack.set(ModDataComponents.CAST_METAL.get(), metal);
+        stack.set(ModDataComponents.PURITY.get(), purity);
+        if (quenched) stack.set(ModDataComponents.QUENCHED.get(), true);
+        stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(), List.of(), List.of(metal.color())));
+        stack.set(DataComponents.ENCHANTABLE, new Enchantable(stats.enchantability() + (quality == Quality.MASTERWORK ? 5 : 0)));
+
+        ItemAttributeModifiers.Builder attributes = ItemAttributeModifiers.builder();
+        switch (kind.category) {
+            case TOOL -> {
+                stack.set(DataComponents.MAX_DAMAGE, (int) Math.max(1, Math.round(stats.durability() * kind.durabilityFactor * durability)));
+                if (kind.mineable != null) {
+                    float speed = (float) (stats.miningSpeed() * bonus);
+                    stack.set(DataComponents.TOOL, new Tool(List.of(
+                            Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(stats.incorrectBlocks())),
+                            Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(kind.mineable), speed)), 1.0F, 1, true));
+                }
+                double damage = kind == ForgedKind.HOE || kind == ForgedKind.TONGS ? 0 : (kind.attackBase + stats.attackBonus()) * bonus;
+                attributes.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+                attributes.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, kind.attackSpeed, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+                stack.set(DataComponents.WEAPON, new Weapon(2, kind == ForgedKind.AXE ? 5.0F : 0.0F));
+                // Right-click actions (strip logs, till dirt, make paths) are a component in 26.x: copy the vanilla one.
+                net.minecraft.world.item.Item vanilla = switch (kind) {
+                    case AXE -> net.minecraft.world.item.Items.IRON_AXE;
+                    case SHOVEL -> net.minecraft.world.item.Items.IRON_SHOVEL;
+                    case HOE -> net.minecraft.world.item.Items.IRON_HOE;
+                    default -> null;
+                };
+                if (vanilla != null) {
+                    var transformer = vanilla.getDefaultInstance().get(DataComponents.BLOCK_TRANSFORMER);
+                    if (transformer != null) stack.set(DataComponents.BLOCK_TRANSFORMER, transformer);
+                }
+            }
+            case WEAPON -> {
+                if (kind.special != ForgedKind.Special.THROWABLE) { // knives stack, so they cannot have durability
+                    stack.set(DataComponents.MAX_DAMAGE, (int) Math.max(1, Math.round(stats.durability() * durability)));
+                }
+                // Relative to a vanilla sword of the same metal: damage 3 + bonus, speed 1.6.
+                double damage = (3 + stats.attackBonus()) * kind.damageMultiplier * bonus;
+                double speed = 1.6 * (1 + kind.speedChange);
+                attributes.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+                attributes.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, speed - 4.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+                if (kind.reach > 0) {
+                    attributes.add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(id("weapon_reach"), kind.reach, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+                }
+                if (kind.special == ForgedKind.Special.WIDE_SWEEP) {
+                    attributes.add(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(id("wide_sweep"), 0.5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+                }
+                if (stats.knockbackBonus() > 0) {
+                    attributes.add(Attributes.ATTACK_KNOCKBACK, new AttributeModifier(id("weapon_knockback"), stats.knockbackBonus(), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+                }
+                stack.set(DataComponents.WEAPON, new Weapon(1, kind.special == ForgedKind.Special.SHIELD_BREAKER ? 5.0F : 0.0F));
+            }
+            case ARMOR -> {
+                stack.set(DataComponents.MAX_DAMAGE, (int) Math.max(1, Math.round(kind.baseDurability * stats.armorDurability() * durability)));
+                EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(kind.slot);
+                String slot = kind.id;
+                double armor = Math.round(stats.armor().get(kind.armorIndex) * bonus * 2) / 2.0; // keep half points
+                attributes.add(Attributes.ARMOR, new AttributeModifier(id("armor." + slot), armor, AttributeModifier.Operation.ADD_VALUE), group);
+                if (stats.toughness() > 0) {
+                    attributes.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id("toughness." + slot), stats.toughness() * bonus, AttributeModifier.Operation.ADD_VALUE), group);
+                }
+                if (stats.knockbackResistance() > 0) {
+                    attributes.add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id("knockback." + slot), stats.knockbackResistance(), AttributeModifier.Operation.ADD_VALUE), group);
+                }
+                if (stats.movementSpeed() != 0) {
+                    attributes.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id("speed." + slot), stats.movementSpeed(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), group);
+                }
+                stack.set(DataComponents.EQUIPPABLE, Equippable.builder(kind.slot).setAsset(FORGED_ARMOR_ASSET)
+                        .setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).build());
+                stack.set(DataComponents.DYED_COLOR, new DyedItemColor(metal.color()));
+            }
+        }
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS, attributes.build());
+    }
+
+    private static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(Metallurgia.MODID, path);
+    }
+
+    private ForgedStats() {}
+}

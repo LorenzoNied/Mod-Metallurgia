@@ -1,0 +1,17 @@
+{
+  "armor": [
+    3,
+    8,
+    6,
+    3
+  ],
+  "armor_durability": 40,
+  "attack_bonus": 4.0,
+  "durability": 2500,
+  "enchantability": 8,
+  "incorrect_blocks": "#minecraft:incorrect_for_netherite_tool",
+  "knockback_resistance": 0.1,
+  "mining_speed": 8.0,
+  "movement_speed": -0.01,
+  "toughness": 3.0
+}

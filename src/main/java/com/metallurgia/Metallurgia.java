@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.config.StartupConfig;
+import com.metallurgia.forging.ForgedEvents;
 import com.metallurgia.gametest.ModGameTests;
 import com.metallurgia.guide.GuideEvents;
 import com.metallurgia.registry.ModBlockEntities;
@@ -11,6 +12,7 @@ import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModCreativeTabs;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModDataMaps;
+import com.metallurgia.registry.ModEntities;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModMenus;
@@ -50,10 +52,12 @@ public class Metallurgia {
         ModRecipes.SERIALIZERS.register(modEventBus);
         ModRecipes.TYPES.register(modEventBus);
         ModBlockEntities.register(modEventBus);
+        ModEntities.ENTITIES.register(modEventBus);
         ModDataMaps.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModRegistries.register(modEventBus);
         GuideEvents.register(modEventBus);
+        ForgedEvents.register();
         ModGameTests.register(modEventBus);
     }
 }

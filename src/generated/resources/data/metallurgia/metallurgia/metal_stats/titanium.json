@@ -1,0 +1,16 @@
+{
+  "armor": [
+    3,
+    7,
+    6,
+    3
+  ],
+  "armor_durability": 30,
+  "attack_bonus": 2.5,
+  "durability": 900,
+  "enchantability": 14,
+  "incorrect_blocks": "#minecraft:incorrect_for_diamond_tool",
+  "mining_speed": 7.5,
+  "movement_speed": 0.02,
+  "toughness": 2.0
+}

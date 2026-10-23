@@ -64,6 +64,9 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.BELLOWS);
                 output.accept(ModItems.MECHANICAL_BELLOWS);
                 output.accept(ModItems.COAL_DUST);
+                output.accept(ModItems.SMITHING_BENCH);
+                output.accept(ModItems.FORGING_ANVIL);
+                output.accept(ModItems.SMITH_HAMMER);
                 // Casting.
                 output.accept(ModItems.FAUCET);
                 output.accept(ModItems.TONGS);

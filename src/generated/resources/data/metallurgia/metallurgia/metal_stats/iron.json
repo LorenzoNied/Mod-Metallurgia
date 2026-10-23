@@ -1,0 +1,14 @@
+{
+  "armor": [
+    2,
+    6,
+    5,
+    2
+  ],
+  "armor_durability": 15,
+  "attack_bonus": 2.0,
+  "durability": 250,
+  "enchantability": 14,
+  "incorrect_blocks": "#minecraft:incorrect_for_iron_tool",
+  "mining_speed": 6.0
+}

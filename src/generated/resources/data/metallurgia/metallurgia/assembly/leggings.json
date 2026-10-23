@@ -1,0 +1,38 @@
+{
+  "extras": [
+    {
+      "count": 4,
+      "ingredient": [
+        "minecraft:iron_nugget",
+        "minecraft:gold_nugget",
+        "minecraft:copper_nugget",
+        "metallurgia:tin_nugget",
+        "metallurgia:lead_nugget",
+        "metallurgia:zinc_nugget",
+        "metallurgia:silver_nugget",
+        "metallurgia:nickel_nugget",
+        "metallurgia:cobalt_nugget",
+        "metallurgia:titanium_nugget",
+        "metallurgia:platinum_nugget",
+        "metallurgia:brasanium_nugget",
+        "metallurgia:umbralium_nugget",
+        "metallurgia:tungsten_nugget",
+        "metallurgia:astralium_nugget",
+        "metallurgia:bronze_nugget",
+        "metallurgia:brass_nugget",
+        "metallurgia:electrum_nugget",
+        "metallurgia:steel_nugget",
+        "metallurgia:nickel_steel_nugget",
+        "metallurgia:tungsten_carbide_nugget",
+        "metallurgia:aurorite_nugget"
+      ]
+    },
+    {
+      "count": 2,
+      "ingredient": "minecraft:leather"
+    }
+  ],
+  "main_count": 4,
+  "main_shape": "metallurgia:plate",
+  "result": "metallurgia:forged_leggings"
+}
