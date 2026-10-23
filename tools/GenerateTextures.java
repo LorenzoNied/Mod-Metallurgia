@@ -1196,6 +1196,20 @@ public class GenerateTextures {
         big.add(new Box(5, 0.4, 2.15, 6.2, 0.55, 2.85, wood, wood, wood));
         save(isometric(big, 8), new File(out, "furnace_5x5.png"));
 
+        // 3b. Where the heating slab goes: on top of a wall, a glowing piece on it, a red arrow pointing down.
+        BufferedImage slabTop = ImageIO.read(new File(blockDir, "heating_slab_top.png"));
+        BufferedImage slabSide = ImageIO.read(new File(blockDir, "heating_slab_side.png"));
+        BufferedImage red = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) red.setRGB(x, y, opaque(hueShade(0xD03020, (8 - y) * 0.02F)));
+        java.util.List<Box> slab = new java.util.ArrayList<>();
+        furnace(slab, 3, 0, 1, 1, t);
+        slab.add(new Box(0, 2, 2, 1, 2.5, 3, slabTop, slabSide, slabSide));                   // on the front-left wall
+        slab.add(new Box(0.25, 2.5, 2.3, 0.75, 2.62, 2.7, molten, molten, molten));            // the hot piece
+        slab.add(new Box(0.42, 3.15, 2.42, 0.58, 3.9, 2.58, red, red, red));                   // arrow shaft
+        slab.add(new Box(0.3, 3.0, 2.3, 0.7, 3.15, 2.7, red, red, red));                       // arrow head
+        slab.add(new Box(0.4, 2.85, 2.4, 0.6, 3.0, 2.6, red, red, red));
+        save(isometric(slab, 12), new File(out, "furnace_slab.png"));
+
         // 4. The same 3x3 furnace with the wall of each level (1 to 5).
         String[] walls = {"furnace_bricks", null, "refractory_bricks", "nether_basalt_bricks", "astral_bricks"};
         for (int level = 1; level <= 5; level++) {

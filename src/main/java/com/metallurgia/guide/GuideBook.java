@@ -21,7 +21,7 @@ import net.minecraft.world.item.Items;
  * New features add chapters here (and their text in ModGuideTexts).
  */
 public final class GuideBook {
-    public sealed interface Block permits Heading, Text, Recipe, Diagram, Image {}
+    public sealed interface Block permits Heading, Text, Recipe, Diagram, Image, Showcase, Assembly {}
 
     /** A small title inside a chapter; translation key "guide.metallurgia.&lt;key&gt;". */
     public record Heading(String key) implements Block {}
@@ -34,6 +34,12 @@ public final class GuideBook {
 
     /** A picture from assets/metallurgia/textures/gui/guide/&lt;name&gt;.png (made by tools/GenerateTextures.java). */
     public record Image(String name, int width, int height) implements Block {}
+
+    /** A forged item drawn big (in iron), with its name and "guide.metallurgia.special.&lt;kind&gt;" below. */
+    public record Showcase(ForgedKind kind) implements Block {}
+
+    /** The Smithing Bench recipe of a forged item, drawn with the real parts (data/metallurgia/metallurgia/assembly). */
+    public record Assembly(ForgedKind kind) implements Block {}
 
     /** A drawing made by the screen (e.g. the furnace layers). */
     public record Diagram(String type) implements Block {}
@@ -64,7 +70,8 @@ public final class GuideBook {
                     text("furnace.1d"), recipe("furnace_controller"), recipe("firebox"),
                     text("furnace.2"), image("furnace_layers", 74, 73), new Diagram("furnace"),
                     text("furnace.3"), recipe("coke_from_smelting_coal"), recipe("brasanium_dust"),
-                    text("furnace.4"), text("furnace.5")),
+                    text("furnace.4"), text("furnace.5"),
+                    image("furnace_slab", 74, 67), text("furnace.slab"), recipe("heating_slab")),
             chapter("furnaces", () -> ModItems.ASTRAL_BRICKS.toStack(),
                     text("furnaces.intro"),
                     heading("furnaces.l1"), image("furnace_level_1", 74, 61), text("furnaces.l1.text"), recipe("furnace_bricks"),
@@ -89,12 +96,16 @@ public final class GuideBook {
                     text("levels.2"), text("levels.3")),
             chapter("anvil", () -> ModItems.FORGING_ANVIL.toStack(),
                     text("anvil.1"), recipe("forging_anvil"), recipe("smith_hammer"),
-                    text("anvil.2"), text("anvil.3"), recipe("heating_slab"), text("anvil.4")),
+                    text("anvil.2"), text("anvil.3"), image("furnace_slab", 74, 67), text("anvil.4")),
             chapter("assembly", () -> ModItems.SMITHING_BENCH.toStack(),
                     text("assembly.1"), text("assembly.2"), recipe("smithing_bench"),
+                    assembly(ForgedKind.PICKAXE), assembly(ForgedKind.AXE), assembly(ForgedKind.SHOVEL), assembly(ForgedKind.HOE),
+                    assembly(ForgedKind.HAMMER), assembly(ForgedKind.TONGS),
                     text("assembly.3")),
-            chapter("weapons", () -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack(), text("weapons.1"), text("weapons.2"), text("weapons.3")),
-            chapter("armor", () -> ModItems.FORGED.get(ForgedKind.CHESTPLATE).toStack(), text("armor.1"), text("armor.2")),
+            chapter("weapons", () -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack(),
+                    gallery(ForgedKind.Category.WEAPON, text("weapons.1"), text("weapons.2"))),
+            chapter("armor", () -> ModItems.FORGED.get(ForgedKind.CHESTPLATE).toStack(),
+                    gallery(ForgedKind.Category.ARMOR, text("armor.1"), text("armor.2"))),
             chapter("recycling", () -> new ItemStack(Items.IRON_PICKAXE), text("recycling.1")),
             chapter("all_recipes", () -> ModItems.METALWORKING_TABLE.toStack(),
                     text("all_recipes.1"),
@@ -115,6 +126,21 @@ public final class GuideBook {
             }
         }
         return ids;
+    }
+
+    /** Intro texts, then each forged item of a category: shown big, then its assembly recipe. */
+    private static Block[] gallery(ForgedKind.Category category, Block... intro) {
+        List<Block> blocks = new ArrayList<>(List.of(intro));
+        for (ForgedKind kind : ForgedKind.values()) {
+            if (kind.category != category) continue;
+            blocks.add(new Showcase(kind));
+            blocks.add(new Assembly(kind));
+        }
+        return blocks.toArray(new Block[0]);
+    }
+
+    private static Assembly assembly(ForgedKind kind) {
+        return new Assembly(kind);
     }
 
     private static Chapter chapter(String id, Supplier<ItemStack> icon, Block... blocks) {

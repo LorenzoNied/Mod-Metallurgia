@@ -6,6 +6,12 @@ import java.util.List;
 import java.util.Map;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.registry.ModRegistries;
+import com.metallurgia.metal.Metal;
+import com.metallurgia.forging.ForgedStats;
+import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.forging.AssemblyRecipe;
+import com.metallurgia.casting.CastPieces;
 import com.metallurgia.guide.GuideBook;
 import com.metallurgia.guide.OpenGuidePayload;
 import com.metallurgia.registry.ModItems;
@@ -45,13 +51,17 @@ public class GuideScreen extends Screen {
     private static final int SIDEBAR_W = 132, MARGIN = 10, PAD = 12, FOOTER = 22, LINE = 11, ROW = 20;
 
     /** Something placed on a page at a vertical offset (relative to the page's text area). */
-    private sealed interface Element permits Title, TextLine, HeadingLine, RecipeElement, DiagramElement, ImageElement {}
+    private sealed interface Element permits Title, TextLine, HeadingLine, RecipeElement, DiagramElement, ImageElement, ShowcaseElement, AssemblyElement {}
     private record Title(Component text, int y) implements Element {}
     private record TextLine(FormattedCharSequence text, int y) implements Element {}
     private record HeadingLine(Component text, int y) implements Element {}
     private record RecipeElement(RecipeDisplay display, int y) implements Element {}
     private record DiagramElement(String type, int y) implements Element {}
     private record ImageElement(GuideBook.Image image, int scale, int y) implements Element {}
+    private record ShowcaseElement(ItemStack stack, ForgedKind kind, int y) implements Element {}
+    private record AssemblyElement(List<Cell> cells, ItemStack result, int y) implements Element {}
+    /** One grid cell of an assembly: a real part (stack) or an ingredient that may cycle (display), and how many. */
+    private record Cell(@Nullable ItemStack stack, @Nullable SlotDisplay display, int count) {}
 
     private final Map<Identifier, RecipeDisplay> recipes = new HashMap<>();
     private final List<List<Element>> pages = new ArrayList<>();
@@ -122,6 +132,17 @@ public class GuideScreen extends Screen {
                     case GuideBook.Image image -> {
                         int scale = Math.max(1, Math.min(3, Math.min(textW() / image.width(), (textH() - 20) / image.height())));
                         layout.place(image.height() * scale + 8, y -> new ImageElement(image, scale, y));
+                    }
+                    case GuideBook.Showcase showcase -> {
+                        ItemStack stack = forged(showcase.kind());
+                        layout.place(76, y -> new ShowcaseElement(stack, showcase.kind(), y));
+                    }
+                    case GuideBook.Assembly assembly -> {
+                        List<Cell> cells = assemblyCells(assembly.kind());
+                        if (!cells.isEmpty()) {
+                            ItemStack result = forged(assembly.kind());
+                            layout.place(3 * 18 + 12, y -> new AssemblyElement(cells, result, y));
+                        }
                     }
                 }
             }
@@ -261,6 +282,8 @@ public class GuideScreen extends Screen {
                     if (diagram.type().equals("brick_chain")) drawBrickChain(graphics, x0 + (w - 114) / 2, y0 + diagram.y(), mouseX, mouseY);
                     else drawFurnaceDiagram(graphics, x0 + (w - 111) / 2, y0 + diagram.y(), mouseX, mouseY);
                 }
+                case ShowcaseElement showcase -> drawShowcase(graphics, showcase, x0, y0, w, mouseX, mouseY);
+                case AssemblyElement assembly -> drawAssembly(graphics, assembly, x0 + (w - (3 * 18 + 42)) / 2, y0 + assembly.y() + 4, mouseX, mouseY, context);
                 case ImageElement image -> {
                     GuideBook.Image img = image.image();
                     int iw = img.width() * image.scale(), ih = img.height() * image.scale();
@@ -384,6 +407,75 @@ public class GuideScreen extends Screen {
         graphics.item(stack, x, y);
         graphics.itemDecorations(font, stack, x, y);
         if (mx >= x && mx < x + 16 && my >= y && my < y + 16) hovered = stack;
+    }
+
+    // ---- forged items: showcase and assembly ----
+
+    /** A forged item in iron at Common quality, as the book shows it. */
+    private ItemStack forged(ForgedKind kind) {
+        ItemStack stack = ModItems.FORGED.get(kind).toStack();
+        if (minecraft.level != null) ForgedStats.apply(stack, kind, Metal.IRON, 30, false, minecraft.level.registryAccess());
+        return stack;
+    }
+
+    /** The parts of the Smithing Bench recipe of a forged item: iron main parts, copper extra parts, other ingredients. */
+    private List<Cell> assemblyCells(ForgedKind kind) {
+        List<Cell> cells = new ArrayList<>();
+        if (minecraft.level == null) return cells;
+        var registry = minecraft.level.registryAccess().lookup(ModRegistries.ASSEMBLY);
+        if (registry.isEmpty()) return cells;
+        for (var holder : registry.get().listElements().toList()) {
+            AssemblyRecipe recipe = holder.value();
+            if (recipe.result() != ModItems.FORGED.get(kind).get()) continue;
+            cells.add(new Cell(CastPieces.cold(Metal.IRON, recipe.mainShape()), null, recipe.mainCount()));
+            for (AssemblyRecipe.Extra extra : recipe.extras()) {
+                if (extra.shape().isPresent()) cells.add(new Cell(CastPieces.cold(Metal.COPPER, extra.shape().get()), null, extra.count()));
+                else extra.ingredient().ifPresent(i -> cells.add(new Cell(null, i.display(), extra.count())));
+            }
+            break;
+        }
+        return cells;
+    }
+
+    /** The item drawn 3 times bigger, its name and what it does. */
+    private void drawShowcase(GuiGraphicsExtractor graphics, ShowcaseElement showcase, int x0, int y0, int w, int mouseX, int mouseY) {
+        int y = y0 + showcase.y();
+        int ix = x0 + (w - 48) / 2;
+        graphics.fill(ix - 6, y - 2, ix + 54, y + 52, 0xFFE8D8B0);
+        graphics.outline(ix - 6, y - 2, 60, 54, 0xFFB09870);
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(ix, y + 1);
+        graphics.pose().scale(3F, 3F);
+        graphics.item(showcase.stack(), 0, 0);
+        graphics.pose().popMatrix();
+        if (mouseX >= ix && mouseX < ix + 48 && mouseY >= y && mouseY < y + 48) hovered = showcase.stack();
+        Component name = Component.translatable("item.metallurgia." + showcase.kind().itemId());
+        graphics.text(font, name, x0 + (w - font.width(name)) / 2, y + 55, HEADING, false);
+        Component special = Component.translatable("guide.metallurgia.special." + showcase.kind().id);
+        graphics.text(font, special, x0 + (w - font.width(special)) / 2, y + 65, INK, false);
+    }
+
+    /** A 3x3 Smithing Bench grid with the parts (count in the corner), an arrow and the finished item. */
+    private void drawAssembly(GuiGraphicsExtractor graphics, AssemblyElement assembly, int x, int y, int mx, int my, ContextMap context) {
+        grid(graphics, x, y, 3);
+        for (int i = 0; i < assembly.cells().size() && i < 9; i++) {
+            Cell cell = assembly.cells().get(i);
+            int cx = x + 1 + i % 3 * 18, cy = y + 1 + i / 3 * 18;
+            if (cell.stack() != null) icon(graphics, cell.stack(), cx, cy, mx, my);
+            else slot(graphics, cell.display(), cx, cy, mx, my, context);
+            if (cell.count() > 1) {
+                String n = String.valueOf(cell.count());
+                graphics.pose().pushMatrix();
+                graphics.pose().translate(0, 0);
+                graphics.text(font, n, cx + 17 - font.width(n), cy + 9, 0xFFFFFFFF, true);
+                graphics.pose().popMatrix();
+            }
+        }
+        arrow(graphics, x + 3 * 18 + 4, y + 23);
+        int rx = x + 3 * 18 + 24, ry = y + 19;
+        graphics.fill(rx - 4, ry - 4, rx + 20, ry + 20, 0xFF8B6A40);
+        cell(graphics, rx - 1, ry - 1);
+        icon(graphics, assembly.result(), rx, ry, mx, my);
     }
 
     // ---- diagrams ----
