@@ -10,6 +10,7 @@ import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.furnace.BellowsBlock;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
 import com.metallurgia.mold.MoldShape;
@@ -37,6 +38,7 @@ import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -145,7 +147,14 @@ public class ModModelProvider extends ModelProvider {
     private void laterPhaseModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         blockModels.createHorizontallyRotatedBlock(ModBlocks.BELLOWS.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
         blockModels.createHorizontallyRotatedBlock(ModBlocks.MECHANICAL_BELLOWS.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
-        blockModels.createHorizontallyRotatedBlock(ModBlocks.BLOWER.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        // Blower: hand-made model (models/block/blower.json), nozzle opposite FACING (into the furnace).
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.BLOWER.get()).with(
+                PropertyDispatch.initial(BellowsBlock.FACING)
+                        .select(Direction.SOUTH, BlockModelGenerators.plainVariant(id("block/blower")))
+                        .select(Direction.WEST, BlockModelGenerators.plainVariant(id("block/blower")).with(BlockModelGenerators.Y_ROT_90))
+                        .select(Direction.NORTH, BlockModelGenerators.plainVariant(id("block/blower")).with(BlockModelGenerators.Y_ROT_180))
+                        .select(Direction.EAST, BlockModelGenerators.plainVariant(id("block/blower")).with(BlockModelGenerators.Y_ROT_270))));
+        itemModels.itemModelOutput.accept(ModItems.BLOWER.get(), ItemModelUtils.plainModel(id("block/blower")));
         // Heating slab: a bottom slab with a glowing grate on top.
         Identifier slab = ModelTemplates.SLAB_BOTTOM.create(ModBlocks.HEATING_SLAB.get(), new TextureMapping()
                 .put(TextureSlot.BOTTOM, new Material(id("block/heating_slab_side")))

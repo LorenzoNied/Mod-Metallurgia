@@ -4,6 +4,7 @@ import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlockEntity;
 import com.metallurgia.forging.ForgingAnvilBlockEntity;
 import com.metallurgia.furnace.FireboxBlockEntity;
+import com.metallurgia.furnace.BellowsBlock;
 import com.metallurgia.furnace.FurnaceControllerBlockEntity;
 import com.metallurgia.furnace.HeatingSlabBlockEntity;
 
@@ -36,6 +37,9 @@ public final class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatingSlabBlockEntity>> HEATING_SLAB =
             BLOCK_ENTITIES.register("heating_slab", () -> new BlockEntityType<>(HeatingSlabBlockEntity::new, ModBlocks.HEATING_SLAB.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BellowsBlock.BlowerBlockEntity>> BLOWER =
+            BLOCK_ENTITIES.register("blower", () -> new BlockEntityType<>(BellowsBlock.BlowerBlockEntity::new, ModBlocks.BLOWER.get()));
 
     public static void register(IEventBus modEventBus) {
         BLOCK_ENTITIES.register(modEventBus);

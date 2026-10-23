@@ -732,26 +732,6 @@ public class GenerateTextures {
             save(top, new File(blockDir, prefix + "_top.png"));
         }
 
-        // Blower: riveted iron box; the front is a round fan behind a grille.
-        BufferedImage blowerSide = storageBlock(0x6E7078, random);
-        BufferedImage blowerFront = storageBlock(0x6E7078, random);
-        for (int y = 2; y < 14; y++) {
-            for (int x = 2; x < 14; x++) {
-                double d = Math.hypot(x - 7.5, y - 7.5);
-                if (d > 5.6) continue;
-                boolean blade = (Math.round(Math.toDegrees(Math.atan2(y - 7.5, x - 7.5)) + 360) % 90) < 30;
-                boolean ring = d > 4.8;
-                int c = ring ? 0x2E2F34 : blade ? 0xA8ACB4 : 0x18181C;
-                if (!ring && (x == 7 || x == 8) && (y == 7 || y == 8)) c = 0xD0A040; // brass hub
-                blowerFront.setRGB(x, y, opaque(hueShade(c, (7 - x - y) / 40F)));
-            }
-        }
-        BufferedImage blowerTop = storageBlock(0x6E7078, random);
-        for (int x = 3; x < 13; x++) for (int y = 4; y < 12; y += 2) blowerTop.setRGB(x, y, opaque(0x2A2B30)); // vents
-        save(blowerSide, new File(blockDir, "blower_side.png"));
-        save(blowerFront, new File(blockDir, "blower_front.png"));
-        save(blowerTop, new File(blockDir, "blower_top.png"));
-
         // Heating slab: refractory brick sides; the top is an iron grate over glowing embers.
         save(bricks(random, false, 0xD8CBB0, 0xA89880), new File(blockDir, "heating_slab_side.png"));
         BufferedImage slabTop = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
@@ -767,6 +747,29 @@ public class GenerateTextures {
             }
         }
         save(slabTop, new File(blockDir, "heating_slab_top.png"));
+
+        // Medieval blower (BlowerRenderer): dark oak boards, a pleated red-brown leather bag, black iron.
+        long woodSeed = random.nextLong();
+        BufferedImage blowerWood = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage blowerLeather = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage blowerIron = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                // Wood: long grain along x, a darker line between two planks, worn lighter edges.
+                float grain = (noise(x / 4, y * 3, 4, woodSeed) - 0.5F) * 0.25F + (y == 7 ? -0.3F : 0) + (y == 0 || y == 15 ? 0.1F : 0);
+                blowerWood.setRGB(x, y, opaque(hueShade(0x5C3A20, grain + (random.nextFloat() - 0.5F) * 0.06F)));
+                // Leather: folds every 3 pixels (light crest, dark crease) and a row of stitches at the top and bottom.
+                int fold = x % 3;
+                float l = fold == 0 ? 0.18F : fold == 2 ? -0.25F : 0F;
+                boolean stitch = (y == 1 || y == 14) && x % 2 == 0;
+                blowerLeather.setRGB(x, y, opaque(stitch ? 0xD8C8A0 : hueShade(0x7A3420, l + (random.nextFloat() - 0.5F) * 0.08F)));
+                // Iron: blackened, hammered.
+                blowerIron.setRGB(x, y, opaque(hueShade(0x3A3C42, (noise(x, y, 4, woodSeed + 7) - 0.5F) * 0.3F + ((x + y) % 7 == 0 ? 0.15F : 0F))));
+            }
+        }
+        save(blowerWood, new File(blockDir, "blower_wood.png"));
+        save(blowerLeather, new File(blockDir, "blower_leather.png"));
+        save(blowerIron, new File(blockDir, "blower_iron.png"));
         System.out.println("Generated phase 6-8 textures");
     }
     // ---- forging, tools, weapons and armor (phases 9 to 12) ----
