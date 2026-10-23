@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 225,
+  "ingredient": "minecraft:iron_helmet",
+  "metal": "metallurgia:iron"
+}

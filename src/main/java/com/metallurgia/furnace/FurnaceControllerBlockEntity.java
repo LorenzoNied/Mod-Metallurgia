@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.Optional;
 
 import com.metallurgia.casting.CastPieces;
+import com.metallurgia.forging.AssemblyRecipe;
+import com.metallurgia.forging.ForgedItem;
 import com.metallurgia.casting.CastingMoldBlockEntity;
 import com.metallurgia.casting.FaucetBlock;
 import com.metallurgia.casting.Heat;
@@ -22,8 +24,13 @@ import com.metallurgia.registry.ModRegistries;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.ContainerHelper;
@@ -84,6 +91,12 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
     private FurnaceStructure.Result structure;  // last valid structure, or null when invalid
     private final RecipeManager.CachedCheck<SingleRecipeInput, MeltingRecipe> recipeCheck =
             RecipeManager.createCheck(ModRecipes.MELTING.get());
+    // What the client draws inside the furnace (sent with block updates): interior box relative to
+    // the controller {minX, minY, minZ, maxX, maxY, maxZ}, how full the tank is (0..1) and the mixed color.
+    private int[] view = new int[0];
+    private float viewFill;
+    private int viewColor;
+    private int viewTimer;
 
     public FurnaceControllerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FURNACE_CONTROLLER.get(), pos, state);
@@ -138,6 +151,80 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
             }
         }
         if (changed) setChanged();
+        if (++viewTimer >= 10) {
+            viewTimer = 0;
+            updateView(level, state);
+        }
+    }
+
+    // ---- what the client sees inside ----
+
+    /** Sends a block update when the visible metal (box, level or color) changed. */
+    private void updateView(ServerLevel level, BlockState state) {
+        int[] box = new int[0];
+        float fill = 0;
+        int color = 0;
+        if (structure != null && !structure.interior().isEmpty() && !tank.isEmpty()) {
+            box = new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+            for (BlockPos p : structure.interior()) {
+                BlockPos r = p.subtract(worldPosition);
+                box[0] = Math.min(box[0], r.getX());
+                box[1] = Math.min(box[1], r.getY());
+                box[2] = Math.min(box[2], r.getZ());
+                box[3] = Math.max(box[3], r.getX());
+                box[4] = Math.max(box[4], r.getY());
+                box[5] = Math.max(box[5], r.getZ());
+            }
+            fill = Math.min(1F, totalFluid() / (float) structure.capacity());
+            color = mixedColor();
+        }
+        if (!java.util.Arrays.equals(box, view) || Math.abs(fill - viewFill) > 0.005F || color != viewColor) {
+            view = box;
+            viewFill = fill;
+            viewColor = color;
+            level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /** The colors of the metals in the tank, mixed by amount. */
+    private int mixedColor() {
+        float r = 0, g = 0, b = 0, total = totalFluid();
+        for (Map.Entry<Metal, Integer> e : tank.entrySet()) {
+            int c = e.getKey().color();
+            float w = e.getValue() / total;
+            r += ((c >> 16) & 0xFF) * w;
+            g += ((c >> 8) & 0xFF) * w;
+            b += (c & 0xFF) * w;
+        }
+        return (Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(b);
+    }
+
+    /** Client side: interior box relative to the controller, or an empty array when there is nothing to draw. */
+    public int[] view() {
+        return view;
+    }
+
+    public float viewFill() {
+        return viewFill;
+    }
+
+    public int viewColor() {
+        return viewColor;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    /** Only the drawing data goes to the client; items and tank details are synced by the menu. */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putIntArray("view", view);
+        tag.putFloat("view_fill", viewFill);
+        tag.putInt("view_color", viewColor);
+        return tag;
     }
 
     // ---- structure ----
@@ -243,17 +330,17 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
                 meltProgress[i] = meltNeeded[i] = 0;
                 continue;
             }
-            Optional<RecipeHolder<MeltingRecipe>> recipe = recipeCheck.getRecipeFor(new SingleRecipeInput(stack), level);
-            Metal metal = recipe.map(r -> r.value().metal()).orElse(null);
-            Optional<MetalProperties> props = recipe.flatMap(r -> metals.get(r.value().metalKey())).map(h -> h.value());
-            if (metal == null || props.isEmpty()
+            Melt melt = meltingOf(stack, level);
+            Metal metal = melt == null ? null : melt.metal();
+            Optional<MetalProperties> props = metal == null ? Optional.empty() : metals.get(ModRegistries.key(metal)).map(h -> h.value());
+            if (metal == null || props.isEmpty() || melt.amount() <= 0
                     || temperature < props.get().meltingPoint()
                     || structure.level() < props.get().furnaceLevel()
-                    || totalFluid() + recipe.get().value().amount() > structure.capacity()) {
+                    || totalFluid() + melt.amount() > structure.capacity()) {
                 meltNeeded[i] = 0; // cannot melt now (too cold, furnace too weak or tank full): progress pauses
                 continue;
             }
-            int amount = recipe.get().value().amount();
+            int amount = melt.amount();
             meltNeeded[i] = meltTicks(amount, temperature - props.get().meltingPoint());
             if (++meltProgress[i] >= meltNeeded[i]) {
                 stack.shrink(1);
@@ -263,6 +350,41 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
             changed = true;
         }
         return changed;
+    }
+
+    /** What an item melts into. */
+    public record Melt(Metal metal, int amount) {}
+
+    /**
+     * Melting recipe first (JSON). Without one, items that carry their metal in components melt too:
+     * cast pieces give back their whole shape, forged items a share of the metal used (recycleRatio).
+     */
+    private @Nullable Melt meltingOf(ItemStack stack, ServerLevel level) {
+        Optional<RecipeHolder<MeltingRecipe>> recipe = recipeCheck.getRecipeFor(new SingleRecipeInput(stack), level);
+        if (recipe.isPresent()) {
+            Metal metal = recipe.get().value().metal();
+            return metal == null ? null : new Melt(metal, recipe.get().value().amount());
+        }
+        return componentMelting(stack, level.registryAccess());
+    }
+
+    public static @Nullable Melt componentMelting(ItemStack stack, HolderLookup.Provider registries) {
+        Metal metal = stack.get(ModDataComponents.CAST_METAL.get());
+        if (metal == null) return null;
+        var shapes = registries.lookupOrThrow(ModRegistries.MOLD_SHAPE);
+        if (canReheat(stack)) {
+            var shape = stack.get(ModDataComponents.MOLD_SHAPE.get());
+            return shape == null ? null : shapes.get(shape).map(h -> new Melt(metal, h.value().amount())).orElse(null);
+        }
+        if (stack.getItem() instanceof ForgedItem) {
+            for (var holder : registries.lookupOrThrow(ModRegistries.ASSEMBLY).listElements().toList()) {
+                AssemblyRecipe recipe = holder.value();
+                if (recipe.result() != stack.getItem()) continue;
+                int used = shapes.get(recipe.mainShape()).map(h -> h.value().amount()).orElse(0) * recipe.mainCount() / recipe.count();
+                return new Melt(metal, (int) (used * FurnaceConfig.RECYCLE_RATIO.get()));
+            }
+        }
+        return null;
     }
 
     /** Hotter = faster: base time at 200 °C above the melting point, scaled by the item's size. */
@@ -551,6 +673,9 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         // Saved as a list to keep the order the metals entered.
         input.read("tank", TankEntry.CODEC.listOf()).orElse(List.of()).forEach(e -> tank.put(e.metal(), e.amount()));
         selectedMetal = input.read("selected_metal", Metal.CODEC).orElse(null);
+        view = input.getIntArray("view").orElse(new int[0]);
+        viewFill = input.getFloatOr("view_fill", 0F);
+        viewColor = input.getIntOr("view_color", 0);
     }
 
     @Override

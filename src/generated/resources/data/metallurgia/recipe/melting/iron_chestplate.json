@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 360,
+  "ingredient": "minecraft:iron_chestplate",
+  "metal": "metallurgia:iron"
+}

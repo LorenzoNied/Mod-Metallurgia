@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 225,
+  "ingredient": "minecraft:golden_helmet",
+  "metal": "metallurgia:gold"
+}

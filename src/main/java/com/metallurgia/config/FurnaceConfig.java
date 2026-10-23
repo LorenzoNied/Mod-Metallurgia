@@ -87,6 +87,9 @@ public final class FurnaceConfig {
     public static final ModConfigSpec.DoubleValue QUENCH_DURABILITY_BONUS = BUILDER
             .comment("Extra durability for pieces quenched in water while hot (0.1 = +10%).")
             .defineInRange("quenchDurabilityBonus", 0.10, 0.0, 10.0);
+    public static final ModConfigSpec.DoubleValue RECYCLE_RATIO = BUILDER
+            .comment("Share of the metal returned when a forged item is melted back (0.5 = 50%). Cast pieces return everything.")
+            .defineInRange("recycleRatio", 0.5, 0.0, 1.0);
 
     // ---- quality (phase 9) ----
 

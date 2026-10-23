@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 90,
+  "ingredient": "minecraft:iron_sword",
+  "metal": "metallurgia:iron"
+}

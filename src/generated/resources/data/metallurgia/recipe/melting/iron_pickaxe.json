@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 135,
+  "ingredient": "minecraft:iron_pickaxe",
+  "metal": "metallurgia:iron"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 360,
+  "ingredient": "minecraft:golden_chestplate",
+  "metal": "metallurgia:gold"
+}

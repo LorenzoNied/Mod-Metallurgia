@@ -221,6 +221,9 @@ public final class ModGameTests {
         checkMelting(helper, level, ModItems.RAW.get(Metal.TIN).get(), Metal.TIN, 120);
         checkMelting(helper, level, Items.RAW_IRON, Metal.IRON, 120);
         checkMelting(helper, level, Items.COPPER_BLOCK.weathering().unaffected(), Metal.COPPER, 810);
+        // Vanilla tools and armor give back half: pickaxe 3 ingots -> 135 mB, chestplate 8 -> 360 mB.
+        checkMelting(helper, level, Items.IRON_PICKAXE, Metal.IRON, 135);
+        checkMelting(helper, level, Items.GOLDEN_CHESTPLATE, Metal.GOLD, 360);
         helper.succeed();
     }
 
@@ -418,6 +421,13 @@ public final class ModGameTests {
 
         // Wrong extras: no result.
         helper.assertTrue(AssemblyRecipe.find(List.of(head, new ItemStack(Items.DIRT)), registries) == null, "Dirt is not part of any recipe");
+
+        // Recycling: a cast piece melts back whole, a forged item gives half of the metal of its head.
+        int headAmount = registries.lookupOrThrow(ModRegistries.MOLD_SHAPE).getOrThrow(ModRegistries.shapeKey("pickaxe_head")).value().amount();
+        var piece = FurnaceControllerBlockEntity.componentMelting(head, registries);
+        helper.assertTrue(piece != null && piece.metal() == Metal.IRON && piece.amount() == headAmount, "Cast pickaxe head should melt into " + headAmount + " mB of iron");
+        var recycled = FurnaceControllerBlockEntity.componentMelting(pickaxe, registries);
+        helper.assertTrue(recycled != null && recycled.amount() == headAmount / 2, "Forged pickaxe should melt into " + headAmount / 2 + " mB, got " + (recycled == null ? "none" : recycled.amount()));
         helper.succeed();
     }
 

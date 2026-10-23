@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 180,
+  "ingredient": "minecraft:iron_boots",
+  "metal": "metallurgia:iron"
+}

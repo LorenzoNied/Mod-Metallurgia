@@ -267,6 +267,21 @@ public class ModRecipeProvider extends RecipeProvider {
                 melting(getItemName(block), block, Metal.COPPER, 810);
             }
         }
+        // Vanilla tools and armor give back half of their ingots (45 mB per ingot used).
+        vanillaRecycling(Metal.IRON, Items.IRON_PICKAXE, Items.IRON_AXE, Items.IRON_SHOVEL, Items.IRON_HOE, Items.IRON_SWORD,
+                Items.IRON_SPEAR, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS);
+        vanillaRecycling(Metal.GOLD, Items.GOLDEN_PICKAXE, Items.GOLDEN_AXE, Items.GOLDEN_SHOVEL, Items.GOLDEN_HOE, Items.GOLDEN_SWORD,
+                Items.GOLDEN_SPEAR, Items.GOLDEN_HELMET, Items.GOLDEN_CHESTPLATE, Items.GOLDEN_LEGGINGS, Items.GOLDEN_BOOTS);
+        vanillaRecycling(Metal.COPPER, Items.COPPER_PICKAXE, Items.COPPER_AXE, Items.COPPER_SHOVEL, Items.COPPER_HOE, Items.COPPER_SWORD,
+                Items.COPPER_SPEAR, Items.COPPER_HELMET, Items.COPPER_CHESTPLATE, Items.COPPER_LEGGINGS, Items.COPPER_BOOTS);
+    }
+
+    /** Ingots in each vanilla recipe: pickaxe 3, axe 3, shovel 1, hoe 2, sword 2, spear 1, helmet 5, chestplate 8, leggings 7, boots 4. */
+    private void vanillaRecycling(Metal metal, ItemLike... items) {
+        int[] ingots = {3, 3, 1, 2, 2, 1, 5, 8, 7, 4};
+        for (int i = 0; i < items.length; i++) {
+            melting(getItemName(items[i]), items[i], metal, ingots[i] * 45);
+        }
     }
 
     private void vanillaMelting(Metal metal, ItemLike ingot, ItemLike nugget, ItemLike block, ItemLike raw, ItemLike rawBlock,

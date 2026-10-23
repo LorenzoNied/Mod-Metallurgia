@@ -265,7 +265,7 @@ Trazer comigo antes da fase indicada.
 - [x] Peças de metais diferentes na mesma arma dão bônus? (fase 10) — não; só a peça principal conta
 - [x] Diamante e netherite: vanilla ou integração? (fase 10) — ficam vanilla
 - [x] Regra de duas mãos e integração com lança e maça vanilla (fase 11) — mão secundária ocupada = −50% velocidade; nossa lança virou Pique
-- [ ] Compatibilidade com outros mods (JEI/EMI, Create) e manual no jogo (fase 13)
+- [x] Compatibilidade com outros mods (JEI/EMI, Create) e manual no jogo (fase 13) — sem JEI por enquanto; manual = livro do jogo (fase 5+)
 
 ## Notas técnicas do projeto
 

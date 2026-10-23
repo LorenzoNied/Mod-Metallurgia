@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 180,
+  "ingredient": "minecraft:copper_boots",
+  "metal": "metallurgia:copper"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 135,
+  "ingredient": "minecraft:copper_pickaxe",
+  "metal": "metallurgia:copper"
+}

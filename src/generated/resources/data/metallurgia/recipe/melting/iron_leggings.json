@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 315,
+  "ingredient": "minecraft:iron_leggings",
+  "metal": "metallurgia:iron"
+}

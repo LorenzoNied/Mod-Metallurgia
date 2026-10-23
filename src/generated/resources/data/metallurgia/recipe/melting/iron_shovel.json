@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 45,
+  "ingredient": "minecraft:iron_shovel",
+  "metal": "metallurgia:iron"
+}

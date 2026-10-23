@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 45,
+  "ingredient": "minecraft:copper_shovel",
+  "metal": "metallurgia:copper"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 45,
+  "ingredient": "minecraft:iron_spear",
+  "metal": "metallurgia:iron"
+}
