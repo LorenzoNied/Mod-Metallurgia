@@ -11,6 +11,7 @@ import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.furnace.BellowsBlock;
+import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
 import com.metallurgia.mold.MoldShape;
@@ -240,7 +241,18 @@ public class ModModelProvider extends ModelProvider {
         // Like the vanilla furnace: front / side / top textures, rotated to face the player.
         blockModels.createHorizontallyRotatedBlock(ModBlocks.FURNACE_CONTROLLER.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
         // The firebox also has a lit front (firebox_front_on) while fuel burns.
-        blockModels.createFurnace(ModBlocks.FIREBOX.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        // 3D firebox (models/block/firebox.json and firebox_on.json): stone arch, iron door open while lit.
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FIREBOX.get()).with(
+                PropertyDispatch.initial(FireboxBlock.FACING, FireboxBlock.LIT).generate((facing, lit) -> {
+                    var variant = BlockModelGenerators.plainVariant(id(lit ? "block/firebox_on" : "block/firebox"));
+                    return switch (facing) {
+                        case EAST -> variant.with(BlockModelGenerators.Y_ROT_90);
+                        case SOUTH -> variant.with(BlockModelGenerators.Y_ROT_180);
+                        case WEST -> variant.with(BlockModelGenerators.Y_ROT_270);
+                        default -> variant;
+                    };
+                })));
+        itemModels.itemModelOutput.accept(ModItems.FIREBOX.get(), ItemModelUtils.plainModel(id("block/firebox")));
         for (Item item : List.of(ModItems.FURNACE_CLAY.get(), ModItems.FURNACE_BRICK.get(), ModItems.COKE.get(), ModItems.BRASANIUM_DUST.get())) {
             itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }

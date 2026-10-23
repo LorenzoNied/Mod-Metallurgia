@@ -150,6 +150,7 @@ public class GenerateTextures {
         generateLaterPhases(blockDir, itemDir);
         generateForging(blockDir, itemDir);
         generateMoltenMetal(blockDir);
+        applyArtOverrides(blockDir);
         generateGuideArt(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         System.out.println("Generated molten metal textures");
@@ -1024,6 +1025,21 @@ public class GenerateTextures {
 
     static void save(BufferedImage img, File file) throws IOException {
         ImageIO.write(img, "png", file);
+    }
+
+    /**
+     * Textures made outside this generator (art/textures/block/*.png, e.g. drawn with ChatGPT/Codex and
+     * converted to 16x16) replace the generated ones with the same name. Done before the book
+     * illustrations so they use the final textures.
+     */
+    static void applyArtOverrides(File blockDir) throws IOException {
+        File art = new File("art/textures/block");
+        File[] files = art.listFiles((dir, name) -> name.endsWith(".png"));
+        if (files == null) return;
+        for (File file : files) {
+            java.nio.file.Files.copy(file.toPath(), new File(blockDir, file.getName()).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        }
+        System.out.println("Applied " + files.length + " textures from art/textures/block");
     }
 
     // ---- illustrations for the Smith's Manual (book "engravings") ----
