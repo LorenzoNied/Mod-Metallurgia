@@ -705,32 +705,7 @@ public class GenerateTextures {
         save(sprite(INGOT, 0x8FC8E0), new File(itemDir, "astral_brick.png"));
         save(sprite(DUST, 0x333338), new File(itemDir, "coal_dust.png"));
 
-        // Bellows: wooden boards with a leather bag; the mechanical one is iron with rivets.
-        for (boolean mechanical : new boolean[]{false, true}) {
-            String prefix = mechanical ? "mechanical_bellows" : "bellows";
-            int wood = mechanical ? 0x8A8A90 : 0x8B6A3E;
-            int leather = mechanical ? 0x5A3A26 : 0x7A4A2A;
-            BufferedImage side = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-            BufferedImage front = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-            BufferedImage top = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-            for (int y = 0; y < 16; y++) {
-                for (int x = 0; x < 16; x++) {
-                    boolean board = y < 3 || y > 12;
-                    boolean fold = !board && (y - 3) % 3 == 0;
-                    int c = board ? shade(wood, (random.nextFloat() - 0.5F) * 0.15F)
-                            : shade(leather, fold ? -0.3F : (random.nextFloat() - 0.5F) * 0.12F);
-                    side.setRGB(x, y, opaque(c));
-                    // Front: the nozzle in the middle.
-                    boolean nozzle = x >= 6 && x <= 9 && y >= 5 && y <= 10;
-                    front.setRGB(x, y, opaque(nozzle ? (x == 6 || x == 9 || y == 5 || y == 10 ? 0x2A2A2A : 0x111111) : c));
-                    boolean rivet = mechanical && (x == 2 || x == 13) && (y == 2 || y == 13);
-                    top.setRGB(x, y, opaque(rivet ? 0xD0D0D0 : shade(wood, (random.nextFloat() - 0.5F) * 0.15F + (x % 4 == 3 ? -0.2F : 0))));
-                }
-            }
-            save(side, new File(blockDir, prefix + "_side.png"));
-            save(front, new File(blockDir, prefix + "_front.png"));
-            save(top, new File(blockDir, prefix + "_top.png"));
-        }
+        // (All bellows use the medieval model and the blower_* textures generated below.)
 
         // Heating slab: refractory brick sides; the top is an iron grate over glowing embers.
         save(bricks(random, false, 0xD8CBB0, 0xA89880), new File(blockDir, "heating_slab_side.png"));
@@ -1195,9 +1170,8 @@ public class GenerateTextures {
         BufferedImage moldSide = ImageIO.read(new File(blockDir, "ceramic_mold_side.png"));
         BufferedImage moldInside = ImageIO.read(new File(blockDir, "ceramic_mold_inside.png"));
         BufferedImage faucet = ImageIO.read(new File(blockDir, "faucet.png"));
-        BufferedImage bellowsFront = ImageIO.read(new File(blockDir, "bellows_front.png"));
-        BufferedImage bellowsSide = ImageIO.read(new File(blockDir, "bellows_side.png"));
-        BufferedImage bellowsTop = ImageIO.read(new File(blockDir, "bellows_top.png"));
+        BufferedImage wood = ImageIO.read(new File(blockDir, "blower_wood.png"));
+        BufferedImage leather = ImageIO.read(new File(blockDir, "blower_leather.png"));
 
         // 1. The finished 3x3 furnace: molten metal inside, faucet on the east wall pouring into a mold.
         java.util.List<Box> built = new java.util.ArrayList<>();
@@ -1216,7 +1190,10 @@ public class GenerateTextures {
         // 3. A 5x5 furnace with two rings and a bellows against the base.
         java.util.List<Box> big = new java.util.ArrayList<>();
         furnace(big, 5, 0, 1, 2, t);
-        big.add(new Box(5, 0, 2, 6, 1, 3, bellowsTop, bellowsSide, bellowsFront));
+        // The medieval bellows: two boards with the leather bag between them.
+        big.add(new Box(5, 0, 2.15, 6.2, 0.15, 2.85, wood, wood, wood));
+        big.add(new Box(5.1, 0.15, 2.2, 6.1, 0.4, 2.8, leather, leather, leather));
+        big.add(new Box(5, 0.4, 2.15, 6.2, 0.55, 2.85, wood, wood, wood));
         save(isometric(big, 8), new File(out, "furnace_5x5.png"));
 
         // 4. The same 3x3 furnace with the wall of each level (1 to 5).

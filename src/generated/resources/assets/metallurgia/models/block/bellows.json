@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "metallurgia:block/bellows_front",
-    "side": "metallurgia:block/bellows_side",
-    "top": "metallurgia:block/bellows_top"
-  }
-}

@@ -2,18 +2,18 @@
   "variants": {
     "facing=east": {
       "model": "metallurgia:block/bellows",
-      "y": 90
+      "y": 270
     },
     "facing=north": {
-      "model": "metallurgia:block/bellows"
-    },
-    "facing=south": {
       "model": "metallurgia:block/bellows",
       "y": 180
     },
+    "facing=south": {
+      "model": "metallurgia:block/bellows"
+    },
     "facing=west": {
       "model": "metallurgia:block/bellows",
-      "y": 270
+      "y": 90
     }
   }
 }

@@ -132,12 +132,12 @@ public final class ModBlocks {
     // ---- bellows (phase 6) ----
 
     public static final DeferredBlock<BellowsBlock> BELLOWS = BLOCKS.registerBlock("bellows", p -> new BellowsBlock(p, BellowsBlock.Type.MANUAL),
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).ignitedByLava());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).ignitedByLava().noOcclusion());
     public static final DeferredBlock<BellowsBlock> MECHANICAL_BELLOWS = BLOCKS.registerBlock("mechanical_bellows", p -> new BellowsBlock(p, BellowsBlock.Type.MECHANICAL),
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.METAL));
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.METAL).noOcclusion());
 
     public static final DeferredBlock<BellowsBlock> BLOWER = BLOCKS.registerBlock("blower", p -> new BellowsBlock(p, BellowsBlock.Type.BLOWER),
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
 
     // Heating slab: placed on top of a furnace wall; a piece left on it gets hot again.
     public static final DeferredBlock<HeatingSlabBlock> HEATING_SLAB = BLOCKS.registerBlock("heating_slab", HeatingSlabBlock::new,

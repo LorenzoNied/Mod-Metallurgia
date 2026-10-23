@@ -43,6 +43,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.ItemDisplayContext;
 
 /**
@@ -145,16 +146,10 @@ public class ModModelProvider extends ModelProvider {
     // ---- bellows (phase 6), alloys (phase 7), furnace levels (phase 8) ----
 
     private void laterPhaseModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        blockModels.createHorizontallyRotatedBlock(ModBlocks.BELLOWS.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
-        blockModels.createHorizontallyRotatedBlock(ModBlocks.MECHANICAL_BELLOWS.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
-        // Blower: hand-made model (models/block/blower.json), nozzle opposite FACING (into the furnace).
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.BLOWER.get()).with(
-                PropertyDispatch.initial(BellowsBlock.FACING)
-                        .select(Direction.SOUTH, BlockModelGenerators.plainVariant(id("block/blower")))
-                        .select(Direction.WEST, BlockModelGenerators.plainVariant(id("block/blower")).with(BlockModelGenerators.Y_ROT_90))
-                        .select(Direction.NORTH, BlockModelGenerators.plainVariant(id("block/blower")).with(BlockModelGenerators.Y_ROT_180))
-                        .select(Direction.EAST, BlockModelGenerators.plainVariant(id("block/blower")).with(BlockModelGenerators.Y_ROT_270))));
-        itemModels.itemModelOutput.accept(ModItems.BLOWER.get(), ItemModelUtils.plainModel(id("block/blower")));
+        // Medieval bellows: hand-made models (models/block/bellows.json, mechanical_bellows.json, blower.json).
+        medievalBellows(blockModels, itemModels, ModBlocks.BELLOWS.get(), "bellows");
+        medievalBellows(blockModels, itemModels, ModBlocks.MECHANICAL_BELLOWS.get(), "mechanical_bellows");
+        medievalBellows(blockModels, itemModels, ModBlocks.BLOWER.get(), "blower");
         // Heating slab: a bottom slab with a glowing grate on top.
         Identifier slab = ModelTemplates.SLAB_BOTTOM.create(ModBlocks.HEATING_SLAB.get(), new TextureMapping()
                 .put(TextureSlot.BOTTOM, new Material(id("block/heating_slab_side")))
@@ -215,6 +210,18 @@ public class ModModelProvider extends ModelProvider {
                     ItemDisplayContext.FIRST_PERSON_LEFT_HAND, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, ItemDisplayContext.THIRD_PERSON_LEFT_HAND), tongs));
         }
         itemModels.itemModelOutput.accept(item, byShape);
+    }
+
+    /** A medieval bellows model turned so its nozzle points away from FACING (into the furnace). */
+    private static void medievalBellows(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String model) {
+        Identifier id = id("block/" + model);
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
+                PropertyDispatch.initial(BellowsBlock.FACING)
+                        .select(Direction.SOUTH, BlockModelGenerators.plainVariant(id))
+                        .select(Direction.WEST, BlockModelGenerators.plainVariant(id).with(BlockModelGenerators.Y_ROT_90))
+                        .select(Direction.NORTH, BlockModelGenerators.plainVariant(id).with(BlockModelGenerators.Y_ROT_180))
+                        .select(Direction.EAST, BlockModelGenerators.plainVariant(id).with(BlockModelGenerators.Y_ROT_270))));
+        itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(id));
     }
 
     private static final TextureSlot ORE_BASE = TextureSlot.create("base");
