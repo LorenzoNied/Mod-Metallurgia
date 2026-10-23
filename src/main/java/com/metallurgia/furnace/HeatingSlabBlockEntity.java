@@ -75,9 +75,8 @@ public class HeatingSlabBlockEntity extends BlockEntity {
         }
         if (++progress >= FurnaceConfig.REHEAT_TICKS.get()) {
             ItemStack hot = CastPieces.hot(metal, shape, new Heat(level.getGameTime(), Math.min((int) furnaceTemperature, meltingPoint)));
-            hot.set(ModDataComponents.PURITY.get(), piece.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()));
+            CastPieces.copyForging(piece, hot);
             hot.set(ModDataComponents.REHEATS.get(), piece.getOrDefault(ModDataComponents.REHEATS.get(), 0) + 1);
-            if (piece.has(ModDataComponents.QUENCHED.get())) hot.set(ModDataComponents.QUENCHED.get(), true);
             level.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4F, 1.4F);
             setPiece(hot);
         }

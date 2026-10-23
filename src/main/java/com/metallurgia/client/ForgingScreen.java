@@ -46,7 +46,8 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
 
     /** Marker position 0..1, bouncing back and forth; faster for harder metals. */
     private float marker(float partialTick) {
-        float speed = 0.6F + 0.2F * (difficulty() - 1); // sweeps per second
+        int hammerSpeed = menu.get(ForgingMenu.DATA_HAMMER_SPEED);
+        float speed = (0.6F + 0.2F * (difficulty() - 1)) * (hammerSpeed > 0 ? hammerSpeed / 1000F : 1F); // sweeps per second; better hammers slow it
         float t = (minecraft.level.getGameTime() + partialTick) / 20F * speed;
         float frac = t - (float) Math.floor(t);
         return frac < 0.5F ? frac * 2 : 2 - frac * 2;
@@ -132,6 +133,10 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
 
         graphics.text(font, Component.translatable("gui.metallurgia.forging.help"), bx, y + 18, 0xFFC0B8B0, false);
         if (!lastResult.isEmpty()) graphics.text(font, lastResult, bx + BAR_W - font.width(lastResult), y + 28, lastColor, false);
+        int streak = menu.get(ForgingMenu.DATA_STREAK);
+        if (streak >= 2) {
+            graphics.text(font, Component.translatable("gui.metallurgia.forging.streak", streak), bx, y + 28, 0xFFFFE040, false);
+        }
     }
 
     @Override

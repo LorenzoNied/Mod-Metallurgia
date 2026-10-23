@@ -1,13 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "type": "metallurgia:metalworking",
   "key": {
     "C": "minecraft:copper_ingot",
     "S": "minecraft:stick"
   },
   "pattern": [
-    "C C",
-    " S "
+    "C  C",
+    " CC ",
+    " SS "
   ],
   "result": {
     "id": "metallurgia:tongs"

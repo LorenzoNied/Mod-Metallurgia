@@ -86,19 +86,23 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
 
     /**
      * Applies one hammer strike. quality: 0 = miss, 1 = good, 2 = perfect.
-     * Returns false if the strike was refused (no hot piece, too cold, or too soon after the last one).
+     * extraPurity is added on perfect strikes (better hammers). Returns false if the strike was refused (no hot piece, too cold, or too soon after the last one).
      */
-    public boolean strike(ServerLevel level, int quality) {
+    public boolean strike(ServerLevel level, int quality, int extraPurity) {
         long now = level.getGameTime();
         if (!canStrike(level) || now - lastStrike < 4) return false;
         lastStrike = now;
         int delta = switch (quality) {
-            case 2 -> FurnaceConfig.PURITY_PERFECT.get();
+            case 2 -> FurnaceConfig.PURITY_PERFECT.get() + extraPurity;
             case 1 -> FurnaceConfig.PURITY_GOOD.get();
             default -> FurnaceConfig.PURITY_MISS.get();
         };
         int purity = piece.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get());
         piece.set(ModDataComponents.PURITY.get(), Math.max(0, Math.min(100, purity + delta)));
+        // Perfect streak: the best one is kept on the piece and becomes a bonus on the finished item.
+        int streak = quality == 2 ? piece.getOrDefault(ModDataComponents.STREAK.get(), 0) + 1 : 0;
+        piece.set(ModDataComponents.STREAK.get(), streak);
+        if (streak > piece.getOrDefault(ModDataComponents.BEST_STREAK.get(), 0)) piece.set(ModDataComponents.BEST_STREAK.get(), streak);
         // Cooling a strike's worth: move the "cast time" back, as if the piece had waited longer.
         Heat heat = piece.get(ModDataComponents.HEAT.get());
         if (heat != null) {

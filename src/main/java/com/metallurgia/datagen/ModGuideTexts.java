@@ -23,6 +23,10 @@ public final class ModGuideTexts {
                 ? "Depois vêm o fole, as ligas, os fornos de nível 2 a 5, a bigorna (onde a pureza vira qualidade), a têmpera e a montagem de ferramentas, armas e armaduras forjadas.\nNo modo criativo, tudo está na aba Metallurgia."
                 : "Then come the bellows, alloys, furnace levels 2 to 5, the anvil (where purity becomes quality), quenching and assembling forged tools, weapons and armor.\nIn creative mode, everything is in the Metallurgia tab.");
 
+        add.accept(p + "intro.3", pt
+                ? "Todos os blocos e ferramentas do mod são feitos na Bancada de Metalurgia, com grade 4x4. Ela é a única coisa (junto com este livro) feita na bancada comum:"
+                : "Every block and tool of the mod is made in the Metalworking Table, with a 4x4 grid. It is the only thing (besides this book) made in the normal crafting table:");
+
         add.accept(p + "metals.title", pt ? "Metais e Minérios" : "Metals and Ores");
         add.accept(p + "metals.1", pt
                 ? "Picareta de pedra: Estanho (Y 0 a 96), Zinco (Y 0 a 80) e Chumbo (Y -32 a 48).\nPicareta de ferro: Prata (Y -48 a 32) e Níquel (Y -48 a 16).\nPicareta de diamante: Cobalto, Titânio, Platina e Tungstênio (bem fundo, na ardosiabissal), Brasânio (Nether, na altura do mar de lava) e Umbrálio (só no bioma Deep Dark)."
@@ -61,8 +65,8 @@ public final class ModGuideTexts {
                 ? "Acima: o forno pronto. Metal derretido dentro, torneira na parede e o molde no chão, embaixo dela."
                 : "Above: the finished furnace. Molten metal inside, faucet on the wall and the mold on the ground below it.");
         add.accept(p + "furnace.1a", pt
-                ? "Passo 1. Misture 1 bola de argila com 1 areia na bancada: saem 2 Barros."
-                : "Step 1. Mix 1 clay ball with 1 sand in a crafting table: you get 2 Furnace Clay.");
+                ? "Passo 1. Misture 1 bola de argila com 1 areia na Bancada de Metalurgia: saem 2 Barros."
+                : "Step 1. Mix 1 clay ball with 1 sand in the Metalworking Table: you get 2 Furnace Clay.");
         add.accept(p + "furnace.1b", pt
                 ? "Passo 2. Queime cada Barro na fornalha comum: vira 1 Tijolo de Barro."
                 : "Step 2. Fire each Furnace Clay in a normal furnace: it becomes 1 Furnace Brick.");
@@ -140,6 +144,12 @@ public final class ModGuideTexts {
         add.accept(p + "anvil.3", pt
                 ? "Cada golpe esfria a peça. Abaixo de 60% do ponto de fusão ela fica fria demais: ponha na Laje de Aquecimento em cima da parede do forno (até 3 vezes).\nQualidade pela pureza: Rústica até 19%, Comum 20%, Boa 50%, Excelente 75%, Obra-prima 95%."
                 : "Each strike cools the piece. Below 60% of the melting point it is too cold: put it on a Heating Slab on top of the furnace wall (up to 3 times).\nQuality by purity: Rustic up to 19%, Common 20%, Good 50%, Excellent 75%, Masterwork 95%.");
+
+        add.accept(p + "anvil.4", pt
+                ? "Martelos: o básico é de cobre. Monte martelos forjados (cabeça de martelo + graveto) de qualquer metal: quanto melhor o metal, maior a zona, mais lento o marcador e, nos melhores, +1 ou +2 de pureza no perfeito.
+Sequência: golpes perfeitos seguidos somam +1% nos atributos do item final (até +15%). Obra-prima ganha +1 de dano, +2 de mineração e +1 de armadura."
+                : "Hammers: the basic one is copper. Assemble forged hammers (hammer head + stick) of any metal: the better the metal, the wider the zone, the slower the marker and, for the best ones, +1 or +2 purity on perfect strikes.
+Streak: perfect strikes in a row add +1% to the final item's stats (up to +15%). Masterwork gets +1 damage, +2 mining speed and +1 armor.");
 
         add.accept(p + "assembly.title", pt ? "Têmpera e Montagem" : "Quenching and Assembly");
         add.accept(p + "assembly.1", pt

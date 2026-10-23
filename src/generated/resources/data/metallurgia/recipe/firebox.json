@@ -1,12 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "metallurgia:metalworking",
   "key": {
-    "B": "metallurgia:furnace_brick"
+    "B": "metallurgia:furnace_brick",
+    "I": "minecraft:iron_bars"
   },
   "pattern": [
-    "BBB",
-    "B B",
-    "BBB"
+    "BBBB",
+    "BIIB",
+    "BBBB"
   ],
   "result": {
     "id": "metallurgia:firebox"

@@ -4,23 +4,33 @@ import java.util.Comparator;
 import java.util.List;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.forging.ForgedStats;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** The "Metallurgia" tab in the creative inventory. */
+/**
+ * Four tabs in the creative inventory:
+ * Metals and Ores / Smelting (furnace, molds, tables) / Tools / Weapons and Armor.
+ * Tools, weapons and armor are shown in every metal, at Common quality.
+ */
 public final class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Metallurgia.MODID);
+    /** Purity shown on creative forged items: Common quality (20-49). */
+    private static final int CREATIVE_PURITY = 30;
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> METALLURGIA = TABS.register("metallurgia", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.metallurgia"))
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> METALS = TABS.register("metals", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metallurgia.metals"))
             .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
             .icon(() -> ModItems.INGOTS.get(Metal.TIN).toStack())
             .displayItems((parameters, output) -> {
@@ -34,29 +44,39 @@ public final class ModCreativeTabs {
                     output.accept(ModBlocks.STORAGE_BLOCKS.get(metal));
                     output.accept(ModFluids.MOLTEN.get(metal).bucket);
                 }
-                // Molten vanilla metals.
                 for (Metal metal : Metal.values()) {
                     if (metal.kind() == Metal.Kind.VANILLA) output.accept(ModFluids.MOLTEN.get(metal).bucket);
                 }
-                // Alloys: nugget, ingot, block and molten bucket.
                 for (Metal metal : Metal.alloys()) {
                     output.accept(ModItems.NUGGETS.get(metal));
                     output.accept(ModItems.INGOTS.get(metal));
                     output.accept(ModBlocks.STORAGE_BLOCKS.get(metal));
                     output.accept(ModFluids.MOLTEN.get(metal).bucket);
                 }
-                // Molds: the table, the refractory clay, then every shape in each of the 4 mold states.
+                output.accept(ModItems.COKE);
+                output.accept(ModItems.BRASANIUM_DUST);
+                output.accept(ModItems.COAL_DUST);
+            })
+            .build());
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SMELTING = TABS.register("smelting", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metallurgia.smelting"))
+            .withTabsBefore(METALS.getId())
+            .icon(() -> ModItems.FURNACE_CONTROLLER.toStack())
+            .displayItems((parameters, output) -> {
                 output.accept(ModItems.GUIDE_BOOK);
-                // Furnace blocks and materials.
+                output.accept(ModItems.METALWORKING_TABLE);
+                output.accept(ModItems.SHAPING_TABLE);
+                output.accept(ModItems.SMITHING_BENCH);
+                output.accept(ModItems.FORGING_ANVIL);
+                // Furnace.
                 output.accept(ModItems.FURNACE_CLAY);
                 output.accept(ModItems.FURNACE_BRICK);
                 output.accept(ModItems.FURNACE_BRICKS);
                 output.accept(ModItems.CRACKED_FURNACE_BRICKS);
                 output.accept(ModItems.FURNACE_CONTROLLER);
                 output.accept(ModItems.FIREBOX);
-                output.accept(ModItems.COKE);
-                output.accept(ModItems.BRASANIUM_DUST);
-                for (var item : java.util.List.of(ModItems.CRACKED_BRICKS, ModItems.REFRACTORY_BRICK, ModItems.REFRACTORY_BRICKS,
+                for (var item : List.of(ModItems.CRACKED_BRICKS, ModItems.REFRACTORY_BRICK, ModItems.REFRACTORY_BRICKS,
                         ModItems.CRACKED_REFRACTORY_BRICKS, ModItems.NETHER_BASALT_BRICKS, ModItems.CRACKED_NETHER_BASALT_BRICKS,
                         ModItems.ASTRAL_BRICK, ModItems.ASTRAL_BRICKS, ModItems.CRACKED_ASTRAL_BRICKS)) {
                     output.accept(item);
@@ -65,14 +85,8 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.MECHANICAL_BELLOWS);
                 output.accept(ModItems.BLOWER);
                 output.accept(ModItems.HEATING_SLAB);
-                output.accept(ModItems.COAL_DUST);
-                output.accept(ModItems.SMITHING_BENCH);
-                output.accept(ModItems.FORGING_ANVIL);
-                output.accept(ModItems.SMITH_HAMMER);
-                // Casting.
                 output.accept(ModItems.FAUCET);
-                output.accept(ModItems.TONGS);
-                output.accept(ModItems.SHAPING_TABLE);
+                // Molds: refractory clay, then every shape in each of the 4 mold states.
                 output.accept(ModItems.REFRACTORY_CLAY_BALL);
                 parameters.holders().lookup(ModRegistries.MOLD_SHAPE).ifPresent(shapes -> {
                     var sorted = shapes.listElements()
@@ -85,6 +99,41 @@ public final class ModCreativeTabs {
                 });
             })
             .build());
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TOOLS = TABS.register("tools", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metallurgia.tools"))
+            .withTabsBefore(SMELTING.getId())
+            .icon(() -> ModItems.SMITH_HAMMER.toStack())
+            .displayItems((parameters, output) -> {
+                output.accept(ModItems.SMITH_HAMMER);
+                output.accept(ModItems.TONGS);
+                forged(parameters.holders(), ForgedKind.Category.TOOL, output);
+            })
+            .build());
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WEAPONS = TABS.register("weapons", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metallurgia.weapons"))
+            .withTabsBefore(TOOLS.getId())
+            .icon(() -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack())
+            .displayItems((parameters, output) -> {
+                forged(parameters.holders(), ForgedKind.Category.WEAPON, output);
+                forged(parameters.holders(), ForgedKind.Category.ARMOR, output);
+            })
+            .build());
+
+    /** Every forged item of a category, in every metal that has stats, grouped by item. */
+    private static void forged(HolderLookup.Provider registries, ForgedKind.Category category, CreativeModeTab.Output output) {
+        if (registries.lookup(ModRegistries.METAL_STATS).isEmpty()) return;
+        for (ForgedKind kind : ForgedKind.values()) {
+            if (kind.category != category) continue;
+            for (Metal metal : Metal.values()) {
+                if (ForgedStats.stats(registries, metal) == null) continue;
+                ItemStack stack = ModItems.FORGED.get(kind).toStack();
+                ForgedStats.apply(stack, kind, metal, CREATIVE_PURITY, false, registries);
+                output.accept(stack);
+            }
+        }
+    }
 
     private ModCreativeTabs() {}
 }

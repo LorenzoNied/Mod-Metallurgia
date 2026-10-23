@@ -107,6 +107,7 @@ public class ModModelProvider extends ModelProvider {
                 BlockModelGenerators.plainVariant(id("block/forging_anvil"))));
         itemModels.itemModelOutput.accept(ModItems.FORGING_ANVIL.get(), ItemModelUtils.plainModel(id("block/forging_anvil")));
         blockModels.createTrivialBlock(ModBlocks.SMITHING_BENCH.get(), TexturedModel.CUBE_BOTTOM_TOP);
+        blockModels.createTrivialBlock(ModBlocks.METALWORKING_TABLE.get(), TexturedModel.CUBE_BOTTOM_TOP);
         itemModels.generateFlatItem(ModItems.SMITH_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         // Forged items: the metal part takes the color stored in custom_model_data (set when assembled).

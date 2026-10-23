@@ -1,14 +1,14 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "metallurgia:metalworking",
   "key": {
     "I": "minecraft:iron_ingot",
     "L": "minecraft:leather",
     "P": "#minecraft:planks"
   },
   "pattern": [
-    "ILI",
-    "PPP",
-    "PPP"
+    "ILLI",
+    "PPPP",
+    "P  P"
   ],
   "result": {
     "id": "metallurgia:smithing_bench"

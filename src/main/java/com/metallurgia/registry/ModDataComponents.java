@@ -58,5 +58,17 @@ public final class ModDataComponents {
                     .persistent(Codec.BOOL)
                     .networkSynchronized(ByteBufCodecs.BOOL));
 
+    /** Consecutive perfect strikes on the anvil right now (resets on a good strike, a miss or a reheat). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> STREAK =
+            COMPONENTS.registerComponentType("streak", builder -> builder
+                    .persistent(Codec.intRange(0, 1000))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Best perfect-strike streak a piece ever had; forged items keep it: +1% stats per strike, up to +15%. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BEST_STREAK =
+            COMPONENTS.registerComponentType("best_streak", builder -> builder
+                    .persistent(Codec.intRange(0, 1000))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
     private ModDataComponents() {}
 }

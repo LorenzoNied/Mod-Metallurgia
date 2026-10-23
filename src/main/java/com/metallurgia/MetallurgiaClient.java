@@ -3,6 +3,7 @@ package com.metallurgia;
 import com.metallurgia.casting.Heat;
 import com.metallurgia.client.CastingMoldRenderer;
 import com.metallurgia.client.FurnaceMetalRenderer;
+import com.metallurgia.client.MetalworkingScreen;
 import com.metallurgia.client.HeatingSlabRenderer;
 import com.metallurgia.client.ForgingAnvilRenderer;
 import com.metallurgia.client.ForgingScreen;
@@ -82,6 +83,19 @@ public class MetallurgiaClient {
         if (Boolean.TRUE.equals(event.getItemStack().get(ModDataComponents.QUENCHED.get()))) {
             event.getToolTip().add(Component.translatable("tooltip.metallurgia.quenched").withStyle(ChatFormatting.BLUE));
         }
+        Integer streak = event.getItemStack().get(ModDataComponents.BEST_STREAK.get());
+        if (streak != null && streak > 0) {
+            event.getToolTip().add(Component.translatable("tooltip.metallurgia.streak", streak, Math.min(15, streak)).withStyle(ChatFormatting.YELLOW));
+        }
+        if (purity != null && Quality.of(purity) == Quality.MASTERWORK && event.getItemStack().getItem() instanceof com.metallurgia.forging.ForgedItem) {
+            event.getToolTip().add(Component.translatable("tooltip.metallurgia.masterwork").withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
+        // Hammers: what they do on the anvil.
+        if (event.getEntity() != null && com.metallurgia.forging.SmithHammerItem.isHammer(event.getItemStack())) {
+            var bonus = com.metallurgia.forging.SmithHammerItem.bonus(event.getItemStack(), event.getEntity().level().registryAccess());
+            event.getToolTip().add(Component.translatable("tooltip.metallurgia.hammer", Math.round(bonus.zone() * 100),
+                    Math.round((1 - bonus.speed()) * 100), bonus.extraPurity()).withStyle(ChatFormatting.DARK_AQUA));
+        }
     }
 
     /** Links each menu type to the screen class that draws it. */
@@ -90,6 +104,7 @@ public class MetallurgiaClient {
         event.register(ModMenus.FURNACE.get(), FurnaceScreen::new);
         event.register(ModMenus.FORGING.get(), ForgingScreen::new);
         event.register(ModMenus.SMITHING_BENCH.get(), SmithingBenchScreen::new);
+        event.register(ModMenus.METALWORKING.get(), MetalworkingScreen::new);
     }
 
     /** Tells the renderer which textures and color to use for each molten fluid. */

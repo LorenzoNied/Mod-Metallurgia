@@ -1,13 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "metallurgia:metalworking",
   "key": {
     "B": "metallurgia:furnace_brick",
     "G": "minecraft:glass"
   },
   "pattern": [
-    "BBB",
-    "BGB",
-    "BBB"
+    "BBBB",
+    "BGGB",
+    "BBBB"
   ],
   "result": {
     "id": "metallurgia:furnace_controller"

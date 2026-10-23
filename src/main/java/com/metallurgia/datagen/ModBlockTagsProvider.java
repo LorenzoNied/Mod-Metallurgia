@@ -50,6 +50,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.NETHER_BASALT_BRICKS.key(), ModBlocks.CRACKED_NETHER_BASALT_BRICKS.key(),
                 ModBlocks.ASTRAL_BRICKS.key(), ModBlocks.CRACKED_ASTRAL_BRICKS.key());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key(), ModBlocks.SMITHING_BENCH.key());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FORGING_ANVIL.key());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FORGING_ANVIL.key(), ModBlocks.METALWORKING_TABLE.key());
     }
 }

@@ -1,6 +1,7 @@
 package com.metallurgia.registry;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.crafting.MetalworkingRecipe;
 import com.metallurgia.furnace.MeltingRecipe;
 import com.metallurgia.mold.MoldFiringRecipe;
 
@@ -28,6 +29,11 @@ public final class ModRecipes {
             TYPES.register("melting", () -> RecipeType.simple(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "melting")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MeltingRecipe>> MELTING_SERIALIZER =
             SERIALIZERS.register("melting", () -> MeltingRecipe.SERIALIZER);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<MetalworkingRecipe>> METALWORKING =
+            TYPES.register("metalworking", () -> RecipeType.simple(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "metalworking")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MetalworkingRecipe>> METALWORKING_SERIALIZER =
+            SERIALIZERS.register("metalworking", () -> MetalworkingRecipe.SERIALIZER);
 
     private ModRecipes() {}
 }

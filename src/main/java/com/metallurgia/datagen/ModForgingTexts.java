@@ -55,6 +55,11 @@ public final class ModForgingTexts {
         add.accept("quality.metallurgia.masterwork", pt ? "Obra-prima" : "Masterwork");
         add.accept("tooltip.metallurgia.quality", pt ? "Qualidade: %s (pureza %s%%)" : "Quality: %s (purity %s%%)");
         add.accept("tooltip.metallurgia.quenched", pt ? "Temperado" : "Quenched");
+        add.accept("tooltip.metallurgia.streak", pt ? "Sequência perfeita: %s golpes (+%s%%)" : "Perfect streak: %s strikes (+%s%%)");
+        add.accept("tooltip.metallurgia.masterwork", pt ? "★ Obra-prima: +1 de dano, +2 de mineração, +1 de armadura" : "★ Masterwork: +1 damage, +2 mining speed, +1 armor");
+        add.accept("tooltip.metallurgia.hammer", pt ? "Bigorna: zona +%s%%, marcador -%s%%, perfeito +%s de pureza" : "Anvil: zone +%s%%, marker -%s%%, perfect +%s purity");
+        add.accept("gui.metallurgia.forging.streak", pt ? "Sequência x%s!" : "Streak x%s!");
+        add.accept("container.metallurgia.metalworking", pt ? "Bancada de Metalurgia" : "Metalworking Table");
 
         add.accept("metallurgia.anvil.empty", pt ? "Coloque uma peça fundida na bigorna primeiro." : "Put a cast piece on the anvil first.");
         add.accept("metallurgia.anvil.too_cold", pt ? "A peça esfriou demais: reaqueça no forno." : "The piece is too cold: reheat it in the furnace.");

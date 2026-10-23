@@ -1,12 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "metallurgia:metalworking",
   "key": {
     "C": "minecraft:clay_ball",
     "P": "#minecraft:planks"
   },
   "pattern": [
-    "CC",
-    "PP"
+    "CCCC",
+    "PPPP",
+    "P  P"
   ],
   "result": {
     "id": "metallurgia:shaping_table"

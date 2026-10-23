@@ -1,12 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
+  "type": "metallurgia:metalworking",
   "key": {
-    "#": "metallurgia:astral_brick"
+    "A": "metallurgia:astral_brick"
   },
   "pattern": [
-    "##",
-    "##"
+    "AA",
+    "AA"
   ],
   "result": {
     "id": "metallurgia:astral_bricks"

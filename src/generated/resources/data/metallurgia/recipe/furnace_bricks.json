@@ -1,12 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
+  "type": "metallurgia:metalworking",
   "key": {
-    "#": "metallurgia:furnace_brick"
+    "B": "metallurgia:furnace_brick"
   },
   "pattern": [
-    "##",
-    "##"
+    "BB",
+    "BB"
   ],
   "result": {
     "id": "metallurgia:furnace_bricks"

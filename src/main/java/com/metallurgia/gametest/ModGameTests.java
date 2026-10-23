@@ -5,6 +5,8 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.forging.ForgedStats;
+import com.metallurgia.forging.SmithHammerItem;
 import com.metallurgia.casting.CastPieces;
 import com.metallurgia.casting.CastingMoldBlockEntity;
 import com.metallurgia.casting.FaucetBlock;
@@ -102,6 +104,8 @@ public final class ModGameTests {
             FUNCTIONS.register("assembly_stats", () -> ModGameTests::assemblyStats);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> BLOWER_AND_SLAB =
             FUNCTIONS.register("blower_and_slab", () -> ModGameTests::blowerAndSlab);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> METALWORKING_AND_HAMMERS =
+            FUNCTIONS.register("metalworking_and_hammers", () -> ModGameTests::metalworkingAndHammers);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CASTING_TIN_INGOT =
             FUNCTIONS.register("casting_tin_ingot", () -> ModGameTests::castingTinIngot);
 
@@ -114,7 +118,7 @@ public final class ModGameTests {
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"));
         for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW, MOLTEN_METALS_LINKED,
                 MOLD_SHAPES_LOADED, MOLD_FIRING_KEEPS_SHAPE, MELTING_RECIPES, FURNACE_VALIDATION, CAST_PIECE_RESULTS,
-                GUIDE_RECIPES_EXIST, BELLOWS_BONUS, ALLOY_PROPORTIONS, FURNACE_5X5, ANVIL_STRIKE, ASSEMBLY_STATS, BLOWER_AND_SLAB)) {
+                GUIDE_RECIPES_EXIST, BELLOWS_BONUS, ALLOY_PROPORTIONS, FURNACE_5X5, ANVIL_STRIKE, ASSEMBLY_STATS, BLOWER_AND_SLAB, METALWORKING_AND_HAMMERS)) {
             // "minecraft:empty" is a 1x1x1 empty structure; these tests run in a single tick.
             event.registerTest(function.getId(), new FunctionGameTestInstance(function.key(),
                     new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 20, 0, true)));
@@ -391,10 +395,10 @@ public final class ModGameTests {
         anvil.setPiece(CastPieces.hot(Metal.IRON, ModRegistries.shapeKey("katana_blade"), new Heat(level.getGameTime(), 1538)));
         int before = anvil.temperature(level);
         helper.assertTrue(anvil.canStrike(level), "A fresh hot piece should be workable");
-        helper.assertTrue(anvil.strike(level, 2), "Strike should be accepted");
+        helper.assertTrue(anvil.strike(level, 2, 0), "Strike should be accepted");
         helper.assertTrue(anvil.piece().get(ModDataComponents.PURITY.get()) == 18, "10 + 8 = 18 purity, got " + anvil.piece().get(ModDataComponents.PURITY.get()));
         helper.assertTrue(anvil.temperature(level) < before, "A strike should cool the piece");
-        helper.assertFalse(anvil.strike(level, 2), "A second strike in the same tick should be refused");
+        helper.assertFalse(anvil.strike(level, 2, 0), "A second strike in the same tick should be refused");
         helper.succeed();
     }
 
@@ -469,6 +473,41 @@ public final class ModGameTests {
                 helper.succeed();
             });
         });
+    }
+
+    /**
+     * Metalworking Table: tongs (4x4 pattern) are found anywhere in the grid and mirrored; the vanilla
+     * crafting table no longer makes them. Forged hammers of better metals give a bigger anvil bonus.
+     */
+    private static void metalworkingAndHammers(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack c = new ItemStack(Items.COPPER_INGOT), s = new ItemStack(Items.STICK), e = ItemStack.EMPTY;
+        // Tongs pattern "C  C" / " CC " / " SS " placed in the bottom rows of the 4x4 grid.
+        List<ItemStack> grid = List.of(e, e, e, e, c, e, e, c, e, c, c, e, e, s, s, e);
+        var input = net.minecraft.world.item.crafting.CraftingInput.ofPositioned(4, 4, grid).input();
+        var recipe = level.recipeAccess().getRecipeFor(ModRecipes.METALWORKING.get(), input, level);
+        helper.assertTrue(recipe.isPresent() && recipe.get().value().assemble(input).is(ModItems.TONGS.get()), "The table should make tongs");
+        var vanilla = net.minecraft.world.item.crafting.CraftingInput.of(3, 2, List.of(c, e, c, e, s, e));
+        helper.assertTrue(level.recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, vanilla, level).isEmpty(),
+                "The vanilla crafting table should not make tongs any more");
+
+        var registries = level.registryAccess();
+        var basic = SmithHammerItem.bonus(new ItemStack(ModItems.SMITH_HAMMER.get()), registries);
+        ItemStack tinHammer = ModItems.FORGED.get(ForgedKind.HAMMER).toStack();
+        ForgedStats.apply(tinHammer, ForgedKind.HAMMER, Metal.TIN, 30, false, registries);
+        ItemStack astralHammer = ModItems.FORGED.get(ForgedKind.HAMMER).toStack();
+        ForgedStats.apply(astralHammer, ForgedKind.HAMMER, Metal.ASTRALIUM, 30, false, registries);
+        var tin = SmithHammerItem.bonus(tinHammer, registries);
+        var astral = SmithHammerItem.bonus(astralHammer, registries);
+        helper.assertTrue(basic.zone() == 0 && tin.zone() > 0 && astral.zone() > tin.zone(), "Better metal = wider zone");
+        helper.assertTrue(astral.speed() < tin.speed() && tin.speed() < 1F, "Better metal = slower marker");
+        helper.assertTrue(astral.extraPurity() == 2 && tin.extraPurity() == 0, "Astralium hammer gives +2 purity on perfect strikes");
+
+        // A perfect streak of 10 adds 10% to the stats: Common iron pickaxe attack 3 -> 3.3.
+        ItemStack streaked = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
+        ForgedStats.apply(streaked, ForgedKind.PICKAXE, Metal.IRON, 30, false, 10, registries);
+        helper.assertTrue(Math.abs(attack(streaked) - 3.3) < 0.001, "Streak 10 should give attack 3.3, got " + attack(streaked));
+        helper.succeed();
     }
     private static ItemStack part(Metal metal, String shape, int purity, boolean quenched, int count) {
         ItemStack stack = CastPieces.cold(metal, ModRegistries.shapeKey(shape)).copyWithCount(count);

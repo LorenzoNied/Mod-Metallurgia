@@ -36,7 +36,7 @@ public final class GuideBook {
     }
 
     public static final List<Chapter> CHAPTERS = List.of(
-            chapter("intro", text("intro.1"), text("intro.2")),
+            chapter("intro", text("intro.1"), text("intro.2"), text("intro.3"), recipe("metalworking_table")),
             chapter("metals", text("metals.1"), text("metals.2"), text("metals.3")),
             chapter("molten", text("molten.1"), text("molten.2")),
             chapter("molds",
@@ -71,7 +71,7 @@ public final class GuideBook {
                     text("levels.3")),
             chapter("anvil",
                     text("anvil.1"), recipe("forging_anvil"), recipe("smith_hammer"),
-                    text("anvil.2"), text("anvil.3"), recipe("heating_slab")),
+                    text("anvil.2"), text("anvil.3"), recipe("heating_slab"), text("anvil.4")),
             chapter("assembly",
                     text("assembly.1"), text("assembly.2"), recipe("smithing_bench"),
                     text("assembly.3")),

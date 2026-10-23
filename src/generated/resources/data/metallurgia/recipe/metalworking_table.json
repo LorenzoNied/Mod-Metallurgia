@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "I": "minecraft:iron_ingot",
+    "P": "#minecraft:planks",
+    "W": "minecraft:crafting_table"
+  },
+  "pattern": [
+    "CIC",
+    "PWP",
+    "P P"
+  ],
+  "result": {
+    "id": "metallurgia:metalworking_table"
+  }
+}

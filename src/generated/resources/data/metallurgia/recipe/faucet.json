@@ -1,11 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "metallurgia:metalworking",
   "key": {
     "C": "minecraft:copper_ingot"
   },
   "pattern": [
-    "CCC",
-    "C  "
+    "CCCC",
+    "   C"
   ],
   "result": {
     "id": "metallurgia:faucet"

@@ -1,14 +1,14 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "type": "metallurgia:metalworking",
   "key": {
     "C": "minecraft:copper_ingot",
     "S": "minecraft:stick"
   },
   "pattern": [
-    "CCC",
-    " S ",
-    " S "
+    "CCC ",
+    "CCC ",
+    " S  ",
+    " S  "
   ],
   "result": {
     "id": "metallurgia:smith_hammer"

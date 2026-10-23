@@ -40,7 +40,7 @@ public class GuideScreen extends Screen {
     private static final Identifier BOOK = Identifier.withDefaultNamespace("textures/gui/book.png");
     private static final int BOOK_W = 192;
     private static final int TEXT_X = 36, TEXT_Y = 30, TEXT_W = 114, TEXT_H = 128;
-    private static final int LINE = 9, RECIPE_H = 60, DIAGRAM_H = 74, CHAIN_H = 30;
+    private static final int LINE = 9, RECIPE_H = 78, DIAGRAM_H = 74, CHAIN_H = 30;
     private static final int TEXT_COLOR = 0xFF000000;
 
     /** Something placed on a page at a vertical offset. */
@@ -207,23 +207,25 @@ public class GuideScreen extends Screen {
 
     /** Crafting grid (3x3) or furnace (input + fuel), an arrow, and the result. */
     private void drawRecipe(GuiGraphicsExtractor graphics, RecipeDisplay display, int x, int y, int mx, int my, ContextMap context) {
-        int resultX = x + 82, resultY = y + 19;
+        // Metalworking Table recipes use a 4x4 grid; the result moves right to make room.
+        int n = gridSize(display);
+        int resultX = x + n * 18 + 24, resultY = y + n * 9 - 8;
         switch (display) {
             case ShapedCraftingRecipeDisplay shaped -> {
-                grid(graphics, x, y);
+                grid(graphics, x, y, n);
                 for (int row = 0; row < shaped.height(); row++) {
                     for (int col = 0; col < shaped.width(); col++) {
                         slot(graphics, shaped.ingredients().get(row * shaped.width() + col), x + 1 + col * 18, y + 1 + row * 18, mx, my, context);
                     }
                 }
-                arrow(graphics, x + 58, y + 23);
+                arrow(graphics, x + n * 18 + 4, resultY + 4);
             }
             case ShapelessCraftingRecipeDisplay shapeless -> {
-                grid(graphics, x, y);
-                for (int i = 0; i < shapeless.ingredients().size() && i < 9; i++) {
-                    slot(graphics, shapeless.ingredients().get(i), x + 1 + i % 3 * 18, y + 1 + i / 3 * 18, mx, my, context);
+                grid(graphics, x, y, n);
+                for (int i = 0; i < shapeless.ingredients().size() && i < n * n; i++) {
+                    slot(graphics, shapeless.ingredients().get(i), x + 1 + i % n * 18, y + 1 + i / n * 18, mx, my, context);
                 }
-                arrow(graphics, x + 58, y + 23);
+                arrow(graphics, x + n * 18 + 4, resultY + 4);
             }
             case FurnaceRecipeDisplay furnace -> {
                 cell(graphics, x + 19, y + 1);
@@ -249,9 +251,22 @@ public class GuideScreen extends Screen {
         };
     }
 
-    private void grid(GuiGraphicsExtractor graphics, int x, int y) {
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
+    /** 4 for Metalworking Table recipes (station = the table, or wider than 3), else 3. */
+    private static int gridSize(RecipeDisplay display) {
+        return switch (display) {
+            case ShapedCraftingRecipeDisplay s -> s.width() > 3 || s.height() > 3 || isMetalworking(s.craftingStation()) ? 4 : 3;
+            case ShapelessCraftingRecipeDisplay s -> s.ingredients().size() > 9 || isMetalworking(s.craftingStation()) ? 4 : 3;
+            default -> 3;
+        };
+    }
+
+    private static boolean isMetalworking(SlotDisplay station) {
+        return station instanceof SlotDisplay.ItemSlotDisplay item && item.item().value() == ModItems.METALWORKING_TABLE.get();
+    }
+
+    private void grid(GuiGraphicsExtractor graphics, int x, int y, int n) {
+        for (int row = 0; row < n; row++) {
+            for (int col = 0; col < n; col++) {
                 cell(graphics, x + col * 18, y + row * 18);
             }
         }

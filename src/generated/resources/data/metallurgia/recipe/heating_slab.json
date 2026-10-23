@@ -1,12 +1,12 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "metallurgia:metalworking",
   "key": {
     "G": "minecraft:iron_bars",
     "R": "metallurgia:refractory_brick"
   },
   "pattern": [
-    "GGG",
-    "RRR"
+    "GGGG",
+    "RRRR"
   ],
   "result": {
     "count": 2,

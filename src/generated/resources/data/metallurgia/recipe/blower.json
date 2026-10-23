@@ -1,6 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "redstone",
+  "type": "metallurgia:metalworking",
   "key": {
     "B": "metallurgia:bellows",
     "I": "minecraft:iron_ingot",
@@ -8,9 +7,9 @@
     "R": "minecraft:redstone"
   },
   "pattern": [
-    "IRI",
-    "PBP",
-    "III"
+    "IIII",
+    "RBPR",
+    "IIII"
   ],
   "result": {
     "id": "metallurgia:blower"

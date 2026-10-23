@@ -63,12 +63,13 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
 
     /**
      * If the grid holds exactly this recipe's ingredients, returns the finished item
-     * (metal from the main parts, purity = their average, quenched only if all were). Otherwise null.
+     * (metal from the main parts, purity and best streak = their averages, quenched only if all were). Otherwise null.
      */
     public @Nullable ItemStack assemble(List<ItemStack> grid, HolderLookup.Provider registries) {
         Metal metal = null;
         int mainFound = 0;
         int puritySum = 0;
+        int streakSum = 0;
         boolean allQuenched = true;
         int[] extraFound = new int[extras.size()];
         for (ItemStack stack : grid) {
@@ -79,6 +80,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
                 metal = pieceMetal;
                 mainFound += stack.getCount();
                 puritySum += stack.getOrDefault(ModDataComponents.PURITY.get(), 0) * stack.getCount();
+                streakSum += stack.getOrDefault(ModDataComponents.BEST_STREAK.get(), 0) * stack.getCount();
                 allQuenched &= Boolean.TRUE.equals(stack.get(ModDataComponents.QUENCHED.get()));
                 continue;
             }
@@ -98,7 +100,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         }
         ItemStack result = new ItemStack(this.result, count);
         if (this.result instanceof ForgedItem forged) {
-            ForgedStats.apply(result, forged.kind(), metal, puritySum / mainCount, allQuenched, registries);
+            ForgedStats.apply(result, forged.kind(), metal, puritySum / mainCount, allQuenched, streakSum / mainCount, registries);
         }
         return result;
     }

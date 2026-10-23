@@ -6,7 +6,7 @@
     3
   ],
   "armor_durability": 40,
-  "attack_bonus": 4.0,
+  "attack_bonus": 5.0,
   "durability": 2500,
   "enchantability": 8,
   "incorrect_blocks": "#minecraft:incorrect_for_netherite_tool",

@@ -1,5 +1,6 @@
 package com.metallurgia.registry;
 
+import com.metallurgia.crafting.MetalworkingMenu;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.forging.ForgingMenu;
 import com.metallurgia.forging.SmithingBenchMenu;
@@ -27,6 +28,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<SmithingBenchMenu>> SMITHING_BENCH =
             MENUS.register("smithing_bench", () -> new MenuType<>(SmithingBenchMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<MetalworkingMenu>> METALWORKING =
+            MENUS.register("metalworking", () -> new MenuType<>(MetalworkingMenu::new, FeatureFlags.VANILLA_SET));
 
     private ModMenus() {}
 }

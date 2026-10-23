@@ -6,7 +6,7 @@
     3
   ],
   "armor_durability": 30,
-  "attack_bonus": 2.5,
+  "attack_bonus": 3.0,
   "durability": 900,
   "enchantability": 14,
   "incorrect_blocks": "#minecraft:incorrect_for_diamond_tool",

@@ -65,7 +65,7 @@ public class ForgingAnvilBlock extends BaseEntityBlock {
                 } else if (!anvil.canStrike(serverLevel)) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.anvil.too_cold").withStyle(ChatFormatting.RED));
                 } else {
-                    float bonus = SmithHammerItem.zoneBonus(stack);
+                    SmithHammerItem.Bonus bonus = SmithHammerItem.bonus(stack, serverLevel.registryAccess());
                     player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new ForgingMenu(id, inventory, anvil, bonus),
                             Component.translatable("container.metallurgia.forging")));
                 }

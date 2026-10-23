@@ -28,7 +28,11 @@ public class ModLanguageProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        add("itemGroup.metallurgia", "Metallurgia");
+        add("itemGroup.metallurgia.metals", portuguese ? "Metallurgia: Metais e Minérios" : "Metallurgia: Metals and Ores");
+        add("itemGroup.metallurgia.smelting", portuguese ? "Metallurgia: Fundição" : "Metallurgia: Smelting");
+        add("itemGroup.metallurgia.tools", portuguese ? "Metallurgia: Ferramentas" : "Metallurgia: Tools");
+        add("itemGroup.metallurgia.weapons", portuguese ? "Metallurgia: Armas e Armaduras" : "Metallurgia: Weapons and Armor");
+        addBlock(ModBlocks.METALWORKING_TABLE, portuguese ? "Bancada de Metalurgia" : "Metalworking Table");
 
         for (Metal metal : Metal.oreMetals()) {
             if (portuguese) {

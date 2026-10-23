@@ -1,9 +1,9 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "redstone",
+  "type": "metallurgia:metalworking",
   "ingredients": [
     "metallurgia:bellows",
     "minecraft:piston",
+    "minecraft:iron_ingot",
     "minecraft:iron_ingot"
   ],
   "result": {

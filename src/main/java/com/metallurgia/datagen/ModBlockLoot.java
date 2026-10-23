@@ -41,6 +41,7 @@ public class ModBlockLoot extends BlockLootSubProvider {
         dropSelf(ModBlocks.FAUCET.get());
         dropSelf(ModBlocks.FORGING_ANVIL.get());
         dropSelf(ModBlocks.SMITHING_BENCH.get());
+        dropSelf(ModBlocks.METALWORKING_TABLE.get());
         for (var block : java.util.List.of(ModBlocks.BELLOWS, ModBlocks.MECHANICAL_BELLOWS, ModBlocks.BLOWER, ModBlocks.HEATING_SLAB, ModBlocks.CRACKED_BRICKS, ModBlocks.REFRACTORY_BRICKS,
                 ModBlocks.CRACKED_REFRACTORY_BRICKS, ModBlocks.NETHER_BASALT_BRICKS, ModBlocks.CRACKED_NETHER_BASALT_BRICKS,
                 ModBlocks.ASTRAL_BRICKS, ModBlocks.CRACKED_ASTRAL_BRICKS)) {

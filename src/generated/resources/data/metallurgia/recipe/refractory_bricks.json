@@ -1,12 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
+  "type": "metallurgia:metalworking",
   "key": {
-    "#": "metallurgia:refractory_brick"
+    "R": "metallurgia:refractory_brick"
   },
   "pattern": [
-    "##",
-    "##"
+    "RR",
+    "RR"
   ],
   "result": {
     "id": "metallurgia:refractory_bricks"

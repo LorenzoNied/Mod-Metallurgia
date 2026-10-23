@@ -25,7 +25,9 @@ public class ForgingMenu extends AbstractContainerMenu {
     public static final int DATA_DIFFICULTY = 4;
     public static final int DATA_HAMMER_BONUS = 5;   // thousandths
     public static final int DATA_HAS_PIECE = 6;
-    public static final int DATA_COUNT = 7;
+    public static final int DATA_HAMMER_SPEED = 7;   // thousandths: marker speed factor
+    public static final int DATA_STREAK = 8;         // consecutive perfect strikes
+    public static final int DATA_COUNT = 9;
 
     private final @Nullable ForgingAnvilBlockEntity anvil;
     private final ContainerData data;
@@ -39,7 +41,7 @@ public class ForgingMenu extends AbstractContainerMenu {
     }
 
     // Server side
-    public ForgingMenu(int containerId, Inventory inventory, ForgingAnvilBlockEntity anvil, float hammerBonus) {
+    public ForgingMenu(int containerId, Inventory inventory, ForgingAnvilBlockEntity anvil, SmithHammerItem.Bonus hammer) {
         super(ModMenus.FORGING.get(), containerId);
         this.anvil = anvil;
         ServerLevel level = (ServerLevel) anvil.getLevel();
@@ -53,7 +55,9 @@ public class ForgingMenu extends AbstractContainerMenu {
                     case DATA_WORK_TEMPERATURE -> anvil.workTemperature(level);
                     case DATA_MELTING_POINT -> anvil.meltingPoint(level);
                     case DATA_DIFFICULTY -> anvil.difficulty(level);
-                    case DATA_HAMMER_BONUS -> Math.round(hammerBonus * 1000);
+                    case DATA_HAMMER_BONUS -> Math.round(hammer.zone() * 1000);
+                    case DATA_HAMMER_SPEED -> Math.round(hammer.speed() * 1000);
+                    case DATA_STREAK -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.STREAK.get(), 0);
                     case DATA_HAS_PIECE -> piece.isEmpty() ? 0 : 1;
                     default -> 0;
                 };
@@ -82,7 +86,7 @@ public class ForgingMenu extends AbstractContainerMenu {
         }
         ItemStack hammer = player.getMainHandItem();
         if (!SmithHammerItem.isHammer(hammer)) return false;
-        if (anvil.strike(level, buttonId)) {
+        if (anvil.strike(level, buttonId, SmithHammerItem.bonus(hammer, level.registryAccess()).extraPurity())) {
             hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
         }
         return true;

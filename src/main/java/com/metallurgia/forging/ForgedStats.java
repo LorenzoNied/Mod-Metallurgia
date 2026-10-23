@@ -45,10 +45,21 @@ public final class ForgedStats {
     }
 
     public static void apply(ItemStack stack, ForgedKind kind, Metal metal, int purity, boolean quenched, HolderLookup.Provider registries) {
+        apply(stack, kind, metal, purity, quenched, 0, registries);
+    }
+
+    /**
+     * streak = best run of perfect strikes on the anvil: +1% to every stat per strike, up to +15%.
+     * Masterwork items also get a flat extra: +1 attack damage, +2 mining speed, +1 armor.
+     */
+    public static void apply(ItemStack stack, ForgedKind kind, Metal metal, int purity, boolean quenched, int streak,
+                             HolderLookup.Provider registries) {
         MetalStats stats = stats(registries, metal);
         if (stats == null) return;
         Quality quality = Quality.of(purity);
-        double bonus = 1 + quality.statBonus();
+        double bonus = 1 + quality.statBonus() + Math.min(0.15, 0.01 * streak);
+        int master = quality == Quality.MASTERWORK ? 1 : 0;
+        if (streak > 0) stack.set(ModDataComponents.BEST_STREAK.get(), streak);
         double durability = quality.durability() * (quenched ? 1 + FurnaceConfig.QUENCH_DURABILITY_BONUS.get() : 1);
 
         stack.set(ModDataComponents.CAST_METAL.get(), metal);
@@ -62,12 +73,12 @@ public final class ForgedStats {
             case TOOL -> {
                 stack.set(DataComponents.MAX_DAMAGE, (int) Math.max(1, Math.round(stats.durability() * kind.durabilityFactor * durability)));
                 if (kind.mineable != null) {
-                    float speed = (float) (stats.miningSpeed() * bonus);
+                    float speed = (float) (stats.miningSpeed() * bonus + 2 * master);
                     stack.set(DataComponents.TOOL, new Tool(List.of(
                             Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(stats.incorrectBlocks())),
                             Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(kind.mineable), speed)), 1.0F, 1, true));
                 }
-                double damage = kind == ForgedKind.HOE || kind == ForgedKind.TONGS ? 0 : (kind.attackBase + stats.attackBonus()) * bonus;
+                double damage = kind == ForgedKind.HOE || kind == ForgedKind.TONGS ? 0 : (kind.attackBase + stats.attackBonus()) * bonus + master;
                 attributes.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
                 attributes.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, kind.attackSpeed, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
                 stack.set(DataComponents.WEAPON, new Weapon(2, kind == ForgedKind.AXE ? 5.0F : 0.0F));
@@ -88,7 +99,7 @@ public final class ForgedStats {
                     stack.set(DataComponents.MAX_DAMAGE, (int) Math.max(1, Math.round(stats.durability() * durability)));
                 }
                 // Relative to a vanilla sword of the same metal: damage 3 + bonus, speed 1.6.
-                double damage = (3 + stats.attackBonus()) * kind.damageMultiplier * bonus;
+                double damage = (3 + stats.attackBonus()) * kind.damageMultiplier * bonus + master;
                 double speed = 1.6 * (1 + kind.speedChange);
                 attributes.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
                 attributes.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, speed - 4.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
@@ -107,7 +118,7 @@ public final class ForgedStats {
                 stack.set(DataComponents.MAX_DAMAGE, (int) Math.max(1, Math.round(kind.baseDurability * stats.armorDurability() * durability)));
                 EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(kind.slot);
                 String slot = kind.id;
-                double armor = Math.round(stats.armor().get(kind.armorIndex) * bonus * 2) / 2.0; // keep half points
+                double armor = Math.round(stats.armor().get(kind.armorIndex) * bonus * 2) / 2.0 + master; // keep half points
                 attributes.add(Attributes.ARMOR, new AttributeModifier(id("armor." + slot), armor, AttributeModifier.Operation.ADD_VALUE), group);
                 if (stats.toughness() > 0) {
                     attributes.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id("toughness." + slot), stats.toughness() * bonus, AttributeModifier.Operation.ADD_VALUE), group);

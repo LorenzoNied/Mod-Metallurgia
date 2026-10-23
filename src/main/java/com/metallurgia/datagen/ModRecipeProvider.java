@@ -1,9 +1,12 @@
 package com.metallurgia.datagen;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.crafting.MetalworkingRecipe;
 import com.metallurgia.furnace.MeltingRecipe;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldFiringRecipe;
@@ -83,131 +86,25 @@ public class ModRecipeProvider extends RecipeProvider {
         moldRecipes();
         furnaceRecipes();
         meltingRecipes();
-        castingRecipes();
         wallRecipes();
-        forgingRecipes();
+        vanillaTableRecipes();
+        metalworkingRecipes();
     }
 
-    // ---- forging and assembly (phases 9 and 10) ----
+    // ---- the Metalworking Table: every block and tool of the mod is made in its 4x4 grid ----
 
-    private void forgingRecipes() {
-        // Basic smith's hammer: copper head on a stick (forged hammers come from the smithing bench).
-        shaped(RecipeCategory.TOOLS, ModItems.SMITH_HAMMER.get())
+    /** The only mod recipes in the vanilla crafting table: the Metalworking Table itself and the manual. */
+    private void vanillaTableRecipes() {
+        shaped(RecipeCategory.DECORATIONS, ModItems.METALWORKING_TABLE.get())
                 .define('C', Items.COPPER_INGOT)
-                .define('S', Items.STICK)
-                .pattern("CCC")
-                .pattern(" S ")
-                .pattern(" S ")
-                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
-                .save(output);
-        // Forging anvil: iron blocks on an iron foot.
-        shaped(RecipeCategory.DECORATIONS, ModItems.FORGING_ANVIL.get())
-                .define('B', Items.IRON_BLOCK)
                 .define('I', Items.IRON_INGOT)
-                .pattern("BBB")
-                .pattern(" I ")
-                .pattern("III")
-                .unlockedBy("has_iron_block", has(Items.IRON_BLOCK))
-                .save(output);
-        // Smithing bench: iron and leather on planks.
-        shaped(RecipeCategory.DECORATIONS, ModItems.SMITHING_BENCH.get())
-                .define('I', Items.IRON_INGOT)
-                .define('L', Items.LEATHER)
+                .define('W', Items.CRAFTING_TABLE)
                 .define('P', ItemTags.PLANKS)
-                .pattern("ILI")
-                .pattern("PPP")
-                .pattern("PPP")
-                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
-                .save(output);
-    }
-
-    // ---- furnace levels 2 to 5 (phase 8) ----
-
-    private void wallRecipes() {
-        // Level 3: refractory clay fired into refractory bricks, 4 = 1 block.
-        cook(SmeltingRecipe::new, ModItems.REFRACTORY_CLAY_BALL.get(), ModItems.REFRACTORY_BRICK.get(), 200, "_from_smelting_");
-        twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModItems.REFRACTORY_BRICKS.get(), ModItems.REFRACTORY_BRICK.get());
-        // Level 4: polished basalt held together with blaze powder.
-        shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.NETHER_BASALT_BRICKS.get(), 4)
-                .define('B', Items.POLISHED_BASALT)
-                .define('P', Items.BLAZE_POWDER)
-                .pattern(" B ")
-                .pattern("BPB")
-                .pattern(" B ")
-                .unlockedBy("has_blaze_powder", has(Items.BLAZE_POWDER))
-                .save(output);
-        // Level 5: a refractory brick with an astralium nugget, 4 = 1 block.
-        shapeless(RecipeCategory.MISC, ModItems.ASTRAL_BRICK.get())
-                .requires(ModItems.REFRACTORY_BRICK.get())
-                .requires(ModItems.NUGGETS.get(Metal.ASTRALIUM).get())
-                .unlockedBy("has_astralium_nugget", has(ModItems.NUGGETS.get(Metal.ASTRALIUM).get()))
-                .save(output);
-        twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModItems.ASTRAL_BRICKS.get(), ModItems.ASTRAL_BRICK.get());
-    }
-
-    // ---- casting (phase 5) and the manual ----
-
-    private void castingRecipes() {
-        // Bellows: planks and leather. Mechanical bellows: bellows + piston + iron ingot.
-        shaped(RecipeCategory.DECORATIONS, ModItems.BELLOWS.get())
-                .define('P', ItemTags.PLANKS)
-                .define('L', Items.LEATHER)
-                .pattern("PPP")
-                .pattern("LLL")
-                .pattern("PPP")
-                .unlockedBy("has_leather", has(Items.LEATHER))
-                .save(output);
-        shapeless(RecipeCategory.REDSTONE, ModItems.MECHANICAL_BELLOWS.get())
-                .requires(ModItems.BELLOWS.get())
-                .requires(Items.PISTON)
-                .requires(Items.IRON_INGOT)
-                .unlockedBy("has_bellows", has(ModItems.BELLOWS.get()))
-                .save(output);
-        // Blower: an iron box with a fan turned by redstone.
-        shaped(RecipeCategory.REDSTONE, ModItems.BLOWER.get())
-                .define('I', Items.IRON_INGOT)
-                .define('P', Items.PISTON)
-                .define('R', Items.REDSTONE)
-                .define('B', ModItems.BELLOWS.get())
-                .pattern("IRI")
-                .pattern("PBP")
-                .pattern("III")
-                .unlockedBy("has_bellows", has(ModItems.BELLOWS.get()))
-                .save(output);
-        // Heating slab: refractory bricks under an iron grate (2 slabs).
-        shaped(RecipeCategory.DECORATIONS, ModItems.HEATING_SLAB.get(), 2)
-                .define('G', Items.IRON_BARS)
-                .define('R', ModItems.REFRACTORY_BRICK.get())
-                .pattern("GGG")
-                .pattern("RRR")
-                .unlockedBy("has_refractory_brick", has(ModItems.REFRACTORY_BRICK.get()))
-                .save(output);
-        // Coal dust: crushed coal or charcoal (2 each).
-        shapeless(RecipeCategory.MISC, ModItems.COAL_DUST.get(), 2)
-                .requires(Items.COAL)
-                .unlockedBy("has_coal", has(Items.COAL))
-                .save(output, id("coal_dust_from_coal"));
-        shapeless(RecipeCategory.MISC, ModItems.COAL_DUST.get(), 2)
-                .requires(Items.CHARCOAL)
-                .unlockedBy("has_charcoal", has(Items.CHARCOAL))
-                .save(output, id("coal_dust_from_charcoal"));
-
-        // Faucet: an L-shaped copper pipe.
-        shaped(RecipeCategory.DECORATIONS, ModItems.FAUCET.get())
-                .define('C', Items.COPPER_INGOT)
-                .pattern("CCC")
-                .pattern("C  ")
+                .pattern("CIC")
+                .pattern("PWP")
+                .pattern("P P")
                 .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
                 .save(output);
-        // Tongs: 2 copper ingots on a stick.
-        shaped(RecipeCategory.TOOLS, ModItems.TONGS.get())
-                .define('C', Items.COPPER_INGOT)
-                .define('S', Items.STICK)
-                .pattern("C C")
-                .pattern(" S ")
-                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
-                .save(output);
-        // The Smith's Manual: a book and a clay ball.
         shapeless(RecipeCategory.MISC, ModItems.GUIDE_BOOK.get())
                 .requires(Items.BOOK)
                 .requires(Items.CLAY_BALL)
@@ -215,42 +112,109 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
+    private void metalworkingRecipes() {
+        // Molds.
+        metalworking(ModItems.SHAPING_TABLE.get(), 1).row("CCCC").row("PPPP").row("P  P")
+                .key('C', Items.CLAY_BALL).key('P', tag(ItemTags.PLANKS)).save("shaping_table");
+        metalworking(ModItems.REFRACTORY_CLAY_BALL.get(), 4)
+                .add(Items.CLAY_BALL, 4).add(Items.SAND, 4).add(Items.QUARTZ, 1).save("refractory_clay_ball");
+
+        // Furnace: clay + sand -> furnace clay (fired in a vanilla furnace into bricks), 4 bricks = 1 block.
+        metalworking(ModItems.FURNACE_CLAY.get(), 2).add(Items.CLAY_BALL, 1).add(Items.SAND, 1).save("furnace_clay");
+        metalworking(ModItems.FURNACE_BRICKS.get(), 1).row("BB").row("BB").key('B', ModItems.FURNACE_BRICK.get()).save("furnace_bricks");
+        metalworking(ModItems.FURNACE_CONTROLLER.get(), 1).row("BBBB").row("BGGB").row("BBBB")
+                .key('B', ModItems.FURNACE_BRICK.get()).key('G', Items.GLASS).save("furnace_controller");
+        metalworking(ModItems.FIREBOX.get(), 1).row("BBBB").row("BIIB").row("BBBB")
+                .key('B', ModItems.FURNACE_BRICK.get()).key('I', Items.IRON_BARS).save("firebox");
+        metalworking(ModItems.BRASANIUM_DUST.get(), 2).add(ModItems.RAW.get(Metal.BRASANIUM).get(), 1).save("brasanium_dust");
+        metalworking(ModItems.COAL_DUST.get(), 2).add(Items.COAL, 1).save("coal_dust_from_coal");
+        metalworking(ModItems.COAL_DUST.get(), 2).add(Items.CHARCOAL, 1).save("coal_dust_from_charcoal");
+
+        // Walls of levels 3 to 5.
+        metalworking(ModItems.REFRACTORY_BRICKS.get(), 1).row("RR").row("RR").key('R', ModItems.REFRACTORY_BRICK.get()).save("refractory_bricks");
+        metalworking(ModItems.NETHER_BASALT_BRICKS.get(), 8).row("BBBB").row("BPPB").row("BBBB")
+                .key('B', Items.POLISHED_BASALT).key('P', Items.BLAZE_POWDER).save("nether_basalt_bricks");
+        metalworking(ModItems.ASTRAL_BRICK.get(), 1).add(ModItems.REFRACTORY_BRICK.get(), 1)
+                .add(ModItems.NUGGETS.get(Metal.ASTRALIUM).get(), 1).save("astral_brick");
+        metalworking(ModItems.ASTRAL_BRICKS.get(), 1).row("AA").row("AA").key('A', ModItems.ASTRAL_BRICK.get()).save("astral_bricks");
+
+        // Air for the fire.
+        metalworking(ModItems.BELLOWS.get(), 1).row("PPPP").row("LLLL").row("PPPP")
+                .key('P', tag(ItemTags.PLANKS)).key('L', Items.LEATHER).save("bellows");
+        metalworking(ModItems.MECHANICAL_BELLOWS.get(), 1).add(ModItems.BELLOWS.get(), 1).add(Items.PISTON, 1)
+                .add(Items.IRON_INGOT, 2).save("mechanical_bellows");
+        metalworking(ModItems.BLOWER.get(), 1).row("IIII").row("RBPR").row("IIII")
+                .key('I', Items.IRON_INGOT).key('R', Items.REDSTONE).key('B', ModItems.BELLOWS.get()).key('P', Items.PISTON).save("blower");
+        metalworking(ModItems.HEATING_SLAB.get(), 2).row("GGGG").row("RRRR")
+                .key('G', Items.IRON_BARS).key('R', ModItems.REFRACTORY_BRICK.get()).save("heating_slab");
+
+        // Casting.
+        metalworking(ModItems.FAUCET.get(), 1).row("CCCC").row("   C").key('C', Items.COPPER_INGOT).save("faucet");
+        metalworking(ModItems.TONGS.get(), 1).row("C  C").row(" CC ").row(" SS ")
+                .key('C', Items.COPPER_INGOT).key('S', Items.STICK).save("tongs");
+
+        // Forging.
+        metalworking(ModItems.SMITH_HAMMER.get(), 1).row("CCC ").row("CCC ").row(" S  ").row(" S  ")
+                .key('C', Items.COPPER_INGOT).key('S', Items.STICK).save("smith_hammer");
+        metalworking(ModItems.FORGING_ANVIL.get(), 1).row("BBBB").row(" II ").row("IIII")
+                .key('B', Items.IRON_BLOCK).key('I', Items.IRON_INGOT).save("forging_anvil");
+        metalworking(ModItems.SMITHING_BENCH.get(), 1).row("ILLI").row("PPPP").row("P  P")
+                .key('I', Items.IRON_INGOT).key('L', Items.LEATHER).key('P', tag(ItemTags.PLANKS)).save("smithing_bench");
+    }
+
+    private Metalworking metalworking(ItemLike result, int count) {
+        return new Metalworking(new ItemStackTemplate(result.asItem(), count));
+    }
+
+    /** Small builder for Metalworking Table recipes: rows + keys (shaped) or add (shapeless). */
+    private final class Metalworking {
+        private final ItemStackTemplate result;
+        private final List<String> rows = new ArrayList<>();
+        private final Map<String, Ingredient> key = new LinkedHashMap<>();
+        private final List<Ingredient> ingredients = new ArrayList<>();
+
+        Metalworking(ItemStackTemplate result) {
+            this.result = result;
+        }
+
+        Metalworking row(String row) {
+            rows.add(row);
+            return this;
+        }
+
+        Metalworking key(char symbol, ItemLike item) {
+            return key(symbol, Ingredient.of(item));
+        }
+
+        Metalworking key(char symbol, Ingredient ingredient) {
+            key.put(String.valueOf(symbol), ingredient);
+            return this;
+        }
+
+        Metalworking add(ItemLike item, int count) {
+            for (int i = 0; i < count; i++) ingredients.add(Ingredient.of(item));
+            return this;
+        }
+
+        void save(String name) {
+            output.accept(ResourceKey.create(Registries.RECIPE, Identifier.parse(id(name))),
+                    new MetalworkingRecipe(List.copyOf(rows), Map.copyOf(key), List.copyOf(ingredients), result), null);
+        }
+    }
+
+    // ---- furnace levels 2 to 5 (phase 8) ----
+
+    private void wallRecipes() {
+        // Refractory clay fired into refractory bricks (blocks are made in the Metalworking Table).
+        cook(SmeltingRecipe::new, ModItems.REFRACTORY_CLAY_BALL.get(), ModItems.REFRACTORY_BRICK.get(), 200, "_from_smelting_");
+    }
+
     // ---- furnace (phase 4) ----
 
     private void furnaceRecipes() {
-        // Furnace clay: 1 clay ball + 1 sand = 2. Fired in a vanilla furnace it becomes a furnace brick.
-        shapeless(RecipeCategory.MISC, ModItems.FURNACE_CLAY.get(), 2)
-                .requires(Items.CLAY_BALL)
-                .requires(Items.SAND)
-                .unlockedBy("has_clay_ball", has(Items.CLAY_BALL))
-                .save(output);
+        // Furnace clay fired in a vanilla furnace becomes a furnace brick; coke = coal baked in a furnace.
         cook(SmeltingRecipe::new, ModItems.FURNACE_CLAY.get(), ModItems.FURNACE_BRICK.get(), 200, "_from_smelting_");
-        // 4 bricks = 1 block, like vanilla bricks.
-        twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModItems.FURNACE_BRICKS.get(), ModItems.FURNACE_BRICK.get());
-
-        // Controller: bricks around a glass window. Firebox: bricks around an opening.
-        shaped(RecipeCategory.DECORATIONS, ModItems.FURNACE_CONTROLLER.get())
-                .define('B', ModItems.FURNACE_BRICK.get())
-                .define('G', Items.GLASS)
-                .pattern("BBB")
-                .pattern("BGB")
-                .pattern("BBB")
-                .unlockedBy("has_furnace_brick", has(ModItems.FURNACE_BRICK.get()))
-                .save(output);
-        shaped(RecipeCategory.DECORATIONS, ModItems.FIREBOX.get())
-                .define('B', ModItems.FURNACE_BRICK.get())
-                .pattern("BBB")
-                .pattern("B B")
-                .pattern("BBB")
-                .unlockedBy("has_furnace_brick", has(ModItems.FURNACE_BRICK.get()))
-                .save(output);
-
-        // Fuels: coke = coal baked in a furnace; brasanium dust = crushed raw brasanium.
         cook(SmeltingRecipe::new, Items.COAL, ModItems.COKE.get(), 200, "_from_smelting_");
-        shapeless(RecipeCategory.MISC, ModItems.BRASANIUM_DUST.get(), 2)
-                .requires(ModItems.RAW.get(Metal.BRASANIUM).get())
-                .unlockedBy("has_raw_brasanium", has(ModItems.RAW.get(Metal.BRASANIUM).get()))
-                .save(output);
     }
 
     /**
@@ -322,23 +286,6 @@ public class ModRecipeProvider extends RecipeProvider {
     // ---- molds (phase 3) ----
 
     private void moldRecipes() {
-        // Shaping table: 2 clay balls on top of 2 planks.
-        shaped(RecipeCategory.DECORATIONS, ModItems.SHAPING_TABLE.get())
-                .define('C', Items.CLAY_BALL)
-                .define('P', ItemTags.PLANKS)
-                .pattern("CC")
-                .pattern("PP")
-                .unlockedBy("has_clay_ball", has(Items.CLAY_BALL))
-                .save(output);
-
-        // Refractory clay: 4 clay + 4 sand + 1 nether quartz = 4 refractory clay balls.
-        shapeless(RecipeCategory.MISC, ModItems.REFRACTORY_CLAY_BALL.get(), 4)
-                .requires(Items.CLAY_BALL, 4)
-                .requires(Items.SAND, 4)
-                .requires(Items.QUARTZ)
-                .unlockedBy("has_quartz", has(Items.QUARTZ))
-                .save(output);
-
         // Firing: furnace 10 s (200 ticks), campfire 30 s (600 ticks). The shape is kept by MoldFiringRecipe.
         fireMold("ceramic_mold", ModItems.UNFIRED_MOLD.get(), ModItems.CERAMIC_MOLD.get());
         fireMold("refractory_mold", ModItems.UNFIRED_REFRACTORY_MOLD.get(), ModItems.REFRACTORY_MOLD.get());

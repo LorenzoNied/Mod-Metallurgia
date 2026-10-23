@@ -1,13 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "metallurgia:metalworking",
   "key": {
     "B": "minecraft:iron_block",
     "I": "minecraft:iron_ingot"
   },
   "pattern": [
-    "BBB",
-    " I ",
-    "III"
+    "BBBB",
+    " II ",
+    "IIII"
   ],
   "result": {
     "id": "metallurgia:forging_anvil"

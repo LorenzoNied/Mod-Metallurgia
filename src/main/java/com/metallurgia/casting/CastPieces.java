@@ -59,11 +59,16 @@ public final class CastPieces {
             return ItemStack.EMPTY;
         }
         ItemStack cold = cold(metal, shape).copyWithCount(hot.getCount());
-        if (cold.is(ModItems.CAST_PIECE.get())) {
-            cold.set(ModDataComponents.PURITY.get(), hot.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()));
-            cold.set(ModDataComponents.REHEATS.get(), hot.getOrDefault(ModDataComponents.REHEATS.get(), 0));
-        }
+        if (cold.is(ModItems.CAST_PIECE.get())) copyForging(hot, cold);
         return cold;
+    }
+
+    /** Copies what the anvil gave a piece (purity, reheats, quenching, best streak) to its next form. */
+    public static void copyForging(ItemStack from, ItemStack to) {
+        to.set(ModDataComponents.PURITY.get(), from.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()));
+        to.set(ModDataComponents.REHEATS.get(), from.getOrDefault(ModDataComponents.REHEATS.get(), 0));
+        if (from.has(ModDataComponents.QUENCHED.get())) to.set(ModDataComponents.QUENCHED.get(), true);
+        if (from.has(ModDataComponents.BEST_STREAK.get())) to.set(ModDataComponents.BEST_STREAK.get(), from.get(ModDataComponents.BEST_STREAK.get()));
     }
 
     public static @Nullable Item ingot(Metal metal) {

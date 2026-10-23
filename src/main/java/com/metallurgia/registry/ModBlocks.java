@@ -6,6 +6,7 @@ import java.util.Map;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.casting.FaucetBlock;
+import com.metallurgia.crafting.MetalworkingTableBlock;
 import com.metallurgia.forging.ForgingAnvilBlock;
 import com.metallurgia.forging.SmithingBenchBlock;
 import com.metallurgia.furnace.BellowsBlock;
@@ -118,6 +119,10 @@ public final class ModBlocks {
     public static final DeferredBlock<ForgingAnvilBlock> FORGING_ANVIL = BLOCKS.registerBlock("forging_anvil", ForgingAnvilBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 1200.0F)
                     .sound(SoundType.ANVIL).noOcclusion());
+
+    // The Metalworking Table: every block and tool of the mod is made in its 4x4 grid.
+    public static final DeferredBlock<MetalworkingTableBlock> METALWORKING_TABLE = BLOCKS.registerBlock("metalworking_table", MetalworkingTableBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASS).strength(3.0F).sound(SoundType.METAL));
 
     // ---- assembly (phase 10) ----
 

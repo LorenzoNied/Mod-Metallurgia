@@ -746,6 +746,26 @@ public class GenerateTextures {
         }
         save(anvil, new File(blockDir, "forging_anvil.png"));
         save(anvilTop, new File(blockDir, "forging_anvil_top.png"));
+        // Metalworking Table: a dark iron top with a 4x4 grid of copper lines, iron-banded wooden sides.
+        BufferedImage mwTop = storageBlock(0x4E5058, random);
+        for (int i = 2; i < 14; i++) {
+            for (int line = 2; line <= 14; line += 3) {
+                mwTop.setRGB(i, line == 14 ? 13 : line, opaque(0xB06A3A));
+                mwTop.setRGB(line == 14 ? 13 : line, i, opaque(0xB06A3A));
+            }
+        }
+        BufferedImage mwSide = shapingTable("bottom", random);
+        for (int x = 0; x < 16; x++) {
+            for (int y : new int[]{0, 1, 14, 15}) mwSide.setRGB(x, y, opaque(hueShade(0x5A5C64, y < 2 ? 0.1F : -0.2F)));
+        }
+        for (int[] r : new int[][]{{2, 0}, {13, 0}, {2, 14}, {13, 14}}) mwSide.setRGB(r[0], r[1], opaque(0xC8CCD4));
+        // Tools hanging on the side: a hammer and tongs.
+        for (int y = 4; y < 12; y++) mwSide.setRGB(5, y, opaque(WOOD));
+        for (int x = 3; x < 8; x++) { mwSide.setRGB(x, 4, opaque(0x8A8C94)); mwSide.setRGB(x, 5, opaque(0x6A6C74)); }
+        for (int i = 0; i < 7; i++) { mwSide.setRGB(9 + i / 2, 4 + i, opaque(0xB06A3A)); mwSide.setRGB(12 - i / 2, 4 + i, opaque(0x8A4A2A)); }
+        save(mwTop, new File(blockDir, "metalworking_table_top.png"));
+        save(mwSide, new File(blockDir, "metalworking_table_side.png"));
+        save(shapingTable("bottom", random), new File(blockDir, "metalworking_table_bottom.png"));
         // Smithing bench: planks with tools lying on top.
         save(shapingTable("bottom", random), new File(blockDir, "smithing_bench_bottom.png"));
         save(shapingTable("side", random), new File(blockDir, "smithing_bench_side.png"));
