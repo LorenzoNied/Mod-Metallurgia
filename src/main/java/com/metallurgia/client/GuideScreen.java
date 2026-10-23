@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.metallurgia.Metallurgia;
 import com.metallurgia.guide.GuideBook;
 import com.metallurgia.guide.OpenGuidePayload;
 import com.metallurgia.registry.ModItems;
@@ -20,6 +21,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
@@ -38,14 +40,15 @@ public class GuideScreen extends Screen {
     private static final Identifier BOOK = Identifier.withDefaultNamespace("textures/gui/book.png");
     private static final int BOOK_W = 192;
     private static final int TEXT_X = 36, TEXT_Y = 30, TEXT_W = 114, TEXT_H = 128;
-    private static final int LINE = 9, RECIPE_H = 60, DIAGRAM_H = 74;
+    private static final int LINE = 9, RECIPE_H = 60, DIAGRAM_H = 74, CHAIN_H = 30;
     private static final int TEXT_COLOR = 0xFF000000;
 
     /** Something placed on a page at a vertical offset. */
-    private sealed interface Element permits TextLine, RecipeElement, DiagramElement, ChapterLink {}
+    private sealed interface Element permits TextLine, RecipeElement, DiagramElement, ImageElement, ChapterLink {}
     private record TextLine(FormattedCharSequence text, int y) implements Element {}
     private record RecipeElement(RecipeDisplay display, int y) implements Element {}
     private record DiagramElement(String type, int y) implements Element {}
+    private record ImageElement(GuideBook.Image image, int y) implements Element {}
     private record ChapterLink(Component title, int page, int y) implements Element {}
 
     private final Map<Identifier, RecipeDisplay> recipes = new HashMap<>();
@@ -106,7 +109,9 @@ public class GuideScreen extends Screen {
                         RecipeDisplay display = recipes.get(recipe.id());
                         if (display != null) layout.fixed(RECIPE_H, y -> new RecipeElement(display, y));
                     }
-                    case GuideBook.Diagram diagram -> layout.fixed(DIAGRAM_H, y -> new DiagramElement(diagram.type(), y));
+                    case GuideBook.Diagram diagram -> layout.fixed(diagram.type().equals("brick_chain") ? CHAIN_H : DIAGRAM_H,
+                            y -> new DiagramElement(diagram.type(), y));
+                    case GuideBook.Image image -> layout.fixed(image.height() + 4, y -> new ImageElement(image, y));
                 }
             }
         }
@@ -175,7 +180,16 @@ public class GuideScreen extends Screen {
                             x0, y0 + link.y(), TEXT_COLOR, false);
                 }
                 case RecipeElement recipe -> drawRecipe(graphics, recipe.display(), x0, y0 + recipe.y(), mouseX, mouseY, context);
-                case DiagramElement diagram -> drawFurnaceDiagram(graphics, x0, y0 + diagram.y(), mouseX, mouseY);
+                case DiagramElement diagram -> {
+                    if (diagram.type().equals("brick_chain")) drawBrickChain(graphics, x0, y0 + diagram.y(), mouseX, mouseY);
+                    else drawFurnaceDiagram(graphics, x0, y0 + diagram.y(), mouseX, mouseY);
+                }
+                case ImageElement image -> {
+                    GuideBook.Image img = image.image();
+                    Identifier texture = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/gui/guide/" + img.name() + ".png");
+                    graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x0 + (TEXT_W - img.width()) / 2, y0 + image.y() + 2,
+                            0.0F, 0.0F, img.width(), img.height(), img.width(), img.height());
+                }
             }
         }
         String pageText = (page + 1) + " / " + pages.size();
@@ -260,6 +274,26 @@ public class GuideScreen extends Screen {
         ItemStack stack = stacks.get((int) (System.currentTimeMillis() / 1000 % stacks.size()));
         graphics.item(stack, x, y);
         graphics.itemDecorations(font, stack, x, y);
+        if (mx >= x && mx < x + 16 && my >= y && my < y + 16) hovered = stack;
+    }
+
+    /** Clay + sand -> furnace clay -> (fired) furnace brick -> (x4) furnace bricks block, as icons with arrows. */
+    private void drawBrickChain(GuiGraphicsExtractor graphics, int x, int y, int mx, int my) {
+        icon(graphics, new ItemStack(Items.CLAY_BALL), x, y + 2, mx, my);
+        graphics.text(font, "+", x + 17, y + 6, 0xFF5A4A30, false);
+        icon(graphics, new ItemStack(Items.SAND), x + 22, y + 2, mx, my);
+        arrow(graphics, x + 36, y + 6);
+        icon(graphics, ModItems.FURNACE_CLAY.toStack(), x + 48, y + 2, mx, my);
+        arrow(graphics, x + 62, y + 6);
+        graphics.text(font, Component.translatable("guide.metallurgia.diagram.fire"), x + 60, y + 19, 0xFF8A3A10, false);
+        icon(graphics, ModItems.FURNACE_BRICK.toStack(), x + 74, y + 2, mx, my);
+        arrow(graphics, x + 86, y + 6);
+        graphics.text(font, "x4", x + 89, y + 19, 0xFF5A4A30, false);
+        icon(graphics, ModItems.FURNACE_BRICKS.toStack(), x + 98, y + 2, mx, my);
+    }
+
+    private void icon(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, int mx, int my) {
+        graphics.item(stack, x, y);
         if (mx >= x && mx < x + 16 && my >= y && my < y + 16) hovered = stack;
     }
 

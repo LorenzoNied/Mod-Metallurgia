@@ -47,8 +47,8 @@ public class GenerateTextures {
             "................",
             "................",
             ".......oooooo...",
-            ".....oohhhhhho..",
-            "...oohhmmmmmso..",
+            ".....oowhhhhho..",
+            "...oowhmmmmmso..",
             ".oohhmmmmmmsso..",
             ".ohmmmmmmmsso...",
             ".osmmmmmmsso....",
@@ -65,7 +65,7 @@ public class GenerateTextures {
             "................",
             "................",
             "......oooo......",
-            ".....ohhmmo.....",
+            ".....owhmmo.....",
             "....ohmmmmso....",
             "....ommmmsso....",
             ".....osssso.....",
@@ -80,7 +80,7 @@ public class GenerateTextures {
             "................",
             "................",
             ".....ooo........",
-            "....ohhmo.ooo...",
+            "....owhmo.ooo...",
             "...ohmmmsohhmo..",
             "...ommmmsommmo..",
             "..ohmmmsssmmmso.",
@@ -151,6 +151,7 @@ public class GenerateTextures {
         generateLaterPhases(blockDir, itemDir);
         generateForging(blockDir, itemDir);
         generateMoltenMetal(blockDir);
+        generateGuideArt(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         System.out.println("Generated molten metal textures");
     }
@@ -165,11 +166,14 @@ public class GenerateTextures {
             default -> 0x7F7F7F;
         };
         BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        long seed = random.nextLong();
         for (int y = 0; y < 16; y++) {
             // Deepslate has horizontal layers, like the vanilla block.
             float layer = rock == 'D' && y % 4 == 0 ? -0.08F : 0;
             for (int x = 0; x < 16; x++) {
-                img.setRGB(x, y, opaque(shade(base, layer + (random.nextFloat() - 0.5F) * 0.22F)));
+                // Two sizes of smooth noise make soft patches instead of TV static.
+                float patches = (noise(x, y, 8, seed) - 0.5F) * 0.22F + (noise(x, y, 4, seed + 1) - 0.5F) * 0.14F;
+                img.setRGB(x, y, opaque(shade(base, layer + patches + (random.nextFloat() - 0.5F) * 0.08F)));
             }
         }
         return img;
@@ -177,57 +181,137 @@ public class GenerateTextures {
 
     static BufferedImage ore(char rock, int color, Random random) {
         BufferedImage img = rock(rock, random);
-        // 5 small clusters of ore, each a 2x2 blob with a highlight and a shadow pixel.
-        for (int i = 0; i < 5; i++) {
-            int cx = 1 + random.nextInt(12);
-            int cy = 1 + random.nextInt(12);
-            img.setRGB(cx, cy, opaque(shade(color, 0.35F)));
-            img.setRGB(cx + 1, cy, opaque(color));
-            img.setRGB(cx, cy + 1, opaque(color));
-            img.setRGB(cx + 1, cy + 1, opaque(shade(color, -0.35F)));
-            if (random.nextBoolean()) {
-                img.setRGB(cx + 2, cy + 1, opaque(shade(color, -0.15F)));
+        boolean[][] vein = new boolean[16][16];
+        // 4 veins, each a short random walk of 3 to 6 pixels.
+        for (int i = 0; i < 4; i++) {
+            int x = 2 + random.nextInt(12), y = 2 + random.nextInt(12);
+            int length = 3 + random.nextInt(4);
+            for (int step = 0; step < length; step++) {
+                vein[y][x] = true;
+                if (random.nextBoolean()) vein[y][Math.min(14, x + 1)] = true; // thicker in places
+                else if (random.nextBoolean()) vein[Math.min(14, y + 1)][x] = true;
+                x = Math.max(1, Math.min(14, x + random.nextInt(3) - 1));
+                y = Math.max(1, Math.min(14, y + random.nextInt(3) - 1));
+            }
+        }
+        // Dark rim around the ore (like vanilla ores), then the ore with light on its top-left side.
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                if (!vein[y][x] && touches(vein, x, y)) {
+                    img.setRGB(x, y, opaque(mix(shade(img.getRGB(x, y) & 0xFFFFFF, -0.3F), shade(color, -0.5F), 0.3F)));
+                }
+            }
+        }
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                if (!vein[y][x]) continue;
+                boolean litEdge = y == 0 || !vein[y - 1][x] || x == 0 || !vein[y][x - 1];
+                boolean darkEdge = y == 15 || !vein[y + 1][x] || x == 15 || !vein[y][x + 1];
+                float s = litEdge ? 0.3F : darkEdge ? -0.28F : (random.nextFloat() - 0.5F) * 0.1F;
+                img.setRGB(x, y, opaque(hueShade(color, s)));
             }
         }
         return img;
     }
 
+    static boolean touches(boolean[][] mask, int x, int y) {
+        for (int dy = -1; dy <= 1; dy++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                int nx = x + dx, ny = y + dy;
+                if (nx >= 0 && nx < 16 && ny >= 0 && ny < 16 && mask[ny][nx]) return true;
+            }
+        }
+        return false;
+    }
+
+    /** Polished metal block: bevelled frame, a diagonal sheen, soft noise and four corner rivets. */
     static BufferedImage storageBlock(int color, Random random) {
         BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        long seed = random.nextLong();
         for (int y = 0; y < 16; y++) {
             for (int x = 0; x < 16; x++) {
-                float s = (random.nextFloat() - 0.5F) * 0.06F;
-                if (x == 0 || y == 0) s += 0.25F;          // lit top/left edge
-                else if (x == 15 || y == 15) s -= 0.35F;   // dark bottom/right edge
-                else if (x == 1 || y == 1) s += 0.1F;
-                img.setRGB(x, y, opaque(shade(color, s)));
+                float s = (noise(x, y, 4, seed) - 0.5F) * 0.08F;
+                int band = x - y;
+                if (band >= -3 && band <= -1) s += 0.12F;        // sheen across the face
+                if (band >= 5 && band <= 6) s += 0.06F;
+                if (x == 0 || y == 0) s = 0.3F;                   // lit top/left edge
+                else if (x == 15 || y == 15) s = -0.4F;           // dark bottom/right edge
+                else if (x == 1 || y == 1) s += 0.12F;
+                else if (x == 14 || y == 14) s -= 0.18F;
+                img.setRGB(x, y, opaque(hueShade(color, s)));
+            }
+        }
+        for (int[] r : new int[][]{{3, 3}, {12, 3}, {3, 12}, {12, 12}}) {
+            img.setRGB(r[0], r[1], opaque(hueShade(color, 0.45F)));
+            img.setRGB(r[0] + 1, r[1] + 1, opaque(hueShade(color, -0.35F)));
+        }
+        return img;
+    }
+
+    /** Lumpy raw ore: smooth noise decides lumps and the cracks between them. */
+    static BufferedImage rawBlock(int color, Random random) {
+        int raw = rawColor(color);
+        long seed = random.nextLong();
+        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                float n = noise(x, y, 4, seed);
+                float above = noise(x, (y + 15) % 16, 4, seed);
+                float s = n < 0.35F ? -0.38F                       // crack
+                        : n - above > 0.06F ? -0.15F               // lower side of a lump
+                        : above - n > 0.06F ? 0.25F                // lit upper side
+                        : (random.nextFloat() - 0.5F) * 0.14F;
+                img.setRGB(x, y, opaque(hueShade(raw, s)));
             }
         }
         return img;
     }
 
-    static BufferedImage rawBlock(int color, Random random) {
-        int raw = rawColor(color);
-        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-        for (int y = 0; y < 16; y++) {
-            for (int x = 0; x < 16; x++) {
-                img.setRGB(x, y, opaque(shade(raw, (random.nextFloat() - 0.5F) * 0.5F)));
-            }
-        }
-        return img;
+    /** Smooth value noise in [0, 1] that tiles every 16 pixels; scale = size of a patch. */
+    static float noise(int x, int y, int scale, long seed) {
+        int cells = 16 / scale;
+        int cx = x / scale, cy = y / scale;
+        float fx = (x % scale) / (float) scale, fy = (y % scale) / (float) scale;
+        fx = fx * fx * (3 - 2 * fx);
+        fy = fy * fy * (3 - 2 * fy);
+        float a = hash(cx % cells, cy % cells, seed), b = hash((cx + 1) % cells, cy % cells, seed);
+        float c = hash(cx % cells, (cy + 1) % cells, seed), d = hash((cx + 1) % cells, (cy + 1) % cells, seed);
+        return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy;
+    }
+
+    static float hash(int x, int y, long seed) {
+        long h = seed ^ (x * 0x9E3779B97F4A7C15L) ^ (y * 0xC2B2AE3D27D4EB4FL);
+        h = (h ^ (h >>> 31)) * 0xBF58476D1CE4E5B9L;
+        h ^= h >>> 29;
+        return (h & 0xFFFF) / 65535F;
+    }
+
+    /**
+     * Shading like pixel artists do it: light is a bit warmer (towards pale yellow),
+     * shadow a bit cooler (towards blue-purple), instead of just white and black.
+     */
+    static int hueShade(int color, float amount) {
+        int base = amount >= 0 ? mix(color, 0xFFF4D6, 0.12F * Math.min(1, amount * 3)) : mix(color, 0x2A2050, 0.18F * Math.min(1, -amount * 3));
+        return shade(base, amount);
     }
 
     // ---- items ----
 
+    /**
+     * Template chars: o = outline, w = white glint, h = highlight, m = metal, s = shadow, . = transparent.
+     * A soft gradient (lighter top-left, darker bottom-right) is added over everything.
+     */
     static BufferedImage sprite(String[] template, int color) {
         BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
         for (int y = 0; y < 16; y++) {
             for (int x = 0; x < 16; x++) {
+                float light = (15 - x - y) / 30F * 0.12F;
                 int argb = switch (template[y].charAt(x)) {
-                    case 'o' -> opaque(shade(color, -0.6F));
-                    case 'h' -> opaque(shade(color, 0.35F));
-                    case 'm' -> opaque(color);
-                    case 's' -> opaque(shade(color, -0.3F));
+                    case 'o' -> opaque(hueShade(color, -0.62F));
+                    case 'w' -> opaque(hueShade(color, 0.7F));
+                    case 'h' -> opaque(hueShade(color, 0.32F + light));
+                    case 'm' -> opaque(hueShade(color, light));
+                    case 's' -> opaque(hueShade(color, -0.3F + light));
                     default -> 0; // transparent
                 };
                 img.setRGB(x, y, argb);
@@ -431,8 +515,11 @@ public class GenerateTextures {
             int row = y / 4;
             for (int x = 0; x < 16; x++) {
                 boolean mortar = y % 4 == 3 || (x + (row % 2) * 4) % 8 == 7;
-                int color = mortar ? shade(mortarColor, (random.nextFloat() - 0.5F) * 0.1F)
-                        : shade(brickColor, (random.nextFloat() - 0.5F) * 0.18F + (y % 4 == 0 ? 0.08F : 0));
+                // Each brick gets its own tone; light on its top edge, shadow on its bottom.
+                float brickTone = (hash(row, (x + (row % 2) * 4) / 8, brickColor) - 0.5F) * 0.16F;
+                float edge = y % 4 == 0 ? 0.1F : y % 4 == 2 ? -0.08F : 0;
+                int color = mortar ? shade(mortarColor, (random.nextFloat() - 0.5F) * 0.1F - (y % 4 == 3 ? 0.06F : 0))
+                        : hueShade(brickColor, brickTone + edge + (random.nextFloat() - 0.5F) * 0.12F);
                 img.setRGB(x, y, opaque(color));
             }
         }
@@ -848,5 +935,175 @@ public class GenerateTextures {
 
     static void save(BufferedImage img, File file) throws IOException {
         ImageIO.write(img, "png", file);
+    }
+
+    // ---- illustrations for the Smith's Manual (book "engravings") ----
+
+    /** An axis-aligned box in block units with a texture for its top, south (+z) and east (+x) faces. */
+    record Box(double x0, double y0, double z0, double x1, double y1, double z1,
+               BufferedImage top, BufferedImage south, BufferedImage east) {}
+
+    /**
+     * Draws boxes in isometric view (2:1), in painter order (back to front, bottom to top).
+     * Each visible face maps its 16x16 texture with simple shading: top light, south medium, east dark.
+     * u = half the width of a block on screen, in pixels.
+     */
+    static BufferedImage isometric(java.util.List<Box> boxes, int u) {
+        int size = 400;
+        BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        double ox = size / 2.0, oy = size / 3.0;
+        java.util.List<Box> sorted = new java.util.ArrayList<>(boxes);
+        sorted.sort(java.util.Comparator.comparingDouble((Box b) -> b.x0() + b.z0()).thenComparingDouble(Box::y0));
+        for (Box b : sorted) {
+            double[] topO = project(b.x0(), b.y1(), b.z0(), u, ox, oy);
+            face(img, topO, diff(project(b.x1(), b.y1(), b.z0(), u, ox, oy), topO), diff(project(b.x0(), b.y1(), b.z1(), u, ox, oy), topO), b.top(), 1.0F);
+            double[] southO = project(b.x0(), b.y1(), b.z1(), u, ox, oy);
+            face(img, southO, diff(project(b.x1(), b.y1(), b.z1(), u, ox, oy), southO), diff(project(b.x0(), b.y0(), b.z1(), u, ox, oy), southO), b.south(), 0.8F);
+            double[] eastO = project(b.x1(), b.y1(), b.z1(), u, ox, oy);
+            face(img, eastO, diff(project(b.x1(), b.y1(), b.z0(), u, ox, oy), eastO), diff(project(b.x1(), b.y0(), b.z1(), u, ox, oy), eastO), b.east(), 0.62F);
+        }
+        return outlineAndCrop(img);
+    }
+
+    static double[] project(double x, double y, double z, int u, double ox, double oy) {
+        return new double[]{ox + (x - z) * u, oy + (x + z) * u / 2.0 - y * u};
+    }
+
+    static double[] diff(double[] a, double[] b) {
+        return new double[]{a[0] - b[0], a[1] - b[1]};
+    }
+
+    /** Fills the parallelogram origin + a*e1 + b*e2 (0 <= a, b < 1) with the texture, darkened by light. */
+    static void face(BufferedImage img, double[] o, double[] e1, double[] e2, BufferedImage tex, float light) {
+        double det = e1[0] * e2[1] - e1[1] * e2[0];
+        if (Math.abs(det) < 1e-6) return;
+        int minX = (int) Math.floor(Math.min(Math.min(o[0], o[0] + e1[0]), Math.min(o[0] + e2[0], o[0] + e1[0] + e2[0])));
+        int maxX = (int) Math.ceil(Math.max(Math.max(o[0], o[0] + e1[0]), Math.max(o[0] + e2[0], o[0] + e1[0] + e2[0])));
+        int minY = (int) Math.floor(Math.min(Math.min(o[1], o[1] + e1[1]), Math.min(o[1] + e2[1], o[1] + e1[1] + e2[1])));
+        int maxY = (int) Math.ceil(Math.max(Math.max(o[1], o[1] + e1[1]), Math.max(o[1] + e2[1], o[1] + e1[1] + e2[1])));
+        for (int py = Math.max(0, minY); py < Math.min(img.getHeight(), maxY); py++) {
+            for (int px = Math.max(0, minX); px < Math.min(img.getWidth(), maxX); px++) {
+                double dx = px + 0.5 - o[0], dy = py + 0.5 - o[1];
+                double a = (dx * e2[1] - dy * e2[0]) / det;
+                double b = (e1[0] * dy - e1[1] * dx) / det;
+                if (a < 0 || a >= 1 || b < 0 || b >= 1) continue;
+                int argb = tex.getRGB((int) (a * tex.getWidth()), (int) (b * tex.getHeight()));
+                if ((argb >>> 24) == 0) continue;
+                // Darken the edges of each face a little so blocks read as separate cubes.
+                float edge = a < 0.04 || b < 0.04 || a > 0.96 || b > 0.96 ? 0.85F : 1F;
+                img.setRGB(px, py, opaque(multiply(argb & 0xFFFFFF, light * edge)));
+            }
+        }
+    }
+
+    static int multiply(int rgb, float f) {
+        int r = Math.min(255, Math.round(((rgb >> 16) & 0xFF) * f));
+        int g = Math.min(255, Math.round(((rgb >> 8) & 0xFF) * f));
+        int b = Math.min(255, Math.round((rgb & 0xFF) * f));
+        return (r << 16) | (g << 8) | b;
+    }
+
+    /** Adds a dark ink outline around the drawing (like an engraving) and crops to its size plus a margin. */
+    static BufferedImage outlineAndCrop(BufferedImage img) {
+        int w = img.getWidth(), h = img.getHeight();
+        BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        int minX = w, minY = h, maxX = 0, maxY = 0;
+        for (int y = 1; y < h - 1; y++) {
+            for (int x = 1; x < w - 1; x++) {
+                if ((img.getRGB(x, y) >>> 24) != 0) {
+                    out.setRGB(x, y, img.getRGB(x, y));
+                    minX = Math.min(minX, x);
+                    minY = Math.min(minY, y);
+                    maxX = Math.max(maxX, x);
+                    maxY = Math.max(maxY, y);
+                } else if ((img.getRGB(x - 1, y) >>> 24) != 0 || (img.getRGB(x + 1, y) >>> 24) != 0
+                        || (img.getRGB(x, y - 1) >>> 24) != 0 || (img.getRGB(x, y + 1) >>> 24) != 0) {
+                    out.setRGB(x, y, 0xFF2A1E14);
+                }
+            }
+        }
+        minX -= 1;
+        minY -= 1;
+        maxX += 1;
+        maxY += 1;
+        return out.getSubimage(minX, minY, maxX - minX + 1, maxY - minY + 1);
+    }
+
+    static Box cube(int x, int y, int z, BufferedImage top, BufferedImage south, BufferedImage east) {
+        return new Box(x, y, z, x + 1, y + 1, z + 1, top, south, east);
+    }
+
+    static Box cube(int x, int y, int z, BufferedImage all) {
+        return cube(x, y, z, all, all, all);
+    }
+
+    /** First 16x16 frame of an animated strip, multiplied by a color. */
+    static BufferedImage tinted(BufferedImage strip, int color) {
+        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int p = strip.getRGB(x, y);
+                int r = ((p >> 16) & 0xFF) * ((color >> 16) & 0xFF) / 255;
+                int g = ((p >> 8) & 0xFF) * ((color >> 8) & 0xFF) / 255;
+                int b = (p & 0xFF) * (color & 0xFF) / 255;
+                img.setRGB(x, y, opaque((r << 16) | (g << 8) | b));
+            }
+        }
+        return img;
+    }
+
+    /** A furnace: base layer at baseY, 'rings' body layers from bodyY; the front (controller, firebox) is at z = size - 1. */
+    static void furnace(java.util.List<Box> boxes, int size, int baseY, int bodyY, int rings, java.util.Map<String, BufferedImage> t) {
+        int mid = size / 2;
+        for (int x = 0; x < size; x++) {
+            for (int z = 0; z < size; z++) {
+                boolean fire = x == mid && z == size - 1;
+                boxes.add(fire ? cube(x, baseY, z, t.get("bricks"), t.get("firebox"), t.get("bricks")) : cube(x, baseY, z, t.get("bricks")));
+                boolean wall = x == 0 || z == 0 || x == size - 1 || z == size - 1;
+                if (!wall) continue;
+                for (int r = 0; r < rings; r++) {
+                    boolean controller = r == 0 && x == mid && z == size - 1;
+                    boxes.add(controller ? cube(x, bodyY + r, z, t.get("bricks"), t.get("controller"), t.get("bricks"))
+                            : cube(x, bodyY + r, z, t.get("bricks")));
+                }
+            }
+        }
+    }
+
+    static void generateGuideArt(File blockDir) throws IOException {
+        File out = new File(blockDir.getParentFile(), "gui/guide");
+        out.mkdirs();
+        java.util.Map<String, BufferedImage> t = new java.util.HashMap<>();
+        t.put("bricks", ImageIO.read(new File(blockDir, "furnace_bricks.png")));
+        t.put("controller", ImageIO.read(new File(blockDir, "furnace_controller_front.png")));
+        t.put("firebox", ImageIO.read(new File(blockDir, "firebox_front_on.png")));
+        BufferedImage molten = tinted(ImageIO.read(new File(blockDir, "molten_metal_still.png")), 0xFF9A40);
+        BufferedImage moldSide = ImageIO.read(new File(blockDir, "ceramic_mold_side.png"));
+        BufferedImage moldInside = ImageIO.read(new File(blockDir, "ceramic_mold_inside.png"));
+        BufferedImage faucet = ImageIO.read(new File(blockDir, "faucet.png"));
+        BufferedImage bellowsFront = ImageIO.read(new File(blockDir, "bellows_front.png"));
+        BufferedImage bellowsSide = ImageIO.read(new File(blockDir, "bellows_side.png"));
+        BufferedImage bellowsTop = ImageIO.read(new File(blockDir, "bellows_top.png"));
+
+        // 1. The finished 3x3 furnace: molten metal inside, faucet on the east wall pouring into a mold.
+        java.util.List<Box> built = new java.util.ArrayList<>();
+        furnace(built, 3, 0, 1, 1, t);
+        built.add(new Box(1, 1, 1, 2, 1.7, 2, molten, molten, molten));
+        built.add(new Box(3, 1.35, 1.3, 3.45, 1.65, 1.7, faucet, faucet, faucet));
+        built.add(new Box(3.05, 0, 1.05, 3.95, 0.35, 1.95, moldInside, moldSide, moldSide));
+        built.add(new Box(3.3, 0.35, 1.43, 3.42, 1.35, 1.57, molten, molten, molten));
+        save(isometric(built, 12), new File(out, "furnace_built.png"));
+
+        // 2. Exploded view: the base layer, and the body ring lifted above it.
+        java.util.List<Box> layers = new java.util.ArrayList<>();
+        furnace(layers, 3, 0, 2, 1, t);
+        save(isometric(layers, 12), new File(out, "furnace_layers.png"));
+
+        // 3. A 5x5 furnace with two rings and a bellows against the base.
+        java.util.List<Box> big = new java.util.ArrayList<>();
+        furnace(big, 5, 0, 1, 2, t);
+        big.add(new Box(5, 0, 2, 6, 1, 3, bellowsTop, bellowsSide, bellowsFront));
+        save(isometric(big, 8), new File(out, "furnace_5x5.png"));
+        System.out.println("Generated guide illustrations");
     }
 }

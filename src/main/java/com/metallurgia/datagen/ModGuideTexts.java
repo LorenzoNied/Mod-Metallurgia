@@ -20,8 +20,8 @@ public final class ModGuideTexts {
                 ? "Bem-vindo, ferreiro! Este manual explica como transformar minério em peças de metal.\nO caminho: minerar, moldar a argila e queimar o molde, construir o forno, derreter o metal, abrir a torneira sobre o molde e retirar a peça quente com a tenaz."
                 : "Welcome, smith! This manual explains how to turn ore into metal parts.\nThe path: mine, shape clay and fire the mold, build the furnace, melt the metal, open the faucet over the mold and take the hot piece out with tongs.");
         add.accept(p + "intro.2", pt
-                ? "Em versões futuras chegam: fole, ligas, fornos de nível 2 a 5, bigorna com minigame de qualidade, têmpera, ferramentas, armas e armaduras forjadas.\nNo modo criativo, tudo está na aba Metallurgia."
-                : "Coming in future versions: bellows, alloys, furnace levels 2 to 5, the anvil quality minigame, quenching, forged tools, weapons and armor.\nIn creative mode, everything is in the Metallurgia tab.");
+                ? "Depois vêm o fole, as ligas, os fornos de nível 2 a 5, a bigorna (onde a pureza vira qualidade), a têmpera e a montagem de ferramentas, armas e armaduras forjadas.\nNo modo criativo, tudo está na aba Metallurgia."
+                : "Then come the bellows, alloys, furnace levels 2 to 5, the anvil (where purity becomes quality), quenching and assembling forged tools, weapons and armor.\nIn creative mode, everything is in the Metallurgia tab.");
 
         add.accept(p + "metals.title", pt ? "Metais e Minérios" : "Metals and Ores");
         add.accept(p + "metals.1", pt
@@ -55,8 +55,24 @@ public final class ModGuideTexts {
 
         add.accept(p + "furnace.title", pt ? "Forno de Fundição" : "Smelting Furnace");
         add.accept(p + "furnace.1", pt
-                ? "As paredes do forno nível 1 são de Tijolos de Barro: faça Barro, queime até virar Tijolo de Barro e junte 4 num bloco. Depois faça o Controlador e a Boca de Fogo:"
-                : "Level 1 furnace walls are Furnace Bricks: make Furnace Clay, fire it into Furnace Bricks and join 4 into a block. Then make the Controller and the Firebox:");
+                ? "As paredes do forno nível 1 são de Tijolos de Barro. O caminho completo, do barro ao bloco:"
+                : "Level 1 furnace walls are Furnace Bricks. The whole path, from clay to block:");
+        add.accept(p + "furnace.0", pt
+                ? "Acima: o forno pronto. Metal derretido dentro, torneira na parede e o molde no chão, embaixo dela."
+                : "Above: the finished furnace. Molten metal inside, faucet on the wall and the mold on the ground below it.");
+        add.accept(p + "furnace.1a", pt
+                ? "Passo 1. Misture 1 bola de argila com 1 areia na bancada: saem 2 Barros."
+                : "Step 1. Mix 1 clay ball with 1 sand in a crafting table: you get 2 Furnace Clay.");
+        add.accept(p + "furnace.1b", pt
+                ? "Passo 2. Queime cada Barro na fornalha comum: vira 1 Tijolo de Barro."
+                : "Step 2. Fire each Furnace Clay in a normal furnace: it becomes 1 Furnace Brick.");
+        add.accept(p + "furnace.1c", pt
+                ? "Passo 3. Junte 4 tijolos em quadrado: 1 bloco de Tijolos de Barro. O forno 3x3 com 1 anel usa 16 blocos (64 tijolos)."
+                : "Step 3. Put 4 bricks in a square: 1 Furnace Bricks block. A 3x3 furnace with 1 ring needs 16 blocks (64 bricks).");
+        add.accept(p + "furnace.1d", pt
+                ? "Passo 4. Faça o Controlador (a janela do forno) e a Boca de Fogo (onde vai o combustível):"
+                : "Step 4. Make the Controller (the furnace window) and the Firebox (where the fuel goes):");
+        add.accept(p + "diagram.fire", pt ? "forno" : "smelt");
         add.accept(p + "furnace.2", pt
                 ? "Base: 3x3 de blocos de tijolo, com a Boca de Fogo no meio de um lado. Em cima, de 1 a 3 anéis de 8 blocos com o centro vazio; um bloco do anel é o Controlador, virado para fora.\nClique no Controlador: se algo estiver errado, partículas vermelhas mostram o bloco e o chat explica."
                 : "Base: 3x3 brick blocks, with the Firebox in the middle of one side. On top, 1 to 3 rings of 8 blocks with an empty center; one ring block is the Controller, facing outwards.\nClick the Controller: if something is wrong, red particles mark the block and the chat explains.");
@@ -83,6 +99,82 @@ public final class ModGuideTexts {
         add.accept(p + "casting.4", pt
                 ? "A peça esfria sozinha em 1 minuto: molde de lingote vira lingote, de pepita vira pepita; as outras formas viram peças para ferramentas e armas.\nMetais acima de 2.000 °C só saem em molde refratário. Agachado com a mão vazia, você recolhe um molde vazio."
                 : "The piece cools by itself in 1 minute: an ingot mold gives an ingot, a nugget mold a nugget; other shapes give parts for tools and weapons.\nMetals above 2,000 °C need a refractory mold. Sneak with an empty hand to pick up an empty mold.");
+
+        add.accept(p + "bellows.title", pt ? "Fole" : "Bellows");
+        add.accept(p + "bellows.1", pt
+                ? "O fole sopra ar no fogo e deixa o forno até 30% mais quente que o combustível sozinho. Coloque-o encostado na base do forno (camada da boca de fogo), por fora."
+                : "The bellows blow air into the fire and make the furnace up to 30% hotter than the fuel alone. Place them against the furnace base (the firebox layer), on the outside.");
+        add.accept(p + "bellows.2", pt
+                ? "O Fole Manual funciona com cliques: cada clique soma um pouco, e o bônus cai devagar se você parar. O Fole Mecânico sopra sozinho enquanto recebe sinal de redstone."
+                : "The Manual Bellows work by clicking: each click adds a little, and the bonus slowly drops if you stop. The Mechanical Bellows blow by themselves while powered by redstone.");
+
+        add.accept(p + "alloys.title", pt ? "Ligas" : "Alloys");
+        add.accept(p + "alloys.1", pt
+                ? "Derreta dois metais juntos na proporção certa e o forno mistura sozinho a liga. Para o carbono do aço, use Pó de Carvão (10 mB cada):"
+                : "Melt two metals together in the right proportion and the furnace mixes the alloy by itself. For the carbon in steel, use Coal Dust (10 mB each):");
+        add.accept(p + "alloys.2", pt
+                ? "Bronze: 85-92% cobre + 8-15% estanho.\nLatão: 60-70% cobre + 30-40% zinco.\nElectrum: 40-60% ouro + 40-60% prata.\nAço: 97-99% ferro + 1-3% carbono.\nAço-níquel: 85-95% aço + 5-15% níquel.\nCarbeto de tungstênio: 90-96% tungstênio + 4-10% carbono.\nAurorita: 70-80% astrálio + 20-30% platina."
+                : "Bronze: 85-92% copper + 8-15% tin.\nBrass: 60-70% copper + 30-40% zinc.\nElectrum: 40-60% gold + 40-60% silver.\nSteel: 97-99% iron + 1-3% carbon.\nNickel steel: 85-95% steel + 5-15% nickel.\nTungsten carbide: 90-96% tungsten + 4-10% carbon.\nAurorite: 70-80% astralium + 20-30% platinum.");
+        add.accept(p + "alloys.3", pt
+                ? "Se todos os ingredientes estão no tanque mas fora da proporção, a tela do forno avisa qual liga quase deu certo. Ponha mais do metal que falta."
+                : "If all ingredients are in the tank but out of proportion, the furnace screen tells you which alloy almost worked. Add more of the missing metal.");
+
+        add.accept(p + "levels.title", pt ? "Níveis e Forno 5x5" : "Levels and the 5x5 Furnace");
+        add.accept(p + "levels.1", pt
+                ? "O forno também pode ter base 5x5 e até 4 anéis de 16 blocos. Cabe mais metal e mais itens, mas esquenta e esfria na metade da velocidade."
+                : "The furnace can also have a 5x5 base and up to 4 rings of 16 blocks. It holds more metal and items, but heats and cools at half the speed.");
+        add.accept(p + "levels.2", pt
+                ? "O nível do forno é o da parede mais fraca:\n1 Tijolos de Barro, 1.200 °C\n2 Tijolos comuns, 1.600 °C\n3 Tijolos Refratários, 2.200 °C\n4 Tijolos de Basalto do Nether, 3.500 °C\n5 Tijolos Astrais, 4.000 °C"
+                : "The furnace level is that of its weakest wall:\n1 Furnace Bricks, 1,200 °C\n2 Vanilla bricks, 1,600 °C\n3 Refractory Bricks, 2,200 °C\n4 Nether Basalt Bricks, 3,500 °C\n5 Astral Bricks, 4,000 °C");
+        add.accept(p + "levels.3", pt
+                ? "Cada metal pede um nível mínimo: níquel, cobalto, ferro e aço pedem 2; titânio e platina, 3; brasânio, umbrálio e tungstênio, 4; astrálio e aurorita, 5."
+                : "Each metal needs a minimum level: nickel, cobalt, iron and steel need 2; titanium and platinum 3; brasanium, umbralium and tungsten 4; astralium and aurorite 5.");
+
+        add.accept(p + "anvil.title", pt ? "Bigorna e Qualidade" : "Anvil and Quality");
+        add.accept(p + "anvil.1", pt
+                ? "Ponha a peça quente na Bigorna de Forja (com a tenaz) e clique com o Martelo de Ferreiro para abrir o minigame:"
+                : "Put the hot piece on the Forging Anvil (with tongs) and click with the Smith's Hammer to open the minigame:");
+        add.accept(p + "anvil.2", pt
+                ? "Um marcador corre pela barra. Clique ou aperte Espaço quando ele estiver no amarelo: perfeito +8% de pureza, bom +3%, erro -5%. A peça começa com 10%. Metais mais duros têm zona menor; um martelo forjado aumenta a zona."
+                : "A marker runs along the bar. Click or press Space when it is on the yellow: perfect +8% purity, good +3%, miss -5%. The piece starts at 10%. Harder metals have a smaller zone; a forged hammer makes it bigger.");
+        add.accept(p + "anvil.3", pt
+                ? "Cada golpe esfria a peça. Abaixo de 60% do ponto de fusão ela fica fria demais: ponha no espaço de reaquecer do forno (até 3 vezes).\nQualidade pela pureza: Rústica até 19%, Comum 20%, Boa 50%, Excelente 75%, Obra-prima 95%."
+                : "Each strike cools the piece. Below 60% of the melting point it is too cold: put it in the furnace reheat slot (up to 3 times).\nQuality by purity: Rustic up to 19%, Common 20%, Good 50%, Excellent 75%, Masterwork 95%.");
+
+        add.accept(p + "assembly.title", pt ? "Têmpera e Montagem" : "Quenching and Assembly");
+        add.accept(p + "assembly.1", pt
+                ? "Têmpera: com a peça ainda quente, clique num caldeirão com água. Ela esfria na hora e o item final ganha +10% de durabilidade."
+                : "Quenching: while the piece is still hot, click a cauldron with water. It cools at once and the final item gets +10% durability.");
+        add.accept(p + "assembly.2", pt
+                ? "Na Bancada de Ferreiro, junte as peças frias:\nferramentas = cabeça + graveto\nespadas = lâmina + guarda + couro\nadagas = lâmina + couro\nhastes = cabeça + 2 gravetos"
+                : "In the Smithing Bench, join the cold parts:\ntools = head + stick\nswords = blade + guard + leather\ndaggers = blade + leather\npolearms = head + 2 sticks");
+        add.accept(p + "assembly.3", pt
+                ? "O metal da peça principal decide os números; a qualidade os multiplica (durabilidade de x0,8 a x1,6). Uma picareta de ferro Comum é igual à vanilla."
+                : "The main part's metal decides the numbers; quality multiplies them (durability from x0.8 to x1.6). A Common iron pickaxe equals the vanilla one.");
+
+        add.accept(p + "weapons.title", pt ? "Armas" : "Weapons");
+        add.accept(p + "weapons.1", pt
+                ? "Espada longa: equilibrada, alcance maior.\nKatana: 25% de chance de crítico.\nRapieira: rápida, atravessa armadura.\nMontante: duas mãos, varredura larga.\nAdaga: dano x2 pelas costas.\nEstilete: na mão secundária, +1,5 de dano por golpe.\nFaca de arremesso: clique direito para lançar."
+                : "Longsword: balanced, longer reach.\nKatana: 25% critical chance.\nRapier: fast, pierces armor.\nGreatsword: two-handed, wide sweep.\nDagger: x2 damage from behind.\nStiletto: in the off hand, +1.5 damage per hit.\nThrowing knife: right click to throw.");
+        add.accept(p + "weapons.2", pt
+                ? "Pique: alcance de lança.\nAlabarda: derruba da montaria.\nGlaive: alcance e varredura larga.\nMaça de flanges: atravessa armadura.\nMartelo de guerra: atordoa (lentidão).\nMachado de guerra: quebra escudos.\nArmas de duas mãos atacam 50% mais devagar com algo na outra mão."
+                : "Pike: spear reach.\nHalberd: knocks riders off mounts.\nGlaive: reach and wide sweep.\nFlanged mace: pierces armor.\nWarhammer: stuns (slowness).\nWar axe: breaks shields.\nTwo-handed weapons attack 50% slower with something in the other hand.");
+        add.accept(p + "weapons.3", pt
+                ? "Metais especiais: brasânio põe fogo, prata dá dano x2 em mortos-vivos, umbrálio rouba 10% do dano como vida, chumbo empurra mais longe."
+                : "Special metals: brasanium sets on fire, silver deals x2 damage to undead, umbralium steals 10% of the damage as health, lead knocks back further.");
+
+        add.accept(p + "armor.title", pt ? "Armaduras" : "Armor");
+        add.accept(p + "armor.1", pt
+                ? "Armaduras = placas + rebites (pepitas de qualquer metal) + couro:\ncapacete 3 placas, 2 rebites, 1 couro\npeitoral 4 placas, 4 rebites, 2 couros\ncalças 4 placas, 4 rebites, 2 couros\nbotas 2 placas, 2 rebites, 1 couro"
+                : "Armor = plates + rivets (nuggets of any metal) + leather:\nhelmet 3 plates, 2 rivets, 1 leather\nchestplate 4 plates, 4 rivets, 2 leather\nleggings 4 plates, 4 rivets, 2 leather\nboots 2 plates, 2 rivets, 1 leather");
+        add.accept(p + "armor.2", pt
+                ? "A armadura fica com a cor do metal. Titânio é leve e resistente, chumbo segura empurrões mas pesa, e prata protege contra mortos-vivos."
+                : "Armor takes the metal's color. Titanium is light and tough, lead resists knockback but is heavy, and silver protects against undead.");
+
+        add.accept(p + "recycling.title", pt ? "Reciclagem" : "Recycling");
+        add.accept(p + "recycling.1", pt
+                ? "Nada se perde no forno: ferramentas e armaduras de ferro, ouro e cobre derretem e devolvem metade dos lingotes. Peças fundidas voltam inteiras, e itens forjados velhos devolvem metade do metal da peça principal."
+                : "Nothing is wasted in the furnace: iron, gold and copper tools and armor melt back into half of their ingots. Cast pieces come back whole, and old forged items give back half the metal of their main part.");
     }
 
     private ModGuideTexts() {}

@@ -248,7 +248,7 @@ Cada fase termina com o jogo compilando, abrindo e com algo testável.
 | 10 | Têmpera e montagem: caldeirão, bancada, ferramentas forjadas | Comparar picareta forjada com vanilla | ✅ |
 | 11 | Armas novas: 13 armas, duas mãos, efeitos dos metais | Cada arma em combate | ✅ |
 | 12 | Armaduras: placas, rebites, montagem, perfis | Proteção por qualidade | ✅ |
-| 13 | Acabamento: reciclagem vanilla, JEI/EMI (se eu quiser), manual no jogo, balanceamento, arte final | — | |
+| 13 | Acabamento: reciclagem vanilla, JEI/EMI (se eu quiser), manual no jogo, balanceamento, arte final | — | ✅ |
 
 ## Perguntas em aberto
 
