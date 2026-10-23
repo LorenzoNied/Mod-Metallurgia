@@ -100,13 +100,13 @@ public final class ModGuideTexts {
                 ? "A peça esfria sozinha em 1 minuto: molde de lingote vira lingote, de pepita vira pepita; as outras formas viram peças para ferramentas e armas.\nMetais acima de 2.000 °C só saem em molde refratário. Agachado com a mão vazia, você recolhe um molde vazio."
                 : "The piece cools by itself in 1 minute: an ingot mold gives an ingot, a nugget mold a nugget; other shapes give parts for tools and weapons.\nMetals above 2,000 °C need a refractory mold. Sneak with an empty hand to pick up an empty mold.");
 
-        add.accept(p + "bellows.title", pt ? "Fole" : "Bellows");
+        add.accept(p + "bellows.title", pt ? "Soprador e Fole" : "Blower and Bellows");
         add.accept(p + "bellows.1", pt
-                ? "O fole sopra ar no fogo e deixa o forno até 30% mais quente que o combustível sozinho. Coloque-o encostado na base do forno (camada da boca de fogo), por fora."
-                : "The bellows blow air into the fire and make the furnace up to 30% hotter than the fuel alone. Place them against the furnace base (the firebox layer), on the outside.");
+                ? "Sem ajuda, o fogo só chega a 60% da temperatura do combustível e esquenta devagar. O Soprador, ligado na redstone e encostado na base do forno por fora, leva o forno até 100% e esquenta 3x mais rápido."
+                : "On its own, the fire only reaches 60% of the fuel temperature and heats slowly. The Blower, powered by redstone and placed against the outside of the furnace base, takes it to 100% and heats 3x faster.");
         add.accept(p + "bellows.2", pt
-                ? "O Fole Manual funciona com cliques: cada clique soma um pouco, e o bônus cai devagar se você parar. O Fole Mecânico sopra sozinho enquanto recebe sinal de redstone."
-                : "The Manual Bellows work by clicking: each click adds a little, and the bonus slowly drops if you stop. The Mechanical Bellows blow by themselves while powered by redstone.");
+                ? "Os foles somam até +30% em cima disso. O Fole Manual funciona com cliques (o bônus cai se você parar); o Fole Mecânico sopra sozinho com redstone."
+                : "Bellows add up to +30% on top of that. The Manual Bellows work by clicking (the bonus drops if you stop); the Mechanical Bellows blow by themselves with redstone.");
 
         add.accept(p + "alloys.title", pt ? "Ligas" : "Alloys");
         add.accept(p + "alloys.1", pt
@@ -138,8 +138,8 @@ public final class ModGuideTexts {
                 ? "Um marcador corre pela barra. Clique ou aperte Espaço quando ele estiver no amarelo: perfeito +8% de pureza, bom +3%, erro -5%. A peça começa com 10%. Metais mais duros têm zona menor; um martelo forjado aumenta a zona."
                 : "A marker runs along the bar. Click or press Space when it is on the yellow: perfect +8% purity, good +3%, miss -5%. The piece starts at 10%. Harder metals have a smaller zone; a forged hammer makes it bigger.");
         add.accept(p + "anvil.3", pt
-                ? "Cada golpe esfria a peça. Abaixo de 60% do ponto de fusão ela fica fria demais: ponha no espaço de reaquecer do forno (até 3 vezes).\nQualidade pela pureza: Rústica até 19%, Comum 20%, Boa 50%, Excelente 75%, Obra-prima 95%."
-                : "Each strike cools the piece. Below 60% of the melting point it is too cold: put it in the furnace reheat slot (up to 3 times).\nQuality by purity: Rustic up to 19%, Common 20%, Good 50%, Excellent 75%, Masterwork 95%.");
+                ? "Cada golpe esfria a peça. Abaixo de 60% do ponto de fusão ela fica fria demais: ponha na Laje de Aquecimento em cima da parede do forno (até 3 vezes).\nQualidade pela pureza: Rústica até 19%, Comum 20%, Boa 50%, Excelente 75%, Obra-prima 95%."
+                : "Each strike cools the piece. Below 60% of the melting point it is too cold: put it on a Heating Slab on top of the furnace wall (up to 3 times).\nQuality by purity: Rustic up to 19%, Common 20%, Good 50%, Excellent 75%, Masterwork 95%.");
 
         add.accept(p + "assembly.title", pt ? "Têmpera e Montagem" : "Quenching and Assembly");
         add.accept(p + "assembly.1", pt

@@ -130,6 +130,13 @@ public class ModModelProvider extends ModelProvider {
     private void laterPhaseModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         blockModels.createHorizontallyRotatedBlock(ModBlocks.BELLOWS.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
         blockModels.createHorizontallyRotatedBlock(ModBlocks.MECHANICAL_BELLOWS.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        blockModels.createHorizontallyRotatedBlock(ModBlocks.BLOWER.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        // Heating slab: a bottom slab with a glowing grate on top.
+        Identifier slab = ModelTemplates.SLAB_BOTTOM.create(ModBlocks.HEATING_SLAB.get(), new TextureMapping()
+                .put(TextureSlot.BOTTOM, new Material(id("block/heating_slab_side")))
+                .put(TextureSlot.TOP, new Material(id("block/heating_slab_top")))
+                .put(TextureSlot.SIDE, new Material(id("block/heating_slab_side"))), blockModels.modelOutput);
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.HEATING_SLAB.get(), BlockModelGenerators.plainVariant(slab)));
         for (var block : List.of(ModBlocks.CRACKED_BRICKS, ModBlocks.REFRACTORY_BRICKS, ModBlocks.CRACKED_REFRACTORY_BRICKS,
                 ModBlocks.NETHER_BASALT_BRICKS, ModBlocks.CRACKED_NETHER_BASALT_BRICKS, ModBlocks.ASTRAL_BRICKS, ModBlocks.CRACKED_ASTRAL_BRICKS)) {
             blockModels.createTrivialCube(block.get());

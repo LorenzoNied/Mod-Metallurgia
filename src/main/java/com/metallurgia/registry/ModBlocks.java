@@ -9,6 +9,7 @@ import com.metallurgia.casting.FaucetBlock;
 import com.metallurgia.forging.ForgingAnvilBlock;
 import com.metallurgia.forging.SmithingBenchBlock;
 import com.metallurgia.furnace.BellowsBlock;
+import com.metallurgia.furnace.HeatingSlabBlock;
 import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.furnace.FurnaceControllerBlock;
 import com.metallurgia.metal.Metal;
@@ -125,10 +126,17 @@ public final class ModBlocks {
 
     // ---- bellows (phase 6) ----
 
-    public static final DeferredBlock<BellowsBlock> BELLOWS = BLOCKS.registerBlock("bellows", p -> new BellowsBlock(p, false),
+    public static final DeferredBlock<BellowsBlock> BELLOWS = BLOCKS.registerBlock("bellows", p -> new BellowsBlock(p, BellowsBlock.Type.MANUAL),
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).ignitedByLava());
-    public static final DeferredBlock<BellowsBlock> MECHANICAL_BELLOWS = BLOCKS.registerBlock("mechanical_bellows", p -> new BellowsBlock(p, true),
+    public static final DeferredBlock<BellowsBlock> MECHANICAL_BELLOWS = BLOCKS.registerBlock("mechanical_bellows", p -> new BellowsBlock(p, BellowsBlock.Type.MECHANICAL),
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.METAL));
+
+    public static final DeferredBlock<BellowsBlock> BLOWER = BLOCKS.registerBlock("blower", p -> new BellowsBlock(p, BellowsBlock.Type.BLOWER),
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+
+    // Heating slab: placed on top of a furnace wall; a piece left on it gets hot again.
+    public static final DeferredBlock<HeatingSlabBlock> HEATING_SLAB = BLOCKS.registerBlock("heating_slab", HeatingSlabBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion());
 
     private ModBlocks() {}
 }

@@ -163,6 +163,25 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.IRON_INGOT)
                 .unlockedBy("has_bellows", has(ModItems.BELLOWS.get()))
                 .save(output);
+        // Blower: an iron box with a fan turned by redstone.
+        shaped(RecipeCategory.REDSTONE, ModItems.BLOWER.get())
+                .define('I', Items.IRON_INGOT)
+                .define('P', Items.PISTON)
+                .define('R', Items.REDSTONE)
+                .define('B', ModItems.BELLOWS.get())
+                .pattern("IRI")
+                .pattern("PBP")
+                .pattern("III")
+                .unlockedBy("has_bellows", has(ModItems.BELLOWS.get()))
+                .save(output);
+        // Heating slab: refractory bricks under an iron grate (2 slabs).
+        shaped(RecipeCategory.DECORATIONS, ModItems.HEATING_SLAB.get(), 2)
+                .define('G', Items.IRON_BARS)
+                .define('R', ModItems.REFRACTORY_BRICK.get())
+                .pattern("GGG")
+                .pattern("RRR")
+                .unlockedBy("has_refractory_brick", has(ModItems.REFRACTORY_BRICK.get()))
+                .save(output);
         // Coal dust: crushed coal or charcoal (2 each).
         shapeless(RecipeCategory.MISC, ModItems.COAL_DUST.get(), 2)
                 .requires(Items.COAL)

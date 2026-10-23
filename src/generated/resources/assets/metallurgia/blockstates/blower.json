@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/blower",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/blower"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/blower",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/blower",
+      "y": 270
+    }
+  }
+}

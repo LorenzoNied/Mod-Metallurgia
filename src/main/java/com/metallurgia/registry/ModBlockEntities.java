@@ -5,6 +5,7 @@ import com.metallurgia.casting.CastingMoldBlockEntity;
 import com.metallurgia.forging.ForgingAnvilBlockEntity;
 import com.metallurgia.furnace.FireboxBlockEntity;
 import com.metallurgia.furnace.FurnaceControllerBlockEntity;
+import com.metallurgia.furnace.HeatingSlabBlockEntity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -32,6 +33,9 @@ public final class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ForgingAnvilBlockEntity>> FORGING_ANVIL =
             BLOCK_ENTITIES.register("forging_anvil", () -> new BlockEntityType<>(ForgingAnvilBlockEntity::new, ModBlocks.FORGING_ANVIL.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatingSlabBlockEntity>> HEATING_SLAB =
+            BLOCK_ENTITIES.register("heating_slab", () -> new BlockEntityType<>(HeatingSlabBlockEntity::new, ModBlocks.HEATING_SLAB.get()));
 
     public static void register(IEventBus modEventBus) {
         BLOCK_ENTITIES.register(modEventBus);

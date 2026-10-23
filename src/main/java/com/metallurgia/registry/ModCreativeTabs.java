@@ -63,6 +63,8 @@ public final class ModCreativeTabs {
                 }
                 output.accept(ModItems.BELLOWS);
                 output.accept(ModItems.MECHANICAL_BELLOWS);
+                output.accept(ModItems.BLOWER);
+                output.accept(ModItems.HEATING_SLAB);
                 output.accept(ModItems.COAL_DUST);
                 output.accept(ModItems.SMITHING_BENCH);
                 output.accept(ModItems.FORGING_ANVIL);

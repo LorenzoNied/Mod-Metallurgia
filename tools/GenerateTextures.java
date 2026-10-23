@@ -691,6 +691,42 @@ public class GenerateTextures {
             save(front, new File(blockDir, prefix + "_front.png"));
             save(top, new File(blockDir, prefix + "_top.png"));
         }
+
+        // Blower: riveted iron box; the front is a round fan behind a grille.
+        BufferedImage blowerSide = storageBlock(0x6E7078, random);
+        BufferedImage blowerFront = storageBlock(0x6E7078, random);
+        for (int y = 2; y < 14; y++) {
+            for (int x = 2; x < 14; x++) {
+                double d = Math.hypot(x - 7.5, y - 7.5);
+                if (d > 5.6) continue;
+                boolean blade = (Math.round(Math.toDegrees(Math.atan2(y - 7.5, x - 7.5)) + 360) % 90) < 30;
+                boolean ring = d > 4.8;
+                int c = ring ? 0x2E2F34 : blade ? 0xA8ACB4 : 0x18181C;
+                if (!ring && (x == 7 || x == 8) && (y == 7 || y == 8)) c = 0xD0A040; // brass hub
+                blowerFront.setRGB(x, y, opaque(hueShade(c, (7 - x - y) / 40F)));
+            }
+        }
+        BufferedImage blowerTop = storageBlock(0x6E7078, random);
+        for (int x = 3; x < 13; x++) for (int y = 4; y < 12; y += 2) blowerTop.setRGB(x, y, opaque(0x2A2B30)); // vents
+        save(blowerSide, new File(blockDir, "blower_side.png"));
+        save(blowerFront, new File(blockDir, "blower_front.png"));
+        save(blowerTop, new File(blockDir, "blower_top.png"));
+
+        // Heating slab: refractory brick sides; the top is an iron grate over glowing embers.
+        save(bricks(random, false, 0xD8CBB0, 0xA89880), new File(blockDir, "heating_slab_side.png"));
+        BufferedImage slabTop = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        long emberSeed = random.nextLong();
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                boolean frame = x == 0 || y == 0 || x == 15 || y == 15;
+                boolean bar = x % 3 == 1;
+                int ember = mix(0x7A1E08, 0xFFB030, noise(x, y, 4, emberSeed));
+                int c = frame ? hueShade(0xD8CBB0, x == 0 || y == 0 ? 0.15F : -0.25F)
+                        : bar ? hueShade(0x4A4A50, y % 4 == 0 ? 0.2F : 0F) : ember;
+                slabTop.setRGB(x, y, opaque(c));
+            }
+        }
+        save(slabTop, new File(blockDir, "heating_slab_top.png"));
         System.out.println("Generated phase 6-8 textures");
     }
     // ---- forging, tools, weapons and armor (phases 9 to 12) ----

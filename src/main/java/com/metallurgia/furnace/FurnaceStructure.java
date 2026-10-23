@@ -29,13 +29,13 @@ import org.jspecify.annotations.Nullable;
  *
  * A wall block is any block with "metallurgia:furnace_wall" data; the furnace level and
  * temperature limit come from the weakest wall. Faucets (on body walls) and bellows (on base
- * walls) attached to the outside are found too.
+ * walls) attached to the outside are found too, and heating slabs on top of the highest ring.
  */
 public final class FurnaceStructure {
     /** What a check found. Either {@link #valid()} or it has an error message and position. */
     public record Result(@Nullable Component error, @Nullable BlockPos errorPos, boolean wallMissing, int size,
                          List<BlockPos> interior, List<BlockPos> walls, @Nullable BlockPos firebox,
-                         List<BlockPos> faucets, List<BlockPos> bellows, int level, int maxTemperature) {
+                         List<BlockPos> faucets, List<BlockPos> bellows, List<BlockPos> heatingSlabs, int level, int maxTemperature) {
         public boolean valid() {
             return error == null;
         }
@@ -53,12 +53,12 @@ public final class FurnaceStructure {
             Component message = pos == null
                     ? Component.translatable("metallurgia.furnace.error." + key)
                     : Component.translatable("metallurgia.furnace.error." + key, pos.getX(), pos.getY(), pos.getZ());
-            return new Result(message, pos, wallMissing, 0, List.of(), List.of(), null, List.of(), List.of(), 0, 0);
+            return new Result(message, pos, wallMissing, 0, List.of(), List.of(), null, List.of(), List.of(), List.of(), 0, 0);
         }
     }
 
     /** Returned when part of the structure is in an unloaded chunk: keep the previous state. */
-    public static final Result UNLOADED = new Result(Component.empty(), null, false, 0, List.of(), List.of(), null, List.of(), List.of(), 0, 0);
+    public static final Result UNLOADED = new Result(Component.empty(), null, false, 0, List.of(), List.of(), null, List.of(), List.of(), List.of(), 0, 0);
 
     public static int maxBodyLayers(int size) {
         return size == 5 ? 4 : 3;
@@ -190,8 +190,16 @@ public final class FurnaceStructure {
             }
         }
 
+        // Heating slabs lie on top of the highest ring of walls.
+        int topY = bodyWalls.stream().mapToInt(BlockPos::getY).max().orElse(Integer.MIN_VALUE);
+        List<BlockPos> heatingSlabs = new ArrayList<>();
+        for (BlockPos wall : bodyWalls) {
+            BlockPos p = wall.above();
+            if (wall.getY() == topY && level.isLoaded(p) && level.getBlockState(p).is(ModBlocks.HEATING_SLAB.get())) heatingSlabs.add(p);
+        }
+
         return new Result(null, null, false, size, List.copyOf(interior), List.copyOf(walls), firebox,
-                List.copyOf(faucets), List.copyOf(bellows), minLevel[0], minTemp[0]);
+                List.copyOf(faucets), List.copyOf(bellows), List.copyOf(heatingSlabs), minLevel[0], minTemp[0]);
     }
 
     /** Horizontal directions that point away from the center (1 for a side block, 2 for a corner). */

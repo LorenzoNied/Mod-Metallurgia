@@ -54,6 +54,8 @@
     "metallurgia:firebox",
     "metallurgia:faucet",
     "metallurgia:mechanical_bellows",
+    "metallurgia:blower",
+    "metallurgia:heating_slab",
     "metallurgia:cracked_bricks",
     "metallurgia:refractory_bricks",
     "metallurgia:cracked_refractory_bricks",

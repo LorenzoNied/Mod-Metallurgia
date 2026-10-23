@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "metallurgia:block/blower_front",
+    "side": "metallurgia:block/blower_side",
+    "top": "metallurgia:block/blower_top"
+  }
+}

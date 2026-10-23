@@ -15,7 +15,9 @@ import com.metallurgia.forging.ForgingAnvilBlockEntity;
 import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.furnace.FireboxBlockEntity;
 import com.metallurgia.furnace.FurnaceControllerBlock;
+import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.furnace.FurnaceControllerBlockEntity;
+import com.metallurgia.furnace.HeatingSlabBlockEntity;
 import com.metallurgia.furnace.FurnaceMenu;
 import com.metallurgia.furnace.FurnaceStructure;
 import com.metallurgia.guide.GuideBook;
@@ -98,6 +100,8 @@ public final class ModGameTests {
             FUNCTIONS.register("anvil_strike", () -> ModGameTests::anvilStrike);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ASSEMBLY_STATS =
             FUNCTIONS.register("assembly_stats", () -> ModGameTests::assemblyStats);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> BLOWER_AND_SLAB =
+            FUNCTIONS.register("blower_and_slab", () -> ModGameTests::blowerAndSlab);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CASTING_TIN_INGOT =
             FUNCTIONS.register("casting_tin_ingot", () -> ModGameTests::castingTinIngot);
 
@@ -110,7 +114,7 @@ public final class ModGameTests {
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"));
         for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW, MOLTEN_METALS_LINKED,
                 MOLD_SHAPES_LOADED, MOLD_FIRING_KEEPS_SHAPE, MELTING_RECIPES, FURNACE_VALIDATION, CAST_PIECE_RESULTS,
-                GUIDE_RECIPES_EXIST, BELLOWS_BONUS, ALLOY_PROPORTIONS, FURNACE_5X5, ANVIL_STRIKE, ASSEMBLY_STATS)) {
+                GUIDE_RECIPES_EXIST, BELLOWS_BONUS, ALLOY_PROPORTIONS, FURNACE_5X5, ANVIL_STRIKE, ASSEMBLY_STATS, BLOWER_AND_SLAB)) {
             // "minecraft:empty" is a 1x1x1 empty structure; these tests run in a single tick.
             event.registerTest(function.getId(), new FunctionGameTestInstance(function.key(),
                     new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 20, 0, true)));
@@ -431,6 +435,41 @@ public final class ModGameTests {
         helper.succeed();
     }
 
+
+    /**
+     * A powered blower on the base is found and switches "blowing" on; without redstone it is off.
+     * A cold cast piece on a heating slab becomes hot again, keeps its purity and counts one reheat.
+     */
+    private static void blowerAndSlab(GameTestHelper helper) {
+        BlockPos controllerPos = buildFurnace(helper);
+        BlockPos blowerPos = new BlockPos(-1, 0, 1);
+        BlockPos redstone = new BlockPos(-2, 0, 1);
+        BlockPos slabPos = new BlockPos(0, 2, 1); // on top of the west wall
+        helper.setBlock(blowerPos, ModBlocks.BLOWER.get().defaultBlockState());
+        helper.setBlock(redstone, Blocks.REDSTONE_BLOCK.defaultBlockState());
+        helper.setBlock(slabPos, ModBlocks.HEATING_SLAB.get().defaultBlockState());
+        var furnace = helper.getBlockEntity(controllerPos, FurnaceControllerBlockEntity.class);
+        var result = furnace.revalidate(helper.getLevel(), helper.getBlockState(controllerPos));
+        helper.assertTrue(result.valid() && result.bellows().contains(helper.absolutePos(blowerPos)), "The blower should be found on the base");
+        helper.assertTrue(result.heatingSlabs().contains(helper.absolutePos(slabPos)), "The heating slab should be found on the wall");
+
+        var slab = helper.getBlockEntity(slabPos, HeatingSlabBlockEntity.class);
+        slab.setPiece(part(Metal.TIN, "plate", 42, false, 1));
+        for (int i = 0; i < FurnaceConfig.REHEAT_TICKS.get(); i++) slab.heat(helper.getLevel(), 1000F);
+        ItemStack hot = slab.piece();
+        helper.assertTrue(hot.is(ModItems.HOT_PIECE.get()), "The piece on the slab should be hot now");
+        helper.assertTrue(hot.getOrDefault(ModDataComponents.PURITY.get(), 0) == 42, "Purity should be kept");
+        helper.assertTrue(hot.getOrDefault(ModDataComponents.REHEATS.get(), 0) == 1, "One reheat should be counted");
+
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(furnace.data.get(FurnaceMenu.DATA_BLOWER) == 1, "A powered blower should be blowing");
+            helper.setBlock(redstone, Blocks.AIR.defaultBlockState());
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(furnace.data.get(FurnaceMenu.DATA_BLOWER) == 0, "Without redstone the blower stops");
+                helper.succeed();
+            });
+        });
+    }
     private static ItemStack part(Metal metal, String shape, int purity, boolean quenched, int count) {
         ItemStack stack = CastPieces.cold(metal, ModRegistries.shapeKey(shape)).copyWithCount(count);
         stack.set(ModDataComponents.PURITY.get(), purity);

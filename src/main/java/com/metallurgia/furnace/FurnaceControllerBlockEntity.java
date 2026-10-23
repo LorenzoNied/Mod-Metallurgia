@@ -68,11 +68,8 @@ import org.jspecify.annotations.Nullable;
 public class FurnaceControllerBlockEntity extends BlockEntity implements Container, MenuProvider {
     public static final int MAX_SLOTS = 27;
 
-    /** Melting slots + 1 reheat slot. */
-    public static final int CONTAINER_SIZE = MAX_SLOTS + 1;
-    public static final int REHEAT_INDEX = MAX_SLOTS;
+    public static final int CONTAINER_SIZE = MAX_SLOTS;
     private final NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
-    private int reheatProgress;
     private int alloyTimer;
     private int alloyHint = -1; // ordinal of an alloy whose ingredients are all present but not in proportion
     // LinkedHashMap keeps the order metals entered: by default the first one is poured first.
@@ -86,6 +83,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
     private int burnTime;
     private int burnTimeTotal;
     private int crackTimer;
+    private boolean blowing;    // a powered blower is attached: the fuel reaches 100% and heats faster
     private float bellowsBonus; // 0..BELLOWS_MAX: extra temperature on top of the fuel (0.3 = +30%)
     private int validateTimer;
     private FurnaceStructure.Result structure;  // last valid structure, or null when invalid
@@ -129,8 +127,12 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
 
         // Temperature moves towards the target at the configured speed.
         updateBellows(level);
-        float target = burning ? fuelTemperature * (1 + bellowsBonus) : FurnaceConfig.AMBIENT_TEMPERATURE.get();
-        double perSecond = target > temperature ? FurnaceConfig.HEATING_RATE.get() : FurnaceConfig.COOLING_RATE.get();
+        // Without a blower the fire only reaches part of the fuel temperature (60% by default).
+        double share = blowing ? 1.0 : FurnaceConfig.NO_BLOWER_LIMIT.get();
+        float target = burning ? (float) (fuelTemperature * (share + bellowsBonus)) : FurnaceConfig.AMBIENT_TEMPERATURE.get();
+        double perSecond = target > temperature
+                ? FurnaceConfig.HEATING_RATE.get() * (blowing ? FurnaceConfig.BLOWER_SPEED.get() : 1.0)
+                : FurnaceConfig.COOLING_RATE.get();
         // A 5x5 furnace has more mass: it heats up and cools down at half the speed.
         if (structure != null && structure.size() == 5) perSecond *= 0.5;
         float rate = (float) perSecond / 20F;
@@ -143,7 +145,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
             if (structure != null) {
                 changed |= melt(level);
                 changed |= pour(level);
-                changed |= reheat(level);
+                reheat(level);
                 if (++alloyTimer >= 10) {
                     alloyTimer = 0;
                     changed |= mixAlloys(level);
@@ -499,32 +501,11 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         return stack.is(ModItems.HOT_PIECE.get()) || stack.is(ModItems.CAST_PIECE.get());
     }
 
-    /**
-     * The piece in the reheat slot becomes hot again after a few seconds, if the furnace is above the
-     * working temperature of its metal (60% of the melting point) and it was not reheated too often.
-     */
-    private boolean reheat(ServerLevel level) {
-        ItemStack stack = items.get(REHEAT_INDEX);
-        Metal metal = stack.get(ModDataComponents.CAST_METAL.get());
-        var shape = stack.get(ModDataComponents.MOLD_SHAPE.get());
-        if (!canReheat(stack) || metal == null || shape == null
-                || stack.getOrDefault(ModDataComponents.REHEATS.get(), 0) >= FurnaceConfig.MAX_REHEATS.get()) {
-            reheatProgress = 0;
-            return false;
+    /** Pieces lying on heating slabs on top of the walls get hot again (see HeatingSlabBlockEntity). */
+    private void reheat(ServerLevel level) {
+        for (BlockPos p : structure.heatingSlabs()) {
+            if (level.getBlockEntity(p) instanceof HeatingSlabBlockEntity slab) slab.heat(level, temperature);
         }
-        int meltingPoint = level.registryAccess().lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal))
-                .map(h -> h.value().meltingPoint()).orElse(1000);
-        if (temperature < meltingPoint * FurnaceConfig.WORK_TEMPERATURE.get()) {
-            return false; // not hot enough: progress waits
-        }
-        if (++reheatProgress >= FurnaceConfig.REHEAT_TICKS.get()) {
-            ItemStack hot = CastPieces.hot(metal, shape, new Heat(level.getGameTime(), Math.min((int) temperature, meltingPoint)));
-            hot.set(ModDataComponents.PURITY.get(), stack.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()));
-            hot.set(ModDataComponents.REHEATS.get(), stack.getOrDefault(ModDataComponents.REHEATS.get(), 0) + 1);
-            items.set(REHEAT_INDEX, hot);
-            reheatProgress = 0;
-        }
-        return true;
     }
 
     // ---- bellows (phase 6) ----
@@ -535,17 +516,18 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         setChanged();
     }
 
-    /** Powered mechanical bellows keep the full bonus; otherwise it fades over time. */
+    /** Powered mechanical bellows keep the full bonus; otherwise it fades over time. A powered blower sets "blowing". */
     private void updateBellows(ServerLevel level) {
         boolean powered = false;
+        boolean blower = false;
         if (structure != null) {
             for (BlockPos p : structure.bellows()) {
-                if (level.getBlockState(p).getBlock() instanceof BellowsBlock b && b.isMechanical() && level.hasNeighborSignal(p)) {
-                    powered = true;
-                    break;
-                }
+                if (!(level.getBlockState(p).getBlock() instanceof BellowsBlock b) || !level.hasNeighborSignal(p)) continue;
+                if (b.isMechanical()) powered = true;
+                if (b.isBlower()) blower = true;
             }
         }
+        blowing = blower;
         if (powered) {
             bellowsBonus = FurnaceConfig.BELLOWS_MAX.get().floatValue();
         } else if (bellowsBonus > 0) {
@@ -616,7 +598,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
                 case FurnaceMenu.DATA_BELLOWS -> Math.round(bellowsBonus * 1000);
                 case FurnaceMenu.DATA_SIZE -> structure == null ? 0 : structure.size();
                 case FurnaceMenu.DATA_ALLOY_HINT -> alloyHint;
-                case FurnaceMenu.DATA_REHEAT -> Math.min(1000, reheatProgress * 1000 / Math.max(1, FurnaceConfig.REHEAT_TICKS.get()));
+                case FurnaceMenu.DATA_BLOWER -> blowing ? 1 : 0;
                 default -> {
                     if (index >= FurnaceMenu.DATA_PROGRESS && index < FurnaceMenu.DATA_PROGRESS + MAX_SLOTS) {
                         int i = index - FurnaceMenu.DATA_PROGRESS;

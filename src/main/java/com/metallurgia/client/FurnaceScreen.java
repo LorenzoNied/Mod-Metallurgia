@@ -58,10 +58,9 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
             graphics.fill(sx, sy, sx + 18, sy + 18, DARK);
             graphics.fill(sx + 1, sy + 1, sx + 18, sy + 18, 0xFFFFFFFF);
             graphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, melting && i >= usable ? 0xFF5A5A5A : SLOT);
-            int progress = melting && i < usable ? menu.get(FurnaceMenu.DATA_PROGRESS + i)
-                    : i == FurnaceMenu.REHEAT_SLOT ? menu.get(FurnaceMenu.DATA_REHEAT) : 0;
+            int progress = melting && i < usable ? menu.get(FurnaceMenu.DATA_PROGRESS + i) : 0;
             if (progress > 0) {
-                graphics.fill(sx + 1, sy + 15, sx + 1 + 16 * progress / 1000, sy + 17, i == FurnaceMenu.REHEAT_SLOT ? 0xFFFF4020 : 0xFFFF8A1E);
+                graphics.fill(sx + 1, sy + 15, sx + 1 + 16 * progress / 1000, sy + 17, 0xFFFF8A1E);
             }
         }
         // Page arrows when the furnace has more than 9 usable slots (5x5 furnaces).
@@ -180,6 +179,9 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
             lines.add(fuel > 0
                     ? Component.translatable("gui.metallurgia.furnace.fuel", fuel).withStyle(ChatFormatting.GOLD)
                     : Component.translatable("gui.metallurgia.furnace.no_fuel").withStyle(ChatFormatting.GRAY));
+            lines.add(menu.get(FurnaceMenu.DATA_BLOWER) == 1
+                    ? Component.translatable("gui.metallurgia.furnace.blower_on").withStyle(ChatFormatting.AQUA)
+                    : Component.translatable("gui.metallurgia.furnace.blower_off").withStyle(ChatFormatting.GRAY));
             int bellows = menu.get(FurnaceMenu.DATA_BELLOWS);
             if (bellows > 0) {
                 lines.add(Component.translatable("gui.metallurgia.furnace.bellows", bellows / 10).withStyle(ChatFormatting.AQUA));
@@ -210,9 +212,6 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
             if (totalFluid() > 0) {
                 lines.add(Component.translatable("gui.metallurgia.furnace.tank_hint").withStyle(ChatFormatting.DARK_GRAY));
             }
-        } else if (mx >= 7 && mx < 25 && my >= 17 && my < 35 && menu.getSlot(FurnaceMenu.REHEAT_SLOT).getItem().isEmpty()) {
-            lines.add(Component.translatable("gui.metallurgia.furnace.reheat"));
-            lines.add(Component.translatable("gui.metallurgia.furnace.reheat_hint").withStyle(ChatFormatting.GRAY));
         }
         if (!lines.isEmpty()) {
             graphics.setTooltipForNextFrame(font, lines, Optional.empty(), mouseX, mouseY);

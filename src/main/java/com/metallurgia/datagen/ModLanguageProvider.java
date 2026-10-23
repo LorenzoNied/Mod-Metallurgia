@@ -98,6 +98,10 @@ public class ModLanguageProvider extends LanguageProvider {
         if (portuguese) {
             addBlock(ModBlocks.BELLOWS, "Fole");
             addBlock(ModBlocks.MECHANICAL_BELLOWS, "Fole Mecânico");
+            addBlock(ModBlocks.BLOWER, "Soprador");
+            addBlock(ModBlocks.HEATING_SLAB, "Laje de Aquecimento");
+            add("gui.metallurgia.furnace.blower_on", "Soprador ligado: chega a 100% do combustível, 3x mais rápido");
+            add("gui.metallurgia.furnace.blower_off", "Sem soprador: só chega a 60% do combustível");
             addItem(ModItems.COAL_DUST, "Pó de Carvão");
             addItem(ModItems.REFRACTORY_BRICK, "Tijolo Refratário");
             addItem(ModItems.ASTRAL_BRICK, "Tijolo Astral");
@@ -110,13 +114,15 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.CRACKED_ASTRAL_BRICKS, "Tijolos Astrais Rachados");
             add(g + "bellows", "Fole: +%s%% acima do combustível");
             add(g + "alloy_hint", "Mistura para %s: proporção fora da faixa ou frio demais");
-            add(g + "reheat", "Reaquecer peça");
-            add(g + "reheat_hint", "Coloque uma peça fundida para martelar de novo (até 3 vezes)");
             add("metallurgia.faucet.not_castable", "Esse metal não pode sair pela torneira (só serve para ligas).");
             add("metallurgia.furnace.error.too_tall_5", "O forno 5x5 pode ter no máximo 4 camadas acima da base (em %s, %s, %s).");
         } else {
             addBlock(ModBlocks.BELLOWS, "Bellows");
             addBlock(ModBlocks.MECHANICAL_BELLOWS, "Mechanical Bellows");
+            addBlock(ModBlocks.BLOWER, "Blower");
+            addBlock(ModBlocks.HEATING_SLAB, "Heating Slab");
+            add("gui.metallurgia.furnace.blower_on", "Blower on: reaches 100% of the fuel, 3x faster");
+            add("gui.metallurgia.furnace.blower_off", "No blower: only reaches 60% of the fuel");
             addItem(ModItems.COAL_DUST, "Coal Dust");
             addItem(ModItems.REFRACTORY_BRICK, "Refractory Brick");
             addItem(ModItems.ASTRAL_BRICK, "Astral Brick");
@@ -129,8 +135,6 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.CRACKED_ASTRAL_BRICKS, "Cracked Astral Bricks");
             add(g + "bellows", "Bellows: +%s%% over the fuel");
             add(g + "alloy_hint", "Mix for %s: proportions out of range or too cold");
-            add(g + "reheat", "Reheat piece");
-            add(g + "reheat_hint", "Put a cast piece here to hammer it again (up to 3 times)");
             add("metallurgia.faucet.not_castable", "This metal cannot be poured (it is only for alloys).");
             add("metallurgia.furnace.error.too_tall_5", "A 5x5 furnace can have at most 4 layers above the base (at %s, %s, %s).");
         }

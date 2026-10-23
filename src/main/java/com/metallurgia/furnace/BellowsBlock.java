@@ -22,20 +22,29 @@ import net.minecraft.world.phys.BlockHitResult;
  * pushing the temperature above what the fuel alone reaches (up to +30% by default).
  * - Manual bellows: every right-click adds a little; the bonus fades a few seconds after you stop.
  * - Mechanical bellows: while powered by redstone they keep the full bonus by themselves.
+ * - Blower: while powered by redstone the fuel reaches 100% of its temperature (without one it
+ *   stops at 60%) and the furnace heats up 3x faster. It does not add the bonus above 100%.
  * The bonus can take the furnace above its wall limit, and then the walls crack.
  */
 public class BellowsBlock extends Block {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
-    private final boolean mechanical;
+    public enum Type { MANUAL, MECHANICAL, BLOWER }
 
-    public BellowsBlock(Properties properties, boolean mechanical) {
+    private final Type type;
+
+    public BellowsBlock(Properties properties, Type type) {
         super(properties);
-        this.mechanical = mechanical;
+        this.type = type;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
     public boolean isMechanical() {
-        return mechanical;
+        return type == Type.MECHANICAL;
+    }
+
+    /** The blower: while powered, the fuel reaches its full temperature and the furnace heats 3x faster. */
+    public boolean isBlower() {
+        return type == Type.BLOWER;
     }
 
     @Override
@@ -50,7 +59,7 @@ public class BellowsBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (mechanical) {
+        if (type != Type.MANUAL) {
             return InteractionResult.PASS; // powered by redstone, not by hand
         }
         if (level instanceof ServerLevel serverLevel) {

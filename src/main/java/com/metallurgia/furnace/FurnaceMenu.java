@@ -16,7 +16,8 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The furnace screen's slots and synced numbers.
  * Slots: 0-26 melting slots (3 per hollow block are usable; shown 9 per page),
- * 27 = fuel (it IS the firebox's slot), 28 = reheat slot, 29-64 = player inventory.
+ * 27 = fuel (it IS the firebox's slot), 28-63 = player inventory.
+ * Pieces are reheated on a heating slab on top of the furnace, not in this screen.
  * Numbers (temperature, tank...) travel in a ContainerData (16-bit values).
  */
 public class FurnaceMenu extends AbstractContainerMenu {
@@ -34,15 +35,14 @@ public class FurnaceMenu extends AbstractContainerMenu {
     public static final int DATA_BELLOWS = 10;      // bellows bonus in thousandths (300 = +30%)
     public static final int DATA_SIZE = 11;         // 3 or 5
     public static final int DATA_ALLOY_HINT = 12;   // ordinal of the alloy the mix is close to, -1 = none
-    public static final int DATA_REHEAT = 13;       // reheat progress 0..1000
+    public static final int DATA_BLOWER = 13;       // 1 while a powered blower feeds the fire
     public static final int DATA_PROGRESS = 14;     // MAX_SLOTS values, 0..1000
     public static final int DATA_FLUIDS = DATA_PROGRESS + FurnaceControllerBlockEntity.MAX_SLOTS; // 2 per metal
     public static final int DATA_COUNT = DATA_FLUIDS + Metal.values().length * 2;
 
     public static final int SLOTS_PER_PAGE = 9;
     public static final int FUEL_SLOT = FurnaceControllerBlockEntity.MAX_SLOTS;
-    public static final int REHEAT_SLOT = FUEL_SLOT + 1;
-    private static final int INV_START = REHEAT_SLOT + 1;
+    private static final int INV_START = FUEL_SLOT + 1;
     private static final int INV_END = INV_START + 27;
     private static final int HOTBAR_END = INV_END + 9;
 
@@ -75,17 +75,6 @@ public class FurnaceMenu extends AbstractContainerMenu {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return FireboxBlockEntity.isFuel(stack);
-            }
-        });
-        addSlot(new Slot(container, FurnaceControllerBlockEntity.REHEAT_INDEX, 8, 18) {
-            @Override
-            public boolean mayPlace(ItemStack stack) {
-                return FurnaceControllerBlockEntity.canReheat(stack);
-            }
-
-            @Override
-            public int getMaxStackSize() {
-                return 1;
             }
         });
         addStandardInventorySlots(inventory, 8, 104);
@@ -140,7 +129,7 @@ public class FurnaceMenu extends AbstractContainerMenu {
         return container.stillValid(player);
     }
 
-    /** Shift-click: fuel to the fuel slot, cast pieces to the reheat slot, anything else to the melting slots. */
+    /** Shift-click: fuel to the fuel slot, anything else to the melting slots. */
     @Override
     public ItemStack quickMoveStack(Player player, int slotIndex) {
         Slot slot = slots.get(slotIndex);
@@ -153,8 +142,6 @@ public class FurnaceMenu extends AbstractContainerMenu {
             if (!moveItemStackTo(stack, INV_START, HOTBAR_END, true)) return ItemStack.EMPTY;
         } else if (FireboxBlockEntity.isFuel(stack) && moveItemStackTo(stack, FUEL_SLOT, FUEL_SLOT + 1, false)) {
             // moved to the fuel slot
-        } else if (FurnaceControllerBlockEntity.canReheat(stack) && moveItemStackTo(stack, REHEAT_SLOT, REHEAT_SLOT + 1, false)) {
-            // moved to the reheat slot
         } else if (!moveItemStackTo(stack, 0, Math.min(FurnaceControllerBlockEntity.MAX_SLOTS, data.get(DATA_SLOTS)), false)) {
             if (slotIndex < INV_END) {
                 if (!moveItemStackTo(stack, INV_END, HOTBAR_END, false)) return ItemStack.EMPTY;

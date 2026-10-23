@@ -107,6 +107,8 @@ public final class ModItems {
 
     public static final DeferredItem<BlockItem> BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS);
     public static final DeferredItem<BlockItem> MECHANICAL_BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_BELLOWS);
+    public static final DeferredItem<BlockItem> BLOWER = ITEMS.registerSimpleBlockItem(ModBlocks.BLOWER);
+    public static final DeferredItem<BlockItem> HEATING_SLAB = ITEMS.registerSimpleBlockItem(ModBlocks.HEATING_SLAB);
     public static final DeferredItem<Item> COAL_DUST = ITEMS.registerSimpleItem("coal_dust");
 
     // ---- forging (phase 9) ----

@@ -13,7 +13,7 @@ public final class FurnaceConfig {
 
     public static final ModConfigSpec.DoubleValue HEATING_RATE = BUILDER
             .comment("Degrees Celsius per second the furnace heats up while fuel burns (3x3 furnace).")
-            .defineInRange("heatingRate", 15.0, 0.1, 10000.0);
+            .defineInRange("heatingRate", 5.0, 0.1, 10000.0);
 
     public static final ModConfigSpec.DoubleValue COOLING_RATE = BUILDER
             .comment("Degrees Celsius per second the furnace cools down without fuel (3x3 furnace).")
@@ -57,6 +57,12 @@ public final class FurnaceConfig {
     public static final ModConfigSpec.DoubleValue BELLOWS_DECAY = BUILDER
             .comment("How much of the bonus is lost per second without pumping (0.02 = 2%).")
             .defineInRange("bellowsDecayPerSecond", 0.02, 0.0, 10.0);
+    public static final ModConfigSpec.DoubleValue NO_BLOWER_LIMIT = BUILDER
+            .comment("Without a powered blower the fire only reaches this share of the fuel temperature (0.6 = 60%).")
+            .defineInRange("noBlowerLimit", 0.6, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue BLOWER_SPEED = BUILDER
+            .comment("A powered blower multiplies the heating speed by this.")
+            .defineInRange("blowerSpeed", 3.0, 1.0, 100.0);
 
     // ---- forging (phase 9) ----
 
@@ -64,7 +70,7 @@ public final class FurnaceConfig {
             .comment("A piece can be hammered or reheated above this fraction of its melting point (0.6 = 60%).")
             .defineInRange("workTemperature", 0.6, 0.0, 1.0);
     public static final ModConfigSpec.IntValue REHEAT_TICKS = BUILDER
-            .comment("Ticks a piece needs in the furnace reheat slot to become hot again.")
+            .comment("Ticks a piece needs on a heating slab to become hot again.")
             .defineInRange("reheatTicks", 100, 1, 100000);
     public static final ModConfigSpec.IntValue MAX_REHEATS = BUILDER
             .comment("How many times a piece can be reheated.")
