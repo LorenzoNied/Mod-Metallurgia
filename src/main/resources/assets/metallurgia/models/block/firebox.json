@@ -1,7 +1,7 @@
 {
   "__comment": "Firebox, fire out: the iron door is closed inside the arch.",
-  "parent": "metallurgia:block/firebox_template",
-  "textures": {"wall": "metallurgia:block/furnace_bricks", "top": "metallurgia:block/furnace_bricks",
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "metallurgia:block/furnace_bricks", "wall": "metallurgia:block/furnace_bricks", "top": "metallurgia:block/furnace_bricks",
                "front": "metallurgia:block/firebox_front", "door": "metallurgia:block/firebox_door"},
   "elements": [
     {"from": [0, 0, 0], "to": [16, 16, 16],
