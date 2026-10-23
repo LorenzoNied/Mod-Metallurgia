@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/forged/dagger",
+    "model": "metallurgia:item/forged3d/dagger",
     "tints": [
       {
         "type": "minecraft:constant",

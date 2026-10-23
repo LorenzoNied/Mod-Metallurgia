@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/forged/flanged_mace",
+    "model": "metallurgia:item/forged3d/flanged_mace",
     "tints": [
       {
         "type": "minecraft:constant",

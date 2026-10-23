@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/forged/katana",
+    "model": "metallurgia:item/forged3d/katana",
     "tints": [
       {
         "type": "minecraft:constant",

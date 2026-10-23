@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/forged/smith_hammer",
+    "model": "metallurgia:item/forged3d/smith_hammer",
     "tints": [
       {
         "type": "minecraft:constant",

@@ -5,314 +5,342 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/piece/ingot",
+          "model": "metallurgia:item/forged3d/tongs_holding",
           "tints": [
             {
               "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:ingot"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/nugget",
-          "tints": [
+              "value": -1
+            },
             {
               "type": "minecraft:constant",
-              "value": -30150
+              "value": -1606570
             }
           ]
         },
-        "when": "metallurgia:nugget"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/plate",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:plate"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/handle",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:handle"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/guard",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:guard"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/pickaxe_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:pickaxe_head"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/axe_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:axe_head"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/shovel_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:shovel_head"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/hoe_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:hoe_head"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/hammer_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:hammer_head"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/longsword_blade",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:longsword_blade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/katana_blade",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:katana_blade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/rapier_blade",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:rapier_blade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/greatsword_blade",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:greatsword_blade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/dagger_blade",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:dagger_blade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/stiletto_blade",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:stiletto_blade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/throwing_knife_blade",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:throwing_knife_blade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/spear_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:spear_head"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/halberd_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:halberd_head"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/glaive_blade",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:glaive_blade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/flanged_mace_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:flanged_mace_head"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/warhammer_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:warhammer_head"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/piece/war_axe_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -30150
-            }
-          ]
-        },
-        "when": "metallurgia:war_axe_head"
+        "when": [
+          "firstperson_righthand",
+          "firstperson_lefthand",
+          "thirdperson_righthand",
+          "thirdperson_lefthand"
+        ]
       }
     ],
-    "component": "metallurgia:mold_shape",
     "fallback": {
-      "type": "minecraft:model",
-      "model": "metallurgia:item/piece/generic",
-      "tints": [
+      "type": "minecraft:select",
+      "cases": [
         {
-          "type": "minecraft:constant",
-          "value": -30150
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/ingot",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:ingot"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/nugget",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:nugget"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/plate",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:plate"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/handle",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:handle"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/guard",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:guard"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/pickaxe_head",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:pickaxe_head"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/axe_head",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:axe_head"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/shovel_head",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:shovel_head"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/hoe_head",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:hoe_head"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/hammer_head",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:hammer_head"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/longsword_blade",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:longsword_blade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/katana_blade",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:katana_blade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/rapier_blade",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:rapier_blade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/greatsword_blade",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:greatsword_blade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/dagger_blade",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:dagger_blade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/stiletto_blade",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:stiletto_blade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/throwing_knife_blade",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:throwing_knife_blade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/spear_head",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:spear_head"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/halberd_head",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:halberd_head"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/glaive_blade",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:glaive_blade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/flanged_mace_head",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:flanged_mace_head"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/warhammer_head",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:warhammer_head"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/piece/war_axe_head",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:war_axe_head"
         }
-      ]
+      ],
+      "component": "metallurgia:mold_shape",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/piece/generic",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": -30150
+          }
+        ]
+      },
+      "property": "minecraft:component"
     },
-    "property": "minecraft:component"
+    "property": "minecraft:display_context"
   }
 }

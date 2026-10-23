@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/forged/stiletto",
+    "model": "metallurgia:item/forged3d/stiletto",
     "tints": [
       {
         "type": "minecraft:constant",

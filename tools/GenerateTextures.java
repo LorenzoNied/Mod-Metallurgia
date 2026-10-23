@@ -777,6 +777,21 @@ public class GenerateTextures {
 
         File forged = new File(itemDir, "forged");
         forged.mkdirs();
+        // Texture of the 3D item models (tools/GenerateModels.java): wood rows 0-3, leather 4-7,
+        // grayscale metal 8-13 (tinted with the metal color in game), glowing hot metal 14-15.
+        BufferedImage parts = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        long grain = random.nextLong();
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int c;
+                if (y < 4) c = hueShade(WOOD, (noise(x, y * 4, 4, grain) - 0.5F) * 0.3F + (x % 5 == 0 ? -0.12F : 0));
+                else if (y < 8) c = hueShade(LEATHER_GRIP, (x + y) % 3 == 0 ? -0.3F : 0.05F);       // wrapped strap
+                else if (y < 14) c = hueShade(0xC8C8C8, (11 - y) * 0.06F + (noise(x, y, 4, grain) - 0.5F) * 0.1F + (x == 3 && y == 9 ? 0.4F : 0));
+                else c = mix(0xFF6A10, 0xFFE070, noise(x, y, 4, grain));
+                parts.setRGB(x, y, opaque(c));
+            }
+        }
+        save(parts, new File(forged, "parts.png"));
         // Basic hammer (copper head) in real colors.
         BufferedImage hammer = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
         drawLine(hammer, 3, 13, 9, 7, WOOD);

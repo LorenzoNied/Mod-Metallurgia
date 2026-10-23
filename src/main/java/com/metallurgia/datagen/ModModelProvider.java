@@ -31,13 +31,16 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
+import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 
 /**
  * Generates the JSON files that tell the client how to draw each block and item:
@@ -97,10 +100,6 @@ public class ModModelProvider extends ModelProvider {
 
     // ---- forging, assembly, weapons and armor (phases 9 to 12) ----
 
-    /** A handheld item with two layers: layer0 = handle (not tinted), layer1 = metal part (tinted). */
-    private static final ModelTemplate TWO_LAYERED_HANDHELD = new ModelTemplate(
-            Optional.of(Identifier.withDefaultNamespace("item/handheld")), Optional.empty(), TextureSlot.LAYER0, TextureSlot.LAYER1);
-
     private void forgingModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         // Hand-made anvil model (models/block/forging_anvil.json).
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FORGING_ANVIL.get(),
@@ -108,7 +107,9 @@ public class ModModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(ModItems.FORGING_ANVIL.get(), ItemModelUtils.plainModel(id("block/forging_anvil")));
         blockModels.createTrivialBlock(ModBlocks.SMITHING_BENCH.get(), TexturedModel.CUBE_BOTTOM_TOP);
         blockModels.createTrivialBlock(ModBlocks.METALWORKING_TABLE.get(), TexturedModel.CUBE_BOTTOM_TOP);
-        itemModels.generateFlatItem(ModItems.SMITH_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        // 3D models (tools/GenerateModels.java): tint 0 = wood/leather as is, tint 1 = the metal part.
+        itemModels.itemModelOutput.accept(ModItems.SMITH_HAMMER.get(), ItemModelUtils.tintedModel(id("item/forged3d/smith_hammer"),
+                ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(COPPER)));
 
         // Forged items: the metal part takes the color stored in custom_model_data (set when assembled).
         ItemTintSource metalTint = new CustomModelDataSource(0, 0xA0A0A0);
@@ -119,9 +120,7 @@ public class ModModelProvider extends ModelProvider {
                 ModelTemplates.FLAT_ITEM.create(model, TextureMapping.layer0(new Material(model)), itemModels.modelOutput);
                 itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, metalTint));
             } else {
-                TWO_LAYERED_HANDHELD.create(model, TextureMapping.layered(new Material(id("item/forged/" + kind.id + "_handle")),
-                        new Material(id("item/forged/" + kind.id + "_head"))), itemModels.modelOutput);
-                itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, ItemModelUtils.constantTint(0xFFFFFF), metalTint));
+                itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(id("item/forged3d/" + kind.id), ItemModelUtils.constantTint(0xFFFFFF), metalTint));
             }
         }
     }
@@ -160,7 +159,8 @@ public class ModModelProvider extends ModelProvider {
                         .select(false, BlockModelGenerators.plainVariant(id("block/casting_mold_ceramic")))
                         .select(true, BlockModelGenerators.plainVariant(id("block/casting_mold_refractory")))));
 
-        itemModels.generateFlatItem(ModItems.TONGS.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.itemModelOutput.accept(ModItems.TONGS.get(), ItemModelUtils.tintedModel(id("item/forged3d/tongs"),
+                ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(COPPER)));
         itemModels.generateFlatItem(ModItems.GUIDE_BOOK.get(), ModelTemplates.FLAT_ITEM);
 
         // Pieces: one picture per shape (item/piece/<shape>.png). Hot pieces glow orange;
@@ -173,16 +173,28 @@ public class ModModelProvider extends ModelProvider {
             ModelTemplates.FLAT_ITEM.create(model, TextureMapping.layer0(new Material(model)), itemModels.modelOutput);
             pieceModels.put(shape.id(), model);
         }
-        pieceItem(itemModels, ModItems.HOT_PIECE.get(), ItemModelUtils.constantTint(0xFF8A3A), generic, pieceModels);
-        pieceItem(itemModels, ModItems.CAST_PIECE.get(), new CustomModelDataSource(0, 0xA0A0A0), generic, pieceModels);
+        pieceItem(itemModels, ModItems.HOT_PIECE.get(), ItemModelUtils.constantTint(0xFF8A3A), generic, pieceModels, true);
+        pieceItem(itemModels, ModItems.CAST_PIECE.get(), new CustomModelDataSource(0, 0xA0A0A0), generic, pieceModels, false);
     }
 
-    private static void pieceItem(ItemModelGenerators itemModels, Item item, ItemTintSource tint, Identifier generic, Map<String, Identifier> models) {
+    /** A piece drawn by its shape. Hot pieces held in a hand show the tongs gripping a glowing piece. */
+    private static void pieceItem(ItemModelGenerators itemModels, Item item, ItemTintSource tint, Identifier generic, Map<String, Identifier> models,
+                                  boolean inTongs) {
         List<SelectItemModel.SwitchCase<ResourceKey<MoldShape>>> cases = new ArrayList<>();
         models.forEach((shape, model) -> cases.add(ItemModelUtils.when(ModRegistries.shapeKey(shape), ItemModelUtils.tintedModel(model, tint))));
-        itemModels.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModDataComponents.MOLD_SHAPE.get()),
-                ItemModelUtils.tintedModel(generic, tint), cases));
+        ItemModel.Unbaked byShape = ItemModelUtils.select(new ComponentContents<>(ModDataComponents.MOLD_SHAPE.get()),
+                ItemModelUtils.tintedModel(generic, tint), cases);
+        if (inTongs) {
+            ItemModel.Unbaked tongs = ItemModelUtils.tintedModel(id("item/forged3d/tongs_holding"),
+                    ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(COPPER));
+            byShape = ItemModelUtils.select(new DisplayContext(), byShape, ItemModelUtils.when(List.of(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND,
+                    ItemDisplayContext.FIRST_PERSON_LEFT_HAND, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, ItemDisplayContext.THIRD_PERSON_LEFT_HAND), tongs));
+        }
+        itemModels.itemModelOutput.accept(item, byShape);
     }
+
+    /** The copper of the basic hammer and tongs. */
+    private static final int COPPER = 0xE77C56;
 
     // ---- furnace (phase 4) ----
 

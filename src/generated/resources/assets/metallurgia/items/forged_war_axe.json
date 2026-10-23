@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/forged/war_axe",
+    "model": "metallurgia:item/forged3d/war_axe",
     "tints": [
       {
         "type": "minecraft:constant",

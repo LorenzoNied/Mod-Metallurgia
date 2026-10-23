@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/forged/pike",
+    "model": "metallurgia:item/forged3d/pike",
     "tints": [
       {
         "type": "minecraft:constant",
