@@ -71,15 +71,74 @@ public class ModRecipeProvider extends RecipeProvider {
             }
         }
 
+        // Alloys (phase 7): only packing recipes; alloy metal comes from the furnace.
+        for (Metal metal : Metal.alloys()) {
+            String m = metal.id();
+            nineBlockStorageRecipes(RecipeCategory.MISC, ModItems.NUGGETS.get(metal).get(), RecipeCategory.MISC, ModItems.INGOTS.get(metal).get(),
+                    id(m + "_ingot_from_nuggets"), null, id(m + "_nugget"), null);
+            nineBlockStorageRecipes(RecipeCategory.MISC, ModItems.INGOTS.get(metal).get(), RecipeCategory.BUILDING_BLOCKS, ModBlocks.STORAGE_BLOCKS.get(metal).get(),
+                    id(m + "_block"), null, id(m + "_ingot_from_block"), null);
+        }
+
         moldRecipes();
         furnaceRecipes();
         meltingRecipes();
         castingRecipes();
+        wallRecipes();
+    }
+
+    // ---- furnace levels 2 to 5 (phase 8) ----
+
+    private void wallRecipes() {
+        // Level 3: refractory clay fired into refractory bricks, 4 = 1 block.
+        cook(SmeltingRecipe::new, ModItems.REFRACTORY_CLAY_BALL.get(), ModItems.REFRACTORY_BRICK.get(), 200, "_from_smelting_");
+        twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModItems.REFRACTORY_BRICKS.get(), ModItems.REFRACTORY_BRICK.get());
+        // Level 4: polished basalt held together with blaze powder.
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.NETHER_BASALT_BRICKS.get(), 4)
+                .define('B', Items.POLISHED_BASALT)
+                .define('P', Items.BLAZE_POWDER)
+                .pattern(" B ")
+                .pattern("BPB")
+                .pattern(" B ")
+                .unlockedBy("has_blaze_powder", has(Items.BLAZE_POWDER))
+                .save(output);
+        // Level 5: a refractory brick with an astralium nugget, 4 = 1 block.
+        shapeless(RecipeCategory.MISC, ModItems.ASTRAL_BRICK.get())
+                .requires(ModItems.REFRACTORY_BRICK.get())
+                .requires(ModItems.NUGGETS.get(Metal.ASTRALIUM).get())
+                .unlockedBy("has_astralium_nugget", has(ModItems.NUGGETS.get(Metal.ASTRALIUM).get()))
+                .save(output);
+        twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModItems.ASTRAL_BRICKS.get(), ModItems.ASTRAL_BRICK.get());
     }
 
     // ---- casting (phase 5) and the manual ----
 
     private void castingRecipes() {
+        // Bellows: planks and leather. Mechanical bellows: bellows + piston + iron ingot.
+        shaped(RecipeCategory.DECORATIONS, ModItems.BELLOWS.get())
+                .define('P', ItemTags.PLANKS)
+                .define('L', Items.LEATHER)
+                .pattern("PPP")
+                .pattern("LLL")
+                .pattern("PPP")
+                .unlockedBy("has_leather", has(Items.LEATHER))
+                .save(output);
+        shapeless(RecipeCategory.REDSTONE, ModItems.MECHANICAL_BELLOWS.get())
+                .requires(ModItems.BELLOWS.get())
+                .requires(Items.PISTON)
+                .requires(Items.IRON_INGOT)
+                .unlockedBy("has_bellows", has(ModItems.BELLOWS.get()))
+                .save(output);
+        // Coal dust: crushed coal or charcoal (2 each).
+        shapeless(RecipeCategory.MISC, ModItems.COAL_DUST.get(), 2)
+                .requires(Items.COAL)
+                .unlockedBy("has_coal", has(Items.COAL))
+                .save(output, id("coal_dust_from_coal"));
+        shapeless(RecipeCategory.MISC, ModItems.COAL_DUST.get(), 2)
+                .requires(Items.CHARCOAL)
+                .unlockedBy("has_charcoal", has(Items.CHARCOAL))
+                .save(output, id("coal_dust_from_charcoal"));
+
         // Faucet: an L-shaped copper pipe.
         shaped(RecipeCategory.DECORATIONS, ModItems.FAUCET.get())
                 .define('C', Items.COPPER_INGOT)
@@ -155,6 +214,13 @@ public class ModRecipeProvider extends RecipeProvider {
             melting("raw_" + m + "_block", ModBlocks.RAW_BLOCKS.get(metal).get(), metal, 1080);
             ModBlocks.ORES.get(metal).values().forEach(ore -> melting(getItemName(ore.get()), ore.get(), metal, 120));
         }
+        for (Metal metal : Metal.alloys()) {
+            melting(metal.id() + "_ingot", ModItems.INGOTS.get(metal).get(), metal, 90);
+            melting(metal.id() + "_nugget", ModItems.NUGGETS.get(metal).get(), metal, 10);
+            melting(metal.id() + "_block", ModBlocks.STORAGE_BLOCKS.get(metal).get(), metal, 810);
+        }
+        // Carbon for steel and tungsten carbide: 1 coal dust = 10 mB.
+        melting("coal_dust", ModItems.COAL_DUST.get(), Metal.CARBON, 10);
         vanillaMelting(Metal.IRON, Items.IRON_INGOT, Items.IRON_NUGGET, Items.IRON_BLOCK, Items.RAW_IRON, Items.RAW_IRON_BLOCK,
                 Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE);
         vanillaMelting(Metal.GOLD, Items.GOLD_INGOT, Items.GOLD_NUGGET, Items.GOLD_BLOCK, Items.RAW_GOLD, Items.RAW_GOLD_BLOCK,

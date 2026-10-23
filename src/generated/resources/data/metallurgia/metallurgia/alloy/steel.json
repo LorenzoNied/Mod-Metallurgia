@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 99,
+      "metal": "iron",
+      "min_percent": 97
+    },
+    {
+      "max_percent": 3,
+      "metal": "carbon",
+      "min_percent": 1
+    }
+  ],
+  "result": "steel"
+}

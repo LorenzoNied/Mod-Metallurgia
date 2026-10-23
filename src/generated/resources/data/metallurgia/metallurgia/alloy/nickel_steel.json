@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 95,
+      "metal": "steel",
+      "min_percent": 85
+    },
+    {
+      "max_percent": 15,
+      "metal": "nickel",
+      "min_percent": 5
+    }
+  ],
+  "result": "nickel_steel"
+}

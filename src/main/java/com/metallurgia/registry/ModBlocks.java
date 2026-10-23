@@ -6,6 +6,7 @@ import java.util.Map;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.casting.FaucetBlock;
+import com.metallurgia.furnace.BellowsBlock;
 import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.furnace.FurnaceControllerBlock;
 import com.metallurgia.metal.Metal;
@@ -56,6 +57,12 @@ public final class ModBlocks {
                     .mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
                     .requiresCorrectToolForDrops().strength(5.0F, 6.0F)));
         }
+        // Alloys have no ore: only the metal block (phase 7).
+        for (Metal metal : Metal.alloys()) {
+            STORAGE_BLOCKS.put(metal, BLOCKS.registerSimpleBlock(metal.id() + "_block", () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                    .requiresCorrectToolForDrops().strength(5.0F, 6.0F)));
+        }
     }
 
     // Wooden table, like a crafting table (axe, burns).
@@ -85,6 +92,30 @@ public final class ModBlocks {
                     .strength(0.5F).sound(SoundType.DECORATED_POT).noOcclusion().noLootTable());
     public static final DeferredBlock<FaucetBlock> FAUCET = BLOCKS.registerBlock("faucet", FaucetBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.COPPER).noOcclusion());
+
+    // ---- furnace levels 2 to 5 (phase 8) ----
+
+    // Vanilla bricks are level 2; this is what they crack into.
+    public static final DeferredBlock<Block> CRACKED_BRICKS = wall("cracked_bricks", MapColor.COLOR_RED, 1.5F);
+    public static final DeferredBlock<Block> REFRACTORY_BRICKS = wall("refractory_bricks", MapColor.SAND, 3.0F);
+    public static final DeferredBlock<Block> CRACKED_REFRACTORY_BRICKS = wall("cracked_refractory_bricks", MapColor.SAND, 2.0F);
+    public static final DeferredBlock<Block> NETHER_BASALT_BRICKS = wall("nether_basalt_bricks", MapColor.COLOR_BLACK, 4.0F);
+    public static final DeferredBlock<Block> CRACKED_NETHER_BASALT_BRICKS = wall("cracked_nether_basalt_bricks", MapColor.COLOR_BLACK, 3.0F);
+    public static final DeferredBlock<Block> ASTRAL_BRICKS = wall("astral_bricks", MapColor.COLOR_LIGHT_BLUE, 6.0F);
+    public static final DeferredBlock<Block> CRACKED_ASTRAL_BRICKS = wall("cracked_astral_bricks", MapColor.COLOR_LIGHT_BLUE, 4.0F);
+
+    /** A furnace wall material: stone-like, needs a pickaxe. Its furnace level is in the furnace_wall data map. */
+    private static DeferredBlock<Block> wall(String name, MapColor color, float hardness) {
+        return BLOCKS.registerSimpleBlock(name, () -> BlockBehaviour.Properties.of().mapColor(color)
+                .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(hardness, 6.0F));
+    }
+
+    // ---- bellows (phase 6) ----
+
+    public static final DeferredBlock<BellowsBlock> BELLOWS = BLOCKS.registerBlock("bellows", p -> new BellowsBlock(p, false),
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).ignitedByLava());
+    public static final DeferredBlock<BellowsBlock> MECHANICAL_BELLOWS = BLOCKS.registerBlock("mechanical_bellows", p -> new BellowsBlock(p, true),
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.METAL));
 
     private ModBlocks() {}
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "minecraft:polished_basalt",
+    "P": "minecraft:blaze_powder"
+  },
+  "pattern": [
+    " B ",
+    "BPB",
+    " B "
+  ],
+  "result": {
+    "count": 4,
+    "id": "metallurgia:nether_basalt_bricks"
+  }
+}

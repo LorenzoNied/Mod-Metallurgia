@@ -14,6 +14,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 
@@ -27,12 +28,25 @@ public class ModDataMapProvider extends DataMapProvider {
         super(output, lookupProvider);
     }
 
+    /** An intact wall that cracks into its cracked version (which breaks on the next crack). */
+    private void wall(Holder<Block> intact, Holder<Block> cracked, int level, int maxTemperature) {
+        builder(ModDataMaps.FURNACE_WALL)
+                .add(intact, new FurnaceWall(level, maxTemperature, Optional.of(cracked)), false)
+                .add(cracked, new FurnaceWall(level, maxTemperature, Optional.empty()), false);
+    }
+
     @Override
     protected void gather(HolderLookup.Provider provider) {
         // Level 1 walls: 1200 °C. Intact bricks crack into cracked bricks; cracked bricks break.
         builder(ModDataMaps.FURNACE_WALL)
                 .add(ModBlocks.FURNACE_BRICKS, new FurnaceWall(1, 1200, Optional.<Holder<Block>>of(ModBlocks.CRACKED_FURNACE_BRICKS)), false)
                 .add(ModBlocks.CRACKED_FURNACE_BRICKS, new FurnaceWall(1, 1200, Optional.empty()), false);
+
+        // Levels 2 to 5 (phase 8): vanilla bricks, refractory, Nether basalt and astral bricks.
+        wall(Blocks.BRICKS.builtInRegistryHolder(), ModBlocks.CRACKED_BRICKS, 2, 1600);
+        wall(ModBlocks.REFRACTORY_BRICKS, ModBlocks.CRACKED_REFRACTORY_BRICKS, 3, 2200);
+        wall(ModBlocks.NETHER_BASALT_BRICKS, ModBlocks.CRACKED_NETHER_BASALT_BRICKS, 4, 3500);
+        wall(ModBlocks.ASTRAL_BRICKS, ModBlocks.CRACKED_ASTRAL_BRICKS, 5, 4000);
 
         // Fuels: temperature reached (°C) and burn time (ticks; same as the vanilla furnace where it exists).
         builder(ModDataMaps.FURNACE_FUEL)

@@ -1,0 +1,35 @@
+package com.metallurgia.datagen;
+
+import java.util.List;
+
+import com.metallurgia.Metallurgia;
+import com.metallurgia.furnace.Alloy;
+import com.metallurgia.furnace.Alloy.Ingredient;
+import com.metallurgia.metal.Metal;
+import com.metallurgia.registry.ModRegistries;
+
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+
+/** The default alloys (data/metallurgia/metallurgia/alloy/*.json), as in the table in CLAUDE.md. */
+public final class ModAlloys {
+    public static final List<Alloy> ALLOYS = List.of(
+            new Alloy(Metal.BRONZE, List.of(new Ingredient(Metal.COPPER, 85, 92), new Ingredient(Metal.TIN, 8, 15))),
+            new Alloy(Metal.BRASS, List.of(new Ingredient(Metal.COPPER, 60, 70), new Ingredient(Metal.ZINC, 30, 40))),
+            new Alloy(Metal.ELECTRUM, List.of(new Ingredient(Metal.GOLD, 40, 60), new Ingredient(Metal.SILVER, 40, 60))),
+            new Alloy(Metal.STEEL, List.of(new Ingredient(Metal.IRON, 97, 99), new Ingredient(Metal.CARBON, 1, 3))),
+            new Alloy(Metal.NICKEL_STEEL, List.of(new Ingredient(Metal.STEEL, 85, 95), new Ingredient(Metal.NICKEL, 5, 15))),
+            new Alloy(Metal.TUNGSTEN_CARBIDE, List.of(new Ingredient(Metal.TUNGSTEN, 90, 96), new Ingredient(Metal.CARBON, 4, 10))),
+            new Alloy(Metal.AURORITE, List.of(new Ingredient(Metal.ASTRALIUM, 70, 80), new Ingredient(Metal.PLATINUM, 20, 30)))
+    );
+
+    public static void bootstrap(BootstrapContext<Alloy> context) {
+        for (Alloy alloy : ALLOYS) {
+            context.register(ResourceKey.create(ModRegistries.ALLOY,
+                    Identifier.fromNamespaceAndPath(Metallurgia.MODID, alloy.result().id())), alloy);
+        }
+    }
+
+    private ModAlloys() {}
+}

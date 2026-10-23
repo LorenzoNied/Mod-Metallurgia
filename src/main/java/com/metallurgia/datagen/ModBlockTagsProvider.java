@@ -38,8 +38,17 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 pickaxe.add(block.key());
             }
         }
+        // Alloy blocks: any pickaxe from stone up.
+        for (Metal metal : Metal.alloys()) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.STORAGE_BLOCKS.get(metal).key());
+            tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STORAGE_BLOCKS.get(metal).key());
+        }
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SHAPING_TABLE.key());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FURNACE_BRICKS.key(), ModBlocks.CRACKED_FURNACE_BRICKS.key(),
-                ModBlocks.FURNACE_CONTROLLER.key(), ModBlocks.FIREBOX.key(), ModBlocks.FAUCET.key());
+                ModBlocks.FURNACE_CONTROLLER.key(), ModBlocks.FIREBOX.key(), ModBlocks.FAUCET.key(), ModBlocks.MECHANICAL_BELLOWS.key(),
+                ModBlocks.CRACKED_BRICKS.key(), ModBlocks.REFRACTORY_BRICKS.key(), ModBlocks.CRACKED_REFRACTORY_BRICKS.key(),
+                ModBlocks.NETHER_BASALT_BRICKS.key(), ModBlocks.CRACKED_NETHER_BASALT_BRICKS.key(),
+                ModBlocks.ASTRAL_BRICKS.key(), ModBlocks.CRACKED_ASTRAL_BRICKS.key());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key());
     }
 }

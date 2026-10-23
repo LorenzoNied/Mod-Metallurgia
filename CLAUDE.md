@@ -241,9 +241,9 @@ Cada fase termina com o jogo compilando, abrindo e com algo testável.
 | 3 | Moldes: mesa de modelagem, moldes crus e queima | Fazer e queimar molde de lingote | ✅ |
 | 4 | Forno nível 1 (3x3): estrutura, validação, controlador com tela, boca de fogo, combustível, temperatura, derretimento | Derreter cobre | ✅ |
 | 5 | Torneira e fundição: despejo, peça quente, tenaz | Lingote de cobre do zero | ✅ |
-| 6 | Fole: manual e depois mecânico | Temperatura passa do limite do combustível | |
-| 7 | Ligas: receitas com proporções, pó de carvão | Bronze certo e proporção errada que não forma | |
-| 8 | Níveis 2 a 5 e forno 5x5: novos tijolos, capacidade | Titânio só derrete com paredes nível 3 | |
+| 6 | Fole: manual e depois mecânico | Temperatura passa do limite do combustível | ✅ |
+| 7 | Ligas: receitas com proporções, pó de carvão | Bronze certo e proporção errada que não forma | ✅ |
+| 8 | Níveis 2 a 5 e forno 5x5: novos tijolos, capacidade | Titânio só derrete com paredes nível 3 | ✅ |
 | 9 | Bigorna e qualidade: minigame, pureza, reaquecimento, Data Components | Peça Rústica e peça Excelente | |
 | 10 | Têmpera e montagem: caldeirão, bancada, ferramentas forjadas | Comparar picareta forjada com vanilla | |
 | 11 | Armas novas: 13 armas, duas mãos, efeitos dos metais | Cada arma em combate | |
@@ -260,7 +260,7 @@ Trazer comigo antes da fase indicada.
 - [x] Molde de cerâmica quebra depois de quantos usos? Molde refratário entra? (fase 3) — 10 usos; refratário entra (20 usos)
 - [x] Chaminé no topo do forno? Forno racha se passar do limite? (fase 4) — sem chaminé; racha sim
 - [x] Pegar peça quente sem tenaz causa dano? (fase 5) — sim: pega fogo 2 s e a peça cai
-- [ ] Proporção fora da faixa: não forma liga, ou forma "liga impura"? (fase 7)
+- [x] Proporção fora da faixa: não forma liga, ou forma "liga impura"? (fase 7) — não forma liga
 - [ ] Valores de pureza, qualidade e reaquecimentos (fase 9)
 - [ ] Peças de metais diferentes na mesma arma dão bônus? (fase 10)
 - [ ] Diamante e netherite: vanilla ou integração? (fase 10)

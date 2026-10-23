@@ -44,6 +44,48 @@ public final class FurnaceConfig {
             .comment("Ticks a hot piece takes to cool down by itself (in the mold or in an inventory).")
             .defineInRange("coolTicks", 1200, 1, 1000000);
 
+    // ---- bellows (phase 6) ----
+
+    public static final ModConfigSpec.DoubleValue BELLOWS_STEP = BUILDER
+            .comment("Bonus added by each click on manual bellows (0.03 = +3% over the fuel temperature).")
+            .defineInRange("bellowsStep", 0.03, 0.0, 10.0);
+    public static final ModConfigSpec.DoubleValue BELLOWS_MAX = BUILDER
+            .comment("Maximum bellows bonus (0.3 = +30%). Powered mechanical bellows keep this value.")
+            .defineInRange("bellowsMax", 0.30, 0.0, 10.0);
+    public static final ModConfigSpec.DoubleValue BELLOWS_DECAY = BUILDER
+            .comment("How much of the bonus is lost per second without pumping (0.02 = 2%).")
+            .defineInRange("bellowsDecayPerSecond", 0.02, 0.0, 10.0);
+
+    // ---- forging (phase 9) ----
+
+    public static final ModConfigSpec.DoubleValue WORK_TEMPERATURE = BUILDER
+            .comment("A piece can be hammered or reheated above this fraction of its melting point (0.6 = 60%).")
+            .defineInRange("workTemperature", 0.6, 0.0, 1.0);
+    public static final ModConfigSpec.IntValue REHEAT_TICKS = BUILDER
+            .comment("Ticks a piece needs in the furnace reheat slot to become hot again.")
+            .defineInRange("reheatTicks", 100, 1, 100000);
+    public static final ModConfigSpec.IntValue MAX_REHEATS = BUILDER
+            .comment("How many times a piece can be reheated.")
+            .defineInRange("maxReheats", 3, 0, 100);
+    public static final ModConfigSpec.IntValue START_PURITY = BUILDER
+            .comment("Purity (%) of a freshly cast piece.")
+            .defineInRange("startPurity", 10, 0, 100);
+    public static final ModConfigSpec.IntValue PURITY_PERFECT = BUILDER
+            .comment("Purity gained by a perfect hammer strike.")
+            .defineInRange("purityPerfect", 8, -100, 100);
+    public static final ModConfigSpec.IntValue PURITY_GOOD = BUILDER
+            .comment("Purity gained by a good hammer strike.")
+            .defineInRange("purityGood", 3, -100, 100);
+    public static final ModConfigSpec.IntValue PURITY_MISS = BUILDER
+            .comment("Purity change of a missed strike (negative = lost).")
+            .defineInRange("purityMiss", -5, -100, 100);
+    public static final ModConfigSpec.IntValue STRIKE_COOLING_TICKS = BUILDER
+            .comment("Each strike cools the piece as much as this many ticks of waiting.")
+            .defineInRange("strikeCoolingTicks", 40, 0, 100000);
+    public static final ModConfigSpec.DoubleValue QUENCH_DURABILITY_BONUS = BUILDER
+            .comment("Extra durability for pieces quenched in water while hot (0.1 = +10%).")
+            .defineInRange("quenchDurabilityBonus", 0.10, 0.0, 10.0);
+
     // ---- general ----
 
     public static final ModConfigSpec.BooleanValue GIVE_GUIDE_ON_FIRST_JOIN = BUILDER

@@ -42,6 +42,12 @@ public final class ModItems {
             ITEMS.registerSimpleBlockItem(ModBlocks.RAW_BLOCKS.get(metal));
             ITEMS.registerSimpleBlockItem(ModBlocks.STORAGE_BLOCKS.get(metal));
         }
+        // Alloys (phase 7): nugget, ingot and metal block, no ore.
+        for (Metal metal : Metal.alloys()) {
+            NUGGETS.put(metal, ITEMS.registerSimpleItem(metal.id() + "_nugget"));
+            INGOTS.put(metal, ITEMS.registerSimpleItem(metal.id() + "_ingot"));
+            ITEMS.registerSimpleBlockItem(ModBlocks.STORAGE_BLOCKS.get(metal));
+        }
     }
 
     // ---- molds (phase 3) ----
@@ -80,6 +86,24 @@ public final class ModItems {
     // One hot piece per stack: each has its own heat.
     public static final DeferredItem<HotPieceItem> HOT_PIECE = ITEMS.registerItem("hot_piece", HotPieceItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<CastPieceItem> CAST_PIECE = ITEMS.registerItem("cast_piece", CastPieceItem::new, p -> p.stacksTo(16));
+
+    // ---- furnace levels 2 to 5 (phase 8) ----
+
+    public static final DeferredItem<Item> REFRACTORY_BRICK = ITEMS.registerSimpleItem("refractory_brick");
+    public static final DeferredItem<Item> ASTRAL_BRICK = ITEMS.registerSimpleItem("astral_brick");
+    public static final DeferredItem<BlockItem> CRACKED_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_BRICKS);
+    public static final DeferredItem<BlockItem> REFRACTORY_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.REFRACTORY_BRICKS);
+    public static final DeferredItem<BlockItem> CRACKED_REFRACTORY_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_REFRACTORY_BRICKS);
+    public static final DeferredItem<BlockItem> NETHER_BASALT_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.NETHER_BASALT_BRICKS);
+    public static final DeferredItem<BlockItem> CRACKED_NETHER_BASALT_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_NETHER_BASALT_BRICKS);
+    public static final DeferredItem<BlockItem> ASTRAL_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.ASTRAL_BRICKS);
+    public static final DeferredItem<BlockItem> CRACKED_ASTRAL_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_ASTRAL_BRICKS);
+
+    // ---- bellows (phase 6) and alloys (phase 7) ----
+
+    public static final DeferredItem<BlockItem> BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS);
+    public static final DeferredItem<BlockItem> MECHANICAL_BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_BELLOWS);
+    public static final DeferredItem<Item> COAL_DUST = ITEMS.registerSimpleItem("coal_dust");
 
     // ---- guide ----
 

@@ -29,6 +29,14 @@ public class GenerateTextures {
             {"umbralium", 0x4B2A6B, "D"},
             {"tungsten", 0x6F6B66, "D"},
             {"astralium", 0x7FE7FF, "E"},
+            // alloys: no ore (empty rock list), no raw ore
+            {"bronze", 0xCD7F32, ""},
+            {"brass", 0xE1C16E, ""},
+            {"electrum", 0xE6D98A, ""},
+            {"steel", 0x8C929A, ""},
+            {"nickel_steel", 0xA7ADA8, ""},
+            {"tungsten_carbide", 0x3E4047, ""},
+            {"aurorite", 0xB58CFF, ""},
     };
 
     // Pixel templates. o = outline, h = highlight, m = metal color, s = shadow, . = transparent
@@ -129,16 +137,18 @@ public class GenerateTextures {
                 save(ore(rock, color, random), new File(blockDir, prefix + id + "_ore.png"));
             }
             save(storageBlock(color, random), new File(blockDir, id + "_block.png"));
-            save(rawBlock(color, random), new File(blockDir, "raw_" + id + "_block.png"));
+            boolean hasOre = !rocks.isEmpty();
+            if (hasOre) save(rawBlock(color, random), new File(blockDir, "raw_" + id + "_block.png"));
             save(sprite(INGOT, color), new File(itemDir, id + "_ingot.png"));
             save(sprite(NUGGET, color), new File(itemDir, id + "_nugget.png"));
-            save(sprite(RAW, rawColor(color)), new File(itemDir, "raw_" + id + ".png"));
+            if (hasOre) save(sprite(RAW, rawColor(color)), new File(itemDir, "raw_" + id + ".png"));
             System.out.println("Generated textures for " + id);
         }
 
         generateMolds(blockDir, itemDir);
         generateFurnace(blockDir, itemDir);
         generateCasting(blockDir, itemDir);
+        generateLaterPhases(blockDir, itemDir);
         generateMoltenMetal(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         System.out.println("Generated molten metal textures");
@@ -411,13 +421,17 @@ public class GenerateTextures {
 
     /** Brick wall: rows 4 pixels tall, bricks 8 wide, joints shifted every other row. */
     static BufferedImage bricks(Random random, boolean cracked) {
+        return bricks(random, cracked, BRICK, MORTAR);
+    }
+
+    static BufferedImage bricks(Random random, boolean cracked, int brickColor, int mortarColor) {
         BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
         for (int y = 0; y < 16; y++) {
             int row = y / 4;
             for (int x = 0; x < 16; x++) {
                 boolean mortar = y % 4 == 3 || (x + (row % 2) * 4) % 8 == 7;
-                int color = mortar ? shade(MORTAR, (random.nextFloat() - 0.5F) * 0.1F)
-                        : shade(BRICK, (random.nextFloat() - 0.5F) * 0.18F + (y % 4 == 0 ? 0.08F : 0));
+                int color = mortar ? shade(mortarColor, (random.nextFloat() - 0.5F) * 0.1F)
+                        : shade(brickColor, (random.nextFloat() - 0.5F) * 0.18F + (y % 4 == 0 ? 0.08F : 0));
                 img.setRGB(x, y, opaque(color));
             }
         }
@@ -541,6 +555,56 @@ public class GenerateTextures {
         return img;
     }
 
+    // ---- phases 6 to 8: bellows, coal dust, wall bricks ----
+
+    static void generateLaterPhases(File blockDir, File itemDir) throws IOException {
+        Random random = new Random(21);
+        // Walls: {name, brick color, mortar color}
+        Object[][] walls = {
+                {"cracked_bricks", 0x96503E, 0x9C8C80},
+                {"refractory_bricks", 0xD8CBB0, 0x9E9484},
+                {"cracked_refractory_bricks", 0xD8CBB0, 0x9E9484},
+                {"nether_basalt_bricks", 0x4A4650, 0x2A262E},
+                {"cracked_nether_basalt_bricks", 0x4A4650, 0x2A262E},
+                {"astral_bricks", 0x8FC8E0, 0xE8F4FA},
+                {"cracked_astral_bricks", 0x8FC8E0, 0xE8F4FA},
+        };
+        for (Object[] w : walls) {
+            String name = (String) w[0];
+            save(bricks(random, name.startsWith("cracked"), (int) w[1], (int) w[2]), new File(blockDir, name + ".png"));
+        }
+        save(sprite(INGOT, 0xD8CBB0), new File(itemDir, "refractory_brick.png"));
+        save(sprite(INGOT, 0x8FC8E0), new File(itemDir, "astral_brick.png"));
+        save(sprite(DUST, 0x333338), new File(itemDir, "coal_dust.png"));
+
+        // Bellows: wooden boards with a leather bag; the mechanical one is iron with rivets.
+        for (boolean mechanical : new boolean[]{false, true}) {
+            String prefix = mechanical ? "mechanical_bellows" : "bellows";
+            int wood = mechanical ? 0x8A8A90 : 0x8B6A3E;
+            int leather = mechanical ? 0x5A3A26 : 0x7A4A2A;
+            BufferedImage side = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            BufferedImage front = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            BufferedImage top = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            for (int y = 0; y < 16; y++) {
+                for (int x = 0; x < 16; x++) {
+                    boolean board = y < 3 || y > 12;
+                    boolean fold = !board && (y - 3) % 3 == 0;
+                    int c = board ? shade(wood, (random.nextFloat() - 0.5F) * 0.15F)
+                            : shade(leather, fold ? -0.3F : (random.nextFloat() - 0.5F) * 0.12F);
+                    side.setRGB(x, y, opaque(c));
+                    // Front: the nozzle in the middle.
+                    boolean nozzle = x >= 6 && x <= 9 && y >= 5 && y <= 10;
+                    front.setRGB(x, y, opaque(nozzle ? (x == 6 || x == 9 || y == 5 || y == 10 ? 0x2A2A2A : 0x111111) : c));
+                    boolean rivet = mechanical && (x == 2 || x == 13) && (y == 2 || y == 13);
+                    top.setRGB(x, y, opaque(rivet ? 0xD0D0D0 : shade(wood, (random.nextFloat() - 0.5F) * 0.15F + (x % 4 == 3 ? -0.2F : 0))));
+                }
+            }
+            save(side, new File(blockDir, prefix + "_side.png"));
+            save(front, new File(blockDir, prefix + "_front.png"));
+            save(top, new File(blockDir, prefix + "_top.png"));
+        }
+        System.out.println("Generated phase 6-8 textures");
+    }
     // ---- molten metal (grayscale, tinted in game) ----
 
     /**

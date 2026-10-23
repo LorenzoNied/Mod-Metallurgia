@@ -15,27 +15,27 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Checks whether the blocks around a controller form a valid 3x3 furnace:
+ * Checks whether the blocks around a controller form a valid furnace, 3x3 or 5x5:
  * <pre>
- *  body (1 to 3 layers): ring of 8 wall blocks, empty center   T T T
- *                        (the controller is one of them)       T . T
- *                                                              T T T
- *  base (bottom layer):  3x3 of wall blocks, with exactly one  T T T
- *                        firebox in the middle of one side     T T T
- *                                                              T F T
+ *  body (3x3: 1-3 layers, 5x5: 1-4 layers):     T T T        T T T T T
+ *    a ring of wall blocks, hollow inside,      T . T        T . . . T
+ *    the controller is one of the ring blocks   T T T        T . . . T   ...
+ *  base (bottom layer): full square of walls with exactly one firebox
+ *    on a side (not in a corner)
  * </pre>
- * The controller faces outwards, so the empty center is right behind it.
- * A wall block is any block with "metallurgia:furnace_wall" data; the furnace
- * level and temperature limit come from the weakest wall. Faucets attached to the body
- * walls are found too, so the controller knows where to pour.
+ * The controller sits in the middle of a side and faces outwards. Behind it, a 3x3 furnace
+ * has the opposite wall two blocks in; a 5x5 furnace is still hollow there, which is how the
+ * size is told apart.
+ *
+ * A wall block is any block with "metallurgia:furnace_wall" data; the furnace level and
+ * temperature limit come from the weakest wall. Faucets (on body walls) and bellows (on base
+ * walls) attached to the outside are found too.
  */
 public final class FurnaceStructure {
-    public static final int MAX_BODY_LAYERS = 3;
-
     /** What a check found. Either {@link #valid()} or it has an error message and position. */
-    public record Result(@Nullable Component error, @Nullable BlockPos errorPos, boolean wallMissing,
+    public record Result(@Nullable Component error, @Nullable BlockPos errorPos, boolean wallMissing, int size,
                          List<BlockPos> interior, List<BlockPos> walls, @Nullable BlockPos firebox,
-                         List<BlockPos> faucets, int level, int maxTemperature) {
+                         List<BlockPos> faucets, List<BlockPos> bellows, int level, int maxTemperature) {
         public boolean valid() {
             return error == null;
         }
@@ -44,30 +44,40 @@ public final class FurnaceStructure {
             return interior.size() * 1000;
         }
 
+        /** 3 item slots per hollow block, at most {@link FurnaceControllerBlockEntity#MAX_SLOTS}. */
         public int itemSlots() {
-            return interior.size() * 3;
+            return Math.min(FurnaceControllerBlockEntity.MAX_SLOTS, interior.size() * 3);
         }
 
         static Result error(String key, @Nullable BlockPos pos, boolean wallMissing) {
             Component message = pos == null
                     ? Component.translatable("metallurgia.furnace.error." + key)
                     : Component.translatable("metallurgia.furnace.error." + key, pos.getX(), pos.getY(), pos.getZ());
-            return new Result(message, pos, wallMissing, List.of(), List.of(), null, List.of(), 0, 0);
+            return new Result(message, pos, wallMissing, 0, List.of(), List.of(), null, List.of(), List.of(), 0, 0);
         }
     }
 
     /** Returned when part of the structure is in an unloaded chunk: keep the previous state. */
-    public static final Result UNLOADED = new Result(Component.empty(), null, false, List.of(), List.of(), null, List.of(), 0, 0);
+    public static final Result UNLOADED = new Result(Component.empty(), null, false, 0, List.of(), List.of(), null, List.of(), List.of(), 0, 0);
+
+    public static int maxBodyLayers(int size) {
+        return size == 5 ? 4 : 3;
+    }
 
     public static Result check(Level level, BlockPos controller, Direction facing) {
-        BlockPos center = controller.relative(facing.getOpposite());
+        Direction in = facing.getOpposite();
+        if (!level.isLoaded(controller.relative(in, 2))) return UNLOADED;
+        int size = level.getBlockState(controller.relative(in, 2)).isAir() ? 5 : 3;
+        int half = size / 2;
+        BlockPos center = controller.relative(in, half);
+        int maxLayers = maxBodyLayers(size);
         int[] minLevel = {Integer.MAX_VALUE};
         int[] minTemp = {Integer.MAX_VALUE};
         List<BlockPos> walls = new ArrayList<>();
 
         // 1. Find the base: the first layer below the controller whose center is filled.
         int baseY = Integer.MIN_VALUE;
-        for (int dy = 1; dy <= MAX_BODY_LAYERS; dy++) {
+        for (int dy = 1; dy <= maxLayers; dy++) {
             BlockPos c = center.below(dy);
             if (!level.isLoaded(c)) return UNLOADED;
             if (!level.getBlockState(c).isAir()) {
@@ -79,22 +89,34 @@ public final class FurnaceStructure {
             return Result.error("no_base", center.below(), false);
         }
 
-        // 2. Body layers: from the base up, each with an empty center and a full ring.
+        // 2. Body layers: from the base up, each hollow inside with a complete ring of walls.
         List<BlockPos> interior = new ArrayList<>();
+        List<BlockPos> bodyWalls = new ArrayList<>();
+        int layers = 0;
         for (int y = baseY + 1; ; y++) {
             BlockPos c = new BlockPos(center.getX(), y, center.getZ());
-            if (!level.isLoaded(c)) return UNLOADED;
             boolean mustExist = y <= controller.getY();
-            if (!level.getBlockState(c).isAir()) {
-                if (mustExist) return Result.error("interior", c, false);
+            BlockPos blocked = null;
+            List<BlockPos> layerInterior = square(c, half - 1);
+            for (BlockPos p : layerInterior) {
+                if (!level.isLoaded(p)) return UNLOADED;
+                if (!level.getBlockState(p).isAir()) {
+                    blocked = p;
+                    break;
+                }
+            }
+            if (blocked != null) {
+                if (mustExist) return Result.error("interior", blocked, false);
                 break; // something closes the top: the furnace ends below it
             }
             BlockPos missing = null;
             List<BlockPos> ring = new ArrayList<>();
-            for (BlockPos p : ring(c)) {
+            List<BlockPos> controllers = new ArrayList<>();
+            for (BlockPos p : perimeter(c, half)) {
                 if (!level.isLoaded(p)) return UNLOADED;
                 BlockState state = level.getBlockState(p);
                 if (p.equals(controller) || state.is(ModBlocks.FURNACE_CONTROLLER.get())) {
+                    controllers.add(p);
                     continue; // controllers count as wall but do not limit the level
                 }
                 FurnaceWall wall = state.getData(ModDataMaps.FURNACE_WALL);
@@ -110,26 +132,30 @@ public final class FurnaceStructure {
                 if (mustExist) return Result.error("wall", missing, true);
                 break; // an incomplete layer above the controller is just not part of the furnace
             }
-            interior.add(c);
-            walls.addAll(ring);
-            if (interior.size() > MAX_BODY_LAYERS) {
-                return Result.error("too_tall", c, false);
+            if (++layers > maxLayers) {
+                return Result.error(size == 5 ? "too_tall_5" : "too_tall", c, false);
             }
+            interior.addAll(layerInterior);
+            walls.addAll(ring);
+            bodyWalls.addAll(ring);
+            bodyWalls.addAll(controllers);
         }
 
-        // 3. Base: center + ring are walls, except exactly one firebox in the middle of a side.
+        // 3. Base: the full square is walls, except exactly one firebox on a side (not a corner).
         BlockPos baseCenter = new BlockPos(center.getX(), baseY, center.getZ());
         BlockPos firebox = null;
-        List<BlockPos> basePositions = new ArrayList<>(ring(baseCenter));
-        basePositions.add(baseCenter);
-        for (BlockPos p : basePositions) {
+        List<BlockPos> baseEdge = new ArrayList<>();
+        for (BlockPos p : square(baseCenter, half)) {
             if (!level.isLoaded(p)) return UNLOADED;
+            boolean onEdge = Math.abs(p.getX() - baseCenter.getX()) == half || Math.abs(p.getZ() - baseCenter.getZ()) == half;
             BlockState state = level.getBlockState(p);
             if (state.is(ModBlocks.FIREBOX.get())) {
-                boolean sideMiddle = p.getX() == baseCenter.getX() ^ p.getZ() == baseCenter.getZ();
-                if (!sideMiddle) return Result.error("firebox_position", p, false);
+                int dx = Math.abs(p.getX() - baseCenter.getX()), dz = Math.abs(p.getZ() - baseCenter.getZ());
+                boolean side = (dx == half) != (dz == half); // on an edge, but not on two edges (a corner)
+                if (!side) return Result.error("firebox_position", p, false);
                 if (firebox != null) return Result.error("firebox_many", p, false);
                 firebox = p;
+                baseEdge.add(p);
                 continue;
             }
             FurnaceWall wall = state.getData(ModDataMaps.FURNACE_WALL);
@@ -137,37 +163,67 @@ public final class FurnaceStructure {
             minLevel[0] = Math.min(minLevel[0], wall.level());
             minTemp[0] = Math.min(minTemp[0], wall.maxTemperature());
             walls.add(p);
+            if (onEdge) baseEdge.add(p);
         }
         if (firebox == null) return Result.error("firebox_missing", baseCenter, false);
 
-        // 4. Faucets: attached to the outside of a body wall (or the controller), pointing away from the furnace.
+        // 4. Attachments on the outside: faucets on body walls (pointing away), bellows on base walls.
         List<BlockPos> faucets = new ArrayList<>();
-        for (BlockPos c : interior) {
-            for (BlockPos wall : ring(c)) {
-                for (Direction dir : Direction.Plane.HORIZONTAL) {
-                    BlockPos p = wall.relative(dir);
-                    if (p.distManhattan(c) <= wall.distManhattan(c)) continue; // only outward
-                    if (!level.isLoaded(p)) continue;
-                    BlockState state = level.getBlockState(p);
-                    if (state.is(ModBlocks.FAUCET.get()) && state.getValue(FaucetBlock.FACING) == dir && !faucets.contains(p)) {
-                        faucets.add(p);
-                    }
+        for (BlockPos wall : bodyWalls) {
+            for (Direction dir : outward(wall, new BlockPos(center.getX(), wall.getY(), center.getZ()))) {
+                BlockPos p = wall.relative(dir);
+                if (!level.isLoaded(p)) continue;
+                BlockState state = level.getBlockState(p);
+                if (state.is(ModBlocks.FAUCET.get()) && state.getValue(FaucetBlock.FACING) == dir && !faucets.contains(p)) {
+                    faucets.add(p);
+                }
+            }
+        }
+        List<BlockPos> bellows = new ArrayList<>();
+        for (BlockPos wall : baseEdge) {
+            for (Direction dir : outward(wall, baseCenter)) {
+                BlockPos p = wall.relative(dir);
+                if (!level.isLoaded(p)) continue;
+                if (level.getBlockState(p).getBlock() instanceof BellowsBlock && !bellows.contains(p)) {
+                    bellows.add(p);
                 }
             }
         }
 
-        return new Result(null, null, false, List.copyOf(interior), List.copyOf(walls), firebox, List.copyOf(faucets), minLevel[0], minTemp[0]);
+        return new Result(null, null, false, size, List.copyOf(interior), List.copyOf(walls), firebox,
+                List.copyOf(faucets), List.copyOf(bellows), minLevel[0], minTemp[0]);
     }
 
-    /** The 8 positions around a center on the same layer. */
-    private static List<BlockPos> ring(BlockPos c) {
-        List<BlockPos> ring = new ArrayList<>(8);
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                if (dx != 0 || dz != 0) ring.add(c.offset(dx, 0, dz));
+    /** Horizontal directions that point away from the center (1 for a side block, 2 for a corner). */
+    private static List<Direction> outward(BlockPos wall, BlockPos center) {
+        List<Direction> dirs = new ArrayList<>(2);
+        int dx = wall.getX() - center.getX(), dz = wall.getZ() - center.getZ();
+        int half = Math.max(Math.abs(dx), Math.abs(dz));
+        if (dx == half) dirs.add(Direction.EAST);
+        if (dx == -half) dirs.add(Direction.WEST);
+        if (dz == half) dirs.add(Direction.SOUTH);
+        if (dz == -half) dirs.add(Direction.NORTH);
+        return dirs;
+    }
+
+    /** All positions of a (2r+1)x(2r+1) square on one layer (r = 0 is just the center). */
+    private static List<BlockPos> square(BlockPos c, int r) {
+        List<BlockPos> list = new ArrayList<>();
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                list.add(c.offset(dx, 0, dz));
             }
         }
-        return ring;
+        return list;
+    }
+
+    /** The border of a (2r+1)x(2r+1) square. */
+    private static List<BlockPos> perimeter(BlockPos c, int r) {
+        List<BlockPos> list = new ArrayList<>();
+        for (BlockPos p : square(c, r)) {
+            if (Math.abs(p.getX() - c.getX()) == r || Math.abs(p.getZ() - c.getZ()) == r) list.add(p);
+        }
+        return list;
     }
 
     private FurnaceStructure() {}

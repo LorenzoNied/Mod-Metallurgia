@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 70,
+      "metal": "copper",
+      "min_percent": 60
+    },
+    {
+      "max_percent": 40,
+      "metal": "zinc",
+      "min_percent": 30
+    }
+  ],
+  "result": "brass"
+}

@@ -36,7 +36,9 @@ public final class ModMetalProperties {
             Map.entry(Metal.STEEL, new MetalProperties(1450, 2)),
             Map.entry(Metal.NICKEL_STEEL, new MetalProperties(1450, 2)),
             Map.entry(Metal.TUNGSTEN_CARBIDE, new MetalProperties(2870, 4)),
-            Map.entry(Metal.AURORITE, new MetalProperties(3600, 5))
+            Map.entry(Metal.AURORITE, new MetalProperties(3600, 5)),
+            // additive: "melts" at any temperature as soon as it enters the furnace
+            Map.entry(Metal.CARBON, new MetalProperties(0, 1))
     );
 
     public static void bootstrap(BootstrapContext<MetalProperties> context) {

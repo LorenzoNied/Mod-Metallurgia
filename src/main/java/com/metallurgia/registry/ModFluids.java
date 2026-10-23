@@ -27,6 +27,7 @@ public final class ModFluids {
 
     static {
         for (Metal metal : Metal.values()) {
+            if (!metal.hasFluid()) continue; // carbon only exists inside the furnace tank
             MOLTEN.put(metal, new MoltenMetal(metal));
         }
     }

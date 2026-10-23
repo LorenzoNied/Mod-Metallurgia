@@ -61,6 +61,12 @@ public class ModModelProvider extends ModelProvider {
             itemModels.generateFlatItem(ModItems.INGOTS.get(metal).get(), ModelTemplates.FLAT_ITEM);
         }
 
+        for (Metal metal : Metal.alloys()) {
+            blockModels.createTrivialCube(ModBlocks.STORAGE_BLOCKS.get(metal).get());
+            itemModels.generateFlatItem(ModItems.NUGGETS.get(metal).get(), ModelTemplates.FLAT_ITEM);
+            itemModels.generateFlatItem(ModItems.INGOTS.get(metal).get(), ModelTemplates.FLAT_ITEM);
+        }
+
         // One shared bucket model with two layers: the vanilla empty bucket and a white
         // "fluid" mask on top. Each bucket item paints the mask with its metal color.
         ModelTemplates.TWO_LAYERED_ITEM.create(MOLTEN_BUCKET,
@@ -81,6 +87,21 @@ public class ModModelProvider extends ModelProvider {
         moldModels(blockModels, itemModels);
         furnaceModels(blockModels, itemModels);
         castingModels(blockModels, itemModels);
+        laterPhaseModels(blockModels, itemModels);
+    }
+
+    // ---- bellows (phase 6), alloys (phase 7), furnace levels (phase 8) ----
+
+    private void laterPhaseModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        blockModels.createHorizontallyRotatedBlock(ModBlocks.BELLOWS.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        blockModels.createHorizontallyRotatedBlock(ModBlocks.MECHANICAL_BELLOWS.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        for (var block : List.of(ModBlocks.CRACKED_BRICKS, ModBlocks.REFRACTORY_BRICKS, ModBlocks.CRACKED_REFRACTORY_BRICKS,
+                ModBlocks.NETHER_BASALT_BRICKS, ModBlocks.CRACKED_NETHER_BASALT_BRICKS, ModBlocks.ASTRAL_BRICKS, ModBlocks.CRACKED_ASTRAL_BRICKS)) {
+            blockModels.createTrivialCube(block.get());
+        }
+        for (Item item : List.of(ModItems.COAL_DUST.get(), ModItems.REFRACTORY_BRICK.get(), ModItems.ASTRAL_BRICK.get())) {
+            itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+        }
     }
 
     // ---- casting (phase 5) and the manual ----

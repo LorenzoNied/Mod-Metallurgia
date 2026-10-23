@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 90,
+  "ingredient": "metallurgia:nickel_steel_ingot",
+  "metal": "metallurgia:nickel_steel"
+}

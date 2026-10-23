@@ -60,6 +60,14 @@ public class ModLanguageProvider extends LanguageProvider {
             }
         }
 
+        // Alloys (phase 7): nugget, ingot and block.
+        for (Metal metal : Metal.alloys()) {
+            String n = portuguese ? metal.portugueseName() : metal.englishName();
+            addItem(ModItems.NUGGETS.get(metal), portuguese ? "Pepita de " + n : n + " Nugget");
+            addItem(ModItems.INGOTS.get(metal), portuguese ? "Lingote de " + n : n + " Ingot");
+            addBlock(ModBlocks.STORAGE_BLOCKS.get(metal), portuguese ? "Bloco de " + n : "Block of " + n);
+        }
+
         // Molten metals (all 22). The block key is also the fluid's name (FluidType descriptionId).
         for (MoltenMetal molten : ModFluids.MOLTEN.values()) {
             String fluidName;
@@ -78,7 +86,53 @@ public class ModLanguageProvider extends LanguageProvider {
         moldTranslations();
         furnaceTranslations();
         castingTranslations();
+        laterTranslations();
         ModGuideTexts.add(this::add, portuguese);
+    }
+
+    // ---- phases 6 to 8 ----
+
+    private void laterTranslations() {
+        String g = "gui.metallurgia.furnace.";
+        if (portuguese) {
+            addBlock(ModBlocks.BELLOWS, "Fole");
+            addBlock(ModBlocks.MECHANICAL_BELLOWS, "Fole Mecânico");
+            addItem(ModItems.COAL_DUST, "Pó de Carvão");
+            addItem(ModItems.REFRACTORY_BRICK, "Tijolo Refratário");
+            addItem(ModItems.ASTRAL_BRICK, "Tijolo Astral");
+            addBlock(ModBlocks.CRACKED_BRICKS, "Tijolos Rachados");
+            addBlock(ModBlocks.REFRACTORY_BRICKS, "Tijolos Refratários");
+            addBlock(ModBlocks.CRACKED_REFRACTORY_BRICKS, "Tijolos Refratários Rachados");
+            addBlock(ModBlocks.NETHER_BASALT_BRICKS, "Tijolos de Basalto do Nether");
+            addBlock(ModBlocks.CRACKED_NETHER_BASALT_BRICKS, "Tijolos de Basalto do Nether Rachados");
+            addBlock(ModBlocks.ASTRAL_BRICKS, "Tijolos Astrais");
+            addBlock(ModBlocks.CRACKED_ASTRAL_BRICKS, "Tijolos Astrais Rachados");
+            add(g + "bellows", "Fole: +%s%% acima do combustível");
+            add(g + "alloy_hint", "Mistura para %s: proporção fora da faixa ou frio demais");
+            add(g + "reheat", "Reaquecer peça");
+            add(g + "reheat_hint", "Coloque uma peça fundida para martelar de novo (até 3 vezes)");
+            add("metallurgia.faucet.not_castable", "Esse metal não pode sair pela torneira (só serve para ligas).");
+            add("metallurgia.furnace.error.too_tall_5", "O forno 5x5 pode ter no máximo 4 camadas acima da base (em %s, %s, %s).");
+        } else {
+            addBlock(ModBlocks.BELLOWS, "Bellows");
+            addBlock(ModBlocks.MECHANICAL_BELLOWS, "Mechanical Bellows");
+            addItem(ModItems.COAL_DUST, "Coal Dust");
+            addItem(ModItems.REFRACTORY_BRICK, "Refractory Brick");
+            addItem(ModItems.ASTRAL_BRICK, "Astral Brick");
+            addBlock(ModBlocks.CRACKED_BRICKS, "Cracked Bricks");
+            addBlock(ModBlocks.REFRACTORY_BRICKS, "Refractory Bricks");
+            addBlock(ModBlocks.CRACKED_REFRACTORY_BRICKS, "Cracked Refractory Bricks");
+            addBlock(ModBlocks.NETHER_BASALT_BRICKS, "Nether Basalt Bricks");
+            addBlock(ModBlocks.CRACKED_NETHER_BASALT_BRICKS, "Cracked Nether Basalt Bricks");
+            addBlock(ModBlocks.ASTRAL_BRICKS, "Astral Bricks");
+            addBlock(ModBlocks.CRACKED_ASTRAL_BRICKS, "Cracked Astral Bricks");
+            add(g + "bellows", "Bellows: +%s%% over the fuel");
+            add(g + "alloy_hint", "Mix for %s: proportions out of range or too cold");
+            add(g + "reheat", "Reheat piece");
+            add(g + "reheat_hint", "Put a cast piece here to hammer it again (up to 3 times)");
+            add("metallurgia.faucet.not_castable", "This metal cannot be poured (it is only for alloys).");
+            add("metallurgia.furnace.error.too_tall_5", "A 5x5 furnace can have at most 4 layers above the base (at %s, %s, %s).");
+        }
     }
 
     // ---- casting (phase 5) ----
@@ -97,7 +151,7 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.CAST_PIECE, "Peça Fundida");
             add(ModItems.CAST_PIECE.get().getDescriptionId() + ".shaped", "%s de %s");
             add("tooltip.metallurgia.temperature", "Temperatura: %s °C");
-            add("gui.metallurgia.furnace.tank_line_selected", "▶ %s: %s mB (sai pela torneira)");
+            add("gui.metallurgia.furnace.tank_line_selected", "▶ %s: %s mB (%s%%) - sai pela torneira");
             add("gui.metallurgia.furnace.tank_hint", "Clique num metal para escolher o que sai pela torneira");
             add(f + "no_furnace", "A torneira precisa estar encostada num forno válido, virada para fora.");
             add(f + "no_mold", "Coloque um molde queimado logo abaixo da torneira.");
@@ -113,7 +167,7 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.CAST_PIECE, "Cast Piece");
             add(ModItems.CAST_PIECE.get().getDescriptionId() + ".shaped", "%2$s %1$s");
             add("tooltip.metallurgia.temperature", "Temperature: %s °C");
-            add("gui.metallurgia.furnace.tank_line_selected", "▶ %s: %s mB (poured by faucets)");
+            add("gui.metallurgia.furnace.tank_line_selected", "▶ %s: %s mB (%s%%) - poured by faucets");
             add("gui.metallurgia.furnace.tank_hint", "Click a metal to choose what the faucets pour");
             add(f + "no_furnace", "The faucet must be attached to a valid furnace, pointing outwards.");
             add(f + "no_mold", "Place a fired mold right below the faucet.");
@@ -143,7 +197,7 @@ public class ModLanguageProvider extends LanguageProvider {
             add("gui.metallurgia.furnace.no_fuel", "Sem combustível queimando");
             add("gui.metallurgia.furnace.cracking", "Acima do limite: as paredes estão rachando!");
             add("gui.metallurgia.furnace.tank", "Metal: %s / %s mB");
-            add("gui.metallurgia.furnace.tank_line", "%s: %s mB");
+            add("gui.metallurgia.furnace.tank_line", "%s: %s mB (%s%%)");
             add(p + "no_base", "Falta a base do forno embaixo do interior (camada cheia de tijolos com a Boca de Fogo).");
             add(p + "wall", "Falta parede de forno em %s, %s, %s.");
             add(p + "interior", "O interior do forno em %s, %s, %s precisa estar vazio.");
@@ -167,7 +221,7 @@ public class ModLanguageProvider extends LanguageProvider {
             add("gui.metallurgia.furnace.no_fuel", "No fuel burning");
             add("gui.metallurgia.furnace.cracking", "Above the limit: the walls are cracking!");
             add("gui.metallurgia.furnace.tank", "Metal: %s / %s mB");
-            add("gui.metallurgia.furnace.tank_line", "%s: %s mB");
+            add("gui.metallurgia.furnace.tank_line", "%s: %s mB (%s%%)");
             add(p + "no_base", "The furnace base is missing below the interior (a full layer of bricks with the firebox).");
             add(p + "wall", "Furnace wall missing at %s, %s, %s.");
             add(p + "interior", "The furnace interior at %s, %s, %s must be empty.");

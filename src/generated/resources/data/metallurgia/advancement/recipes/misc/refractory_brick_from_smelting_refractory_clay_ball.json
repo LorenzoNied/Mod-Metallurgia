@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_refractory_clay_ball": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:refractory_clay_ball"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:refractory_brick_from_smelting_refractory_clay_ball"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_refractory_clay_ball"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:refractory_brick_from_smelting_refractory_clay_ball"
+    ]
+  }
+}

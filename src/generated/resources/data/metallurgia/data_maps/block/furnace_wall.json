@@ -1,13 +1,49 @@
 {
   "values": {
+    "metallurgia:astral_bricks": {
+      "cracks_into": "metallurgia:cracked_astral_bricks",
+      "level": 5,
+      "max_temperature": 4000
+    },
+    "metallurgia:cracked_astral_bricks": {
+      "level": 5,
+      "max_temperature": 4000
+    },
+    "metallurgia:cracked_bricks": {
+      "level": 2,
+      "max_temperature": 1600
+    },
     "metallurgia:cracked_furnace_bricks": {
       "level": 1,
       "max_temperature": 1200
+    },
+    "metallurgia:cracked_nether_basalt_bricks": {
+      "level": 4,
+      "max_temperature": 3500
+    },
+    "metallurgia:cracked_refractory_bricks": {
+      "level": 3,
+      "max_temperature": 2200
     },
     "metallurgia:furnace_bricks": {
       "cracks_into": "metallurgia:cracked_furnace_bricks",
       "level": 1,
       "max_temperature": 1200
+    },
+    "metallurgia:nether_basalt_bricks": {
+      "cracks_into": "metallurgia:cracked_nether_basalt_bricks",
+      "level": 4,
+      "max_temperature": 3500
+    },
+    "metallurgia:refractory_bricks": {
+      "cracks_into": "metallurgia:cracked_refractory_bricks",
+      "level": 3,
+      "max_temperature": 2200
+    },
+    "minecraft:bricks": {
+      "cracks_into": "metallurgia:cracked_bricks",
+      "level": 2,
+      "max_temperature": 1600
     }
   }
 }

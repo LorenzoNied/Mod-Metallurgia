@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 96,
+      "metal": "tungsten",
+      "min_percent": 90
+    },
+    {
+      "max_percent": 10,
+      "metal": "carbon",
+      "min_percent": 4
+    }
+  ],
+  "result": "tungsten_carbide"
+}

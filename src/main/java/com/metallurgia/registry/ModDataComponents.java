@@ -4,9 +4,11 @@ import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.Heat;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
+import com.mojang.serialization.Codec;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -37,6 +39,24 @@ public final class ModDataComponents {
             COMPONENTS.registerComponentType("heat", builder -> builder
                     .persistent(Heat.CODEC)
                     .networkSynchronized(Heat.STREAM_CODEC));
+
+    /** Purity 0-100 of a forged piece (raised by hammering on the anvil). Defines the quality. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> PURITY =
+            COMPONENTS.registerComponentType("purity", builder -> builder
+                    .persistent(Codec.intRange(0, 100))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** How many times a piece went back into the furnace to be reheated. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> REHEATS =
+            COMPONENTS.registerComponentType("reheats", builder -> builder
+                    .persistent(Codec.intRange(0, 100))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Set when a piece was quenched in water while still hot (durability bonus). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> QUENCHED =
+            COMPONENTS.registerComponentType("quenched", builder -> builder
+                    .persistent(Codec.BOOL)
+                    .networkSynchronized(ByteBufCodecs.BOOL));
 
     private ModDataComponents() {}
 }

@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 80,
+      "metal": "astralium",
+      "min_percent": 70
+    },
+    {
+      "max_percent": 30,
+      "metal": "platinum",
+      "min_percent": 20
+    }
+  ],
+  "result": "aurorite"
+}

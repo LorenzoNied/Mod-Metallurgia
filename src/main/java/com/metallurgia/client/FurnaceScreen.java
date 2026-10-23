@@ -48,21 +48,26 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
         graphics.fill(x, y + imageHeight - 1, x + imageWidth, y + imageHeight, 0xFF555555);
         graphics.fill(x + imageWidth - 1, y, x + imageWidth, y + imageHeight, 0xFF555555);
 
-        // Slots (inactive melting slots are drawn dark and hold nothing).
+        // Slots. Melting slots show one page of 9; unusable ones (furnace too small) are dark.
         int usable = menu.get(FurnaceMenu.DATA_SLOTS);
         for (int i = 0; i < menu.slots.size(); i++) {
             Slot slot = menu.slots.get(i);
             boolean melting = i < FurnaceControllerBlockEntity.MAX_SLOTS;
+            if (melting && i / FurnaceMenu.SLOTS_PER_PAGE != menu.page()) continue;
             int sx = x + slot.x - 1, sy = y + slot.y - 1;
             graphics.fill(sx, sy, sx + 18, sy + 18, DARK);
             graphics.fill(sx + 1, sy + 1, sx + 18, sy + 18, 0xFFFFFFFF);
             graphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, melting && i >= usable ? 0xFF5A5A5A : SLOT);
-            if (melting && i < usable) {
-                int progress = menu.get(FurnaceMenu.DATA_PROGRESS + i);
-                if (progress > 0) {
-                    graphics.fill(sx + 1, sy + 15, sx + 1 + 16 * progress / 1000, sy + 17, 0xFFFF8A1E);
-                }
+            int progress = melting && i < usable ? menu.get(FurnaceMenu.DATA_PROGRESS + i)
+                    : i == FurnaceMenu.REHEAT_SLOT ? menu.get(FurnaceMenu.DATA_REHEAT) : 0;
+            if (progress > 0) {
+                graphics.fill(sx + 1, sy + 15, sx + 1 + 16 * progress / 1000, sy + 17, i == FurnaceMenu.REHEAT_SLOT ? 0xFFFF4020 : 0xFFFF8A1E);
             }
+        }
+        // Page arrows when the furnace has more than 9 usable slots (5x5 furnaces).
+        if (menu.pageCount() > 1) {
+            String pages = "< " + (menu.page() + 1) + "/" + menu.pageCount() + " >";
+            graphics.text(font, pages, x + 77 - font.width(pages) / 2, y + 74, 0xFF404040, false);
         }
 
         // Flame: how much of the current fuel item is left.
@@ -124,6 +129,12 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         double mx = event.x() - leftPos, my = event.y() - topPos;
+        // Page arrows: left half of the label goes back, right half goes forward.
+        if (menu.pageCount() > 1 && my >= 72 && my < 84 && mx >= 52 && mx < 102) {
+            menu.setPage(menu.page() + (mx < 77 ? -1 : 1));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            return true;
+        }
         if (mx >= TANK_X && mx < TANK_X + TANK_W) {
             for (Band band : bands()) {
                 if (my >= band.top && my < band.bottom) {
@@ -169,6 +180,10 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
             lines.add(fuel > 0
                     ? Component.translatable("gui.metallurgia.furnace.fuel", fuel).withStyle(ChatFormatting.GOLD)
                     : Component.translatable("gui.metallurgia.furnace.no_fuel").withStyle(ChatFormatting.GRAY));
+            int bellows = menu.get(FurnaceMenu.DATA_BELLOWS);
+            if (bellows > 0) {
+                lines.add(Component.translatable("gui.metallurgia.furnace.bellows", bellows / 10).withStyle(ChatFormatting.AQUA));
+            }
             if (menu.get(FurnaceMenu.DATA_TEMPERATURE) > menu.get(FurnaceMenu.DATA_MAX_TEMPERATURE)) {
                 lines.add(Component.translatable("gui.metallurgia.furnace.cracking").withStyle(ChatFormatting.RED));
             }
@@ -179,14 +194,25 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
                 int amount = menu.fluid(metal);
                 if (amount > 0) {
                     boolean isSelected = metal.ordinal() == selected;
+                    int percent = Math.round(100F * amount / Math.max(1, totalFluid()));
+                    Component name = metal.hasFluid() ? ModFluids.MOLTEN.get(metal).block.get().getName()
+                            : Component.translatable("metal.metallurgia." + metal.id());
                     lines.add(Component.translatable(isSelected ? "gui.metallurgia.furnace.tank_line_selected" : "gui.metallurgia.furnace.tank_line",
-                            ModFluids.MOLTEN.get(metal).block.get().getName(), amount)
+                            name, amount, percent)
                             .withStyle(isSelected ? ChatFormatting.WHITE : ChatFormatting.GRAY));
                 }
+            }
+            int hint = menu.get(FurnaceMenu.DATA_ALLOY_HINT);
+            if (hint >= 0 && hint < Metal.values().length) {
+                lines.add(Component.translatable("gui.metallurgia.furnace.alloy_hint",
+                        Component.translatable("metal.metallurgia." + Metal.values()[hint].id())).withStyle(ChatFormatting.YELLOW));
             }
             if (totalFluid() > 0) {
                 lines.add(Component.translatable("gui.metallurgia.furnace.tank_hint").withStyle(ChatFormatting.DARK_GRAY));
             }
+        } else if (mx >= 7 && mx < 25 && my >= 17 && my < 35 && menu.getSlot(FurnaceMenu.REHEAT_SLOT).getItem().isEmpty()) {
+            lines.add(Component.translatable("gui.metallurgia.furnace.reheat"));
+            lines.add(Component.translatable("gui.metallurgia.furnace.reheat_hint").withStyle(ChatFormatting.GRAY));
         }
         if (!lines.isEmpty()) {
             graphics.setTooltipForNextFrame(font, lines, Optional.empty(), mouseX, mouseY);

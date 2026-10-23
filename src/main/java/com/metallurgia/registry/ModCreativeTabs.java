@@ -34,11 +34,16 @@ public final class ModCreativeTabs {
                     output.accept(ModBlocks.STORAGE_BLOCKS.get(metal));
                     output.accept(ModFluids.MOLTEN.get(metal).bucket);
                 }
-                // Buckets of molten vanilla metals and alloys.
+                // Molten vanilla metals.
                 for (Metal metal : Metal.values()) {
-                    if (metal.kind() != Metal.Kind.ORE) {
-                        output.accept(ModFluids.MOLTEN.get(metal).bucket);
-                    }
+                    if (metal.kind() == Metal.Kind.VANILLA) output.accept(ModFluids.MOLTEN.get(metal).bucket);
+                }
+                // Alloys: nugget, ingot, block and molten bucket.
+                for (Metal metal : Metal.alloys()) {
+                    output.accept(ModItems.NUGGETS.get(metal));
+                    output.accept(ModItems.INGOTS.get(metal));
+                    output.accept(ModBlocks.STORAGE_BLOCKS.get(metal));
+                    output.accept(ModFluids.MOLTEN.get(metal).bucket);
                 }
                 // Molds: the table, the refractory clay, then every shape in each of the 4 mold states.
                 output.accept(ModItems.GUIDE_BOOK);
@@ -51,6 +56,14 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.FIREBOX);
                 output.accept(ModItems.COKE);
                 output.accept(ModItems.BRASANIUM_DUST);
+                for (var item : java.util.List.of(ModItems.CRACKED_BRICKS, ModItems.REFRACTORY_BRICK, ModItems.REFRACTORY_BRICKS,
+                        ModItems.CRACKED_REFRACTORY_BRICKS, ModItems.NETHER_BASALT_BRICKS, ModItems.CRACKED_NETHER_BASALT_BRICKS,
+                        ModItems.ASTRAL_BRICK, ModItems.ASTRAL_BRICKS, ModItems.CRACKED_ASTRAL_BRICKS)) {
+                    output.accept(item);
+                }
+                output.accept(ModItems.BELLOWS);
+                output.accept(ModItems.MECHANICAL_BELLOWS);
+                output.accept(ModItems.COAL_DUST);
                 // Casting.
                 output.accept(ModItems.FAUCET);
                 output.accept(ModItems.TONGS);

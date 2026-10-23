@@ -12,6 +12,7 @@ import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.furnace.FireboxBlockEntity;
 import com.metallurgia.furnace.FurnaceControllerBlock;
 import com.metallurgia.furnace.FurnaceControllerBlockEntity;
+import com.metallurgia.furnace.FurnaceMenu;
 import com.metallurgia.furnace.FurnaceStructure;
 import com.metallurgia.guide.GuideBook;
 import com.metallurgia.guide.GuideBookItem;
@@ -83,6 +84,12 @@ public final class ModGameTests {
             FUNCTIONS.register("cast_piece_results", () -> ModGameTests::castPieceResults);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GUIDE_RECIPES_EXIST =
             FUNCTIONS.register("guide_recipes_exist", () -> ModGameTests::guideRecipesExist);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> BELLOWS_BONUS =
+            FUNCTIONS.register("bellows_bonus", () -> ModGameTests::bellowsBonus);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ALLOY_PROPORTIONS =
+            FUNCTIONS.register("alloy_proportions", () -> ModGameTests::alloyProportions);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> FURNACE_5X5 =
+            FUNCTIONS.register("furnace_5x5", () -> ModGameTests::furnace5x5);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CASTING_TIN_INGOT =
             FUNCTIONS.register("casting_tin_ingot", () -> ModGameTests::castingTinIngot);
 
@@ -95,7 +102,7 @@ public final class ModGameTests {
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"));
         for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW, MOLTEN_METALS_LINKED,
                 MOLD_SHAPES_LOADED, MOLD_FIRING_KEEPS_SHAPE, MELTING_RECIPES, FURNACE_VALIDATION, CAST_PIECE_RESULTS,
-                GUIDE_RECIPES_EXIST)) {
+                GUIDE_RECIPES_EXIST, BELLOWS_BONUS, ALLOY_PROPORTIONS, FURNACE_5X5)) {
             // "minecraft:empty" is a 1x1x1 empty structure; these tests run in a single tick.
             event.registerTest(function.getId(), new FunctionGameTestInstance(function.key(),
                     new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 20, 0, true)));
@@ -113,7 +120,7 @@ public final class ModGameTests {
         for (Metal metal : Metal.values()) {
             var properties = registry.get(ModRegistries.key(metal));
             helper.assertTrue(properties.isPresent(), "Missing metal properties for " + metal.id());
-            helper.assertTrue(properties.get().value().meltingPoint() > 0, "Melting point must be positive: " + metal.id());
+            helper.assertTrue(properties.get().value().meltingPoint() >= 0, "Melting point cannot be negative: " + metal.id());
         }
         helper.succeed();
     }
@@ -153,6 +160,7 @@ public final class ModGameTests {
      */
     private static void moltenMetalsLinked(GameTestHelper helper) {
         for (Metal metal : Metal.values()) {
+            if (!metal.hasFluid()) continue; // carbon lives only inside the furnace tank
             var molten = ModFluids.MOLTEN.get(metal);
             helper.assertTrue(molten != null, "No molten fluid for " + metal.id());
             helper.assertTrue(molten.source.get().getBucket() == molten.bucket.get(), "Wrong bucket for " + metal.id());
@@ -267,7 +275,7 @@ public final class ModGameTests {
         helper.assertTrue(blade.is(ModItems.CAST_PIECE.get()) && blade.get(ModDataComponents.CAST_METAL.get()) == Metal.TIN,
                 "Katana mold should give a tin cast piece, got " + blade);
         ItemStack bronze = CastPieces.cold(Metal.BRONZE, CastPieces.INGOT);
-        helper.assertTrue(bronze.is(ModItems.CAST_PIECE.get()), "Bronze has no ingot item yet (phase 7): expected a cast piece");
+        helper.assertTrue(bronze.is(ModItems.INGOTS.get(Metal.BRONZE).get()), "Bronze ingot mold should give a bronze ingot (phase 7)");
         helper.succeed();
     }
 
@@ -307,6 +315,55 @@ public final class ModGameTests {
         var payload = GuideBookItem.createPayload(helper.getLevel());
         helper.assertTrue(payload.recipes().size() == GuideBook.recipeIds().size(),
                 "The manual references " + GuideBook.recipeIds().size() + " recipes but only " + payload.recipes().size() + " exist");
+        helper.succeed();
+    }
+
+    /** Bellows on the base are found; pumping raises the bonus up to the 30% cap. */
+    private static void bellowsBonus(GameTestHelper helper) {
+        BlockPos controllerPos = buildFurnace(helper);
+        BlockPos bellowsPos = new BlockPos(-1, 0, 1); // against the west side of the base
+        helper.setBlock(bellowsPos, ModBlocks.BELLOWS.get().defaultBlockState());
+        var furnace = helper.getBlockEntity(controllerPos, FurnaceControllerBlockEntity.class);
+        var result = furnace.revalidate(helper.getLevel(), helper.getBlockState(controllerPos));
+        helper.assertTrue(result.valid() && result.bellows().contains(helper.absolutePos(bellowsPos)), "The bellows should be found on the base");
+        for (int i = 0; i < 20; i++) furnace.pump();
+        helper.assertTrue(furnace.data.get(FurnaceMenu.DATA_BELLOWS) == 300, "Bonus should cap at 30%, got " + furnace.data.get(FurnaceMenu.DATA_BELLOWS));
+        helper.succeed();
+    }
+
+    /** Bronze forms only with copper 85-92% and tin 8-15%; other metals in the tank do not count. */
+    private static void alloyProportions(GameTestHelper helper) {
+        var bronze = helper.getLevel().registryAccess().lookupOrThrow(ModRegistries.ALLOY)
+                .get(net.minecraft.resources.ResourceKey.create(ModRegistries.ALLOY,
+                        Identifier.fromNamespaceAndPath(Metallurgia.MODID, "bronze")));
+        helper.assertTrue(bronze.isPresent(), "Bronze alloy JSON missing");
+        var alloy = bronze.get().value();
+        helper.assertTrue(alloy.inProportion(Map.of(Metal.COPPER, 810, Metal.TIN, 90)), "90% copper + 10% tin should make bronze");
+        helper.assertTrue(alloy.inProportion(Map.of(Metal.COPPER, 810, Metal.TIN, 90, Metal.IRON, 500)), "Iron in the tank should not matter");
+        helper.assertFalse(alloy.inProportion(Map.of(Metal.COPPER, 450, Metal.TIN, 450)), "50/50 is out of range");
+        helper.assertFalse(alloy.inProportion(Map.of(Metal.COPPER, 900)), "Tin missing");
+        helper.succeed();
+    }
+
+    /** A 5x5 furnace with one body layer: 3x3 hollow inside = 9000 mB and 27 item slots, level 2 with vanilla bricks. */
+    private static void furnace5x5(GameTestHelper helper) {
+        BlockState bricks = Blocks.BRICKS.defaultBlockState();
+        for (int x = 0; x < 5; x++) {
+            for (int z = 0; z < 5; z++) {
+                helper.setBlock(new BlockPos(x, 0, z), bricks);
+                boolean inside = x > 0 && x < 4 && z > 0 && z < 4;
+                helper.setBlock(new BlockPos(x, 1, z), inside ? Blocks.AIR.defaultBlockState() : bricks);
+                helper.setBlock(new BlockPos(x, 2, z), Blocks.AIR.defaultBlockState());
+            }
+        }
+        helper.setBlock(new BlockPos(1, 0, 0), ModBlocks.FIREBOX.get().defaultBlockState().setValue(FireboxBlock.FACING, Direction.NORTH));
+        BlockPos controller = new BlockPos(2, 1, 0);
+        helper.setBlock(controller, ModBlocks.FURNACE_CONTROLLER.get().defaultBlockState().setValue(FurnaceControllerBlock.FACING, Direction.NORTH));
+        var result = FurnaceStructure.check(helper.getLevel(), helper.absolutePos(controller), Direction.NORTH);
+        helper.assertTrue(result.valid(), "5x5 furnace should be valid: " + result.error());
+        helper.assertTrue(result.size() == 5 && result.capacity() == 9000 && result.itemSlots() == 27 && result.level() == 2
+                        && result.maxTemperature() == 1600,
+                "Unexpected 5x5 values: size " + result.size() + ", " + result.capacity() + " mB, " + result.itemSlots() + " slots, level " + result.level());
         helper.succeed();
     }
 

@@ -5,14 +5,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import com.metallurgia.casting.CastPieces;
 import com.metallurgia.casting.CastingMoldBlockEntity;
 import com.metallurgia.casting.FaucetBlock;
+import com.metallurgia.casting.Heat;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MetalProperties;
 import com.metallurgia.registry.ModBlockEntities;
+import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModDataMaps;
 import com.metallurgia.registry.ModFluids;
+import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRecipes;
 import com.metallurgia.registry.ModRegistries;
 import com.mojang.serialization.Codec;
@@ -55,9 +59,15 @@ import org.jspecify.annotations.Nullable;
  * 3 per interior block are usable. The tank holds each metal separately, in mB.
  */
 public class FurnaceControllerBlockEntity extends BlockEntity implements Container, MenuProvider {
-    public static final int MAX_SLOTS = 9;
+    public static final int MAX_SLOTS = 27;
 
-    private final NonNullList<ItemStack> items = NonNullList.withSize(MAX_SLOTS, ItemStack.EMPTY);
+    /** Melting slots + 1 reheat slot. */
+    public static final int CONTAINER_SIZE = MAX_SLOTS + 1;
+    public static final int REHEAT_INDEX = MAX_SLOTS;
+    private final NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
+    private int reheatProgress;
+    private int alloyTimer;
+    private int alloyHint = -1; // ordinal of an alloy whose ingredients are all present but not in proportion
     // LinkedHashMap keeps the order metals entered: by default the first one is poured first.
     private final Map<Metal, Integer> tank = new LinkedHashMap<>();
     private @Nullable Metal selectedMetal;
@@ -69,6 +79,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
     private int burnTime;
     private int burnTimeTotal;
     private int crackTimer;
+    private float bellowsBonus; // 0..BELLOWS_MAX: extra temperature on top of the fuel (0.3 = +30%)
     private int validateTimer;
     private FurnaceStructure.Result structure;  // last valid structure, or null when invalid
     private final RecipeManager.CachedCheck<SingleRecipeInput, MeltingRecipe> recipeCheck =
@@ -104,8 +115,11 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         setFireboxLit(level, burning);
 
         // Temperature moves towards the target at the configured speed.
-        float target = burning ? fuelTemperature : FurnaceConfig.AMBIENT_TEMPERATURE.get();
+        updateBellows(level);
+        float target = burning ? fuelTemperature * (1 + bellowsBonus) : FurnaceConfig.AMBIENT_TEMPERATURE.get();
         double perSecond = target > temperature ? FurnaceConfig.HEATING_RATE.get() : FurnaceConfig.COOLING_RATE.get();
+        // A 5x5 furnace has more mass: it heats up and cools down at half the speed.
+        if (structure != null && structure.size() == 5) perSecond *= 0.5;
         float rate = (float) perSecond / 20F;
         float before = temperature;
         temperature += Math.max(-rate, Math.min(rate, target - temperature));
@@ -116,6 +130,11 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
             if (structure != null) {
                 changed |= melt(level);
                 changed |= pour(level);
+                changed |= reheat(level);
+                if (++alloyTimer >= 10) {
+                    alloyTimer = 0;
+                    changed |= mixAlloys(level);
+                }
             }
         }
         if (changed) setChanged();
@@ -149,6 +168,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         int spot = 0;
         for (Map.Entry<Metal, Integer> entry : tank.entrySet()) {
             int blocks = entry.getValue() / 1000;
+            if (!entry.getKey().hasFluid()) continue; // carbon has no fluid: it is simply lost
             BlockState fluid = ModFluids.MOLTEN.get(entry.getKey()).source.get().defaultFluidState().createLegacyBlock();
             for (int i = 0; i < blocks && spot < spots.size(); i++) {
                 BlockPos p = spots.get(spot++);
@@ -284,6 +304,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
     public @Nullable String whyCannotPourInto(ServerLevel level, CastingMoldBlockEntity mold) {
         Metal metal = pourMetal();
         if (metal == null) return "empty";
+        if (!metal.hasFluid()) return "not_castable";
         if (!mold.accepts(metal)) return "mold_busy";
         int meltingPoint = level.registryAccess().lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal))
                 .map(h -> h.value().meltingPoint()).orElse(0);
@@ -319,9 +340,115 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         return changed;
     }
 
+    // ---- alloys (phase 7) ----
+
+    /**
+     * Checks every alloy recipe: if all its ingredients are in the tank, in proportion (counting only
+     * those ingredients), hot enough and in a strong enough furnace, they all turn into the alloy.
+     * If the ingredients are there but something is off, remember it to tell the player.
+     */
+    private boolean mixAlloys(ServerLevel level) {
+        var alloys = level.registryAccess().lookupOrThrow(ModRegistries.ALLOY);
+        var metals = level.registryAccess().lookupOrThrow(ModRegistries.METAL);
+        boolean changed = false;
+        alloyHint = -1;
+        for (var holder : alloys.listElements().toList()) {
+            Alloy alloy = holder.value();
+            int total = alloy.ingredientTotal(tank);
+            if (total <= 0) continue; // some ingredient is missing
+            boolean inRange = alloy.inProportion(tank);
+            MetalProperties props = metals.get(ModRegistries.key(alloy.result())).map(h -> h.value()).orElse(null);
+            boolean canForm = props != null && temperature >= props.meltingPoint() && structure.level() >= props.furnaceLevel();
+            if (inRange && canForm) {
+                alloy.ingredients().forEach(ingredient -> tank.remove(ingredient.metal()));
+                tank.merge(alloy.result(), total, Integer::sum);
+                changed = true;
+            } else {
+                alloyHint = alloy.result().ordinal();
+            }
+        }
+        return changed;
+    }
+
+    // ---- reheating (phase 9) ----
+
+    /** Cast pieces (hot or cold) can go back into the furnace to be hammered again. */
+    public static boolean canReheat(ItemStack stack) {
+        return stack.is(ModItems.HOT_PIECE.get()) || stack.is(ModItems.CAST_PIECE.get());
+    }
+
+    /**
+     * The piece in the reheat slot becomes hot again after a few seconds, if the furnace is above the
+     * working temperature of its metal (60% of the melting point) and it was not reheated too often.
+     */
+    private boolean reheat(ServerLevel level) {
+        ItemStack stack = items.get(REHEAT_INDEX);
+        Metal metal = stack.get(ModDataComponents.CAST_METAL.get());
+        var shape = stack.get(ModDataComponents.MOLD_SHAPE.get());
+        if (!canReheat(stack) || metal == null || shape == null
+                || stack.getOrDefault(ModDataComponents.REHEATS.get(), 0) >= FurnaceConfig.MAX_REHEATS.get()) {
+            reheatProgress = 0;
+            return false;
+        }
+        int meltingPoint = level.registryAccess().lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal))
+                .map(h -> h.value().meltingPoint()).orElse(1000);
+        if (temperature < meltingPoint * FurnaceConfig.WORK_TEMPERATURE.get()) {
+            return false; // not hot enough: progress waits
+        }
+        if (++reheatProgress >= FurnaceConfig.REHEAT_TICKS.get()) {
+            ItemStack hot = CastPieces.hot(metal, shape, new Heat(level.getGameTime(), Math.min((int) temperature, meltingPoint)));
+            hot.set(ModDataComponents.PURITY.get(), stack.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()));
+            hot.set(ModDataComponents.REHEATS.get(), stack.getOrDefault(ModDataComponents.REHEATS.get(), 0) + 1);
+            items.set(REHEAT_INDEX, hot);
+            reheatProgress = 0;
+        }
+        return true;
+    }
+
+    // ---- bellows (phase 6) ----
+
+    /** A manual bellows was pumped: add a little to the bonus. */
+    public void pump() {
+        bellowsBonus = (float) Math.min(FurnaceConfig.BELLOWS_MAX.get(), bellowsBonus + FurnaceConfig.BELLOWS_STEP.get());
+        setChanged();
+    }
+
+    /** Powered mechanical bellows keep the full bonus; otherwise it fades over time. */
+    private void updateBellows(ServerLevel level) {
+        boolean powered = false;
+        if (structure != null) {
+            for (BlockPos p : structure.bellows()) {
+                if (level.getBlockState(p).getBlock() instanceof BellowsBlock b && b.isMechanical() && level.hasNeighborSignal(p)) {
+                    powered = true;
+                    break;
+                }
+            }
+        }
+        if (powered) {
+            bellowsBonus = FurnaceConfig.BELLOWS_MAX.get().floatValue();
+        } else if (bellowsBonus > 0) {
+            bellowsBonus = Math.max(0, bellowsBonus - FurnaceConfig.BELLOWS_DECAY.get().floatValue() / 20F);
+        }
+    }
+
+    /** Finds the furnace whose base this bellows is attached to. */
+    public static @Nullable FurnaceControllerBlockEntity findForBellows(ServerLevel level, BlockPos bellows) {
+        for (BlockPos p : BlockPos.betweenClosed(bellows.offset(-5, -1, -5), bellows.offset(5, 5, 5))) {
+            if (level.getBlockEntity(p) instanceof FurnaceControllerBlockEntity furnace) {
+                if (furnace.structure == null || !furnace.structure.bellows().contains(bellows)) {
+                    furnace.revalidate(level, furnace.getBlockState());
+                }
+                if (furnace.structure != null && furnace.structure.bellows().contains(bellows)) {
+                    return furnace;
+                }
+            }
+        }
+        return null;
+    }
+
     /** Finds the furnace whose wall this faucet is attached to (searching nearby controllers). */
     public static @Nullable FurnaceControllerBlockEntity findForFaucet(ServerLevel level, BlockPos faucet) {
-        for (BlockPos p : BlockPos.betweenClosed(faucet.offset(-3, -4, -3), faucet.offset(3, 4, 3))) {
+        for (BlockPos p : BlockPos.betweenClosed(faucet.offset(-5, -5, -5), faucet.offset(5, 5, 5))) {
             if (level.getBlockEntity(p) instanceof FurnaceControllerBlockEntity furnace) {
                 // Re-check now: the faucet may have been placed after the last check.
                 furnace.revalidate(level, furnace.getBlockState());
@@ -364,6 +491,10 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
                 case FurnaceMenu.DATA_CAPACITY_HI -> (structure == null ? 0 : structure.capacity()) >> 15;
                 case FurnaceMenu.DATA_CAPACITY_LO -> (structure == null ? 0 : structure.capacity()) & 0x7FFF;
                 case FurnaceMenu.DATA_SELECTED -> pourMetal() == null ? -1 : pourMetal().ordinal();
+                case FurnaceMenu.DATA_BELLOWS -> Math.round(bellowsBonus * 1000);
+                case FurnaceMenu.DATA_SIZE -> structure == null ? 0 : structure.size();
+                case FurnaceMenu.DATA_ALLOY_HINT -> alloyHint;
+                case FurnaceMenu.DATA_REHEAT -> Math.min(1000, reheatProgress * 1000 / Math.max(1, FurnaceConfig.REHEAT_TICKS.get()));
                 default -> {
                     if (index >= FurnaceMenu.DATA_PROGRESS && index < FurnaceMenu.DATA_PROGRESS + MAX_SLOTS) {
                         int i = index - FurnaceMenu.DATA_PROGRESS;
@@ -440,7 +571,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
 
     @Override
     public int getContainerSize() {
-        return MAX_SLOTS;
+        return CONTAINER_SIZE;
     }
 
     @Override
@@ -467,7 +598,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
 
     @Override
     public void setItem(int slot, ItemStack stack) {
-        if (!ItemStack.isSameItemSameComponents(items.get(slot), stack)) {
+        if (slot < MAX_SLOTS && !ItemStack.isSameItemSameComponents(items.get(slot), stack)) {
             meltProgress[slot] = 0;
         }
         items.set(slot, stack);

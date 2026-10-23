@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 92,
+      "metal": "copper",
+      "min_percent": 85
+    },
+    {
+      "max_percent": 15,
+      "metal": "tin",
+      "min_percent": 8
+    }
+  ],
+  "result": "bronze"
+}

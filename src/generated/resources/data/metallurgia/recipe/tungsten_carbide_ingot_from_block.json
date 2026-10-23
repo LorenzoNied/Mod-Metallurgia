@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "metallurgia:tungsten_carbide_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallurgia:tungsten_carbide_ingot"
+  }
+}

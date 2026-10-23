@@ -2,6 +2,7 @@ package com.metallurgia.casting;
 
 import java.util.List;
 
+import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModDataComponents;
@@ -32,6 +33,7 @@ public final class CastPieces {
         stack.set(ModDataComponents.CAST_METAL.get(), metal);
         stack.set(ModDataComponents.MOLD_SHAPE.get(), shape);
         stack.set(ModDataComponents.HEAT.get(), heat);
+        stack.set(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()); // raised on the anvil
         return stack;
     }
 
@@ -49,14 +51,19 @@ public final class CastPieces {
         return stack;
     }
 
-    /** Cools a hot piece stack (keeps the count). */
+    /** Cools a hot piece stack (keeps the count). Forging data (purity, reheats) stays on parts. */
     public static ItemStack cooled(ItemStack hot) {
         Metal metal = hot.get(ModDataComponents.CAST_METAL.get());
         ResourceKey<MoldShape> shape = hot.get(ModDataComponents.MOLD_SHAPE.get());
         if (metal == null || shape == null) {
             return ItemStack.EMPTY;
         }
-        return cold(metal, shape).copyWithCount(hot.getCount());
+        ItemStack cold = cold(metal, shape).copyWithCount(hot.getCount());
+        if (cold.is(ModItems.CAST_PIECE.get())) {
+            cold.set(ModDataComponents.PURITY.get(), hot.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()));
+            cold.set(ModDataComponents.REHEATS.get(), hot.getOrDefault(ModDataComponents.REHEATS.get(), 0));
+        }
+        return cold;
     }
 
     public static @Nullable Item ingot(Metal metal) {

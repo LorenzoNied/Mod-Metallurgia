@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "L": "minecraft:leather",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "PPP",
+    "LLL",
+    "PPP"
+  ],
+  "result": {
+    "id": "metallurgia:bellows"
+  }
+}

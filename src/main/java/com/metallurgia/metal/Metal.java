@@ -19,8 +19,9 @@ import net.minecraft.network.codec.StreamCodec;
  * Numbers meant for balancing (melting point, furnace level) live in data files,
  * see {@link MetalProperties}.
  *
- * Every metal gets a molten fluid. Only ORE metals get ores, raw ore, nugget, ingot
- * and block; alloy ingots and blocks come in phase 7; vanilla metals already have them.
+ * Every metal except additives gets a molten fluid. ORE metals get ores and raw ore;
+ * ORE metals and ALLOYS get nugget, ingot and block; vanilla metals already have them.
+ * Carbon (ADDITIVE) only exists inside the furnace tank, to make steel and tungsten carbide.
  */
 public enum Metal {
     // ---- new metals with ores ----
@@ -49,9 +50,12 @@ public enum Metal {
     STEEL(Kind.ALLOY, "steel", "Steel", "Aço", 0x8C929A),
     NICKEL_STEEL(Kind.ALLOY, "nickel_steel", "Nickel Steel", "Aço-níquel", 0xA7ADA8),
     TUNGSTEN_CARBIDE(Kind.ALLOY, "tungsten_carbide", "Tungsten Carbide", "Carbeto de Tungstênio", 0x3E4047),
-    AURORITE(Kind.ALLOY, "aurorite", "Aurorite", "Aurorita", 0xB58CFF);
+    AURORITE(Kind.ALLOY, "aurorite", "Aurorite", "Aurorita", 0xB58CFF),
 
-    public enum Kind { ORE, VANILLA, ALLOY }
+    // ---- additives: go into the furnace tank to make alloys, but have no fluid or items of their own ----
+    CARBON(Kind.ADDITIVE, "carbon", "Carbon", "Carbono", 0x2B2B2B);
+
+    public enum Kind { ORE, VANILLA, ALLOY, ADDITIVE }
 
     private final Kind kind;
     private final String id;
@@ -119,6 +123,16 @@ public enum Metal {
 
     public static List<Metal> alloys() {
         return byKind(Kind.ALLOY);
+    }
+
+    /** Metals the mod gives ingots, nuggets and blocks to: the 12 ore metals and the 7 alloys. */
+    public static List<Metal> ingotMetals() {
+        return Arrays.stream(values()).filter(m -> m.kind == Kind.ORE || m.kind == Kind.ALLOY).toList();
+    }
+
+    /** Metals that exist as a fluid (everything but additives such as carbon). */
+    public boolean hasFluid() {
+        return kind != Kind.ADDITIVE;
     }
 
     /** Saves a metal as its id ("tin") in JSON and in item data. */
