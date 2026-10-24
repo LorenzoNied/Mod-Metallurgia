@@ -62,13 +62,24 @@ public final class ForgedStats {
      */
     public static void apply(ItemStack stack, ForgedKind kind, Metal metal, int purity, boolean quenched, int streak,
                              HolderLookup.Provider registries) {
+        apply(stack, kind, metal, purity, quenched, streak, null, registries);
+    }
+
+    /** temper = the locked temper color of the parts (harder: more damage, less durability), or null. */
+    public static void apply(ItemStack stack, ForgedKind kind, Metal metal, int purity, boolean quenched, int streak,
+                             @org.jspecify.annotations.Nullable Temper temper, HolderLookup.Provider registries) {
         MetalStats stats = stats(registries, metal);
         if (stats == null) return;
         Quality quality = Quality.of(purity);
         double bonus = 1 + quality.statBonus() + Math.min(0.15, 0.01 * streak);
+        if (temper != null) {
+            bonus += temper.statBonus();
+            stack.set(ModDataComponents.TEMPER.get(), temper);
+        }
         int master = quality == Quality.MASTERWORK ? 1 : 0;
         if (streak > 0) stack.set(ModDataComponents.BEST_STREAK.get(), streak);
         double durability = quality.durability() * (quenched ? 1 + FurnaceConfig.QUENCH_DURABILITY_BONUS.get() : 1);
+        if (temper != null) durability *= 1 + temper.durabilityBonus();
 
         stack.set(ModDataComponents.CAST_METAL.get(), metal);
         stack.set(ModDataComponents.PURITY.get(), purity);

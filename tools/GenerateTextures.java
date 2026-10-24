@@ -1726,6 +1726,16 @@ public class GenerateTextures {
             mailFrames.add(boxes);
         }
         saveFrames(mailFrames, 28, out, "anim_chainmail");
+        // 13. Tempering: the same blade on the anvil in each temper color.
+        int[] temperColors = {0xE8C860, 0xC07838, 0x8A50B0, 0x3A68D8};
+        var temperFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 4; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            anvil(boxes, anvilSide, anvilTop);
+            blade(boxes, solid(mix(0xB8BCC4, temperColors[i], 0.65F), 60 + i), wood, 0.75);
+            temperFrames.add(boxes);
+        }
+        saveFrames(temperFrames, 30, out, "anim_tempering");
         System.out.println("Generated guide animations");
     }
 }

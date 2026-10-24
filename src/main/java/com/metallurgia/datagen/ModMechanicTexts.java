@@ -79,6 +79,26 @@ public final class ModMechanicTexts {
                 "2. Sai arame", "2. Out comes wire",
                 "3. Arame vira anéis de malha", "3. Wire becomes mail rings");
 
+        // ---- temper colors ----
+        k("temper.metallurgia.straw", "Palha", "Straw");
+        k("temper.metallurgia.bronze", "Bronze", "Bronze");
+        k("temper.metallurgia.purple", "Roxo", "Purple");
+        k("temper.metallurgia.blue", "Azul", "Blue");
+        k("tooltip.metallurgia.tempering", "Revenindo: cor %s", "Tempering: %s color");
+        k("tooltip.metallurgia.tempering.hint", "Clique direito para travar a cor", "Right-click to lock the color");
+        k("tooltip.metallurgia.temper", "Revenido %s: %s%% de força, %s%% de durabilidade", "%s temper: %s%% strength, %s%% durability");
+        k("metallurgia.temper.locked", "Cor travada: %s", "Color locked: %s");
+        g("tempering.title", "Revenimento", "Tempering");
+        g("tempering.1", "Depois de temperar no caldeirão, a peça muda de cor a cada 5 segundos: palha, bronze, roxo, azul. Clique direito com ela na mão para travar a cor.",
+                "After quenching in the cauldron, the piece changes color every 5 seconds: straw, bronze, purple, blue. Right-click while holding it to lock the color.");
+        g("tempering.2", "Palha: +8% de dano e armadura, -15% de durabilidade · Bronze: +4% / -5% · Roxo: +5% de durabilidade · Azul: -4% de dano, +15% de durabilidade. Sem travar, fica azul.",
+                "Straw: +8% damage and armor, -15% durability · Bronze: +4% / -5% · Purple: +5% durability · Blue: -4% damage, +15% durability. Not locked, it ends blue.");
+        steps("anim_tempering",
+                "Palha: mais dura, corta mais", "Straw: harder, cuts more",
+                "Bronze: um pouco mais dura", "Bronze: a bit harder",
+                "Roxo: equilibrada", "Purple: balanced",
+                "Azul: flexível, dura mais", "Blue: flexible, lasts longer");
+
         // ---- h) chimney ----
         k("block.metallurgia.chimney", "Chaminé", "Chimney");
         g("chimney.title", "Chaminé", "Chimney");

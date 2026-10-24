@@ -571,6 +571,25 @@ public class ModGameTests {
         return 0;
     }
 
+    /** Tempering: colors change every 5 s; a straw blade makes a harder (more damage) but shorter-lived sword than a blue one. */
+    @GameTest
+    public void tempering(GameTestHelper helper) {
+        helper.assertTrue(com.metallurgia.forging.Temper.at(0, 0) == com.metallurgia.forging.Temper.STRAW
+                && com.metallurgia.forging.Temper.at(0, 150) == com.metallurgia.forging.Temper.BRONZE
+                && com.metallurgia.forging.Temper.at(0, 10000) == com.metallurgia.forging.Temper.BLUE, "Straw, then bronze after 5 s, blue at the end");
+        var registries = helper.getLevel().registryAccess();
+        ItemStack strawBlade = part(Metal.IRON, "longsword_blade", 30, true, 1);
+        strawBlade.set(ModDataComponents.TEMPER.get(), com.metallurgia.forging.Temper.STRAW);
+        ItemStack blueBlade = part(Metal.IRON, "longsword_blade", 30, true, 1);
+        blueBlade.set(ModDataComponents.TEMPER_START.get(), 0L); // never locked -> blue
+        ItemStack straw = AssemblyRecipe.find(List.of(strawBlade, part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(Items.LEATHER)), registries);
+        ItemStack blue = AssemblyRecipe.find(List.of(blueBlade, part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(Items.LEATHER)), registries);
+        helper.assertTrue(straw != null && blue != null, "Both swords should assemble");
+        helper.assertTrue(attack(straw) > attack(blue) && straw.getMaxDamage() < blue.getMaxDamage(), "Straw: more damage, less durability than blue");
+        helper.assertTrue(blue.get(ModDataComponents.TEMPER.get()) == com.metallurgia.forging.Temper.BLUE, "An unlocked piece ends blue");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

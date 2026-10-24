@@ -89,5 +89,17 @@ public final class ModDataComponents {
                     .persistent(Rune.CODEC)
                     .networkSynchronized(Rune.STREAM_CODEC));
 
+    /** Game time a piece was quenched: its temper color changes until it is locked (see {@link Temper}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> TEMPER_START =
+            COMPONENTS.registerComponentType("temper_start", builder -> builder
+                    .persistent(Codec.LONG)
+                    .networkSynchronized(ByteBufCodecs.VAR_LONG));
+
+    /** The locked temper color of a piece or forged item. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.metallurgia.forging.Temper>> TEMPER =
+            COMPONENTS.registerComponentType("temper", builder -> builder
+                    .persistent(com.metallurgia.forging.Temper.CODEC)
+                    .networkSynchronized(com.metallurgia.forging.Temper.STREAM_CODEC));
+
     private ModDataComponents() {}
 }

@@ -107,6 +107,7 @@ public final class GuideBook {
             chapter("anvil", () -> ModItems.FORGING_ANVIL.toStack(),
                     text("anvil.1"), animation("anim_anvil", 3, 51, 67), recipe("forging_anvil"), recipe("smith_hammer"),
                     text("anvil.2"), text("anvil.3"), image("furnace_slab", 74, 67), text("anvil.4")),
+            chapter("tempering", () -> new ItemStack(Items.WATER_BUCKET), text("tempering.1"), animation("anim_tempering", 4, 49, 46), text("tempering.2")),
             chapter("assembly", () -> ModItems.SMITHING_BENCH.toStack(),
                     text("assembly.1"), text("assembly.2"), recipe("smithing_bench"),
                     assembly(ForgedKind.PICKAXE), assembly(ForgedKind.AXE), assembly(ForgedKind.SHOVEL), assembly(ForgedKind.HOE),

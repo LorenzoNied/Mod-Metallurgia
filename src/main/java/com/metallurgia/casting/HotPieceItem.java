@@ -68,6 +68,7 @@ public class HotPieceItem extends CastPieceItem {
             ItemStack cooled = CastPieces.cooled(hot);
             if (heat != null && !heat.isCold(level.getGameTime()) && cooled.is(com.metallurgia.registry.ModItems.CAST_PIECE.get())) {
                 cooled.set(ModDataComponents.QUENCHED.get(), true);
+                cooled.set(ModDataComponents.TEMPER_START.get(), level.getGameTime()); // now its temper color starts to change
             }
             if (context.getPlayer() != null) {
                 context.getPlayer().setItemInHand(context.getHand(), cooled);

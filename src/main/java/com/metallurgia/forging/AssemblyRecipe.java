@@ -71,6 +71,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         int puritySum = 0;
         int streakSum = 0;
         boolean allQuenched = true;
+        Temper temper = null; // the temper of the first main part (unlocked = it went all the way to blue)
         int[] extraFound = new int[extras.size()];
         for (ItemStack stack : grid) {
             if (stack.isEmpty()) continue;
@@ -82,6 +83,10 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
                 puritySum += stack.getOrDefault(ModDataComponents.PURITY.get(), 0) * stack.getCount();
                 streakSum += stack.getOrDefault(ModDataComponents.BEST_STREAK.get(), 0) * stack.getCount();
                 allQuenched &= Boolean.TRUE.equals(stack.get(ModDataComponents.QUENCHED.get()));
+                if (temper == null) {
+                    if (stack.has(ModDataComponents.TEMPER.get())) temper = stack.get(ModDataComponents.TEMPER.get());
+                    else if (stack.has(ModDataComponents.TEMPER_START.get())) temper = Temper.BLUE;
+                }
                 continue;
             }
             boolean used = false;
@@ -100,7 +105,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         }
         ItemStack result = new ItemStack(this.result, count);
         if (this.result instanceof ForgedItem forged) {
-            ForgedStats.apply(result, forged.kind(), metal, puritySum / mainCount, allQuenched, streakSum / mainCount, registries);
+            ForgedStats.apply(result, forged.kind(), metal, puritySum / mainCount, allQuenched, streakSum / mainCount, temper, registries);
         } else if (this.result instanceof ForgedArrowItem) {
             ForgedArrowItem.setMetal(result, metal); // arrows only keep their metal
         }
