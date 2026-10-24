@@ -75,6 +75,7 @@ public class GuideScreen extends Screen {
     private final List<List<Element>> pages = new ArrayList<>();
     private final List<Integer> chapterStart = new ArrayList<>();
     private int spread; // index of the left page shown (always even)
+    private int sidebarScroll; // first chapter shown in the list
     // Book geometry, computed in init().
     private int bookX, bookY, bookW, bookH, pageW, pageH, leftPageX, rightPageX, pageY;
     private @Nullable ItemStack hovered;
@@ -118,13 +119,22 @@ public class GuideScreen extends Screen {
             chapterStart.add(pages.size() - 1);
             layout.place(18, y -> new Title(Component.translatable(chapter.titleKey()), y));
             layout.y += 6;
-            for (GuideBook.Block block : chapter.blocks()) {
+            List<GuideBook.Block> blocks = chapter.blocks();
+            for (int b = 0; b < blocks.size(); b++) {
+                GuideBook.Block block = blocks.get(b);
+                if (block instanceof GuideBook.Text text && b + 1 < blocks.size() && !(blocks.get(b + 1) instanceof GuideBook.Text)) {
+                    int together = textHeight(text) + blockHeight(blocks.get(b + 1));
+                    // (not when the page holds only the chapter title: the title stays with its first text)
+                    if (layout.hasContent() && layout.y + together > textH() && together <= textH()) layout.newPage();
+                }
                 switch (block) {
                     case GuideBook.Heading heading -> {
                         layout.y += 4;
                         layout.place(LINE + 4, y -> new HeadingLine(Component.translatable("guide.metallurgia." + heading.key()), y));
                     }
                     case GuideBook.Text text -> {
+                        int th = textHeight(text);
+                        if (layout.hasContent() && layout.y + th > textH() && th <= textH()) layout.newPage();
                         for (String paragraph : Component.translatable("guide.metallurgia." + text.key()).getString().split("\n")) {
                             layout.text(Component.literal(paragraph));
                             layout.y += 2;
@@ -135,7 +145,7 @@ public class GuideScreen extends Screen {
                         RecipeDisplay display = recipes.get(recipe.id());
                         if (display != null) layout.place(recipeHeight(display) + 8, y -> new RecipeElement(display, y));
                     }
-                    case GuideBook.Diagram diagram -> layout.place(diagram.type().equals("brick_chain") ? 34 : diagram.type().equals("order") ? 44 : 80,
+                    case GuideBook.Diagram diagram -> layout.place(diagram.type().equals("brick_chain") ? 34 : diagram.type().equals("order") ? 44 : 136,
                             y -> new DiagramElement(diagram.type(), y));
                     case GuideBook.Image image -> {
                         int scale = Math.max(1, Math.min(3, Math.min(textW() / image.width(), (textH() - 20) / image.height())));
@@ -146,8 +156,8 @@ public class GuideScreen extends Screen {
                         if (!stacks.isEmpty()) layout.place(76, y -> new ShowcaseElement(stacks, showcase.kind(), y));
                     }
                     case GuideBook.Animation animation -> {
-                        int scale = Math.max(1, Math.min(3, Math.min(textW() / animation.width(), (textH() - 40) / animation.height())));
-                        layout.place(animation.height() * scale + 8 + 2 * LINE + 8, y -> new AnimationElement(animation, scale, y));
+                        int scale = Math.max(1, Math.min(3, Math.min(textW() / animation.width(), (textH() - 50) / animation.height())));
+                        layout.place(animation.height() * scale + 8 + 3 * LINE + 8, y -> new AnimationElement(animation, scale, y));
                     }
                     case GuideBook.Assembly assembly -> {
                         List<List<Cell>> variants = new ArrayList<>();
@@ -162,6 +172,28 @@ public class GuideScreen extends Screen {
         }
     }
 
+    /** Height a text takes on the page (wrapped lines and paragraph gaps). */
+    private int textHeight(GuideBook.Text text) {
+        int h = 5;
+        for (String paragraph : Component.translatable("guide.metallurgia." + text.key()).getString().split("\n")) {
+            h += font.split(Component.literal(paragraph), textW()).size() * LINE + 2;
+        }
+        return h;
+    }
+
+    /** Height a picture, recipe or diagram takes (the same numbers layoutPages uses), 0 for others. */
+    private int blockHeight(GuideBook.Block block) {
+        return switch (block) {
+            case GuideBook.Recipe recipe -> recipes.containsKey(recipe.id()) ? recipeHeight(recipes.get(recipe.id())) + 8 : 0;
+            case GuideBook.Diagram diagram -> diagram.type().equals("brick_chain") ? 34 : diagram.type().equals("order") ? 44 : 136;
+            case GuideBook.Image image -> image.height() * Math.max(1, Math.min(3, Math.min(textW() / image.width(), (textH() - 20) / image.height()))) + 8;
+            case GuideBook.Animation a -> a.height() * Math.max(1, Math.min(3, Math.min(textW() / a.width(), (textH() - 50) / a.height()))) + 8 + 3 * LINE + 8;
+            case GuideBook.Showcase showcase -> 76;
+            case GuideBook.Assembly assembly -> 3 * 18 + 12;
+            default -> 0;
+        };
+    }
+
     /** Places elements top to bottom; opens a new page when one does not fit. */
     private final class Layout {
         List<Element> current;
@@ -169,6 +201,11 @@ public class GuideScreen extends Screen {
 
         Layout() {
             newPage();
+        }
+
+        /** True when the page holds something besides a chapter title (a title stays with its first text). */
+        boolean hasContent() {
+            return !current.isEmpty() && !(current.size() == 1 && current.get(0) instanceof Title);
         }
 
         void newPage() {
@@ -239,8 +276,12 @@ public class GuideScreen extends Screen {
         int current = currentChapter();
         int row = rowHeight();
         float iconScale = Math.min(1F, (row - 1) / 16F);
-        for (int i = 0; i < GuideBook.CHAPTERS.size(); i++) {
-            int rowY = y + i * row;
+        int visible = visibleRows();
+        sidebarScroll = Math.max(0, Math.min(sidebarScroll, GuideBook.CHAPTERS.size() - visible));
+        if (sidebarScroll > 0) graphics.text(font, "▲", bookX + SIDEBAR_W - 16, y - 12, 0xFFF0D8A0, false);
+        if (sidebarScroll + visible < GuideBook.CHAPTERS.size()) graphics.text(font, "▼", bookX + SIDEBAR_W - 16, y + visible * row, 0xFFF0D8A0, false);
+        for (int i = sidebarScroll; i < GuideBook.CHAPTERS.size() && i < sidebarScroll + visible; i++) {
+            int rowY = y + (i - sidebarScroll) * row;
             boolean over = mouseX >= x - 2 && mouseX < bookX + SIDEBAR_W - 4 && mouseY >= rowY && mouseY < rowY + row;
             if (i == current) graphics.fill(x - 2, rowY, bookX + SIDEBAR_W - 4, rowY + row, 0xFF6B4528);
             else if (over) graphics.fill(x - 2, rowY, bookX + SIDEBAR_W - 4, rowY + row, 0xFF553420);
@@ -256,9 +297,14 @@ public class GuideScreen extends Screen {
         }
     }
 
-    /** Height of one chapter row: up to 20 pixels, smaller when the list would not fit. */
+    /** Height of one chapter row: up to 20 pixels, smaller when the list would not fit (but at least 13; then the list scrolls). */
     private int rowHeight() {
-        return Math.max(10, Math.min(ROW, (bookH - 34) / Math.max(1, GuideBook.CHAPTERS.size())));
+        return Math.max(13, Math.min(ROW, (bookH - 44) / Math.max(1, GuideBook.CHAPTERS.size())));
+    }
+
+    /** How many chapter rows fit in the list. */
+    private int visibleRows() {
+        return Math.max(1, (bookH - 44) / rowHeight());
     }
 
     private int currentChapter() {
@@ -277,7 +323,8 @@ public class GuideScreen extends Screen {
                 case Title title -> {
                     graphics.pose().pushMatrix();
                     graphics.pose().translate(x0, y0 + title.y());
-                    graphics.pose().scale(1.5F, 1.5F);
+                    float titleScale = Math.min(1.5F, (float) w / Math.max(1, font.width(title.text())));
+                    graphics.pose().scale(titleScale, titleScale);
                     graphics.text(font, title.text(), 0, 0, TITLE, false);
                     graphics.pose().popMatrix();
                     graphics.fill(x0, y0 + title.y() + 15, x0 + w, y0 + title.y() + 16, 0xFFB08050);
@@ -294,7 +341,7 @@ public class GuideScreen extends Screen {
                 case DiagramElement diagram -> {
                     if (diagram.type().equals("brick_chain")) drawBrickChain(graphics, x0 + (w - 114) / 2, y0 + diagram.y(), mouseX, mouseY);
                     else if (diagram.type().equals("order")) drawOrderDiagram(graphics, x0 + (w - 110) / 2, y0 + diagram.y(), mouseX, mouseY);
-                    else drawFurnaceDiagram(graphics, x0 + (w - 111) / 2, y0 + diagram.y(), mouseX, mouseY);
+                    else drawFurnaceDiagram(graphics, x0, w, y0 + diagram.y(), mouseX, mouseY);
                 }
                 case AnimationElement animation -> drawAnimation(graphics, animation, x0, y0, w);
                 case ShowcaseElement showcase -> drawShowcase(graphics, showcase, x0, y0, w, mouseX, mouseY);
@@ -435,7 +482,7 @@ public class GuideScreen extends Screen {
         // Caption of this step, centered, up to two lines.
         Component caption = Component.translatable("guide.metallurgia." + anim.name() + "." + frame);
         List<FormattedCharSequence> lines = font.split(caption, w);
-        for (int i = 0; i < lines.size() && i < 2; i++) {
+        for (int i = 0; i < lines.size() && i < 3; i++) {
             graphics.text(font, lines.get(i), x0 + (w - font.width(lines.get(i))) / 2, dotsY + 9 + i * LINE, HEADING, false);
         }
     }
@@ -567,10 +614,11 @@ public class GuideScreen extends Screen {
         arrow(graphics, x + 36, y + 6);
         icon(graphics, ModItems.FURNACE_CLAY.toStack(), x + 48, y + 2, mx, my);
         arrow(graphics, x + 62, y + 6);
-        graphics.text(font, Component.translatable("guide.metallurgia.diagram.fire"), x + 60, y + 21, 0xFF8A3A10, false);
+        Component fire = Component.translatable("guide.metallurgia.diagram.fire");
+        graphics.text(font, fire, x + 69 - font.width(fire) / 2, y + 21, 0xFF8A3A10, false);
         icon(graphics, ModItems.FURNACE_BRICK.toStack(), x + 74, y + 2, mx, my);
         arrow(graphics, x + 86, y + 6);
-        graphics.text(font, "x4", x + 89, y + 21, 0xFF5A4A30, false);
+        graphics.text(font, "x4", x + 89, y - 6, 0xFF5A4A30, false);
         icon(graphics, ModItems.FURNACE_BRICKS.toStack(), x + 98, y + 2, mx, my);
     }
 
@@ -580,20 +628,23 @@ public class GuideScreen extends Screen {
     }
 
     /** The two layers of the smallest furnace, drawn with the real blocks' icons. */
-    private void drawFurnaceDiagram(GuiGraphicsExtractor graphics, int x, int y, int mx, int my) {
+    private void drawFurnaceDiagram(GuiGraphicsExtractor graphics, int x, int w, int y, int mx, int my) {
         ItemStack brick = ModItems.FURNACE_BRICKS.toStack();
         ItemStack[][] base = {{brick, brick, brick}, {brick, ItemStack.EMPTY, brick}, {brick, ModItems.FIREBOX.toStack(), brick}};
         ItemStack[][] body = {{brick, brick, brick}, {brick, ItemStack.EMPTY, brick}, {brick, ModItems.FURNACE_CONTROLLER.toStack(), brick}};
-        layer(graphics, Component.translatable("guide.metallurgia.diagram.body"), body, x, y, mx, my);
-        layer(graphics, Component.translatable("guide.metallurgia.diagram.base"), base, x + 60, y, mx, my);
-        graphics.text(font, Component.translatable("guide.metallurgia.diagram.front"), x, y + 68, 0xFF5A4A30, false);
+        layer(graphics, Component.translatable("guide.metallurgia.diagram.body"), body, x, w, y, mx, my);
+        layer(graphics, Component.translatable("guide.metallurgia.diagram.base"), base, x, w, y + 56, mx, my);
+        List<FormattedCharSequence> note = font.split(Component.translatable("guide.metallurgia.diagram.front"), w);
+        for (int i = 0; i < note.size() && i < 2; i++) graphics.text(font, note.get(i), x, y + 114 + i * LINE, 0xFF5A4A30, false);
     }
 
-    private void layer(GuiGraphicsExtractor graphics, Component label, ItemStack[][] cells, int x, int y, int mx, int my) {
-        graphics.text(font, label, x, y, INK, false);
+    /** One ring as a 3x3 grid, with its name to the right (wrapped). */
+    private void layer(GuiGraphicsExtractor graphics, Component label, ItemStack[][] cells, int x, int w, int y, int mx, int my) {
+        List<FormattedCharSequence> lines = font.split(label, Math.max(20, w - 58));
+        for (int i = 0; i < lines.size() && i < 3; i++) graphics.text(font, lines.get(i), x + 57, y + 14 + i * LINE, HEADING, false);
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
-                int cx = x + col * 17, cy = y + 10 + row * 17;
+                int cx = x + col * 17, cy = y + row * 17;
                 graphics.fill(cx, cy, cx + 17, cy + 17, 0xFF8B7355);
                 graphics.fill(cx + 1, cy + 1, cx + 16, cy + 16, 0xFFE6D8B4);
                 ItemStack stack = cells[row][col];
@@ -607,6 +658,21 @@ public class GuideScreen extends Screen {
 
     // ---- input ----
 
+    /** Jumps to a chapter by id (used by the client tests that take pictures of the book). */
+    public void openChapter(String id) {
+        for (int i = 0; i < GuideBook.CHAPTERS.size() && i < chapterStart.size(); i++) {
+            if (GuideBook.CHAPTERS.get(i).id().equals(id)) {
+                spread = chapterStart.get(i) & ~1;
+                sidebarScroll = Math.max(0, i - 3);
+            }
+        }
+    }
+
+    /** Turns n spreads forward (negative: back). */
+    public void turnPages(int n) {
+        turn(n);
+    }
+
     private void turn(int delta) {
         int last = Math.max(0, (pages.size() - 1) & ~1);
         spread = Math.max(0, Math.min(last, spread + delta * 2));
@@ -618,8 +684,9 @@ public class GuideScreen extends Screen {
         // Chapter list.
         int x = bookX + 10, y = bookY + 26;
         if (mx >= x - 2 && mx < bookX + SIDEBAR_W - 4 && my >= y) {
-            int i = (int) ((my - y) / rowHeight());
-            if (i >= 0 && i < chapterStart.size()) {
+            int row = (int) ((my - y) / rowHeight());
+            int i = row + sidebarScroll;
+            if (row >= 0 && row < visibleRows() && i < chapterStart.size()) {
                 spread = chapterStart.get(i) & ~1;
                 return true;
             }
@@ -641,7 +708,8 @@ public class GuideScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
-        if (scrollY != 0) turn(scrollY < 0 ? 1 : -1);
+        if (scrollY != 0 && x < bookX + SIDEBAR_W) sidebarScroll += scrollY < 0 ? 3 : -3; // over the chapter list: scroll it
+        else if (scrollY != 0) turn(scrollY < 0 ? 1 : -1);
         return true;
     }
 

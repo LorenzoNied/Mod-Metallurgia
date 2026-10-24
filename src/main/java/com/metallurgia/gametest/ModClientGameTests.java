@@ -1,0 +1,85 @@
+package com.metallurgia.gametest;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
+import com.metallurgia.client.GuideScreen;
+import com.metallurgia.furnace.FireboxBlock;
+import com.metallurgia.furnace.FurnaceControllerBlock;
+import com.metallurgia.furnace.FurnaceStructure;
+import com.metallurgia.guide.GuideBookItem;
+import com.metallurgia.guide.OpenGuidePayload;
+import com.metallurgia.registry.ModBlocks;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Client tests (./gradlew runClientGametest): the real game opens, makes a world, builds the furnace
+ * exactly like the manual shows and takes pictures of it and of the manual's pages
+ * (build/clientgametest/screenshots). Used to check the book's pictures by eye.
+ */
+public class ModClientGameTests implements FabricClientGameTest {
+    private static final List<String> CHAPTERS = List.of("furnace", "casting", "chimney", "repair", "runes", "orders");
+
+    public ModClientGameTests() {}
+
+    @Override
+    public void runTest(ClientGameTestContext context) {
+        // Portuguese, like the player.
+        CompletableFuture<Void> reload = context.computeOnClient(mc -> {
+            mc.options.languageCode = "pt_br";
+            mc.getLanguageManager().setSelected("pt_br");
+            return mc.reloadResourcePacks();
+        });
+        context.waitFor(mc -> reload.isDone(), 2400);
+
+        try (TestSingleplayerContext world = context.worldBuilder().create()) {
+            world.getServer().runCommand("time set day");
+            world.getServer().runCommand("weather clear");
+            // The 3x3 furnace of the manual, 4 blocks in front (north) of the player.
+            String result = world.getServer().computeOnServer(server -> {
+                ServerLevel level = server.overworld();
+                var player = server.getPlayerList().getPlayers().getFirst();
+                BlockPos origin = player.blockPosition().north(6).west(1);
+                BlockState bricks = ModBlocks.FURNACE_BRICKS.get().defaultBlockState();
+                for (int x = 0; x < 3; x++) for (int z = 0; z < 3; z++) for (int y = 0; y < 3; y++) {
+                    boolean wall = x != 1 || z != 1;
+                    level.setBlockAndUpdate(origin.offset(x, y, z), y < 2 && wall ? bricks : Blocks.AIR.defaultBlockState());
+                }
+                // Front = south side (towards the player): firebox below, controller above, both facing south.
+                level.setBlockAndUpdate(origin.offset(1, 0, 2), ModBlocks.FIREBOX.get().defaultBlockState().setValue(FireboxBlock.FACING, Direction.SOUTH));
+                BlockPos controller = origin.offset(1, 1, 2);
+                level.setBlockAndUpdate(controller, ModBlocks.FURNACE_CONTROLLER.get().defaultBlockState().setValue(FurnaceControllerBlock.FACING, Direction.SOUTH));
+                var check = FurnaceStructure.check(level, controller, Direction.SOUTH);
+                return check.valid() ? "valid, capacity " + check.capacity() : "INVALID: " + check.error().getString();
+            });
+            System.out.println("[metallurgia-client-test] furnace like the manual: " + result);
+            world.getServer().runCommand("tp @a ~ ~ ~ 180 20");
+            context.waitTicks(40);
+            context.takeScreenshot("metallurgia_furnace_world");
+
+            OpenGuidePayload payload = world.getServer().computeOnServer(server -> GuideBookItem.createPayload(server.overworld()));
+            context.setScreen(() -> new GuideScreen(payload));
+            context.waitForScreen(GuideScreen.class);
+            for (String chapter : CHAPTERS) {
+                context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openChapter(chapter));
+                context.waitTicks(5);
+                context.takeScreenshot("metallurgia_book_" + chapter + "_1");
+                int spreads = chapter.equals("furnace") ? 5 : 2;
+                for (int s = 2; s <= spreads; s++) {
+                    context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).turnPages(1));
+                    context.waitTicks(5);
+                    context.takeScreenshot("metallurgia_book_" + chapter + "_" + s);
+                }
+            }
+            context.setScreen(() -> null);
+        }
+    }
+}

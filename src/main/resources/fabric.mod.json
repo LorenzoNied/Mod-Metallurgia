@@ -11,7 +11,8 @@
     "main": ["com.metallurgia.Metallurgia"],
     "client": ["com.metallurgia.MetallurgiaClient"],
     "fabric-datagen": ["com.metallurgia.datagen.ModDataGenerators"],
-    "fabric-gametest": ["com.metallurgia.gametest.ModGameTests"]
+    "fabric-gametest": ["com.metallurgia.gametest.ModGameTests"],
+    "fabric-client-gametest": ["com.metallurgia.gametest.ModClientGameTests"]
   },
   "mixins": ["metallurgia.mixins.json"],
   "depends": {
