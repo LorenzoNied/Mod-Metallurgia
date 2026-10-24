@@ -15,13 +15,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Checks whether the blocks around a controller form a valid furnace, 3x3 or 5x5:
+ * Checks whether the blocks around a controller form a valid furnace, 3x3 or 5x5. It is a tower of
+ * rings of wall blocks, hollow inside all the way down to the ground (no full base):
  * <pre>
- *  body (3x3: 1-3 layers, 5x5: 1-4 layers):     T T T        T T T T T
- *    a ring of wall blocks, hollow inside,      T . T        T . . . T
- *    the controller is one of the ring blocks   T T T        T . . . T   ...
- *  base (bottom layer): full square of walls with exactly one firebox
- *    on a side (not in a corner)
+ *   upper rings (3x3: 1-3, 5x5: 1-4):   T T T        T T T T T
+ *     the controller is in the first    T . T        T . . . T
+ *     one, in the middle of a side      T C T        T . . . T   ...
+ *   bottom ring: the firebox sits        T T T
+ *     right under the controller        T . T
+ *                                       T F T
  * </pre>
  * The controller sits in the middle of a side and faces outwards. Behind it, a 3x3 furnace
  * has the opposite wall two blocks in; a 5x5 furnace is still hollow there, which is how the
@@ -75,19 +77,13 @@ public final class FurnaceStructure {
         int[] minTemp = {Integer.MAX_VALUE};
         List<BlockPos> walls = new ArrayList<>();
 
-        // 1. Find the base: the first layer below the controller whose center is filled.
-        int baseY = Integer.MIN_VALUE;
-        for (int dy = 1; dy <= maxLayers; dy++) {
-            BlockPos c = center.below(dy);
-            if (!level.isLoaded(c)) return UNLOADED;
-            if (!level.getBlockState(c).isAir()) {
-                baseY = c.getY();
-                break;
-            }
+        // 1. The bottom ring is the layer of the firebox, right under the controller.
+        BlockPos firebox = controller.below();
+        if (!level.isLoaded(firebox)) return UNLOADED;
+        if (!level.getBlockState(firebox).is(ModBlocks.FIREBOX.get())) {
+            return Result.error("firebox_missing", firebox, false);
         }
-        if (baseY == Integer.MIN_VALUE) {
-            return Result.error("no_base", center.below(), false);
-        }
+        int baseY = firebox.getY();
 
         // 2. Body layers: from the base up, each hollow inside with a complete ring of walls.
         List<BlockPos> interior = new ArrayList<>();
@@ -141,31 +137,26 @@ public final class FurnaceStructure {
             bodyWalls.addAll(controllers);
         }
 
-        // 3. Base: the full square is walls, except exactly one firebox on a side (not a corner).
+        // 3. Bottom ring: hollow inside (open to the ground), walls all around, the firebox in front.
         BlockPos baseCenter = new BlockPos(center.getX(), baseY, center.getZ());
-        BlockPos firebox = null;
-        List<BlockPos> baseEdge = new ArrayList<>();
-        for (BlockPos p : square(baseCenter, half)) {
+        for (BlockPos p : square(baseCenter, half - 1)) {
             if (!level.isLoaded(p)) return UNLOADED;
-            boolean onEdge = Math.abs(p.getX() - baseCenter.getX()) == half || Math.abs(p.getZ() - baseCenter.getZ()) == half;
+            if (!level.getBlockState(p).isAir()) return Result.error("interior", p, false);
+        }
+        interior.addAll(square(baseCenter, half - 1));
+        List<BlockPos> baseEdge = new ArrayList<>();
+        for (BlockPos p : perimeter(baseCenter, half)) {
+            if (!level.isLoaded(p)) return UNLOADED;
+            baseEdge.add(p);
+            if (p.equals(firebox)) continue;
             BlockState state = level.getBlockState(p);
-            if (state.is(ModBlocks.FIREBOX.get())) {
-                int dx = Math.abs(p.getX() - baseCenter.getX()), dz = Math.abs(p.getZ() - baseCenter.getZ());
-                boolean side = (dx == half) != (dz == half); // on an edge, but not on two edges (a corner)
-                if (!side) return Result.error("firebox_position", p, false);
-                if (firebox != null) return Result.error("firebox_many", p, false);
-                firebox = p;
-                baseEdge.add(p);
-                continue;
-            }
+            if (state.is(ModBlocks.FIREBOX.get())) return Result.error("firebox_many", p, false);
             FurnaceWall wall = ModDataMaps.wall(state);
             if (wall == null) return Result.error("wall", p, true);
             minLevel[0] = Math.min(minLevel[0], wall.level());
             minTemp[0] = Math.min(minTemp[0], wall.maxTemperature());
             walls.add(p);
-            if (onEdge) baseEdge.add(p);
         }
-        if (firebox == null) return Result.error("firebox_missing", baseCenter, false);
 
         // 4. Attachments on the outside: faucets on body walls (pointing away), bellows on base walls.
         List<BlockPos> faucets = new ArrayList<>();

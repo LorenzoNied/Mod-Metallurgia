@@ -194,7 +194,8 @@ public class ModGameTests {
         BlockState bricks = ModBlocks.FURNACE_BRICKS.get().defaultBlockState();
         for (int x = 0; x < 3; x++) {
             for (int z = 0; z < 3; z++) {
-                helper.setBlock(new BlockPos(x, 0, z), bricks);
+                // Two rings: hollow inside down to the ground.
+                helper.setBlock(new BlockPos(x, 0, z), x == 1 && z == 1 ? Blocks.AIR.defaultBlockState() : bricks);
                 helper.setBlock(new BlockPos(x, 1, z), x == 1 && z == 1 ? Blocks.AIR.defaultBlockState() : bricks);
                 helper.setBlock(new BlockPos(x, 2, z), Blocks.AIR.defaultBlockState());
             }
@@ -205,13 +206,13 @@ public class ModGameTests {
         return controller;
     }
 
-    /** A complete furnace is valid (level 1, 1200 °C, 1000 mB); removing a wall gives a "wall missing" error. */
+    /** A complete furnace is valid (level 1, 1200 °C, 2000 mB: two hollow blocks); removing a wall gives a "wall missing" error. */
     @GameTest
     public void furnaceValidation(GameTestHelper helper) {
         BlockPos controller = helper.absolutePos(buildFurnace(helper));
         var result = FurnaceStructure.check(helper.getLevel(), controller, Direction.NORTH);
         helper.assertTrue(result.valid(), "Furnace should be valid: " + result.error());
-        helper.assertTrue(result.level() == 1 && result.maxTemperature() == 1200 && result.capacity() == 1000,
+        helper.assertTrue(result.level() == 1 && result.maxTemperature() == 1200 && result.capacity() == 2000,
                 "Unexpected level/limit/capacity: " + result.level() + " " + result.maxTemperature() + " " + result.capacity());
         helper.setBlock(new BlockPos(0, 1, 1), Blocks.AIR.defaultBlockState());
         var broken = FurnaceStructure.check(helper.getLevel(), controller, Direction.NORTH);
@@ -315,24 +316,24 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** A 5x5 furnace with one body layer: 3x3 hollow inside = 9000 mB and 27 item slots, level 2 with vanilla bricks. */
+    /** A 5x5 furnace with two rings: 3x3 hollow inside on both = 18000 mB and 27 item slots, level 2 with vanilla bricks. */
     @GameTest
     public void furnace5x5(GameTestHelper helper) {
         BlockState bricks = Blocks.BRICKS.defaultBlockState();
         for (int x = 0; x < 5; x++) {
             for (int z = 0; z < 5; z++) {
-                helper.setBlock(new BlockPos(x, 0, z), bricks);
                 boolean inside = x > 0 && x < 4 && z > 0 && z < 4;
+                helper.setBlock(new BlockPos(x, 0, z), inside ? Blocks.AIR.defaultBlockState() : bricks);
                 helper.setBlock(new BlockPos(x, 1, z), inside ? Blocks.AIR.defaultBlockState() : bricks);
                 helper.setBlock(new BlockPos(x, 2, z), Blocks.AIR.defaultBlockState());
             }
         }
-        helper.setBlock(new BlockPos(1, 0, 0), ModBlocks.FIREBOX.get().defaultBlockState().setValue(FireboxBlock.FACING, Direction.NORTH));
+        helper.setBlock(new BlockPos(2, 0, 0), ModBlocks.FIREBOX.get().defaultBlockState().setValue(FireboxBlock.FACING, Direction.NORTH));
         BlockPos controller = new BlockPos(2, 1, 0);
         helper.setBlock(controller, ModBlocks.FURNACE_CONTROLLER.get().defaultBlockState().setValue(FurnaceControllerBlock.FACING, Direction.NORTH));
         var result = FurnaceStructure.check(helper.getLevel(), helper.absolutePos(controller), Direction.NORTH);
         helper.assertTrue(result.valid(), "5x5 furnace should be valid: " + result.error());
-        helper.assertTrue(result.size() == 5 && result.capacity() == 9000 && result.itemSlots() == 27 && result.level() == 2
+        helper.assertTrue(result.size() == 5 && result.capacity() == 18000 && result.itemSlots() == 27 && result.level() == 2
                         && result.maxTemperature() == 1600,
                 "Unexpected 5x5 values: size " + result.size() + ", " + result.capacity() + " mB, " + result.itemSlots() + " slots, level " + result.level());
         helper.succeed();

@@ -17,8 +17,8 @@ public final class ModGuideTexts {
         String p = "guide.metallurgia.";
         add.accept("item.metallurgia.guide_book", pt ? "Manual do Ferreiro" : "Smith's Manual");
         t("index", "Capítulos", "Chapters");
-        t("diagram.body", "Corpo", "Body");
-        t("diagram.base", "Base", "Base");
+        t("diagram.body", "Anel de cima", "Top ring");
+        t("diagram.base", "Anel de baixo", "Bottom ring");
         t("diagram.front", "Embaixo: frente do forno", "Bottom row: furnace front");
         t("diagram.fire", "forno", "smelt");
 
@@ -55,10 +55,10 @@ public final class ModGuideTexts {
         t("furnace.1", "Do barro ao bloco de tijolos:", "From clay to brick block:");
         t("furnace.1a", "1. Argila + areia = 2 barros.", "1. Clay + sand = 2 furnace clay.");
         t("furnace.1b", "2. Queime o barro na fornalha.", "2. Fire the clay in a furnace.");
-        t("furnace.1c", "3. 4 tijolos = 1 bloco. São 16 blocos.", "3. 4 bricks = 1 block. You need 16.");
+        t("furnace.1c", "3. 4 tijolos = 1 bloco. São 14 blocos.", "3. 4 bricks = 1 block. You need 14.");
         t("furnace.1d", "4. Controlador e Boca de Fogo:", "4. Controller and Firebox:");
-        t("furnace.2", "Base 3x3 com a boca de fogo; anel com o controlador. Clique no controlador para checar.",
-                "3x3 base with the firebox; a ring with the controller. Click the controller to check.");
+        t("furnace.2", "Dois anéis de pedra, ocos até o chão: a boca de fogo no anel de baixo, o controlador logo acima dela.",
+                "Two stone rings, hollow down to the ground: the firebox in the bottom ring, the controller right above it.");
         t("furnace.3", "Combustível: madeira 900° · carvão 1.300° · coque 1.700° · blaze 2.400° · brasânio 3.000°.",
                 "Fuel: wood 900° · coal 1,300° · coke 1,700° · blaze 2,400° · brasanium 3,000°.");
         t("furnace.4", "Acima do limite da parede os tijolos racham. Troque os rachados!", "Above the wall limit bricks crack. Replace cracked ones!");
@@ -99,7 +99,7 @@ public final class ModGuideTexts {
         t("alloys.3", "A tela avisa qual liga quase deu certo.", "The screen tells you which alloy almost worked.");
 
         t("levels.title", "Forno 5x5", "The 5x5 Furnace");
-        t("levels.1", "Base 5x5, até 4 anéis: mais metal, esquenta mais devagar.", "5x5 base, up to 4 rings: more metal, heats slower.");
+        t("levels.1", "Anéis 5x5, até 5 de altura: mais metal, esquenta mais devagar.", "5x5 rings, up to 5 high: more metal, heats slower.");
         t("levels.2", "O nível é o da parede mais fraca.", "The level is that of the weakest wall.");
         t("levels.3", "Veja \"Os 5 Fornos\" e a \"Tabela de Fusão\".", "See \"The 5 Furnaces\" and the \"Melting Table\".");
 

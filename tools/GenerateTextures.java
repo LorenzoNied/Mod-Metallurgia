@@ -1157,15 +1157,15 @@ public class GenerateTextures {
         return img;
     }
 
-    /** A furnace: base layer at baseY, 'rings' body layers from bodyY; the front (controller, firebox) is at z = size - 1. */
+    /** A furnace: the bottom ring (with the firebox) at baseY, "rings" upper rings from bodyY; front (controller over firebox) at z = size - 1. */
     static void furnace(java.util.List<Box> boxes, int size, int baseY, int bodyY, int rings, java.util.Map<String, BufferedImage> t) {
         int mid = size / 2;
         for (int x = 0; x < size; x++) {
             for (int z = 0; z < size; z++) {
+                boolean wall = x == 0 || z == 0 || x == size - 1 || z == size - 1;
+                if (!wall) continue; // hollow inside, down to the ground
                 boolean fire = x == mid && z == size - 1;
                 boxes.add(fire ? cube(x, baseY, z, t.get("bricks"), t.get("firebox"), t.get("bricks")) : cube(x, baseY, z, t.get("bricks")));
-                boolean wall = x == 0 || z == 0 || x == size - 1 || z == size - 1;
-                if (!wall) continue;
                 for (int r = 0; r < rings; r++) {
                     boolean controller = r == 0 && x == mid && z == size - 1;
                     boxes.add(controller ? cube(x, bodyY + r, z, t.get("bricks"), t.get("controller"), t.get("bricks"))

@@ -503,7 +503,7 @@ public class GuideScreen extends Screen {
     /** The two layers of the smallest furnace, drawn with the real blocks' icons. */
     private void drawFurnaceDiagram(GuiGraphicsExtractor graphics, int x, int y, int mx, int my) {
         ItemStack brick = ModItems.FURNACE_BRICKS.toStack();
-        ItemStack[][] base = {{brick, brick, brick}, {brick, brick, brick}, {brick, ModItems.FIREBOX.toStack(), brick}};
+        ItemStack[][] base = {{brick, brick, brick}, {brick, ItemStack.EMPTY, brick}, {brick, ModItems.FIREBOX.toStack(), brick}};
         ItemStack[][] body = {{brick, brick, brick}, {brick, ItemStack.EMPTY, brick}, {brick, ModItems.FURNACE_CONTROLLER.toStack(), brick}};
         layer(graphics, Component.translatable("guide.metallurgia.diagram.body"), body, x, y, mx, my);
         layer(graphics, Component.translatable("guide.metallurgia.diagram.base"), base, x + 60, y, mx, my);
