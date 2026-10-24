@@ -116,6 +116,7 @@ public final class GuideBook {
                     gallery(ForgedKind.Category.WEAPON, text("weapons.1"), text("weapons.2"))),
             chapter("armor", () -> ModItems.FORGED.get(ForgedKind.CHESTPLATE).toStack(),
                     gallery(ForgedKind.Category.ARMOR, text("armor.1"), text("armor.2"))),
+            chapter("arrows", () -> ModItems.FORGED_ARROW.toStack(), text("arrows.1"), animation("anim_arrows", 3, 105, 71), text("arrows.2")),
             chapter("shields", () -> ModItems.FORGED.get(ForgedKind.SHIELD).toStack(),
                     text("shields.1"), new Showcase(ForgedKind.SHIELD), assembly(ForgedKind.SHIELD)),
             chapter("horses", () -> ModItems.FORGED.get(ForgedKind.HORSESHOES).toStack(),

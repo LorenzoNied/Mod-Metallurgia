@@ -376,6 +376,7 @@ public class GenerateTextures {
     // Blades are drawn by blade() instead, along the diagonal like Minecraft swords.
     static final java.util.Map<String, String[]> CAVITIES = new java.util.LinkedHashMap<>();
     static {
+        CAVITIES.put("arrowhead", grid(3, ".....##.....", "....####....", "...######...", "..########..", ".....##.....", ".....##....."));
         CAVITIES.put("ingot", grid(4, "...######...", "..########..", "..########..", "..########..", "...######..."));
         CAVITIES.put("nugget", grid(4, ".....##.....", "....####....", "....####....", ".....##....."));
         CAVITIES.put("plate", grid(1, ".##########.", ".##########.", ".##########.", ".##########.", ".##########.",
@@ -1136,6 +1137,20 @@ public class GenerateTextures {
             if (d <= 2.9) skimmer.setRGB(x, y, opaque(d > 2.1 ? 0x5A5A60 : (x + y) % 2 == 0 ? 0x2A2A2E : 0xA0A0A8));
         }
         save(skimmer, new File(itemDir, "skimmer.png"));
+        // Forged arrow item: shaft and feathers (layer 0, real colors) + a grayscale arrowhead (layer 1, tinted with the metal).
+        File forgedDir = new File(itemDir, "forged");
+        BufferedImage shaft = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage head = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        drawLine(shaft, 3, 12, 11, 4, WOOD);
+        for (int i = 0; i < 3; i++) {                     // white fletching at the back end
+            shaft.setRGB(1 + i, 12 + i - 1, opaque(0xF0F0F0));
+            shaft.setRGB(2 + i, 13 + i - 1 > 15 ? 15 : 13 + i - 1, opaque(0xD0D0D0));
+            shaft.setRGB(3 + i, 14 - i, opaque(0xE8E8E8));
+        }
+        int[][] tip = {{11, 4}, {12, 3}, {13, 2}, {12, 2}, {13, 3}, {11, 3}, {12, 4}, {14, 1}, {10, 3}, {12, 5}};
+        for (int[] p : tip) head.setRGB(p[0], p[1], opaque(p[0] + p[1] > 15 ? 0x9A9A9A : 0xE0E0E0));
+        save(shaft, new File(forgedDir, "arrow_shaft.png"));
+        save(head, new File(forgedDir, "arrow_head.png"));
         System.out.println("Generated mechanics textures");
     }
 
@@ -1630,6 +1645,33 @@ public class GenerateTextures {
             slagFrames.add(boxes);
         }
         saveFrames(slagFrames, 12, out, "anim_slag");
+        // 11. Forged arrows: parts, the arrows, a fire arrow flying.
+        BufferedImage feather = solid(0xF0F0F0, 41), brasanium = solid(0xFF6A1A, 42), flame = solid(0xFFC040, 43);
+        var arrowFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            boxes.add(box(0, 0, 0, 2.4, 0.05, 1.2, solid(0xC8B48C, 44)));            // a board to lay things on
+            if (i == 0) {
+                boxes.add(box(0.2, 0.05, 0.4, 0.5, 0.12, 0.7, iron));                    // arrowhead
+                boxes.add(box(0.8, 0.05, 0.52, 1.8, 0.1, 0.58, wood));                   // stick
+                boxes.add(box(2.0, 0.05, 0.4, 2.25, 0.08, 0.7, feather));                // feather
+            } else if (i == 1) {
+                for (int a = 0; a < 4; a++) {
+                    double z = 0.15 + a * 0.25;
+                    boxes.add(box(0.3, 0.05, z, 1.9, 0.09, z + 0.05, wood));
+                    boxes.add(box(0.15, 0.05, z - 0.04, 0.3, 0.1, z + 0.09, iron));
+                    boxes.add(box(1.9, 0.05, z - 0.05, 2.2, 0.08, z + 0.1, feather));
+                }
+            } else {
+                double y = 0.9;
+                boxes.add(box(0.6, y, 0.55, 2.0, y + 0.05, 0.6, wood));
+                boxes.add(box(0.45, y - 0.03, 0.51, 0.6, y + 0.08, 0.64, brasanium));
+                boxes.add(box(2.0, y - 0.03, 0.5, 2.3, y + 0.06, 0.65, feather));
+                sparks(boxes, 0.6, y, 0.57, flame, 13);
+            }
+            arrowFrames.add(boxes);
+        }
+        saveFrames(arrowFrames, 28, out, "anim_arrows");
         System.out.println("Generated guide animations");
     }
 }

@@ -40,7 +40,8 @@ public final class ModMoldShapes {
             new Entry("glaive_blade", 3, 270, "Glaive Blade", "Lâmina de Glaive"),
             new Entry("flanged_mace_head", 3, 270, "Flanged Mace Head", "Cabeça de Maça Flangeada"),
             new Entry("warhammer_head", 4, 450, "Warhammer Head", "Cabeça de Martelo de Guerra"),
-            new Entry("war_axe_head", 4, 360, "War Axe Head", "Cabeça de Machado de Guerra")
+            new Entry("war_axe_head", 4, 360, "War Axe Head", "Cabeça de Machado de Guerra"),
+            new Entry("arrowhead", 1, 20, "Arrowhead", "Ponta de Flecha")
     );
 
     public static void bootstrap(BootstrapContext<MoldShape> context) {

@@ -101,6 +101,8 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         ItemStack result = new ItemStack(this.result, count);
         if (this.result instanceof ForgedItem forged) {
             ForgedStats.apply(result, forged.kind(), metal, puritySum / mainCount, allQuenched, streakSum / mainCount, registries);
+        } else if (this.result instanceof ForgedArrowItem) {
+            ForgedArrowItem.setMetal(result, metal); // arrows only keep their metal
         }
         return result;
     }

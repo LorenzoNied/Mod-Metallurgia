@@ -9,7 +9,7 @@
   "environment": "*",
   "entrypoints": {
     "main": ["com.metallurgia.Metallurgia"],
-    "client": ["com.metallurgia.MetallurgiaClient"],
+    "client": ["com.metallurgia.MetallurgiaClient", "com.metallurgia.client.MechanicsClient"],
     "fabric-datagen": ["com.metallurgia.datagen.ModDataGenerators"],
     "fabric-gametest": ["com.metallurgia.gametest.ModGameTests"],
     "fabric-client-gametest": ["com.metallurgia.gametest.ModClientGameTests"]

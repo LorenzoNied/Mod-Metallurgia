@@ -16,5 +16,9 @@ public final class ModEntities {
             ENTITIES.registerEntityType("throwing_knife", ThrowingKnifeEntity::new, MobCategory.MISC,
                     builder -> builder.sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).noLootTable());
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.metallurgia.forging.ForgedArrowEntity>> FORGED_ARROW =
+            ENTITIES.registerEntityType("forged_arrow", com.metallurgia.forging.ForgedArrowEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).noLootTable());
+
     private ModEntities() {}
 }

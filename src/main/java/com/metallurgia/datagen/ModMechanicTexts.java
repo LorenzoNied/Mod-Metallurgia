@@ -49,6 +49,20 @@ public final class ModMechanicTexts {
                 "2. Escumadeira no controlador", "2. Skimmer on the controller",
                 "3. Metal limpo + Escória", "3. Clean metal + Slag");
 
+        // ---- forged arrows ----
+        k("item.metallurgia.forged_arrow", "Flecha Forjada", "Forged Arrow");
+        k("item.metallurgia.forged_arrow.named", "Flecha de %s", "%s Arrow");
+        k("entity.metallurgia.forged_arrow", "Flecha Forjada", "Forged Arrow");
+        g("arrows.title", "Flechas Forjadas", "Forged Arrows");
+        g("arrows.1", "Funda uma Ponta de Flecha (molde novo, 20 mB). Na Bancada de Ferreiro: 1 ponta + 1 graveto + 1 pena = 4 flechas. Arco e besta atiram elas.",
+                "Cast an Arrowhead (new mold, 20 mB). On the Smithing Bench: 1 head + 1 stick + 1 feather = 4 arrows. Bows and crossbows shoot them.");
+        g("arrows.2", "Metal mais forte = mais dano. Brasânio põe fogo · prata machuca mais os mortos-vivos · umbrálio cura você · lumínio faz o alvo brilhar · mithril cai menos (vai mais longe).",
+                "Stronger metal = more damage. Brasanium sets fire · silver hurts undead more · umbralium heals you · luminium makes the target glow · mithril falls less (goes farther).");
+        steps("anim_arrows",
+                "1. Ponta + graveto + pena", "1. Head + stick + feather",
+                "2. 4 Flechas Forjadas", "2. 4 Forged Arrows",
+                "3. Ponta de brasânio: flecha de fogo!", "3. Brasanium head: fire arrow!");
+
         // ---- h) chimney ----
         k("block.metallurgia.chimney", "Chaminé", "Chimney");
         g("chimney.title", "Chaminé", "Chimney");

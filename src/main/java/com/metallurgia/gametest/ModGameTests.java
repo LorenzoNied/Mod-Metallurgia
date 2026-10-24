@@ -526,6 +526,27 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Forged arrows: arrowhead + stick + feather = 4 arrows of that metal, shot by bows; cobalt hits harder than iron, silver hurts undead more. */
+    @GameTest
+    public void forgedArrows(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        ItemStack arrows = AssemblyRecipe.find(List.of(part(Metal.COBALT, "arrowhead", 30, false, 1), new ItemStack(Items.STICK), new ItemStack(Items.FEATHER)), registries);
+        helper.assertTrue(arrows != null && arrows.is(ModItems.FORGED_ARROW.get()) && arrows.getCount() == 4, "Arrowhead + stick + feather = 4 forged arrows");
+        helper.assertTrue(arrows.get(ModDataComponents.CAST_METAL.get()) == Metal.COBALT, "The arrows keep the metal");
+        helper.assertTrue(arrows.is(net.minecraft.tags.ItemTags.ARROWS), "Bows must accept them");
+        ItemStack ironArrow = new ItemStack(ModItems.FORGED_ARROW.get());
+        com.metallurgia.forging.ForgedArrowItem.setMetal(ironArrow, Metal.IRON);
+        var cobalt = new com.metallurgia.forging.ForgedArrowEntity(helper.getLevel(), 0, 100, 0, arrows.copyWithCount(1), null);
+        var iron = new com.metallurgia.forging.ForgedArrowEntity(helper.getLevel(), 0, 100, 0, ironArrow, null);
+        helper.assertTrue(cobalt.forgedDamage() > iron.forgedDamage() && iron.forgedDamage() > 2.0, "Cobalt arrows hit harder than iron ones, iron more than vanilla");
+        ItemStack silverArrow = new ItemStack(ModItems.FORGED_ARROW.get());
+        com.metallurgia.forging.ForgedArrowItem.setMetal(silverArrow, Metal.SILVER);
+        var silver = new com.metallurgia.forging.ForgedArrowEntity(helper.getLevel(), 0, 100, 0, silverArrow, null);
+        var zombie = helper.spawn(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
+        helper.assertTrue(silver.damageMultiplier(zombie) > 1F && iron.damageMultiplier(zombie) == 1F, "Silver arrows hurt undead more");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

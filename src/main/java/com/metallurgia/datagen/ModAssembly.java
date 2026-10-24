@@ -62,6 +62,9 @@ public final class ModAssembly {
         add(context, ForgedKind.SHIELD, "plate", 3, shape("handle", 1), rivets(2));
         add(context, ForgedKind.HORSE_ARMOR, "plate", 5, rivets(4), item(Items.LEATHER, 3));
         add(context, ForgedKind.HORSESHOES, "plate", 1, rivets(4));
+        // Forged arrows: an arrowhead of any metal + a stick + a feather = 4 arrows.
+        context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged_arrow")),
+                new AssemblyRecipe(ModRegistries.shapeKey("arrowhead"), 1, List.of(item(Items.STICK, 1), item(Items.FEATHER, 1)), ModItems.FORGED_ARROW.get(), 4));
     }
 
     private static void add(BootstrapContext<AssemblyRecipe> context, ForgedKind kind, String mainShape, int mainCount, Extra... extras) {

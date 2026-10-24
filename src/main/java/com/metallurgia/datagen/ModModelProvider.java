@@ -142,6 +142,10 @@ public class ModModelProvider extends FabricModelProvider {
 
         // Forged items: the metal part takes the color stored in custom_model_data (set when assembled).
         ItemTintSource metalTint = new CustomModelDataSource(0, 0xA0A0A0);
+        // Forged arrow: shaft and feathers as they are (layer 0), the arrowhead in the metal color (layer 1).
+        Identifier arrowModel = ModelTemplates.TWO_LAYERED_ITEM.create(id("item/forged_arrow"),
+                TextureMapping.layered(new Material(id("item/forged/arrow_shaft")), new Material(id("item/forged/arrow_head"))), itemModels.modelOutput);
+        itemModels.itemModelOutput.accept(ModItems.FORGED_ARROW.get(), ItemModelUtils.tintedModel(arrowModel, ItemModelUtils.constantTint(0xFFFFFF), metalTint));
         for (ForgedKind kind : ForgedKind.values()) {
             Item item = ModItems.FORGED.get(kind).get();
             Identifier model = id("item/forged/" + kind.id);

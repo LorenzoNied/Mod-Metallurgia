@@ -59,6 +59,9 @@ public final class ForgedEvents {
             amount *= Math.max(0, 1 - protection);
         }
 
+        // Forged arrows: silver ones hurt undead more.
+        if (source.getDirectEntity() instanceof ForgedArrowEntity arrow) amount *= arrow.damageMultiplier(target);
+
         // Weapon specials only for direct melee hits by a living attacker.
         if (!(source.getDirectEntity() instanceof LivingEntity attacker)) {
             return amount;

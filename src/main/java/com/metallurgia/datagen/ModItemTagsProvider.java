@@ -41,5 +41,6 @@ public class ModItemTagsProvider extends FabricTagsProvider<Item> {
             };
             if (tag != null) builder(tag).add(ModItems.FORGED.get(kind).key());
         }
+        builder(ItemTags.ARROWS).add(ModItems.FORGED_ARROW.key()); // bows and crossbows shoot them
     }
 }

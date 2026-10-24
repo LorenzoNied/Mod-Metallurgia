@@ -150,6 +150,10 @@ public final class ModItems {
     public static final DeferredItem<Item> SLAG = ITEMS.registerSimpleItem("slag");
     public static final DeferredItem<BlockItem> SLAG_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.SLAG_BRICKS);
 
+    // ---- forged arrows (head of any metal + stick + feather) ----
+
+    public static final DeferredItem<com.metallurgia.forging.ForgedArrowItem> FORGED_ARROW = ITEMS.registerItem("forged_arrow", com.metallurgia.forging.ForgedArrowItem::new, p -> p);
+
     // ---- guide ----
 
     public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book", GuideBookItem::new, p -> p.stacksTo(1));

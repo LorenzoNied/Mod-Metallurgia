@@ -1,0 +1,13 @@
+{
+  "count": 4,
+  "extras": [
+    {
+      "ingredient": "minecraft:stick"
+    },
+    {
+      "ingredient": "minecraft:feather"
+    }
+  ],
+  "main_shape": "metallurgia:arrowhead",
+  "result": "metallurgia:forged_arrow"
+}
