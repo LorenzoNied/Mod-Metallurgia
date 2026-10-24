@@ -125,7 +125,7 @@ public final class ModCreativeTabs {
                 forged(parameters.holders(), ForgedKind.Category.GEAR, output);
                 for (Metal metal : Metal.values()) { // forged arrows in every metal with stats
                     if (parameters.holders().lookup(ModRegistries.METAL_STATS).isEmpty() || ForgedStats.stats(parameters.holders(), metal) == null) continue;
-                    ItemStack arrows = new ItemStack(ModItems.FORGED_ARROW.get(), 16);
+                    ItemStack arrows = new ItemStack(ModItems.FORGED_ARROW.get()); // creative tabs only take single items
                     com.metallurgia.forging.ForgedArrowItem.setMetal(arrows, metal);
                     output.accept(arrows);
                 }
