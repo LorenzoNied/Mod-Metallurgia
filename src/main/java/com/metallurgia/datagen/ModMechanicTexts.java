@@ -13,6 +13,7 @@ public final class ModMechanicTexts {
     public static void add(BiConsumer<String, String> add, boolean portuguese) {
         out = add;
         pt = portuguese;
+        animations();
 
         // ---- h) chimney ----
         k("block.metallurgia.chimney", "Chaminé", "Chimney");
@@ -96,6 +97,50 @@ public final class ModMechanicTexts {
                 "Weaponsmiths, armorers and toolsmiths place orders. Sneak and right-click the villager to see what it wants.");
         g("orders.2", "Segurando o item certo, com a qualidade pedida ou melhor, ele compra: Boa ~8, Excelente ~16, Obra-prima ~32 esmeraldas. Depois ele pensa em outra encomenda.",
                 "Holding the right item, of the asked quality or better, it buys it: Good ~8, Excellent ~16, Masterwork ~32 emeralds. Then it thinks of a new order.");
+    }
+
+    /** Captions of the animated scenes of the manual, one per frame. */
+    private static void animations() {
+        steps("anim_furnace_build",
+                "1. Anel de baixo: fornalha na frente", "1. Bottom ring: firebox in front",
+                "2. Anel de cima: controlador sobre a fornalha", "2. Top ring: controller over the firebox",
+                "3. Chaminé em cima (opcional)", "3. Chimney on top (optional)",
+                "4. Carvão na fornalha: o metal derrete", "4. Coal in the firebox: the metal melts");
+        steps("anim_casting",
+                "1. Torneira na parede, molde embaixo", "1. Faucet on the wall, mold below",
+                "2. Clique na torneira: o metal escorre", "2. Click the faucet: the metal runs",
+                "3. O molde vai enchendo", "3. The mold fills up",
+                "4. Pegue a peça quente com a tenaz", "4. Take the hot piece with tongs");
+        steps("anim_anvil",
+                "1. Peça quente na bigorna", "1. Hot piece on the anvil",
+                "2. Clique com o martelo", "2. Click it with the hammer",
+                "3. Acerte a zona amarela: +pureza", "3. Hit the yellow zone: +purity");
+        steps("anim_repair",
+                "1. Item gasto + pepitas do metal", "1. Worn item + nuggets of its metal",
+                "2. Martele: cada golpe usa 1 pepita", "2. Hammer: each strike uses 1 nugget",
+                "3. Durabilidade de volta!", "3. Durability restored!");
+        steps("anim_sharpening",
+                "1. Agachado, clique no rebolo", "1. Sneak and click the grindstone",
+                "2. Faíscas: afiando o fio", "2. Sparks: sharpening the edge",
+                "3. Afiada: +2 de dano por 40 golpes", "3. Sharp: +2 damage for 40 hits");
+        steps("anim_damascus",
+                "1. Aço quente + lingote de níquel", "1. Hot steel + nickel ingot",
+                "2. Clique: as camadas se juntam", "2. Click: the layers join",
+                "3. Repita até 3 dobras", "3. Repeat up to 3 folds",
+                "4. Aço Damasco!", "4. Damascus steel!");
+        steps("anim_runes",
+                "1. Item forjado frio + gema", "1. Cold forged item + gem",
+                "2. Clique: 3 níveis de experiência", "2. Click: 3 experience levels",
+                "3. A runa brilha na peça", "3. The rune glows on the item");
+        steps("anim_chimney",
+                "Cada bloco de chaminé: +5% de calor", "Each chimney block: +5% heat",
+                "Até 3 blocos (+15%)", "Up to 3 blocks (+15%)",
+                "Sai fumaça com o fogo aceso", "Smoke comes out while the fire burns");
+    }
+
+    /** Frame captions: pairs of Portuguese and English texts, frame 0 first. */
+    private static void steps(String animation, String... texts) {
+        for (int i = 0; i < texts.length / 2; i++) g(animation + "." + i, texts[i * 2], texts[i * 2 + 1]);
     }
 
     /** A plain translation key. */

@@ -21,7 +21,7 @@ import net.minecraft.world.item.Items;
  * New features add chapters here (and their text in ModGuideTexts).
  */
 public final class GuideBook {
-    public sealed interface Block permits Heading, Text, Recipe, Diagram, Image, Showcase, Assembly {}
+    public sealed interface Block permits Heading, Text, Recipe, Diagram, Image, Showcase, Assembly, Animation {}
 
     /** A small title inside a chapter; translation key "guide.metallurgia.&lt;key&gt;". */
     public record Heading(String key) implements Block {}
@@ -40,6 +40,12 @@ public final class GuideBook {
 
     /** The Smithing Bench recipe of a forged item, drawn with the real parts (data/metallurgia/metallurgia/assembly). */
     public record Assembly(ForgedKind kind) implements Block {}
+
+    /**
+     * An animated scene: frames textures/gui/guide/&lt;name&gt;_0.png .. _&lt;frames-1&gt;.png (tools/GenerateTextures.java),
+     * all width x height, shown one after the other with the caption "guide.metallurgia.&lt;name&gt;.&lt;frame&gt;".
+     */
+    public record Animation(String name, int frames, int width, int height) implements Block {}
 
     /** A drawing made by the screen (e.g. the furnace layers). */
     public record Diagram(String type) implements Block {}
@@ -69,7 +75,7 @@ public final class GuideBook {
                     text("furnace.1b"), recipe("furnace_brick_from_smelting_furnace_clay"),
                     text("furnace.1c"), recipe("furnace_bricks"),
                     text("furnace.1d"), recipe("furnace_controller"), recipe("firebox"),
-                    text("furnace.2"), image("furnace_layers", 74, 73), new Diagram("furnace"),
+                    text("furnace.2"), animation("anim_furnace_build", 4, 76, 78), new Diagram("furnace"),
                     text("furnace.3"), recipe("coke_from_smelting_coal"), recipe("brasanium_dust"),
                     text("furnace.4"), text("furnace.5"),
                     image("furnace_slab", 74, 67), text("furnace.slab"), recipe("heating_slab")),
@@ -83,7 +89,7 @@ public final class GuideBook {
                     heading("furnaces.l5"), image("furnace_level_5", 74, 61), text("furnaces.l5.text"), recipe("astral_brick"), recipe("astral_bricks")),
             chapter("casting", () -> ModItems.FAUCET.toStack(),
                     text("casting.1"), recipe("faucet"),
-                    text("casting.2"),
+                    text("casting.2"), animation("anim_casting", 4, 76, 64),
                     text("casting.3"), recipe("tongs"),
                     text("casting.4")),
             chapter("bellows", () -> ModItems.BLOWER.toStack(),
@@ -95,9 +101,9 @@ public final class GuideBook {
             chapter("levels", () -> ModItems.REFRACTORY_BRICKS.toStack(),
                     text("levels.1"), image("furnace_5x5", 82, 65),
                     text("levels.2"), text("levels.3")),
-            chapter("chimney", () -> ModItems.CHIMNEY.toStack(), text("chimney.1"), recipe("chimney"), text("chimney.2")),
+            chapter("chimney", () -> ModItems.CHIMNEY.toStack(), text("chimney.1"), animation("anim_chimney", 3, 64, 93), recipe("chimney"), text("chimney.2")),
             chapter("anvil", () -> ModItems.FORGING_ANVIL.toStack(),
-                    text("anvil.1"), recipe("forging_anvil"), recipe("smith_hammer"),
+                    text("anvil.1"), animation("anim_anvil", 3, 51, 67), recipe("forging_anvil"), recipe("smith_hammer"),
                     text("anvil.2"), text("anvil.3"), image("furnace_slab", 74, 67), text("anvil.4")),
             chapter("assembly", () -> ModItems.SMITHING_BENCH.toStack(),
                     text("assembly.1"), text("assembly.2"), recipe("smithing_bench"),
@@ -113,11 +119,11 @@ public final class GuideBook {
             chapter("horses", () -> ModItems.FORGED.get(ForgedKind.HORSESHOES).toStack(),
                     text("horses.1"), new Showcase(ForgedKind.HORSE_ARMOR), assembly(ForgedKind.HORSE_ARMOR),
                     text("horses.2"), new Showcase(ForgedKind.HORSESHOES), assembly(ForgedKind.HORSESHOES)),
-            chapter("repair", () -> ModItems.NUGGETS.get(Metal.STEEL).toStack(), text("repair.1"), text("repair.2")),
-            chapter("sharpening", () -> new ItemStack(Items.GRINDSTONE), text("sharpening.1"), text("sharpening.2")),
-            chapter("damascus", () -> ModItems.INGOTS.get(Metal.DAMASCUS_STEEL).toStack(), text("damascus.1"), text("damascus.2")),
-            chapter("runes", () -> new ItemStack(Items.AMETHYST_SHARD), text("runes.1"), text("runes.2")),
-            chapter("orders", () -> new ItemStack(Items.EMERALD), text("orders.1"), text("orders.2")),
+            chapter("repair", () -> ModItems.NUGGETS.get(Metal.STEEL).toStack(), text("repair.1"), animation("anim_repair", 3, 57, 61), text("repair.2")),
+            chapter("sharpening", () -> new ItemStack(Items.GRINDSTONE), text("sharpening.1"), animation("anim_sharpening", 3, 59, 53), text("sharpening.2")),
+            chapter("damascus", () -> ModItems.INGOTS.get(Metal.DAMASCUS_STEEL).toStack(), text("damascus.1"), animation("anim_damascus", 4, 54, 56), text("damascus.2")),
+            chapter("runes", () -> new ItemStack(Items.AMETHYST_SHARD), text("runes.1"), animation("anim_runes", 3, 49, 55), text("runes.2")),
+            chapter("orders", () -> new ItemStack(Items.EMERALD), text("orders.1"), new Diagram("order"), text("orders.2")),
             chapter("recycling", () -> new ItemStack(Items.IRON_PICKAXE), text("recycling.1")),
             chapter("all_recipes", () -> ModItems.METALWORKING_TABLE.toStack(),
                     text("all_recipes.1"),
@@ -169,6 +175,10 @@ public final class GuideBook {
 
     private static Image image(String name, int width, int height) {
         return new Image(name, width, height);
+    }
+
+    private static Animation animation(String name, int frames, int width, int height) {
+        return new Animation(name, frames, width, height);
     }
 
     private static Recipe recipe(String path) {

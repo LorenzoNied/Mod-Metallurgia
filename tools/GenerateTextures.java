@@ -1131,6 +1131,51 @@ public class GenerateTextures {
         return outlineAndCrop(img);
     }
 
+    /** Like {@link #isometric} but not cropped: frames of one animation keep the same place on the canvas. */
+    static BufferedImage isometricFull(java.util.List<Box> boxes, int u) {
+        int size = 400;
+        BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        double ox = size / 2.0, oy = size / 2.0;
+        java.util.List<Box> sorted = new java.util.ArrayList<>(boxes);
+        sorted.sort(java.util.Comparator.comparingDouble((Box b) -> b.x0() + b.z0()).thenComparingDouble(Box::y0));
+        for (Box b : sorted) {
+            double[] topO = project(b.x0(), b.y1(), b.z0(), u, ox, oy);
+            face(img, topO, diff(project(b.x1(), b.y1(), b.z0(), u, ox, oy), topO), diff(project(b.x0(), b.y1(), b.z1(), u, ox, oy), topO), b.top(), 1.0F);
+            double[] southO = project(b.x0(), b.y1(), b.z1(), u, ox, oy);
+            face(img, southO, diff(project(b.x1(), b.y1(), b.z1(), u, ox, oy), southO), diff(project(b.x0(), b.y0(), b.z1(), u, ox, oy), southO), b.south(), 0.8F);
+            double[] eastO = project(b.x1(), b.y1(), b.z1(), u, ox, oy);
+            face(img, eastO, diff(project(b.x1(), b.y1(), b.z0(), u, ox, oy), eastO), diff(project(b.x1(), b.y0(), b.z1(), u, ox, oy), eastO), b.east(), 0.62F);
+        }
+        return img;
+    }
+
+    /** Saves the frames name_0.png, name_1.png... all outlined and cropped to the same rectangle (the union of the drawings). */
+    static void saveFrames(java.util.List<java.util.List<Box>> frames, int u, File dir, String name) throws IOException {
+        java.util.List<BufferedImage> full = new java.util.ArrayList<>();
+        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, maxX = 0, maxY = 0;
+        for (var boxes : frames) {
+            BufferedImage img = isometricFull(boxes, u);
+            full.add(img);
+            for (int y = 0; y < img.getHeight(); y++) for (int x = 0; x < img.getWidth(); x++) {
+                if ((img.getRGB(x, y) >>> 24) != 0) {
+                    minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
+                }
+            }
+        }
+        minX -= 2; minY -= 2; maxX += 2; maxY += 2;
+        for (int i = 0; i < full.size(); i++) {
+            BufferedImage img = full.get(i);
+            BufferedImage out = new BufferedImage(maxX - minX + 1, maxY - minY + 1, BufferedImage.TYPE_INT_ARGB);
+            for (int y = minY; y <= maxY; y++) for (int x = minX; x <= maxX; x++) {
+                int p = img.getRGB(x, y);
+                if ((p >>> 24) != 0) out.setRGB(x - minX, y - minY, p);
+                else if ((img.getRGB(x - 1, y) >>> 24) != 0 || (img.getRGB(x + 1, y) >>> 24) != 0
+                        || (img.getRGB(x, y - 1) >>> 24) != 0 || (img.getRGB(x, y + 1) >>> 24) != 0) out.setRGB(x - minX, y - minY, 0xFF2A1E14);
+            }
+            save(out, new File(dir, name + "_" + i + ".png"));
+        }
+    }
+
     static double[] project(double x, double y, double z, int u, double ox, double oy) {
         return new double[]{ox + (x - z) * u, oy + (x + z) * u / 2.0 - y * u};
     }
@@ -1297,6 +1342,200 @@ public class GenerateTextures {
             furnace(boxes, 3, 0, 1, 1, t);
             save(isometric(boxes, 12), new File(out, "furnace_level_" + level + ".png"));
         }
+        generateGuideAnimations(blockDir, out);
         System.out.println("Generated guide illustrations");
+    }
+    // ---- animated scenes for the Smith's Manual: frames name_0..name_N (GuideBook.Animation) ----
+
+    /** A 16x16 texture of one color with a little noise (for metal, wood, stone, sparks...). */
+    static BufferedImage solid(int color, long seed) {
+        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        Random random = new Random(seed);
+        for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) img.setRGB(x, y, opaque(hueShade(color, (random.nextFloat() - 0.5F) * 0.12F)));
+        return img;
+    }
+
+    /** Wavy layers of two colors, like folded Damascus steel. */
+    static BufferedImage layers(int a, int b) {
+        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+            double wave = Math.sin((x + 2.5 * Math.sin(y * 0.8)) * 1.3);
+            img.setRGB(x, y, opaque(wave > 0 ? a : b));
+        }
+        return img;
+    }
+
+    static Box box(double x0, double y0, double z0, double x1, double y1, double z1, BufferedImage all) {
+        return new Box(x0, y0, z0, x1, y1, z1, all, all, all);
+    }
+
+    /** The forging anvil as boxes (feet, waist, face), standing on the block at the origin. */
+    static void anvil(java.util.List<Box> boxes, BufferedImage side, BufferedImage top) {
+        boxes.add(new Box(0.15, 0, 0.3, 0.85, 0.2, 0.7, side, side, side));
+        boxes.add(new Box(0.35, 0.2, 0.38, 0.65, 0.5, 0.62, side, side, side));
+        boxes.add(new Box(0, 0.5, 0.25, 1.0, 0.75, 0.75, top, side, side));
+    }
+
+    /** The smith's hammer seen from the side: handle along x, head at the end; y = bottom of the head. */
+    static void hammer(java.util.List<Box> boxes, double headX, double y, BufferedImage wood, BufferedImage iron) {
+        boxes.add(box(headX + 0.12, y + 0.06, 0.46, headX + 0.85, y + 0.14, 0.54, wood));
+        boxes.add(box(headX - 0.04, y, 0.4, headX + 0.16, y + 0.22, 0.6, iron));
+    }
+
+    /** A few sparks around a point. */
+    static void sparks(java.util.List<Box> boxes, double x, double y, double z, BufferedImage spark, long seed) {
+        Random random = new Random(seed);
+        for (int i = 0; i < 7; i++) {
+            double sx = x + (random.nextDouble() - 0.5) * 0.7, sy = y + random.nextDouble() * 0.45, sz = z + (random.nextDouble() - 0.5) * 0.5;
+            boxes.add(box(sx, sy, sz, sx + 0.05, sy + 0.05, sz + 0.05, spark));
+        }
+    }
+
+    /** A blade lying along x on top of the anvil (y = anvil face), with a guard and grip on the left. */
+    static void blade(java.util.List<Box> boxes, BufferedImage metal, BufferedImage wood, double y) {
+        boxes.add(box(0.28, y, 0.45, 1.05, y + 0.05, 0.55, metal));
+        boxes.add(box(0.2, y, 0.36, 0.28, y + 0.07, 0.64, metal));
+        boxes.add(box(-0.05, y, 0.47, 0.2, y + 0.06, 0.53, wood));
+    }
+
+    static void generateGuideAnimations(File blockDir, File out) throws IOException {
+        java.util.Map<String, BufferedImage> t = new java.util.HashMap<>();
+        t.put("bricks", ImageIO.read(new File(blockDir, "furnace_bricks.png")));
+        t.put("controller", ImageIO.read(new File(blockDir, "furnace_controller_front.png")));
+        t.put("firebox", ImageIO.read(new File(blockDir, "firebox_front.png")));
+        java.util.Map<String, BufferedImage> lit = new java.util.HashMap<>(t);
+        lit.put("firebox", ImageIO.read(new File(blockDir, "firebox_front_on.png")));
+        BufferedImage molten = tinted(ImageIO.read(new File(blockDir, "molten_metal_still.png")), 0xFF9A40);
+        BufferedImage chimneyTop = ImageIO.read(new File(blockDir, "chimney_top.png"));
+        BufferedImage moldSide = ImageIO.read(new File(blockDir, "ceramic_mold_side.png"));
+        BufferedImage moldInside = ImageIO.read(new File(blockDir, "ceramic_mold_inside.png"));
+        BufferedImage faucet = ImageIO.read(new File(blockDir, "faucet.png"));
+        BufferedImage anvilSide = ImageIO.read(new File(blockDir, "forging_anvil.png"));
+        BufferedImage anvilTop = ImageIO.read(new File(blockDir, "forging_anvil_top.png"));
+        BufferedImage wood = solid(WOOD, 1), iron = solid(0x9A9AA2, 2), steel = solid(0xB8BCC4, 3), worn = solid(0x6E6A66, 4);
+        BufferedImage spark = solid(0xFFE070, 5), smoke = solid(0x9A9690, 6), smokeLight = solid(0xC8C4BE, 7);
+        BufferedImage nickel = solid(0xD8DCD0, 8), stone = solid(0x8A8A86, 9), shine = solid(0xFFFFFF, 10);
+        BufferedImage gem = solid(0x2EC860, 11), rune = solid(0x7CFFA8, 12), magic = solid(0xC070FF, 13), green = solid(0x50E050, 14);
+        BufferedImage nugget = solid(0xC0C4CC, 15);
+        BufferedImage folding = layers(0xFF9A40, 0xFFD8A0), damascus = layers(0x8A9098, 0x5A6068);
+
+        // 1. Building the furnace: bottom ring with the firebox, top ring with the controller, chimney, lit.
+        var build = new java.util.ArrayList<java.util.List<Box>>();
+        var f0 = new java.util.ArrayList<Box>(); furnace(f0, 3, 0, 1, 0, t); build.add(f0);
+        var f1 = new java.util.ArrayList<Box>(); furnace(f1, 3, 0, 1, 1, t); build.add(f1);
+        var f2 = new java.util.ArrayList<Box>(f1); f2.add(new Box(0, 2, 0, 1, 3, 1, chimneyTop, t.get("bricks"), t.get("bricks"))); build.add(f2);
+        var f3 = new java.util.ArrayList<Box>(); furnace(f3, 3, 0, 1, 1, lit);
+        f3.add(new Box(0, 2, 0, 1, 3, 1, chimneyTop, t.get("bricks"), t.get("bricks")));
+        f3.add(box(1, 0, 1, 2, 1.6, 2, molten));
+        f3.add(box(0.3, 3.2, 0.3, 0.7, 3.5, 0.7, smoke));
+        build.add(f3);
+        saveFrames(build, 12, out, "anim_furnace_build");
+
+        // 2. Casting: the faucet opens, metal runs down and fills the mold.
+        var pour = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 4; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            furnace(boxes, 3, 0, 1, 1, lit);
+            boxes.add(box(1, 0, 1, 2, 1.7, 2, molten));
+            boxes.add(box(3, 1.35, 1.3, 3.45, 1.65, 1.7, faucet));
+            boxes.add(new Box(3.05, 0, 1.05, 3.95, 0.35, 1.95, moldInside, moldSide, moldSide));
+            if (i == 1 || i == 2) boxes.add(box(3.3, i == 1 ? 0.8 : 0.3, 1.43, 3.42, 1.35, 1.57, molten));
+            if (i >= 2) boxes.add(box(3.15, 0.2, 1.15, 3.85, i == 2 ? 0.26 : 0.34, 1.85, molten));
+            pour.add(boxes);
+        }
+        saveFrames(pour, 12, out, "anim_casting");
+
+        // 3. Hammering: hot piece on the anvil, the hammer comes down, sparks.
+        var strike = new java.util.ArrayList<java.util.List<Box>>();
+        double[] hammerY = {1.5, 1.15, 0.8};
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            anvil(boxes, anvilSide, anvilTop);
+            boxes.add(box(0.3, 0.75, 0.42, 0.72, 0.8, 0.58, molten));
+            hammer(boxes, 0.42, hammerY[i], wood, iron);
+            if (i == 2) sparks(boxes, 0.5, 0.82, 0.5, spark, 1);
+            strike.add(boxes);
+        }
+        saveFrames(strike, 30, out, "anim_anvil");
+
+        // 4. Repair: a worn blade and a nugget, the strike, the blade like new.
+        var repair = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            anvil(boxes, anvilSide, anvilTop);
+            blade(boxes, i == 2 ? steel : worn, wood, 0.75);
+            if (i == 0) boxes.add(box(0.7, 1.05, 0.45, 0.8, 1.13, 0.55, nugget));
+            hammer(boxes, 0.6, i == 1 ? 0.8 : 1.4, wood, iron);
+            if (i == 1) sparks(boxes, 0.65, 0.8, 0.5, spark, 2);
+            if (i == 2) for (int s = 0; s < 3; s++) boxes.add(box(0.4 + s * 0.22, 1.0 + s % 2 * 0.12, 0.5, 0.46 + s * 0.22, 1.06 + s % 2 * 0.12, 0.56, green));
+            repair.add(boxes);
+        }
+        saveFrames(repair, 30, out, "anim_repair");
+
+        // 5. Sharpening: the grindstone wheel, the blade touches it with sparks, then it shines.
+        var sharpen = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            // Wooden frame on both sides of a thin stone wheel (a disc seen from the front).
+            boxes.add(box(0.42, 0, 0.2, 0.58, 0.75, 0.32, wood));
+            boxes.add(box(0.42, 0, 0.68, 0.58, 0.75, 0.8, wood));
+            boxes.add(box(0.38, 0.55, 0.32, 0.62, 0.65, 0.68, wood));
+            boxes.add(box(0.2, 0.35, 0.42, 0.8, 1.05, 0.58, stone));
+            boxes.add(box(0.3, 0.25, 0.42, 0.7, 0.35, 0.58, stone));
+            boxes.add(box(0.3, 1.05, 0.42, 0.7, 1.12, 0.58, stone));
+            double y = i == 0 ? 1.4 : 1.12;
+            boxes.add(box(0.75, y, 0.45, 1.6, y + 0.05, 0.55, i == 2 ? steel : iron));
+            boxes.add(box(1.6, y - 0.02, 0.36, 1.68, y + 0.07, 0.64, iron));
+            boxes.add(box(1.68, y, 0.47, 1.95, y + 0.06, 0.53, wood));
+            if (i == 1) sparks(boxes, 0.75, 1.05, 0.5, spark, 3);
+            if (i == 2) boxes.add(box(0.8, y + 0.05, 0.49, 1.55, y + 0.06, 0.51, shine));
+            sharpen.add(boxes);
+        }
+        saveFrames(sharpen, 30, out, "anim_sharpening");
+
+        // 6. Damascus steel: hot steel + nickel ingot, folded in layers, three times, Damascus.
+        var fold = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 4; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            anvil(boxes, anvilSide, anvilTop);
+            BufferedImage piece = i == 0 ? molten : i == 3 ? damascus : folding;
+            boxes.add(box(0.25, 0.75, 0.4, 0.75, 0.75 + 0.05 * (i == 0 ? 1 : i == 1 ? 2 : 3), 0.6, piece));
+            if (i == 0) boxes.add(box(0.3, 1.1, 0.42, 0.7, 1.2, 0.58, nickel));
+            if (i == 1 || i == 2) hammer(boxes, 0.5, 0.95, wood, iron);
+            if (i == 1 || i == 2) sparks(boxes, 0.5, 0.9, 0.5, spark, 4 + i);
+            fold.add(boxes);
+        }
+        saveFrames(fold, 30, out, "anim_damascus");
+
+        // 7. Runes: a gem over a cold blade, magic, the rune glowing on the blade.
+        var runes = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            anvil(boxes, anvilSide, anvilTop);
+            blade(boxes, steel, wood, 0.75);
+            if (i == 0) boxes.add(box(0.58, 1.15, 0.44, 0.72, 1.29, 0.58, gem));
+            if (i == 1) sparks(boxes, 0.65, 0.85, 0.5, magic, 7);
+            if (i == 2) for (int s = 0; s < 4; s++) boxes.add(box(0.4 + s * 0.15, 0.8, 0.48, 0.47 + s * 0.15, 0.81, 0.52, rune));
+            runes.add(boxes);
+        }
+        saveFrames(runes, 30, out, "anim_runes");
+
+        // 8. Chimney: a lit furnace with a two-block chimney, smoke rising.
+        var chimney = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            furnace(boxes, 3, 0, 1, 1, lit);
+            boxes.add(box(1, 0, 1, 2, 1.6, 2, molten));
+            boxes.add(new Box(0, 2, 0, 1, 3, 1, t.get("bricks"), t.get("bricks"), t.get("bricks")));
+            boxes.add(new Box(0, 3, 0, 1, 4, 1, chimneyTop, t.get("bricks"), t.get("bricks")));
+            for (int p = 0; p < 3; p++) {
+                int step = (i + p) % 3;
+                double y = 4.15 + step * 0.75, s = 0.2 + step * 0.12, drift = step * 0.25;
+                boxes.add(box(0.5 - s + drift, y, 0.5 - s, 0.5 + s + drift, y + s * 1.4, 0.5 + s, (i + p) % 2 == 0 ? smoke : smokeLight));
+            }
+            chimney.add(boxes);
+        }
+        saveFrames(chimney, 10, out, "anim_chimney");
+        System.out.println("Generated guide animations");
     }
 }
