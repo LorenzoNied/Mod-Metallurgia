@@ -1,5 +1,6 @@
 package com.metallurgia.forging;
 
+import com.metallurgia.casting.CastPieces;
 import com.metallurgia.casting.Heat;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.metal.Metal;
@@ -19,6 +20,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,6 +35,9 @@ import net.minecraft.world.level.storage.ValueOutput;
  * perfect +8, good +3, miss -5 (config). Every strike also cools the piece a little.
  */
 public class ForgingAnvilBlockEntity extends BlockEntity {
+    /** Folds with nickel that turn a steel piece into Damascus steel. */
+    public static final int DAMASCUS_FOLDS = 3;
+
     private ItemStack piece = ItemStack.EMPTY;
     private long lastStrike = -100; // "long ago": the first strike is always allowed, even in a brand new world
 
@@ -50,8 +57,14 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         }
     }
 
+    /** A finished forged item lies on the anvil: it can be repaired or engraved, not forged. */
+    public boolean holdsForgedItem() {
+        return piece.getItem() instanceof ForgedItem;
+    }
+
     public static boolean accepts(ItemStack stack) {
-        return stack.is(ModItems.HOT_PIECE.get()) || stack.is(ModItems.CAST_PIECE.get());
+        return stack.is(ModItems.HOT_PIECE.get()) || stack.is(ModItems.CAST_PIECE.get())
+                || (stack.getItem() instanceof ForgedItem && !SmithHammerItem.isHammer(stack));
     }
 
     // ---- temperatures ----
@@ -81,6 +94,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
     }
 
     public boolean canStrike(ServerLevel level) {
+        if (holdsForgedItem()) return piece.isDamaged(); // repairs need no heat
         return piece.is(ModItems.HOT_PIECE.get()) && temperature(level) >= workTemperature(level);
     }
 
@@ -90,7 +104,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
      */
     public boolean strike(ServerLevel level, int quality, int extraPurity) {
         long now = level.getGameTime();
-        if (!canStrike(level) || now - lastStrike < 4) return false;
+        if (holdsForgedItem() || !canStrike(level) || now - lastStrike < 4) return false;
         lastStrike = now;
         int delta = switch (quality) {
             case 2 -> FurnaceConfig.PURITY_PERFECT.get() + extraPurity;
@@ -113,6 +127,87 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
                 worldPosition.getZ() + 0.5, quality == 2 ? 6 : 3, 0.15, 0.05, 0.15, 0.02);
         setPiece(piece);
         return true;
+    }
+
+    // ---- repair (forged items), folding (Damascus steel) and runes ----
+
+    /** Nuggets of the item's own metal in the player's inventory. */
+    public int repairNuggets(Player player) {
+        Metal metal = piece.get(ModDataComponents.CAST_METAL.get());
+        Item nugget = metal == null ? null : CastPieces.nugget(metal);
+        return nugget == null ? 0 : player.getInventory().countItem(nugget);
+    }
+
+    /** Durability left, 0-100%. */
+    public int durabilityPercent() {
+        if (!piece.isDamageableItem()) return 100;
+        return 100 * (piece.getMaxDamage() - piece.getDamageValue()) / piece.getMaxDamage(); // rounded down: 100 only when fully repaired
+    }
+
+    /**
+     * One repair strike in the minigame: it hammers a nugget of the same metal into the item.
+     * Perfect gives back 15% of the durability, good 8%, a miss wastes the nugget.
+     */
+    public boolean repairStrike(ServerLevel level, Player player, int quality) {
+        long now = level.getGameTime();
+        if (!holdsForgedItem() || !piece.isDamaged() || now - lastStrike < 4) return false;
+        Metal metal = piece.get(ModDataComponents.CAST_METAL.get());
+        Item nugget = metal == null ? null : CastPieces.nugget(metal);
+        if (nugget == null) return false;
+        if (!player.isCreative()) {
+            int slot = player.getInventory().findSlotMatchingItem(new ItemStack(nugget));
+            if (slot < 0) return false;
+            player.getInventory().removeItem(slot, 1);
+        }
+        lastStrike = now;
+        float share = quality == 2 ? 0.15F : quality == 1 ? 0.08F : 0F;
+        piece.setDamageValue(Math.max(0, piece.getDamageValue() - Math.round(piece.getMaxDamage() * share)));
+        level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, quality == 2 ? 1.4F : quality == 1 ? 1.1F : 0.7F);
+        level.sendParticles(quality == 0 ? ParticleTypes.SMOKE : ParticleTypes.CRIT, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
+                worldPosition.getZ() + 0.5, quality == 2 ? 6 : 3, 0.15, 0.05, 0.15, 0.02);
+        setPiece(piece);
+        return true;
+    }
+
+    /**
+     * Folds a hot steel piece with a nickel ingot (Damascus steel). After {@link #DAMASCUS_FOLDS}
+     * folds the piece becomes Damascus steel. Returns a message for the player, or null if the
+     * ingot does not apply to this piece.
+     */
+    public Component fold(ServerLevel level, ItemStack ingot) {
+        Metal metal = piece.get(ModDataComponents.CAST_METAL.get());
+        if (!piece.is(ModItems.HOT_PIECE.get()) || metal != Metal.STEEL || ingot.getItem() != CastPieces.ingot(Metal.NICKEL)) return null;
+        if (temperature(level) < workTemperature(level)) return Component.translatable("metallurgia.anvil.too_cold");
+        int folds = piece.getOrDefault(ModDataComponents.FOLDS.get(), 0) + 1;
+        ingot.shrink(1);
+        level.playSound(null, worldPosition, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4F, 1.3F);
+        level.sendParticles(ParticleTypes.LAVA, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5, 8, 0.2, 0.05, 0.2, 0.02);
+        if (folds >= DAMASCUS_FOLDS) {
+            piece.remove(ModDataComponents.FOLDS.get());
+            piece.set(ModDataComponents.CAST_METAL.get(), Metal.DAMASCUS_STEEL);
+            setPiece(piece);
+            return Component.translatable("metallurgia.anvil.damascus");
+        }
+        piece.set(ModDataComponents.FOLDS.get(), folds);
+        setPiece(piece);
+        return Component.translatable("metallurgia.anvil.fold", folds, DAMASCUS_FOLDS);
+    }
+
+    /** Engraves a rune with its gem on the forged item lying here. Returns a message, or null if the item is not a gem. */
+    public Component engrave(ServerLevel level, Player player, ItemStack gem) {
+        Rune rune = Rune.byGem(gem.getItem());
+        if (rune == null || !holdsForgedItem()) return null;
+        if (piece.has(ModDataComponents.RUNE.get())) return Component.translatable("metallurgia.rune.has");
+        if (!player.isCreative() && player.experienceLevel < Rune.XP_COST) return Component.translatable("metallurgia.rune.xp", Rune.XP_COST);
+        if (!player.isCreative()) {
+            player.giveExperienceLevels(-Rune.XP_COST);
+            gem.shrink(1);
+        }
+        Runes.engrave(piece, rune);
+        level.playSound(null, worldPosition, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.8F, 1.0F);
+        level.sendParticles(ParticleTypes.ENCHANT, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5, 30, 0.3, 0.3, 0.3, 0.5);
+        setPiece(piece);
+        return Component.translatable("metallurgia.rune.engraved", rune.displayName());
     }
 
     @Override

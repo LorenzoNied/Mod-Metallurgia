@@ -145,7 +145,7 @@ public class ModModelProvider extends FabricModelProvider {
         for (ForgedKind kind : ForgedKind.values()) {
             Item item = ModItems.FORGED.get(kind).get();
             Identifier model = id("item/forged/" + kind.id);
-            if (kind.category == ForgedKind.Category.ARMOR) {
+            if (kind.category == ForgedKind.Category.ARMOR || kind.category == ForgedKind.Category.GEAR) {
                 ModelTemplates.FLAT_ITEM.create(model, TextureMapping.layer0(new Material(model)), itemModels.modelOutput);
                 itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, metalTint));
             } else {
@@ -258,6 +258,10 @@ public class ModModelProvider extends FabricModelProvider {
     private void furnaceModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         blockModels.createTrivialCube(ModBlocks.FURNACE_BRICKS.get());
         blockModels.createTrivialCube(ModBlocks.CRACKED_FURNACE_BRICKS.get());
+        // Chimney: furnace bricks on the sides, a sooty hole on top and bottom.
+        Identifier chimney = ModelTemplates.CUBE_COLUMN.create(ModBlocks.CHIMNEY.get(),
+                TextureMapping.column(new Material(id("block/furnace_bricks")), new Material(id("block/chimney_top"))), blockModels.modelOutput);
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.CHIMNEY.get(), BlockModelGenerators.plainVariant(chimney)));
         // Like the vanilla furnace: front / side / top textures, rotated to face the player.
         blockModels.createHorizontallyRotatedBlock(ModBlocks.FURNACE_CONTROLLER.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
         // The firebox also has a lit front (firebox_front_on) while fuel burns.

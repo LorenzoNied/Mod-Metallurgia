@@ -2,6 +2,7 @@ package com.metallurgia.registry;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.Heat;
+import com.metallurgia.forging.Rune;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
 import com.mojang.serialization.Codec;
@@ -69,6 +70,24 @@ public final class ModDataComponents {
             COMPONENTS.registerComponentType("best_streak", builder -> builder
                     .persistent(Codec.intRange(0, 1000))
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Hits left with a sharpened edge (grindstone): +2 damage on each hit until it runs out. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SHARPNESS =
+            COMPONENTS.registerComponentType("sharpness", builder -> builder
+                    .persistent(Codec.intRange(0, 1000))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Times a hot steel piece was folded with nickel on the anvil; at 3 it becomes Damascus steel. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> FOLDS =
+            COMPONENTS.registerComponentType("folds", builder -> builder
+                    .persistent(Codec.intRange(0, 10))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** The rune engraved on a forged item (see {@link Rune}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Rune>> RUNE =
+            COMPONENTS.registerComponentType("rune", builder -> builder
+                    .persistent(Rune.CODEC)
+                    .networkSynchronized(Rune.STREAM_CODEC));
 
     private ModDataComponents() {}
 }

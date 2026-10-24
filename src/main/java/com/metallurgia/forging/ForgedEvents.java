@@ -32,6 +32,9 @@ public final class ForgedEvents {
     private static final Identifier TWO_HANDED = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "two_handed_penalty");
 
     public static void register() {
+        Sharpening.register();
+        HorseGear.register();
+        VillagerOrders.register();
         // Damage changes are applied by LivingEntityMixin, which calls modifyDamage.
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
             updateTwoHanded(player);
@@ -94,6 +97,11 @@ public final class ForgedEvents {
                 // Luminium: what it hits glows (seen through walls) for a few seconds.
                 if (weapon.get(ModDataComponents.CAST_METAL.get()) == Metal.LUMINIUM) target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100));
             }
+        }
+        // Any forged weapon or tool: a sharpened edge (grindstone) and fire/frost runes.
+        if (kind != null) {
+            amount += Sharpening.useEdge(weapon);
+            Runes.onHit(weapon, target);
         }
         // Stiletto in the off hand adds a quick extra stab to every main-hand hit.
         if (kindOf(attacker.getOffhandItem()) == ForgedKind.STILETTO && kind != ForgedKind.STILETTO) {

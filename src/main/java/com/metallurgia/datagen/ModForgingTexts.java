@@ -31,7 +31,10 @@ public final class ModForgingTexts {
             Map.entry(ForgedKind.HELMET, new String[]{"Capacete de %s", "%s Helmet", "Capacete Forjado", "Forged Helmet"}),
             Map.entry(ForgedKind.CHESTPLATE, new String[]{"Peitoral de %s", "%s Chestplate", "Peitoral Forjado", "Forged Chestplate"}),
             Map.entry(ForgedKind.LEGGINGS, new String[]{"Calças de %s", "%s Leggings", "Calças Forjadas", "Forged Leggings"}),
-            Map.entry(ForgedKind.BOOTS, new String[]{"Botas de %s", "%s Boots", "Botas Forjadas", "Forged Boots"})
+            Map.entry(ForgedKind.BOOTS, new String[]{"Botas de %s", "%s Boots", "Botas Forjadas", "Forged Boots"}),
+            Map.entry(ForgedKind.SHIELD, new String[]{"Escudo de %s", "%s Shield", "Escudo Forjado", "Forged Shield"}),
+            Map.entry(ForgedKind.HORSE_ARMOR, new String[]{"Armadura de Cavalo de %s", "%s Horse Armor", "Armadura de Cavalo Forjada", "Forged Horse Armor"}),
+            Map.entry(ForgedKind.HORSESHOES, new String[]{"Ferraduras de %s", "%s Horseshoes", "Ferraduras Forjadas", "Forged Horseshoes"})
     );
 
     public static void add(BiConsumer<String, String> add, boolean pt) {

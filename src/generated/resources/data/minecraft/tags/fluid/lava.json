@@ -57,6 +57,8 @@
     "metallurgia:molten_aurorite",
     "metallurgia:flowing_molten_aurorite",
     "metallurgia:molten_stainless_steel",
-    "metallurgia:flowing_molten_stainless_steel"
+    "metallurgia:flowing_molten_stainless_steel",
+    "metallurgia:molten_damascus_steel",
+    "metallurgia:flowing_molten_damascus_steel"
   ]
 }

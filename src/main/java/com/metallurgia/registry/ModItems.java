@@ -80,6 +80,7 @@ public final class ModItems {
     public static final DeferredItem<Item> BRASANIUM_DUST = ITEMS.registerSimpleItem("brasanium_dust");
     public static final DeferredItem<BlockItem> FURNACE_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.FURNACE_BRICKS);
     public static final DeferredItem<BlockItem> CRACKED_FURNACE_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_FURNACE_BRICKS);
+    public static final DeferredItem<BlockItem> CHIMNEY = ITEMS.registerSimpleBlockItem(ModBlocks.CHIMNEY);
     public static final DeferredItem<BlockItem> FURNACE_CONTROLLER = ITEMS.registerSimpleBlockItem(ModBlocks.FURNACE_CONTROLLER);
     public static final DeferredItem<BlockItem> FIREBOX = ITEMS.registerSimpleBlockItem(ModBlocks.FIREBOX);
 

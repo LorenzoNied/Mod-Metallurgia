@@ -32,12 +32,14 @@ import org.jspecify.annotations.Nullable;
  * A wall block is any block with "metallurgia:furnace_wall" data; the furnace level and
  * temperature limit come from the weakest wall. Faucets (on body walls) and bellows (on base
  * walls) attached to the outside are found too, and heating slabs on top of the highest ring or on the ground against the base.
+ * A chimney (1 to 3 chimney blocks stacked on a wall of the highest ring) pulls more air: +5% fire temperature per block.
  */
 public final class FurnaceStructure {
     /** What a check found. Either {@link #valid()} or it has an error message and position. */
     public record Result(@Nullable Component error, @Nullable BlockPos errorPos, boolean wallMissing, int size,
                          List<BlockPos> interior, List<BlockPos> walls, @Nullable BlockPos firebox,
-                         List<BlockPos> faucets, List<BlockPos> bellows, List<BlockPos> heatingSlabs, int level, int maxTemperature) {
+                         List<BlockPos> faucets, List<BlockPos> bellows, List<BlockPos> heatingSlabs, int level, int maxTemperature,
+                         int chimney, @Nullable BlockPos chimneyTop) {
         public boolean valid() {
             return error == null;
         }
@@ -55,12 +57,15 @@ public final class FurnaceStructure {
             Component message = pos == null
                     ? Component.translatable("metallurgia.furnace.error." + key)
                     : Component.translatable("metallurgia.furnace.error." + key, pos.getX(), pos.getY(), pos.getZ());
-            return new Result(message, pos, wallMissing, 0, List.of(), List.of(), null, List.of(), List.of(), List.of(), 0, 0);
+            return new Result(message, pos, wallMissing, 0, List.of(), List.of(), null, List.of(), List.of(), List.of(), 0, 0, 0, null);
         }
     }
 
     /** Returned when part of the structure is in an unloaded chunk: keep the previous state. */
-    public static final Result UNLOADED = new Result(Component.empty(), null, false, 0, List.of(), List.of(), null, List.of(), List.of(), List.of(), 0, 0);
+    public static final Result UNLOADED = new Result(Component.empty(), null, false, 0, List.of(), List.of(), null, List.of(), List.of(), List.of(), 0, 0, 0, null);
+
+    /** Chimney blocks above this height add nothing. */
+    public static final int MAX_CHIMNEY = 3;
 
     public static int maxBodyLayers(int size) {
         return size == 5 ? 4 : 3;
@@ -196,8 +201,25 @@ public final class FurnaceStructure {
             }
         }
 
+        // Chimney: a column of chimney blocks standing on a wall of the highest ring (the tallest one counts, up to 3).
+        int chimney = 0;
+        BlockPos chimneyTop = null;
+        for (BlockPos wall : bodyWalls) {
+            if (wall.getY() != topY) continue;
+            int height = 0;
+            BlockPos p = wall.above();
+            while (height < MAX_CHIMNEY && level.isLoaded(p) && level.getBlockState(p).is(ModBlocks.CHIMNEY.get())) {
+                height++;
+                p = p.above();
+            }
+            if (height > chimney) {
+                chimney = height;
+                chimneyTop = p.below();
+            }
+        }
+
         return new Result(null, null, false, size, List.copyOf(interior), List.copyOf(walls), firebox,
-                List.copyOf(faucets), List.copyOf(bellows), List.copyOf(heatingSlabs), minLevel[0], minTemp[0]);
+                List.copyOf(faucets), List.copyOf(bellows), List.copyOf(heatingSlabs), minLevel[0], minTemp[0], chimney, chimneyTop);
     }
 
     /** Horizontal directions that point away from the center (1 for a side block, 2 for a corner). */

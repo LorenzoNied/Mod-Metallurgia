@@ -74,6 +74,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.CRACKED_FURNACE_BRICKS);
                 output.accept(ModItems.FURNACE_CONTROLLER);
                 output.accept(ModItems.FIREBOX);
+                output.accept(ModItems.CHIMNEY);
                 for (var item : List.of(ModItems.CRACKED_BRICKS, ModItems.REFRACTORY_BRICK, ModItems.REFRACTORY_BRICKS,
                         ModItems.CRACKED_REFRACTORY_BRICKS, ModItems.NETHER_BASALT_BRICKS, ModItems.CRACKED_NETHER_BASALT_BRICKS,
                         ModItems.ASTRAL_BRICK, ModItems.ASTRAL_BRICKS, ModItems.CRACKED_ASTRAL_BRICKS)) {
@@ -114,6 +115,7 @@ public final class ModCreativeTabs {
             .displayItems((parameters, output) -> {
                 forged(parameters.holders(), ForgedKind.Category.WEAPON, output);
                 forged(parameters.holders(), ForgedKind.Category.ARMOR, output);
+                forged(parameters.holders(), ForgedKind.Category.GEAR, output);
             })
             .build());
 

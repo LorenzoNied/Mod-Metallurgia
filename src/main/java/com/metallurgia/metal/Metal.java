@@ -59,6 +59,7 @@ public enum Metal {
     TUNGSTEN_CARBIDE(Kind.ALLOY, "tungsten_carbide", "Tungsten Carbide", "Carbeto de Tungstênio", 0x3E4047),
     AURORITE(Kind.ALLOY, "aurorite", "Aurorite", "Aurorita", 0xB58CFF),
     STAINLESS_STEEL(Kind.ALLOY, "stainless_steel", "Stainless Steel", "Aço Inox", 0xCFD6DD),
+    DAMASCUS_STEEL(Kind.ALLOY, "damascus_steel", "Damascus Steel", "Aço Damasco", 0x7E848E), // folded on the anvil, not mixed
 
     // ---- additives: go into the furnace tank to make alloys, but have no fluid or items of their own ----
     CARBON(Kind.ADDITIVE, "carbon", "Carbon", "Carbono", 0x2B2B2B);

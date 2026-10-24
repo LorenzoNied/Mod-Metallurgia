@@ -14,6 +14,11 @@ import com.metallurgia.casting.Heat;
 import com.metallurgia.forging.AssemblyRecipe;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.forging.ForgingAnvilBlockEntity;
+import com.metallurgia.forging.HorseGear;
+import com.metallurgia.forging.Quality;
+import com.metallurgia.forging.Rune;
+import com.metallurgia.forging.Sharpening;
+import com.metallurgia.forging.VillagerOrders;
 import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.furnace.FireboxBlockEntity;
 import com.metallurgia.furnace.FurnaceControllerBlock;
@@ -489,6 +494,115 @@ public class ModGameTests {
         helper.assertTrue(Math.abs(attack(streaked) - 3.3) < 0.001, "Streak 10 should give attack 3.3, got " + attack(streaked));
         helper.succeed();
     }
+
+    /** Two chimney blocks on a top wall are found; a third block on another wall does not add up (the tallest column counts). */
+    @GameTest
+    public void chimney(GameTestHelper helper) {
+        BlockPos controller = buildFurnace(helper);
+        helper.setBlock(new BlockPos(0, 2, 1), ModBlocks.CHIMNEY.get().defaultBlockState());
+        helper.setBlock(new BlockPos(0, 3, 1), ModBlocks.CHIMNEY.get().defaultBlockState());
+        helper.setBlock(new BlockPos(2, 2, 1), ModBlocks.CHIMNEY.get().defaultBlockState());
+        var result = FurnaceStructure.check(helper.getLevel(), helper.absolutePos(controller), Direction.NORTH);
+        helper.assertTrue(result.valid() && result.chimney() == 2, "Chimney height should be 2, got " + result.chimney());
+        helper.assertTrue(helper.absolutePos(new BlockPos(0, 3, 1)).equals(result.chimneyTop()), "The smoke comes out of the top block");
+        helper.succeed();
+    }
+
+    /** Repair: a perfect strike uses one nugget of the same metal and gives back 15% durability; a full item cannot be struck. */
+    @GameTest
+    public void anvilRepair(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = new BlockPos(0, 0, 0);
+        helper.setBlock(pos, ModBlocks.FORGING_ANVIL.get().defaultBlockState());
+        var anvil = helper.getBlockEntity(pos, ForgingAnvilBlockEntity.class);
+        ItemStack pickaxe = pickaxe(MiningTier.IRON, level.registryAccess()); // a silver pickaxe
+        int max = pickaxe.getMaxDamage();
+        pickaxe.setDamageValue(max / 2);
+        helper.assertTrue(ForgingAnvilBlockEntity.accepts(pickaxe), "A forged item can be put on the anvil");
+        anvil.setPiece(pickaxe);
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.getInventory().add(new ItemStack(ModItems.NUGGETS.get(Metal.SILVER).get(), 2));
+        helper.assertTrue(anvil.canStrike(level) && anvil.repairNuggets(player) == 2, "Damaged item + 2 nuggets: ready to repair");
+        helper.assertTrue(anvil.repairStrike(level, player, 2), "Perfect repair strike should be accepted");
+        int expected = max / 2 - Math.round(max * 0.15F);
+        helper.assertTrue(anvil.piece().getDamageValue() == expected, "Damage should drop to " + expected + ", got " + anvil.piece().getDamageValue());
+        helper.assertTrue(anvil.repairNuggets(player) == 1, "One nugget should be used");
+        helper.assertFalse(anvil.strike(level, 2, 0), "Forging strikes do not work on finished items");
+        helper.succeed();
+    }
+
+    /** Folding hot steel with nickel 3 times makes Damascus steel; its sharpened edge lasts twice as long. */
+    @GameTest
+    public void damascusAndSharpening(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = new BlockPos(0, 0, 0);
+        helper.setBlock(pos, ModBlocks.FORGING_ANVIL.get().defaultBlockState());
+        var anvil = helper.getBlockEntity(pos, ForgingAnvilBlockEntity.class);
+        anvil.setPiece(CastPieces.hot(Metal.STEEL, ModRegistries.shapeKey("longsword_blade"), new Heat(level.getGameTime(), 1500)));
+        ItemStack nickel = new ItemStack(ModItems.INGOTS.get(Metal.NICKEL).get(), 3);
+        helper.assertTrue(anvil.fold(level, new ItemStack(Items.IRON_INGOT)) == null, "Only nickel folds into steel");
+        for (int i = 0; i < ForgingAnvilBlockEntity.DAMASCUS_FOLDS; i++) anvil.fold(level, nickel);
+        helper.assertTrue(nickel.isEmpty(), "Each fold uses one ingot");
+        helper.assertTrue(anvil.piece().get(ModDataComponents.CAST_METAL.get()) == Metal.DAMASCUS_STEEL, "3 folds should make Damascus steel");
+
+        ItemStack steel = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
+        ForgedStats.apply(steel, ForgedKind.LONGSWORD, Metal.STEEL, 30, false, level.registryAccess());
+        ItemStack damascus = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
+        ForgedStats.apply(damascus, ForgedKind.LONGSWORD, Metal.DAMASCUS_STEEL, 30, false, level.registryAccess());
+        helper.assertTrue(attack(damascus) > attack(steel), "Damascus should hit harder than steel");
+        helper.assertTrue(Sharpening.sharpenable(steel) && Sharpening.hits(steel) == 40 && Sharpening.hits(damascus) == 80, "Edge: 40 hits, 80 for Damascus");
+        steel.set(ModDataComponents.SHARPNESS.get(), 1);
+        helper.assertTrue(Sharpening.useEdge(steel) == Sharpening.BONUS && Sharpening.useEdge(steel) == 0, "The last sharp hit gives the bonus, then it is dull");
+        helper.succeed();
+    }
+
+    /** Engraving: a wind rune (emerald) adds +10% speed; a second rune is refused. */
+    @GameTest
+    public void runes(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = new BlockPos(0, 0, 0);
+        helper.setBlock(pos, ModBlocks.FORGING_ANVIL.get().defaultBlockState());
+        var anvil = helper.getBlockEntity(pos, ForgingAnvilBlockEntity.class);
+        ItemStack boots = ModItems.FORGED.get(ForgedKind.BOOTS).toStack();
+        ForgedStats.apply(boots, ForgedKind.BOOTS, Metal.IRON, 30, false, level.registryAccess());
+        anvil.setPiece(boots);
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.giveExperienceLevels(10);
+        ItemStack emerald = new ItemStack(Items.EMERALD, 2);
+        anvil.engrave(level, player, emerald);
+        helper.assertTrue(anvil.piece().get(ModDataComponents.RUNE.get()) == Rune.WIND, "Emerald should engrave a wind rune");
+        helper.assertTrue(emerald.getCount() == 1 && player.experienceLevel == 7, "Engraving costs the gem and 3 levels");
+        boolean speed = anvil.piece().get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS).modifiers().stream()
+                .anyMatch(e -> e.attribute().equals(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) && e.modifier().amount() == 0.10);
+        helper.assertTrue(speed, "Wind rune should add +10% speed");
+        anvil.engrave(level, player, emerald);
+        helper.assertTrue(emerald.getCount() == 1, "A second rune is refused");
+        helper.succeed();
+    }
+
+    /** Gear: the shield blocks, the horse armor goes on the body, horseshoes give speed; smith orders check kind and quality. */
+    @GameTest
+    public void gearAndOrders(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        ItemStack shield = AssemblyRecipe.find(List.of(part(Metal.IRON, "plate", 30, false, 3), new ItemStack(Items.IRON_NUGGET, 2),
+                part(Metal.COPPER, "handle", 10, false, 1)), registries);
+        helper.assertTrue(shield != null && shield.get(net.minecraft.core.component.DataComponents.BLOCKS_ATTACKS) != null, "Forged shield should block");
+        ItemStack horseArmor = AssemblyRecipe.find(List.of(part(Metal.IRON, "plate", 30, false, 5), new ItemStack(Items.IRON_NUGGET, 4),
+                new ItemStack(Items.LEATHER, 3)), registries);
+        var equippable = horseArmor == null ? null : horseArmor.get(net.minecraft.core.component.DataComponents.EQUIPPABLE);
+        helper.assertTrue(equippable != null && equippable.slot() == net.minecraft.world.entity.EquipmentSlot.BODY, "Horse armor goes on the body slot");
+        ItemStack shoes = AssemblyRecipe.find(List.of(part(Metal.IRON, "plate", 30, false, 1), new ItemStack(Items.IRON_NUGGET, 4)), registries);
+        helper.assertTrue(shoes != null && Math.abs(HorseGear.speedBonus(shoes, helper.getLevel()) - 0.08) < 0.001,
+                "Common iron horseshoes (level 2) should give +8%, got " + (shoes == null ? "none" : HorseGear.speedBonus(shoes, helper.getLevel())));
+
+        var order = new VillagerOrders.Order(ForgedKind.SHIELD, Quality.GOOD, 10);
+        helper.assertFalse(VillagerOrders.fulfills(order, shield), "A common shield is below a good order");
+        shield.set(ModDataComponents.PURITY.get(), 80);
+        helper.assertTrue(VillagerOrders.fulfills(order, shield), "An excellent shield fulfills a good order");
+        helper.assertFalse(VillagerOrders.fulfills(order, horseArmor), "Wrong item");
+        helper.succeed();
+    }
+
     private static ItemStack part(Metal metal, String shape, int purity, boolean quenched, int count) {
         ItemStack stack = CastPieces.cold(metal, ModRegistries.shapeKey(shape)).copyWithCount(count);
         stack.set(ModDataComponents.PURITY.get(), purity);

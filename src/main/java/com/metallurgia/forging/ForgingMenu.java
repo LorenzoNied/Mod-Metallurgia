@@ -24,7 +24,7 @@ public class ForgingMenu extends AbstractContainerMenu {
     public static final int DATA_MELTING_POINT = 3;
     public static final int DATA_DIFFICULTY = 4;
     public static final int DATA_HAMMER_BONUS = 5;   // thousandths
-    public static final int DATA_HAS_PIECE = 6;
+    public static final int DATA_HAS_PIECE = 6;      // 0 empty, 1 piece to forge, 2 forged item to repair
     public static final int DATA_HAMMER_SPEED = 7;   // thousandths: marker speed factor
     public static final int DATA_STREAK = 8;         // consecutive perfect strikes
     public static final int DATA_COUNT = 9;
@@ -50,15 +50,16 @@ public class ForgingMenu extends AbstractContainerMenu {
             public int get(int index) {
                 ItemStack piece = anvil.piece();
                 return switch (index) {
-                    case DATA_PURITY -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.PURITY.get(), 0);
-                    case DATA_TEMPERATURE -> anvil.temperature(level);
+                    // Repair mode (a finished forged item): purity shows durability %, temperature the nuggets carried.
+                    case DATA_PURITY -> anvil.holdsForgedItem() ? anvil.durabilityPercent() : piece.getOrDefault(com.metallurgia.registry.ModDataComponents.PURITY.get(), 0);
+                    case DATA_TEMPERATURE -> anvil.holdsForgedItem() ? anvil.repairNuggets(inventory.player) : anvil.temperature(level);
                     case DATA_WORK_TEMPERATURE -> anvil.workTemperature(level);
                     case DATA_MELTING_POINT -> anvil.meltingPoint(level);
                     case DATA_DIFFICULTY -> anvil.difficulty(level);
                     case DATA_HAMMER_BONUS -> Math.round(hammer.zone() * 1000);
                     case DATA_HAMMER_SPEED -> Math.round(hammer.speed() * 1000);
                     case DATA_STREAK -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.STREAK.get(), 0);
-                    case DATA_HAS_PIECE -> piece.isEmpty() ? 0 : 1;
+                    case DATA_HAS_PIECE -> piece.isEmpty() ? 0 : anvil.holdsForgedItem() ? 2 : 1;
                     default -> 0;
                 };
             }
@@ -86,7 +87,10 @@ public class ForgingMenu extends AbstractContainerMenu {
         }
         ItemStack hammer = player.getMainHandItem();
         if (!SmithHammerItem.isHammer(hammer)) return false;
-        if (anvil.strike(level, buttonId, SmithHammerItem.bonus(hammer, level.registryAccess()).extraPurity())) {
+        boolean struck = anvil.holdsForgedItem()
+                ? anvil.repairStrike(level, player, buttonId)
+                : anvil.strike(level, buttonId, SmithHammerItem.bonus(hammer, level.registryAccess()).extraPurity());
+        if (struck) {
             hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
         }
         return true;

@@ -26,6 +26,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -108,6 +109,9 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         furnace.tick((ServerLevel) level, state);
     }
 
+    /** Extra fire temperature per chimney block (0.05 = +5% of the fuel temperature). */
+    public static final double CHIMNEY_BONUS = 0.05;
+
     private void tick(ServerLevel level, BlockState state) {
         boolean changed = false;
         if (Float.isNaN(temperature)) temperature = FurnaceConfig.AMBIENT_TEMPERATURE.get();
@@ -129,7 +133,13 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         updateBellows(level);
         // Without a blower the fire only reaches part of the fuel temperature (60% by default).
         double share = blowing ? 1.0 : FurnaceConfig.NO_BLOWER_LIMIT.get();
-        float target = burning ? (float) (fuelTemperature * (share + bellowsBonus)) : FurnaceConfig.AMBIENT_TEMPERATURE.get();
+        // A chimney pulls more air: +5% per chimney block (up to 3).
+        int chimney = structure == null ? 0 : structure.chimney();
+        float target = burning ? (float) (fuelTemperature * (share + bellowsBonus + CHIMNEY_BONUS * chimney)) : FurnaceConfig.AMBIENT_TEMPERATURE.get();
+        if (burning && chimney > 0 && level.getGameTime() % 10 == 0) {
+            BlockPos top = structure.chimneyTop();
+            level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, top.getX() + 0.5, top.getY() + 1.1, top.getZ() + 0.5, 1, 0.1, 0.0, 0.1, 0.01);
+        }
         double perSecond = target > temperature
                 ? FurnaceConfig.HEATING_RATE.get() * (blowing ? FurnaceConfig.BLOWER_SPEED.get() : 1.0)
                 : FurnaceConfig.COOLING_RATE.get();

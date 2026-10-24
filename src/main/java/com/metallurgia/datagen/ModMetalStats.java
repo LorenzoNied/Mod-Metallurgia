@@ -60,6 +60,8 @@ public final class ModMetalStats {
         add(context, Metal.ADAMANTITE, 1800, 8.5F, 4.5F, 12, L5, 3, 8, 6, 3, 3.0F, 0.1F, 40, -0.01F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.LUMINIUM, 650, 8.0F, 3.0F, 18, L4, 3, 7, 5, 2, 1.0F, 0F, 26, 0F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.STAINLESS_STEEL, 700, 7.0F, 3.0F, 12, L3, 3, 7, 6, 2, 1.0F, 0F, 27, 0F, 0F, 0, 1F, 0F, 0F);
+        // Damascus steel (steel folded with nickel on the anvil): a sharpened edge lasts twice as long.
+        add(context, Metal.DAMASCUS_STEEL, 1100, 8.0F, 4.0F, 14, L3, 3, 7, 6, 3, 1.5F, 0F, 32, 0F, 0F, 0, 1F, 0F, 0F);
     }
 
     private static void add(BootstrapContext<MetalStats> context, Metal metal, int durability, float speed, float attack, int enchant,

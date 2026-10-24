@@ -98,6 +98,20 @@ public class MetallurgiaClient implements ClientModInitializer {
         if (purity != null && Quality.of(purity) == Quality.MASTERWORK && stack.getItem() instanceof com.metallurgia.forging.ForgedItem) {
             lines.add(Component.translatable("tooltip.metallurgia.masterwork").withStyle(ChatFormatting.LIGHT_PURPLE));
         }
+        // Sharpened edge, folds on the way to Damascus steel, and the engraved rune.
+        Integer sharp = stack.get(ModDataComponents.SHARPNESS.get());
+        if (sharp != null && sharp > 0) {
+            lines.add(Component.translatable("tooltip.metallurgia.sharpness", Math.round(com.metallurgia.forging.Sharpening.BONUS), sharp).withStyle(ChatFormatting.WHITE));
+        }
+        Integer folds = stack.get(ModDataComponents.FOLDS.get());
+        if (folds != null && folds > 0) {
+            lines.add(Component.translatable("tooltip.metallurgia.folds", folds, com.metallurgia.forging.ForgingAnvilBlockEntity.DAMASCUS_FOLDS).withStyle(ChatFormatting.GRAY));
+        }
+        com.metallurgia.forging.Rune rune = stack.get(ModDataComponents.RUNE.get());
+        if (rune != null) {
+            lines.add(Component.translatable("tooltip.metallurgia.rune", rune.displayName()));
+            lines.add(Component.translatable("tooltip.metallurgia.rune." + rune.getSerializedName()).withStyle(ChatFormatting.DARK_GRAY));
+        }
         // Hammers: what they do on the anvil.
         if (player != null && com.metallurgia.forging.SmithHammerItem.isHammer(stack)) {
             var bonus = com.metallurgia.forging.SmithHammerItem.bonus(stack, player.level().registryAccess());

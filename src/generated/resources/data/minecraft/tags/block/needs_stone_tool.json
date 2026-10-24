@@ -23,6 +23,7 @@
     "metallurgia:nickel_steel_block",
     "metallurgia:tungsten_carbide_block",
     "metallurgia:aurorite_block",
-    "metallurgia:stainless_steel_block"
+    "metallurgia:stainless_steel_block",
+    "metallurgia:damascus_steel_block"
   ]
 }

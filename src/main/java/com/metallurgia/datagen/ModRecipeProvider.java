@@ -122,6 +122,7 @@ public class ModRecipeProvider extends RecipeProvider {
         // Furnace: clay + sand -> furnace clay (fired in a vanilla furnace into bricks), 4 bricks = 1 block.
         metalworking(ModItems.FURNACE_CLAY.get(), 2).add(Items.CLAY_BALL, 1).add(Items.SAND, 1).save("furnace_clay");
         metalworking(ModItems.FURNACE_BRICKS.get(), 1).row("BB").row("BB").key('B', ModItems.FURNACE_BRICK.get()).save("furnace_bricks");
+        metalworking(ModItems.CHIMNEY.get(), 2).row("B B").row("B B").row("B B").key('B', ModItems.FURNACE_BRICK.get()).save("chimney");
         metalworking(ModItems.FURNACE_CONTROLLER.get(), 1).row("BBBB").row("BGGB").row("BBBB")
                 .key('B', ModItems.FURNACE_BRICK.get()).key('G', Items.GLASS).save("furnace_controller");
         metalworking(ModItems.FIREBOX.get(), 1).row("BBBB").row("BIIB").row("BBBB")

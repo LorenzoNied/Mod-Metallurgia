@@ -27,6 +27,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * The forging anvil (not the vanilla repair anvil).
  * - Right-click with a cast piece: puts it on the anvil.
  * - Right-click with a smith's hammer: opens the hammering minigame (piece must be hot).
+ * - Right-click with a damaged forged item, then the hammer: repair minigame (uses nuggets of its metal).
+ * - Right-click hot steel with a nickel ingot: fold it (3 folds = Damascus steel).
+ * - Right-click a forged item lying here with a gem: engrave a rune.
  * - Right-click with an empty hand: takes the piece back (a hot one needs tongs in the inventory).
  */
 public class ForgingAnvilBlock extends BaseEntityBlock {
@@ -63,14 +66,24 @@ public class ForgingAnvilBlock extends BaseEntityBlock {
                 if (anvil.piece().isEmpty()) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.anvil.empty").withStyle(ChatFormatting.RED));
                 } else if (!anvil.canStrike(serverLevel)) {
-                    player.sendOverlayMessage(Component.translatable("metallurgia.anvil.too_cold").withStyle(ChatFormatting.RED));
+                    player.sendOverlayMessage(Component.translatable(anvil.holdsForgedItem() ? "metallurgia.anvil.not_damaged" : "metallurgia.anvil.too_cold")
+                            .withStyle(ChatFormatting.RED));
                 } else {
                     SmithHammerItem.Bonus bonus = SmithHammerItem.bonus(stack, serverLevel.registryAccess());
                     player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new ForgingMenu(id, inventory, anvil, bonus),
-                            Component.translatable("container.metallurgia.forging")));
+                            Component.translatable(anvil.holdsForgedItem() ? "container.metallurgia.repairing" : "container.metallurgia.forging")));
                 }
             }
             return InteractionResult.SUCCESS;
+        }
+        // Nickel ingot on hot steel: fold it (Damascus steel). A gem on a forged item: engrave a rune.
+        if (!anvil.piece().isEmpty() && level instanceof ServerLevel serverLevel) {
+            Component message = anvil.fold(serverLevel, stack);
+            if (message == null) message = anvil.engrave(serverLevel, player, stack);
+            if (message != null) {
+                player.sendOverlayMessage(message);
+                return InteractionResult.SUCCESS;
+            }
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }

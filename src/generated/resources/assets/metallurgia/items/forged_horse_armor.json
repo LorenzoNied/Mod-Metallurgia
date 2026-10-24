@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "metallurgia:item/forged/horse_armor",
+    "tints": [
+      {
+        "type": "minecraft:custom_model_data",
+        "default": 10526880
+      }
+    ]
+  }
+}

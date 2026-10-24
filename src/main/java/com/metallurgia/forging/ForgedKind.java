@@ -42,9 +42,14 @@ public enum ForgedKind {
     HELMET(EquipmentSlot.HEAD, "helmet", 0, 11),
     CHESTPLATE(EquipmentSlot.CHEST, "chestplate", 1, 16),
     LEGGINGS(EquipmentSlot.LEGS, "leggings", 2, 15),
-    BOOTS(EquipmentSlot.FEET, "boots", 3, 13);
+    BOOTS(EquipmentSlot.FEET, "boots", 3, 13),
 
-    public enum Category { TOOL, WEAPON, ARMOR }
+    // ---- gear: shield (blocks like the vanilla one), horse armor, horseshoes (used on a horse) ----
+    SHIELD(Category.GEAR, "shield"),
+    HORSE_ARMOR(Category.GEAR, "horse_armor"),
+    HORSESHOES(Category.GEAR, "horseshoes");
+
+    public enum Category { TOOL, WEAPON, ARMOR, GEAR }
 
     public enum Special { NONE, CRITICAL, ARMOR_PIERCING, WIDE_SWEEP, BACKSTAB, OFFHAND, THROWABLE, DISMOUNT, STUN, SHIELD_BREAKER }
 
@@ -72,6 +77,10 @@ public enum ForgedKind {
 
     ForgedKind(String id, float damageMultiplier, float speedChange, float reach, boolean twoHanded, Special special) {
         this(Category.WEAPON, id, 0F, 0F, 1F, null, damageMultiplier, speedChange, reach, twoHanded, special, null, 0, 0);
+    }
+
+    ForgedKind(Category category, String id) {
+        this(category, id, 0F, 0F, 1F, null, 1F, 0F, 0F, false, Special.NONE, null, 0, 0);
     }
 
     ForgedKind(EquipmentSlot slot, String id, int armorIndex, int baseDurability) {

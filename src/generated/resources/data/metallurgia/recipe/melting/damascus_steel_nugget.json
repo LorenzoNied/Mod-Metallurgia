@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 10,
+  "ingredient": "metallurgia:damascus_steel_nugget",
+  "metal": "metallurgia:damascus_steel"
+}

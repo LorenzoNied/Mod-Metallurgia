@@ -53,7 +53,13 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
         return frac < 0.5F ? frac * 2 : 2 - frac * 2;
     }
 
+    /** A finished forged item to repair: the bars show durability and nuggets instead of purity and heat. */
+    private boolean repair() {
+        return menu.get(ForgingMenu.DATA_HAS_PIECE) == 2;
+    }
+
     private boolean hot() {
+        if (repair()) return menu.get(ForgingMenu.DATA_PURITY) < 100 && menu.get(ForgingMenu.DATA_TEMPERATURE) > 0;
         return menu.get(ForgingMenu.DATA_HAS_PIECE) == 1 && menu.get(ForgingMenu.DATA_TEMPERATURE) >= menu.get(ForgingMenu.DATA_WORK_TEMPERATURE);
     }
 
@@ -110,6 +116,18 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
         if (hot()) {
             int mx = bx + Math.round(marker(partialTick) * (BAR_W - 2));
             graphics.fill(mx, by - 3, mx + 2, by + BAR_H + 3, 0xFFFFFFFF);
+        }
+
+        if (repair()) {
+            int durability = menu.get(ForgingMenu.DATA_PURITY), nuggets = menu.get(ForgingMenu.DATA_TEMPERATURE);
+            graphics.fill(bx, y + 70, bx + BAR_W, y + 76, 0xFF222222);
+            graphics.fill(bx, y + 70, bx + BAR_W * durability / 100, y + 76, 0xFF50D050);
+            graphics.text(font, Component.translatable("gui.metallurgia.forging.durability", durability), bx, y + 60, 0xFFFFFFFF, false);
+            graphics.text(font, nuggets > 0 ? Component.translatable("gui.metallurgia.forging.nuggets", nuggets)
+                    : Component.translatable("gui.metallurgia.forging.no_nuggets").withStyle(ChatFormatting.RED), bx, y + 82, 0xFFFFFFFF, false);
+            graphics.text(font, Component.translatable("gui.metallurgia.forging.repair_help"), bx, y + 18, 0xFFC0B8B0, false);
+            if (!lastResult.isEmpty()) graphics.text(font, lastResult, bx + BAR_W - font.width(lastResult), y + 28, lastColor, false);
+            return;
         }
 
         // Purity bar and quality name.

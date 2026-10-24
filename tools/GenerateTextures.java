@@ -44,6 +44,7 @@ public class GenerateTextures {
             {"tungsten_carbide", 0x3E4047, ""},
             {"aurorite", 0xB58CFF, ""},
             {"stainless_steel", 0xCFD6DD, ""},
+            {"damascus_steel", 0x7E848E, ""},
     };
 
     // Pixel templates. o = outline, h = highlight, m = metal color, s = shadow, . = transparent
@@ -158,6 +159,7 @@ public class GenerateTextures {
         generateForging(blockDir, itemDir);
         generateMoltenMetal(blockDir);
         applyArtOverrides(blockDir);
+        generateMechanics(blockDir, itemDir);
         generateGuideArt(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         System.out.println("Generated molten metal textures");
@@ -924,6 +926,16 @@ public class GenerateTextures {
         ARMOR.put("leggings", rows(2, "...oooooooooo...", "...ohhhhhhhmo...", "...ommmmmmmso...", "...ommo..omso...", "...ommo..omso...",
                 "...ommo..omso...", "...osso..osso...", "...oooo..oooo..."));
         ARMOR.put("boots", rows(7, "...ooo....ooo...", "...ohmo...ohmo..", "...ommo...ommo..", "..ommmo..ommmo..", "..ossso..ossso..", "..ooooo..ooooo.."));
+        // Gear (flat icons tinted with the metal): heater shield, horse barding, horseshoe.
+        ARMOR.put("shield", rows(1, "...oooooooooo...", "..ohhhhhhhhmmo..", "..ohmmmmmmmmso..", "..ohmmmhhmmmso..", "..ohmmhmmsmmso..",
+                "..ohmmmssmmmso..", "..ohmmmmmmmmso..", "..ommmmmmmmmso..", "...ommmmmmmso...", "...ommmmmmmso...", "....ommmmmso....",
+                ".....ommmso.....", "......osso......", ".......oo......."));
+        ARMOR.put("horse_armor", rows(1, "..........oo....", ".........ohmo...", "........ohhmmo..", ".......ohmmmmso.", "......ohmmmmmso.",
+                ".....ohmmmhmmmo.", "....ohmmmmmmso..", "...ohmmmmmmso...", "..ohmmmmmmso....", ".ohmmmmmmso.....", ".ommmmmmso......",
+                ".osssssso.......", ".ooooooo........"));
+        ARMOR.put("horseshoes", rows(2, "...oooo..oooo...", "..ohhmo..ohmso..", "..ohmo....omso..", ".ohmo......omso.", ".ohmo......omso.",
+                ".ohmo......omso.", ".ohmo......omso.", ".ohmmo....omsso.", "..ohmmooooomso..", "...ommmmmmmso...", "....ossssssso...",
+                ".....oooooooo..."));
     }
 
     static String[] rows(int top, String... lines) {
@@ -1039,6 +1051,48 @@ public class GenerateTextures {
      * converted to 16x16) replace the generated ones with the same name. Done before the book
      * illustrations so they use the final textures.
      */
+    /** Chimney top (a sooty hole in the furnace bricks) and the worn forged horse armor. Runs after the art overrides. */
+    static void generateMechanics(File blockDir, File itemDir) throws IOException {
+        BufferedImage bricks = javax.imageio.ImageIO.read(new File(blockDir, "furnace_bricks.png"));
+        int size = bricks.getWidth();
+        BufferedImage top = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        int edge = size * 3 / 16;
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                int c = bricks.getRGB(x, y) & 0xFFFFFF;
+                int d = Math.min(Math.min(x - edge, size - 1 - edge - x), Math.min(y - edge, size - 1 - edge - y));
+                if (d >= 0) c = mix(0x14100E, 0x3A2A22, Math.max(0F, 1F - d / (size / 8F)) * 0.6F); // soot, lighter at the rim
+                top.setRGB(x, y, opaque(c));
+            }
+        }
+        save(top, new File(blockDir, "chimney_top.png"));
+
+        // Horse armor worn on the horse: our own plate pattern (grayscale, tinted in game), cut to the shape
+        // of the vanilla horse armor when the Minecraft jar is found (so it covers the same parts of the horse).
+        BufferedImage mask = null;
+        File jar = new File(System.getProperty("user.home"), ".gradle/caches/fabric-loom/26.3/minecraft-client.jar");
+        if (jar.exists()) {
+            try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(jar)) {
+                var entry = zip.getEntry("assets/minecraft/textures/entity/equipment/horse_body/iron.png");
+                if (entry != null) mask = javax.imageio.ImageIO.read(zip.getInputStream(entry));
+            }
+        }
+        int w = mask == null ? 64 : mask.getWidth(), h = mask == null ? 64 : mask.getHeight();
+        BufferedImage horse = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Random random = new Random(42);
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                if (mask != null && (mask.getRGB(x, y) >>> 24) == 0) continue;
+                int gray = 0xC8 + Math.round((random.nextFloat() - 0.5F) * 20) - (x % 4 == 0 || y % 4 == 0 ? 0x30 : 0);
+                horse.setRGB(x, y, opaque((gray << 16) | (gray << 8) | gray));
+            }
+        }
+        File horseDir = new File(itemDir.getParentFile(), "entity/equipment/horse_body");
+        horseDir.mkdirs();
+        save(horse, new File(horseDir, "forged.png"));
+        System.out.println("Generated mechanics textures");
+    }
+
     static void applyArtOverrides(File blockDir) throws IOException {
         File art = new File("art/textures/block");
         File[] files = art.listFiles((dir, name) -> name.endsWith(".png"));

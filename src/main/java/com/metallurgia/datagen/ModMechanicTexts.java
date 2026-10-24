@@ -1,0 +1,112 @@
+package com.metallurgia.datagen;
+
+import java.util.function.BiConsumer;
+
+/**
+ * Names, messages and manual chapters of the smithing mechanics: repair, sharpening, Damascus
+ * steel, runes, shields, horse gear, villager orders and the chimney. Portuguese and English.
+ */
+public final class ModMechanicTexts {
+    private static BiConsumer<String, String> out;
+    private static boolean pt;
+
+    public static void add(BiConsumer<String, String> add, boolean portuguese) {
+        out = add;
+        pt = portuguese;
+
+        // ---- h) chimney ----
+        k("block.metallurgia.chimney", "Chaminé", "Chimney");
+        g("chimney.title", "Chaminé", "Chimney");
+        g("chimney.1", "Empilhe chaminés em cima de uma parede do anel mais alto do forno. Cada bloco puxa mais ar: +5% na temperatura do fogo, até 3 blocos (+15%).",
+                "Stack chimneys on a wall of the furnace's highest ring. Each block pulls more air: +5% fire temperature, up to 3 blocks (+15%).");
+        g("chimney.2", "Com o fogo aceso, sai fumaça pelo topo. Assim o carvão chega mais perto do ponto de fusão dos metais difíceis.",
+                "While the fire burns, smoke comes out of the top. It helps coal get closer to the melting point of hard metals.");
+
+        // ---- a) repair ----
+        k("container.metallurgia.repairing", "Consertando", "Repairing");
+        k("metallurgia.anvil.not_damaged", "Esse item não está gasto.", "This item is not worn.");
+        k("gui.metallurgia.forging.durability", "Durabilidade: %s%%", "Durability: %s%%");
+        k("gui.metallurgia.forging.nuggets", "Pepitas do metal: %s", "Nuggets of the metal: %s");
+        k("gui.metallurgia.forging.no_nuggets", "Sem pepitas do mesmo metal no inventário!", "No nuggets of the same metal in your inventory!");
+        k("gui.metallurgia.forging.repair_help", "Cada golpe usa 1 pepita", "Each strike uses 1 nugget");
+        g("repair.title", "Conserto", "Repair");
+        g("repair.1", "Ponha um item forjado gasto na Bigorna de Forja e clique com o martelo. Não precisa esquentar.",
+                "Put a worn forged item on the Forging Anvil and click it with the hammer. No heating needed.");
+        g("repair.2", "Cada golpe gasta 1 pepita do mesmo metal do inventário: perfeito +15% de durabilidade, bom +8%, errou = pepita perdida.",
+                "Each strike uses 1 nugget of the same metal from your inventory: perfect +15% durability, good +8%, miss = nugget lost.");
+
+        // ---- b) sharpening ----
+        k("metallurgia.sharpen.done", "Afiada! +%s de dano nos próximos %s golpes", "Sharpened! +%s damage for the next %s hits");
+        k("tooltip.metallurgia.sharpness", "Afiada: +%s de dano (%s golpes)", "Sharp: +%s damage (%s hits)");
+        g("sharpening.title", "Afiar", "Sharpening");
+        g("sharpening.1", "Agachado, clique com o botão direito num Rebolo (o vanilla) segurando uma arma forjada ou um machado.",
+                "Sneak and right-click a Grindstone (the vanilla one) holding a forged weapon or an axe.");
+        g("sharpening.2", "O fio dá +2 de dano por 40 golpes (80 no Aço Damasco) e gasta 3 de durabilidade. Depois é só afiar de novo.",
+                "The edge gives +2 damage for 40 hits (80 for Damascus steel) and costs 3 durability. Then sharpen it again.");
+
+        // ---- c) Damascus steel ----
+        k("metallurgia.anvil.fold", "Dobra %s/%s: aço e níquel em camadas", "Fold %s/%s: steel and nickel in layers");
+        k("metallurgia.anvil.damascus", "As camadas se fundiram: Aço Damasco!", "The layers fused: Damascus steel!");
+        k("tooltip.metallurgia.folds", "Dobras: %s/%s (Aço Damasco)", "Folds: %s/%s (Damascus steel)");
+        g("damascus.title", "Aço Damasco", "Damascus Steel");
+        g("damascus.1", "Ponha uma peça quente de Aço na bigorna e clique com um Lingote de Níquel. Cada clique dobra o metal (gasta o lingote).",
+                "Put a hot Steel piece on the anvil and click it with a Nickel Ingot. Each click folds the metal (uses the ingot).");
+        g("damascus.2", "Depois de 3 dobras a peça vira Aço Damasco: mais forte que o aço e o fio afiado dura o dobro. Continue martelando para a pureza.",
+                "After 3 folds the piece becomes Damascus steel: stronger than steel, and a sharpened edge lasts twice as long. Keep hammering for purity.");
+
+        // ---- d) runes ----
+        k("rune.metallurgia.fire", "Fogo", "Fire");
+        k("rune.metallurgia.frost", "Gelo", "Frost");
+        k("rune.metallurgia.wind", "Vento", "Wind");
+        k("rune.metallurgia.life", "Vida", "Life");
+        k("tooltip.metallurgia.rune", "Runa: %s", "Rune: %s");
+        k("tooltip.metallurgia.rune.fire", "O alvo pega fogo por 4 s", "The target burns for 4 s");
+        k("tooltip.metallurgia.rune.frost", "O alvo fica lento por 3 s", "The target is slowed for 3 s");
+        k("tooltip.metallurgia.rune.wind", "+10% de velocidade", "+10% speed");
+        k("tooltip.metallurgia.rune.life", "+1 coração de vida máxima", "+1 heart of max health");
+        k("metallurgia.rune.engraved", "Runa de %s gravada!", "%s rune engraved!");
+        k("metallurgia.rune.has", "Essa peça já tem uma runa.", "This item already has a rune.");
+        k("metallurgia.rune.xp", "Precisa de %s níveis de experiência.", "You need %s experience levels.");
+        g("runes.title", "Runas", "Runes");
+        g("runes.1", "Ponha um item forjado (frio) na bigorna e clique com uma gema. Gasta a gema e 3 níveis de experiência. Uma runa por item.",
+                "Put a (cold) forged item on the anvil and click it with a gem. It uses the gem and 3 experience levels. One rune per item.");
+        g("runes.2", "Quartzo = Fogo (o alvo queima)\nCristais de prismarinho = Gelo (o alvo fica lento)\nEsmeralda = Vento (+10% de velocidade)\nFragmento de ametista = Vida (+1 coração)",
+                "Quartz = Fire (the target burns)\nPrismarine crystals = Frost (the target is slowed)\nEmerald = Wind (+10% speed)\nAmethyst shard = Life (+1 heart)");
+
+        // ---- e) shields and f) horse gear ----
+        k("metallurgia.horseshoes.applied", "Ferraduras de %s pregadas: +%s%% de velocidade", "%s horseshoes nailed on: +%s%% speed");
+        g("shields.title", "Escudos", "Shields");
+        g("shields.1", "Escudos forjados bloqueiam como o vanilla. Quanto mais forte o metal, menos tempo o machado deixa o escudo desativado.",
+                "Forged shields block like the vanilla one. The stronger the metal, the less time an axe disables the shield.");
+        g("horses.title", "Cavalos", "Horses");
+        g("horses.1", "Armadura de cavalo forjada: põe no cavalo como a vanilla. Protege cerca de um terço da armadura completa do metal.",
+                "Forged horse armor: put it on the horse like the vanilla one. It protects about a third of the metal's full armor.");
+        g("horses.2", "Ferraduras: clique com o botão direito no cavalo. Ele fica mais rápido para sempre: +4% e mais 2% por nível do metal. Ferraduras novas trocam as velhas.",
+                "Horseshoes: right-click the horse. It runs faster for good: +4% plus 2% per metal level. New horseshoes replace the old ones.");
+        k("guide.metallurgia.special.shield", "Bloqueia ataques; metal forte = desativa menos", "Blocks attacks; strong metal = disabled less");
+        k("guide.metallurgia.special.horse_armor", "Protege o cavalo", "Protects the horse");
+        k("guide.metallurgia.special.horseshoes", "Cavalo mais rápido", "Faster horse");
+
+        // ---- g) villager orders ----
+        k("metallurgia.order.wants", "Encomenda: %s de qualidade %s ou melhor. Pago %s esmeraldas.", "Order: %s of %s quality or better. I pay %s emeralds.");
+        k("metallurgia.order.low_quality", "Qualidade baixa! Quero %s de qualidade %s ou melhor (%s esmeraldas).", "Quality too low! I want %s of %s quality or better (%s emeralds).");
+        k("metallurgia.order.delivered", "Encomenda entregue: +%s esmeraldas!", "Order delivered: +%s emeralds!");
+        g("orders.title", "Encomendas", "Orders");
+        g("orders.1", "Armeiros, ferreiros de armaduras e ferramenteiros fazem encomendas. Agachado, clique com o botão direito no aldeão para ver o pedido.",
+                "Weaponsmiths, armorers and toolsmiths place orders. Sneak and right-click the villager to see what it wants.");
+        g("orders.2", "Segurando o item certo, com a qualidade pedida ou melhor, ele compra: Boa ~8, Excelente ~16, Obra-prima ~32 esmeraldas. Depois ele pensa em outra encomenda.",
+                "Holding the right item, of the asked quality or better, it buys it: Good ~8, Excellent ~16, Masterwork ~32 emeralds. Then it thinks of a new order.");
+    }
+
+    /** A plain translation key. */
+    private static void k(String key, String portuguese, String english) {
+        out.accept(key, pt ? portuguese : english);
+    }
+
+    /** A manual text: key "guide.metallurgia.&lt;key&gt;". */
+    private static void g(String key, String portuguese, String english) {
+        k("guide.metallurgia." + key, portuguese, english);
+    }
+
+    private ModMechanicTexts() {}
+}

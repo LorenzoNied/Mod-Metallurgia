@@ -57,6 +57,11 @@ public final class ModAssembly {
         add(context, ForgedKind.CHESTPLATE, "plate", 4, rivets(4), item(Items.LEATHER, 2));
         add(context, ForgedKind.LEGGINGS, "plate", 4, rivets(4), item(Items.LEATHER, 2));
         add(context, ForgedKind.BOOTS, "plate", 2, rivets(2), item(Items.LEATHER, 1));
+
+        // Gear: shield (plates riveted on a handle), horse armor (big barding), horseshoes (one plate, nailed).
+        add(context, ForgedKind.SHIELD, "plate", 3, shape("handle", 1), rivets(2));
+        add(context, ForgedKind.HORSE_ARMOR, "plate", 5, rivets(4), item(Items.LEATHER, 3));
+        add(context, ForgedKind.HORSESHOES, "plate", 1, rivets(4));
     }
 
     private static void add(BootstrapContext<AssemblyRecipe> context, ForgedKind kind, String mainShape, int mainCount, Extra... extras) {

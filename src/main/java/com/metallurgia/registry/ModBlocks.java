@@ -81,6 +81,9 @@ public final class ModBlocks {
             .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F));
     public static final DeferredBlock<Block> CRACKED_FURNACE_BRICKS = BLOCKS.registerSimpleBlock("cracked_furnace_bricks", () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 3.0F));
+    // Chimney: stacked on a wall of the furnace top ring, +5% fire temperature per block (up to 3).
+    public static final DeferredBlock<Block> CHIMNEY = BLOCKS.registerSimpleBlock("chimney", () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F));
     public static final DeferredBlock<FurnaceControllerBlock> FURNACE_CONTROLLER = BLOCKS.registerBlock("furnace_controller", FurnaceControllerBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops().strength(3.5F));

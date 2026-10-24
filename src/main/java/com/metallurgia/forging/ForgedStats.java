@@ -15,16 +15,20 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.Weapon;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.enchantment.Enchantable;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
@@ -133,8 +137,53 @@ public final class ForgedStats {
                         .setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).build());
                 stack.set(DataComponents.DYED_COLOR, new DyedItemColor(metal.color()));
             }
+            case GEAR -> gear(stack, kind, metal, stats, bonus, master, durability, registries, attributes);
         }
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, attributes.build());
+    }
+
+    /**
+     * Shield: blocks like the vanilla one; stronger metals are disabled by axes for less time.
+     * Horse armor: about a third of the metal's full armor set. Horseshoes: only durability here,
+     * the speed goes to the horse when they are put on ({@link HorseGear}).
+     */
+    private static void gear(ItemStack stack, ForgedKind kind, Metal metal, MetalStats stats, double bonus, int master, double durability,
+                             HolderLookup.Provider registries, ItemAttributeModifiers.Builder attributes) {
+        int level = metalLevel(registries, metal);
+        switch (kind) {
+            case SHIELD -> {
+                stack.set(DataComponents.MAX_DAMAGE, (int) Math.max(1, Math.round(stats.durability() * 0.75 * durability)));
+                ItemStack vanilla = Items.SHIELD.getDefaultInstance();
+                BlocksAttacks blocks = vanilla.get(DataComponents.BLOCKS_ATTACKS);
+                if (blocks != null) {
+                    float scale = (float) Math.max(0.3, 1.0 - 0.12 * level);
+                    stack.set(DataComponents.BLOCKS_ATTACKS, new BlocksAttacks(blocks.blockDelaySeconds(), scale, blocks.damageReductions(),
+                            blocks.itemDamage(), blocks.bypassedBy(), blocks.blockSound(), blocks.disableSound()));
+                }
+                stack.set(DataComponents.EQUIPPABLE, vanilla.get(DataComponents.EQUIPPABLE));
+                if (stats.knockbackResistance() > 0) {
+                    attributes.add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id("knockback.shield"), stats.knockbackResistance(), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND);
+                }
+            }
+            case HORSE_ARMOR -> {
+                double total = stats.armor().stream().mapToDouble(Number::doubleValue).sum();
+                double armor = Math.round(total * 0.35 * bonus * 2) / 2.0 + master;
+                attributes.add(Attributes.ARMOR, new AttributeModifier(id("armor.horse"), armor, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.BODY);
+                if (stats.toughness() > 0) {
+                    attributes.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id("toughness.horse"), stats.toughness() * bonus, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.BODY);
+                }
+                stack.set(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.BODY).setEquipSound(SoundEvents.HORSE_ARMOR)
+                        .setAsset(FORGED_ARMOR_ASSET).setAllowedEntities(BuiltInRegistries.ENTITY_TYPE.getOrThrow(EntityTypeTags.CAN_WEAR_HORSE_ARMOR))
+                        .setDamageOnHurt(false).setCanBeSheared(true).setShearingSound(SoundEvents.HORSE_ARMOR_UNEQUIP).build());
+                stack.set(DataComponents.DYED_COLOR, new DyedItemColor(metal.color()));
+            }
+            default -> { } // horseshoes: nothing to set, HorseGear reads the metal
+        }
+    }
+
+    /** The furnace level a metal needs (1 to 5): how "strong" it is. */
+    public static int metalLevel(HolderLookup.Provider registries, Metal metal) {
+        return registries.lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal)).map(h -> h.value().furnaceLevel()).orElse(1);
     }
 
     private static Identifier id(String path) {

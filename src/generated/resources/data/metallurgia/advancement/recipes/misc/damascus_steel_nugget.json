@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_damascus_steel_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:damascus_steel_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:damascus_steel_nugget"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_damascus_steel_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:damascus_steel_nugget"
+    ]
+  }
+}
