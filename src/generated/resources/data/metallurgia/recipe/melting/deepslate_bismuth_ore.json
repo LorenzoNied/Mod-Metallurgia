@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 150,
+  "ingredient": "metallurgia:deepslate_bismuth_ore",
+  "metal": "metallurgia:bismuth"
+}

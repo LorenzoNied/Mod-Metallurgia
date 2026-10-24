@@ -29,6 +29,14 @@ public final class ModMetalProperties {
             Map.entry(Metal.UMBRALIUM, new MetalProperties(3200, 4)),
             Map.entry(Metal.TUNGSTEN, new MetalProperties(3422, 4)),
             Map.entry(Metal.ASTRALIUM, new MetalProperties(3800, 5)),
+            // Ores of other biomes. Bismuth melts very low (and its ore gives more metal); orichalcum, mithril,
+            // adamantite and luminium are fantasy metals.
+            Map.entry(Metal.CHROMIUM, new MetalProperties(1907, 3)),
+            Map.entry(Metal.BISMUTH, new MetalProperties(271, 1)),
+            Map.entry(Metal.ORICHALCUM, new MetalProperties(1350, 2)),
+            Map.entry(Metal.MITHRIL, new MetalProperties(2100, 3)),
+            Map.entry(Metal.ADAMANTITE, new MetalProperties(3100, 4)),
+            Map.entry(Metal.LUMINIUM, new MetalProperties(1500, 2)),
             // alloys
             Map.entry(Metal.BRONZE, new MetalProperties(950, 1)),
             Map.entry(Metal.BRASS, new MetalProperties(930, 1)),
@@ -37,6 +45,7 @@ public final class ModMetalProperties {
             Map.entry(Metal.NICKEL_STEEL, new MetalProperties(1450, 2)),
             Map.entry(Metal.TUNGSTEN_CARBIDE, new MetalProperties(2870, 4)),
             Map.entry(Metal.AURORITE, new MetalProperties(3600, 5)),
+            Map.entry(Metal.STAINLESS_STEEL, new MetalProperties(1510, 2)),
             // additive: "melts" at any temperature as soon as it enters the furnace
             Map.entry(Metal.CARBON, new MetalProperties(0, 1))
     );

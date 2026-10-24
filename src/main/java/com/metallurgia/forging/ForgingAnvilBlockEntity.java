@@ -32,7 +32,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  */
 public class ForgingAnvilBlockEntity extends BlockEntity {
     private ItemStack piece = ItemStack.EMPTY;
-    private long lastStrike;
+    private long lastStrike = -100; // "long ago": the first strike is always allowed, even in a brand new world
 
     public ForgingAnvilBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FORGING_ANVIL.get(), pos, state);

@@ -227,9 +227,10 @@ public class ModRecipeProvider extends RecipeProvider {
             melting(m + "_ingot", ModItems.INGOTS.get(metal).get(), metal, 90);
             melting(m + "_nugget", ModItems.NUGGETS.get(metal).get(), metal, 10);
             melting(m + "_block", ModBlocks.STORAGE_BLOCKS.get(metal).get(), metal, 810);
-            melting("raw_" + m, ModItems.RAW.get(metal).get(), metal, 120);
-            melting("raw_" + m + "_block", ModBlocks.RAW_BLOCKS.get(metal).get(), metal, 1080);
-            ModBlocks.ORES.get(metal).values().forEach(ore -> melting(getItemName(ore.get()), ore.get(), metal, 120));
+            int raw = metal == Metal.BISMUTH ? 150 : 120; // bismuth ore is rich: more metal per raw ore
+            melting("raw_" + m, ModItems.RAW.get(metal).get(), metal, raw);
+            melting("raw_" + m + "_block", ModBlocks.RAW_BLOCKS.get(metal).get(), metal, raw * 9);
+            ModBlocks.ORES.get(metal).values().forEach(ore -> melting(getItemName(ore.get()), ore.get(), metal, raw));
         }
         for (Metal metal : Metal.alloys()) {
             melting(metal.id() + "_ingot", ModItems.INGOTS.get(metal).get(), metal, 90);

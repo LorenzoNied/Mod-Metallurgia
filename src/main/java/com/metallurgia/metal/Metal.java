@@ -11,8 +11,8 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /**
- * The fixed list of metals the mod knows about: 12 new ore metals, the 3 vanilla
- * metals (iron, gold, copper) and the 7 alloys.
+ * The fixed list of metals the mod knows about: 18 new ore metals (12 + 6 from other biomes),
+ * the 3 vanilla metals (iron, gold, copper) and the 8 alloys.
  *
  * This enum only holds what must be known when the game starts (which items, blocks
  * and fluids exist, in which rocks the ore appears, which pickaxe mines it).
@@ -30,13 +30,20 @@ public enum Metal {
     ZINC("zinc", "Zinc", "Zinco", 0xA9B8B0, MiningTier.STONE, OreBase.STONE, OreBase.DEEPSLATE),
     SILVER("silver", "Silver", "Prata", 0xE8EEF2, MiningTier.IRON, OreBase.STONE, OreBase.DEEPSLATE),
     NICKEL("nickel", "Nickel", "Níquel", 0xC8C29A, MiningTier.IRON, OreBase.STONE, OreBase.DEEPSLATE),
-    COBALT("cobalt", "Cobalt", "Cobalto", 0x3D5FC7, MiningTier.DIAMOND, OreBase.DEEPSLATE),
-    TITANIUM("titanium", "Titanium", "Titânio", 0x9AA3B5, MiningTier.DIAMOND, OreBase.DEEPSLATE),
-    PLATINUM("platinum", "Platinum", "Platina", 0xCFE3EA, MiningTier.DIAMOND, OreBase.DEEPSLATE),
-    BRASANIUM("brasanium", "Brasanium", "Brasânio", 0xFF6A1A, MiningTier.DIAMOND, OreBase.NETHERRACK),
-    UMBRALIUM("umbralium", "Umbralium", "Umbrálio", 0x4B2A6B, MiningTier.DIAMOND, OreBase.DEEPSLATE),
-    TUNGSTEN("tungsten", "Tungsten", "Tungstênio", 0x6F6B66, MiningTier.DIAMOND, OreBase.DEEPSLATE),
-    ASTRALIUM("astralium", "Astralium", "Astrálio", 0x7FE7FF, MiningTier.NETHERITE, OreBase.END_STONE),
+    COBALT("cobalt", "Cobalt", "Cobalto", 0x3D5FC7, MiningTier.STEEL, OreBase.DEEPSLATE),
+    TITANIUM("titanium", "Titanium", "Titânio", 0x9AA3B5, MiningTier.STEEL, OreBase.DEEPSLATE),
+    PLATINUM("platinum", "Platinum", "Platina", 0xCFE3EA, MiningTier.STEEL, OreBase.DEEPSLATE),
+    BRASANIUM("brasanium", "Brasanium", "Brasânio", 0xFF6A1A, MiningTier.COBALT, OreBase.NETHERRACK),
+    UMBRALIUM("umbralium", "Umbralium", "Umbrálio", 0x4B2A6B, MiningTier.COBALT, OreBase.DEEPSLATE),
+    TUNGSTEN("tungsten", "Tungsten", "Tungstênio", 0x6F6B66, MiningTier.COBALT, OreBase.DEEPSLATE),
+    ASTRALIUM("astralium", "Astralium", "Astrálio", 0x7FE7FF, MiningTier.ADAMANTITE, OreBase.END_STONE),
+    // ---- ores of other biomes ----
+    CHROMIUM("chromium", "Chromium", "Cromo", 0xC6CCD8, MiningTier.IRON, OreBase.STONE, OreBase.DEEPSLATE),       // Badlands
+    BISMUTH("bismuth", "Bismuth", "Bismuto", 0xD6A6C8, MiningTier.STONE, OreBase.STONE, OreBase.DEEPSLATE),         // swamps
+    ORICHALCUM("orichalcum", "Orichalcum", "Oricalco", 0x3FC7A8, MiningTier.STEEL, OreBase.STONE, OreBase.DEEPSLATE), // deep ocean
+    MITHRIL("mithril", "Mithril", "Mithril", 0xB8E4F0, MiningTier.STEEL, OreBase.STONE),                           // snowy peaks
+    ADAMANTITE("adamantite", "Adamantite", "Adamantita", 0x8C1F2E, MiningTier.COBALT, OreBase.DEEPSLATE),          // dark forest, deep
+    LUMINIUM("luminium", "Luminium", "Lumínio", 0xF6F08A, MiningTier.STEEL, OreBase.STONE, OreBase.DEEPSLATE),     // lush caves
 
     // ---- vanilla metals ----
     GOLD(Kind.VANILLA, "gold", "Gold", "Ouro", 0xFCDB4A),
@@ -51,6 +58,7 @@ public enum Metal {
     NICKEL_STEEL(Kind.ALLOY, "nickel_steel", "Nickel Steel", "Aço-níquel", 0xA7ADA8),
     TUNGSTEN_CARBIDE(Kind.ALLOY, "tungsten_carbide", "Tungsten Carbide", "Carbeto de Tungstênio", 0x3E4047),
     AURORITE(Kind.ALLOY, "aurorite", "Aurorite", "Aurorita", 0xB58CFF),
+    STAINLESS_STEEL(Kind.ALLOY, "stainless_steel", "Stainless Steel", "Aço Inox", 0xCFD6DD),
 
     // ---- additives: go into the furnace tank to make alloys, but have no fluid or items of their own ----
     CARBON(Kind.ADDITIVE, "carbon", "Carbon", "Carbono", 0x2B2B2B);
@@ -116,7 +124,7 @@ public enum Metal {
         return oreBases;
     }
 
-    /** The 12 new metals that have ores, raw ore, nugget, ingot and block. */
+    /** The 18 new metals that have ores, raw ore, nugget, ingot and block. */
     public static List<Metal> oreMetals() {
         return byKind(Kind.ORE);
     }
@@ -125,7 +133,7 @@ public enum Metal {
         return byKind(Kind.ALLOY);
     }
 
-    /** Metals the mod gives ingots, nuggets and blocks to: the 12 ore metals and the 7 alloys. */
+    /** Metals the mod gives ingots, nuggets and blocks to: the 18 ore metals and the 8 alloys. */
     public static List<Metal> ingotMetals() {
         return Arrays.stream(values()).filter(m -> m.kind == Kind.ORE || m.kind == Kind.ALLOY).toList();
     }

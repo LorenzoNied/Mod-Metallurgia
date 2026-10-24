@@ -7,6 +7,10 @@
     "metallurgia:nickel_ore",
     "metallurgia:deepslate_nickel_ore",
     "metallurgia:raw_nickel_block",
-    "metallurgia:nickel_block"
+    "metallurgia:nickel_block",
+    "metallurgia:chromium_ore",
+    "metallurgia:deepslate_chromium_ore",
+    "metallurgia:raw_chromium_block",
+    "metallurgia:chromium_block"
   ]
 }

@@ -29,6 +29,12 @@ public class GenerateTextures {
             {"umbralium", 0x4B2A6B, "D"},
             {"tungsten", 0x6F6B66, "D"},
             {"astralium", 0x7FE7FF, "E"},
+            {"chromium", 0xC6CCD8, "SD"},
+            {"bismuth", 0xD6A6C8, "SD"},
+            {"orichalcum", 0x3FC7A8, "SD"},
+            {"mithril", 0xB8E4F0, "S"},
+            {"adamantite", 0x8C1F2E, "D"},
+            {"luminium", 0xF6F08A, "SD"},
             // alloys: no ore (empty rock list), no raw ore
             {"bronze", 0xCD7F32, ""},
             {"brass", 0xE1C16E, ""},
@@ -37,6 +43,7 @@ public class GenerateTextures {
             {"nickel_steel", 0xA7ADA8, ""},
             {"tungsten_carbide", 0x3E4047, ""},
             {"aurorite", 0xB58CFF, ""},
+            {"stainless_steel", 0xCFD6DD, ""},
     };
 
     // Pixel templates. o = outline, h = highlight, m = metal color, s = shadow, . = transparent

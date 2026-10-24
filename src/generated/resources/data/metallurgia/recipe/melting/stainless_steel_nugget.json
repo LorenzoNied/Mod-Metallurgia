@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 10,
+  "ingredient": "metallurgia:stainless_steel_nugget",
+  "metal": "metallurgia:stainless_steel"
+}

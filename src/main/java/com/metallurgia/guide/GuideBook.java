@@ -54,7 +54,8 @@ public final class GuideBook {
     public static final List<Chapter> CHAPTERS = List.of(
             chapter("intro", () -> ModItems.GUIDE_BOOK.toStack(),
                     text("intro.1"), text("intro.2"), text("intro.3"), recipe("metalworking_table")),
-            chapter("metals", () -> ModItems.RAW.get(Metal.TIN).toStack(), text("metals.1"), text("metals.2"), text("metals.3")),
+            chapter("metals", () -> ModItems.RAW.get(Metal.TIN).toStack(), text("metals.1"), text("metals.2"), text("metals.3"), text("metals.4"), text("metals.5")),
+            chapter("pickaxes", () -> ModItems.FORGED.get(ForgedKind.PICKAXE).toStack(), text("pickaxes.1"), text("pickaxes.2"), text("pickaxes.3")),
             chapter("melting_table", () -> ModItems.INGOTS.get(Metal.COBALT).toStack(), text("melting_table.1"), text("melting_table.2")),
             chapter("molten", () -> new ItemStack(Items.LAVA_BUCKET), text("molten.1"), text("molten.2")),
             chapter("molds", () -> ModItems.SHAPING_TABLE.toStack(),

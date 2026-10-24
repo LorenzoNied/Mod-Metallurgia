@@ -35,6 +35,7 @@ import com.metallurgia.registry.ModRecipes;
 import com.metallurgia.registry.ModRegistries;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -81,8 +82,9 @@ public class ModGameTests {
     @GameTest
     public void pickaxeTiers(GameTestHelper helper) {
         for (Metal metal : Metal.oreMetals()) {
-            ItemStack enough = new ItemStack(pickaxe(metal.tier()));
-            ItemStack tooWeak = new ItemStack(pickaxeBelow(metal.tier()));
+            var registries = helper.getLevel().registryAccess();
+            ItemStack enough = pickaxe(metal.tier(), registries);
+            ItemStack tooWeak = pickaxeBelow(metal.tier(), registries);
             for (Block block : blocksOf(metal)) {
                 BlockState state = block.defaultBlockState();
                 helper.assertTrue(enough.isCorrectToolForDrops(state), enough + " should mine " + block);
@@ -92,13 +94,31 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** The example of the progression: cobalt needs steel, adamantite needs cobalt, astralium needs adamantite (or netherite). */
+    @GameTest
+    public void pickaxeProgression(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        BlockState cobalt = ModBlocks.ORES.get(Metal.COBALT).get(com.metallurgia.metal.OreBase.DEEPSLATE).get().defaultBlockState();
+        BlockState adamantite = ModBlocks.ORES.get(Metal.ADAMANTITE).get(com.metallurgia.metal.OreBase.DEEPSLATE).get().defaultBlockState();
+        BlockState astralium = ModBlocks.ORES.get(Metal.ASTRALIUM).get(com.metallurgia.metal.OreBase.END_STONE).get().defaultBlockState();
+        helper.assertTrue(pickaxe(MiningTier.STEEL, registries).isCorrectToolForDrops(cobalt), "A steel pickaxe should mine cobalt");
+        helper.assertFalse(pickaxe(MiningTier.IRON, registries).isCorrectToolForDrops(cobalt), "A silver pickaxe should not mine cobalt");
+        helper.assertTrue(new ItemStack(Items.DIAMOND_PICKAXE).isCorrectToolForDrops(cobalt), "Diamond counts as level 3: mines cobalt");
+        helper.assertFalse(new ItemStack(Items.DIAMOND_PICKAXE).isCorrectToolForDrops(adamantite), "Diamond should not mine adamantite");
+        helper.assertTrue(pickaxe(MiningTier.COBALT, registries).isCorrectToolForDrops(adamantite), "A cobalt pickaxe should mine adamantite");
+        helper.assertFalse(pickaxe(MiningTier.COBALT, registries).isCorrectToolForDrops(astralium), "A cobalt pickaxe should not mine astralium");
+        helper.assertTrue(pickaxe(MiningTier.ADAMANTITE, registries).isCorrectToolForDrops(astralium), "An adamantite pickaxe should mine astralium");
+        helper.assertTrue(new ItemStack(Items.NETHERITE_PICKAXE).isCorrectToolForDrops(astralium), "Netherite counts as level 5: mines astralium");
+        helper.succeed();
+    }
+
     /** Breaking an ore with the right pickaxe (no enchantments) drops exactly 1 raw ore. */
     @GameTest
     public void oresDropRaw(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(BlockPos.ZERO);
         for (Metal metal : Metal.oreMetals()) {
             Item raw = ModItems.RAW.get(metal).get();
-            ItemStack tool = new ItemStack(pickaxe(metal.tier()));
+            ItemStack tool = pickaxe(metal.tier(), helper.getLevel().registryAccess());
             for (var ore : ModBlocks.ORES.get(metal).values()) {
                 List<ItemStack> drops = Block.getDrops(ore.get().defaultBlockState(), helper.getLevel(), pos, null, null, tool);
                 helper.assertTrue(drops.size() == 1 && drops.getFirst().is(raw) && drops.getFirst().getCount() == 1,
@@ -493,22 +513,24 @@ public class ModGameTests {
         return blocks;
     }
 
-    private static Item pickaxe(MiningTier tier) {
-        return switch (tier) {
-            case STONE -> Items.STONE_PICKAXE;
-            case IRON -> Items.IRON_PICKAXE;
-            case DIAMOND -> Items.DIAMOND_PICKAXE;
-            case NETHERITE -> Items.NETHERITE_PICKAXE;
+    /** A forged pickaxe of the given level (Common quality). */
+    private static ItemStack pickaxe(MiningTier tier, HolderLookup.Provider registries) {
+        Metal metal = switch (tier) {
+            case STONE -> Metal.TIN;
+            case IRON -> Metal.SILVER;
+            case STEEL -> Metal.STEEL;
+            case COBALT -> Metal.COBALT;
+            case ADAMANTITE -> Metal.ADAMANTITE;
+            case ASTRAL -> Metal.ASTRALIUM;
         };
+        ItemStack stack = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
+        ForgedStats.apply(stack, ForgedKind.PICKAXE, metal, 30, false, registries);
+        return stack;
     }
 
-    private static Item pickaxeBelow(MiningTier tier) {
-        return switch (tier) {
-            case STONE -> Items.WOODEN_PICKAXE;
-            case IRON -> Items.STONE_PICKAXE;
-            case DIAMOND -> Items.IRON_PICKAXE;
-            case NETHERITE -> Items.DIAMOND_PICKAXE;
-        };
+    /** A pickaxe one level too weak (a wooden pickaxe below level 1). */
+    private static ItemStack pickaxeBelow(MiningTier tier, HolderLookup.Provider registries) {
+        return tier.level() == 1 ? new ItemStack(Items.WOODEN_PICKAXE) : pickaxe(MiningTier.ofLevel(tier.level() - 1), registries);
     }
 
     private static Identifier id(String path) {

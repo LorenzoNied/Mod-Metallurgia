@@ -47,6 +47,7 @@ public final class ModDataGenerators implements DataGeneratorEntrypoint {
         pack.addProvider((FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) -> new ModLanguageProvider(output, "pt_br", registries));
         pack.addProvider(ModBlockTagsProvider::new);
         pack.addProvider(ModItemTagsProvider::new);
+        pack.addProvider(ModFluidTagsProvider::new);
         pack.addProvider(ModDataMapProvider::new);
     }
 

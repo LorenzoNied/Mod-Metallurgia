@@ -9,6 +9,6 @@
   "attack_bonus": 1.0,
   "durability": 120,
   "enchantability": 24,
-  "incorrect_blocks": "#minecraft:incorrect_for_stone_tool",
+  "incorrect_blocks": "#minecraft:incorrect_for_iron_tool",
   "mining_speed": 10.0
 }

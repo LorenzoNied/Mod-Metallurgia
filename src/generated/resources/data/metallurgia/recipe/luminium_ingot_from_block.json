@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "metallurgia:luminium_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallurgia:luminium_ingot"
+  }
+}

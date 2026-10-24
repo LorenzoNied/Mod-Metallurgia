@@ -1,0 +1,16 @@
+{
+  "values": [
+    "metallurgia:nether_brasanium_ore",
+    "metallurgia:raw_brasanium_block",
+    "metallurgia:brasanium_block",
+    "metallurgia:deepslate_umbralium_ore",
+    "metallurgia:raw_umbralium_block",
+    "metallurgia:umbralium_block",
+    "metallurgia:deepslate_tungsten_ore",
+    "metallurgia:raw_tungsten_block",
+    "metallurgia:tungsten_block",
+    "metallurgia:deepslate_adamantite_ore",
+    "metallurgia:raw_adamantite_block",
+    "metallurgia:adamantite_block"
+  ]
+}

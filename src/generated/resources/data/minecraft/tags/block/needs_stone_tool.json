@@ -12,12 +12,17 @@
     "metallurgia:deepslate_zinc_ore",
     "metallurgia:raw_zinc_block",
     "metallurgia:zinc_block",
+    "metallurgia:bismuth_ore",
+    "metallurgia:deepslate_bismuth_ore",
+    "metallurgia:raw_bismuth_block",
+    "metallurgia:bismuth_block",
     "metallurgia:bronze_block",
     "metallurgia:brass_block",
     "metallurgia:electrum_block",
     "metallurgia:steel_block",
     "metallurgia:nickel_steel_block",
     "metallurgia:tungsten_carbide_block",
-    "metallurgia:aurorite_block"
+    "metallurgia:aurorite_block",
+    "metallurgia:stainless_steel_block"
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 90,
+      "metal": "steel",
+      "min_percent": 80
+    },
+    {
+      "max_percent": 20,
+      "metal": "chromium",
+      "min_percent": 10
+    }
+  ],
+  "result": "stainless_steel"
+}

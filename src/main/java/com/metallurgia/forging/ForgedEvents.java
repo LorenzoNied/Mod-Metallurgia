@@ -33,7 +33,10 @@ public final class ForgedEvents {
 
     public static void register() {
         // Damage changes are applied by LivingEntityMixin, which calls modifyDamage.
-        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(ForgedEvents::updateTwoHanded));
+        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
+            updateTwoHanded(player);
+            if (server.getTickCount() % 20 == 0) metalEffects(player);
+        }));
     }
 
     private static ForgedKind kindOf(ItemStack stack) {
@@ -88,6 +91,8 @@ public final class ForgedEvents {
                 if (stats.undeadMultiplier() != 1 && target.is(EntityTypeTags.UNDEAD)) amount *= stats.undeadMultiplier();
                 if (stats.fireSeconds() > 0) target.igniteForSeconds(stats.fireSeconds());
                 if (stats.lifesteal() > 0) attacker.heal(amount * stats.lifesteal());
+                // Luminium: what it hits glows (seen through walls) for a few seconds.
+                if (weapon.get(ModDataComponents.CAST_METAL.get()) == Metal.LUMINIUM) target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100));
             }
         }
         // Stiletto in the off hand adds a quick extra stab to every main-hand hit.
@@ -101,6 +106,28 @@ public final class ForgedEvents {
         Metal metal = stack.get(ModDataComponents.CAST_METAL.get());
         if (metal == null || !(stack.getItem() instanceof ForgedItem)) return null;
         return ForgedStats.stats(holder.level().registryAccess(), metal);
+    }
+
+    /**
+     * Effects of special metals, refreshed every second:
+     * - orichalcum armor (helmet, or 2+ pieces): breathe under water;
+     * - a luminium tool or weapon in hand: night vision.
+     */
+    private static void metalEffects(Player player) {
+        int orichalcum = 0;
+        for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack armor = player.getItemBySlot(slot);
+            if (armor.getItem() instanceof ForgedItem && armor.get(ModDataComponents.CAST_METAL.get()) == Metal.ORICHALCUM) {
+                orichalcum += slot == EquipmentSlot.HEAD ? 2 : 1;
+            }
+        }
+        if (orichalcum >= 2) player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 60, 0, true, false, true));
+        for (ItemStack held : new ItemStack[]{player.getMainHandItem(), player.getOffhandItem()}) {
+            if (held.getItem() instanceof ForgedItem && held.get(ModDataComponents.CAST_METAL.get()) == Metal.LUMINIUM) {
+                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, true));
+                break;
+            }
+        }
     }
 
     /** Two-handed weapons attack 50% slower while the off hand holds something. */

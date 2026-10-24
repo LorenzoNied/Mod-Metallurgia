@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "metallurgia:chromium_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallurgia:chromium_nugget"
+  }
+}

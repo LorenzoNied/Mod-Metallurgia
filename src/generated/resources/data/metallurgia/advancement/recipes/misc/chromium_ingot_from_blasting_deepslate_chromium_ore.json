@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_deepslate_chromium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:deepslate_chromium_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:chromium_ingot_from_blasting_deepslate_chromium_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_deepslate_chromium_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:chromium_ingot_from_blasting_deepslate_chromium_ore"
+    ]
+  }
+}

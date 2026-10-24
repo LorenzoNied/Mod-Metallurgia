@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:deepslate_bismuth_ore",
+  "result": {
+    "id": "metallurgia:bismuth_ingot"
+  }
+}

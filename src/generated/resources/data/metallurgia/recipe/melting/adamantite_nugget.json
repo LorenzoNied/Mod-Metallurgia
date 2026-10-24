@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 10,
+  "ingredient": "metallurgia:adamantite_nugget",
+  "metal": "metallurgia:adamantite"
+}

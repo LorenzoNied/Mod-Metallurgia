@@ -9,7 +9,7 @@
   "attack_bonus": 5.5,
   "durability": 3000,
   "enchantability": 10,
-  "incorrect_blocks": "#minecraft:incorrect_for_netherite_tool",
+  "incorrect_blocks": "#metallurgia:incorrect_for_tier_5",
   "knockback_resistance": 0.1,
   "mining_speed": 9.5,
   "toughness": 3.5

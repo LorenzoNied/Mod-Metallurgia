@@ -21,7 +21,9 @@ public final class ModAlloys {
             new Alloy(Metal.STEEL, List.of(new Ingredient(Metal.IRON, 97, 99), new Ingredient(Metal.CARBON, 1, 3))),
             new Alloy(Metal.NICKEL_STEEL, List.of(new Ingredient(Metal.STEEL, 85, 95), new Ingredient(Metal.NICKEL, 5, 15))),
             new Alloy(Metal.TUNGSTEN_CARBIDE, List.of(new Ingredient(Metal.TUNGSTEN, 90, 96), new Ingredient(Metal.CARBON, 4, 10))),
-            new Alloy(Metal.AURORITE, List.of(new Ingredient(Metal.ASTRALIUM, 70, 80), new Ingredient(Metal.PLATINUM, 20, 30)))
+            new Alloy(Metal.AURORITE, List.of(new Ingredient(Metal.ASTRALIUM, 70, 80), new Ingredient(Metal.PLATINUM, 20, 30))),
+            // Stainless steel: steel with at least 10% chromium; it does not rust (keeps its durability in water).
+            new Alloy(Metal.STAINLESS_STEEL, List.of(new Ingredient(Metal.STEEL, 80, 90), new Ingredient(Metal.CHROMIUM, 10, 20)))
     );
 
     public static void bootstrap(BootstrapContext<Alloy> context) {

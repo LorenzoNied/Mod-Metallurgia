@@ -34,10 +34,22 @@ public final class ModGuideTexts {
         t("metals.2", "Diamante: cobalto, titânio, platina, tungstênio, brasânio (Nether), umbrálio (Deep Dark). Netherite: astrálio (End).",
                 "Diamond: cobalt, titanium, platinum, tungsten, brasanium (Nether), umbralium (Deep Dark). Netherite: astralium (End).");
         t("metals.3", "Minério bruto no forno de fundição rende 120 mB (lingote = 90).", "Raw ore in the smelting furnace gives 120 mB (ingot = 90).");
+        t("metals.4", "Outros biomas: Cromo (Badlands) · Bismuto (pântanos) · Oricalco (oceano profundo) · Mithril (picos nevados, bem alto) · Adamantita (Floresta Escura, bem fundo) · Lumínio (Cavernas Exuberantes).",
+                "Other biomes: Chromium (Badlands) · Bismuth (swamps) · Orichalcum (deep ocean) · Mithril (snowy peaks, high up) · Adamantite (Dark Forest, deep) · Luminium (Lush Caves).");
+        t("metals.5", "Poderes: oricalco respira na água · mithril é leve · adamantita é a mais dura · lumínio dá visão noturna e faz brilhar quem você acerta · aço inox não gasta na água · bismuto rende mais metal.",
+                "Powers: orichalcum breathes under water · mithril is light · adamantite is the toughest · luminium gives night vision and makes targets glow · stainless steel does not wear in water · bismuth gives more metal.");
+
+        t("pickaxes.title", "Picaretas", "Pickaxes");
+        t("pickaxes.1", "Cada minério pede uma picareta de nível mínimo. Forje a picareta do metal certo para avançar!",
+                "Each ore needs a minimum pickaxe level. Forge the right metal's pickaxe to move on!");
+        t("pickaxes.2", "Nível 1: pedra, cobre, estanho, zinco, chumbo, bismuto, bronze, latão\nNível 2: ferro, prata, níquel, cromo, electrum\nNível 3: aço, aço-níquel, aço inox, diamante\nNível 4: cobalto, titânio, platina, oricalco, mithril, lumínio\nNível 5: adamantita, brasânio, umbrálio, tungstênio, carbeto, netherite\nNível 6: astrálio, aurorita",
+                "Level 1: stone, copper, tin, zinc, lead, bismuth, bronze, brass\nLevel 2: iron, silver, nickel, chromium, electrum\nLevel 3: steel, nickel steel, stainless steel, diamond\nLevel 4: cobalt, titanium, platinum, orichalcum, mithril, luminium\nLevel 5: adamantite, brasanium, umbralium, tungsten, carbide, netherite\nLevel 6: astralium, aurorite");
+        t("pickaxes.3", "O que cada minério pede: estanho, zinco, chumbo, bismuto = 1 · prata, níquel, cromo = 2 · cobalto, titânio, platina, oricalco, mithril, lumínio = 3 · adamantita, brasânio, umbrálio, tungstênio = 4 · astrálio = 5.",
+                "What each ore needs: tin, zinc, lead, bismuth = 1 · silver, nickel, chromium = 2 · cobalt, titanium, platinum, orichalcum, mithril, luminium = 3 · adamantite, brasanium, umbralium, tungsten = 4 · astralium = 5.");
 
         t("melting_table.title", "Tabela de Fusão", "Melting Table");
-        t("melting_table.1", "Nível 1: Estanho 232° · Chumbo 327° · Zinco 420° · Latão 930° · Bronze 950° · Prata 962° · Electrum 1.000° · Ouro 1.064° · Cobre 1.085°",
-                "Level 1: Tin 232° · Lead 327° · Zinc 420° · Brass 930° · Bronze 950° · Silver 962° · Electrum 1,000° · Gold 1,064° · Copper 1,085°");
+        t("melting_table.1", "Nível 1: Estanho 232° · Bismuto 271° · Chumbo 327° · Zinco 420° · Latão 930° · Bronze 950° · Prata 962° · Electrum 1.000° · Ouro 1.064° · Cobre 1.085°",
+                "Level 1: Tin 232° · Bismuth 271° · Lead 327° · Zinc 420° · Brass 930° · Bronze 950° · Silver 962° · Electrum 1,000° · Gold 1,064° · Copper 1,085°");
         t("melting_table.2", "Nível 2: Aço 1.450° · Aço-níquel 1.450° · Níquel 1.455° · Cobalto 1.495° · Ferro 1.538°\nNível 3: Titânio 1.668° · Platina 1.768°\nNível 4: Brasânio 2.600° · Carbeto 2.870° · Umbrálio 3.200° · Tungstênio 3.422°\nNível 5: Aurorita 3.600° · Astrálio 3.800°",
                 "Level 2: Steel 1,450° · Nickel steel 1,450° · Nickel 1,455° · Cobalt 1,495° · Iron 1,538°\nLevel 3: Titanium 1,668° · Platinum 1,768°\nLevel 4: Brasanium 2,600° · Carbide 2,870° · Umbralium 3,200° · Tungsten 3,422°\nLevel 5: Aurorite 3,600° · Astralium 3,800°");
 
@@ -94,8 +106,8 @@ public final class ModGuideTexts {
         t("alloys.title", "Ligas", "Alloys");
         t("alloys.1", "Derreta os metais juntos na proporção certa. Carbono = pó de carvão:",
                 "Melt metals together in the right proportion. Carbon = coal dust:");
-        t("alloys.2", "Bronze 9 cobre:1 estanho · Latão 2 cobre:1 zinco · Electrum 1 ouro:1 prata · Aço 98 ferro:2 carbono · Aço-níquel 9 aço:1 níquel · Carbeto 93 tungstênio:7 carbono · Aurorita 3 astrálio:1 platina",
-                "Bronze 9 copper:1 tin · Brass 2 copper:1 zinc · Electrum 1 gold:1 silver · Steel 98 iron:2 carbon · Nickel steel 9 steel:1 nickel · Carbide 93 tungsten:7 carbon · Aurorite 3 astralium:1 platinum");
+        t("alloys.2", "Bronze 9 cobre:1 estanho · Latão 2 cobre:1 zinco · Electrum 1 ouro:1 prata · Aço 98 ferro:2 carbono · Aço-níquel 9 aço:1 níquel · Carbeto 93 tungstênio:7 carbono · Aurorita 3 astrálio:1 platina · Aço inox 85 aço:15 cromo",
+                "Bronze 9 copper:1 tin · Brass 2 copper:1 zinc · Electrum 1 gold:1 silver · Steel 98 iron:2 carbon · Nickel steel 9 steel:1 nickel · Carbide 93 tungsten:7 carbon · Aurorite 3 astralium:1 platinum · Stainless steel 85 steel:15 chromium");
         t("alloys.3", "A tela avisa qual liga quase deu certo.", "The screen tells you which alloy almost worked.");
 
         t("levels.title", "Forno 5x5", "The 5x5 Furnace");

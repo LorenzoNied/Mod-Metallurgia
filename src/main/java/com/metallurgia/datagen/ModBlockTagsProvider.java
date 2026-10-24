@@ -12,6 +12,8 @@ import net.minecraft.tags.BlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.registries.Registries;
+import com.metallurgia.metal.MiningTier;
+import java.util.List;
 import net.minecraft.world.level.block.Block;
 import com.metallurgia.platform.DeferredBlock;
 
@@ -25,6 +27,33 @@ import com.metallurgia.platform.DeferredBlock;
 public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
     public ModBlockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, Registries.BLOCK, lookupProvider);
+    }
+
+    /**
+     * The pickaxe levels (see MiningTier): a pickaxe of level N cannot mine blocks that need N+1 or more.
+     * Vanilla pickaxes: wood/gold/stone/copper/iron stop before level 3, diamond before 4, netherite before 6.
+     */
+    private void miningTiers() {
+        MiningTier[] tiers = MiningTier.values();
+        for (MiningTier tier : tiers) {
+            if (tier.level() <= 2) continue; // levels 1 and 2: vanilla tags
+            var incorrect = builder(tier.incorrect());
+            if (tier.level() == 3) incorrect.addTag(BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
+            if (tier.level() >= 5) incorrect.addTag(BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
+            for (MiningTier above : tiers) {
+                if (above.level() > tier.level() && above.level() >= 3) incorrect.addTag(above.tag());
+            }
+            builder(tier.tag()); // make sure the "needs" tag exists even when empty
+        }
+        for (MiningTier above : tiers) {
+            if (above.level() < 3) continue;
+            for (var vanilla : List.of(BlockTags.INCORRECT_FOR_WOODEN_TOOL, BlockTags.INCORRECT_FOR_GOLD_TOOL, BlockTags.INCORRECT_FOR_STONE_TOOL,
+                    BlockTags.INCORRECT_FOR_COPPER_TOOL, BlockTags.INCORRECT_FOR_IRON_TOOL)) {
+                builder(vanilla).addTag(above.tag());
+            }
+            if (above.level() >= 4) builder(BlockTags.INCORRECT_FOR_DIAMOND_TOOL).addTag(above.tag());
+            if (above.level() >= 6) builder(BlockTags.INCORRECT_FOR_NETHERITE_TOOL).addTag(above.tag());
+        }
     }
 
     @Override
@@ -54,11 +83,6 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
                 ModBlocks.ASTRAL_BRICKS.key(), ModBlocks.CRACKED_ASTRAL_BRICKS.key());
         builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key(), ModBlocks.SMITHING_BENCH.key());
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FORGING_ANVIL.key(), ModBlocks.METALWORKING_TABLE.key());
-        // "Needs netherite": every pickaxe below netherite fails on it (NeoForge did this by itself).
-        var needsNetherite = com.metallurgia.metal.MiningTier.NETHERITE.tag();
-        for (var incorrect : java.util.List.of(BlockTags.INCORRECT_FOR_WOODEN_TOOL, BlockTags.INCORRECT_FOR_STONE_TOOL, BlockTags.INCORRECT_FOR_COPPER_TOOL,
-                BlockTags.INCORRECT_FOR_GOLD_TOOL, BlockTags.INCORRECT_FOR_IRON_TOOL, BlockTags.INCORRECT_FOR_DIAMOND_TOOL)) {
-            builder(incorrect).addTag(needsNetherite);
-        }
+        miningTiers();
     }
 }

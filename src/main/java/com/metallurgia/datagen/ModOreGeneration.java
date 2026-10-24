@@ -76,7 +76,14 @@ public final class ModOreGeneration {
             new OreSpec(Metal.TUNGSTEN, 1, 3, -64, -48, OVERWORLD),
             new OreSpec(Metal.BRASANIUM, 3, 4, 10, 40, NETHER),
             new OreSpec(Metal.UMBRALIUM, 3, 4, -64, -20, DEEP_DARK),
-            new OreSpec(Metal.ASTRALIUM, 2, 3, 0, 96, OUTER_END)
+            new OreSpec(Metal.ASTRALIUM, 2, 3, 0, 96, OUTER_END),
+            // Ores of other biomes (the biome itself is chosen in registry/ModOreGeneration).
+            new OreSpec(Metal.CHROMIUM, 8, 7, 0, 96, OVERWORLD),      // Badlands
+            new OreSpec(Metal.BISMUTH, 8, 8, 20, 72, OVERWORLD),      // swamps
+            new OreSpec(Metal.ORICHALCUM, 5, 5, -32, 40, OVERWORLD),  // deep ocean
+            new OreSpec(Metal.MITHRIL, 6, 4, 96, 256, OVERWORLD),     // snowy peaks, high up
+            new OreSpec(Metal.ADAMANTITE, 2, 3, -64, -24, OVERWORLD), // dark forest, deep
+            new OreSpec(Metal.LUMINIUM, 6, 6, -48, 40, OVERWORLD)     // lush caves
     );
 
     public static void features(BootstrapContext<Feature> context) {
