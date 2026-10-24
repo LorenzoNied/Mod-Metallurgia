@@ -134,12 +134,82 @@ public final class LegendaryPowers {
         if (pieces(player, Metal.RESOLVITE) >= 4) effect(player, MobEffects.RESISTANCE, 0);
         if (pieces(player, Metal.COURAGITE) >= 4) effect(player, MobEffects.STRENGTH, 0);
         if (pieces(player, Metal.FURORITE) >= 4) effect(player, MobEffects.HASTE, 0);
-        if (pieces(player, Metal.GLACITE) >= 4 && player.onGround()) freezeWater(player);
+                if (pieces(player, Metal.GLACITE) >= 4 && player.onGround()) freezeWater(player);
+        // Element alloys and hope: their own full-set effects.
+        if (pieces(player, Metal.VAPORITE) >= 4) {
+            effect(player, MobEffects.FIRE_RESISTANCE, 0);
+            if (player.onGround()) freezeWater(player);
+        }
+        if (pieces(player, Metal.ECLIPSITE) >= 4) {
+            effect(player, MobEffects.NIGHT_VISION, 0);
+            if (player.isShiftKeyDown()) effect(player, MobEffects.INVISIBILITY, 0);
+        }
+        if (pieces(player, Metal.TEMPESTITE) >= 4) {
+            effect(player, MobEffects.SPEED, 0);
+            effect(player, MobEffects.WATER_BREATHING, 0);
+        }
+        if (pieces(player, Metal.ESPERITE) >= 4) effect(player, MobEffects.REGENERATION, 0);
         ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
         if (head.getItem() instanceof ForgedItem forged) {
             if (forged.kind() == ForgedKind.HALO) effect(player, MobEffects.REGENERATION, 0);
             if (forged.kind() == ForgedKind.HORNS) effect(player, MobEffects.STRENGTH, 0);
         }
+    }
+
+    /**
+     * The aura of a full legendary armor set: particles of its element or feeling around the player
+     * (called every few ticks). Not shown while invisible from sneaking in shadow armor.
+     */
+    public static void auraTick(Player player) {
+        if (!(player.level() instanceof ServerLevel level) || player.isInvisible()) return;
+        Metal metal = fullSet(player);
+        if (metal == null) return;
+        ParticleOptions particle = auraParticle(metal);
+        var random = player.getRandom();
+        for (int i = 0; i < 3; i++) {
+            double angle = random.nextDouble() * Math.PI * 2, radius = 0.6 + random.nextDouble() * 0.3;
+            double x = player.getX() + Math.cos(angle) * radius, z = player.getZ() + Math.sin(angle) * radius;
+            double y = player.getY() + random.nextDouble() * player.getBbHeight();
+            level.sendParticles(particle, x, y, z, 1, 0, 0.02, 0, 0.01);
+        }
+        // A second, rarer particle for some metals (embers, sparks...).
+        ParticleOptions extra = switch (metal) {
+            case IGNITE, VAPORITE -> ParticleTypes.LAVA;
+            case FULGURITE, TEMPESTITE -> ParticleTypes.ELECTRIC_SPARK;
+            case SOLARITE, ECLIPSITE -> ParticleTypes.END_ROD;
+            case ESPERITE -> ParticleTypes.HEART;
+            case FURORITE -> ParticleTypes.ANGRY_VILLAGER;
+            default -> null;
+        };
+        if (extra != null && random.nextFloat() < 0.15F) {
+            level.sendParticles(extra, player.getX(), player.getY(1.1), player.getZ(), 1, 0.3, 0.2, 0.3, 0.0);
+        }
+    }
+
+    /** The legendary metal of a complete 4-piece armor set, or null. */
+    public static @org.jspecify.annotations.Nullable Metal fullSet(LivingEntity entity) {
+        ItemStack chest = entity.getItemBySlot(EquipmentSlot.CHEST);
+        Metal metal = chest.get(ModDataComponents.CAST_METAL.get());
+        return metal != null && metal.isLegendary() && pieces(entity, metal) >= 4 ? metal : null;
+    }
+
+    private static ParticleOptions auraParticle(Metal metal) {
+        return switch (metal) {
+            case IGNITE -> ParticleTypes.FLAME;
+            case GLACITE -> ParticleTypes.SNOWFLAKE;
+            case UMBRITE -> ParticleTypes.SQUID_INK;
+            case SOLARITE -> ParticleTypes.WAX_ON;
+            case FULGURITE -> ParticleTypes.ELECTRIC_SPARK;
+            case ABYSSITE -> ParticleTypes.BUBBLE_POP;
+            case VAPORITE -> ParticleTypes.CLOUD;
+            case ECLIPSITE -> ParticleTypes.REVERSE_PORTAL;
+            case TEMPESTITE -> ParticleTypes.DRIPPING_WATER;
+            case RESOLVITE -> ParticleTypes.ENCHANT;
+            case COURAGITE -> ParticleTypes.WAX_OFF;
+            case FURORITE -> ParticleTypes.CRIMSON_SPORE;
+            case ESPERITE -> ParticleTypes.HAPPY_VILLAGER;
+            default -> ParticleTypes.ENCHANT;
+        };
     }
 
     /** The scepter: a beam of its element (24 blocks) that hits the first creature in line. 3 s cooldown. */

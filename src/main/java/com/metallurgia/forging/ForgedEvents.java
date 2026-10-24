@@ -38,7 +38,8 @@ public final class ForgedEvents {
         // Damage changes are applied by LivingEntityMixin, which calls modifyDamage.
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
             updateTwoHanded(player);
-            if (server.getTickCount() % 20 == 0) metalEffects(player);
+                        if (server.getTickCount() % 20 == 0) metalEffects(player);
+            if (server.getTickCount() % 4 == 0) LegendaryPowers.auraTick(player); // full legendary armor: particles
         }));
     }
 

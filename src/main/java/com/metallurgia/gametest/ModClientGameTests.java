@@ -85,6 +85,24 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.waitTicks(40);
             context.takeScreenshot("metallurgia_display_blocks");
 
+            // Full ignite armor, seen from behind: the fire aura should show.
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                var kinds = new com.metallurgia.forging.ForgedKind[]{com.metallurgia.forging.ForgedKind.HELMET, com.metallurgia.forging.ForgedKind.CHESTPLATE,
+                        com.metallurgia.forging.ForgedKind.LEGGINGS, com.metallurgia.forging.ForgedKind.BOOTS};
+                var slots = new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                        net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+                for (int i = 0; i < 4; i++) {
+                    var piece = com.metallurgia.registry.ModItems.FORGED.get(kinds[i]).toStack();
+                    com.metallurgia.forging.ForgedStats.apply(piece, kinds[i], com.metallurgia.metal.Metal.IGNITE, 30, false, server.registryAccess());
+                    player.setItemSlot(slots[i], piece);
+                }
+            });
+            context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+            context.waitTicks(40);
+            context.takeScreenshot("metallurgia_ignite_aura");
+            context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+
             OpenGuidePayload payload = world.getServer().computeOnServer(server -> GuideBookItem.createPayload(server.overworld()));
             context.setScreen(() -> new GuideScreen(payload));
             context.waitForScreen(GuideScreen.class);

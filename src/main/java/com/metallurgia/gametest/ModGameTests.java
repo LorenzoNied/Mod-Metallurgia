@@ -685,6 +685,29 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Full legendary armor: the set is recognised (for its aura and effects) only with all 4 pieces of the same legendary metal. */
+    @GameTest
+    public void legendaryArmorSet(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        ForgedKind[] armor = {ForgedKind.HELMET, ForgedKind.CHESTPLATE, ForgedKind.LEGGINGS, ForgedKind.BOOTS};
+        net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+        for (int i = 0; i < 3; i++) {
+            ItemStack piece = ModItems.FORGED.get(armor[i]).toStack();
+            ForgedStats.apply(piece, armor[i], Metal.VAPORITE, 30, false, registries);
+            player.setItemSlot(slots[i], piece);
+        }
+        helper.assertTrue(com.metallurgia.forging.LegendaryPowers.fullSet(player) == null, "3 pieces are not a full set");
+        ItemStack boots = ModItems.FORGED.get(ForgedKind.BOOTS).toStack();
+        ForgedStats.apply(boots, ForgedKind.BOOTS, Metal.VAPORITE, 30, false, registries);
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, boots);
+        helper.assertTrue(com.metallurgia.forging.LegendaryPowers.fullSet(player) == Metal.VAPORITE, "4 vaporite pieces are a full set");
+        com.metallurgia.forging.LegendaryPowers.armorTick(player);
+        helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE), "Full vaporite armor: fire resistance");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {
