@@ -50,7 +50,7 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     @Override
-    protected void buildRecipes() {
+    public void buildRecipes() {
         for (Metal metal : Metal.oreMetals()) {
             String m = metal.id();
             Item nugget = ModItems.NUGGETS.get(metal).get();

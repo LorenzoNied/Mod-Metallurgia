@@ -5,7 +5,6 @@ import org.slf4j.Logger;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.config.StartupConfig;
 import com.metallurgia.forging.ForgedEvents;
-import com.metallurgia.gametest.ModGameTests;
 import com.metallurgia.guide.GuideEvents;
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModBlocks;
@@ -16,48 +15,43 @@ import com.metallurgia.registry.ModEntities;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModMenus;
+import com.metallurgia.registry.ModOreGeneration;
 import com.metallurgia.registry.ModRecipes;
 import com.metallurgia.registry.ModRegistries;
 import com.mojang.logging.LogUtils;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
+import net.fabricmc.api.ModInitializer;
 
 /**
- * Main mod class. NeoForge finds it through the @Mod annotation and calls the
- * constructor once while the game is loading (on both client and dedicated server).
+ * Main mod class. Fabric finds it through "entrypoints.main" in fabric.mod.json and calls
+ * onInitialize once while the game is loading (on both client and dedicated server).
  * The value of MODID must match "mod_id" in gradle.properties.
  */
-@Mod(Metallurgia.MODID)
-public class Metallurgia {
+public class Metallurgia implements ModInitializer {
     public static final String MODID = "metallurgia";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    // NeoForge injects these parameters automatically.
-    // modEventBus: events about mod loading (registries, setup, data generation...).
-    public Metallurgia(IEventBus modEventBus, ModContainer modContainer) {
-        // STARTUP config is read right here, before any item is created.
-        modContainer.registerConfig(ModConfig.Type.STARTUP, StartupConfig.SPEC);
-        // SYNCED config: lives with the world and is sent to clients.
-        modContainer.registerConfig(ModConfig.Type.SYNCED, FurnaceConfig.SPEC, "metallurgia-furnace.toml");
+    @Override
+    public void onInitialize() {
+        // Config files (config/metallurgia-*.json) are read first: item properties depend on them.
+        StartupConfig.load();
+        FurnaceConfig.load();
 
-        // Each DeferredRegister must be attached to the mod bus, or its entries are never registered.
-        ModBlocks.BLOCKS.register(modEventBus);
-        ModItems.ITEMS.register(modEventBus);
-        ModFluids.register(modEventBus);
-        ModDataComponents.COMPONENTS.register(modEventBus);
-        ModMenus.MENUS.register(modEventBus);
-        ModRecipes.SERIALIZERS.register(modEventBus);
-        ModRecipes.TYPES.register(modEventBus);
-        ModBlockEntities.register(modEventBus);
-        ModEntities.ENTITIES.register(modEventBus);
-        ModDataMaps.register(modEventBus);
-        ModCreativeTabs.TABS.register(modEventBus);
-        ModRegistries.register(modEventBus);
-        GuideEvents.register(modEventBus);
+        // Order matters: fluids before blocks (a liquid block needs its fluid), blocks before items.
+        ModFluids.register();
+        ModBlocks.BLOCKS.register();
+        ModItems.ITEMS.register();
+        ModDataComponents.COMPONENTS.register();
+        ModMenus.MENUS.register();
+        ModRecipes.SERIALIZERS.register();
+        ModRecipes.TYPES.register();
+        ModBlockEntities.register();
+        ModEntities.ENTITIES.register();
+        ModCreativeTabs.TABS.register();
+        ModRegistries.register();
+        ModDataMaps.register();
+        ModOreGeneration.register();
+        GuideEvents.register();
         ForgedEvents.register();
-        ModGameTests.register(modEventBus);
     }
 }

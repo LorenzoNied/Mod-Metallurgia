@@ -31,7 +31,7 @@ public class FireboxBlockEntity extends BlockEntity implements WorldlyContainer 
     }
 
     public static boolean isFuel(ItemStack stack) {
-        return stack.getData(ModDataMaps.FURNACE_FUEL) != null;
+        return ModDataMaps.fuel(stack) != null;
     }
 
     // ---- saving ----

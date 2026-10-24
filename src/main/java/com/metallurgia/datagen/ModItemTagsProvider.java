@@ -11,15 +11,17 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.data.ItemTagsProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.registries.Registries;
 
 /**
  * Item tags: forged tools, weapons and armor join the vanilla tags (pickaxes, swords, head_armor...)
  * so enchantments, repairs and other vanilla rules treat them like the vanilla items.
  */
-public class ModItemTagsProvider extends ItemTagsProvider {
-    public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, Metallurgia.MODID);
+public class ModItemTagsProvider extends FabricTagsProvider<Item> {
+    public ModItemTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, Registries.ITEM, lookupProvider);
     }
 
     @Override
@@ -37,7 +39,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 case TONGS -> null;
                 default -> ItemTags.SWORDS; // every other weapon takes sword enchantments (sharpness, looting...)
             };
-            if (tag != null) tag(tag).add(ModItems.FORGED.get(kind).key());
+            if (tag != null) builder(tag).add(ModItems.FORGED.get(kind).key());
         }
     }
 }

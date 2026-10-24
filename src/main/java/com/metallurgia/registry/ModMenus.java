@@ -10,8 +10,8 @@ import com.metallurgia.mold.ShapingTableMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.metallurgia.platform.DeferredHolder;
+import com.metallurgia.platform.DeferredRegister;
 
 /** Menu types: the link between a server-side menu and the client screen that draws it. */
 public final class ModMenus {

@@ -10,8 +10,8 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.metallurgia.platform.DeferredHolder;
+import com.metallurgia.platform.DeferredRegister;
 
 /**
  * Data Components: typed pieces of data stored on an ItemStack (the modern

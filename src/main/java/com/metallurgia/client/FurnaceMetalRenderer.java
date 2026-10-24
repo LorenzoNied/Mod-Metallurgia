@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -75,9 +74,9 @@ public class FurnaceMetalRenderer implements BlockEntityRenderer<FurnaceControll
                 .setLight(FULL_BRIGHT).setNormal(pose, nx, ny, nz);
     }
 
-    /** The metal is drawn in the furnace interior, outside the controller block: widen the culling box. */
+    /** The metal is drawn in the furnace interior, outside the controller block: never cull it with the controller. */
     @Override
-    public AABB getRenderBoundingBox(FurnaceControllerBlockEntity furnace) {
-        return new AABB(furnace.getBlockPos()).inflate(5);
+    public boolean shouldRenderOffScreen() {
+        return true;
     }
 }

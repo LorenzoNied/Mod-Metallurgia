@@ -34,15 +34,12 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTes
 import net.minecraft.world.level.levelgen.structure.templatesystem.HeightMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
-import net.neoforged.neoforge.common.world.BiomeModifier;
-import net.neoforged.neoforge.common.world.BiomeModifiers;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * Where and how often each ore spawns. Three kinds of JSON are generated per metal:
  * - feature: the ore vein itself (which rock it replaces, vein size);
  * - placed_feature: how many veins per chunk and at which heights;
- * - biome_modifier (NeoForge): in which biomes the placed feature is added.
+ * (In which biomes: com.metallurgia.registry.ModOreGeneration, added at runtime with Fabric BiomeModifications.)
  *
  * To rebalance without recompiling, a datapack can override the JSON files in
  * data/metallurgia/worldgen/placed_feature/ (applies to newly generated chunks).
@@ -113,18 +110,6 @@ public final class ModOreGeneration {
                     InSquarePlacement.spread(),
                     HeightRangePlacement.uniform(VerticalAnchor.absolute(spec.minY()), VerticalAnchor.absolute(spec.maxY())),
                     BiomeFilter.biome())));
-        }
-    }
-
-    public static void biomeModifiers(BootstrapContext<BiomeModifier> context) {
-        HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
-        HolderGetter<PlacedFeature> placed = context.lookup(Registries.PLACED_FEATURE);
-        for (OreSpec spec : SPECS) {
-            context.register(ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, id("add_" + spec.metal().id() + "_ore")),
-                    new BiomeModifiers.AddFeaturesBiomeModifier(
-                            spec.biomes().apply(biomes),
-                            HolderSet.direct(placed.getOrThrow(placedKey(spec.metal()))),
-                            GenerationStep.Decoration.UNDERGROUND_ORES));
         }
     }
 

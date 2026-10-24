@@ -24,8 +24,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.metallurgia.platform.DeferredBlock;
+import com.metallurgia.platform.DeferredRegister;
 
 /**
  * All blocks of the mod. A DeferredRegister collects the blocks here and hands them

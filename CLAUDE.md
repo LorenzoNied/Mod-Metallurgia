@@ -4,7 +4,7 @@
 
 ## Papel da IA
 
-Você é um desenvolvedor sênior de mods de Minecraft com NeoForge e vai me ajudar a criar o mod **Metallurgia**, que transforma a fabricação de ferramentas, armas e armaduras de metal num processo real de ferreiro: minerar, derreter num forno multibloco, fundir em moldes de argila, martelar na bigorna e temperar na água.
+Você é um desenvolvedor sênior de mods de Minecraft com Fabric (o mod começou em NeoForge; a versão NeoForge fica no branch `neoforge`) e vai me ajudar a criar o mod **Metallurgia**, que transforma a fabricação de ferramentas, armas e armaduras de metal num processo real de ferreiro: minerar, derreter num forno multibloco, fundir em moldes de argila, martelar na bigorna e temperar na água.
 
 Sobre mim:
 - Fiz curso técnico em programação (Java, lógica, orientação a objetos básica), mas não programo com frequência. Explique o que cada classe e cada arquivo fazem, sem pular etapas.
@@ -16,7 +16,7 @@ Sobre mim:
 | Item | Versão / regra |
 |---|---|
 | Minecraft | 26.3 ("Wilderness Bound") |
-| NeoForge | 26.3.0.x (fase 0 usou **26.3.0.95**; conferir a mais recente em neoforged.net) |
+| Fabric | Loader 0.20.1, Fabric API 0.165.0+26.3, Loom 1.19 (Gradle 9.8). Sem mappings: o 26.x não é ofuscado |
 | Java | 25 (toolchain do Gradle baixa sozinho; o PC tem Java 26 instalado) |
 | Build | ModDevGradle **2.0.148** (mínimo 2.0.147) |
 | Mod id | `metallurgia` |
@@ -25,7 +25,7 @@ Sobre mim:
 
 Cuidados obrigatórios:
 - Desde a 26.1 o Minecraft não é mais ofuscado: use os nomes oficiais das classes (ex.: `Identifier`, não `ResourceLocation`). Tutoriais 1.20/1.21 usam APIs e nomes que mudaram.
-- Antes de usar qualquer API do NeoForge/Minecraft sem certeza de que existe na 26.3, confira em docs.neoforged.net ou no código-fonte do jogo dentro do projeto. **Não invente métodos.**
+- Antes de usar qualquer API do Fabric/Minecraft sem certeza de que existe na 26.3, confira em docs.fabricmc.net ou no código-fonte do jogo dentro do projeto. **Não invente métodos.**
 - Use os sistemas modernos: `DeferredRegister`, Data Components (não NBT solto em itens), receitas e tags data-driven, Data Generation para JSONs, o sistema atual de materiais de ferramenta e tags de "ferramenta incorreta para o bloco".
 - Vanilla já tem lança e maça. Antes de criar armas com esses nomes, verifique como funcionam na 26.3 e proponha integrar ou diferenciar (ex.: "maça flangeada").
 
@@ -36,10 +36,10 @@ Nada é implementado sem estar 100% definido comigo.
 1. **Perguntar antes.** No início de cada fase, liste as dúvidas e sugestões em forma de pergunta (com uma opção recomendada). Só escreva código depois que eu responder.
 2. **Uma fase por vez.** Siga a ordem das fases. Não adiante conteúdo de fases futuras.
 3. **Valores em configuração.** Temperaturas, proporções, durabilidade e bônus de qualidade ficam em arquivos de dados (JSON/datapack) ou config, para balancear sem recompilar.
-4. **Testar sempre.** Ao fim de cada fase: `./gradlew build` sem erros, `runClient` abrindo o jogo, e GameTests do NeoForge para a lógica (temperatura, ligas, qualidade). Diga exatamente o que testar dentro do jogo.
+4. **Testar sempre.** Ao fim de cada fase: `./gradlew build` sem erros, `runClient` abrindo o jogo, e GameTests do Fabric (`./gradlew runGametest`) para a lógica (temperatura, ligas, qualidade). Diga exatamente o que testar dentro do jogo.
 5. **Git.** Um commit por etapa concluída, com mensagem clara em português.
 6. **Texturas.** Texturas provisórias 16x16 geradas por script (cores diferentes por metal). Arte final depois.
-7. **Explicar.** Ao terminar uma fase, resuma em português o que foi criado, onde fica cada arquivo e o que eu aprendi de Java/NeoForge.
+7. **Explicar.** Ao terminar uma fase, resuma em português o que foi criado, onde fica cada arquivo e o que eu aprendi de Java/Fabric.
 8. **Multiplayer.** Tudo deve funcionar em servidor dedicado: lógica no servidor, sincronização correta com o cliente, telas via Menu/Screen.
 
 ## Visão geral: o ciclo do ferreiro
@@ -83,7 +83,7 @@ O resultado final carrega: **metal, qualidade e pureza**. Esses dados mudam dura
 
 Cada metal novo precisa de: bloco de minério (pedra e deepslate quando fizer sentido), minério bruto, bloco de minério bruto, pepita, lingote, bloco do metal e fluido de metal derretido (com balde).
 
-Unidades: **1 lingote = 90 mB, 1 pepita = 10 mB, 1 bloco = 810 mB**. Geração via datapack (configured/placed features + biome modifiers do NeoForge), com tags de nível de ferramenta.
+Unidades: **1 lingote = 90 mB, 1 pepita = 10 mB, 1 bloco = 810 mB**. Geração via datapack (configured/placed features + BiomeModifications do Fabric em ModOreGeneration), com tags de nível de ferramenta.
 
 ## Ligas metálicas
 
@@ -270,15 +270,15 @@ Trazer comigo antes da fase indicada.
 ## Notas técnicas do projeto
 
 - Rede: `curl` no Windows falha na checagem de revogação de certificado; usar `curl --ssl-no-revoke`.
-- Versões disponíveis: `https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml`.
+- Versões disponíveis: `https://meta.fabricmc.net/v2/versions/game` e o `gradle.properties` do fabric-example-mod.
 - No Git Bash deste PC o `./gradlew` sai sem fazer nada; rodar Gradle pelo PowerShell com `.\gradlew.bat`.
-- Comandos: `./gradlew build`, `./gradlew runClient`, `./gradlew runServer`, `./gradlew runGameTestServer`, `./gradlew runData`.
+- Comandos: `./gradlew build`, `./gradlew runClient`, `./gradlew runServer`, `./gradlew runGametest`, `./gradlew runDatagen`.
 
 ## Decisões tomadas
 
 ### Fase 1 (21/10/2026)
 - 15 metais como na tabela; ferro, ouro e cobre entram no enum `Metal` (com propriedades em JSON), sem itens novos.
-- Picareta mínima: estanho/zinco/chumbo = pedra; prata/níquel = ferro; cobalto/titânio/platina/tungstênio/brasânio/umbrálio = diamante; astrálio = netherite (tag `neoforge:needs_netherite_tool`).
+- Picareta mínima: estanho/zinco/chumbo = pedra; prata/níquel = ferro; cobalto/titânio/platina/tungstênio/brasânio/umbrálio = diamante; astrálio = netherite (tag `c:needs_netherite_tool`).
 - Variantes: estanho/zinco/chumbo/prata/níquel em pedra + ardosiabissal; cobalto/titânio/platina/tungstênio/umbrálio só ardosiabissal; brasânio só netherrack (Nether, Y 10–40); astrálio só pedra do End (ilhas externas); umbrálio só no bioma Deep Dark.
 - Drop: 1 minério bruto, Fortuna como ferro, Toque de Seda devolve o minério.
 - Aba criativa própria "Metallurgia". Sem tags `c:` por enquanto (usuário não quis nesta fase).
@@ -332,6 +332,6 @@ Trazer comigo antes da fase indicada.
 - `guide/` — `GuideBook` (capítulos), `GuideBookItem`, `OpenGuidePayload`, `GuideEvents`. Tela em `client/GuideScreen`.
 - `furnace/` — `FurnaceStructure` (validação), `FurnaceControllerBlock(Entity)`, `FireboxBlock(Entity)`, `FurnaceMenu`, `MeltingRecipe`, `FurnaceWall`/`FurnaceFuel` (data maps). Tela em `client/FurnaceScreen`.
 - `fluid/` — `MoltenMetal` (agrupa tipo, fluidos, bloco e balde de um metal) e `MoltenMetalFluid` (comportamento de lava).
-- `datagen/` — gera os JSONs em `src/generated/resources` (`runData`). Valores padrão de balanceamento ficam aqui (`ModMetalProperties`, `ModOreGeneration`).
+- `datagen/` — gera os JSONs em `src/generated/resources` (`runDatagen`). Valores padrão de balanceamento ficam aqui (`ModMetalProperties`, `ModOreGeneration`).
 - `gametest/` — `ModGameTests` (funções em `Registries.TEST_FUNCTION` + instâncias via `RegisterGameTestsEvent`).
 - `tools/GenerateTextures.java` — texturas provisórias: `java tools/GenerateTextures.java`.

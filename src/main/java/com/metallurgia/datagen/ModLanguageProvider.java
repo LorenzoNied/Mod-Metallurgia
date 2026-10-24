@@ -10,8 +10,11 @@ import com.metallurgia.registry.ModItems;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.data.LanguageProvider;
-import net.neoforged.neoforge.registries.DeferredItem;
+import java.util.concurrent.CompletableFuture;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.core.HolderLookup;
+import com.metallurgia.platform.DeferredItem;
 
 /**
  * Generates assets/metallurgia/lang/en_us.json and pt_br.json.
@@ -21,8 +24,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public class ModLanguageProvider extends LanguageProvider {
     private final boolean portuguese;
 
-    public ModLanguageProvider(PackOutput output, String locale) {
-        super(output, Metallurgia.MODID, locale);
+    public ModLanguageProvider(FabricPackOutput output, String locale, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, locale, registries);
         this.portuguese = locale.equals("pt_br");
     }
 

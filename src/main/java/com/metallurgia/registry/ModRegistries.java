@@ -11,8 +11,7 @@ import com.metallurgia.mold.MoldShape;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 
 /**
  * Registries whose contents come from JSON files (datapack registries) instead of Java code.
@@ -50,17 +49,13 @@ public final class ModRegistries {
         return ResourceKey.create(MOLD_SHAPE, Identifier.fromNamespaceAndPath(Metallurgia.MODID, shape));
     }
 
-    public static void register(IEventBus modEventBus) {
-        modEventBus.addListener(ModRegistries::onNewDatapackRegistries);
-    }
-
-    private static void onNewDatapackRegistries(NewDatapackRegistryEvent event) {
-        // Second codec = network codec: the data is synced to clients.
-        event.worldRegistry(METAL, MetalProperties.CODEC, MetalProperties.CODEC);
-        event.worldRegistry(MOLD_SHAPE, MoldShape.CODEC, MoldShape.CODEC);
-        event.worldRegistry(ALLOY, Alloy.CODEC, Alloy.CODEC);
-        event.worldRegistry(METAL_STATS, MetalStats.CODEC, MetalStats.CODEC);
-        event.worldRegistry(ASSEMBLY, AssemblyRecipe.CODEC, AssemblyRecipe.CODEC);
+    /** Datapack registries (JSON in data/metallurgia/metallurgia/...), synced to clients. */
+    public static void register() {
+        DynamicRegistries.registerSynced(METAL, MetalProperties.CODEC, MetalProperties.CODEC);
+        DynamicRegistries.registerSynced(MOLD_SHAPE, MoldShape.CODEC, MoldShape.CODEC);
+        DynamicRegistries.registerSynced(ALLOY, Alloy.CODEC, Alloy.CODEC);
+        DynamicRegistries.registerSynced(METAL_STATS, MetalStats.CODEC, MetalStats.CODEC);
+        DynamicRegistries.registerSynced(ASSEMBLY, AssemblyRecipe.CODEC, AssemblyRecipe.CODEC);
     }
 
     private ModRegistries() {}

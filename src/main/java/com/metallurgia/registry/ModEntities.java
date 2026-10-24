@@ -5,8 +5,8 @@ import com.metallurgia.forging.ThrowingKnifeEntity;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.metallurgia.platform.DeferredHolder;
+import com.metallurgia.platform.DeferredRegister;
 
 /** Entity types: the thrown knife. */
 public final class ModEntities {

@@ -18,8 +18,8 @@ import com.metallurgia.mold.MoldItem;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.metallurgia.platform.DeferredItem;
+import com.metallurgia.platform.DeferredRegister;
 
 /**
  * Items of the new metals: raw ore, nugget and ingot, plus one "block item"

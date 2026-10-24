@@ -17,10 +17,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 
 /**
  * Combat rules of forged weapons and armor (phase 11 and 12), done with game events:
@@ -32,30 +32,19 @@ public final class ForgedEvents {
     private static final Identifier TWO_HANDED = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "two_handed_penalty");
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(ForgedEvents::onDamage);
-        NeoForge.EVENT_BUS.addListener(ForgedEvents::onCritical);
-        NeoForge.EVENT_BUS.addListener(ForgedEvents::onPlayerTick);
+        // Damage changes are applied by LivingEntityMixin, which calls modifyDamage.
+        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(ForgedEvents::updateTwoHanded));
     }
 
     private static ForgedKind kindOf(ItemStack stack) {
         return stack.getItem() instanceof ForgedItem forged ? forged.kind() : null;
     }
 
-    /** Katana: a 25% chance to turn a normal hit into a critical hit. */
-    private static void onCritical(CriticalHitEvent event) {
-        ForgedKind kind = kindOf(event.getEntity().getMainHandItem());
-        if (kind != null && kind.special == ForgedKind.Special.CRITICAL && !event.isCriticalHit()
-                && event.getEntity().getRandom().nextFloat() < 0.25F) {
-            event.setCriticalHit(true);
-        }
-    }
-
-    private static void onDamage(LivingIncomingDamageEvent event) {
-        LivingEntity target = event.getEntity();
-        float amount = event.getAmount();
+    /** Changes the damage a living entity is about to take (called from LivingEntityMixin). */
+    public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
 
         // Silver armor: each piece reduces damage from undead attackers.
-        if (event.getSource().getEntity() instanceof LivingEntity attacker && attacker.is(EntityTypeTags.UNDEAD)) {
+        if (source.getEntity() instanceof LivingEntity attacker && attacker.is(EntityTypeTags.UNDEAD)) {
             float protection = 0;
             for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
                 MetalStats stats = statsOf(target, target.getItemBySlot(slot));
@@ -65,9 +54,8 @@ public final class ForgedEvents {
         }
 
         // Weapon specials only for direct melee hits by a living attacker.
-        if (!(event.getSource().getDirectEntity() instanceof LivingEntity attacker)) {
-            event.setAmount(amount);
-            return;
+        if (!(source.getDirectEntity() instanceof LivingEntity attacker)) {
+            return amount;
         }
         ItemStack weapon = attacker.getMainHandItem();
         ForgedKind kind = kindOf(weapon);
@@ -84,6 +72,14 @@ public final class ForgedEvents {
                     target.stopRiding();
                     target.ejectPassengers();
                 }
+                case CRITICAL -> { // katana: 25% chance of a critical hit (+50%)
+                    if (attacker.getRandom().nextFloat() < 0.25F) {
+                        amount *= 1.5F;
+                        if (target.level() instanceof ServerLevel level) {
+                            level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.5), target.getZ(), 10, 0.3, 0.3, 0.3, 0.2);
+                        }
+                    }
+                }
                 default -> {
                 }
             }
@@ -98,7 +94,7 @@ public final class ForgedEvents {
         if (kindOf(attacker.getOffhandItem()) == ForgedKind.STILETTO && kind != ForgedKind.STILETTO) {
             amount += 1.5F;
         }
-        event.setAmount(amount);
+        return amount;
     }
 
     private static MetalStats statsOf(LivingEntity holder, ItemStack stack) {
@@ -108,9 +104,7 @@ public final class ForgedEvents {
     }
 
     /** Two-handed weapons attack 50% slower while the off hand holds something. */
-    private static void onPlayerTick(PlayerTickEvent.Post event) {
-        Player player = event.getEntity();
-        if (player.level().isClientSide()) return;
+    private static void updateTwoHanded(Player player) {
         ForgedKind kind = kindOf(player.getMainHandItem());
         boolean penalty = kind != null && kind.twoHanded && !player.getOffhandItem().isEmpty();
         AttributeInstance speed = player.getAttribute(Attributes.ATTACK_SPEED);

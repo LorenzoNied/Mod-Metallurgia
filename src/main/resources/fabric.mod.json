@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "Metalurgia realista: minerar, moldar, fundir, forjar na bigorna, temperar e montar ferramentas, armas e armaduras.",
+  "authors": ["Lorenzo"],
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.metallurgia.Metallurgia"],
+    "client": ["com.metallurgia.MetallurgiaClient"],
+    "fabric-datagen": ["com.metallurgia.datagen.ModDataGenerators"],
+    "fabric-gametest": ["com.metallurgia.gametest.ModGameTests"]
+  },
+  "mixins": ["metallurgia.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

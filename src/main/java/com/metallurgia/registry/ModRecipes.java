@@ -9,8 +9,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.metallurgia.platform.DeferredHolder;
+import com.metallurgia.platform.DeferredRegister;
 
 /**
  * Recipe types and serializers. A serializer tells the game how to read a recipe JSON
@@ -26,14 +26,25 @@ public final class ModRecipes {
             SERIALIZERS.register("mold_firing_campfire", () -> MoldFiringRecipe.Campfire.SERIALIZER);
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<MeltingRecipe>> MELTING =
-            TYPES.register("melting", () -> RecipeType.simple(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "melting")));
+            TYPES.register("melting", () -> simpleType("melting"));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MeltingRecipe>> MELTING_SERIALIZER =
             SERIALIZERS.register("melting", () -> MeltingRecipe.SERIALIZER);
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<MetalworkingRecipe>> METALWORKING =
-            TYPES.register("metalworking", () -> RecipeType.simple(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "metalworking")));
+            TYPES.register("metalworking", () -> simpleType("metalworking"));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MetalworkingRecipe>> METALWORKING_SERIALIZER =
             SERIALIZERS.register("metalworking", () -> MetalworkingRecipe.SERIALIZER);
+
+    /** A recipe type is only a name the machines search by. */
+    private static <T extends net.minecraft.world.item.crafting.Recipe<?>> RecipeType<T> simpleType(String name) {
+        String id = Metallurgia.MODID + ":" + name;
+        return new RecipeType<>() {
+            @Override
+            public String toString() {
+                return id;
+            }
+        };
+    }
 
     private ModRecipes() {}
 }

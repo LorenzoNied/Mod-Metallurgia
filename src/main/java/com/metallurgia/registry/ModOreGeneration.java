@@ -1,0 +1,46 @@
+package com.metallurgia.registry;
+
+import java.util.Map;
+import java.util.function.Predicate;
+
+import com.metallurgia.Metallurgia;
+import com.metallurgia.metal.Metal;
+
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+
+/**
+ * In which biomes each ore is generated. The ore veins themselves (size, height, how many per chunk)
+ * are JSON: data/metallurgia/worldgen/feature and placed_feature/ore_&lt;metal&gt;.json.
+ */
+public final class ModOreGeneration {
+    private static final Predicate<BiomeSelectionContext> OVERWORLD = BiomeSelectors.foundInOverworld();
+    private static final Predicate<BiomeSelectionContext> NETHER = BiomeSelectors.foundInTheNether();
+    private static final Predicate<BiomeSelectionContext> DEEP_DARK = BiomeSelectors.includeByKey(Biomes.DEEP_DARK);
+    // The outer End islands: every End biome except the central one with the dragon.
+    private static final Predicate<BiomeSelectionContext> OUTER_END = BiomeSelectors.includeByKey(
+            Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS, Biomes.SMALL_END_ISLANDS, Biomes.END_BARRENS);
+
+    private static final Map<Metal, Predicate<BiomeSelectionContext>> BIOMES = Map.ofEntries(
+            Map.entry(Metal.TIN, OVERWORLD), Map.entry(Metal.ZINC, OVERWORLD), Map.entry(Metal.LEAD, OVERWORLD),
+            Map.entry(Metal.SILVER, OVERWORLD), Map.entry(Metal.NICKEL, OVERWORLD), Map.entry(Metal.COBALT, OVERWORLD),
+            Map.entry(Metal.TITANIUM, OVERWORLD), Map.entry(Metal.PLATINUM, OVERWORLD), Map.entry(Metal.TUNGSTEN, OVERWORLD),
+            Map.entry(Metal.BRASANIUM, NETHER), Map.entry(Metal.UMBRALIUM, DEEP_DARK), Map.entry(Metal.ASTRALIUM, OUTER_END));
+
+    public static void register() {
+        BIOMES.forEach((metal, biomes) -> BiomeModifications.addFeature(biomes, GenerationStep.Decoration.UNDERGROUND_ORES, placedKey(metal)));
+    }
+
+    public static ResourceKey<PlacedFeature> placedKey(Metal metal) {
+        return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "ore_" + metal.id()));
+    }
+
+    private ModOreGeneration() {}
+}

@@ -8,8 +8,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.ItemAbility;
 
 /**
  * A forged tool, weapon or armor piece. One item per kind covers every metal: the metal, purity
@@ -29,14 +27,6 @@ public class ForgedItem extends Item {
     }
 
     /** Sword-like weapons sweep (hit enemies around the target), like vanilla swords. */
-    @Override
-    public boolean canPerformAction(ItemInstance stack, ItemAbility ability) {
-        if (ability == ItemAbilities.SWORD_SWEEP) {
-            return kind == ForgedKind.LONGSWORD || kind == ForgedKind.KATANA || kind == ForgedKind.GREATSWORD || kind == ForgedKind.GLAIVE;
-        }
-        return super.canPerformAction(stack, ability);
-    }
-
     @Override
     public Component getName(ItemStack stack) {
         Metal metal = stack.get(ModDataComponents.CAST_METAL.get());

@@ -1,9 +1,9 @@
 package com.metallurgia.config;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.metallurgia.platform.ModConfigSpec;
 
 /**
- * Settings read once when the game starts (file: config/metallurgia-startup.toml).
+ * Settings read once when the game starts (file: config/metallurgia-startup.json).
  * They define item properties, which cannot change while the game runs,
  * so changing them requires restarting the game (but not recompiling).
  */
@@ -19,6 +19,10 @@ public final class StartupConfig {
             .defineInRange("refractoryMoldUses", 20, 1, 10000);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
+
+    public static void load() {
+        SPEC.load("metallurgia-startup.json");
+    }
 
     private StartupConfig() {}
 }

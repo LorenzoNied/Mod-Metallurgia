@@ -2,10 +2,10 @@ package com.metallurgia.config;
 
 import java.util.List;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.metallurgia.platform.ModConfigSpec;
 
 /**
- * Furnace balancing (file: metallurgia-furnace.toml, created by the game on first start).
+ * Furnace balancing (file: config/metallurgia-furnace.json, created by the game on first start).
  * Read live by the server, so edits apply without recompiling.
  */
 public final class FurnaceConfig {
@@ -116,6 +116,10 @@ public final class FurnaceConfig {
             .define("giveGuideOnFirstJoin", true);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
+
+    public static void load() {
+        SPEC.load("metallurgia-furnace.json");
+    }
 
     private FurnaceConfig() {}
 }

@@ -25,8 +25,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.material.FlowingFluid;
+import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -38,9 +41,54 @@ import org.jspecify.annotations.Nullable;
  * Like every fluid, it exists in two versions: Source (a full block, what a bucket
  * places) and Flowing (the spreading part, with a LEVEL from 1 to 8).
  */
-public abstract class MoltenMetalFluid extends BaseFlowingFluid {
-    protected MoltenMetalFluid(Properties properties) {
-        super(properties);
+public abstract class MoltenMetalFluid extends FlowingFluid {
+    protected final MoltenMetal molten;
+
+    protected MoltenMetalFluid(MoltenMetal molten) {
+        this.molten = molten;
+    }
+
+    // ---- which fluid, block and bucket belong together ----
+
+    @Override
+    public Fluid getFlowing() {
+        return molten.flowing.get();
+    }
+
+    @Override
+    public Fluid getSource() {
+        return molten.source.get();
+    }
+
+    @Override
+    public Item getBucket() {
+        return molten.bucket.get();
+    }
+
+    @Override
+    public BlockState createLegacyBlock(FluidState state) {
+        return molten.block.get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
+    }
+
+    @Override
+    public boolean isSame(Fluid other) {
+        return other == molten.source.get() || other == molten.flowing.get();
+    }
+
+    // Metal does not make new sources by itself (like lava in the Overworld).
+    @Override
+    protected boolean canConvertToSource(ServerLevel level) {
+        return false;
+    }
+
+    @Override
+    protected float getExplosionResistance() {
+        return 100.0F;
+    }
+
+    @Override
+    public Optional<SoundEvent> getPickupSound() {
+        return Optional.of(SoundEvents.BUCKET_FILL_LAVA);
     }
 
     // ---- spreading: same numbers as lava ----
@@ -75,7 +123,7 @@ public abstract class MoltenMetalFluid extends BaseFlowingFluid {
     protected void spreadTo(LevelAccessor level, BlockPos pos, BlockState state, Direction direction, FluidState target) {
         if (direction == Direction.DOWN && level.getFluidState(pos).is(FluidTags.WATER)) {
             if (state.getBlock() instanceof LiquidBlock) {
-                level.setBlock(pos, EventHooks.fireFluidPlaceBlockEvent(level, pos, pos, Blocks.STONE.defaultBlockState()), 3);
+                level.setBlock(pos, Blocks.STONE.defaultBlockState(), 3);
             }
             fizz(level, pos);
             return;
@@ -123,7 +171,7 @@ public abstract class MoltenMetalFluid extends BaseFlowingFluid {
                 BlockState blockState = level.getBlockState(testPos);
                 if (blockState.isAir()) {
                     if (hasFlammableNeighbours(level, testPos)) {
-                        level.setBlockAndUpdate(testPos, EventHooks.fireFluidPlaceBlockEvent(level, testPos, pos, BaseFireBlock.getState(level, testPos)));
+                        level.setBlockAndUpdate(testPos, BaseFireBlock.getState(level, testPos));
                         return;
                     }
                 } else if (blockState.is(BlockTags.BLOCKS_LAVA_FIRE_SPREAD)) {
@@ -137,7 +185,7 @@ public abstract class MoltenMetalFluid extends BaseFlowingFluid {
                     return;
                 }
                 if (level.isEmptyBlock(testPos.above()) && isFlammable(level, testPos, Direction.UP)) {
-                    level.setBlockAndUpdate(testPos.above(), EventHooks.fireFluidPlaceBlockEvent(level, testPos.above(), pos, BaseFireBlock.getState(level, testPos)));
+                    level.setBlockAndUpdate(testPos.above(), BaseFireBlock.getState(level, testPos));
                 }
             }
         }
@@ -156,7 +204,7 @@ public abstract class MoltenMetalFluid extends BaseFlowingFluid {
         if (level.isInsideBuildHeight(pos.getY()) && !level.hasChunkAt(pos)) {
             return false;
         }
-        return level.getBlockState(pos).ignitedByLava(level, pos, face);
+        return level.getBlockState(pos).ignitedByLava();
     }
 
     // ---- client-side effects (particles and sounds) ----
@@ -188,8 +236,8 @@ public abstract class MoltenMetalFluid extends BaseFlowingFluid {
     // ---- the two versions ----
 
     public static class Source extends MoltenMetalFluid {
-        public Source(Properties properties) {
-            super(properties);
+        public Source(MoltenMetal molten) {
+            super(molten);
         }
 
         @Override
@@ -204,8 +252,8 @@ public abstract class MoltenMetalFluid extends BaseFlowingFluid {
     }
 
     public static class Flowing extends MoltenMetalFluid {
-        public Flowing(Properties properties) {
-            super(properties);
+        public Flowing(MoltenMetal molten) {
+            super(molten);
             registerDefaultState(getStateDefinition().any().setValue(LEVEL, 7));
         }
 

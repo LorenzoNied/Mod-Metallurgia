@@ -14,10 +14,10 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.metallurgia.platform.DeferredHolder;
+import com.metallurgia.platform.DeferredRegister;
 
 /**
  * Four tabs in the creative inventory:
@@ -29,9 +29,8 @@ public final class ModCreativeTabs {
     /** Purity shown on creative forged items: Common quality (20-49). */
     private static final int CREATIVE_PURITY = 30;
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> METALS = TABS.register("metals", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> METALS = TABS.register("metals", () -> FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.metallurgia.metals"))
-            .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
             .icon(() -> ModItems.INGOTS.get(Metal.TIN).toStack())
             .displayItems((parameters, output) -> {
                 // Grouped by metal: ores, raw ore, raw block, nugget, ingot, metal block, molten bucket.
@@ -59,9 +58,8 @@ public final class ModCreativeTabs {
             })
             .build());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SMELTING = TABS.register("smelting", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SMELTING = TABS.register("smelting", () -> FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.metallurgia.smelting"))
-            .withTabsBefore(METALS.getId())
             .icon(() -> ModItems.FURNACE_CONTROLLER.toStack())
             .displayItems((parameters, output) -> {
                 output.accept(ModItems.GUIDE_BOOK);
@@ -100,9 +98,8 @@ public final class ModCreativeTabs {
             })
             .build());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TOOLS = TABS.register("tools", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TOOLS = TABS.register("tools", () -> FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.metallurgia.tools"))
-            .withTabsBefore(SMELTING.getId())
             .icon(() -> ModItems.SMITH_HAMMER.toStack())
             .displayItems((parameters, output) -> {
                 output.accept(ModItems.SMITH_HAMMER);
@@ -111,9 +108,8 @@ public final class ModCreativeTabs {
             })
             .build());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WEAPONS = TABS.register("weapons", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WEAPONS = TABS.register("weapons", () -> FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.metallurgia.weapons"))
-            .withTabsBefore(TOOLS.getId())
             .icon(() -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack())
             .displayItems((parameters, output) -> {
                 forged(parameters.holders(), ForgedKind.Category.WEAPON, output);

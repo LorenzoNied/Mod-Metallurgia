@@ -277,7 +277,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
             return false;
         }
         ItemStack stack = firebox.getItem(0);
-        FurnaceFuel fuel = stack.getData(ModDataMaps.FURNACE_FUEL);
+        FurnaceFuel fuel = ModDataMaps.fuel(stack);
         if (fuel == null) return false;
         fuelTemperature = fuel.temperature();
         burnTime = burnTimeTotal = fuel.burnTime();
@@ -309,7 +309,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         var walls = structure.walls();
         BlockPos target = walls.get(level.getRandom().nextInt(walls.size()));
         BlockState state = level.getBlockState(target);
-        FurnaceWall wall = state.getData(ModDataMaps.FURNACE_WALL);
+        FurnaceWall wall = ModDataMaps.wall(state);
         if (wall != null && wall.cracksInto().isPresent()) {
             level.setBlockAndUpdate(target, wall.cracksInto().get().value().defaultBlockState());
             level.levelEvent(2001, target, Block.getId(state)); // breaking particles and sound

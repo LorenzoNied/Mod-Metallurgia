@@ -119,7 +119,7 @@ public final class FurnaceStructure {
                     controllers.add(p);
                     continue; // controllers count as wall but do not limit the level
                 }
-                FurnaceWall wall = state.getData(ModDataMaps.FURNACE_WALL);
+                FurnaceWall wall = ModDataMaps.wall(state);
                 if (wall == null) {
                     missing = p;
                     break;
@@ -158,7 +158,7 @@ public final class FurnaceStructure {
                 baseEdge.add(p);
                 continue;
             }
-            FurnaceWall wall = state.getData(ModDataMaps.FURNACE_WALL);
+            FurnaceWall wall = ModDataMaps.wall(state);
             if (wall == null) return Result.error("wall", p, true);
             minLevel[0] = Math.min(minLevel[0], wall.level());
             minTemp[0] = Math.min(minTemp[0], wall.maxTemperature());

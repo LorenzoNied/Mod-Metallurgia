@@ -53,85 +53,21 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import com.metallurgia.platform.DeferredHolder;
+import com.metallurgia.platform.DeferredRegister;
 
 /**
- * Automated tests that run inside a real game server (./gradlew runGameTestServer,
+ * Automated tests that run inside a real game server (./gradlew runGametest,
  * or the /test command in a world).
  *
- * In Minecraft 26.x a test has two parts: a "test function" (the Java code that
- * checks something) registered in a registry, and a "test instance" that says
- * which function to run, in which structure and with how many ticks.
+ * Each @GameTest method is one test (Fabric GameTest API, "entrypoints.fabric-gametest").
+ * They run in an empty structure; most finish in one tick.
  */
-public final class ModGameTests {
-    private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS =
-            DeferredRegister.create(Registries.TEST_FUNCTION, Metallurgia.MODID);
-
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> METAL_PROPERTIES_LOADED =
-            FUNCTIONS.register("metal_properties_loaded", () -> ModGameTests::metalPropertiesLoaded);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PICKAXE_TIERS =
-            FUNCTIONS.register("pickaxe_tiers", () -> ModGameTests::pickaxeTiers);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ORES_DROP_RAW =
-            FUNCTIONS.register("ores_drop_raw", () -> ModGameTests::oresDropRaw);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MOLTEN_METALS_LINKED =
-            FUNCTIONS.register("molten_metals_linked", () -> ModGameTests::moltenMetalsLinked);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MOLD_SHAPES_LOADED =
-            FUNCTIONS.register("mold_shapes_loaded", () -> ModGameTests::moldShapesLoaded);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MOLD_FIRING_KEEPS_SHAPE =
-            FUNCTIONS.register("mold_firing_keeps_shape", () -> ModGameTests::moldFiringKeepsShape);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MELTING_RECIPES =
-            FUNCTIONS.register("melting_recipes", () -> ModGameTests::meltingRecipes);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> FURNACE_VALIDATION =
-            FUNCTIONS.register("furnace_validation", () -> ModGameTests::furnaceValidation);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> FURNACE_MELTS_TIN =
-            FUNCTIONS.register("furnace_melts_tin", () -> ModGameTests::furnaceMeltsTin);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CAST_PIECE_RESULTS =
-            FUNCTIONS.register("cast_piece_results", () -> ModGameTests::castPieceResults);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GUIDE_RECIPES_EXIST =
-            FUNCTIONS.register("guide_recipes_exist", () -> ModGameTests::guideRecipesExist);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> BELLOWS_BONUS =
-            FUNCTIONS.register("bellows_bonus", () -> ModGameTests::bellowsBonus);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ALLOY_PROPORTIONS =
-            FUNCTIONS.register("alloy_proportions", () -> ModGameTests::alloyProportions);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> FURNACE_5X5 =
-            FUNCTIONS.register("furnace_5x5", () -> ModGameTests::furnace5x5);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ANVIL_STRIKE =
-            FUNCTIONS.register("anvil_strike", () -> ModGameTests::anvilStrike);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ASSEMBLY_STATS =
-            FUNCTIONS.register("assembly_stats", () -> ModGameTests::assemblyStats);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> BLOWER_AND_SLAB =
-            FUNCTIONS.register("blower_and_slab", () -> ModGameTests::blowerAndSlab);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> METALWORKING_AND_HAMMERS =
-            FUNCTIONS.register("metalworking_and_hammers", () -> ModGameTests::metalworkingAndHammers);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CASTING_TIN_INGOT =
-            FUNCTIONS.register("casting_tin_ingot", () -> ModGameTests::castingTinIngot);
-
-    public static void register(IEventBus modEventBus) {
-        FUNCTIONS.register(modEventBus);
-        modEventBus.addListener(ModGameTests::registerTests);
-    }
-
-    private static void registerTests(RegisterGameTestsEvent event) {
-        Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"));
-        for (var function : List.of(METAL_PROPERTIES_LOADED, PICKAXE_TIERS, ORES_DROP_RAW, MOLTEN_METALS_LINKED,
-                MOLD_SHAPES_LOADED, MOLD_FIRING_KEEPS_SHAPE, MELTING_RECIPES, FURNACE_VALIDATION, CAST_PIECE_RESULTS,
-                GUIDE_RECIPES_EXIST, BELLOWS_BONUS, ALLOY_PROPORTIONS, FURNACE_5X5, ANVIL_STRIKE, ASSEMBLY_STATS, BLOWER_AND_SLAB, METALWORKING_AND_HAMMERS)) {
-            // "minecraft:empty" is a 1x1x1 empty structure; these tests run in a single tick.
-            event.registerTest(function.getId(), new FunctionGameTestInstance(function.key(),
-                    new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 20, 0, true)));
-        }
-        // The melting test needs time: heat up, then melt (up to 1 minute of game time).
-        event.registerTest(FURNACE_MELTS_TIN.getId(), new FunctionGameTestInstance(FURNACE_MELTS_TIN.key(),
-                new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 1200, 0, true)));
-        event.registerTest(CASTING_TIN_INGOT.getId(), new FunctionGameTestInstance(CASTING_TIN_INGOT.key(),
-                new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 1600, 0, true)));
-    }
-
+public class ModGameTests {
     /** Every one of the 22 metals (alloys included) has its JSON loaded with sane values. */
-    private static void metalPropertiesLoaded(GameTestHelper helper) {
+    @GameTest
+    public void metalPropertiesLoaded(GameTestHelper helper) {
         var registry = helper.getLevel().registryAccess().lookupOrThrow(ModRegistries.METAL);
         for (Metal metal : Metal.values()) {
             var properties = registry.get(ModRegistries.key(metal));
@@ -142,7 +78,8 @@ public final class ModGameTests {
     }
 
     /** The right pickaxe mines each block; the tier just below does not. */
-    private static void pickaxeTiers(GameTestHelper helper) {
+    @GameTest
+    public void pickaxeTiers(GameTestHelper helper) {
         for (Metal metal : Metal.oreMetals()) {
             ItemStack enough = new ItemStack(pickaxe(metal.tier()));
             ItemStack tooWeak = new ItemStack(pickaxeBelow(metal.tier()));
@@ -156,7 +93,8 @@ public final class ModGameTests {
     }
 
     /** Breaking an ore with the right pickaxe (no enchantments) drops exactly 1 raw ore. */
-    private static void oresDropRaw(GameTestHelper helper) {
+    @GameTest
+    public void oresDropRaw(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(BlockPos.ZERO);
         for (Metal metal : Metal.oreMetals()) {
             Item raw = ModItems.RAW.get(metal).get();
@@ -174,21 +112,24 @@ public final class ModGameTests {
      * Each of the 22 molten metals is wired correctly: the bucket places the source,
      * the liquid block holds the source, and source and flowing share the same FluidType.
      */
-    private static void moltenMetalsLinked(GameTestHelper helper) {
+    @GameTest
+    public void moltenMetalsLinked(GameTestHelper helper) {
         for (Metal metal : Metal.values()) {
             if (!metal.hasFluid()) continue; // carbon lives only inside the furnace tank
             var molten = ModFluids.MOLTEN.get(metal);
             helper.assertTrue(molten != null, "No molten fluid for " + metal.id());
             helper.assertTrue(molten.source.get().getBucket() == molten.bucket.get(), "Wrong bucket for " + metal.id());
             helper.assertTrue(molten.block.get().defaultBlockState().getFluidState().getType() == molten.source.get(), "Wrong block fluid for " + metal.id());
-            helper.assertTrue(molten.flowing.get().getFluidType() == molten.type.get(), "Flowing has wrong type for " + metal.id());
-            helper.assertTrue(molten.source.get().getFluidType().getLightLevel() == 15, "Molten " + metal.id() + " should glow like lava");
+            helper.assertTrue(molten.flowing.get().isSame(molten.source.get()), "Flowing and source should be the same fluid for " + metal.id());
+            helper.assertTrue(molten.block.get().defaultBlockState().getLightEmission() == 15, "Molten " + metal.id() + " should glow like lava");
+            helper.assertTrue(molten.source.get().defaultFluidState().is(net.minecraft.tags.FluidTags.LAVA), "Molten " + metal.id() + " should act like lava (lava tag)");
         }
         helper.succeed();
     }
 
     /** The 23 default mold shapes are loaded from JSON, each with a clay cost. */
-    private static void moldShapesLoaded(GameTestHelper helper) {
+    @GameTest
+    public void moldShapesLoaded(GameTestHelper helper) {
         var registry = helper.getLevel().registryAccess().lookupOrThrow(ModRegistries.MOLD_SHAPE);
         for (String shape : List.of("ingot", "nugget", "plate", "pickaxe_head", "katana_blade", "greatsword_blade", "war_axe_head")) {
             var entry = registry.get(ModRegistries.shapeKey(shape));
@@ -201,7 +142,8 @@ public final class ModGameTests {
 
     /** Furnace and campfire turn an unfired mold into a fired one of the SAME shape. */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static void moldFiringKeepsShape(GameTestHelper helper) {
+    @GameTest
+    public void moldFiringKeepsShape(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         var shape = ModRegistries.shapeKey("katana_blade");
         // Our recipes are not SmeltingRecipe subclasses, so look them up through the common parent type.
@@ -223,7 +165,8 @@ public final class ModGameTests {
     }
 
     /** The melting recipes give the agreed amounts (ingot 90, raw ore 120, block 810). */
-    private static void meltingRecipes(GameTestHelper helper) {
+    @GameTest
+    public void meltingRecipes(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         checkMelting(helper, level, ModItems.INGOTS.get(Metal.TIN).get(), Metal.TIN, 90);
         checkMelting(helper, level, ModItems.RAW.get(Metal.TIN).get(), Metal.TIN, 120);
@@ -263,7 +206,8 @@ public final class ModGameTests {
     }
 
     /** A complete furnace is valid (level 1, 1200 °C, 1000 mB); removing a wall gives a "wall missing" error. */
-    private static void furnaceValidation(GameTestHelper helper) {
+    @GameTest
+    public void furnaceValidation(GameTestHelper helper) {
         BlockPos controller = helper.absolutePos(buildFurnace(helper));
         var result = FurnaceStructure.check(helper.getLevel(), controller, Direction.NORTH);
         helper.assertTrue(result.valid(), "Furnace should be valid: " + result.error());
@@ -276,7 +220,9 @@ public final class ModGameTests {
     }
 
     /** With coal in the firebox, a tin ingot melts into 90 mB of molten tin. */
-    private static void furnaceMeltsTin(GameTestHelper helper) {
+    // Needs time: heat up, then melt (up to 1 minute of game time).
+    @GameTest(maxTicks = 1200)
+    public void furnaceMeltsTin(GameTestHelper helper) {
         BlockPos controllerPos = buildFurnace(helper);
         var firebox = helper.getBlockEntity(new BlockPos(1, 0, 0), FireboxBlockEntity.class);
         firebox.setItem(0, new ItemStack(Items.COAL, 4));
@@ -287,7 +233,8 @@ public final class ModGameTests {
     }
 
     /** Cooling results: ingot molds give real ingots, other shapes give a cast piece of that metal. */
-    private static void castPieceResults(GameTestHelper helper) {
+    @GameTest
+    public void castPieceResults(GameTestHelper helper) {
         helper.assertTrue(CastPieces.cold(Metal.TIN, CastPieces.INGOT).is(ModItems.INGOTS.get(Metal.TIN).get()), "Tin ingot mold should give a tin ingot");
         helper.assertTrue(CastPieces.cold(Metal.COPPER, CastPieces.NUGGET).is(Items.COPPER_NUGGET), "Copper nugget mold should give a copper nugget");
         ItemStack blade = CastPieces.cold(Metal.TIN, ModRegistries.shapeKey("katana_blade"));
@@ -302,7 +249,8 @@ public final class ModGameTests {
      * The whole casting chain: furnace melts a tin ingot, a faucet on the west wall pours it into a
      * ceramic ingot mold below, the mold solidifies, and the piece taken out cools into a tin ingot.
      */
-    private static void castingTinIngot(GameTestHelper helper) {
+    @GameTest(maxTicks = 1600)
+    public void castingTinIngot(GameTestHelper helper) {
         BlockPos controllerPos = buildFurnace(helper);
         BlockPos faucetPos = new BlockPos(-1, 1, 1);
         BlockPos moldPos = faucetPos.below();
@@ -330,7 +278,8 @@ public final class ModGameTests {
     }
 
     /** Every recipe the Smith's Manual shows exists and can be drawn. */
-    private static void guideRecipesExist(GameTestHelper helper) {
+    @GameTest
+    public void guideRecipesExist(GameTestHelper helper) {
         var payload = GuideBookItem.createPayload(helper.getLevel());
         helper.assertTrue(payload.recipes().size() == GuideBook.recipeIds().size(),
                 "The manual references " + GuideBook.recipeIds().size() + " recipes but only " + payload.recipes().size() + " exist");
@@ -338,7 +287,8 @@ public final class ModGameTests {
     }
 
     /** Bellows on the base are found; pumping raises the bonus up to the 30% cap. */
-    private static void bellowsBonus(GameTestHelper helper) {
+    @GameTest
+    public void bellowsBonus(GameTestHelper helper) {
         BlockPos controllerPos = buildFurnace(helper);
         BlockPos bellowsPos = new BlockPos(-1, 0, 1); // against the west side of the base
         helper.setBlock(bellowsPos, ModBlocks.BELLOWS.get().defaultBlockState());
@@ -351,7 +301,8 @@ public final class ModGameTests {
     }
 
     /** Bronze forms only with copper 85-92% and tin 8-15%; other metals in the tank do not count. */
-    private static void alloyProportions(GameTestHelper helper) {
+    @GameTest
+    public void alloyProportions(GameTestHelper helper) {
         var bronze = helper.getLevel().registryAccess().lookupOrThrow(ModRegistries.ALLOY)
                 .get(net.minecraft.resources.ResourceKey.create(ModRegistries.ALLOY,
                         Identifier.fromNamespaceAndPath(Metallurgia.MODID, "bronze")));
@@ -365,7 +316,8 @@ public final class ModGameTests {
     }
 
     /** A 5x5 furnace with one body layer: 3x3 hollow inside = 9000 mB and 27 item slots, level 2 with vanilla bricks. */
-    private static void furnace5x5(GameTestHelper helper) {
+    @GameTest
+    public void furnace5x5(GameTestHelper helper) {
         BlockState bricks = Blocks.BRICKS.defaultBlockState();
         for (int x = 0; x < 5; x++) {
             for (int z = 0; z < 5; z++) {
@@ -387,7 +339,8 @@ public final class ModGameTests {
     }
 
     /** A perfect strike on a hot piece raises purity by 8 and cools it; a strike right after is refused. */
-    private static void anvilStrike(GameTestHelper helper) {
+    @GameTest
+    public void anvilStrike(GameTestHelper helper) {
         BlockPos pos = new BlockPos(0, 0, 0);
         helper.setBlock(pos, ModBlocks.FORGING_ANVIL.get().defaultBlockState());
         var anvil = helper.getBlockEntity(pos, ForgingAnvilBlockEntity.class);
@@ -403,7 +356,8 @@ public final class ModGameTests {
     }
 
     /** Assembling forged items applies metal stats, quality and quenching exactly as designed. */
-    private static void assemblyStats(GameTestHelper helper) {
+    @GameTest
+    public void assemblyStats(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         // Iron pickaxe head, Common quality (purity 30), not quenched = vanilla iron pickaxe: 250 uses, 3 attack.
         ItemStack head = part(Metal.IRON, "pickaxe_head", 30, false, 1);
@@ -444,7 +398,8 @@ public final class ModGameTests {
      * A powered blower on the base is found and switches "blowing" on; without redstone it is off.
      * A cold cast piece on a heating slab becomes hot again, keeps its purity and counts one reheat.
      */
-    private static void blowerAndSlab(GameTestHelper helper) {
+    @GameTest
+    public void blowerAndSlab(GameTestHelper helper) {
         BlockPos controllerPos = buildFurnace(helper);
         BlockPos blowerPos = new BlockPos(-1, 0, 1);
         BlockPos redstone = new BlockPos(-2, 0, 1);
@@ -482,7 +437,8 @@ public final class ModGameTests {
      * Metalworking Table: tongs (4x4 pattern) are found anywhere in the grid and mirrored; the vanilla
      * crafting table no longer makes them. Forged hammers of better metals give a bigger anvil bonus.
      */
-    private static void metalworkingAndHammers(GameTestHelper helper) {
+    @GameTest
+    public void metalworkingAndHammers(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ItemStack c = new ItemStack(Items.COPPER_INGOT), s = new ItemStack(Items.STICK), e = ItemStack.EMPTY;
         // Tongs pattern "C  C" / " CC " / " SS " placed in the bottom rows of the 4x4 grid.
@@ -558,5 +514,5 @@ public final class ModGameTests {
         return Identifier.fromNamespaceAndPath(Metallurgia.MODID, path);
     }
 
-    private ModGameTests() {}
+    public ModGameTests() {}
 }

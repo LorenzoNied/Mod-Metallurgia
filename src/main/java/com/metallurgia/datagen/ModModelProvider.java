@@ -25,7 +25,8 @@ import net.minecraft.client.color.item.CustomModelDataSource;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.ModelProvider;
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -53,16 +54,25 @@ import net.minecraft.world.item.ItemDisplayContext;
  * Every solid block is a plain cube with one texture; items are flat 2D sprites.
  * Block items reuse the block model automatically.
  */
-public class ModModelProvider extends ModelProvider {
+public class ModModelProvider extends FabricModelProvider {
     private static final Identifier MOLTEN_STILL = id("block/molten_metal_still");
     private static final Identifier MOLTEN_BUCKET = id("item/molten_bucket");
 
-    public ModModelProvider(PackOutput output) {
-        super(output, Metallurgia.MODID);
+    public ModModelProvider(FabricPackOutput output) {
+        super(output);
+    }
+
+    // Fabric calls these two separately; this mod writes block and item models together.
+    @Override
+    public void generateBlockStateModels(BlockModelGenerators blockModels) {
+        registerModels(blockModels, new ItemModelGenerators(blockModels.itemModelOutput, blockModels.modelOutput));
     }
 
     @Override
-    protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+    public void generateItemModels(ItemModelGenerators itemModels) {
+    }
+
+    private void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         for (Metal metal : Metal.oreMetals()) {
             // Ores: the vanilla stone texture with the ore drawn on top (models/block/ore_template.json).
             ModBlocks.ORES.get(metal).forEach((base, ore) -> {

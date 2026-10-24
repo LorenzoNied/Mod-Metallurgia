@@ -1,29 +1,30 @@
 package com.metallurgia.datagen;
 
-import java.util.Set;
 
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModItems;
 
-import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.world.flag.FeatureFlags;
+import java.util.concurrent.CompletableFuture;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import com.metallurgia.platform.DeferredHolder;
 
 /**
  * Generates the loot tables (what drops when a block is broken).
  * Ores drop 1 raw ore, more with Fortune, and the ore block itself with Silk Touch,
  * exactly like vanilla iron ore. Raw and metal blocks drop themselves.
  */
-public class ModBlockLoot extends BlockLootSubProvider {
-    public ModBlockLoot(LootTableSubProvider.Context context) {
-        super(Set.of(), FeatureFlags.REGISTRY.allFlags(), context);
+public class ModBlockLoot extends FabricBlockLootSubProvider {
+    public ModBlockLoot(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
     @Override
-    protected void generate() {
+    public void generate() {
         for (Metal metal : Metal.oreMetals()) {
             ModBlocks.ORES.get(metal).values().forEach(ore ->
                     add(ore.get(), createOreDrop(ore.get(), ModItems.RAW.get(metal).get())));
@@ -47,11 +48,5 @@ public class ModBlockLoot extends BlockLootSubProvider {
                 ModBlocks.ASTRAL_BRICKS, ModBlocks.CRACKED_ASTRAL_BRICKS)) {
             dropSelf(block.get());
         }
-    }
-
-    // Only check our own blocks; by default it would expect a loot table for every block in the game.
-    @Override
-    protected Iterable<Block> getKnownBlocks() {
-        return ModBlocks.BLOCKS.getEntries().stream().<Block>map(DeferredHolder::get).toList();
     }
 }
