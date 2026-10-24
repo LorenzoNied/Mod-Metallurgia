@@ -67,6 +67,15 @@ public final class FurnaceStructure {
     /** Chimney blocks above this height add nothing. */
     public static final int MAX_CHIMNEY = 3;
 
+    /**
+     * The inside of the furnace must be hollow: air, or something you walk through that is not a liquid
+     * (short grass, flowers, snow layers...). The furnace clears those plants when it forms.
+     */
+    public static boolean hollow(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.isAir() || (state.getFluidState().isEmpty() && !state.hasBlockEntity() && state.getCollisionShape(level, pos).isEmpty());
+    }
+
     public static int maxBodyLayers(int size) {
         return size == 5 ? 4 : 3;
     }
@@ -74,7 +83,7 @@ public final class FurnaceStructure {
     public static Result check(Level level, BlockPos controller, Direction facing) {
         Direction in = facing.getOpposite();
         if (!level.isLoaded(controller.relative(in, 2))) return UNLOADED;
-        int size = level.getBlockState(controller.relative(in, 2)).isAir() ? 5 : 3;
+        int size = hollow(level, controller.relative(in, 2)) ? 5 : 3;
         int half = size / 2;
         BlockPos center = controller.relative(in, half);
         int maxLayers = maxBodyLayers(size);
@@ -101,7 +110,7 @@ public final class FurnaceStructure {
             List<BlockPos> layerInterior = square(c, half - 1);
             for (BlockPos p : layerInterior) {
                 if (!level.isLoaded(p)) return UNLOADED;
-                if (!level.getBlockState(p).isAir()) {
+                if (!hollow(level, p)) {
                     blocked = p;
                     break;
                 }
@@ -146,7 +155,7 @@ public final class FurnaceStructure {
         BlockPos baseCenter = new BlockPos(center.getX(), baseY, center.getZ());
         for (BlockPos p : square(baseCenter, half - 1)) {
             if (!level.isLoaded(p)) return UNLOADED;
-            if (!level.getBlockState(p).isAir()) return Result.error("interior", p, false);
+            if (!hollow(level, p)) return Result.error("interior", p, false);
         }
         interior.addAll(square(baseCenter, half - 1));
         List<BlockPos> baseEdge = new ArrayList<>();

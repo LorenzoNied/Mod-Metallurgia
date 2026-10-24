@@ -495,6 +495,22 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
+    @GameTest
+    public void furnaceIgnoresGrass(GameTestHelper helper) {
+        BlockPos controller = buildFurnace(helper);
+        helper.setBlock(new BlockPos(1, -1, 1), Blocks.GRASS_BLOCK.defaultBlockState());
+        helper.setBlock(new BlockPos(1, 0, 1), Blocks.SHORT_GRASS.defaultBlockState());
+        var furnace = helper.getBlockEntity(controller, FurnaceControllerBlockEntity.class);
+        var result = furnace.revalidate(helper.getLevel(), helper.getBlockState(controller));
+        helper.assertTrue(result.valid(), "Grass inside should not break the furnace: " + result.error());
+        helper.assertBlockPresent(Blocks.AIR, new BlockPos(1, 0, 1));
+        helper.setBlock(new BlockPos(1, 0, 1), Blocks.DIRT.defaultBlockState());
+        var blocked = furnace.revalidate(helper.getLevel(), helper.getBlockState(controller));
+        helper.assertTrue(!blocked.valid() && helper.absolutePos(new BlockPos(1, 0, 1)).equals(blocked.errorPos()), "A dirt block inside should be reported");
+        helper.succeed();
+    }
+
     /** Two chimney blocks on a top wall are found; a third block on another wall does not add up (the tallest column counts). */
     @GameTest
     public void chimney(GameTestHelper helper) {

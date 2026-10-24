@@ -69,8 +69,8 @@ public final class ModGuideTexts {
         t("furnace.1b", "2. Queime o barro na fornalha.", "2. Fire the clay in a furnace.");
         t("furnace.1c", "3. 4 tijolos = 1 bloco. São 14 blocos.", "3. 4 bricks = 1 block. You need 14.");
         t("furnace.1d", "4. Controlador e Boca de Fogo:", "4. Controller and Firebox:");
-        t("furnace.2", "Dois anéis de pedra, ocos até o chão: a boca de fogo no anel de baixo, o controlador logo acima dela.",
-                "Two stone rings, hollow down to the ground: the firebox in the bottom ring, the controller right above it.");
+        t("furnace.2", "Dois anéis de tijolos, um em cima do outro. O MEIO FICA OCO: nenhum bloco dentro, até o chão (grama não atrapalha). A boca de fogo vai no meio da frente do anel de baixo; o controlador logo acima dela.",
+                "Two rings of bricks, one on top of the other. THE MIDDLE STAYS HOLLOW: no block inside, down to the ground (grass is fine). The firebox goes in the middle of the front of the bottom ring; the controller right above it.");
         t("furnace.3", "Combustível: madeira 900° · carvão 1.300° · coque 1.700° · blaze 2.400° · brasânio 3.000°.",
                 "Fuel: wood 900° · coal 1,300° · coke 1,700° · blaze 2,400° · brasanium 3,000°.");
         t("furnace.4", "Acima do limite da parede os tijolos racham. Troque os rachados!", "Above the wall limit bricks crack. Replace cracked ones!");

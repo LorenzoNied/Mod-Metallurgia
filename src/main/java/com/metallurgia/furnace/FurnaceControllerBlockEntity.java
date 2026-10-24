@@ -248,6 +248,10 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
             return result;
         }
         if (result.valid()) {
+            // Plants and snow inside (allowed by the check) are cleared so the metal has room.
+            for (BlockPos p : result.interior()) {
+                if (!level.getBlockState(p).isAir() && level.getFluidState(p).isEmpty()) level.destroyBlock(p, true);
+            }
             structure = result;
         } else {
             if (structure != null && result.wallMissing()) {

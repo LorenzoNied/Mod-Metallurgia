@@ -212,7 +212,7 @@ public class ModLanguageProvider extends LanguageProvider {
             add("gui.metallurgia.furnace.tank", "Metal: %s / %s mB");
             add("gui.metallurgia.furnace.tank_line", "%s: %s mB (%s%%)");
             add(p + "wall", "Falta parede de forno em %s, %s, %s.");
-            add(p + "interior", "O interior do forno em %s, %s, %s precisa estar vazio.");
+            add(p + "interior", "O meio do forno precisa ser oco (vazio até o chão). Tire o bloco em %s, %s, %s (marcado em vermelho).");
             add(p + "too_tall", "O forno 3x3 pode ter no máximo 3 camadas acima da base (em %s, %s, %s).");
             add(p + "firebox_missing", "Falta a Boca de Fogo em %s, %s, %s: ela fica no anel de baixo, logo abaixo do controlador.");
             add(p + "firebox_many", "A base só pode ter uma Boca de Fogo (outra em %s, %s, %s).");
@@ -234,7 +234,7 @@ public class ModLanguageProvider extends LanguageProvider {
             add("gui.metallurgia.furnace.tank", "Metal: %s / %s mB");
             add("gui.metallurgia.furnace.tank_line", "%s: %s mB (%s%%)");
             add(p + "wall", "Furnace wall missing at %s, %s, %s.");
-            add(p + "interior", "The furnace interior at %s, %s, %s must be empty.");
+            add(p + "interior", "The middle of the furnace must be hollow (empty down to the ground). Remove the block at %s, %s, %s (marked in red).");
             add(p + "too_tall", "A 3x3 furnace can have at most 3 layers above the base (at %s, %s, %s).");
             add(p + "firebox_missing", "The firebox is missing at %s, %s, %s: it goes in the bottom ring, right under the controller.");
             add(p + "firebox_many", "The base can only have one firebox (another at %s, %s, %s).");
