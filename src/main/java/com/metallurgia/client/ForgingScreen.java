@@ -25,7 +25,7 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     private int lastColor = 0xFFFFFFFF;
 
     public ForgingScreen(ForgingMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 176, 110);
+        super(menu, inventory, title, 176, 122);
     }
 
     // ---- minigame values (all derived from synced numbers, so the server sees the same rules) ----
@@ -126,6 +126,7 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
             graphics.text(font, nuggets > 0 ? Component.translatable("gui.metallurgia.forging.nuggets", nuggets)
                     : Component.translatable("gui.metallurgia.forging.no_nuggets").withStyle(ChatFormatting.RED), bx, y + 82, 0xFFFFFFFF, false);
             graphics.text(font, Component.translatable("gui.metallurgia.forging.repair_help"), bx, y + 18, 0xFFC0B8B0, false);
+            drawSkill(graphics, bx, y + 104);
             if (!lastResult.isEmpty()) graphics.text(font, lastResult, bx + BAR_W - font.width(lastResult), y + 28, lastColor, false);
             return;
         }
@@ -150,11 +151,21 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
         graphics.text(font, tempText, bx, y + 82, 0xFFFFFFFF, false);
 
         graphics.text(font, Component.translatable("gui.metallurgia.forging.help"), bx, y + 18, 0xFFC0B8B0, false);
+        drawSkill(graphics, bx, y + 104);
         if (!lastResult.isEmpty()) graphics.text(font, lastResult, bx + BAR_W - font.width(lastResult), y + 28, lastColor, false);
         int streak = menu.get(ForgingMenu.DATA_STREAK);
         if (streak >= 2) {
             graphics.text(font, Component.translatable("gui.metallurgia.forging.streak", streak), bx, y + 28, 0xFFFFE040, false);
         }
+    }
+
+    /** The smith's level and a thin bar towards the next one. */
+    private void drawSkill(GuiGraphicsExtractor graphics, int x, int y) {
+        int skill = menu.get(ForgingMenu.DATA_SKILL_LEVEL), progress = menu.get(ForgingMenu.DATA_SKILL_PROGRESS);
+        if (skill <= 0) return;
+        graphics.text(font, Component.translatable("gui.metallurgia.forging.skill", skill), x, y, 0xFFFFD060, false);
+        graphics.fill(x, y + 10, x + BAR_W, y + 12, 0xFF222222);
+        graphics.fill(x, y + 10, x + BAR_W * progress / 1000, y + 12, 0xFFFFD060);
     }
 
     @Override

@@ -609,6 +609,22 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Smith skill: experience raises the level; a level 41 smith forges a stronger, longer-lasting sword than a level 1 one. */
+    @GameTest
+    public void smithSkill(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.level(player) == 1, "A new smith is level 1");
+        com.metallurgia.forging.SmithSkill.addXp(player, com.metallurgia.forging.SmithSkill.xpForNext(1));
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.level(player) == 2, "Enough experience: level 2");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.levelOf(1_000_000) == com.metallurgia.forging.SmithSkill.MAX_LEVEL, "The level stops at 50");
+        var registries = helper.getLevel().registryAccess();
+        List<ItemStack> grid = List.of(part(Metal.IRON, "longsword_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(Items.LEATHER));
+        ItemStack novice = AssemblyRecipe.find(grid, registries, 1);
+        ItemStack master = AssemblyRecipe.find(grid, registries, 41);
+        helper.assertTrue(attack(master) > attack(novice) && master.getMaxDamage() > novice.getMaxDamage(), "A skilled smith makes a better sword");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

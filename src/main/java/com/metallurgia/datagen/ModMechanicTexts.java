@@ -130,6 +130,25 @@ public final class ModMechanicTexts {
                 "2. Pureza de obra-prima...", "2. Masterwork purity...",
                 "3. Ganha um nome lendário!", "3. It gets a legendary name!");
 
+        // ---- smith skill ----
+        k("gui.metallurgia.forging.skill", "Ferreiro nível %s", "Smith level %s");
+        k("metallurgia.skill.level_up", "Você subiu para ferreiro nível %s!", "You reached smith level %s!");
+        k("metallurgia.skill.critical", "Golpe crítico! Pureza em dobro", "Critical strike! Double purity");
+        k("metallurgia.skill.perk.10", "Nível 10: às vezes o conserto não gasta pepita.", "Level 10: repairs sometimes use no nugget.");
+        k("metallurgia.skill.perk.20", "Nível 20: +1 de pureza nos golpes perfeitos.", "Level 20: +1 purity on perfect strikes.");
+        k("metallurgia.skill.perk.30", "Nível 30: golpes críticos (pureza em dobro).", "Level 30: critical strikes (double purity).");
+        k("metallurgia.skill.perk.40", "Nível 40: +10% de durabilidade no que você forja.", "Level 40: +10% durability on what you forge.");
+        k("metallurgia.skill.perk.50", "Nível 50: Grão-Mestre Ferreiro! +1 de pureza a mais.", "Level 50: Grandmaster Smith! Another +1 purity.");
+        g("skill.title", "Habilidade de Ferreiro", "Smithing Skill");
+        g("skill.1", "Você ganha experiência de ferreiro com golpes bons e perfeitos na bigorna e a cada peça montada (metal difícil e obra-prima dão mais). O nível aparece na tela da bigorna, de 1 a 50.",
+                "You gain smithing experience from good and perfect strikes on the anvil and for every item assembled (hard metals and masterworks give more). Your level shows on the anvil screen, 1 to 50.");
+        g("skill.2", "Cada nível: +0,5% em todos os status do que você forja e zona da bigorna maior.\nNível 10: conserto às vezes sem gastar pepita\nNível 20: +1 de pureza no perfeito\nNível 30: golpe crítico (pureza em dobro)\nNível 40: +10% de durabilidade\nNível 50: Grão-Mestre, +1 de pureza a mais",
+                "Every level: +0.5% to all stats of what you forge and a wider anvil zone.\nLevel 10: repairs sometimes free\nLevel 20: +1 purity on perfect\nLevel 30: critical strikes (double purity)\nLevel 40: +10% durability\nLevel 50: Grandmaster, another +1 purity");
+        steps("anim_skill",
+                "1. Martele bem: ganha experiência", "1. Hammer well: gain experience",
+                "2. Sobe de nível de ferreiro", "2. Level up as a smith",
+                "3. Suas peças saem melhores", "3. Your items come out better");
+
         // ---- h) chimney ----
         k("block.metallurgia.chimney", "Chaminé", "Chimney");
         g("chimney.title", "Chaminé", "Chimney");

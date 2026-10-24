@@ -69,7 +69,9 @@ public class ForgingAnvilBlock extends BaseEntityBlock {
                     player.sendOverlayMessage(Component.translatable(anvil.holdsForgedItem() ? "metallurgia.anvil.not_damaged" : "metallurgia.anvil.too_cold")
                             .withStyle(ChatFormatting.RED));
                 } else {
-                    SmithHammerItem.Bonus bonus = SmithHammerItem.bonus(stack, serverLevel.registryAccess());
+                    SmithHammerItem.Bonus hammerBonus = SmithHammerItem.bonus(stack, serverLevel.registryAccess());
+                    int skill = SmithSkill.level(player); // a better smith gets a wider zone
+                    SmithHammerItem.Bonus bonus = new SmithHammerItem.Bonus(hammerBonus.zone() + SmithSkill.zoneBonus(skill), hammerBonus.speed(), hammerBonus.extraPurity());
                     player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new ForgingMenu(id, inventory, anvil, bonus),
                             Component.translatable(anvil.holdsForgedItem() ? "container.metallurgia.repairing" : "container.metallurgia.forging")));
                 }

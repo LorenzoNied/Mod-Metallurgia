@@ -62,12 +62,18 @@ public final class ForgedStats {
      */
     public static void apply(ItemStack stack, ForgedKind kind, Metal metal, int purity, boolean quenched, int streak,
                              HolderLookup.Provider registries) {
-        apply(stack, kind, metal, purity, quenched, streak, null, registries);
+        apply(stack, kind, metal, purity, quenched, streak, null, 1, registries);
     }
 
     /** temper = the locked temper color of the parts (harder: more damage, less durability), or null. */
     public static void apply(ItemStack stack, ForgedKind kind, Metal metal, int purity, boolean quenched, int streak,
                              @org.jspecify.annotations.Nullable Temper temper, HolderLookup.Provider registries) {
+        apply(stack, kind, metal, purity, quenched, streak, temper, 1, registries);
+    }
+
+    /** skillLevel = the smith's level (SmithSkill): +0.5% stats per level, +10% durability from level 40. */
+    public static void apply(ItemStack stack, ForgedKind kind, Metal metal, int purity, boolean quenched, int streak,
+                             @org.jspecify.annotations.Nullable Temper temper, int skillLevel, HolderLookup.Provider registries) {
         MetalStats stats = stats(registries, metal);
         if (stats == null) return;
         Quality quality = Quality.of(purity);
@@ -80,6 +86,8 @@ public final class ForgedStats {
         if (streak > 0) stack.set(ModDataComponents.BEST_STREAK.get(), streak);
         double durability = quality.durability() * (quenched ? 1 + FurnaceConfig.QUENCH_DURABILITY_BONUS.get() : 1);
         if (temper != null) durability *= 1 + temper.durabilityBonus();
+        bonus += SmithSkill.statBonus(skillLevel);
+        if (skillLevel >= 40) durability *= 1.10;
 
         stack.set(ModDataComponents.CAST_METAL.get(), metal);
         stack.set(ModDataComponents.PURITY.get(), purity);

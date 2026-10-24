@@ -63,6 +63,12 @@ public class SmithingBenchMenu extends AbstractContainerMenu {
             public void onTake(Player player, ItemStack taken) {
                 // The recipe matched the grid exactly, so all parts are used up.
                 for (int i = 0; i < 9; i++) grid.setItem(i, ItemStack.EMPTY);
+                // Smithing experience for the finished item (harder metals and better quality give more).
+                if (taken.getItem() instanceof ForgedItem && taken.has(com.metallurgia.registry.ModDataComponents.CAST_METAL.get())) {
+                    int metalLevel = ForgedStats.metalLevel(level.registryAccess(), taken.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()));
+                    Quality quality = Quality.of(taken.getOrDefault(com.metallurgia.registry.ModDataComponents.PURITY.get(), 0));
+                    SmithSkill.addXp(player, SmithSkill.assemblyXp(metalLevel, quality));
+                }
                 super.onTake(player, taken);
             }
         });
@@ -73,7 +79,7 @@ public class SmithingBenchMenu extends AbstractContainerMenu {
     public void slotsChanged(Container changed) {
         List<ItemStack> stacks = new ArrayList<>();
         for (int i = 0; i < 9; i++) stacks.add(grid.getItem(i));
-        ItemStack output = AssemblyRecipe.find(stacks, level.registryAccess());
+        ItemStack output = AssemblyRecipe.find(stacks, level.registryAccess(), SmithSkill.level(player));
         if (output != null) MakersMark.apply(output, player);
         result.setItem(0, output == null ? ItemStack.EMPTY : output);
         broadcastChanges();

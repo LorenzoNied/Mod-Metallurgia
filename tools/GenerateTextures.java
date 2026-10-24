@@ -1748,6 +1748,22 @@ public class GenerateTextures {
             markFrames.add(boxes);
         }
         saveFrames(markFrames, 30, out, "anim_masterwork");
+        // 15. Smith skill: hammering with sparks, a rising stack of golden "level" bars, a better (shinier) blade.
+        BufferedImage xpGreen = solid(0x80FF40, 80), goldBar = solid(0xFFD040, 81);
+        var skillFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            anvil(boxes, anvilSide, anvilTop);
+            boxes.add(box(0.3, 0.75, 0.42, 0.72, 0.8, 0.58, i == 2 ? steel : molten));
+            if (i == 0) {
+                hammer(boxes, 0.42, 0.8, wood, iron);
+                sparks(boxes, 0.5, 0.82, 0.5, xpGreen, 30);
+            }
+            for (int b = 0; b <= i; b++) boxes.add(box(1.3, b * 0.25, 0.4, 1.6, b * 0.25 + 0.2, 0.6, goldBar));
+            if (i == 2) boxes.add(box(0.35, 0.8, 0.49, 0.7, 0.81, 0.51, shine));
+            skillFrames.add(boxes);
+        }
+        saveFrames(skillFrames, 30, out, "anim_skill");
         System.out.println("Generated guide animations");
     }
 }

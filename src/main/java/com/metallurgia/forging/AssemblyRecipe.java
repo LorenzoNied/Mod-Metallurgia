@@ -66,6 +66,11 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
      * (metal from the main parts, purity and best streak = their averages, quenched only if all were). Otherwise null.
      */
     public @Nullable ItemStack assemble(List<ItemStack> grid, HolderLookup.Provider registries) {
+        return assemble(grid, registries, 1);
+    }
+
+    /** skillLevel: the smith's level, which makes the item a little better (see SmithSkill). */
+    public @Nullable ItemStack assemble(List<ItemStack> grid, HolderLookup.Provider registries, int skillLevel) {
         Metal metal = null;
         int mainFound = 0;
         int puritySum = 0;
@@ -105,7 +110,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         }
         ItemStack result = new ItemStack(this.result, count);
         if (this.result instanceof ForgedItem forged) {
-            ForgedStats.apply(result, forged.kind(), metal, puritySum / mainCount, allQuenched, streakSum / mainCount, temper, registries);
+            ForgedStats.apply(result, forged.kind(), metal, puritySum / mainCount, allQuenched, streakSum / mainCount, temper, skillLevel, registries);
         } else if (this.result instanceof ForgedArrowItem) {
             ForgedArrowItem.setMetal(result, metal); // arrows only keep their metal
         }
@@ -114,10 +119,14 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
 
     /** Finds the recipe the grid matches, among all assembly recipes. */
     public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries) {
+        return find(grid, registries, 1);
+    }
+
+    public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries, int skillLevel) {
         var recipes = registries.lookupOrThrow(ModRegistries.ASSEMBLY);
         List<AssemblyRecipe> all = new ArrayList<>(recipes.listElements().map(h -> h.value()).toList());
         for (AssemblyRecipe recipe : all) {
-            ItemStack result = recipe.assemble(grid, registries);
+            ItemStack result = recipe.assemble(grid, registries, skillLevel);
             if (result != null) return result;
         }
         return null;
