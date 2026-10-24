@@ -640,6 +640,13 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Every creative tab can be built (a bad item in a tab crashes the game when the inventory opens). */
+    @GameTest
+    public void creativeTabsBuild(GameTestHelper helper) {
+        net.minecraft.world.item.CreativeModeTabs.tryRebuildTabContents(helper.getLevel().enabledFeatures(), true, helper.getLevel().registryAccess());
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {
