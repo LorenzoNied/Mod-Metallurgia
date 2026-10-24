@@ -139,7 +139,14 @@ public class ModModelProvider extends ModelProvider {
                 ModelTemplates.FLAT_ITEM.create(model, TextureMapping.layer0(new Material(model)), itemModels.modelOutput);
                 itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, metalTint));
             } else {
-                itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(id("item/forged3d/" + kind.id), ItemModelUtils.constantTint(0xFFFFFF), metalTint));
+                // Metals with their own design (voxel models from the concept sheets, tools/VoxelModels.java);
+                // the others use the shared model painted with the metal color.
+                List<SelectItemModel.SwitchCase<Metal>> designs = new ArrayList<>();
+                for (Metal metal : DESIGNED_METALS) {
+                    designs.add(ItemModelUtils.when(metal, ItemModelUtils.plainModel(id("item/forged3d/" + metal.id() + "/" + kind.id))));
+                }
+                itemModels.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()),
+                        ItemModelUtils.tintedModel(id("item/forged3d/" + kind.id), ItemModelUtils.constantTint(0xFFFFFF), metalTint), designs));
             }
         }
     }
@@ -229,6 +236,9 @@ public class ModModelProvider extends ModelProvider {
     private static final TextureSlot ORE_OVERLAY = TextureSlot.create("overlay");
     private static final ModelTemplate ORE_TEMPLATE = new ModelTemplate(Optional.of(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/ore_template")),
             Optional.empty(), ORE_BASE, ORE_OVERLAY);
+
+    /** Metals whose tools and weapons have their own design (art/sprites/&lt;metal&gt;). */
+    private static final List<Metal> DESIGNED_METALS = List.of(Metal.IRON, Metal.SILVER, Metal.BRASANIUM, Metal.ASTRALIUM);
 
     /** The copper of the basic hammer and tongs. */
     private static final int COPPER = 0xE77C56;

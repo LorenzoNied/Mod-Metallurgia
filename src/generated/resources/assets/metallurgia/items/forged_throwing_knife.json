@@ -1,16 +1,51 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "metallurgia:item/forged3d/throwing_knife",
-    "tints": [
+    "type": "minecraft:select",
+    "cases": [
       {
-        "type": "minecraft:constant",
-        "value": -1
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged3d/iron/throwing_knife"
+        },
+        "when": "iron"
       },
       {
-        "type": "minecraft:custom_model_data",
-        "default": 10526880
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged3d/silver/throwing_knife"
+        },
+        "when": "silver"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged3d/brasanium/throwing_knife"
+        },
+        "when": "brasanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged3d/astralium/throwing_knife"
+        },
+        "when": "astralium"
       }
-    ]
+    ],
+    "component": "metallurgia:cast_metal",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "metallurgia:item/forged3d/throwing_knife",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": -1
+        },
+        {
+          "type": "minecraft:custom_model_data",
+          "default": 10526880
+        }
+      ]
+    },
+    "property": "minecraft:component"
   }
 }

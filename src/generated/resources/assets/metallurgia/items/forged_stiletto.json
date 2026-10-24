@@ -1,16 +1,51 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "metallurgia:item/forged3d/stiletto",
-    "tints": [
+    "type": "minecraft:select",
+    "cases": [
       {
-        "type": "minecraft:constant",
-        "value": -1
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged3d/iron/stiletto"
+        },
+        "when": "iron"
       },
       {
-        "type": "minecraft:custom_model_data",
-        "default": 10526880
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged3d/silver/stiletto"
+        },
+        "when": "silver"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged3d/brasanium/stiletto"
+        },
+        "when": "brasanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged3d/astralium/stiletto"
+        },
+        "when": "astralium"
       }
-    ]
+    ],
+    "component": "metallurgia:cast_metal",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "metallurgia:item/forged3d/stiletto",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": -1
+        },
+        {
+          "type": "minecraft:custom_model_data",
+          "default": 10526880
+        }
+      ]
+    },
+    "property": "minecraft:component"
   }
 }
