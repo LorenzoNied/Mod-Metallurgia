@@ -1,0 +1,14 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "IIII",
+    "I  I",
+    "IIII"
+  ],
+  "result": {
+    "id": "metallurgia:drawplate"
+  }
+}

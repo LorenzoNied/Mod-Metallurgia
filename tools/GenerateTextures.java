@@ -377,6 +377,8 @@ public class GenerateTextures {
     static final java.util.Map<String, String[]> CAVITIES = new java.util.LinkedHashMap<>();
     static {
         CAVITIES.put("arrowhead", grid(3, ".....##.....", "....####....", "...######...", "..########..", ".....##.....", ".....##....."));
+        CAVITIES.put("wire", grid(2, "...######...", "..#......#..", "..#.####.#..", "..#.#..#.#..", "..#.#....#..", "..#.######..", "..#.........", "...#######.."));
+        CAVITIES.put("rings", grid(3, "..##..##....", ".#..##..#...", ".#..##..##..", "..##..##..#.", "....##..##..", "......##...."));
         CAVITIES.put("ingot", grid(4, "...######...", "..########..", "..########..", "..########..", "...######..."));
         CAVITIES.put("nugget", grid(4, ".....##.....", "....####....", "....####....", ".....##....."));
         CAVITIES.put("plate", grid(1, ".##########.", ".##########.", ".##########.", ".##########.", ".##########.",
@@ -928,6 +930,10 @@ public class GenerateTextures {
                 "...ommo..omso...", "...osso..osso...", "...oooo..oooo..."));
         ARMOR.put("boots", rows(7, "...ooo....ooo...", "...ohmo...ohmo..", "...ommo...ommo..", "..ommmo..ommmo..", "..ossso..ossso..", "..ooooo..ooooo.."));
         // Gear (flat icons tinted with the metal): heater shield, horse barding, horseshoe.
+        ARMOR.put("mail_coif", rows(2, ".....oooooo.....", "....ohmhmhmo....", "...ohmhmhmhmo...", "...omhmo.ohmo...", "...ohmo...omo...", "...omho...ohmo..", "...ohmhmhmhmo...", "....osmsmsmo....", ".....oooooo....."));
+        ARMOR.put("mail_shirt", rows(1, "..ooo......ooo..", ".ohmo......ohmo.", ".omhooooooooomo.", ".ohmhmhmhmhmhmo.", "..omhmhmhmhmho..", "..ohmhmhmhmhmo..", "..omhmhmhmhmho..", "..ohmhmhmhmhmo..", "..osmsmsmsmsmo..", "..oooooooooooo.."));
+        ARMOR.put("mail_leggings", rows(2, "...oooooooooo...", "...ohmhmhmhmo...", "...omhmhmhmho...", "...ohmo..omho...", "...omho..ohmo...", "...ohmo..omho...", "...osmo..osmo...", "...oooo..oooo..."));
+        ARMOR.put("mail_boots", rows(7, "...ooo....ooo...", "...ohmo...ohmo..", "...omho...omho..", "..ohmho..ohmho..", "..osmso..osmso..", "..ooooo..ooooo.."));
         ARMOR.put("shield", rows(1, "...oooooooooo...", "..ohhhhhhhhmmo..", "..ohmmmmmmmmso..", "..ohmmmhhmmmso..", "..ohmmhmmsmmso..",
                 "..ohmmmssmmmso..", "..ohmmmmmmmmso..", "..ommmmmmmmmso..", "...ommmmmmmso...", "...ommmmmmmso...", "....ommmmmso....",
                 ".....ommmso.....", "......osso......", ".......oo......."));
@@ -1151,6 +1157,31 @@ public class GenerateTextures {
         for (int[] p : tip) head.setRGB(p[0], p[1], opaque(p[0] + p[1] > 15 ? 0x9A9A9A : 0xE0E0E0));
         save(shaft, new File(forgedDir, "arrow_shaft.png"));
         save(head, new File(forgedDir, "arrow_head.png"));
+        // Drawplate: an iron plate with a row of holes on top, iron sides.
+        BufferedImage plateTop = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage plateSide = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        Random plateRandom = new Random(55);
+        for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+            int iron = hueShade(0x8A8A90, (plateRandom.nextFloat() - 0.5F) * 0.12F);
+            boolean hole = y >= 6 && y <= 9 && (x % 4 == 1 || x % 4 == 2) && Math.abs(y - 7.5) + (x % 4 == 1 ? 0.5 : 0) < 2.5;
+            int holeSize = 1 + x / 4;                                 // holes get smaller to the right
+            if (hole && (y - 6) < holeSize + 1) iron = 0x1A1A1E;
+            plateTop.setRGB(x, y, opaque(x == 0 || y == 0 || x == 15 || y == 15 ? hueShade(iron, -0.3F) : iron));
+            plateSide.setRGB(x, y, opaque(y < 3 ? hueShade(iron, 0.1F) : (x + y) % 5 == 0 ? hueShade(iron, -0.2F) : iron));
+        }
+        save(plateTop, new File(blockDir, "drawplate_top.png"));
+        save(plateSide, new File(blockDir, "drawplate.png"));
+        // Worn chainmail: grayscale rings (tinted with the metal in game), over the humanoid layout.
+        BufferedImage mail = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 32; y++) for (int x = 0; x < 64; x++) {
+            boolean ring = ((x + (y / 2 % 2) * 2) % 4 == 0) || (y % 2 == 0 && (x + (y / 2 % 2) * 2) % 4 == 2);
+            int gray = ring ? 0x60 : 0xC0 + ((x * 7 + y * 13) % 3) * 0x10;
+            mail.setRGB(x, y, opaque((gray << 16) | (gray << 8) | gray));
+        }
+        File humanoidDir = new File(itemDir.getParentFile(), "entity/equipment/humanoid");
+        File leggingsDir = new File(itemDir.getParentFile(), "entity/equipment/humanoid_leggings");
+        save(mail, new File(humanoidDir, "forged_mail.png"));
+        save(mail, new File(leggingsDir, "forged_mail.png"));
         System.out.println("Generated mechanics textures");
     }
 
@@ -1672,6 +1703,29 @@ public class GenerateTextures {
             arrowFrames.add(boxes);
         }
         saveFrames(arrowFrames, 28, out, "anim_arrows");
+        // 12. Chainmail: an ingot on the drawplate, wire coming out, rings.
+        BufferedImage dpTop = ImageIO.read(new File(blockDir, "drawplate_top.png"));
+        BufferedImage dpSide = ImageIO.read(new File(blockDir, "drawplate.png"));
+        BufferedImage wire = solid(0xC8C8D0, 51);
+        var mailFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            boxes.add(new Box(0, 0, 0, 1, 1, 1, dpTop, dpSide, dpSide));
+            if (i == 0) boxes.add(box(0.25, 1.0, 0.38, 0.75, 1.15, 0.62, steel));
+            if (i == 1) {
+                boxes.add(box(0.48, 1.0, 0.48, 0.53, 1.6, 0.53, wire));
+                boxes.add(box(1.0, 0.45, 0.47, 1.9, 0.5, 0.53, wire));
+            }
+            if (i == 2) for (int r = 0; r < 5; r++) {
+                double x = 1.15 + (r % 3) * 0.22, z = 0.3 + (r / 3) * 0.25;
+                boxes.add(box(x, 0, z, x + 0.15, 0.04, z + 0.03, wire));
+                boxes.add(box(x, 0, z + 0.12, x + 0.15, 0.04, z + 0.15, wire));
+                boxes.add(box(x, 0, z, x + 0.03, 0.04, z + 0.15, wire));
+                boxes.add(box(x + 0.12, 0, z, x + 0.15, 0.04, z + 0.15, wire));
+            }
+            mailFrames.add(boxes);
+        }
+        saveFrames(mailFrames, 28, out, "anim_chainmail");
         System.out.println("Generated guide animations");
     }
 }

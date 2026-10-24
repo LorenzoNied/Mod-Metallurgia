@@ -62,6 +62,11 @@ public final class ModAssembly {
         add(context, ForgedKind.SHIELD, "plate", 3, shape("handle", 1), rivets(2));
         add(context, ForgedKind.HORSE_ARMOR, "plate", 5, rivets(4), item(Items.LEATHER, 3));
         add(context, ForgedKind.HORSESHOES, "plate", 1, rivets(4));
+        // Chainmail: mail rings (drawplate) + leather lining.
+        add(context, ForgedKind.MAIL_COIF, "rings", 10, item(Items.LEATHER, 1));
+        add(context, ForgedKind.MAIL_SHIRT, "rings", 16, item(Items.LEATHER, 2));
+        add(context, ForgedKind.MAIL_LEGGINGS, "rings", 14, item(Items.LEATHER, 2));
+        add(context, ForgedKind.MAIL_BOOTS, "rings", 8, item(Items.LEATHER, 1));
         // Forged arrows: an arrowhead of any metal + a stick + a feather = 4 arrows.
         context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged_arrow")),
                 new AssemblyRecipe(ModRegistries.shapeKey("arrowhead"), 1, List.of(item(Items.STICK, 1), item(Items.FEATHER, 1)), ModItems.FORGED_ARROW.get(), 4));

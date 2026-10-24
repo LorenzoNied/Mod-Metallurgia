@@ -32,10 +32,10 @@ public class ModItemTagsProvider extends FabricTagsProvider<Item> {
                 case AXE, WAR_AXE -> ItemTags.AXES;
                 case SHOVEL -> ItemTags.SHOVELS;
                 case HOE -> ItemTags.HOES;
-                case HELMET -> ItemTags.HEAD_ARMOR;
-                case CHESTPLATE -> ItemTags.CHEST_ARMOR;
-                case LEGGINGS -> ItemTags.LEG_ARMOR;
-                case BOOTS -> ItemTags.FOOT_ARMOR;
+                case HELMET, MAIL_COIF -> ItemTags.HEAD_ARMOR;
+                case CHESTPLATE, MAIL_SHIRT -> ItemTags.CHEST_ARMOR;
+                case LEGGINGS, MAIL_LEGGINGS -> ItemTags.LEG_ARMOR;
+                case BOOTS, MAIL_BOOTS -> ItemTags.FOOT_ARMOR;
                 case TONGS, SHIELD, HORSE_ARMOR, HORSESHOES -> null;
                 default -> ItemTags.SWORDS; // every other weapon takes sword enchantments (sharpness, looting...)
             };

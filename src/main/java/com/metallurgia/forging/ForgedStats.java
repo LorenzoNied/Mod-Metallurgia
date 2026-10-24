@@ -44,6 +44,10 @@ public final class ForgedStats {
     public static final ResourceKey<EquipmentAsset> FORGED_ARMOR_ASSET =
             ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged"));
 
+    /** Chainmail look (rings), also tinted with the metal color. */
+    public static final ResourceKey<EquipmentAsset> FORGED_MAIL_ASSET =
+            ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged_mail"));
+
     public static MetalStats stats(HolderLookup.Provider registries, Metal metal) {
         return registries.lookupOrThrow(ModRegistries.METAL_STATS).get(ModRegistries.statsKey(metal)).map(h -> h.value()).orElse(null);
     }
@@ -122,7 +126,8 @@ public final class ForgedStats {
                 stack.set(DataComponents.MAX_DAMAGE, (int) Math.max(1, Math.round(kind.baseDurability * stats.armorDurability() * durability)));
                 EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(kind.slot);
                 String slot = kind.id;
-                double armor = Math.round(stats.armor().get(kind.armorIndex) * bonus * 2) / 2.0 + master; // keep half points
+                double mail = kind.isMail() ? 0.65 : 1.0; // chainmail protects less
+                double armor = Math.round(stats.armor().get(kind.armorIndex) * bonus * mail * 2) / 2.0 + master; // keep half points
                 attributes.add(Attributes.ARMOR, new AttributeModifier(id("armor." + slot), armor, AttributeModifier.Operation.ADD_VALUE), group);
                 if (stats.toughness() > 0) {
                     attributes.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id("toughness." + slot), stats.toughness() * bonus, AttributeModifier.Operation.ADD_VALUE), group);
@@ -130,11 +135,14 @@ public final class ForgedStats {
                 if (stats.knockbackResistance() > 0) {
                     attributes.add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id("knockback." + slot), stats.knockbackResistance(), AttributeModifier.Operation.ADD_VALUE), group);
                 }
+                if (kind.isMail()) { // ...but is light: +2% speed per piece
+                    attributes.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id("mail_speed." + slot), 0.02, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), group);
+                }
                 if (stats.movementSpeed() != 0) {
                     attributes.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id("speed." + slot), stats.movementSpeed(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), group);
                 }
-                stack.set(DataComponents.EQUIPPABLE, Equippable.builder(kind.slot).setAsset(FORGED_ARMOR_ASSET)
-                        .setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).build());
+                stack.set(DataComponents.EQUIPPABLE, Equippable.builder(kind.slot).setAsset(kind.isMail() ? FORGED_MAIL_ASSET : FORGED_ARMOR_ASSET)
+                        .setEquipSound(kind.isMail() ? SoundEvents.ARMOR_EQUIP_CHAIN : SoundEvents.ARMOR_EQUIP_IRON).build());
                 stack.set(DataComponents.DYED_COLOR, new DyedItemColor(metal.color()));
             }
             case GEAR -> gear(stack, kind, metal, stats, bonus, master, durability, registries, attributes);

@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:leather"
+    }
+  ],
+  "main_count": 8,
+  "main_shape": "metallurgia:rings",
+  "result": "metallurgia:forged_mail_boots"
+}

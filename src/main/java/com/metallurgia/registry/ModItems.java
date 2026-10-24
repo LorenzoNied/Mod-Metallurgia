@@ -154,6 +154,8 @@ public final class ModItems {
 
     public static final DeferredItem<com.metallurgia.forging.ForgedArrowItem> FORGED_ARROW = ITEMS.registerItem("forged_arrow", com.metallurgia.forging.ForgedArrowItem::new, p -> p);
 
+    public static final DeferredItem<BlockItem> DRAWPLATE = ITEMS.registerSimpleBlockItem(ModBlocks.DRAWPLATE);
+
     // ---- guide ----
 
     public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book", GuideBookItem::new, p -> p.stacksTo(1));

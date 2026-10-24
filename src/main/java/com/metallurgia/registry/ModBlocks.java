@@ -154,5 +154,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> SLAG_BRICKS = BLOCKS.registerSimpleBlock("slag_bricks", () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F));
 
+    // Drawplate: ingot -> wire -> mail rings (chainmail).
+    public static final DeferredBlock<com.metallurgia.forging.DrawplateBlock> DRAWPLATE = BLOCKS.registerBlock("drawplate", com.metallurgia.forging.DrawplateBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+
     private ModBlocks() {}
 }

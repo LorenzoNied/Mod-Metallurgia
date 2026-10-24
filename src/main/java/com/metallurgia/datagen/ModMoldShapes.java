@@ -41,13 +41,19 @@ public final class ModMoldShapes {
             new Entry("flanged_mace_head", 3, 270, "Flanged Mace Head", "Cabeça de Maça Flangeada"),
             new Entry("warhammer_head", 4, 450, "Warhammer Head", "Cabeça de Martelo de Guerra"),
             new Entry("war_axe_head", 4, 360, "War Axe Head", "Cabeça de Machado de Guerra"),
-            new Entry("arrowhead", 1, 20, "Arrowhead", "Ponta de Flecha")
+            new Entry("arrowhead", 1, 20, "Arrowhead", "Ponta de Flecha"),
+            // Drawn at the drawplate (not molds): 1 ingot = 4 wires, 1 wire = 2 rings.
+            new Entry("wire", 1, 22, "Wire", "Arame"),
+            new Entry("rings", 1, 11, "Mail Rings", "Anéis de Malha")
     );
+
+    /** Shapes made at the drawplate instead of in a mold. */
+    public static final java.util.Set<String> DRAWN = java.util.Set.of("wire", "rings");
 
     public static void bootstrap(BootstrapContext<MoldShape> context) {
         for (int i = 0; i < SHAPES.size(); i++) {
             Entry shape = SHAPES.get(i);
-            context.register(ModRegistries.shapeKey(shape.id()), new MoldShape(shape.clayCost(), shape.amount(), (i + 1) * 10));
+            context.register(ModRegistries.shapeKey(shape.id()), new MoldShape(shape.clayCost(), shape.amount(), (i + 1) * 10, DRAWN.contains(shape.id())));
         }
     }
 

@@ -47,7 +47,18 @@ public enum ForgedKind {
     // ---- gear: shield (blocks like the vanilla one), horse armor, horseshoes (used on a horse) ----
     SHIELD(Category.GEAR, "shield"),
     HORSE_ARMOR(Category.GEAR, "horse_armor"),
-    HORSESHOES(Category.GEAR, "horseshoes");
+    HORSESHOES(Category.GEAR, "horseshoes"),
+
+    // ---- chainmail: rings from the drawplate; lighter armor (65% protection) that makes you faster ----
+    MAIL_COIF(EquipmentSlot.HEAD, "mail_coif", 0, 11),
+    MAIL_SHIRT(EquipmentSlot.CHEST, "mail_shirt", 1, 16),
+    MAIL_LEGGINGS(EquipmentSlot.LEGS, "mail_leggings", 2, 15),
+    MAIL_BOOTS(EquipmentSlot.FEET, "mail_boots", 3, 13);
+
+    /** Chainmail pieces: less armor, more speed, their own look. */
+    public boolean isMail() {
+        return this == MAIL_COIF || this == MAIL_SHIRT || this == MAIL_LEGGINGS || this == MAIL_BOOTS;
+    }
 
     public enum Category { TOOL, WEAPON, ARMOR, GEAR }
 

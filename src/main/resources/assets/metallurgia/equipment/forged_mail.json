@@ -1,0 +1,28 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "dyeable": {
+          "color_when_undyed": -6250336
+        },
+        "texture": "metallurgia:forged_mail"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "dyeable": {
+          "color_when_undyed": -6250336
+        },
+        "texture": "metallurgia:forged_mail"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -6250336
+        },
+        "texture": "metallurgia:forged_mail"
+      }
+    ]
+  }
+}

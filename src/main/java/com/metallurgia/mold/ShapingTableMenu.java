@@ -70,6 +70,7 @@ public class ShapingTableMenu extends AbstractContainerMenu {
         this.access = access;
         Level level = inventory.player.level();
         this.shapes = level.registryAccess().lookupOrThrow(ModRegistries.MOLD_SHAPE).listElements()
+                .filter(h -> !h.value().drawn()) // wire and rings come from the drawplate
                 .sorted(Comparator.comparingInt((Holder.Reference<MoldShape> h) -> h.value().order())
                         .thenComparing(h -> h.key().identifier()))
                 .toList();

@@ -126,6 +126,7 @@ public class ModRecipeProvider extends RecipeProvider {
         metalworking(ModItems.SKIMMER.get(), 1).row("II  ").row("II  ").row("  S ").row("   S")
                 .key('I', Items.IRON_INGOT).key('S', Items.STICK).save("skimmer");
         metalworking(ModItems.SLAG_BRICKS.get(), 1).row("SS").row("SS").key('S', ModItems.SLAG.get()).save("slag_bricks");
+        metalworking(ModItems.DRAWPLATE.get(), 1).row("IIII").row("I  I").row("IIII").key('I', Items.IRON_INGOT).save("drawplate");
         metalworking(ModItems.CRUSHER.get(), 1).row("SFFS").row("SIIS").row("SSSS")
                 .key('S', Items.COBBLESTONE).key('F', Items.FLINT).key('I', Items.IRON_INGOT).save("crusher");
         metalworking(ModItems.FURNACE_CONTROLLER.get(), 1).row("BBBB").row("BGGB").row("BBBB")

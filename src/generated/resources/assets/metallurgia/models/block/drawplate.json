@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_top",
+  "textures": {
+    "side": "metallurgia:block/drawplate_side",
+    "top": "metallurgia:block/drawplate_top"
+  }
+}

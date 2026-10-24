@@ -547,6 +547,30 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Chainmail: ingot -> 4 wires -> 2 rings each; 16 rings + 2 leather = mail shirt, lighter than the plate chestplate. */
+    @GameTest
+    public void chainmail(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        ItemStack wires = com.metallurgia.forging.DrawplateBlock.draw(new ItemStack(Items.IRON_INGOT));
+        helper.assertTrue(wires.getCount() == 4 && ModRegistries.shapeKey("wire").equals(wires.get(ModDataComponents.MOLD_SHAPE.get())), "1 ingot = 4 wires");
+        ItemStack rings = com.metallurgia.forging.DrawplateBlock.draw(wires.copyWithCount(1));
+        helper.assertTrue(rings.getCount() == 2 && rings.get(ModDataComponents.CAST_METAL.get()) == Metal.IRON, "1 wire = 2 iron rings");
+        ItemStack shirt = AssemblyRecipe.find(List.of(rings.copyWithCount(16), new ItemStack(Items.LEATHER, 2)), registries);
+        helper.assertTrue(shirt != null && shirt.is(ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).get()), "16 rings + 2 leather = mail shirt");
+        ItemStack plate = ModItems.FORGED.get(ForgedKind.CHESTPLATE).toStack();
+        ForgedStats.apply(plate, ForgedKind.CHESTPLATE, Metal.IRON, 30, false, registries);
+        helper.assertTrue(armor(shirt) < armor(plate) && armor(shirt) > 0, "Mail protects less than plate: " + armor(shirt) + " vs " + armor(plate));
+        helper.succeed();
+    }
+
+    private static double armor(ItemStack stack) {
+        var modifiers = stack.getOrDefault(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS, net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY);
+        for (var entry : modifiers.modifiers()) {
+            if (entry.attribute().equals(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR)) return entry.modifier().amount();
+        }
+        return 0;
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {
