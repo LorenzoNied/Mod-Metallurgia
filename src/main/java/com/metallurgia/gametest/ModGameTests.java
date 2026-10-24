@@ -452,10 +452,13 @@ public final class ModGameTests {
         helper.setBlock(blowerPos, ModBlocks.BLOWER.get().defaultBlockState());
         helper.setBlock(redstone, Blocks.REDSTONE_BLOCK.defaultBlockState());
         helper.setBlock(slabPos, ModBlocks.HEATING_SLAB.get().defaultBlockState());
+        BlockPos groundSlab = new BlockPos(1, 0, -1); // on the ground, in front of the firebox
+        helper.setBlock(groundSlab, ModBlocks.HEATING_SLAB.get().defaultBlockState());
         var furnace = helper.getBlockEntity(controllerPos, FurnaceControllerBlockEntity.class);
         var result = furnace.revalidate(helper.getLevel(), helper.getBlockState(controllerPos));
         helper.assertTrue(result.valid() && result.bellows().contains(helper.absolutePos(blowerPos)), "The blower should be found on the base");
         helper.assertTrue(result.heatingSlabs().contains(helper.absolutePos(slabPos)), "The heating slab should be found on the wall");
+        helper.assertTrue(result.heatingSlabs().contains(helper.absolutePos(groundSlab)), "A heating slab on the ground against the base should be found");
 
         var slab = helper.getBlockEntity(slabPos, HeatingSlabBlockEntity.class);
         slab.setPiece(part(Metal.TIN, "plate", 42, false, 1));

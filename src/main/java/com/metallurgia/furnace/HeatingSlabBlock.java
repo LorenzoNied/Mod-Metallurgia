@@ -20,7 +20,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Heating slab: a refractory slab placed on top of the highest ring of furnace walls.
+ * Heating slab: a refractory slab placed on top of the highest ring of furnace walls, or on the
+ * ground against the outside of the furnace base (next to the firebox).
  * - Right-click with a cast piece (hot or cold): lays it on the slab.
  * - The furnace heats it: once the furnace is above the piece's working temperature, it becomes hot again.
  * - Right-click with an empty hand: takes the piece back (a hot one needs tongs in the inventory).

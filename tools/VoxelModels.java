@@ -36,14 +36,16 @@ public class VoxelModels {
                 String item = sprite.getName().replace(".png", "");
                 Files.copy(sprite.toPath(), new File(textures, sprite.getName()).toPath(), StandardCopyOption.REPLACE_EXISTING);
                 String texture = "metallurgia:item/forged3d/" + metal.getName() + "/" + item;
-                Files.writeString(new File(models, item + ".json").toPath(), json(ImageIO.read(sprite), texture));
+                Files.writeString(new File(models, item + ".json").toPath(), json(ImageIO.read(sprite), texture, size(item)));
                 count++;
             }
         }
         System.out.println("Generated " + count + " voxel item models");
     }
 
-    static String json(BufferedImage img, String texture) {
+    static String json(BufferedImage sprite, String texture, float size) {
+        // The shape (boxes) is built on a 32x32 grid; a bigger sprite (64x64) only adds detail to the texture.
+        BufferedImage img = shrinkTo32(sprite);
         int w = img.getWidth(), h = img.getHeight();
         float px = 16F / w; // model units per pixel
         int[][] depth = depth(img);
@@ -80,21 +82,104 @@ public class VoxelModels {
                 {
                   "textures": {"t": "%s", "particle": "%s"},
                   "gui_light": "front",
-                  "display": {
-                    "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 4, 0.5], "scale": [0.85, 0.85, 0.85]},
-                    "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 4, 0.5], "scale": [0.85, 0.85, 0.85]},
-                    "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
-                    "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
-                    "gui": {"rotation": [15, -25, 0], "scale": [1, 1, 1]},
-                    "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
-                    "fixed": {"rotation": [0, 180, 0]},
-                    "head": {"rotation": [0, 180, 0], "translation": [0, 13, 7]}
-                  },
+                  "display": %s,
                   "elements": [
                 %s
                   ]
                 }
-                """.formatted(texture, texture, elements);
+                """.formatted(texture, texture, display(size), elements);
+    }
+
+    /** How big each item is in the hand, compared to a vanilla sword. */
+    static float size(String item) {
+        return switch (item) {
+            case "dagger", "stiletto", "throwing_knife", "tongs_holding" -> 1.0F;
+            case "longsword", "katana", "rapier", "flanged_mace" -> 1.3F;
+            case "greatsword", "war_axe", "warhammer" -> 1.6F;
+            case "pike", "halberd", "glaive" -> 1.8F;
+            default -> 1.1F; // tools
+        };
+    }
+
+    /**
+     * Display transforms like a vanilla handheld item, made "size" times bigger. Scaling happens around
+     * the middle of the model, so the grip (bottom-left corner) would leave the hand: each hand transform
+     * gets an extra translation t = R((1 - size) * grip) that puts the grip back where it was.
+     */
+    static String display(float size) {
+        double[] grip = {-7, -7, 0}; // the handle end, after the 45 degree turn (model units from the center)
+        String third = hand(0, -90, 55, new double[]{0, 4, 0.5}, 0.85 * size, grip, size);
+        String first = hand(0, -90, 25, new double[]{1.13, 3.2, 1.13}, 0.68 * size, grip, size);
+        return "{\n"
+                + "    \"thirdperson_righthand\": " + third + ",\n"
+                + "    \"thirdperson_lefthand\": " + mirror(third) + ",\n"
+                + "    \"firstperson_righthand\": " + first + ",\n"
+                + "    \"firstperson_lefthand\": " + mirror(first) + ",\n"
+                + "    \"gui\": {\"rotation\": [15, -25, 0], \"scale\": [1, 1, 1]},\n"
+                + "    \"ground\": {\"translation\": [0, 2, 0], \"scale\": [" + n(0.5F * size) + ", " + n(0.5F * size) + ", " + n(0.5F * size) + "]},\n"
+                + "    \"fixed\": {\"rotation\": [0, 180, 0]},\n"
+                + "    \"head\": {\"rotation\": [0, 180, 0], \"translation\": [0, 13, 7]}\n"
+                + "  }";
+    }
+
+    static String hand(double rx, double ry, double rz, double[] base, double scale, double[] grip, float size) {
+        // R = Rx * Ry * Rz (Minecraft applies Z first, then Y, then X), times the grip scaled by (1 - size) and by the base scale.
+        double k = (1 - size) * scale / size;
+        double[] v = {grip[0] * k, grip[1] * k, grip[2] * k};
+        v = rotZ(v, Math.toRadians(rz));
+        v = rotY(v, Math.toRadians(ry));
+        v = rotX(v, Math.toRadians(rx));
+        double tx = clamp(base[0] + v[0]), ty = clamp(base[1] + v[1]), tz = clamp(base[2] + v[2]);
+        return "{\"rotation\": [" + (int) rx + ", " + (int) ry + ", " + (int) rz + "], \"translation\": [" + n((float) tx) + ", " + n((float) ty) + ", "
+                + n((float) tz) + "], \"scale\": [" + n((float) scale) + ", " + n((float) scale) + ", " + n((float) scale) + "]}";
+    }
+
+    /** The left hand: same as the right one, mirrored (like vanilla handheld items). */
+    static String mirror(String right) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\[(-?[\\d.]+), (-?[\\d.]+), (-?[\\d.]+)\\]").matcher(right);
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (m.find()) {
+            double a = Double.parseDouble(m.group(1)), b = Double.parseDouble(m.group(2)), c = Double.parseDouble(m.group(3));
+            String rep = switch (i++) {
+                case 0 -> "[" + n((float) a) + ", " + n((float) -b) + ", " + n((float) -c) + "]"; // rotation: y and z flip
+                default -> "[" + n((float) a) + ", " + n((float) b) + ", " + n((float) c) + "]";
+            };
+            m.appendReplacement(sb, rep);
+        }
+        m.appendTail(sb);
+        return sb.toString();
+    }
+
+    static double clamp(double t) {
+        return Math.max(-80, Math.min(80, t));
+    }
+
+    static double[] rotX(double[] v, double a) {
+        return new double[]{v[0], v[1] * Math.cos(a) - v[2] * Math.sin(a), v[1] * Math.sin(a) + v[2] * Math.cos(a)};
+    }
+
+    static double[] rotY(double[] v, double a) {
+        return new double[]{v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)};
+    }
+
+    static double[] rotZ(double[] v, double a) {
+        return new double[]{v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a), v[2]};
+    }
+
+    /** The 32x32 shape of a sprite: a pixel is filled if most of its block in the big sprite is. */
+    static BufferedImage shrinkTo32(BufferedImage src) {
+        if (src.getWidth() == 32) return src;
+        int f = src.getWidth() / 32;
+        BufferedImage img = new BufferedImage(32, 32, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 32; y++) {
+            for (int x = 0; x < 32; x++) {
+                int filled = 0;
+                for (int dy = 0; dy < f; dy++) for (int dx = 0; dx < f; dx++) if ((src.getRGB(x * f + dx, y * f + dy) >>> 24) != 0) filled++;
+                if (filled * 2 >= f * f) img.setRGB(x, y, 0xFFFFFFFF);
+            }
+        }
+        return img;
     }
 
     /** 0 = empty; otherwise the distance (in pixels, 8 directions) to the nearest empty pixel, capped at 4. */
@@ -127,6 +212,7 @@ public class VoxelModels {
     }
 
     static String n(float v) {
-        return v == Math.floor(v) ? String.valueOf((long) v) : String.format(Locale.ROOT, "%.3f", v).replaceAll("0+$", "");
+        String s = String.format(Locale.ROOT, "%.3f", v).replaceAll("0+$", "").replaceAll("\\.$", "");
+        return s.equals("-0") ? "0" : s;
     }
 }

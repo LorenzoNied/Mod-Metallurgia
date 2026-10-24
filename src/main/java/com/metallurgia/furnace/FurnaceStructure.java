@@ -29,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  *
  * A wall block is any block with "metallurgia:furnace_wall" data; the furnace level and
  * temperature limit come from the weakest wall. Faucets (on body walls) and bellows (on base
- * walls) attached to the outside are found too, and heating slabs on top of the highest ring.
+ * walls) attached to the outside are found too, and heating slabs on top of the highest ring or on the ground against the base.
  */
 public final class FurnaceStructure {
     /** What a check found. Either {@link #valid()} or it has an error message and position. */
@@ -196,6 +196,13 @@ public final class FurnaceStructure {
         for (BlockPos wall : bodyWalls) {
             BlockPos p = wall.above();
             if (wall.getY() == topY && level.isLoaded(p) && level.getBlockState(p).is(ModBlocks.HEATING_SLAB.get())) heatingSlabs.add(p);
+        }
+        // ...or on the ground, against the outside of the base (next to the firebox, like the bellows).
+        for (BlockPos wall : baseEdge) {
+            for (Direction dir : outward(wall, baseCenter)) {
+                BlockPos p = wall.relative(dir);
+                if (level.isLoaded(p) && level.getBlockState(p).is(ModBlocks.HEATING_SLAB.get()) && !heatingSlabs.contains(p)) heatingSlabs.add(p);
+            }
         }
 
         return new Result(null, null, false, size, List.copyOf(interior), List.copyOf(walls), firebox,
