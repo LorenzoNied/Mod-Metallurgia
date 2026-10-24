@@ -176,6 +176,7 @@ public class GenerateTextures {
         generateMechanics(blockDir, itemDir);
         generateGuideArt(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
+        applyAllArt(blockDir.getParentFile());
         System.out.println("Generated molten metal textures");
     }
 
@@ -1262,6 +1263,25 @@ public class GenerateTextures {
             }
         }
         return out;
+    }
+
+    /**
+     * Last step: every picture under art/textures (blocks, items, armor, book...) is copied over the
+     * generated one with the same path, so hand-made or AI-made art is never lost when this runs again.
+     */
+    static void applyAllArt(File texturesDir) throws IOException {
+        java.nio.file.Path art = java.nio.file.Path.of("art/textures");
+        if (!java.nio.file.Files.isDirectory(art)) return;
+        int[] count = {0};
+        try (var files = java.nio.file.Files.walk(art)) {
+            for (java.nio.file.Path file : files.filter(p -> p.toString().endsWith(".png")).toList()) {
+                java.nio.file.Path target = texturesDir.toPath().resolve(art.relativize(file).toString());
+                java.nio.file.Files.createDirectories(target.getParent());
+                java.nio.file.Files.copy(file, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                count[0]++;
+            }
+        }
+        System.out.println("Applied " + count[0] + " pictures from art/textures");
     }
 
     static void applyArtOverrides(File blockDir) throws IOException {
