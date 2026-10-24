@@ -44,7 +44,12 @@ public final class ModMoldShapes {
             new Entry("arrowhead", 1, 20, "Arrowhead", "Ponta de Flecha"),
             // Drawn at the drawplate (not molds): 1 ingot = 4 wires, 1 wire = 2 rings.
             new Entry("wire", 1, 22, "Wire", "Arame"),
-            new Entry("rings", 1, 11, "Mail Rings", "Anéis de Malha")
+            new Entry("rings", 1, 11, "Mail Rings", "Anéis de Malha"),
+            // Decorative metalwork (assembled into bars, chains, lanterns and gates of the same metal).
+            new Entry("bars", 2, 90, "Bars", "Grade"),
+            new Entry("chain_link", 1, 30, "Chain Link", "Elo de Corrente"),
+            new Entry("lantern_frame", 2, 90, "Lantern Frame", "Armação de Lanterna"),
+            new Entry("gate", 3, 180, "Gate", "Portão")
     );
 
     /** Shapes made at the drawplate instead of in a mold. */

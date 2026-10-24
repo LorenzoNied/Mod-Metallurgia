@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/chromium_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/chromium_lantern_hanging"
+    }
+  }
+}

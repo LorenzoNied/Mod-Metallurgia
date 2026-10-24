@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/orichalcum_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/orichalcum_lantern_hanging"
+    }
+  }
+}

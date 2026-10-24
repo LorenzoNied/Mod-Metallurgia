@@ -149,6 +149,23 @@ public final class ModMechanicTexts {
                 "2. Sobe de nível de ferreiro", "2. Level up as a smith",
                 "3. Suas peças saem melhores", "3. Your items come out better");
 
+        // ---- decorative metalwork ----
+        for (var kind : com.metallurgia.registry.ModDecor.Kind.values()) {
+            for (var metal : com.metallurgia.registry.ModDecor.BLOCKS.get(kind).keySet()) {
+                k("block.metallurgia." + kind.blockId(metal), String.format(kind.portuguese, metal.portugueseName()), String.format(kind.english, metal.englishName()));
+            }
+        }
+        g("decor.title", "Forja Decorativa", "Decorative Metalwork");
+        g("decor.1", "Moldes novos: Grade, Elo de Corrente, Armação de Lanterna e Portão. Funda no metal que quiser.",
+                "New molds: Bars, Chain Link, Lantern Frame and Gate. Cast them in any metal you like.");
+        g("decor.2", "Na Bancada de Ferreiro: 1 grade = 8 Grades · 1 elo = 2 Correntes · 1 armação + 1 tocha = 1 Lanterna · 1 portão + 2 gravetos = 1 Portão. Cada bloco fica com a cor do metal.",
+                "On the Smithing Bench: 1 bars piece = 8 Bars · 1 link = 2 Chains · 1 frame + 1 torch = 1 Lantern · 1 gate piece + 2 sticks = 1 Gate. Each block has its metal's color.");
+        steps("anim_decor",
+                "Grades", "Bars",
+                "Correntes", "Chains",
+                "Lanternas", "Lanterns",
+                "Portões", "Gates");
+
         // ---- h) chimney ----
         k("block.metallurgia.chimney", "Chaminé", "Chimney");
         g("chimney.title", "Chaminé", "Chimney");

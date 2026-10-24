@@ -132,6 +132,8 @@ public final class GuideBook {
             chapter("damascus", () -> ModItems.INGOTS.get(Metal.DAMASCUS_STEEL).toStack(), text("damascus.1"), animation("anim_damascus", 4, 54, 56), text("damascus.2")),
             chapter("runes", () -> new ItemStack(Items.AMETHYST_SHARD), text("runes.1"), animation("anim_runes", 3, 49, 55), text("runes.2")),
             chapter("orders", () -> new ItemStack(Items.EMERALD), text("orders.1"), new Diagram("order"), text("orders.2")),
+            chapter("decor", () -> com.metallurgia.registry.ModDecor.ITEMS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(Metal.COBALT).toStack(),
+                    text("decor.1"), animation("anim_decor", 4, 61, 63), text("decor.2")),
             chapter("recycling", () -> new ItemStack(Items.IRON_PICKAXE), text("recycling.1")),
             chapter("all_recipes", () -> ModItems.METALWORKING_TABLE.toStack(),
                     text("all_recipes.1"),

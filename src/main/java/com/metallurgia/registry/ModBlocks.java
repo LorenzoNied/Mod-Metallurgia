@@ -158,5 +158,9 @@ public final class ModBlocks {
     public static final DeferredBlock<com.metallurgia.forging.DrawplateBlock> DRAWPLATE = BLOCKS.registerBlock("drawplate", com.metallurgia.forging.DrawplateBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
+    static {
+        ModDecor.registerBlocks(); // bars, chains, lanterns and gates in every metal
+    }
+
     private ModBlocks() {}
 }

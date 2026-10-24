@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:torch"
+    }
+  ],
+  "main_shape": "metallurgia:lantern_frame",
+  "metal": "brass",
+  "result": "metallurgia:brass_lantern"
+}

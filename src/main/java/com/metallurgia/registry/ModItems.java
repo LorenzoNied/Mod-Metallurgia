@@ -156,6 +156,10 @@ public final class ModItems {
 
     public static final DeferredItem<BlockItem> DRAWPLATE = ITEMS.registerSimpleBlockItem(ModBlocks.DRAWPLATE);
 
+    static {
+        ModDecor.registerItems();
+    }
+
     // ---- guide ----
 
     public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book", GuideBookItem::new, p -> p.stacksTo(1));

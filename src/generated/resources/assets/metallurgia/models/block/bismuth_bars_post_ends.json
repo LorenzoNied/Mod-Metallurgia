@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_post_ends",
+  "textures": {
+    "bars": "metallurgia:block/bismuth_bars",
+    "edge": "metallurgia:block/bismuth_bars"
+  }
+}

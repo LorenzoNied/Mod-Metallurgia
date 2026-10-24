@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_cap_alt",
+  "textures": {
+    "bars": "metallurgia:block/tin_bars",
+    "edge": "metallurgia:block/tin_bars"
+  }
+}

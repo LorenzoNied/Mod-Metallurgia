@@ -31,8 +31,14 @@ import org.jspecify.annotations.Nullable;
  * @param extras    the other ingredients
  * @param result    the forged item made
  * @param count     how many (throwing knives: 4)
+ * @param metal     when set, the main parts must be this metal (decorative blocks, one per metal)
  */
-public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, List<Extra> extras, Item result, int count) {
+public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, List<Extra> extras, Item result, int count, Optional<Metal> metal) {
+    /** A recipe for any metal. */
+    public AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, List<Extra> extras, Item result, int count) {
+        this(mainShape, mainCount, extras, result, count, Optional.empty());
+    }
+
     /** Either a cast piece of a shape (any metal) or an ingredient, with a count. */
     public record Extra(Optional<ResourceKey<MoldShape>> shape, Optional<Ingredient> ingredient, int count) {
         public static final Codec<Extra> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -54,7 +60,8 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
             Codec.intRange(1, 64).optionalFieldOf("main_count", 1).forGetter(AssemblyRecipe::mainCount),
             Extra.CODEC.listOf().optionalFieldOf("extras", List.of()).forGetter(AssemblyRecipe::extras),
             BuiltInRegistries.ITEM.byNameCodec().fieldOf("result").forGetter(AssemblyRecipe::result),
-            Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(AssemblyRecipe::count)
+            Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(AssemblyRecipe::count),
+            Metal.CODEC.optionalFieldOf("metal").forGetter(AssemblyRecipe::metal) // only parts of this metal (decorative blocks)
     ).apply(i, AssemblyRecipe::new));
 
     private boolean isMain(ItemStack stack) {
@@ -105,6 +112,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
             if (!used) return null; // something that does not belong here
         }
         if (metal == null || mainFound != mainCount) return null;
+        if (this.metal.isPresent() && this.metal.get() != metal) return null;
         for (int e = 0; e < extras.size(); e++) {
             if (extraFound[e] != extras.get(e).count()) return null;
         }

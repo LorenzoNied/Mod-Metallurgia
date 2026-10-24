@@ -379,6 +379,10 @@ public class GenerateTextures {
         CAVITIES.put("arrowhead", grid(3, ".....##.....", "....####....", "...######...", "..########..", ".....##.....", ".....##....."));
         CAVITIES.put("wire", grid(2, "...######...", "..#......#..", "..#.####.#..", "..#.#..#.#..", "..#.#....#..", "..#.######..", "..#.........", "...#######.."));
         CAVITIES.put("rings", grid(3, "..##..##....", ".#..##..#...", ".#..##..##..", "..##..##..#.", "....##..##..", "......##...."));
+        CAVITIES.put("bars", grid(1, ".#..#..#..#.", ".#..#..#..#.", "############", ".#..#..#..#.", ".#..#..#..#.", ".#..#..#..#.", "############", ".#..#..#..#.", ".#..#..#..#."));
+        CAVITIES.put("chain_link", grid(3, "....####....", "...#....#...", "...#....#...", "...#....#...", "...#....#...", "....####...."));
+        CAVITIES.put("lantern_frame", grid(2, ".....##.....", "...######...", "...#....#...", "...#....#...", "...#....#...", "...######...", "....####...."));
+        CAVITIES.put("gate", grid(3, "#..........#", "############", "#..#....#..#", "#..#....#..#", "############", "#..........#"));
         CAVITIES.put("ingot", grid(4, "...######...", "..########..", "..########..", "..########..", "...######..."));
         CAVITIES.put("nugget", grid(4, ".....##.....", "....####....", "....####....", ".....##....."));
         CAVITIES.put("plate", grid(1, ".##########.", ".##########.", ".##########.", ".##########.", ".##########.",
@@ -1170,7 +1174,7 @@ public class GenerateTextures {
             plateSide.setRGB(x, y, opaque(y < 3 ? hueShade(iron, 0.1F) : (x + y) % 5 == 0 ? hueShade(iron, -0.2F) : iron));
         }
         save(plateTop, new File(blockDir, "drawplate_top.png"));
-        save(plateSide, new File(blockDir, "drawplate.png"));
+        save(plateSide, new File(blockDir, "drawplate_side.png"));
         // Worn chainmail: grayscale rings (tinted with the metal in game), over the humanoid layout.
         BufferedImage mail = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
         for (int y = 0; y < 32; y++) for (int x = 0; x < 64; x++) {
@@ -1182,7 +1186,49 @@ public class GenerateTextures {
         File leggingsDir = new File(itemDir.getParentFile(), "entity/equipment/humanoid_leggings");
         save(mail, new File(humanoidDir, "forged_mail.png"));
         save(mail, new File(leggingsDir, "forged_mail.png"));
+        // Decorative metalwork: bars, chain and lantern textures in every metal, recolored from the vanilla
+        // iron ones (read from the Minecraft jar so the vanilla models fit them): the metal parts take the
+        // metal color by brightness, the warm flame pixels of the lantern stay as they are.
+        File mcJar = new File(System.getProperty("user.home"), ".gradle/caches/fabric-loom/26.3/minecraft-client.jar");
+        if (mcJar.exists()) {
+            java.util.Map<String, BufferedImage> vanilla = new java.util.HashMap<>();
+            try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(mcJar)) {
+                for (String name : new String[]{"block/iron_bars", "block/iron_chain", "item/iron_chain", "block/lantern", "item/lantern"}) {
+                    var entry = zip.getEntry("assets/minecraft/textures/" + name + ".png");
+                    if (entry != null) vanilla.put(name, ImageIO.read(zip.getInputStream(entry)));
+                }
+            }
+            for (Object[] m : METALS) {
+                String id = (String) m[0];
+                int color = (int) m[1];
+                save(recolor(vanilla.get("block/iron_bars"), color), new File(blockDir, id + "_bars.png"));
+                save(recolor(vanilla.get("block/iron_chain"), color), new File(blockDir, id + "_chain.png"));
+                save(recolor(vanilla.get("item/iron_chain"), color), new File(itemDir, id + "_chain.png"));
+                BufferedImage lantern = vanilla.get("block/lantern");
+                save(recolor(lantern.getSubimage(0, 0, lantern.getWidth(), lantern.getWidth()), color), new File(blockDir, id + "_lantern.png"));
+                save(recolor(vanilla.get("item/lantern"), color), new File(itemDir, id + "_lantern.png"));
+            }
+        }
         System.out.println("Generated mechanics textures");
+    }
+
+    /** Gray metal pixels take the metal color by brightness; warm (flame) and transparent pixels stay. */
+    static BufferedImage recolor(BufferedImage src, int color) {
+        BufferedImage out = new BufferedImage(src.getWidth(), src.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < src.getHeight(); y++) {
+            for (int x = 0; x < src.getWidth(); x++) {
+                int p = src.getRGB(x, y);
+                int a = p >>> 24, r = (p >> 16) & 0xFF, g = (p >> 8) & 0xFF, b = p & 0xFF;
+                if (a == 0 || r > b + 40) {
+                    out.setRGB(x, y, p);
+                    continue;
+                }
+                float light = (r + g + b) / 3F / 200F;
+                int c = multiply(color, light);
+                out.setRGB(x, y, (a << 24) | c);
+            }
+        }
+        return out;
     }
 
     static void applyArtOverrides(File blockDir) throws IOException {
@@ -1705,7 +1751,7 @@ public class GenerateTextures {
         saveFrames(arrowFrames, 28, out, "anim_arrows");
         // 12. Chainmail: an ingot on the drawplate, wire coming out, rings.
         BufferedImage dpTop = ImageIO.read(new File(blockDir, "drawplate_top.png"));
-        BufferedImage dpSide = ImageIO.read(new File(blockDir, "drawplate.png"));
+        BufferedImage dpSide = ImageIO.read(new File(blockDir, "drawplate_side.png"));
         BufferedImage wire = solid(0xC8C8D0, 51);
         var mailFrames = new java.util.ArrayList<java.util.List<Box>>();
         for (int i = 0; i < 3; i++) {
@@ -1764,6 +1810,36 @@ public class GenerateTextures {
             skillFrames.add(boxes);
         }
         saveFrames(skillFrames, 30, out, "anim_skill");
+        // 16. Decorative metalwork: bars, a chain, a lantern and a gate, each in a different metal color.
+        BufferedImage cobaltTex = solid(0x3D5FC7, 90), bronzeTex = solid(0xCD7F32, 91), goldTex = solid(0xE1C16E, 92), mithrilTex = solid(0xB8E4F0, 93);
+        BufferedImage glow = solid(0xFFC040, 94);
+        var decorFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 4; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            if (i == 0) for (int b = 0; b < 4; b++) {
+                boxes.add(box(0.1 + b * 0.27, 0, 0.45, 0.18 + b * 0.27, 1, 0.55, cobaltTex));
+                if (b == 0) { boxes.add(box(0.1, 0.25, 0.47, 0.99, 0.31, 0.53, cobaltTex)); boxes.add(box(0.1, 0.7, 0.47, 0.99, 0.76, 0.53, cobaltTex)); }
+            }
+            if (i == 1) for (int l = 0; l < 5; l++) {
+                double y = l * 0.2;
+                boxes.add(l % 2 == 0 ? box(0.45, y, 0.4, 0.55, y + 0.22, 0.6, bronzeTex) : box(0.4, y, 0.45, 0.6, y + 0.22, 0.55, bronzeTex));
+            }
+            if (i == 2) {
+                boxes.add(box(0.3, 0, 0.3, 0.7, 0.08, 0.7, goldTex));
+                boxes.add(box(0.33, 0.08, 0.33, 0.67, 0.5, 0.67, glow));
+                boxes.add(box(0.3, 0.5, 0.3, 0.7, 0.58, 0.7, goldTex));
+                boxes.add(box(0.42, 0.58, 0.42, 0.58, 0.7, 0.58, goldTex));
+            }
+            if (i == 3) {
+                boxes.add(box(0, 0, 0.42, 0.12, 0.9, 0.58, mithrilTex));
+                boxes.add(box(1.38, 0, 0.42, 1.5, 0.9, 0.58, mithrilTex));
+                boxes.add(box(0.12, 0.25, 0.45, 1.38, 0.35, 0.55, mithrilTex));
+                boxes.add(box(0.12, 0.6, 0.45, 1.38, 0.7, 0.55, mithrilTex));
+                boxes.add(box(0.7, 0.25, 0.45, 0.8, 0.7, 0.55, mithrilTex));
+            }
+            decorFrames.add(boxes);
+        }
+        saveFrames(decorFrames, 34, out, "anim_decor");
         System.out.println("Generated guide animations");
     }
 }

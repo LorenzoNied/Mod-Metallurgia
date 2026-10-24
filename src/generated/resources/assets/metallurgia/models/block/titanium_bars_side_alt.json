@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_side_alt",
+  "textures": {
+    "bars": "metallurgia:block/titanium_bars",
+    "edge": "metallurgia:block/titanium_bars"
+  }
+}

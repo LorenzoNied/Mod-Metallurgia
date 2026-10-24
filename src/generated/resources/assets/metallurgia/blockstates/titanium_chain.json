@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "metallurgia:block/titanium_chain",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "metallurgia:block/titanium_chain"
+    },
+    "axis=z": {
+      "model": "metallurgia:block/titanium_chain",
+      "x": 90
+    }
+  }
+}

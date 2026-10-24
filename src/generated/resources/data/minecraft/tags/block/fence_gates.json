@@ -1,0 +1,31 @@
+{
+  "values": [
+    "metallurgia:tin_gate",
+    "metallurgia:lead_gate",
+    "metallurgia:zinc_gate",
+    "metallurgia:silver_gate",
+    "metallurgia:nickel_gate",
+    "metallurgia:cobalt_gate",
+    "metallurgia:titanium_gate",
+    "metallurgia:platinum_gate",
+    "metallurgia:brasanium_gate",
+    "metallurgia:umbralium_gate",
+    "metallurgia:tungsten_gate",
+    "metallurgia:astralium_gate",
+    "metallurgia:chromium_gate",
+    "metallurgia:bismuth_gate",
+    "metallurgia:orichalcum_gate",
+    "metallurgia:mithril_gate",
+    "metallurgia:adamantite_gate",
+    "metallurgia:luminium_gate",
+    "metallurgia:bronze_gate",
+    "metallurgia:brass_gate",
+    "metallurgia:electrum_gate",
+    "metallurgia:steel_gate",
+    "metallurgia:nickel_steel_gate",
+    "metallurgia:tungsten_carbide_gate",
+    "metallurgia:aurorite_gate",
+    "metallurgia:stainless_steel_gate",
+    "metallurgia:damascus_steel_gate"
+  ]
+}

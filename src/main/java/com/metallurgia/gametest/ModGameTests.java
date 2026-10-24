@@ -625,6 +625,21 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Decorative metalwork: a cobalt bars piece makes 8 cobalt bars (not bronze ones); a lantern needs a torch and gives light. */
+    @GameTest
+    public void decorativeMetalwork(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var decor = com.metallurgia.registry.ModDecor.ITEMS;
+        ItemStack bars = AssemblyRecipe.find(List.of(part(Metal.COBALT, "bars", 30, false, 1)), registries);
+        helper.assertTrue(bars != null && bars.is(decor.get(com.metallurgia.registry.ModDecor.Kind.BARS).get(Metal.COBALT).get()) && bars.getCount() == 8,
+                "A cobalt bars piece makes 8 cobalt bars, got " + bars);
+        ItemStack lantern = AssemblyRecipe.find(List.of(part(Metal.BRONZE, "lantern_frame", 30, false, 1), new ItemStack(Items.TORCH)), registries);
+        helper.assertTrue(lantern != null && lantern.is(decor.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(Metal.BRONZE).get()), "Bronze frame + torch = bronze lantern");
+        helper.setBlock(new BlockPos(1, 1, 1), com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(Metal.BRONZE).get().defaultBlockState());
+        helper.assertTrue(helper.getBlockState(new BlockPos(1, 1, 1)).getLightEmission() == 15, "Lanterns give light");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

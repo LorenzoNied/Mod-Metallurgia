@@ -88,6 +88,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.SKIMMER);
                 output.accept(ModItems.SLAG);
                 output.accept(ModItems.SLAG_BRICKS);
+                ModDecor.ITEMS.values().forEach(map -> map.values().forEach(output::accept)); // decorative metalwork
                 ModItems.CRUSHED.values().forEach(output::accept);
                 output.accept(ModItems.FAUCET);
                 // Molds: refractory clay, then every shape in each of the 4 mold states.

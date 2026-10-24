@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_side_alt",
+  "textures": {
+    "bars": "metallurgia:block/astralium_bars",
+    "edge": "metallurgia:block/astralium_bars"
+  }
+}

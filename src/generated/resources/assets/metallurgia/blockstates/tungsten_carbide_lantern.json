@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/tungsten_carbide_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/tungsten_carbide_lantern_hanging"
+    }
+  }
+}

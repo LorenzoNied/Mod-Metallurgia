@@ -83,6 +83,11 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
                 ModBlocks.ASTRAL_BRICKS.key(), ModBlocks.CRACKED_ASTRAL_BRICKS.key());
         builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key(), ModBlocks.SMITHING_BENCH.key());
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FORGING_ANVIL.key(), ModBlocks.METALWORKING_TABLE.key());
+        // Decorative metalwork: pickaxe; gates also join the fence gate tag (fences connect to them).
+        com.metallurgia.registry.ModDecor.BLOCKS.forEach((kind, map) -> map.values().forEach(block -> {
+            builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.key());
+            if (kind == com.metallurgia.registry.ModDecor.Kind.GATE) builder(BlockTags.FENCE_GATES).add(block.key());
+        }));
         miningTiers();
     }
 }

@@ -165,6 +165,26 @@ public class ModModelProvider extends FabricModelProvider {
         }
     }
 
+    /** Bars, chains and lanterns use the vanilla models with their own textures; gates use the metal block texture. */
+    private void decorModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        for (Metal metal : Metal.ingotMetals()) {
+            blockModels.createBarsAndItem(com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.BARS).get(metal).get());
+            Block chain = com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.CHAIN).get(metal).get();
+            blockModels.createAxisAlignedPillarBlockCustomModel(chain, BlockModelGenerators.plainVariant(TexturedModel.CHAIN.create(chain, blockModels.modelOutput)));
+            itemModels.generateFlatItem(chain.asItem(), ModelTemplates.FLAT_ITEM);
+            blockModels.createLantern(com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(metal).get());
+            Block gate = com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.GATE).get(metal).get();
+            TextureMapping plate = TextureMapping.defaultTexture(new Material(id("block/" + metal.id() + "_block")));
+            Identifier open = ModelTemplates.FENCE_GATE_OPEN.create(gate, plate, blockModels.modelOutput);
+            Identifier closed = ModelTemplates.FENCE_GATE_CLOSED.create(gate, plate, blockModels.modelOutput);
+            Identifier openWall = ModelTemplates.FENCE_GATE_WALL_OPEN.create(gate, plate, blockModels.modelOutput);
+            Identifier closedWall = ModelTemplates.FENCE_GATE_WALL_CLOSED.create(gate, plate, blockModels.modelOutput);
+            blockModels.blockStateOutput.accept(BlockModelGenerators.createFenceGate(gate, BlockModelGenerators.plainVariant(open), BlockModelGenerators.plainVariant(closed),
+                    BlockModelGenerators.plainVariant(openWall), BlockModelGenerators.plainVariant(closedWall), true));
+            itemModels.itemModelOutput.accept(gate.asItem(), ItemModelUtils.plainModel(closed));
+        }
+    }
+
     // ---- bellows (phase 6), alloys (phase 7), furnace levels (phase 8) ----
 
     private void laterPhaseModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
@@ -266,6 +286,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockModels.createTrivialBlock(ModBlocks.CRUSHER.get(), TexturedModel.CUBE_BOTTOM_TOP);
         blockModels.createTrivialCube(ModBlocks.SLAG_BRICKS.get());
         blockModels.createTrivialBlock(ModBlocks.DRAWPLATE.get(), TexturedModel.CUBE_TOP);
+        decorModels(blockModels, itemModels);
         itemModels.generateFlatItem(ModItems.SLAG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SKIMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         ModItems.CRUSHED.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));

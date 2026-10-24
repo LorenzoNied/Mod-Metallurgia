@@ -62,6 +62,18 @@ public final class ModAssembly {
         add(context, ForgedKind.SHIELD, "plate", 3, shape("handle", 1), rivets(2));
         add(context, ForgedKind.HORSE_ARMOR, "plate", 5, rivets(4), item(Items.LEATHER, 3));
         add(context, ForgedKind.HORSESHOES, "plate", 1, rivets(4));
+        // Decorative metalwork: one recipe per metal (the result is the block of that metal).
+        for (var kind : com.metallurgia.registry.ModDecor.Kind.values()) {
+            for (var entry : com.metallurgia.registry.ModDecor.ITEMS.get(kind).entrySet()) {
+                List<Extra> extras = switch (kind) {
+                    case LANTERN -> List.of(item(Items.TORCH, 1));
+                    case GATE -> List.of(item(Items.STICK, 2));
+                    default -> List.of();
+                };
+                context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, kind.blockId(entry.getKey()))),
+                        new AssemblyRecipe(ModRegistries.shapeKey(kind.shape), kind.pieces, extras, entry.getValue().get(), kind.count, Optional.of(entry.getKey())));
+            }
+        }
         // Chainmail: mail rings (drawplate) + leather lining.
         add(context, ForgedKind.MAIL_COIF, "rings", 10, item(Items.LEATHER, 1));
         add(context, ForgedKind.MAIL_SHIRT, "rings", 16, item(Items.LEATHER, 2));

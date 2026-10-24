@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/electrum_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/electrum_lantern_hanging"
+    }
+  }
+}

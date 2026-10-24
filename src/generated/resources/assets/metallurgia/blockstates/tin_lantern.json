@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/tin_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/tin_lantern_hanging"
+    }
+  }
+}
