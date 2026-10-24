@@ -47,7 +47,12 @@ public final class ForgedEvents {
     }
 
     /** Changes the damage a living entity is about to take (called from LivingEntityMixin). */
-    public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
+        public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
+        // Esperite armor may save the target from a deadly hit (after every other change).
+        return LegendaryPowers.onHurt(target, changeDamage(target, source, amount));
+    }
+
+    private static float changeDamage(LivingEntity target, DamageSource source, float amount) {
 
         // Silver armor: each piece reduces damage from undead attackers.
         if (source.getEntity() instanceof LivingEntity attacker && attacker.is(EntityTypeTags.UNDEAD)) {
@@ -105,6 +110,8 @@ public final class ForgedEvents {
         if (kind != null) {
             amount += Sharpening.useEdge(weapon);
             Runes.onHit(weapon, target);
+            Metal legendary = weapon.get(ModDataComponents.CAST_METAL.get());
+            if (legendary != null && legendary.isLegendary()) amount = LegendaryPowers.onHit(attacker, target, legendary, amount);
         }
         // Stiletto in the off hand adds a quick extra stab to every main-hand hit.
         if (kindOf(attacker.getOffhandItem()) == ForgedKind.STILETTO && kind != ForgedKind.STILETTO) {
@@ -125,6 +132,7 @@ public final class ForgedEvents {
      * - a luminium tool or weapon in hand: night vision.
      */
     private static void metalEffects(Player player) {
+        LegendaryPowers.armorTick(player);
         int orichalcum = 0;
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             ItemStack armor = player.getItemBySlot(slot);

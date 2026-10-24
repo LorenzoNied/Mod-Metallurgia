@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 60,
+      "metal": "umbrite",
+      "min_percent": 40
+    },
+    {
+      "max_percent": 60,
+      "metal": "solarite",
+      "min_percent": 40
+    }
+  ],
+  "result": "eclipsite"
+}

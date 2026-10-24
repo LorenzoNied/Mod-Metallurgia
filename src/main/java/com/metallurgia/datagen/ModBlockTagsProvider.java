@@ -39,7 +39,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
             if (tier.level() <= 2) continue; // levels 1 and 2: vanilla tags
             var incorrect = builder(tier.incorrect());
             if (tier.level() == 3) incorrect.addTag(BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
-            if (tier.level() >= 5) incorrect.addTag(BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
+            if (tier.level() == 5) incorrect.addTag(BlockTags.INCORRECT_FOR_NETHERITE_TOOL); // (level 6: netherite cannot mine level 6 ores, level 6 pickaxes can)
             for (MiningTier above : tiers) {
                 if (above.level() > tier.level() && above.level() >= 3) incorrect.addTag(above.tag());
             }

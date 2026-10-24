@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:nether_ignite_ore",
+  "result": {
+    "id": "metallurgia:ignite_ingot"
+  }
+}

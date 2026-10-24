@@ -1,3 +1,34 @@
 {
-  "values": []
+  "values": [
+    "metallurgia:nether_ignite_ore",
+    "metallurgia:raw_ignite_block",
+    "metallurgia:ignite_block",
+    "metallurgia:nether_glacite_ore",
+    "metallurgia:raw_glacite_block",
+    "metallurgia:glacite_block",
+    "metallurgia:end_umbrite_ore",
+    "metallurgia:raw_umbrite_block",
+    "metallurgia:umbrite_block",
+    "metallurgia:end_solarite_ore",
+    "metallurgia:raw_solarite_block",
+    "metallurgia:solarite_block",
+    "metallurgia:end_fulgurite_ore",
+    "metallurgia:raw_fulgurite_block",
+    "metallurgia:fulgurite_block",
+    "metallurgia:end_abyssite_ore",
+    "metallurgia:raw_abyssite_block",
+    "metallurgia:abyssite_block",
+    "metallurgia:end_resolvite_ore",
+    "metallurgia:raw_resolvite_block",
+    "metallurgia:resolvite_block",
+    "metallurgia:nether_couragite_ore",
+    "metallurgia:raw_couragite_block",
+    "metallurgia:couragite_block",
+    "metallurgia:nether_furorite_ore",
+    "metallurgia:raw_furorite_block",
+    "metallurgia:furorite_block",
+    "metallurgia:end_esperite_ore",
+    "metallurgia:raw_esperite_block",
+    "metallurgia:esperite_block"
+  ]
 }

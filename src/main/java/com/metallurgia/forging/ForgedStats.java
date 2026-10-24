@@ -44,6 +44,10 @@ public final class ForgedStats {
     public static final ResourceKey<EquipmentAsset> FORGED_ARMOR_ASSET =
             ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged"));
 
+    /** Winged chestplate look: the plate armor plus elytra-like wings in the metal color. */
+    public static final ResourceKey<EquipmentAsset> FORGED_WINGS_ASSET =
+            ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged_wings"));
+
     /** Chainmail look (rings), also tinted with the metal color. */
     public static final ResourceKey<EquipmentAsset> FORGED_MAIL_ASSET =
             ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged_mail"));
@@ -162,6 +166,14 @@ public final class ForgedStats {
                 }
                 stack.set(DataComponents.EQUIPPABLE, Equippable.builder(kind.slot).setAsset(kind.isMail() ? FORGED_MAIL_ASSET : FORGED_ARMOR_ASSET)
                         .setEquipSound(kind.isMail() ? SoundEvents.ARMOR_EQUIP_CHAIN : SoundEvents.ARMOR_EQUIP_IRON).build());
+                if (kind == ForgedKind.WINGS) { // glides like an elytra, with its own look (plate + wings)
+                    stack.set(DataComponents.GLIDER, net.minecraft.util.Unit.INSTANCE);
+                    stack.set(DataComponents.EQUIPPABLE, Equippable.builder(kind.slot).setAsset(FORGED_WINGS_ASSET)
+                            .setEquipSound(SoundEvents.ARMOR_EQUIP_ELYTRA).build());
+                }
+                if (kind == ForgedKind.CROWN) { // a crown: +2 hearts
+                    attributes.add(Attributes.MAX_HEALTH, new AttributeModifier(id("crown"), 4.0, AttributeModifier.Operation.ADD_VALUE), group);
+                }
                 stack.set(DataComponents.DYED_COLOR, new DyedItemColor(metal.color()));
             }
             case GEAR -> gear(stack, kind, metal, stats, bonus, master, durability, registries, attributes);

@@ -73,6 +73,13 @@ public final class SmithSkill {
         }
     }
 
+    /** Legendary metals can only be worked by a smith of at least this level. */
+    public static final int LEGENDARY_LEVEL = 30;
+
+    public static boolean canWork(Player player, com.metallurgia.metal.Metal metal) {
+        return metal == null || !metal.isLegendary() || player.isCreative() || level(player) >= LEGENDARY_LEVEL;
+    }
+
     /** Extra stat multiplier for items this smith forges (+0.5% per level above 1). */
     public static double statBonus(int level) {
         return 0.005 * (level - 1);

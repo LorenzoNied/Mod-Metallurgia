@@ -84,6 +84,17 @@ public final class ModOreGeneration {
             new OreSpec(Metal.MITHRIL, 6, 4, 96, 256, OVERWORLD),     // snowy peaks, high up
             new OreSpec(Metal.ADAMANTITE, 2, 3, -64, -24, OVERWORLD), // dark forest, deep
             new OreSpec(Metal.LUMINIUM, 6, 6, -48, 40, OVERWORLD)     // lush caves
+            // Legendary ores (Nether and End only; the biome is chosen in registry/ModOreGeneration). Rare: 1 small vein per chunk.
+            ,new OreSpec(Metal.IGNITE, 1, 3, 10, 100, NETHER)
+            ,new OreSpec(Metal.GLACITE, 1, 3, 10, 100, NETHER)
+            ,new OreSpec(Metal.COURAGITE, 1, 2, 10, 100, NETHER)
+            ,new OreSpec(Metal.FURORITE, 1, 2, 10, 100, NETHER)
+            ,new OreSpec(Metal.UMBRITE, 1, 3, 0, 80, OUTER_END)
+            ,new OreSpec(Metal.SOLARITE, 1, 3, 40, 120, OUTER_END)
+            ,new OreSpec(Metal.FULGURITE, 1, 3, 50, 120, OUTER_END)
+            ,new OreSpec(Metal.ABYSSITE, 1, 3, 0, 50, OUTER_END)
+            ,new OreSpec(Metal.ESPERITE, 1, 2, 0, 100, OUTER_END)
+            ,new OreSpec(Metal.RESOLVITE, 1, 2, 0, 80, b -> HolderSet.direct(b.getOrThrow(Biomes.THE_END)))
     );
 
     public static void features(BootstrapContext<Feature> context) {

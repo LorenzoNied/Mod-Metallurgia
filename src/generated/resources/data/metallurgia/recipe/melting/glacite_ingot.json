@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 90,
+  "ingredient": "metallurgia:glacite_ingot",
+  "metal": "metallurgia:glacite"
+}

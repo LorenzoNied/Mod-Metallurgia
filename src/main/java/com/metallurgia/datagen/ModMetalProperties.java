@@ -47,6 +47,20 @@ public final class ModMetalProperties {
             Map.entry(Metal.AURORITE, new MetalProperties(3600, 5)),
             Map.entry(Metal.STAINLESS_STEEL, new MetalProperties(1510, 2)),
             Map.entry(Metal.DAMASCUS_STEEL, new MetalProperties(1450, 3)),
+            // Legendary metals: only the level 5 furnace with a strong fire gets this hot (brasanium dust + blower + bellows + chimney).
+            Map.entry(Metal.IGNITE, new MetalProperties(3550, 5)),
+            Map.entry(Metal.GLACITE, new MetalProperties(3550, 5)),
+            Map.entry(Metal.UMBRITE, new MetalProperties(3650, 5)),
+            Map.entry(Metal.SOLARITE, new MetalProperties(3650, 5)),
+            Map.entry(Metal.FULGURITE, new MetalProperties(3600, 5)),
+            Map.entry(Metal.ABYSSITE, new MetalProperties(3600, 5)),
+            Map.entry(Metal.RESOLVITE, new MetalProperties(3900, 5)),
+            Map.entry(Metal.COURAGITE, new MetalProperties(3750, 5)),
+            Map.entry(Metal.FURORITE, new MetalProperties(3750, 5)),
+            Map.entry(Metal.ESPERITE, new MetalProperties(3900, 5)),
+            Map.entry(Metal.VAPORITE, new MetalProperties(3600, 5)),
+            Map.entry(Metal.ECLIPSITE, new MetalProperties(3700, 5)),
+            Map.entry(Metal.TEMPESTITE, new MetalProperties(3650, 5)),
             // additive: "melts" at any temperature as soon as it enters the furnace
             Map.entry(Metal.CARBON, new MetalProperties(0, 1))
     );

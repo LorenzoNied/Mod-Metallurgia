@@ -38,7 +38,12 @@ public final class ModForgingTexts {
             Map.entry(ForgedKind.MAIL_COIF, new String[]{"Coifa de Malha de %s", "%s Mail Coif", "Coifa de Malha", "Mail Coif"}),
             Map.entry(ForgedKind.MAIL_SHIRT, new String[]{"Camisa de Malha de %s", "%s Mail Shirt", "Camisa de Malha", "Mail Shirt"}),
             Map.entry(ForgedKind.MAIL_LEGGINGS, new String[]{"Calças de Malha de %s", "%s Mail Leggings", "Calças de Malha", "Mail Leggings"}),
-            Map.entry(ForgedKind.MAIL_BOOTS, new String[]{"Botas de Malha de %s", "%s Mail Boots", "Botas de Malha", "Mail Boots"})
+                        Map.entry(ForgedKind.MAIL_BOOTS, new String[]{"Botas de Malha de %s", "%s Mail Boots", "Botas de Malha", "Mail Boots"}),
+            Map.entry(ForgedKind.WINGS, new String[]{"Asas de %s", "%s Wings", "Asas Forjadas", "Forged Wings"}),
+            Map.entry(ForgedKind.CROWN, new String[]{"Coroa de %s", "%s Crown", "Coroa Forjada", "Forged Crown"}),
+            Map.entry(ForgedKind.HALO, new String[]{"Auréola de %s", "%s Halo", "Auréola Forjada", "Forged Halo"}),
+            Map.entry(ForgedKind.HORNS, new String[]{"Chifres de %s", "%s Horns", "Chifres Forjados", "Forged Horns"}),
+            Map.entry(ForgedKind.SCEPTER, new String[]{"Cetro de %s", "%s Scepter", "Cetro Forjado", "Forged Scepter"})
     );
 
     public static void add(BiConsumer<String, String> add, boolean pt) {

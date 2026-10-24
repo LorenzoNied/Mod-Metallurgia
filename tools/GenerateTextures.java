@@ -35,6 +35,17 @@ public class GenerateTextures {
             {"mithril", 0xB8E4F0, "S"},
             {"adamantite", 0x8C1F2E, "D"},
             {"luminium", 0xF6F08A, "SD"},
+            // legendary ores (N = Nether, E = End)
+            {"ignite", 0xFF4A10, "N"},
+            {"glacite", 0x9FE8FF, "N"},
+            {"umbrite", 0x2A1F3D, "E"},
+            {"solarite", 0xFFE27A, "E"},
+            {"fulgurite", 0xC8B8FF, "E"},
+            {"abyssite", 0x1C4E8A, "E"},
+            {"resolvite", 0xE8E8F0, "E"},
+            {"couragite", 0xD4AF37, "N"},
+            {"furorite", 0xB0102A, "N"},
+            {"esperite", 0x7CFFC8, "E"},
             // alloys: no ore (empty rock list), no raw ore
             {"bronze", 0xCD7F32, ""},
             {"brass", 0xE1C16E, ""},
@@ -45,6 +56,9 @@ public class GenerateTextures {
             {"aurorite", 0xB58CFF, ""},
             {"stainless_steel", 0xCFD6DD, ""},
             {"damascus_steel", 0x7E848E, ""},
+            {"vaporite", 0xE07AE0, ""},
+            {"eclipsite", 0x6A4A20, ""},
+            {"tempestite", 0x5A7AE0, ""},
     };
 
     // Pixel templates. o = outline, h = highlight, m = metal color, s = shadow, . = transparent
@@ -934,6 +948,14 @@ public class GenerateTextures {
                 "...ommo..omso...", "...osso..osso...", "...oooo..oooo..."));
         ARMOR.put("boots", rows(7, "...ooo....ooo...", "...ohmo...ohmo..", "...ommo...ommo..", "..ommmo..ommmo..", "..ossso..ossso..", "..ooooo..ooooo.."));
         // Gear (flat icons tinted with the metal): heater shield, horse barding, horseshoe.
+        // Fantasy pieces (simple previews; the final art can replace them).
+        ARMOR.put("wings", rows(1, "oo..........oo..", "ohoo......oohho.", "ohmmoo..oommhmo.", ".ohmmmoommmmhmo.", ".ohmmmmmmmmmmo..",
+                "..ohmmmmmmmmo...", "..ohmmmmmmmmso..", "...osmmmmmmso...", "...ommmmmmmmo...", "...ommmmmmmmo...", "...ossssssssso..", "...oooooooooo..."));
+        ARMOR.put("crown", rows(4, ".o...o..o...o...", ".oh.oho.ho.oho..", ".ohmohmhohmohmo.", ".ohmmmmmmmmmmmo.", ".omhmmhmmhmmhmo.", ".ossssssssssso..", ".ooooooooooooo.."));
+        ARMOR.put("halo", rows(3, "....oooooooo....", "..ooh......hoo..", ".oh..........mo.", ".om..........so.", "..ooss....ssoo..", "....oooooooo...."));
+        ARMOR.put("horns", rows(2, ".o............o.", ".ho..........oh.", ".mho........ohm.", "..mho......ohm..", "..omhoooooohmo..", "...ommmmmmmmo...", "...osssssssso...", "...oooooooooo..."));
+        ARMOR.put("scepter", rows(0, ".........ooo....", "........ohhmo...", "........ohmmo...", ".........osso...", "........omo.....", ".......omo......", "......omo.......",
+                ".....omo........", "....omo.........", "...omo..........", "..omo...........", ".omo............", ".oo............."));
         ARMOR.put("mail_coif", rows(2, ".....oooooo.....", "....ohmhmhmo....", "...ohmhmhmhmo...", "...omhmo.ohmo...", "...ohmo...omo...", "...omho...ohmo..", "...ohmhmhmhmo...", "....osmsmsmo....", ".....oooooo....."));
         ARMOR.put("mail_shirt", rows(1, "..ooo......ooo..", ".ohmo......ohmo.", ".omhooooooooomo.", ".ohmhmhmhmhmhmo.", "..omhmhmhmhmho..", "..ohmhmhmhmhmo..", "..omhmhmhmhmho..", "..ohmhmhmhmhmo..", "..osmsmsmsmsmo..", "..oooooooooooo.."));
         ARMOR.put("mail_leggings", rows(2, "...oooooooooo...", "...ohmhmhmhmo...", "...omhmhmhmho...", "...ohmo..omho...", "...omho..ohmo...", "...ohmo..omho...", "...osmo..osmo...", "...oooo..oooo..."));
@@ -1207,6 +1229,17 @@ public class GenerateTextures {
                 BufferedImage lantern = vanilla.get("block/lantern");
                 save(recolor(lantern.getSubimage(0, 0, lantern.getWidth(), lantern.getWidth()), color), new File(blockDir, id + "_lantern.png"));
                 save(recolor(vanilla.get("item/lantern"), color), new File(itemDir, id + "_lantern.png"));
+            }
+        }
+        // Forged wings worn: the vanilla elytra's shape, made grayscale (tinted with the metal in game).
+        if (mcJar.exists()) {
+            try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(mcJar)) {
+                var entry = zip.getEntry("assets/minecraft/textures/entity/equipment/wings/elytra.png");
+                if (entry != null) {
+                    File wingsDir = new File(itemDir.getParentFile(), "entity/equipment/wings");
+                    wingsDir.mkdirs();
+                    save(recolor(ImageIO.read(zip.getInputStream(entry)), 0xD8D8D8), new File(wingsDir, "forged_wings.png"));
+                }
             }
         }
         System.out.println("Generated mechanics textures");
@@ -1889,6 +1922,38 @@ public class GenerateTextures {
             displayFrames.add(boxes);
         }
         saveFrames(displayFrames, 34, out, "anim_display");
+        // 18. Legendary metals: the ores, a very hot furnace, the anvil, a winged chestplate and a crown.
+        BufferedImage netherrack = solid(0x6A2A2A, 110), endStone = solid(0xDCDDA0, 111), fireOre = solid(0xFF4A10, 112), lightOre = solid(0xFFE27A, 113);
+        BufferedImage wingTex = solid(0xC8B8FF, 114), crownTex = solid(0xFFD040, 115);
+        var legendFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 4; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            if (i == 0) {
+                boxes.add(cube(0, 0, 0, netherrack));
+                boxes.add(box(0.2, 0.2, 0.99, 0.45, 0.45, 1.01, fireOre));
+                boxes.add(box(0.55, 0.6, 0.99, 0.8, 0.8, 1.01, fireOre));
+                boxes.add(cube(1, 0, 0, endStone));
+                boxes.add(box(1.3, 0.3, 0.99, 1.55, 0.55, 1.01, lightOre));
+                boxes.add(box(1.99, 0.5, 0.3, 2.01, 0.75, 0.55, lightOre));
+            } else if (i == 1) {
+                furnace(boxes, 3, 0, 1, 1, lit);
+                boxes.add(box(1, 0, 1, 2, 1.7, 2, fireOre));
+                sparks(boxes, 1.5, 1.8, 1.5, spark, 40);
+            } else if (i == 2) {
+                anvil(boxes, anvilSide, anvilTop);
+                boxes.add(box(0.3, 0.75, 0.42, 0.72, 0.8, 0.58, lightOre));
+                hammer(boxes, 0.42, 0.8, wood, iron);
+                sparks(boxes, 0.5, 0.82, 0.5, lightOre, 41);
+            } else {
+                boxes.add(box(0.3, 0, 0.4, 0.7, 0.7, 0.6, wingTex));                  // chestplate
+                boxes.add(box(-0.3, 0.2, 0.55, 0.3, 0.65, 0.6, wingTex));             // left wing
+                boxes.add(box(0.7, 0.2, 0.55, 1.3, 0.65, 0.6, wingTex));              // right wing
+                boxes.add(box(0.32, 0.9, 0.42, 0.68, 1.0, 0.58, crownTex));           // crown band
+                for (int p = 0; p < 3; p++) boxes.add(box(0.34 + p * 0.12, 1.0, 0.47, 0.4 + p * 0.12, 1.1, 0.53, crownTex));
+            }
+            legendFrames.add(boxes);
+        }
+        saveFrames(legendFrames, 15, out, "anim_legendary");
         System.out.println("Generated guide animations");
     }
 }

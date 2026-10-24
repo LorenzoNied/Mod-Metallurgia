@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/umbrite_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/umbrite_lantern_hanging"
+    }
+  }
+}

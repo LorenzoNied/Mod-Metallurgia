@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:end_fulgurite_ore",
+  "result": {
+    "id": "metallurgia:fulgurite_ingot"
+  }
+}

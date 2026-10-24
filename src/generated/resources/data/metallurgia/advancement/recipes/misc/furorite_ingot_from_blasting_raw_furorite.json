@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_furorite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:raw_furorite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:furorite_ingot_from_blasting_raw_furorite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_furorite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:furorite_ingot_from_blasting_raw_furorite"
+    ]
+  }
+}

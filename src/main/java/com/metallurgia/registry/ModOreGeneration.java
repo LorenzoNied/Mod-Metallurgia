@@ -40,7 +40,16 @@ public final class ModOreGeneration {
             Map.entry(Metal.ORICHALCUM, BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN)),
             Map.entry(Metal.MITHRIL, BiomeSelectors.includeByKey(Biomes.JAGGED_PEAKS, Biomes.FROZEN_PEAKS, Biomes.SNOWY_SLOPES, Biomes.STONY_PEAKS)),
             Map.entry(Metal.ADAMANTITE, BiomeSelectors.includeByKey(Biomes.DARK_FOREST, Biomes.PALE_GARDEN)),
-            Map.entry(Metal.LUMINIUM, BiomeSelectors.includeByKey(Biomes.LUSH_CAVES)));
+            Map.entry(Metal.LUMINIUM, BiomeSelectors.includeByKey(Biomes.LUSH_CAVES))
+            // Legendary ores: each element and feeling in its own place of the Nether or the End.
+            , Map.entry(Metal.IGNITE, BiomeSelectors.includeByKey(Biomes.BASALT_DELTAS))
+            , Map.entry(Metal.GLACITE, BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY))
+            , Map.entry(Metal.COURAGITE, BiomeSelectors.includeByKey(Biomes.NETHER_WASTES))
+            , Map.entry(Metal.FURORITE, BiomeSelectors.includeByKey(Biomes.CRIMSON_FOREST))
+            , Map.entry(Metal.UMBRITE, OUTER_END), Map.entry(Metal.SOLARITE, OUTER_END)
+            , Map.entry(Metal.FULGURITE, BiomeSelectors.includeByKey(Biomes.END_HIGHLANDS))
+            , Map.entry(Metal.ABYSSITE, OUTER_END), Map.entry(Metal.ESPERITE, OUTER_END)
+            , Map.entry(Metal.RESOLVITE, BiomeSelectors.includeByKey(Biomes.THE_END)));
 
     public static void register() {
         BIOMES.forEach((metal, biomes) -> BiomeModifications.addFeature(biomes, GenerationStep.Decoration.UNDERGROUND_ORES, placedKey(metal)));

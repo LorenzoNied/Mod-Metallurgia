@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:end_resolvite_ore",
+  "result": {
+    "id": "metallurgia:resolvite_ingot"
+  }
+}

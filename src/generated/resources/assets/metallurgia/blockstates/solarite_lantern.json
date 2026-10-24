@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/solarite_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/solarite_lantern_hanging"
+    }
+  }
+}

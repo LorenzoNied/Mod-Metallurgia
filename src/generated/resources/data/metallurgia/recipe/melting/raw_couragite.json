@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 120,
+  "ingredient": "metallurgia:raw_couragite",
+  "metal": "metallurgia:couragite"
+}

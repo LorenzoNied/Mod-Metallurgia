@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:vaporite_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vaporite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:vaporite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vaporite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:vaporite_block"
+    ]
+  }
+}

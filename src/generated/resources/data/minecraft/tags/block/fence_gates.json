@@ -18,6 +18,16 @@
     "metallurgia:mithril_gate",
     "metallurgia:adamantite_gate",
     "metallurgia:luminium_gate",
+    "metallurgia:ignite_gate",
+    "metallurgia:glacite_gate",
+    "metallurgia:umbrite_gate",
+    "metallurgia:solarite_gate",
+    "metallurgia:fulgurite_gate",
+    "metallurgia:abyssite_gate",
+    "metallurgia:resolvite_gate",
+    "metallurgia:couragite_gate",
+    "metallurgia:furorite_gate",
+    "metallurgia:esperite_gate",
     "metallurgia:bronze_gate",
     "metallurgia:brass_gate",
     "metallurgia:electrum_gate",
@@ -26,6 +36,9 @@
     "metallurgia:tungsten_carbide_gate",
     "metallurgia:aurorite_gate",
     "metallurgia:stainless_steel_gate",
-    "metallurgia:damascus_steel_gate"
+    "metallurgia:damascus_steel_gate",
+    "metallurgia:vaporite_gate",
+    "metallurgia:eclipsite_gate",
+    "metallurgia:tempestite_gate"
   ]
 }

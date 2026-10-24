@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/ore_template",
+  "textures": {
+    "base": "minecraft:block/end_stone",
+    "overlay": "metallurgia:block/ore_overlay/fulgurite"
+  }
+}

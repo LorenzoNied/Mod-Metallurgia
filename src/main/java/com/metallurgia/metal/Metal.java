@@ -44,6 +44,17 @@ public enum Metal {
     MITHRIL("mithril", "Mithril", "Mithril", 0xB8E4F0, MiningTier.STEEL, OreBase.STONE),                           // snowy peaks
     ADAMANTITE("adamantite", "Adamantite", "Adamantita", 0x8C1F2E, MiningTier.COBALT, OreBase.DEEPSLATE),          // dark forest, deep
     LUMINIUM("luminium", "Luminium", "Lumínio", 0xF6F08A, MiningTier.STEEL, OreBase.STONE, OreBase.DEEPSLATE),     // lush caves
+    // ---- legendary metals (Nether and End only): elements and feelings. Pickaxe level 6, furnace level 5 (3,500+ °C), smith level 30 ----
+    IGNITE("ignite", "Ignite", "Ignita", 0xFF4A10, MiningTier.ASTRAL, OreBase.NETHERRACK),           // fire: basalt deltas
+    GLACITE("glacite", "Glacite", "Glaciar", 0x9FE8FF, MiningTier.ASTRAL, OreBase.NETHERRACK),        // ice: soul sand valley
+    UMBRITE("umbrite", "Umbrite", "Umbrita", 0x2A1F3D, MiningTier.ASTRAL, OreBase.END_STONE),        // shadow: outer End
+    SOLARITE("solarite", "Solarite", "Solarita", 0xFFE27A, MiningTier.ASTRAL, OreBase.END_STONE),    // light: outer End, high
+    FULGURITE("fulgurite", "Fulgurite", "Fulgurita", 0xC8B8FF, MiningTier.ASTRAL, OreBase.END_STONE), // lightning: End highlands
+    ABYSSITE("abyssite", "Abyssite", "Abissita", 0x1C4E8A, MiningTier.ASTRAL, OreBase.END_STONE),    // water/abyss: under the islands
+    RESOLVITE("resolvite", "Resolvite", "Vontadita", 0xE8E8F0, MiningTier.ASTRAL, OreBase.END_STONE), // willpower: the main End island
+    COURAGITE("couragite", "Couragite", "Coragita", 0xD4AF37, MiningTier.ASTRAL, OreBase.NETHERRACK), // courage: Nether wastes
+    FURORITE("furorite", "Furorite", "Furorita", 0xB0102A, MiningTier.ASTRAL, OreBase.NETHERRACK),    // fury: crimson forest
+    ESPERITE("esperite", "Esperite", "Esperita", 0x7CFFC8, MiningTier.ASTRAL, OreBase.END_STONE),     // hope: outer End
 
     // ---- vanilla metals ----
     GOLD(Kind.VANILLA, "gold", "Gold", "Ouro", 0xFCDB4A),
@@ -60,6 +71,10 @@ public enum Metal {
     AURORITE(Kind.ALLOY, "aurorite", "Aurorite", "Aurorita", 0xB58CFF),
     STAINLESS_STEEL(Kind.ALLOY, "stainless_steel", "Stainless Steel", "Aço Inox", 0xCFD6DD),
     DAMASCUS_STEEL(Kind.ALLOY, "damascus_steel", "Damascus Steel", "Aço Damasco", 0x7E848E), // folded on the anvil, not mixed
+    // Legendary alloys: two elements mixed in the furnace.
+    VAPORITE(Kind.ALLOY, "vaporite", "Vaporite", "Vaporita", 0xE07AE0),      // fire + ice
+    ECLIPSITE(Kind.ALLOY, "eclipsite", "Eclipsite", "Eclipsita", 0x6A4A20),  // shadow + light
+    TEMPESTITE(Kind.ALLOY, "tempestite", "Tempestite", "Tempestita", 0x5A7AE0), // lightning + water
 
     // ---- additives: go into the furnace tank to make alloys, but have no fluid or items of their own ----
     CARBON(Kind.ADDITIVE, "carbon", "Carbon", "Carbono", 0x2B2B2B);
@@ -132,6 +147,15 @@ public enum Metal {
 
     public static List<Metal> alloys() {
         return byKind(Kind.ALLOY);
+    }
+
+    /** Legendary metals (elements, their alloys and feelings): only a level 30 smith can forge them. */
+    public boolean isLegendary() {
+        return switch (this) {
+            case IGNITE, GLACITE, UMBRITE, SOLARITE, FULGURITE, ABYSSITE, RESOLVITE, COURAGITE, FURORITE, ESPERITE,
+                 VAPORITE, ECLIPSITE, TEMPESTITE -> true;
+            default -> false;
+        };
     }
 
     /** Metals the mod gives ingots, nuggets and blocks to: the 18 ore metals and the 8 alloys. */

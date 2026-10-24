@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 90,
+  "ingredient": "metallurgia:furorite_ingot",
+  "metal": "metallurgia:furorite"
+}

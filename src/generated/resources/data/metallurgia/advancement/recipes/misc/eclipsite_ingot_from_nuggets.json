@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_eclipsite_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:eclipsite_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:eclipsite_ingot_from_nuggets"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_eclipsite_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:eclipsite_ingot_from_nuggets"
+    ]
+  }
+}

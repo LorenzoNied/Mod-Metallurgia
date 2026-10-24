@@ -166,6 +166,36 @@ public final class ModMechanicTexts {
                 "Lanternas", "Lanterns",
                 "Portões", "Gates");
 
+        // ---- legendary metals ----
+        k("metallurgia.skill.too_low", "Só um ferreiro nível %s trabalha metais lendários.", "Only a level %s smith can work legendary metals.");
+        k("guide.metallurgia.special.wings", "Plana como a élitra", "Glides like an elytra");
+        k("guide.metallurgia.special.crown", "+2 corações", "+2 hearts");
+        k("guide.metallurgia.special.halo", "Regeneração", "Regeneration");
+        k("guide.metallurgia.special.horns", "Força", "Strength");
+        k("guide.metallurgia.special.scepter", "Raio do elemento (recarga 3 s)", "Elemental beam (3 s cooldown)");
+        g("legendary.title", "Metais Lendários", "Legendary Metals");
+        g("legendary.1", "Minérios dos elementos e dos sentimentos, só no Nether e no End. Precisam de picareta nível 6 (astrálio ou aurorita), do forno nível 5 (tijolos astrais) a mais de 3.500 °C e de ferreiro nível 30.",
+                "Ores of the elements and feelings, only in the Nether and the End. They need a level 6 pickaxe (astralium or aurorite), the level 5 furnace (astral bricks) above 3,500 °C and a level 30 smith.");
+        g("legendary.2", "Para chegar a 3.500 °C: pó de brasânio, soprador ligado, foles e chaminé.",
+                "To reach 3,500 °C: brasanium dust, a powered blower, bellows and a chimney.");
+        g("legendary.elements", "Elementos", "Elements");
+        g("legendary.3", "Ignita (fogo, Deltas de Basalto): queima e explode · armadura: imune a fogo\nGlaciar (gelo, Vale das Almas): congela · armadura: anda sobre a água\nUmbrita (sombra, ilhas do End): rouba vida e cega · armadura: invisível agachado\nSolarita (luz, alto nas ilhas do End): forte contra mortos-vivos · armadura: regenera no sol\nFulgurita (raio, Planaltos do End): chama raios · armadura: velocidade\nAbissita (abismo, embaixo das ilhas do End): puxa o alvo · armadura: respira e nada rápido",
+                "Ignite (fire, Basalt Deltas): burns and explodes · armor: fire immune\nGlacite (ice, Soul Sand Valley): freezes · armor: walks on water\nUmbrite (shadow, End islands): steals life and blinds · armor: invisible while sneaking\nSolarite (light, high on the End islands): strong against undead · armor: regenerates in the sun\nFulgurite (lightning, End Highlands): calls lightning · armor: speed\nAbyssite (abyss, under the End islands): pulls the target · armor: breathes and swims fast");
+        g("legendary.alloys", "Ligas de elementos", "Element alloys");
+        g("legendary.4", "No forno, meio a meio: Vaporita = Ignita + Glaciar (queima e congela) · Eclipsita = Umbrita + Solarita (+20% de dano) · Tempestita = Fulgurita + Abissita (raio que atinge todos em volta).",
+                "In the furnace, half and half: Vaporite = Ignite + Glacite (burns and freezes) · Eclipsite = Umbrite + Solarite (+20% damage) · Tempestite = Fulgurite + Abyssite (lightning that hits everyone around).");
+        g("legendary.feelings", "Sentimentos", "Feelings");
+        g("legendary.5", "Vontadita (força de vontade, ilha do dragão): quanto menos vida, mais forte · armadura: resistência\nCoragita (coragem, Ermos do Nether): mais dano em inimigos maiores · armadura: força\nFurorita (fúria, Floresta Carmesim): cada golpe seguido bate mais · armadura: pressa\nEsperita (esperança, ilhas do End): cada golpe cura um pouco · armadura: sobrevive a um golpe mortal por minuto",
+                "Resolvite (willpower, the dragon's island): the less health, the stronger · armor: resistance\nCouragite (courage, Nether Wastes): more damage to bigger foes · armor: strength\nFurorite (fury, Crimson Forest): each hit in a row hits harder · armor: haste\nEsperite (hope, End islands): each hit heals a little · armor: survives a deadly hit once a minute");
+        g("legendary.items", "Peças fantasy", "Fantasy pieces");
+        g("legendary.6", "Só em metais lendários: Asas (peitoral que plana), Coroa (+2 corações), Cetro (raio do elemento), Auréola (regeneração) e Chifres (força).",
+                "Legendary metals only: Wings (a chestplate that glides), Crown (+2 hearts), Scepter (elemental beam), Halo (regeneration) and Horns (strength).");
+        steps("anim_legendary",
+                "1. Minério lendário no Nether ou no End", "1. Legendary ore in the Nether or the End",
+                "2. Forno nível 5 bem quente", "2. A very hot level 5 furnace",
+                "3. Ferreiro nível 30 na bigorna", "3. Level 30 smith on the anvil",
+                "4. Armas com poderes, asas e coroa!", "4. Weapons with powers, wings and crown!");
+
         // ---- display blocks ----
         com.metallurgia.registry.ModDisplay.BLOCKS.keySet().forEach(name -> {
             var type = com.metallurgia.registry.ModDisplay.TYPES.get(name);

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_glacite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:glacite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:glacite_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_glacite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:glacite_block"
+    ]
+  }
+}

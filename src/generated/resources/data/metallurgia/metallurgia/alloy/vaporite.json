@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 60,
+      "metal": "ignite",
+      "min_percent": 40
+    },
+    {
+      "max_percent": 60,
+      "metal": "glacite",
+      "min_percent": 40
+    }
+  ],
+  "result": "vaporite"
+}

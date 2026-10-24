@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 1080,
+  "ingredient": "metallurgia:raw_glacite_block",
+  "metal": "metallurgia:glacite"
+}

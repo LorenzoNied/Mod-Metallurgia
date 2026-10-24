@@ -74,6 +74,12 @@ public final class ModAssembly {
                         new AssemblyRecipe(ModRegistries.shapeKey(kind.shape), kind.pieces, extras, entry.getValue().get(), kind.count, Optional.of(entry.getKey())));
             }
         }
+        // Fantasy pieces (legendary metals only, checked in AssemblyRecipe).
+        add(context, ForgedKind.WINGS, "plate", 4, item(Items.PHANTOM_MEMBRANE, 2), rivets(2));
+        add(context, ForgedKind.CROWN, "plate", 2, item(Items.DIAMOND, 1), rivets(2));
+        add(context, ForgedKind.HALO, "plate", 1, item(Items.GLOWSTONE_DUST, 2));
+        add(context, ForgedKind.HORNS, "plate", 2, item(Items.BONE, 2));
+        add(context, ForgedKind.SCEPTER, "handle", 1, item(Items.GOLD_INGOT, 1), rivets(1));
         // Chainmail: mail rings (drawplate) + leather lining.
         add(context, ForgedKind.MAIL_COIF, "rings", 10, item(Items.LEATHER, 1));
         add(context, ForgedKind.MAIL_SHIRT, "rings", 16, item(Items.LEATHER, 2));

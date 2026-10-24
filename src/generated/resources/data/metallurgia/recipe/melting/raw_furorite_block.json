@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 1080,
+  "ingredient": "metallurgia:raw_furorite_block",
+  "metal": "metallurgia:furorite"
+}

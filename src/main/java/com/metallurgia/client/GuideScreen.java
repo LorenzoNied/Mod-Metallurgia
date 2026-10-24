@@ -528,7 +528,11 @@ public class GuideScreen extends Screen {
     /** A forged item at Common quality in each shown metal, as the book shows it. */
     private List<ItemStack> forgedVariants(ForgedKind kind) {
         List<ItemStack> stacks = new ArrayList<>();
-        for (Metal metal : shownMetals()) {
+        // Fantasy pieces exist only in legendary metals: show those instead.
+        List<Metal> metals = kind.isFantasy()
+                ? java.util.Arrays.stream(Metal.values()).filter(Metal::isLegendary).filter(m -> ForgedStats.stats(minecraft.level.registryAccess(), m) != null).toList()
+                : shownMetals();
+        for (Metal metal : metals) {
             ItemStack stack = ModItems.FORGED.get(kind).toStack();
             ForgedStats.apply(stack, kind, metal, 30, false, minecraft.level.registryAccess());
             stacks.add(stack);

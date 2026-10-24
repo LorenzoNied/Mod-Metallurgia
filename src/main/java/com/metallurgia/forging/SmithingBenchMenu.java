@@ -80,6 +80,7 @@ public class SmithingBenchMenu extends AbstractContainerMenu {
         List<ItemStack> stacks = new ArrayList<>();
         for (int i = 0; i < 9; i++) stacks.add(grid.getItem(i));
         ItemStack output = AssemblyRecipe.find(stacks, level.registryAccess(), SmithSkill.level(player));
+                if (output != null && !SmithSkill.canWork(player, output.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) output = null; // legendary: level 30
         if (output != null) MakersMark.apply(output, player);
         result.setItem(0, output == null ? ItemStack.EMPTY : output);
         broadcastChanges();

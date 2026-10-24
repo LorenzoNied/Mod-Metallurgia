@@ -664,6 +664,27 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Legendary metals: need pickaxe level 6 and furnace level 5; fantasy pieces only in legendary metals; wings glide; resolvite hits harder when hurt. */
+    @GameTest
+    public void legendaryMetals(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var props = registries.lookupOrThrow(ModRegistries.METAL).getOrThrow(ModRegistries.key(Metal.IGNITE)).value();
+        helper.assertTrue(props.furnaceLevel() == 5 && props.meltingPoint() > 3500, "Ignite melts only in the level 5 furnace above 3,500 °C");
+        helper.assertTrue(Metal.IGNITE.tier() == MiningTier.ASTRAL, "Legendary ores need a level 6 pickaxe");
+        ItemStack ironWings = AssemblyRecipe.find(List.of(part(Metal.IRON, "plate", 30, false, 4), new ItemStack(Items.PHANTOM_MEMBRANE, 2), new ItemStack(Items.IRON_NUGGET, 2)), registries);
+        helper.assertTrue(ironWings == null, "No iron wings: fantasy pieces need a legendary metal");
+        ItemStack wings = AssemblyRecipe.find(List.of(part(Metal.FULGURITE, "plate", 30, false, 4), new ItemStack(Items.PHANTOM_MEMBRANE, 2), new ItemStack(Items.IRON_NUGGET, 2)), registries);
+        helper.assertTrue(wings != null && wings.has(net.minecraft.core.component.DataComponents.GLIDER), "Fulgurite wings glide");
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        helper.assertFalse(com.metallurgia.forging.SmithSkill.canWork(player, Metal.IGNITE), "A level 1 smith cannot work ignite");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.canWork(player, Metal.IRON), "...but can work iron");
+        var zombie = helper.spawn(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
+        player.setHealth(2);
+        float hurt = com.metallurgia.forging.LegendaryPowers.onHit(player, zombie, Metal.RESOLVITE, 10F);
+        helper.assertTrue(hurt > 14F, "Resolvite: almost dead = almost +50% damage, got " + hurt);
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/abyssite_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/abyssite_lantern_hanging"
+    }
+  }
+}

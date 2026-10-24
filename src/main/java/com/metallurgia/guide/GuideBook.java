@@ -134,6 +134,17 @@ public final class GuideBook {
             chapter("orders", () -> new ItemStack(Items.EMERALD), text("orders.1"), new Diagram("order"), text("orders.2")),
             chapter("decor", () -> com.metallurgia.registry.ModDecor.ITEMS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(Metal.COBALT).toStack(),
                     text("decor.1"), animation("anim_decor", 4, 61, 63), text("decor.2")),
+            chapter("legendary", () -> ModItems.INGOTS.get(Metal.SOLARITE).toStack(),
+                    text("legendary.1"), animation("anim_legendary", 4, 94, 79), text("legendary.2"),
+                    heading("legendary.elements"), text("legendary.3"),
+                    heading("legendary.alloys"), text("legendary.4"),
+                    heading("legendary.feelings"), text("legendary.5"),
+                    heading("legendary.items"), text("legendary.6"),
+                    new Showcase(ForgedKind.WINGS), new Assembly(ForgedKind.WINGS),
+                    new Showcase(ForgedKind.CROWN), new Assembly(ForgedKind.CROWN),
+                    new Showcase(ForgedKind.SCEPTER), new Assembly(ForgedKind.SCEPTER),
+                    new Showcase(ForgedKind.HALO), new Assembly(ForgedKind.HALO),
+                    new Showcase(ForgedKind.HORNS), new Assembly(ForgedKind.HORNS)),
             chapter("display", () -> com.metallurgia.registry.ModDisplay.ITEMS.get("oak_katana_rack").toStack(),
                     text("display.1"), animation("anim_display", 5, 72, 72), text("display.2"),
                     recipe("oak_wall_mount"), recipe("oak_katana_rack"), recipe("oak_armory_rack"), recipe("display_case"), recipe("stone_pedestal")),
@@ -164,6 +175,7 @@ public final class GuideBook {
         List<Block> blocks = new ArrayList<>(List.of(intro));
         for (ForgedKind kind : ForgedKind.values()) {
             if (kind.category != category) continue;
+            if (kind.isFantasy()) continue; // shown in the legendary metals chapter
             blocks.add(new Showcase(kind));
             blocks.add(new Assembly(kind));
         }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fulgurite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:fulgurite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:fulgurite_nugget"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fulgurite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:fulgurite_nugget"
+    ]
+  }
+}

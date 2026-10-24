@@ -1,0 +1,11 @@
+{
+  "extras": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:bone"
+    }
+  ],
+  "main_count": 2,
+  "main_shape": "metallurgia:plate",
+  "result": "metallurgia:forged_horns"
+}

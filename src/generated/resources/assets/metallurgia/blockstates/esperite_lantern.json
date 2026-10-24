@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/esperite_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/esperite_lantern_hanging"
+    }
+  }
+}

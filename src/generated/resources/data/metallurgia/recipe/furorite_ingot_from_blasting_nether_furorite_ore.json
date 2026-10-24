@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:nether_furorite_ore",
+  "result": {
+    "id": "metallurgia:furorite_ingot"
+  }
+}

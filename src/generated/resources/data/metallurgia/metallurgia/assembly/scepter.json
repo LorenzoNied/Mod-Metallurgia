@@ -1,0 +1,56 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:gold_ingot"
+    },
+    {
+      "ingredient": [
+        "minecraft:iron_nugget",
+        "minecraft:gold_nugget",
+        "minecraft:copper_nugget",
+        "metallurgia:tin_nugget",
+        "metallurgia:lead_nugget",
+        "metallurgia:zinc_nugget",
+        "metallurgia:silver_nugget",
+        "metallurgia:nickel_nugget",
+        "metallurgia:cobalt_nugget",
+        "metallurgia:titanium_nugget",
+        "metallurgia:platinum_nugget",
+        "metallurgia:brasanium_nugget",
+        "metallurgia:umbralium_nugget",
+        "metallurgia:tungsten_nugget",
+        "metallurgia:astralium_nugget",
+        "metallurgia:chromium_nugget",
+        "metallurgia:bismuth_nugget",
+        "metallurgia:orichalcum_nugget",
+        "metallurgia:mithril_nugget",
+        "metallurgia:adamantite_nugget",
+        "metallurgia:luminium_nugget",
+        "metallurgia:ignite_nugget",
+        "metallurgia:glacite_nugget",
+        "metallurgia:umbrite_nugget",
+        "metallurgia:solarite_nugget",
+        "metallurgia:fulgurite_nugget",
+        "metallurgia:abyssite_nugget",
+        "metallurgia:resolvite_nugget",
+        "metallurgia:couragite_nugget",
+        "metallurgia:furorite_nugget",
+        "metallurgia:esperite_nugget",
+        "metallurgia:bronze_nugget",
+        "metallurgia:brass_nugget",
+        "metallurgia:electrum_nugget",
+        "metallurgia:steel_nugget",
+        "metallurgia:nickel_steel_nugget",
+        "metallurgia:tungsten_carbide_nugget",
+        "metallurgia:aurorite_nugget",
+        "metallurgia:stainless_steel_nugget",
+        "metallurgia:damascus_steel_nugget",
+        "metallurgia:vaporite_nugget",
+        "metallurgia:eclipsite_nugget",
+        "metallurgia:tempestite_nugget"
+      ]
+    }
+  ],
+  "main_shape": "metallurgia:handle",
+  "result": "metallurgia:forged_scepter"
+}

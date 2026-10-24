@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 60,
+      "metal": "fulgurite",
+      "min_percent": 40
+    },
+    {
+      "max_percent": 60,
+      "metal": "abyssite",
+      "min_percent": 40
+    }
+  ],
+  "result": "tempestite"
+}

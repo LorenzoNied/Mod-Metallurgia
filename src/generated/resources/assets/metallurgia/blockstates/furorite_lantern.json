@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/furorite_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/furorite_lantern_hanging"
+    }
+  }
+}

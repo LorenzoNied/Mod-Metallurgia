@@ -62,6 +62,20 @@ public final class ModMetalStats {
         add(context, Metal.STAINLESS_STEEL, 700, 7.0F, 3.0F, 12, L3, 3, 7, 6, 2, 1.0F, 0F, 27, 0F, 0F, 0, 1F, 0F, 0F);
         // Damascus steel (steel folded with nickel on the anvil): a sharpened edge lasts twice as long.
         add(context, Metal.DAMASCUS_STEEL, 1100, 8.0F, 4.0F, 14, L3, 3, 7, 6, 3, 1.5F, 0F, 32, 0F, 0F, 0, 1F, 0F, 0F);
+        // Legendary metals: the strongest (their powers are in ForgedEvents / LegendaryPowers).
+        add(context, Metal.IGNITE, 2400, 10.0F, 6.0F, 20, L6, 3, 8, 6, 3, 3.5F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.GLACITE, 2400, 10.0F, 6.0F, 20, L6, 3, 8, 6, 3, 3.5F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.UMBRITE, 2300, 10.5F, 6.0F, 22, L6, 3, 8, 6, 3, 3.5F, 0.1F, 46, 0.01F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.SOLARITE, 2300, 10.5F, 6.0F, 22, L6, 3, 8, 6, 3, 3.5F, 0.1F, 46, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.FULGURITE, 2200, 11.0F, 6.0F, 20, L6, 3, 8, 6, 3, 3.5F, 0.1F, 45, 0.02F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.ABYSSITE, 2500, 10.0F, 6.0F, 20, L6, 3, 8, 6, 3, 3.5F, 0.15F, 50, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.RESOLVITE, 2800, 10.5F, 6.5F, 24, L6, 4, 9, 7, 4, 4.0F, 0.15F, 55, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.COURAGITE, 2600, 10.5F, 6.5F, 22, L6, 3, 8, 7, 3, 4.0F, 0.2F, 52, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.FURORITE, 2400, 11.0F, 7.0F, 18, L6, 3, 8, 6, 3, 3.5F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.ESPERITE, 2800, 10.5F, 6.0F, 26, L6, 4, 9, 7, 4, 4.0F, 0.1F, 55, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.VAPORITE, 2600, 10.5F, 6.5F, 22, L6, 3, 8, 7, 3, 3.5F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.ECLIPSITE, 2600, 11.0F, 6.5F, 24, L6, 3, 8, 7, 3, 3.5F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.TEMPESTITE, 2500, 11.5F, 6.5F, 22, L6, 3, 8, 7, 3, 3.5F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
     }
 
     private static void add(BootstrapContext<MetalStats> context, Metal metal, int durability, float speed, float attack, int enchant,

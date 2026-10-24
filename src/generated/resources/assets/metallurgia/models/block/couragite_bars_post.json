@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_post",
+  "textures": {
+    "bars": "metallurgia:block/couragite_bars",
+    "edge": "metallurgia:block/couragite_bars"
+  }
+}

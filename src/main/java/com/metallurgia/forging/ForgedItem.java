@@ -26,6 +26,14 @@ public class ForgedItem extends Item {
         return kind;
     }
 
+    /** The scepter casts a beam of its element. */
+    @Override
+    public net.minecraft.world.InteractionResult use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player,
+                                                     net.minecraft.world.InteractionHand hand) {
+        if (kind == ForgedKind.SCEPTER) return LegendaryPowers.castScepter(level, player, hand, player.getItemInHand(hand));
+        return super.use(level, player, hand);
+    }
+
     /** Sword-like weapons sweep (hit enemies around the target), like vanilla swords. */
     @Override
     public Component getName(ItemStack stack) {

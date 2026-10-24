@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * (build/clientgametest/screenshots). Used to check the book's pictures by eye.
  */
 public class ModClientGameTests implements FabricClientGameTest {
-    private static final List<String> CHAPTERS = List.of("display");
+    private static final List<String> CHAPTERS = List.of("legendary");
 
     public ModClientGameTests() {}
 

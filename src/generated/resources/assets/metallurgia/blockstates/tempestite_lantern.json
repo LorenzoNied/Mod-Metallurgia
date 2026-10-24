@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/tempestite_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/tempestite_lantern_hanging"
+    }
+  }
+}

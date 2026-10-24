@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_solarite_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:solarite_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:solarite_ingot_from_nuggets"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_solarite_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:solarite_ingot_from_nuggets"
+    ]
+  }
+}

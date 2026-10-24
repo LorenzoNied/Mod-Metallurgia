@@ -1,6 +1,9 @@
 {
   "values": [
     "metallurgia:forged_helmet",
-    "metallurgia:forged_mail_coif"
+    "metallurgia:forged_mail_coif",
+    "metallurgia:forged_crown",
+    "metallurgia:forged_halo",
+    "metallurgia:forged_horns"
   ]
 }

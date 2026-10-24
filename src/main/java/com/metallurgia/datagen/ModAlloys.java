@@ -23,7 +23,11 @@ public final class ModAlloys {
             new Alloy(Metal.TUNGSTEN_CARBIDE, List.of(new Ingredient(Metal.TUNGSTEN, 90, 96), new Ingredient(Metal.CARBON, 4, 10))),
             new Alloy(Metal.AURORITE, List.of(new Ingredient(Metal.ASTRALIUM, 70, 80), new Ingredient(Metal.PLATINUM, 20, 30))),
             // Stainless steel: steel with at least 10% chromium; it does not rust (keeps its durability in water).
-            new Alloy(Metal.STAINLESS_STEEL, List.of(new Ingredient(Metal.STEEL, 80, 90), new Ingredient(Metal.CHROMIUM, 10, 20)))
+            new Alloy(Metal.STAINLESS_STEEL, List.of(new Ingredient(Metal.STEEL, 80, 90), new Ingredient(Metal.CHROMIUM, 10, 20))),
+            // Legendary alloys: two elements, half and half.
+            new Alloy(Metal.VAPORITE, List.of(new Ingredient(Metal.IGNITE, 40, 60), new Ingredient(Metal.GLACITE, 40, 60))),
+            new Alloy(Metal.ECLIPSITE, List.of(new Ingredient(Metal.UMBRITE, 40, 60), new Ingredient(Metal.SOLARITE, 40, 60))),
+            new Alloy(Metal.TEMPESTITE, List.of(new Ingredient(Metal.FULGURITE, 40, 60), new Ingredient(Metal.ABYSSITE, 40, 60)))
     );
 
     public static void bootstrap(BootstrapContext<Alloy> context) {

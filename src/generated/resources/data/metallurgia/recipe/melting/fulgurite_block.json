@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 810,
+  "ingredient": "metallurgia:fulgurite_block",
+  "metal": "metallurgia:fulgurite"
+}

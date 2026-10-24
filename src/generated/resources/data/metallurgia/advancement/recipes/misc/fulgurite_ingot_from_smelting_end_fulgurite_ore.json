@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_end_fulgurite_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:end_fulgurite_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:fulgurite_ingot_from_smelting_end_fulgurite_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_end_fulgurite_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:fulgurite_ingot_from_smelting_end_fulgurite_ore"
+    ]
+  }
+}

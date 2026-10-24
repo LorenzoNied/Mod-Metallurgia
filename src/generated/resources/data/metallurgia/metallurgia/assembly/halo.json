@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:glowstone_dust"
+    }
+  ],
+  "main_shape": "metallurgia:plate",
+  "result": "metallurgia:forged_halo"
+}

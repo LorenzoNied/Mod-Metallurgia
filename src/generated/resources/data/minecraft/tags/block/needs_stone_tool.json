@@ -24,6 +24,9 @@
     "metallurgia:tungsten_carbide_block",
     "metallurgia:aurorite_block",
     "metallurgia:stainless_steel_block",
-    "metallurgia:damascus_steel_block"
+    "metallurgia:damascus_steel_block",
+    "metallurgia:vaporite_block",
+    "metallurgia:eclipsite_block",
+    "metallurgia:tempestite_block"
   ]
 }

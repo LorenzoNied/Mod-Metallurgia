@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:nether_couragite_ore",
+  "result": {
+    "id": "metallurgia:couragite_ingot"
+  }
+}

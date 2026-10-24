@@ -32,11 +32,11 @@ public class ModItemTagsProvider extends FabricTagsProvider<Item> {
                 case AXE, WAR_AXE -> ItemTags.AXES;
                 case SHOVEL -> ItemTags.SHOVELS;
                 case HOE -> ItemTags.HOES;
-                case HELMET, MAIL_COIF -> ItemTags.HEAD_ARMOR;
-                case CHESTPLATE, MAIL_SHIRT -> ItemTags.CHEST_ARMOR;
+                                case HELMET, MAIL_COIF, CROWN, HALO, HORNS -> ItemTags.HEAD_ARMOR;
+                                case CHESTPLATE, MAIL_SHIRT, WINGS -> ItemTags.CHEST_ARMOR;
                 case LEGGINGS, MAIL_LEGGINGS -> ItemTags.LEG_ARMOR;
                 case BOOTS, MAIL_BOOTS -> ItemTags.FOOT_ARMOR;
-                case TONGS, SHIELD, HORSE_ARMOR, HORSESHOES -> null;
+                                case TONGS, SHIELD, HORSE_ARMOR, HORSESHOES, SCEPTER -> null;
                 default -> ItemTags.SWORDS; // every other weapon takes sword enchantments (sharpness, looting...)
             };
             if (tag != null) builder(tag).add(ModItems.FORGED.get(kind).key());

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_post_ends",
+  "textures": {
+    "bars": "metallurgia:block/tempestite_bars",
+    "edge": "metallurgia:block/tempestite_bars"
+  }
+}

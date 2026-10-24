@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_cap",
+  "textures": {
+    "bars": "metallurgia:block/esperite_bars",
+    "edge": "metallurgia:block/esperite_bars"
+  }
+}

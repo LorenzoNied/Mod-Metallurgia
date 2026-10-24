@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_solarite_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:solarite_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:solarite_ingot_from_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_solarite_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:solarite_ingot_from_block"
+    ]
+  }
+}
