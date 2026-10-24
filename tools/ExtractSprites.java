@@ -9,7 +9,7 @@ import javax.imageio.ImageIO;
 
 /**
  * Cuts the pieces out of a concept sheet (a grid of drawings with a name under each one, like the
- * ones made with ChatGPT/Codex) and saves each one as a 32x32 sprite with a transparent background.
+ * ones made with ChatGPT/Codex) and saves each one as a square sprite (32x32, or -Dsize=64) with a transparent background.
  *
  * Run from the project folder:
  *   java tools/ExtractSprites.java <sheet.png> <output folder> <name1> <name2> ...   (names in reading order)
@@ -19,13 +19,22 @@ import javax.imageio.ImageIO;
  * by taking the center pixel of each block (keeps pixel art crisp). Handle down, centered.
  */
 public class ExtractSprites {
-    static final int SIZE = 32;
+    /** Sprite size: 32 by default, or e.g. java -Dsize=64 tools/ExtractSprites.java ... for the detailed sheets. */
+    static final int SIZE = Integer.getInteger("size", 32);
 
     public static void main(String[] args) throws IOException {
         BufferedImage sheet = ImageIO.read(new File(args[0]));
         File out = new File(args[1]);
         out.mkdirs();
         List<Integer> rows = lines(sheet, true), cols = lines(sheet, false);
+        // -Dgrid=5x3: the drawings may cover parts of the inner lines, so only trust the outer frame
+        // and split it evenly into the given number of columns and rows.
+        String grid = System.getProperty("grid");
+        if (grid != null) {
+            int nc = Integer.parseInt(grid.split("x")[0]), nr = Integer.parseInt(grid.split("x")[1]);
+            rows = even(rows.get(0), rows.get(rows.size() - 1), nr);
+            cols = even(cols.get(0), cols.get(cols.size() - 1), nc);
+        }
         System.out.println("Grid: " + (cols.size() - 1) + " x " + (rows.size() - 1));
         int index = 2;
         for (int r = 0; r + 1 < rows.size() && index < args.length; r++) {
@@ -36,6 +45,12 @@ public class ExtractSprites {
             }
         }
         System.out.println("Saved " + (index - 2) + " sprites to " + out);
+    }
+
+    static List<Integer> even(int from, int to, int parts) {
+        List<Integer> list = new ArrayList<>();
+        for (int i = 0; i <= parts; i++) list.add(from + (to - from) * i / parts);
+        return list;
     }
 
     /** Positions of the grid lines: rows (or columns) where most pixels are the gray line color. */

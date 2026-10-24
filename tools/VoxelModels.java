@@ -22,7 +22,9 @@ public class VoxelModels {
     static final String ASSETS = "src/main/resources/assets/metallurgia/";
 
     public static void main(String[] args) throws IOException {
-        File[] metals = new File("art/sprites").listFiles(File::isDirectory);
+        // Detailed 64x64 sprites (art/sprites64, cut by Codex) win over the 32x32 ones (art/sprites).
+        File source = new File("art/sprites64").isDirectory() ? new File("art/sprites64") : new File("art/sprites");
+        File[] metals = source.listFiles(File::isDirectory);
         if (metals == null) return;
         int count = 0;
         for (File metal : metals) {
