@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * (build/clientgametest/screenshots). Used to check the book's pictures by eye.
  */
 public class ModClientGameTests implements FabricClientGameTest {
-    private static final List<String> CHAPTERS = List.of("decor", "chainmail", "skill", "arrows", "tempering", "mark");
+    private static final List<String> CHAPTERS = List.of("display");
 
     public ModClientGameTests() {}
 
@@ -64,6 +64,26 @@ public class ModClientGameTests implements FabricClientGameTest {
             world.getServer().runCommand("tp @a ~ ~ ~ 180 20");
             context.waitTicks(40);
             context.takeScreenshot("metallurgia_furnace_world");
+
+            // The display blocks in a row, each with an iron sword (to check the items sit right).
+            world.getServer().runOnServer(server -> {
+                ServerLevel level = server.overworld();
+                var player = server.getPlayerList().getPlayers().getFirst();
+                BlockPos start = player.blockPosition().north(4).west(4).east(0);
+                String[] names = {"oak_wall_mount", "spruce_katana_rack", "dark_oak_armory_rack", "display_case", "stone_pedestal"};
+                for (int i = 0; i < names.length; i++) {
+                    BlockPos p = start.east(i * 2);
+                    var block = com.metallurgia.registry.ModDisplay.BLOCKS.get(names[i]).get();
+                    if (i == 0) level.setBlockAndUpdate(p.north(), Blocks.STONE_BRICKS.defaultBlockState());
+                    level.setBlockAndUpdate(p, block.defaultBlockState().setValue(com.metallurgia.display.DisplayBlock.FACING, Direction.SOUTH));
+                    if (level.getBlockEntity(p) instanceof com.metallurgia.display.DisplayBlockEntity display) {
+                        for (int s = 0; s < display.type().slots; s++) display.setItem(s, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+                    }
+                }
+            });
+            world.getServer().runCommand("tp  ~ ~ ~ 180 10");
+            context.waitTicks(40);
+            context.takeScreenshot("metallurgia_display_blocks");
 
             OpenGuidePayload payload = world.getServer().computeOnServer(server -> GuideBookItem.createPayload(server.overworld()));
             context.setScreen(() -> new GuideScreen(payload));

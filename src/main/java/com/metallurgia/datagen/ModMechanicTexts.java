@@ -166,6 +166,38 @@ public final class ModMechanicTexts {
                 "Lanternas", "Lanterns",
                 "Portões", "Gates");
 
+        // ---- display blocks ----
+        com.metallurgia.registry.ModDisplay.BLOCKS.keySet().forEach(name -> {
+            var type = com.metallurgia.registry.ModDisplay.TYPES.get(name);
+            var wood = com.metallurgia.registry.ModDisplay.MATERIALS.get(name);
+            String pt = switch (type) {
+                case WALL_MOUNT -> "Suporte de Parede de " + wood.portuguese();
+                case KATANA_RACK -> "Suporte de Katana de " + wood.portuguese();
+                case ARMORY_RACK -> "Armeiro de " + wood.portuguese();
+                case DISPLAY_CASE -> "Vitrine";
+                case PEDESTAL -> "Pedestal de Pedra";
+            };
+            String en = switch (type) {
+                case WALL_MOUNT -> wood.english() + " Wall Mount";
+                case KATANA_RACK -> wood.english() + " Katana Rack";
+                case ARMORY_RACK -> wood.english() + " Armory Rack";
+                case DISPLAY_CASE -> "Display Case";
+                case PEDESTAL -> "Stone Pedestal";
+            };
+            k("block.metallurgia." + name, pt, en);
+        });
+        g("display.title", "Expositores", "Display Blocks");
+        g("display.1", "Clique direito com qualquer item para expor; com a mão vazia, tira. Agachado + mão vazia gira o item (suporte de parede e pedestal). Olhe para o item para ver o nome e a qualidade.",
+                "Right-click with any item to display it; with an empty hand, take it back. Sneak + empty hand turns the item (wall mount and pedestal). Look at the item to see its name and quality.");
+        g("display.2", "Suporte de Parede (1 item, na parede) · Suporte de Katana (2 espadas deitadas) · Armeiro (4 em pé) · Vitrine (o item flutua girando) · Pedestal de Pedra (espada cravada).",
+                "Wall Mount (1 item, on a wall) · Katana Rack (2 swords lying) · Armory Rack (4 standing) · Display Case (the item floats, turning) · Stone Pedestal (sword in the stone).");
+        steps("anim_display",
+                "Suporte de Parede", "Wall Mount",
+                "Suporte de Katana", "Katana Rack",
+                "Armeiro", "Armory Rack",
+                "Vitrine", "Display Case",
+                "Pedestal de Pedra", "Stone Pedestal");
+
         // ---- h) chimney ----
         k("block.metallurgia.chimney", "Chaminé", "Chimney");
         g("chimney.title", "Chaminé", "Chimney");

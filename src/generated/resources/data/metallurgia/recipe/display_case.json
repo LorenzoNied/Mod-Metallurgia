@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "G": "minecraft:glass",
+    "S": "minecraft:smooth_stone"
+  },
+  "pattern": [
+    "GGGG",
+    "G  G",
+    "SSSS"
+  ],
+  "result": {
+    "id": "metallurgia:display_case"
+  }
+}

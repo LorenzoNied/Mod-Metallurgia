@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/display/pedestal",
+  "textures": {
+    "stone": "minecraft:block/stone_bricks",
+    "top": "minecraft:block/mossy_stone_bricks"
+  }
+}

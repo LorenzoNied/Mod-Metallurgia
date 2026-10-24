@@ -1,0 +1,13 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "B": "minecraft:stone_bricks"
+  },
+  "pattern": [
+    " BB ",
+    "BBBB"
+  ],
+  "result": {
+    "id": "metallurgia:stone_pedestal"
+  }
+}

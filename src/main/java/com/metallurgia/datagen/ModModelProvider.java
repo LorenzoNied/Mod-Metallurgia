@@ -165,6 +165,33 @@ public class ModModelProvider extends FabricModelProvider {
         }
     }
 
+    /** Display blocks: hand-made parent models (models/block/display) filled with vanilla wood, glass and stone textures, turned by facing. */
+    private void displayModels(BlockModelGenerators blockModels) {
+        TextureSlot planks = TextureSlot.create("planks"), log = TextureSlot.create("log"), base = TextureSlot.create("base"),
+                glass = TextureSlot.create("glass"), stone = TextureSlot.create("stone"), top = TextureSlot.create("top");
+        com.metallurgia.registry.ModDisplay.BLOCKS.forEach((name, block) -> {
+            var type = com.metallurgia.registry.ModDisplay.TYPES.get(name);
+            var wood = com.metallurgia.registry.ModDisplay.MATERIALS.get(name);
+            String parent = type == com.metallurgia.display.DisplayType.PEDESTAL ? "pedestal" : type.id;
+            TextureMapping textures = new TextureMapping();
+            ModelTemplate template;
+            if (wood != null) {
+                textures.put(planks, new Material(Identifier.withDefaultNamespace("block/" + wood.planksTexture())))
+                        .put(log, new Material(Identifier.withDefaultNamespace("block/" + wood.logTexture())));
+                template = new ModelTemplate(Optional.of(id("block/display/" + parent)), Optional.empty(), planks, log);
+            } else if (type == com.metallurgia.display.DisplayType.DISPLAY_CASE) {
+                textures.put(base, new Material(Identifier.withDefaultNamespace("block/smooth_stone"))).put(glass, new Material(Identifier.withDefaultNamespace("block/glass")));
+                template = new ModelTemplate(Optional.of(id("block/display/" + parent)), Optional.empty(), base, glass);
+            } else {
+                textures.put(stone, new Material(Identifier.withDefaultNamespace("block/stone_bricks"))).put(top, new Material(Identifier.withDefaultNamespace("block/mossy_stone_bricks")));
+                template = new ModelTemplate(Optional.of(id("block/display/" + parent)), Optional.empty(), stone, top);
+            }
+            Identifier model = template.create(block.get(), textures, blockModels.modelOutput);
+            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block.get(), BlockModelGenerators.plainVariant(model))
+                    .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        });
+    }
+
     /** Bars, chains and lanterns use the vanilla models with their own textures; gates use the metal block texture. */
     private void decorModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         for (Metal metal : Metal.ingotMetals()) {
@@ -287,6 +314,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockModels.createTrivialCube(ModBlocks.SLAG_BRICKS.get());
         blockModels.createTrivialBlock(ModBlocks.DRAWPLATE.get(), TexturedModel.CUBE_TOP);
         decorModels(blockModels, itemModels);
+        displayModels(blockModels);
         itemModels.generateFlatItem(ModItems.SLAG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SKIMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         ModItems.CRUSHED.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));

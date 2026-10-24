@@ -158,6 +158,7 @@ public final class ModItems {
 
     static {
         ModDecor.registerItems();
+        ModDisplay.registerItems();
     }
 
     // ---- guide ----

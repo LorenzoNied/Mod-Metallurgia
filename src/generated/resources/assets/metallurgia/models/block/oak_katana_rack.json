@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/display/katana_rack",
+  "textures": {
+    "log": "minecraft:block/oak_log",
+    "planks": "minecraft:block/oak_planks"
+  }
+}

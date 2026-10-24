@@ -46,5 +46,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.processing.CrusherBlockEntity>> CRUSHER =
             BLOCK_ENTITIES.register("crusher", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.processing.CrusherBlockEntity::new, ModBlocks.CRUSHER.get()).build());
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.display.DisplayBlockEntity>> DISPLAY =
+            BLOCK_ENTITIES.register("display", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.display.DisplayBlockEntity::new, ModDisplay.allBlocks()).build());
+
     private ModBlockEntities() {}
 }

@@ -1,0 +1,14 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "L": "minecraft:spruce_log",
+    "P": "minecraft:spruce_planks"
+  },
+  "pattern": [
+    "PPPP",
+    " LL "
+  ],
+  "result": {
+    "id": "metallurgia:spruce_wall_mount"
+  }
+}

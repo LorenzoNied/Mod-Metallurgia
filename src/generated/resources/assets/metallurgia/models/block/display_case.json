@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/display/display_case",
+  "textures": {
+    "base": "minecraft:block/smooth_stone",
+    "glass": "minecraft:block/glass"
+  }
+}

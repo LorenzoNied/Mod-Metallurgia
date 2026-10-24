@@ -1,0 +1,14 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "L": "minecraft:dark_oak_log",
+    "P": "minecraft:dark_oak_planks"
+  },
+  "pattern": [
+    "PPPP",
+    " LL "
+  ],
+  "result": {
+    "id": "metallurgia:dark_oak_wall_mount"
+  }
+}

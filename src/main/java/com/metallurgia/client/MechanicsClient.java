@@ -16,6 +16,8 @@ public class MechanicsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(ModEntities.FORGED_ARROW.get(), ForgedArrowRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(com.metallurgia.registry.ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
+        DisplayHud.register();
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             // Temper: changing color (with a hint to lock it), or the locked color and what it does.
             Long start = stack.get(ModDataComponents.TEMPER_START.get());

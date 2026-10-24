@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/display/wall_mount",
+  "textures": {
+    "log": "minecraft:block/oak_log",
+    "planks": "minecraft:block/oak_planks"
+  }
+}

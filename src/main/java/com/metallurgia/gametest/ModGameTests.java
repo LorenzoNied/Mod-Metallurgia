@@ -647,6 +647,23 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Display blocks: an item goes in the aimed slot (katana rack: upper or lower), the pedestal turns, breaking drops the items. */
+    @GameTest
+    public void displayBlocks(GameTestHelper helper) {
+        var rack = com.metallurgia.registry.ModDisplay.BLOCKS.get("oak_katana_rack").get();
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, rack.defaultBlockState());
+        var display = helper.getBlockEntity(pos, com.metallurgia.display.DisplayBlockEntity.class);
+        helper.assertTrue(display.type().slots == 2, "The katana rack holds 2");
+        helper.assertTrue(rack.type().slotAt(0.5, 0.2) == 0 && rack.type().slotAt(0.5, 0.8) == 1, "Low click = lower sword, high click = upper sword");
+        display.setItem(1, new ItemStack(Items.IRON_SWORD));
+        helper.assertTrue(display.item(1).is(Items.IRON_SWORD) && display.item(0).isEmpty(), "The sword sits on the upper rest");
+        helper.assertTrue(com.metallurgia.display.DisplayType.ARMORY_RACK.slotAt(0.9, 0.5) == 3, "Right side of the armory rack = 4th slot");
+        helper.destroyBlock(pos);
+        helper.assertItemEntityPresent(Items.IRON_SWORD, pos, 2.0);
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

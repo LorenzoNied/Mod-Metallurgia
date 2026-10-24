@@ -1840,6 +1840,55 @@ public class GenerateTextures {
             decorFrames.add(boxes);
         }
         saveFrames(decorFrames, 34, out, "anim_decor");
+        // 17. Display blocks: wall mount, katana rack, armory rack, display case, pedestal, each with a sword.
+        BufferedImage plank = solid(0xA8824E, 100), logTex = solid(0x6B5030, 101), glassTex = solid(0xD8F0F4, 102), stoneTex = solid(0x8A8A86, 103);
+        BufferedImage swordTex = solid(0xC8CCD4, 104), gripTex = solid(0x5A3A22, 105);
+        var displayFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 5; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            switch (i) {
+                case 0 -> { // wall plank with a sword hanging across it
+                    boxes.add(box(0, 0, 0, 0.12, 1, 1, stoneTex));
+                    boxes.add(box(0.12, 0.2, 0.15, 0.2, 0.8, 0.85, plank));
+                    boxes.add(box(0.2, 0.47, 0.25, 0.25, 0.53, 0.85, swordTex));
+                    boxes.add(box(0.2, 0.46, 0.08, 0.25, 0.54, 0.25, gripTex));
+                }
+                case 1 -> { // katana rack: base, two posts, two swords lying
+                    boxes.add(box(0, 0, 0.25, 1, 0.12, 0.75, plank));
+                    boxes.add(box(0.1, 0.12, 0.4, 0.22, 0.75, 0.6, logTex));
+                    boxes.add(box(0.78, 0.12, 0.4, 0.9, 0.75, 0.6, logTex));
+                    for (int s = 0; s < 2; s++) {
+                        double y = 0.33 + s * 0.3;
+                        boxes.add(box(0.05, y, 0.47, 0.75, y + 0.05, 0.53, swordTex));
+                        boxes.add(box(0.75, y, 0.47, 0.98, y + 0.05, 0.53, gripTex));
+                    }
+                }
+                case 2 -> { // armory rack: back board and four standing swords
+                    boxes.add(box(0, 0, 0, 1, 1, 0.12, plank));
+                    boxes.add(box(0, 0, 0, 1, 0.1, 0.6, plank));
+                    for (int s = 0; s < 4; s++) {
+                        double x = 0.1 + s * 0.24;
+                        boxes.add(box(x, 0.1, 0.3, x + 0.05, 0.75, 0.35, swordTex));
+                        boxes.add(box(x, 0.75, 0.3, x + 0.05, 0.95, 0.35, gripTex));
+                    }
+                }
+                case 3 -> { // display case: stone base, glass, a sword floating inside
+                    boxes.add(box(0, 0, 0, 1, 0.12, 1, stoneTex));
+                    boxes.add(box(0.4, 0.3, 0.48, 0.6, 0.85, 0.52, swordTex));
+                    boxes.add(box(0.06, 0.12, 0.94, 0.94, 0.94, 1.0, glassTex));
+                    boxes.add(box(0.94, 0.12, 0.06, 1.0, 0.94, 0.94, glassTex));
+                    boxes.add(box(0, 0.94, 0, 1, 1, 1, stoneTex));
+                }
+                default -> { // pedestal with a sword standing point down
+                    boxes.add(box(0.12, 0, 0.12, 0.88, 0.32, 0.88, stoneTex));
+                    boxes.add(box(0.47, 0.3, 0.47, 0.53, 1.0, 0.53, swordTex));
+                    boxes.add(box(0.35, 1.0, 0.45, 0.65, 1.05, 0.55, swordTex));
+                    boxes.add(box(0.47, 1.05, 0.47, 0.53, 1.3, 0.53, gripTex));
+                }
+            }
+            displayFrames.add(boxes);
+        }
+        saveFrames(displayFrames, 34, out, "anim_display");
         System.out.println("Generated guide animations");
     }
 }

@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "L": "minecraft:spruce_log",
+    "P": "minecraft:spruce_planks"
+  },
+  "pattern": [
+    "PPPP",
+    "LLLL",
+    "PPPP"
+  ],
+  "result": {
+    "id": "metallurgia:spruce_armory_rack"
+  }
+}

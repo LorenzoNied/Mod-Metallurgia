@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "L": "minecraft:oak_log",
+    "P": "minecraft:oak_planks"
+  },
+  "pattern": [
+    "PPPP",
+    "LLLL",
+    "PPPP"
+  ],
+  "result": {
+    "id": "metallurgia:oak_armory_rack"
+  }
+}

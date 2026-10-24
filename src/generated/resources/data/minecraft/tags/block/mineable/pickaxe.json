@@ -200,6 +200,8 @@
     "metallurgia:tungsten_carbide_gate",
     "metallurgia:aurorite_gate",
     "metallurgia:stainless_steel_gate",
-    "metallurgia:damascus_steel_gate"
+    "metallurgia:damascus_steel_gate",
+    "metallurgia:display_case",
+    "metallurgia:stone_pedestal"
   ]
 }
