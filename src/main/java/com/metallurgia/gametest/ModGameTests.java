@@ -590,6 +590,25 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Maker's mark: the smith's name goes on the item; a masterwork gets a golden legendary name that stays the same. */
+    @GameTest
+    public void makersMark(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        ItemStack common = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
+        ForgedStats.apply(common, ForgedKind.LONGSWORD, Metal.IRON, 30, false, helper.getLevel().registryAccess());
+        com.metallurgia.forging.MakersMark.apply(common, player);
+        helper.assertTrue(player.getName().getString().equals(common.get(ModDataComponents.FORGER.get())), "The smith's name is on the item");
+        helper.assertFalse(common.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME), "A common item gets no legendary name");
+        ItemStack master = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
+        ForgedStats.apply(master, ForgedKind.LONGSWORD, Metal.IRON, 100, false, helper.getLevel().registryAccess());
+        com.metallurgia.forging.MakersMark.apply(master, player);
+        ItemStack again = master.copy();
+        com.metallurgia.forging.MakersMark.apply(again, player);
+        helper.assertTrue(master.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME) && master.has(net.minecraft.core.component.DataComponents.LORE), "A masterwork gets a name and a story");
+        helper.assertTrue(master.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME).equals(again.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME)), "The name stays the same");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

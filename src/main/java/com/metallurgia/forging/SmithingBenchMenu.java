@@ -29,6 +29,7 @@ public class SmithingBenchMenu extends AbstractContainerMenu {
 
     private final ContainerLevelAccess access;
     private final Level level;
+    private final Player player; // the smith: his name goes on what he forges
     private final ResultContainer result = new ResultContainer();
     private final Container grid = new SimpleContainer(9) {
         @Override
@@ -46,6 +47,7 @@ public class SmithingBenchMenu extends AbstractContainerMenu {
         super(ModMenus.SMITHING_BENCH.get(), containerId);
         this.access = access;
         this.level = inventory.player.level();
+        this.player = inventory.player;
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 addSlot(new Slot(grid, col + row * 3, 30 + col * 18, 17 + row * 18));
@@ -72,6 +74,7 @@ public class SmithingBenchMenu extends AbstractContainerMenu {
         List<ItemStack> stacks = new ArrayList<>();
         for (int i = 0; i < 9; i++) stacks.add(grid.getItem(i));
         ItemStack output = AssemblyRecipe.find(stacks, level.registryAccess());
+        if (output != null) MakersMark.apply(output, player);
         result.setItem(0, output == null ? ItemStack.EMPTY : output);
         broadcastChanges();
     }

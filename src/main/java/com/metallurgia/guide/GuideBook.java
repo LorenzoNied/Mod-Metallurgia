@@ -113,6 +113,7 @@ public final class GuideBook {
                     assembly(ForgedKind.PICKAXE), assembly(ForgedKind.AXE), assembly(ForgedKind.SHOVEL), assembly(ForgedKind.HOE),
                     assembly(ForgedKind.HAMMER), assembly(ForgedKind.TONGS),
                     text("assembly.3")),
+            chapter("mark", () -> new ItemStack(Items.NAME_TAG), text("mark.1"), animation("anim_masterwork", 3, 49, 53), text("mark.2")),
             chapter("weapons", () -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack(),
                     gallery(ForgedKind.Category.WEAPON, text("weapons.1"), text("weapons.2"))),
             chapter("armor", () -> ModItems.FORGED.get(ForgedKind.CHESTPLATE).toStack(),

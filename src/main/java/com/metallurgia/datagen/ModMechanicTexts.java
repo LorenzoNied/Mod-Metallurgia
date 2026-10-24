@@ -99,6 +99,37 @@ public final class ModMechanicTexts {
                 "Roxo: equilibrada", "Purple: balanced",
                 "Azul: flexível, dura mais", "Blue: flexible, lasts longer");
 
+        // ---- maker's mark and legendary names ----
+        k("tooltip.metallurgia.forger", "Forjada por %s", "Forged by %s");
+        k("legend.metallurgia.name", "%s %s", "%s %s");
+        String[][] epithets = {
+                {"do Inverno Antigo", "of the Ancient Winter"}, {"do Último Juramento", "of the Last Oath"}, {"do Rei Caído", "of the Fallen King"},
+                {"da Aurora Rubra", "of the Crimson Dawn"}, {"da Tempestade", "of the Storm"}, {"do Lobo Cinzento", "of the Grey Wolf"},
+                {"da Chama Eterna", "of the Eternal Flame"}, {"da Sombra Silenciosa", "of the Silent Shadow"}, {"da Montanha", "of the Mountain"},
+                {"da Estrela Partida", "of the Broken Star"}, {"do Dragão Adormecido", "of the Sleeping Dragon"}, {"da Maré Negra", "of the Black Tide"},
+                {"do Primeiro Ferreiro", "of the First Smith"}, {"da Coroa de Ferro", "of the Iron Crown"}, {"do Juramento de Sangue", "of the Blood Oath"},
+                {"da Última Luz", "of the Last Light"}};
+        for (int i = 0; i < epithets.length; i++) k("legend.metallurgia.epithet." + i, epithets[i][0], epithets[i][1]);
+        String[][] stories = {
+                {"Dizem que foi temperada na neve de um pico sem nome.", "They say it was quenched in the snow of a nameless peak."},
+                {"O martelo cantou mil vezes antes de ela nascer.", "The hammer sang a thousand times before it was born."},
+                {"Nenhum rei a empunhou que não tenha vencido.", "No king who wielded it ever lost."},
+                {"Brilha quando o perigo está perto.", "It gleams when danger is near."},
+                {"Feita numa noite de tempestade, com fogo de raio.", "Made on a stormy night, with fire from lightning."},
+                {"O ferreiro guardou um pouco da alma nela.", "The smith kept a little of his soul in it."},
+                {"Atravessou três guerras e nunca perdeu o fio.", "It went through three wars and never lost its edge."},
+                {"Os anões juram que foi roubada de suas forjas.", "The dwarves swear it was stolen from their forges."}};
+        for (int i = 0; i < stories.length; i++) k("legend.metallurgia.story." + i, stories[i][0], stories[i][1]);
+        g("mark.title", "Marca do Ferreiro", "Smith's Mark");
+        g("mark.1", "Tudo que você monta na Bancada de Ferreiro leva o seu nome: «Forjada por você».",
+                "Everything you assemble on the Smithing Bench carries your name: «Forged by you».");
+        g("mark.2", "Obras-primas (pureza alta) ganham um nome lendário em dourado, como «Espada Longa do Inverno Antigo», e uma frase de história.",
+                "Masterworks (high purity) get a legendary golden name, like «Longsword of the Ancient Winter», and a line of story.");
+        steps("anim_masterwork",
+                "1. Peça montada na bancada", "1. Piece assembled on the bench",
+                "2. Pureza de obra-prima...", "2. Masterwork purity...",
+                "3. Ganha um nome lendário!", "3. It gets a legendary name!");
+
         // ---- h) chimney ----
         k("block.metallurgia.chimney", "Chaminé", "Chimney");
         g("chimney.title", "Chaminé", "Chimney");

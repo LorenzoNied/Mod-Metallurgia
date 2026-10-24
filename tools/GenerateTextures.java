@@ -1736,6 +1736,18 @@ public class GenerateTextures {
             temperFrames.add(boxes);
         }
         saveFrames(temperFrames, 30, out, "anim_tempering");
+        // 14. Masterwork: a finished sword, golden sparkles, the sword shining gold.
+        BufferedImage gold = solid(0xFFD040, 70), goldBlade = solid(0xE8D890, 71);
+        var markFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            anvil(boxes, anvilSide, anvilTop);
+            blade(boxes, i == 2 ? goldBlade : steel, wood, 0.75);
+            if (i >= 1) sparks(boxes, 0.6, 0.85, 0.5, gold, 20 + i);
+            if (i == 2) boxes.add(box(0.3, 0.8, 0.49, 1.0, 0.81, 0.51, shine));
+            markFrames.add(boxes);
+        }
+        saveFrames(markFrames, 30, out, "anim_masterwork");
         System.out.println("Generated guide animations");
     }
 }

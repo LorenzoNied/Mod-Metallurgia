@@ -24,6 +24,8 @@ public class MechanicsClient implements ClientModInitializer {
                 lines.add(Component.translatable("tooltip.metallurgia.tempering", Temper.at(start, level.getGameTime()).displayName()));
                 lines.add(Component.translatable("tooltip.metallurgia.tempering.hint").withStyle(ChatFormatting.DARK_GRAY));
             }
+            String forger = stack.get(ModDataComponents.FORGER.get());
+            if (forger != null) lines.add(Component.translatable("tooltip.metallurgia.forger", forger).withStyle(ChatFormatting.GRAY));
             Temper temper = stack.get(ModDataComponents.TEMPER.get());
             if (temper != null) {
                 lines.add(Component.translatable("tooltip.metallurgia.temper", temper.displayName(),

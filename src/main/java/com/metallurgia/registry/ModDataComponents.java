@@ -101,5 +101,11 @@ public final class ModDataComponents {
                     .persistent(com.metallurgia.forging.Temper.CODEC)
                     .networkSynchronized(com.metallurgia.forging.Temper.STREAM_CODEC));
 
+    /** Name of the smith who assembled a forged item ("Forjada por ..."). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> FORGER =
+            COMPONENTS.registerComponentType("forger", builder -> builder
+                    .persistent(Codec.string(1, 64))
+                    .networkSynchronized(ByteBufCodecs.STRING_UTF8));
+
     private ModDataComponents() {}
 }
