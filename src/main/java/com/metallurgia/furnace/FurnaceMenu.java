@@ -36,7 +36,8 @@ public class FurnaceMenu extends AbstractContainerMenu {
     public static final int DATA_SIZE = 11;         // 3 or 5
     public static final int DATA_ALLOY_HINT = 12;   // ordinal of the alloy the mix is close to, -1 = none
     public static final int DATA_BLOWER = 13;       // 1 while a powered blower feeds the fire
-    public static final int DATA_PROGRESS = 14;     // MAX_SLOTS values, 0..1000
+    public static final int DATA_SLAG = 14;         // slag in the tank, 0..100
+    public static final int DATA_PROGRESS = 15;     // MAX_SLOTS values, 0..1000
     public static final int DATA_FLUIDS = DATA_PROGRESS + FurnaceControllerBlockEntity.MAX_SLOTS; // 2 per metal
     public static final int DATA_COUNT = DATA_FLUIDS + Metal.values().length * 2;
 

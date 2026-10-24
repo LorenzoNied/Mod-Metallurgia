@@ -1126,6 +1126,16 @@ public class GenerateTextures {
                 throw new java.io.UncheckedIOException(e);
             }
         });
+        // Slag: a dark glassy lump; slag bricks; the skimmer (a ladle with holes on a long handle).
+        save(sprite(RAW, 0x4A4440), new File(itemDir, "slag.png"));
+        save(bricks(new Random(31), false, 0x55504A, 0x2E2A26), new File(blockDir, "slag_bricks.png"));
+        BufferedImage skimmer = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        drawLine(skimmer, 4, 12, 13, 3, WOOD);
+        for (int y = 9; y <= 14; y++) for (int x = 1; x <= 6; x++) {
+            double d = Math.hypot(x - 3.5, y - 11.5);
+            if (d <= 2.9) skimmer.setRGB(x, y, opaque(d > 2.1 ? 0x5A5A60 : (x + y) % 2 == 0 ? 0x2A2A2E : 0xA0A0A8));
+        }
+        save(skimmer, new File(itemDir, "skimmer.png"));
         System.out.println("Generated mechanics textures");
     }
 
@@ -1604,6 +1614,22 @@ public class GenerateTextures {
             crush.add(boxes);
         }
         saveFrames(crush, 26, out, "anim_crushing");
+        // 10. Slag: dark crust on the molten metal, the skimmer scoops it, clean metal and a slag lump.
+        BufferedImage crust = solid(0x3A3430, 31), slagLump = solid(0x4A4440, 32);
+        var slagFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            furnace(boxes, 3, 0, 1, 1, lit);
+            boxes.add(box(1, 0, 1, 2, 1.7, 2, molten));
+            if (i < 2) boxes.add(box(1, 1.7, 1, 2, 1.78, 2, crust));
+            if (i == 1) {
+                boxes.add(box(1.2, 1.8, 1.3, 1.7, 1.86, 1.7, iron));
+                boxes.add(box(1.7, 1.84, 1.46, 3.2, 1.9, 1.54, wood));
+            }
+            if (i == 2) boxes.add(box(3.2, 0, 1.3, 3.6, 0.3, 1.7, slagLump));
+            slagFrames.add(boxes);
+        }
+        saveFrames(slagFrames, 12, out, "anim_slag");
         System.out.println("Generated guide animations");
     }
 }

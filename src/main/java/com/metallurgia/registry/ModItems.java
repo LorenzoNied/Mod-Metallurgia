@@ -144,6 +144,12 @@ public final class ModItems {
         }
     }
 
+    // ---- slag: skimmer, slag item, slag bricks ----
+
+    public static final DeferredItem<com.metallurgia.furnace.SkimmerItem> SKIMMER = ITEMS.registerItem("skimmer", com.metallurgia.furnace.SkimmerItem::new, p -> p.durability(64));
+    public static final DeferredItem<Item> SLAG = ITEMS.registerSimpleItem("slag");
+    public static final DeferredItem<BlockItem> SLAG_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.SLAG_BRICKS);
+
     // ---- guide ----
 
     public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book", GuideBookItem::new, p -> p.stacksTo(1));

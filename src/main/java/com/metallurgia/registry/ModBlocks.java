@@ -150,5 +150,9 @@ public final class ModBlocks {
     public static final DeferredBlock<com.metallurgia.processing.CrusherBlock> CRUSHER = BLOCKS.registerBlock("crusher", com.metallurgia.processing.CrusherBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
 
+    // Slag bricks: a building block made of furnace slag.
+    public static final DeferredBlock<Block> SLAG_BRICKS = BLOCKS.registerSimpleBlock("slag_bricks", () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F));
+
     private ModBlocks() {}
 }

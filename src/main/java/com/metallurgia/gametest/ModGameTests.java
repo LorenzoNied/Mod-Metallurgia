@@ -513,6 +513,19 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Slag: raw ore and ores are dirty, crushed ore less, ingots clean; a clean furnace gives nothing to the skimmer. */
+    @GameTest
+    public void slag(GameTestHelper helper) {
+        helper.assertTrue(FurnaceControllerBlockEntity.slagOf(new ItemStack(ModItems.RAW.get(Metal.TIN).get())) == 4, "Raw tin: 4 slag");
+        helper.assertTrue(FurnaceControllerBlockEntity.slagOf(new ItemStack(ModItems.CRUSHED.get(Metal.TIN).get())) == 2, "Crushed tin: 2 slag");
+        helper.assertTrue(FurnaceControllerBlockEntity.slagOf(new ItemStack(Items.RAW_IRON_BLOCK)) == 30, "Raw iron block: 30 slag");
+        helper.assertTrue(FurnaceControllerBlockEntity.slagOf(new ItemStack(ModItems.INGOTS.get(Metal.TIN).get())) == 0, "Ingots are clean");
+        BlockPos controller = buildFurnace(helper);
+        var furnace = helper.getBlockEntity(controller, FurnaceControllerBlockEntity.class);
+        helper.assertTrue(furnace.slag() == 0 && furnace.skim() == 0, "A new furnace has no slag");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

@@ -1,0 +1,13 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "S": "metallurgia:slag"
+  },
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "result": {
+    "id": "metallurgia:slag_bricks"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "II  ",
+    "II  ",
+    "  S ",
+    "   S"
+  ],
+  "result": {
+    "id": "metallurgia:skimmer"
+  }
+}

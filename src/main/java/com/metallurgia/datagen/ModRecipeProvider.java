@@ -123,6 +123,9 @@ public class ModRecipeProvider extends RecipeProvider {
         metalworking(ModItems.FURNACE_CLAY.get(), 2).add(Items.CLAY_BALL, 1).add(Items.SAND, 1).save("furnace_clay");
         metalworking(ModItems.FURNACE_BRICKS.get(), 1).row("BB").row("BB").key('B', ModItems.FURNACE_BRICK.get()).save("furnace_bricks");
         metalworking(ModItems.CHIMNEY.get(), 2).row("B B").row("B B").row("B B").key('B', ModItems.FURNACE_BRICK.get()).save("chimney");
+        metalworking(ModItems.SKIMMER.get(), 1).row("II  ").row("II  ").row("  S ").row("   S")
+                .key('I', Items.IRON_INGOT).key('S', Items.STICK).save("skimmer");
+        metalworking(ModItems.SLAG_BRICKS.get(), 1).row("SS").row("SS").key('S', ModItems.SLAG.get()).save("slag_bricks");
         metalworking(ModItems.CRUSHER.get(), 1).row("SFFS").row("SIIS").row("SSSS")
                 .key('S', Items.COBBLESTONE).key('F', Items.FLINT).key('I', Items.IRON_INGOT).save("crusher");
         metalworking(ModItems.FURNACE_CONTROLLER.get(), 1).row("BBBB").row("BGGB").row("BBBB")

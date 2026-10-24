@@ -191,6 +191,9 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
             }
         } else if (mx >= TANK_X && mx < TANK_X + TANK_W && my >= TANK_Y && my < TANK_Y + TANK_H) {
             lines.add(Component.translatable("gui.metallurgia.furnace.tank", totalFluid(), menu.capacity()));
+            int slag = menu.get(FurnaceMenu.DATA_SLAG);
+            if (slag > 0) lines.add(Component.translatable("gui.metallurgia.furnace.slag", slag, Math.min(20, slag / 5))
+                    .withStyle(slag >= 40 ? ChatFormatting.RED : ChatFormatting.GRAY));
             int selected = menu.get(FurnaceMenu.DATA_SELECTED);
             for (Metal metal : Metal.values()) {
                 int amount = menu.fluid(metal);

@@ -93,6 +93,7 @@ public final class GuideBook {
                     text("casting.2"), animation("anim_casting", 4, 76, 64),
                     text("casting.3"), recipe("tongs"),
                     text("casting.4")),
+            chapter("slag", () -> ModItems.SKIMMER.toStack(), text("slag.1"), animation("anim_slag", 3, 76, 64), text("slag.2"), recipe("skimmer"), recipe("slag_bricks")),
             chapter("bellows", () -> ModItems.BLOWER.toStack(),
                     text("bellows.1"), recipe("blower"),
                     text("bellows.2"), recipe("bellows"), recipe("mechanical_bellows")),

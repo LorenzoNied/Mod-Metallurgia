@@ -38,6 +38,7 @@ public class ModBlockLoot extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.FURNACE_BRICKS.get());
         dropSelf(ModBlocks.CHIMNEY.get());
         dropSelf(ModBlocks.CRUSHER.get());
+        dropSelf(ModBlocks.SLAG_BRICKS.get());
         dropSelf(ModBlocks.CRACKED_FURNACE_BRICKS.get());
         dropSelf(ModBlocks.FURNACE_CONTROLLER.get());
         dropSelf(ModBlocks.FIREBOX.get());

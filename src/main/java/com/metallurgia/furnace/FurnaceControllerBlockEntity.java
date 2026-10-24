@@ -81,6 +81,8 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
 
     private float temperature = Float.NaN;   // NaN = not initialised yet (set to ambient on first tick)
     private int fuelTemperature;
+    private int slag; // 0..MAX_SLAG, see slagOf
+    public static final int MAX_SLAG = 100;
     private int burnTime;
     private int burnTimeTotal;
     private int crackTimer;
@@ -359,6 +361,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
             int amount = melt.amount();
             meltNeeded[i] = meltTicks(amount, temperature - props.get().meltingPoint());
             if (++meltProgress[i] >= meltNeeded[i]) {
+                slag = Math.min(MAX_SLAG, slag + slagOf(stack));
                 stack.shrink(1);
                 tank.merge(metal, amount, Integer::sum);
                 meltProgress[i] = 0;
@@ -366,6 +369,31 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
             changed = true;
         }
         return changed;
+    }
+
+    /**
+     * Slag left by melting an item: ores and raw ore are dirty (raw ore and ore blocks 4, crushed ore 2,
+     * raw ore blocks 30); ingots, nuggets and pieces are clean (0).
+     */
+    public static int slagOf(ItemStack stack) {
+        String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        if (path.startsWith("crushed_")) return 2;
+        if (path.startsWith("raw_") && path.endsWith("_block")) return 30;
+        if (path.startsWith("raw_") || path.endsWith("_ore")) return 4;
+        return 0;
+    }
+
+    /** Slag in the tank, 0-100. Each 5 points cost the next poured piece 1 purity (at most -20). */
+    public int slag() {
+        return slag;
+    }
+
+    /** The skimmer takes up to 25 slag out. Returns how much it took. */
+    public int skim() {
+        int taken = Math.min(25, slag);
+        slag -= taken;
+        setChanged();
+        return taken;
     }
 
     /** What an item melts into. */
@@ -465,6 +493,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
             }
             Metal metal = pourMetal();
             int available = tank.getOrDefault(metal, 0);
+            if (mold.phase() == CastingMoldBlockEntity.Phase.EMPTY) mold.setPurityLoss(Math.min(20, slag / 5)); // slag makes the piece dirtier
             int accepted = mold.fill(level, metal, Math.min(FurnaceConfig.POUR_RATE.get(), available));
             if (accepted > 0) {
                 if (available - accepted <= 0) tank.remove(metal);
@@ -613,6 +642,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
                 case FurnaceMenu.DATA_SIZE -> structure == null ? 0 : structure.size();
                 case FurnaceMenu.DATA_ALLOY_HINT -> alloyHint;
                 case FurnaceMenu.DATA_BLOWER -> blowing ? 1 : 0;
+                case FurnaceMenu.DATA_SLAG -> slag;
                 default -> {
                     if (index >= FurnaceMenu.DATA_PROGRESS && index < FurnaceMenu.DATA_PROGRESS + MAX_SLOTS) {
                         int i = index - FurnaceMenu.DATA_PROGRESS;
@@ -663,6 +693,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         ContainerHelper.loadAllItems(input, items);
         temperature = input.getIntOr("temperature", FurnaceConfig.AMBIENT_TEMPERATURE.get());
         fuelTemperature = input.getIntOr("fuel_temperature", 0);
+        slag = input.getIntOr("slag", 0);
         burnTime = input.getIntOr("burn_time", 0);
         burnTimeTotal = input.getIntOr("burn_time_total", 0);
         tank.clear();
@@ -680,6 +711,7 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         ContainerHelper.saveAllItems(output, items);
         output.putInt("temperature", temperature());
         output.putInt("fuel_temperature", fuelTemperature);
+        output.putInt("slag", slag);
         output.putInt("burn_time", burnTime);
         output.putInt("burn_time_total", burnTimeTotal);
         output.store("tank", TankEntry.CODEC.listOf(), tank.entrySet().stream().map(e -> new TankEntry(e.getKey(), e.getValue())).toList());

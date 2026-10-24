@@ -32,6 +32,23 @@ public final class ModMechanicTexts {
                 "3. Saem 2 minérios triturados", "3. Out come 2 crushed ores",
                 "4. Lave no caldeirão: lingote + pepitas", "4. Wash in a cauldron: ingot + nuggets");
 
+        // ---- slag ----
+        k("item.metallurgia.skimmer", "Escumadeira", "Skimmer");
+        k("item.metallurgia.slag", "Escória", "Slag");
+        k("block.metallurgia.slag_bricks", "Tijolos de Escória", "Slag Bricks");
+        k("gui.metallurgia.furnace.slag", "Escória: %s%% (peça sai com -%s de pureza; use a Escumadeira)", "Slag: %s%% (pieces lose %s purity; use the Skimmer)");
+        k("metallurgia.skimmer.took", "Escória retirada! Sobrou %s%%", "Slag removed! %s%% left");
+        k("metallurgia.skimmer.clean", "O metal está limpo, sem escória.", "The metal is clean, no slag.");
+        g("slag.title", "Escória", "Slag");
+        g("slag.1", "Minério bruto, minério e triturado soltam escória ao derreter (lingotes não). Passe o mouse no tanque do forno para ver quanto tem.",
+                "Raw ore, ores and crushed ore leave slag when they melt (ingots do not). Hover over the furnace tank to see how much.");
+        g("slag.2", "Cada 5% de escória tira 1 de pureza da próxima peça (até -20). Clique no controlador com a Escumadeira: tira 25% e vira Escória, que faz Tijolos de Escória.",
+                "Every 5% of slag takes 1 purity from the next piece (up to -20). Click the controller with the Skimmer: it removes 25% and gives Slag, which makes Slag Bricks.");
+        steps("anim_slag",
+                "1. Escória boiando no metal", "1. Slag floating on the metal",
+                "2. Escumadeira no controlador", "2. Skimmer on the controller",
+                "3. Metal limpo + Escória", "3. Clean metal + Slag");
+
         // ---- h) chimney ----
         k("block.metallurgia.chimney", "Chaminé", "Chimney");
         g("chimney.title", "Chaminé", "Chimney");
