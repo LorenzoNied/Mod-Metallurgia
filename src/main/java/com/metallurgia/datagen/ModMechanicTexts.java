@@ -15,6 +15,23 @@ public final class ModMechanicTexts {
         pt = portuguese;
         animations();
 
+        // ---- ore processing: crusher and washing ----
+        k("block.metallurgia.crusher", "Triturador", "Crusher");
+        for (var entry : com.metallurgia.registry.ModItems.CRUSHED.keySet()) {
+            k("item.metallurgia.crushed_" + entry.id(), "Minério de " + entry.portugueseName() + " Triturado", "Crushed " + entry.englishName() + " Ore");
+        }
+        k("metallurgia.crusher.empty", "Ponha minério bruto no triturador primeiro.", "Put raw ore in the crusher first.");
+        g("crushing.title", "Triturar e Lavar", "Crushing and Washing");
+        g("crushing.1", "Clique no Triturador com minério bruto para colocar. Depois clique com a mão vazia para girar a manivela (ou ligue redstone): 4 voltas = 1 minério vira 2 triturados.",
+                "Click the Crusher with raw ore to put it in. Then click with an empty hand to turn the crank (or power it with redstone): 4 turns = 1 ore becomes 2 crushed.");
+        g("crushing.2", "Lave 2 triturados num caldeirão com água: 1 lingote e 4 ou 5 pepitas. Rende uns 50% a mais que derreter o minério bruto. Um baú ou funil embaixo do triturador recolhe tudo sozinho.",
+                "Wash 2 crushed ore in a water cauldron: 1 ingot and 4 or 5 nuggets. About 50% more than melting the raw ore. A chest or hopper under the crusher collects everything by itself.");
+        steps("anim_crushing",
+                "1. Minério bruto no triturador", "1. Raw ore in the crusher",
+                "2. Gire a manivela 4 vezes", "2. Turn the crank 4 times",
+                "3. Saem 2 minérios triturados", "3. Out come 2 crushed ores",
+                "4. Lave no caldeirão: lingote + pepitas", "4. Wash in a cauldron: ingot + nuggets");
+
         // ---- h) chimney ----
         k("block.metallurgia.chimney", "Chaminé", "Chimney");
         g("chimney.title", "Chaminé", "Chimney");

@@ -43,5 +43,8 @@ public final class ModBlockEntities {
         // Hoppers insert fuel into the firebox by themselves: it is a WorldlyContainer (sided slots).
     }
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.processing.CrusherBlockEntity>> CRUSHER =
+            BLOCK_ENTITIES.register("crusher", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.processing.CrusherBlockEntity::new, ModBlocks.CRUSHER.get()).build());
+
     private ModBlockEntities() {}
 }

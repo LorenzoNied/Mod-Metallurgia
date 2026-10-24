@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 60,
+  "ingredient": "metallurgia:crushed_brasanium",
+  "metal": "metallurgia:brasanium"
+}

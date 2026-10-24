@@ -1090,6 +1090,42 @@ public class GenerateTextures {
         File horseDir = new File(itemDir.getParentFile(), "entity/equipment/horse_body");
         horseDir.mkdirs();
         save(horse, new File(horseDir, "forged.png"));
+        // Ore crusher: a millstone on top, a wooden frame with a crank on the sides, stone below.
+        Random crushRandom = new Random(77);
+        BufferedImage crusherTop = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage crusherSide = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage crusherBottom = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                double d = Math.hypot(x - 7.5, y - 7.5);
+                int stone = hueShade(0x8A8A86, (crushRandom.nextFloat() - 0.5F) * 0.15F);
+                int topColor = d > 7.6 ? hueShade(WOOD, -0.2F) : d < 1.6 ? 0x3A2A1A : (int) (Math.atan2(y - 7.5, x - 7.5) * 4) % 2 == 0 ? hueShade(stone, -0.18F) : stone;
+                crusherTop.setRGB(x, y, opaque(topColor));
+                boolean frame = x < 2 || x > 13 || y < 2 || y > 13;
+                int side = frame ? hueShade(WOOD, (x + y) % 4 == 0 ? -0.25F : 0F) : stone;
+                if (!frame && Math.abs(x - 8) <= 1 && y >= 4 && y <= 11) side = 0x5A5A60;          // crank shaft
+                if (!frame && y >= 4 && y <= 5 && x >= 8 && x <= 12) side = 0x6A6A70;             // crank arm
+                if (x >= 11 && x <= 12 && y >= 5 && y <= 8) side = hueShade(WOOD, 0.15F);          // handle
+                crusherSide.setRGB(x, y, opaque(side));
+                crusherBottom.setRGB(x, y, opaque(stone));
+            }
+        }
+        save(crusherTop, new File(blockDir, "crusher_top.png"));
+        save(crusherSide, new File(blockDir, "crusher_side.png"));
+        save(crusherBottom, new File(blockDir, "crusher_bottom.png"));
+        // Crushed ore: a little pile of grit in the metal's color (mod ores and vanilla iron, gold, copper).
+        java.util.Map<String, Integer> crushed = new java.util.LinkedHashMap<>();
+        for (Object[] m : METALS) if (!((String) m[2]).isEmpty()) crushed.put((String) m[0], (int) m[1]);
+        crushed.put("iron", 0xD8AF93);
+        crushed.put("gold", 0xFCDB4A);
+        crushed.put("copper", 0xE77C56);
+        crushed.forEach((id, color) -> {
+            try {
+                save(sprite(DUST, color), new File(itemDir, "crushed_" + id + ".png"));
+            } catch (IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
+        });
         System.out.println("Generated mechanics textures");
     }
 
@@ -1536,6 +1572,38 @@ public class GenerateTextures {
             chimney.add(boxes);
         }
         saveFrames(chimney, 10, out, "anim_chimney");
+        // 9. Crushing and washing: raw ore on the crusher, the crank turns, crushed ore comes out, washed in a cauldron.
+        BufferedImage crTop = ImageIO.read(new File(blockDir, "crusher_top.png"));
+        BufferedImage crSide = ImageIO.read(new File(blockDir, "crusher_side.png"));
+        BufferedImage raw = solid(0xC9A27A, 21), grit = solid(0xB8A090, 22), water = solid(0x3F76E4, 23), cauldron = solid(0x4A4A50, 24);
+        BufferedImage ingotTex = solid(0xD8D8D8, 25);
+        var crush = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 4; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            boxes.add(new Box(0, 0, 0, 1, 1, 1, crTop, crSide, crSide));
+            // the crank on the east side: up, then down
+            double crankY = i == 1 ? 0.25 : 0.7;
+            boxes.add(box(1.0, 0.45, 0.45, 1.12, 0.55, 0.55, iron));
+            boxes.add(box(1.12, crankY, 0.45, 1.2, crankY + 0.3, 0.55, wood));
+            if (i == 0) boxes.add(box(0.35, 1.0, 0.35, 0.65, 1.22, 0.65, raw));
+            if (i == 1) sparks(boxes, 0.5, 1.0, 0.5, grit, 9);
+            if (i >= 2) {
+                boxes.add(box(0.2, 1.0, 0.25, 0.42, 1.08, 0.47, grit));
+                boxes.add(box(0.55, 1.0, 0.5, 0.77, 1.08, 0.72, grit));
+            }
+            if (i == 3) {
+                // a water cauldron next to it with an ingot popping out
+                boxes.add(box(1.6, 0, 0, 2.6, 0.9, 0.12, cauldron));
+                boxes.add(box(1.6, 0, 0.88, 2.6, 0.9, 1.0, cauldron));
+                boxes.add(box(1.6, 0, 0.12, 1.72, 0.9, 0.88, cauldron));
+                boxes.add(box(2.48, 0, 0.12, 2.6, 0.9, 0.88, cauldron));
+                boxes.add(box(1.72, 0.1, 0.12, 2.48, 0.75, 0.88, water));
+                boxes.add(box(1.9, 1.15, 0.38, 2.3, 1.3, 0.62, ingotTex));
+                sparks(boxes, 2.1, 0.8, 0.5, water, 11);
+            }
+            crush.add(boxes);
+        }
+        saveFrames(crush, 26, out, "anim_crushing");
         System.out.println("Generated guide animations");
     }
 }

@@ -146,5 +146,9 @@ public final class ModBlocks {
     public static final DeferredBlock<HeatingSlabBlock> HEATING_SLAB = BLOCKS.registerBlock("heating_slab", HeatingSlabBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion());
 
+    // Ore crusher (ore processing): raw ore -> 2 crushed ore, by hand crank or redstone.
+    public static final DeferredBlock<com.metallurgia.processing.CrusherBlock> CRUSHER = BLOCKS.registerBlock("crusher", com.metallurgia.processing.CrusherBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+
     private ModBlocks() {}
 }

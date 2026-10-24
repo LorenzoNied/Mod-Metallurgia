@@ -53,5 +53,6 @@ public class Metallurgia implements ModInitializer {
         ModOreGeneration.register();
         GuideEvents.register();
         ForgedEvents.register();
+        com.metallurgia.processing.Crushing.register();
     }
 }

@@ -495,6 +495,24 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Crusher: raw tin goes in, 4 crank turns make 2 crushed tin, which land in the chest below; vanilla raw iron is crushable too. */
+    @GameTest
+    public void crusher(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(new BlockPos(1, 0, 1), Blocks.CHEST.defaultBlockState());
+        helper.setBlock(pos, ModBlocks.CRUSHER.get().defaultBlockState());
+        var crusher = helper.getBlockEntity(pos, com.metallurgia.processing.CrusherBlockEntity.class);
+        ItemStack raw = new ItemStack(ModItems.RAW.get(Metal.TIN).get(), 3);
+        helper.assertTrue(crusher.insert(raw) == 3 && raw.isEmpty(), "All 3 raw tin should go in");
+        helper.assertTrue(crusher.insert(new ItemStack(Items.DIRT)) == 0, "Dirt is not crushable");
+        for (int i = 0; i < com.metallurgia.processing.CrusherBlockEntity.TURNS; i++) crusher.turn(helper.getLevel());
+        var chest = helper.getBlockEntity(new BlockPos(1, 0, 1), net.minecraft.world.level.block.entity.ChestBlockEntity.class);
+        helper.assertTrue(chest.getItem(0).is(ModItems.CRUSHED.get(Metal.TIN).get()) && chest.getItem(0).getCount() == 2, "2 crushed tin should be in the chest");
+        helper.assertTrue(crusher.input().getCount() == 2, "One raw ore used");
+        helper.assertTrue(com.metallurgia.processing.Crushing.crush(new ItemStack(Items.RAW_IRON)).is(ModItems.CRUSHED.get(Metal.IRON).get()), "Raw iron crushes into crushed iron");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

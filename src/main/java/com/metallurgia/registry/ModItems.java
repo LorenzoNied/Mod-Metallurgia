@@ -133,6 +133,17 @@ public final class ModItems {
         }
     }
 
+    // ---- ore processing: crusher and crushed ore (mod ores and vanilla iron, gold, copper) ----
+
+    public static final DeferredItem<BlockItem> CRUSHER = ITEMS.registerSimpleBlockItem(ModBlocks.CRUSHER);
+    public static final Map<Metal, DeferredItem<Item>> CRUSHED = new EnumMap<>(Metal.class);
+
+    static {
+        for (Metal metal : Metal.values()) {
+            if (metal.kind() == Metal.Kind.VANILLA || Metal.oreMetals().contains(metal)) CRUSHED.put(metal, ITEMS.registerSimpleItem("crushed_" + metal.id()));
+        }
+    }
+
     // ---- guide ----
 
     public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book", GuideBookItem::new, p -> p.stacksTo(1));

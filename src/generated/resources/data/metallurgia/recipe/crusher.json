@@ -1,0 +1,16 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "F": "minecraft:flint",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:cobblestone"
+  },
+  "pattern": [
+    "SFFS",
+    "SIIS",
+    "SSSS"
+  ],
+  "result": {
+    "id": "metallurgia:crusher"
+  }
+}

@@ -258,6 +258,9 @@ public class ModModelProvider extends FabricModelProvider {
     private void furnaceModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         blockModels.createTrivialCube(ModBlocks.FURNACE_BRICKS.get());
         blockModels.createTrivialCube(ModBlocks.CRACKED_FURNACE_BRICKS.get());
+        // Crusher: millstone on top, wooden frame with a crank on the sides.
+        blockModels.createTrivialBlock(ModBlocks.CRUSHER.get(), TexturedModel.CUBE_BOTTOM_TOP);
+        ModItems.CRUSHED.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
         // Chimney: furnace bricks on the sides, a sooty hole on top and bottom.
         Identifier chimney = ModelTemplates.CUBE_COLUMN.create(ModBlocks.CHIMNEY.get(),
                 TextureMapping.column(new Material(id("block/furnace_bricks")), new Material(id("block/chimney_top"))), blockModels.modelOutput);

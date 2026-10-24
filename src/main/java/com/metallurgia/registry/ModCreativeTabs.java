@@ -84,6 +84,8 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.MECHANICAL_BELLOWS);
                 output.accept(ModItems.BLOWER);
                 output.accept(ModItems.HEATING_SLAB);
+                output.accept(ModItems.CRUSHER);
+                ModItems.CRUSHED.values().forEach(output::accept);
                 output.accept(ModItems.FAUCET);
                 // Molds: refractory clay, then every shape in each of the 4 mold states.
                 output.accept(ModItems.REFRACTORY_CLAY_BALL);

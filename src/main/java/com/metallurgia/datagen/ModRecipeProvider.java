@@ -123,6 +123,8 @@ public class ModRecipeProvider extends RecipeProvider {
         metalworking(ModItems.FURNACE_CLAY.get(), 2).add(Items.CLAY_BALL, 1).add(Items.SAND, 1).save("furnace_clay");
         metalworking(ModItems.FURNACE_BRICKS.get(), 1).row("BB").row("BB").key('B', ModItems.FURNACE_BRICK.get()).save("furnace_bricks");
         metalworking(ModItems.CHIMNEY.get(), 2).row("B B").row("B B").row("B B").key('B', ModItems.FURNACE_BRICK.get()).save("chimney");
+        metalworking(ModItems.CRUSHER.get(), 1).row("SFFS").row("SIIS").row("SSSS")
+                .key('S', Items.COBBLESTONE).key('F', Items.FLINT).key('I', Items.IRON_INGOT).save("crusher");
         metalworking(ModItems.FURNACE_CONTROLLER.get(), 1).row("BBBB").row("BGGB").row("BBBB")
                 .key('B', ModItems.FURNACE_BRICK.get()).key('G', Items.GLASS).save("furnace_controller");
         metalworking(ModItems.FIREBOX.get(), 1).row("BBBB").row("BIIB").row("BBBB")
@@ -238,6 +240,8 @@ public class ModRecipeProvider extends RecipeProvider {
             melting(metal.id() + "_nugget", ModItems.NUGGETS.get(metal).get(), metal, 10);
             melting(metal.id() + "_block", ModBlocks.STORAGE_BLOCKS.get(metal).get(), metal, 810);
         }
+        // Crushed ore: half of a raw ore each (washing it instead gives more metal).
+        ModItems.CRUSHED.forEach((metal, item) -> melting(getItemName(item.get()), item.get(), metal, metal == Metal.BISMUTH ? 75 : 60));
         // Carbon for steel and tungsten carbide: 1 coal dust = 10 mB.
         melting("coal_dust", ModItems.COAL_DUST.get(), Metal.CARBON, 10);
         vanillaMelting(Metal.IRON, Items.IRON_INGOT, Items.IRON_NUGGET, Items.IRON_BLOCK, Items.RAW_IRON, Items.RAW_IRON_BLOCK,
