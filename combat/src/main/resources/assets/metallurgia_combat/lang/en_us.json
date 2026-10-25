@@ -1,0 +1,11 @@
+{
+  "key.metallurgia_combat.dodge": "Dodge (roll)",
+  "key.metallurgia_combat.stance": "Change combat stance",
+  "stance.metallurgia_combat.balanced": "Stance: Balanced",
+  "stance.metallurgia_combat.aggressive": "Stance: Aggressive",
+  "stance.metallurgia_combat.defensive": "Stance: Defensive",
+  "hud.metallurgia_combat.combo": "%s hits",
+  "hud.metallurgia_combat.parry": "PARRY!",
+  "hud.metallurgia_combat.perfect_dodge": "PERFECT DODGE!",
+  "entity.metallurgia_combat.trail": "Strike trail"
+}

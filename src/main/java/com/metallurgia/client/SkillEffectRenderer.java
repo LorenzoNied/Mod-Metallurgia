@@ -98,7 +98,7 @@ public class SkillEffectRenderer<T extends Entity> extends EntityRenderer<T, Ski
             case SLASH -> { // an arc facing forward
                 pose.rotateDegrees(Axis.YP, -state.yRot);
                 pose.rotateDegrees(Axis.XP, state.xRot);
-                pose.rotateDegrees(Axis.ZP, -30 + state.progress * 60);
+                pose.rotateDegrees(Axis.ZP, state.length + (state.progress - 0.5F) * 60); // length = tilt of the slash
                 quad(pose, collector, SLASH, state.size, state.size * 0.5F, color);
             }
             case ORB -> { // a glowing ball facing the camera

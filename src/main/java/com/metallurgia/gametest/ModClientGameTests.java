@@ -180,6 +180,42 @@ public class ModClientGameTests implements FabricClientGameTest {
             });
             context.waitTicks(10);
             context.takeScreenshot("metallurgia_skill_effects");
+            // Combat animations: the player holds a sword and each animation is caught halfway, seen from the front.
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                var sword = com.metallurgia.registry.ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.LONGSWORD).toStack();
+                com.metallurgia.forging.ForgedStats.apply(sword, com.metallurgia.forging.ForgedKind.LONGSWORD, com.metallurgia.metal.Metal.IRON, 30, false, server.registryAccess());
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword);
+                player.teleportTo(server.overworld(), player.getX(), player.getY(), player.getZ() + 30, java.util.Set.of(), 0, 0, false);
+            });
+            context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(20);
+            String[][] poses = {{"sword_1", "0.3"}, {"sword_1", "0.6"}, {"sword_2", "0.55"}, {"sword_3", "0.5"}, {"katana_draw", "0.5"}, {"greatsword_3", "0.35"},
+                    {"greatsword_3", "0.6"}, {"thrust_check", "0"}, {"spear_1", "0.55"}, {"heavy_3", "0.62"}, {"roll_forward", "0.4"}, {"roll_left", "0.45"},
+                    {"guard_one", "0.2"}, {"parry", "0.4"}, {"charge_two", "0.2"}, {"idle_aggressive_one", "0.2"}, {"idle_defensive_one", "0.2"}, {"special_slam", "0.38"}, {"air_slam", "0.3"}, {"dash_slash", "0.5"}};
+            for (String[] pose : poses) {
+                String name = pose[0].equals("thrust_check") ? "rapier_4" : pose[0];
+                float at = pose[0].equals("thrust_check") ? 0.55F : Float.parseFloat(pose[1]);
+                context.runOnClient(mc -> {
+                    var id = net.minecraft.resources.Identifier.fromNamespaceAndPath("metallurgia_combat", name);
+                    var animation = com.metallurgia.combat.client.anim.Animations.get(id);
+                    if (animation != null && animation.loop) com.metallurgia.combat.client.anim.Animator.loop(mc.player.getId(), id);
+                    else com.metallurgia.combat.client.anim.Animator.play(mc.player.getId(), id, 100);
+                });
+                context.waitTicks(Math.max(1, Math.round(at * 100)));
+                context.takeScreenshot("metallurgia_pose_" + name + "_" + Math.round(at * 100));
+                context.runOnClient(mc -> com.metallurgia.combat.client.anim.Animator.loop(mc.player.getId(), null));
+                context.waitTicks(Math.max(1, 100 - Math.round(at * 100)) + 2);
+            }
+            // First person, halfway through a slash.
+            context.runOnClient(mc -> {
+                mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                com.metallurgia.combat.client.anim.Animator.play(mc.player.getId(), net.minecraft.resources.Identifier.fromNamespaceAndPath("metallurgia_combat", "sword_1"), 100);
+            });
+            context.waitTicks(25);
+            context.takeScreenshot("metallurgia_pose_first_person_windup");
+            context.waitTicks(25);
+            context.takeScreenshot("metallurgia_pose_first_person_strike");
 
             // Full ignite armor, seen from behind: the fire aura should show.
             world.getServer().runOnServer(server -> {

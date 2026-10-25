@@ -19,7 +19,6 @@ public class MechanicsClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(com.metallurgia.registry.ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
         DisplayHud.register();
         AccessoryParticles.register();
-        SkillKeys.register();
         EntityRendererRegistry.register(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);
         EntityRendererRegistry.register(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
         EntityRendererRegistry.register(ModEntities.HEAVY_THROWN.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
@@ -48,7 +47,7 @@ public class MechanicsClient implements ClientModInitializer {
             if (stack.getItem() instanceof com.metallurgia.forging.ForgedItem forged) {
                 var kind = forged.kind();
                 if (com.metallurgia.skill.WeaponSkills.hasSkill(kind) && kind != com.metallurgia.forging.ForgedKind.SCEPTER) {
-                    lines.add(Component.translatable("tooltip.metallurgia.skill", SkillKeys.SKILL.getTranslatedKeyMessage(),
+                    lines.add(Component.translatable("tooltip.metallurgia.skill",
                             Component.translatable(com.metallurgia.skill.WeaponSkills.skillKey(kind)), elementName).withStyle(ChatFormatting.AQUA));
                 }
                 if (kind.category == com.metallurgia.forging.ForgedKind.Category.TOOL && kind != com.metallurgia.forging.ForgedKind.TONGS

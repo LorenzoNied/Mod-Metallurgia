@@ -13,3 +13,6 @@ plugins {
 }
 
 rootProject.name = 'metallurgia'
+
+// The combat mod (move sets, animations, dodge, guard, stances): its own mod, bundled inside the Metallurgia jar.
+include 'combat'

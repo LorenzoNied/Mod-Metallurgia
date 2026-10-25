@@ -13,8 +13,6 @@ import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.skill.SkillEffectEntity.Shape;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -35,33 +33,20 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Weapon skills: the skill key (R by default) uses the special move of the weapon in hand. A tap
- * does the move; holding the key for a second or more does the charged version (katana iaijutsu,
- * a bigger quake...). The weapon's element colors the move, magic metals and crystals add their
+ * Weapon skills: holding the attack button (a second) and letting go uses the special move of the
+ * weapon in hand (see Movesets and the Metallurgia Combat mod); holding it 2.5 seconds does the charged version (katana
+ * iaijutsu, a bigger quake...). The weapon's element colors the move, magic metals and crystals add their
  * exclusive power ({@link Signatures}), and the item then waits its cooldown (shown on the hotbar).
  */
 public final class WeaponSkills {
-    /** Client -> server: "use the skill", with how long the key was held (ticks). */
-    public record UseSkillPayload(int charge) implements CustomPacketPayload {
-        public static final Type<UseSkillPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "use_skill"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, UseSkillPayload> STREAM_CODEC =
-                ByteBufCodecs.VAR_INT.map(UseSkillPayload::new, UseSkillPayload::charge).cast();
-
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
-    }
-
-    public static final int CHARGED = 20; // ticks of holding for the charged version
+    /** Ticks of holding the attack button for the skill, and for its charged (stronger) version. */
+    public static final int HOLD = 20, CHARGED = 50;
     private record Task(ServerLevel level, long at, Runnable run) {}
     private static final List<Task> TASKS = new ArrayList<>();
 
     private WeaponSkills() {}
 
     public static void register() {
-        PayloadTypeRegistry.serverboundPlay().register(UseSkillPayload.TYPE, UseSkillPayload.STREAM_CODEC);
-        ServerPlayNetworking.registerGlobalReceiver(UseSkillPayload.TYPE, (payload, context) -> use(context.player(), payload.charge()));
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             List<Task> due = new ArrayList<>();
             synchronized (TASKS) {
@@ -99,7 +84,8 @@ public final class WeaponSkills {
         return kind.category == ForgedKind.Category.WEAPON || kind == ForgedKind.SHIELD;
     }
 
-    public static void use(ServerPlayer player, int charge) {
+    /** Uses the skill of the weapon in hand; true if it was done (false if resting or nothing to hit). */
+    public static boolean use(ServerPlayer player, int charge) {
         ItemStack weapon = player.getMainHandItem();
         if (weapon.getItem() instanceof com.metallurgia.forging.ForgedCrossbowItem && !player.getCooldowns().isOnCooldown(weapon)) {
             // Crossbow: an exploding bolt of its element.
@@ -108,19 +94,20 @@ public final class WeaponSkills {
             float damage = 7 * com.metallurgia.forging.ForgedBows.power(weapon, player.level());
             SkillProjectile.shoot(player.level(), player, element == Element.NONE ? Element.FIRE : element, metal, damage, 0, 3.2F, 1.0F);
             player.getCooldowns().addCooldown(weapon, 160);
-            return;
+            return true;
         }
-        if (!(weapon.getItem() instanceof ForgedItem forged) || !hasSkill(forged.kind()) || player.isSpectator()) return;
-        if (player.getCooldowns().isOnCooldown(weapon)) return;
+        if (!(weapon.getItem() instanceof ForgedItem forged) || !hasSkill(forged.kind()) || player.isSpectator()) return false;
+        if (player.getCooldowns().isOnCooldown(weapon)) return false;
         ServerLevel level = player.level();
         Metal metal = weapon.get(ModDataComponents.CAST_METAL.get());
         Element element = Element.of(metal);
         boolean charged = charge >= CHARGED;
         float power = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE) * (charged ? 1.5F : 1.0F);
         Vec3 at = perform(level, player, forged.kind(), element, metal, power, charged);
-        if (at == null) return; // nothing happened (no target for a step...)
+        if (at == null) return false; // nothing happened (no target for a step...)
         Signatures.trigger(level, player, at, metal, power);
         player.getCooldowns().addCooldown(weapon, cooldownSeconds(forged.kind()) * 20);
+        return true;
     }
 
     /** Does the move; returns where its exclusive power goes off, or null if it could not be done. */

@@ -56,7 +56,8 @@ public class Metallurgia implements ModInitializer {
         com.metallurgia.accessory.Accessories.register(); // 2 accessory slots: effects with a full legendary armor set
         com.metallurgia.kinetic.Kinetics.register(); // mechanism: water wheels, windmills, shafts and cogwheels
         com.metallurgia.skill.ToolSkills.register(); // area mining, tree felling, harvest
-        com.metallurgia.skill.WeaponSkills.register(); // weapon skills on the skill key
+        com.metallurgia.skill.WeaponSkills.register(); // weapon skills (hold the attack button)
+        com.metallurgia.skill.Movesets.register(); // move sets of forged weapons (Metallurgia Combat)
         com.metallurgia.processing.Crushing.register();
     }
 }
