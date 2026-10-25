@@ -112,7 +112,7 @@ public class ModClientGameTests implements FabricClientGameTest {
             world.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
                 var stand = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, player.getBoundingBox().inflate(20)).getFirst();
-                player.teleportTo(server.overworld(), stand.getX(), stand.getY(), stand.getZ() + 2.5, java.util.Set.of(), 180, 10, false);
+                player.teleportTo(server.overworld(), stand.getX(), stand.getY() + 0.2, stand.getZ() + 2.3, java.util.Set.of(), 180, 10, false);
             });
             context.waitTicks(30);
             context.takeScreenshot("metallurgia_mannequin");

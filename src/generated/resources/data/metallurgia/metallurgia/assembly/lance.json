@@ -1,0 +1,13 @@
+{
+  "extras": [
+    {
+      "count": 3,
+      "ingredient": "minecraft:stick"
+    },
+    {
+      "shape": "metallurgia:guard"
+    }
+  ],
+  "main_shape": "metallurgia:lance_head",
+  "result": "metallurgia:forged_lance"
+}

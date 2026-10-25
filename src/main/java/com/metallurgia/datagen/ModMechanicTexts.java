@@ -166,6 +166,15 @@ public final class ModMechanicTexts {
                 "Lanternas", "Lanterns",
                 "Portões", "Gates");
 
+        // ---- fantasy weapons ----
+        k("guide.metallurgia.special.scythe", "Corte largo; rouba um pouco de vida", "Wide cut; steals a little life");
+        k("guide.metallurgia.special.trident", "Arremessa e volta (segure e solte)", "Throw it and it comes back (hold and let go)");
+        k("guide.metallurgia.special.flail", "Contorna o escudo e atordoa", "Goes around shields and stuns");
+        k("guide.metallurgia.special.chakram", "Disco arremessável que volta", "Thrown disc that comes back");
+        k("guide.metallurgia.special.claws", "Muito rápidas; uma em cada mão bate mais", "Very fast; one in each hand hits harder");
+        k("guide.metallurgia.special.lance", "Muito mais forte a cavalo", "Much stronger on horseback");
+        k("guide.metallurgia.special.double_blade", "Duas lâminas: às vezes acerta duas vezes", "Two blades: sometimes hits twice");
+
         // ---- interactive smithing bench ----
         k("metallurgia.bench.ready", "Pronto para rebitar: %s. Bata com o martelo na faísca!", "Ready to rivet: %s. Strike with the hammer on the spark!");
         k("metallurgia.bench.not_ready", "Essas peças ainda não formam nada.", "These parts do not make anything yet.");

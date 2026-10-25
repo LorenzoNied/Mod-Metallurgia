@@ -775,6 +775,28 @@ public class ModGameTests {
         });
     }
 
+    /** Fantasy weapons: scythe, trident (with Loyalty), flail, chakram, claws, lance and double blade are all assembled from their cast heads. */
+    @GameTest
+    public void fantasyWeapons(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        ItemStack scythe = AssemblyRecipe.find(List.of(part(Metal.IRON, "scythe_blade", 30, false, 1), new ItemStack(Items.STICK, 2)), registries);
+        helper.assertTrue(scythe != null && scythe.is(ModItems.FORGED.get(ForgedKind.SCYTHE).get()), "Scythe blade + 2 sticks = scythe");
+        ItemStack trident = AssemblyRecipe.find(List.of(part(Metal.IRON, "trident_head", 30, false, 1), new ItemStack(Items.STICK, 3)), registries);
+        helper.assertTrue(trident != null && trident.getItem() instanceof com.metallurgia.forging.ForgedTridentItem, "Trident head + 3 sticks = forged trident");
+        var loyalty = registries.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOYALTY);
+        helper.assertTrue(net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(loyalty, trident) == 1, "The forged trident comes with Loyalty I");
+        ItemStack flail = AssemblyRecipe.find(List.of(part(Metal.IRON, "flail_head", 30, false, 1), new ItemStack(Items.IRON_CHAIN), part(Metal.COPPER, "handle", 10, false, 1)), registries);
+        helper.assertTrue(flail != null && flail.is(ModItems.FORGED.get(ForgedKind.FLAIL).get()), "Flail head + chain + handle = flail");
+        ItemStack chakram = AssemblyRecipe.find(List.of(part(Metal.IRON, "chakram", 30, false, 1), new ItemStack(Items.LEATHER)), registries);
+        helper.assertTrue(chakram != null && chakram.getItem() instanceof com.metallurgia.forging.ChakramItem, "Chakram + leather = chakram");
+        ItemStack claws = AssemblyRecipe.find(List.of(part(Metal.IRON, "claw_blades", 30, false, 2), new ItemStack(Items.LEATHER, 2)), registries);
+        ItemStack lance = AssemblyRecipe.find(List.of(part(Metal.IRON, "lance_head", 30, false, 1), new ItemStack(Items.STICK, 3), part(Metal.COPPER, "guard", 10, false, 1)), registries);
+        ItemStack doubleBlade = AssemblyRecipe.find(List.of(part(Metal.IRON, "double_blade", 30, false, 1), new ItemStack(Items.LEATHER), new ItemStack(Items.STICK)), registries);
+        helper.assertTrue(claws != null && lance != null && doubleBlade != null, "Claws, lance and double blade assemble");
+        helper.assertTrue(attack(lance) > attack(claws), "The lance hits harder than the claws (which are faster)");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

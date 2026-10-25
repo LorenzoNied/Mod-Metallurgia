@@ -82,7 +82,21 @@ public final class ForgedEvents {
                     Vec3 toTarget = target.position().subtract(attacker.position()).normalize();
                     if (look.dot(toTarget) > 0.5) amount *= 2; // attacker is behind the target
                 }
-                case STUN -> target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
+                                case STUN -> target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
+                case REAP -> attacker.heal(amount * 0.1F); // scythe
+                case FLAIL -> { // the ball swings around the shield: hits through it and stuns
+                    if (target.isBlocking()) amount *= 1.5F;
+                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 2));
+                }
+                case DUAL -> { // claws: one in each hand
+                    if (kindOf(attacker.getOffhandItem()) == ForgedKind.CLAWS) amount += 2.0F;
+                }
+                case CHARGE -> { // lance on horseback, faster = harder
+                    if (attacker.getVehicle() != null) amount *= 1.0F + (float) Math.min(1.0, attacker.getVehicle().getDeltaMovement().horizontalDistance() * 4);
+                }
+                case DOUBLE -> { // the second blade
+                    if (attacker.getRandom().nextFloat() < 0.25F) amount *= 1.5F;
+                }
                 case DISMOUNT -> {
                     target.stopRiding();
                     target.ejectPassengers();

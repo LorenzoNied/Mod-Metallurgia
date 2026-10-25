@@ -1,0 +1,9 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:leather"
+    }
+  ],
+  "main_shape": "metallurgia:chakram",
+  "result": "metallurgia:forged_chakram"
+}

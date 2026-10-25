@@ -125,7 +125,11 @@ public final class ModItems {
 
     static {
         for (ForgedKind kind : ForgedKind.values()) {
-            if (kind == ForgedKind.THROWING_KNIFE) {
+                        if (kind == ForgedKind.FORGED_TRIDENT) {
+                FORGED.put(kind, ITEMS.registerItem(kind.itemId(), com.metallurgia.forging.ForgedTridentItem::new, p -> p.stacksTo(1)));
+            } else if (kind == ForgedKind.CHAKRAM) {
+                FORGED.put(kind, ITEMS.registerItem(kind.itemId(), com.metallurgia.forging.ChakramItem::new, p -> p.stacksTo(1)));
+            } else if (kind == ForgedKind.THROWING_KNIFE) {
                 FORGED.put(kind, ITEMS.registerItem(kind.itemId(), ThrowingKnifeItem::new, p -> p.stacksTo(16)));
             } else {
                 FORGED.put(kind, ITEMS.registerItem(kind.itemId(), p -> new ForgedItem(p, kind), p -> p.stacksTo(1)));

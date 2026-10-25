@@ -400,6 +400,13 @@ public class GenerateTextures {
         CAVITIES.put("gate", grid(3, "#..........#", "############", "#..#....#..#", "#..#....#..#", "############", "#..........#"));
         CAVITIES.put("block", grid(1, "############", "############", "############", "############", "############", "############",
                 "############", "############", "############", "############"));
+        CAVITIES.put("scythe_blade", grid(2, "..########..", ".##......##.", "##.........#", "#...........", "#..........."));
+        CAVITIES.put("trident_head", grid(2, "#...#...#...", "#...#...#...", "#...#...#...", "#########...", "....#.......", "....#......."));
+        CAVITIES.put("flail_head", grid(3, "...######...", "..########..", "..########..", "..########..", "...######..."));
+        CAVITIES.put("chakram", grid(2, "...######...", "..##....##..", ".##......##.", ".##......##.", "..##....##..", "...######..."));
+        CAVITIES.put("claw_blades", grid(2, "#..#..#.....", "#..#..#.....", "#..#..#.....", "#########...", ".#######...."));
+        CAVITIES.put("lance_head", grid(1, ".....##.....", "....####....", "....####....", "...######...", "...######...", "..########.."));
+        CAVITIES.put("double_blade", grid(4, "############", "#####..#####", "############"));
         CAVITIES.put("ingot", grid(4, "...######...", "..########..", "..########..", "..########..", "...######..."));
         CAVITIES.put("nugget", grid(4, ".....##.....", "....####....", "....####....", ".....##....."));
         CAVITIES.put("plate", grid(1, ".##########.", ".##########.", ".##########.", ".##########.", ".##########.",
@@ -959,6 +966,21 @@ public class GenerateTextures {
         ARMOR.put("horns", rows(2, ".o............o.", ".ho..........oh.", ".mho........ohm.", "..mho......ohm..", "..omhoooooohmo..", "...ommmmmmmmo...", "...osssssssso...", "...oooooooooo..."));
         ARMOR.put("scepter", rows(0, ".........ooo....", "........ohhmo...", "........ohmmo...", ".........osso...", "........omo.....", ".......omo......", "......omo.......",
                 ".....omo........", "....omo.........", "...omo..........", "..omo...........", ".omo............", ".oo............."));
+        // Fantasy weapons (flat previews).
+        ARMOR.put("scythe", rows(0, ".....ooooooo....", "...oohhhmmmmo...", "..ohmmo...oo....", "..omo...........", ".oo.....o.......", ".......o........",
+                "......o.........", ".....o..........", "....o...........", "...o............", "..o.............", ".o.............."));
+        ARMOR.put("trident", rows(0, "..o...o...o.....", "..ho..ho..ho....", "..mo..mo..mo....", "..mhooommmo.....", "...ommmmmo......", "......om........",
+                ".....om.........", "....om..........", "...om...........", "..om............", ".om.............", "om.............."));
+        ARMOR.put("flail", rows(0, "..........ooo...", ".........ohmmo..", "........ohmmmso.", "........ommmmso.", ".........osss o.", "........o.ooo...",
+                ".......o........", "......o.........", ".....oo.........", "....omo.........", "...omo..........", "..omo...........", ".oo............."));
+        ARMOR.put("chakram", rows(3, "....oooooooo....", "...ohhhhhhhmo...", "..ohmoooooomso..", "..omo......omo..", "..omo......omo..", "..osmoooooomso..",
+                "...osssssssso...", "....oooooooo...."));
+        ARMOR.put("claws", rows(1, "..o..o..o.......", "..ho.ho.ho......", "..mo.mo.mo......", "..mo.mo.mo......", "..mmommommo.....", "...ommmmmmo.....",
+                "...osssssso.....", "...oooooooo....."));
+        ARMOR.put("lance", rows(0, "..............oo", ".............ohm", "............ohmo", "...........ohmo.", "..........ohmo..", ".........ohmo...",
+                "........ohmo....", ".....oooomo.....", "....ohhhmo......", "...ommmmo.......", "..ommoooo.......", ".omo............", "oo.............."));
+        ARMOR.put("double_blade", rows(0, "..............oo", ".............ohm", "............ohmo", "...........ohmo.", "..........ohmo..", ".......ooohmo...",
+                "......oomoo.....", ".....ohmooo.....", "....ohmo........", "...ohmo.........", "..ohmo..........", ".ohmo...........", "ohmo............"));
         ARMOR.put("mail_coif", rows(2, ".....oooooo.....", "....ohmhmhmo....", "...ohmhmhmhmo...", "...omhmo.ohmo...", "...ohmo...omo...", "...omho...ohmo..", "...ohmhmhmhmo...", "....osmsmsmo....", ".....oooooo....."));
         ARMOR.put("mail_shirt", rows(1, "..ooo......ooo..", ".ohmo......ohmo.", ".omhooooooooomo.", ".ohmhmhmhmhmhmo.", "..omhmhmhmhmho..", "..ohmhmhmhmhmo..", "..omhmhmhmhmho..", "..ohmhmhmhmhmo..", "..osmsmsmsmsmo..", "..oooooooooooo.."));
         ARMOR.put("mail_leggings", rows(2, "...oooooooooo...", "...ohmhmhmhmo...", "...omhmhmhmho...", "...ohmo..omho...", "...omho..ohmo...", "...ohmo..omho...", "...osmo..osmo...", "...oooo..oooo..."));

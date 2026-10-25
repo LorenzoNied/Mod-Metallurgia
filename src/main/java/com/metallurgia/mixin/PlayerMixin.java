@@ -22,7 +22,8 @@ public abstract class PlayerMixin {
         Player player = (Player) (Object) this;
         if (player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ForgedItem forged) {
             ForgedKind kind = forged.kind();
-            if (kind != ForgedKind.LONGSWORD && kind != ForgedKind.KATANA && kind != ForgedKind.GREATSWORD && kind != ForgedKind.GLAIVE) {
+            if (kind != ForgedKind.LONGSWORD && kind != ForgedKind.KATANA && kind != ForgedKind.GREATSWORD && kind != ForgedKind.GLAIVE
+                    && kind != ForgedKind.SCYTHE && kind != ForgedKind.DOUBLE_BLADE) {
                 cir.setReturnValue(false);
             }
         }

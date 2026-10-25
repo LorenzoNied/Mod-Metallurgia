@@ -43,7 +43,14 @@ public final class ModForgingTexts {
             Map.entry(ForgedKind.CROWN, new String[]{"Coroa de %s", "%s Crown", "Coroa Forjada", "Forged Crown"}),
             Map.entry(ForgedKind.HALO, new String[]{"Auréola de %s", "%s Halo", "Auréola Forjada", "Forged Halo"}),
             Map.entry(ForgedKind.HORNS, new String[]{"Chifres de %s", "%s Horns", "Chifres Forjados", "Forged Horns"}),
-            Map.entry(ForgedKind.SCEPTER, new String[]{"Cetro de %s", "%s Scepter", "Cetro Forjado", "Forged Scepter"})
+                        Map.entry(ForgedKind.SCEPTER, new String[]{"Cetro de %s", "%s Scepter", "Cetro Forjado", "Forged Scepter"}),
+            Map.entry(ForgedKind.SCYTHE, new String[]{"Foice de %s", "%s Scythe", "Foice", "Scythe"}),
+            Map.entry(ForgedKind.FORGED_TRIDENT, new String[]{"Tridente de %s", "%s Trident", "Tridente Forjado", "Forged Trident"}),
+            Map.entry(ForgedKind.FLAIL, new String[]{"Mangual de %s", "%s Flail", "Mangual", "Flail"}),
+            Map.entry(ForgedKind.CHAKRAM, new String[]{"Chakram de %s", "%s Chakram", "Chakram", "Chakram"}),
+            Map.entry(ForgedKind.CLAWS, new String[]{"Garras de %s", "%s Claws", "Garras", "Claws"}),
+            Map.entry(ForgedKind.LANCE, new String[]{"Lança de Cavaleiro de %s", "%s Lance", "Lança de Cavaleiro", "Lance"}),
+            Map.entry(ForgedKind.DOUBLE_BLADE, new String[]{"Lâmina Dupla de %s", "%s Double Blade", "Lâmina Dupla", "Double Blade"})
     );
 
     public static void add(BiConsumer<String, String> add, boolean pt) {

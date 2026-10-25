@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "count": 3,
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "main_shape": "metallurgia:trident_head",
+  "result": "metallurgia:forged_trident"
+}

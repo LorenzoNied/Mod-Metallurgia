@@ -1,0 +1,11 @@
+{
+  "extras": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:leather"
+    }
+  ],
+  "main_count": 2,
+  "main_shape": "metallurgia:claw_blades",
+  "result": "metallurgia:forged_claws"
+}

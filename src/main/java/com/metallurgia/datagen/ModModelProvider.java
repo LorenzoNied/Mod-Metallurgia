@@ -149,7 +149,7 @@ public class ModModelProvider extends FabricModelProvider {
         for (ForgedKind kind : ForgedKind.values()) {
             Item item = ModItems.FORGED.get(kind).get();
             Identifier model = id("item/forged/" + kind.id);
-            if (kind.category == ForgedKind.Category.ARMOR || kind.category == ForgedKind.Category.GEAR) {
+                        if (kind.flatModel()) {
                 ModelTemplates.FLAT_ITEM.create(model, TextureMapping.layer0(new Material(model)), itemModels.modelOutput);
                 itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, metalTint));
             } else {

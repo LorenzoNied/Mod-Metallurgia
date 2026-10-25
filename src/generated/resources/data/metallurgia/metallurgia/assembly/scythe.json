@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "main_shape": "metallurgia:scythe_blade",
+  "result": "metallurgia:forged_scythe"
+}

@@ -42,7 +42,15 @@ public final class ModMoldShapes {
             new Entry("flanged_mace_head", 3, 270, "Flanged Mace Head", "Cabeça de Maça Flangeada"),
             new Entry("warhammer_head", 4, 450, "Warhammer Head", "Cabeça de Martelo de Guerra"),
             new Entry("war_axe_head", 4, 360, "War Axe Head", "Cabeça de Machado de Guerra"),
-            new Entry("arrowhead", 1, 20, "Arrowhead", "Ponta de Flecha"),
+                        new Entry("arrowhead", 1, 20, "Arrowhead", "Ponta de Flecha"),
+            // Fantasy weapons.
+            new Entry("scythe_blade", 3, 270, "Scythe Blade", "Lâmina de Foice"),
+            new Entry("trident_head", 3, 270, "Trident Head", "Ponta de Tridente"),
+            new Entry("flail_head", 3, 270, "Flail Head", "Bola de Mangual"),
+            new Entry("chakram", 2, 180, "Chakram", "Chakram"),
+            new Entry("claw_blades", 2, 90, "Claw Blades", "Lâminas de Garra"),
+            new Entry("lance_head", 3, 270, "Lance Head", "Ponta de Lança"),
+            new Entry("double_blade", 3, 360, "Double Blade", "Lâmina Dupla"),
             // Drawn at the drawplate (not molds): 1 ingot = 4 wires, 1 wire = 2 rings.
             new Entry("wire", 1, 22, "Wire", "Arame"),
             new Entry("rings", 1, 11, "Mail Rings", "Anéis de Malha"),

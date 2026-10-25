@@ -58,7 +58,11 @@ public class ThrowingKnifeEntity extends ThrowableItemProjectile {
         super.onHit(hit);
         if (!level().isClientSide()) {
             boolean creative = getOwner() instanceof Player player && player.isCreative();
-            if (!creative) {
+                        if (getItem().getItem() instanceof ChakramItem && getOwner() instanceof Player thrower) {
+                // The chakram flies back to the hand that threw it.
+                thrower.getInventory().placeItemBackInInventory(getItem().copyWithCount(1), net.minecraft.util.Prediction.SERVER_ONLY);
+                level().playSound(null, thrower.blockPosition(), net.minecraft.sounds.SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.4F);
+            } else if (!creative) {
                 Block.popResource(level(), blockPosition(), getItem().copyWithCount(1));
             }
             discard();

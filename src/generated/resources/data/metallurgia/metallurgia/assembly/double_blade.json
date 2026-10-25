@@ -1,0 +1,12 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:leather"
+    },
+    {
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "main_shape": "metallurgia:double_blade",
+  "result": "metallurgia:forged_double_blade"
+}

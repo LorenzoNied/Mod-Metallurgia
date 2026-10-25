@@ -52,6 +52,14 @@ public final class ModAssembly {
         add(context, ForgedKind.FLANGED_MACE, "flanged_mace_head", 1, shape("handle", 1));
         add(context, ForgedKind.WARHAMMER, "warhammer_head", 1, twoSticks);
         add(context, ForgedKind.WAR_AXE, "war_axe_head", 1, twoSticks);
+        // Fantasy weapons.
+        add(context, ForgedKind.SCYTHE, "scythe_blade", 1, twoSticks);
+        add(context, ForgedKind.FORGED_TRIDENT, "trident_head", 1, item(Items.STICK, 3));
+        add(context, ForgedKind.FLAIL, "flail_head", 1, item(Items.IRON_CHAIN, 1), shape("handle", 1));
+        add(context, ForgedKind.CHAKRAM, "chakram", 1, leather);
+        add(context, ForgedKind.CLAWS, "claw_blades", 2, item(Items.LEATHER, 2));
+        add(context, ForgedKind.LANCE, "lance_head", 1, item(Items.STICK, 3), guard);
+        add(context, ForgedKind.DOUBLE_BLADE, "double_blade", 1, leather, item(Items.STICK, 1));
 
         add(context, ForgedKind.HELMET, "plate", 3, rivets(2), item(Items.LEATHER, 1));
         add(context, ForgedKind.CHESTPLATE, "plate", 4, rivets(4), item(Items.LEATHER, 2));
