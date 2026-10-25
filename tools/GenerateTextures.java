@@ -175,6 +175,7 @@ public class GenerateTextures {
         applyArtOverrides(blockDir);
         generateMechanics(blockDir, itemDir);
         generateAccessories(itemDir);
+        generateGems(blockDir, itemDir);
         generateGuideArt(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         applyAllArt(blockDir.getParentFile());
@@ -1101,6 +1102,69 @@ public class GenerateTextures {
 
     static int opaque(int rgb) {
         return 0xFF000000 | rgb;
+    }
+
+    // ---- gems and crystals ----
+
+    static final String[] GEM = {
+            "................",
+            "................",
+            "......oooo......",
+            ".....owwhho.....",
+            "....owhhhmmo....",
+            "...owhhmmmmso...",
+            "..owhhmmmmmsso..",
+            "..ohhmmmmmmsso..",
+            "..ommmmmmmssso..",
+            "...ommmmmssso...",
+            "....ommmssso....",
+            ".....osssso.....",
+            "......osso......",
+            ".......oo.......",
+            "................",
+            "................",
+    };
+    static final String[] CRYSTAL = {
+            "................",
+            "........o.......",
+            ".......owo...o..",
+            "...o...ohmo.owo.",
+            "..owo..ohmo.ohso",
+            "..ohmo.ohmmoohso",
+            "..ohmo.ohmmoohso",
+            "..ohmmoohmmoohso",
+            "..ohmmoohmmohsso",
+            "..ohmmsohmmohso.",
+            "...ohmsohmsohso.",
+            "...ohmsohmsosso.",
+            "....ossosssoso..",
+            ".....ooooooooo..",
+            "................",
+            "................",
+    };
+
+    /** Rough gems (crystal clusters for the fantasy crystals), their ore overlays and the chisel. */
+    static void generateGems(File blockDir, File itemDir) throws IOException {
+        Object[][] gems = {
+                {"jade", 0x3FAF6A, "SD", false}, {"ruby", 0xD0203A, "SD", false}, {"sapphire", 0x2A55D0, "SD", false},
+                {"topaz", 0xF0A830, "SD", false}, {"ethereal_crystal", 0xCFF6FF, "E", true}, {"blood_crystal", 0x9A0A1E, "N", true},
+                {"void_crystal", 0x3A1A5A, "E", true}, {"solar_crystal", 0xFFC84A, "N", true}, {"glacial_crystal", 0xA8E8FF, "D", true},
+                {"spirit_crystal", 0x7FE0D0, "N", true}};
+        File overlays = new File(blockDir, "ore_overlay");
+        overlays.mkdirs();
+        for (Object[] g : gems) {
+            String id = (String) g[0];
+            int color = (int) g[1];
+            String rocks = (String) g[2];
+            save(sprite((boolean) g[3] ? CRYSTAL : GEM, color), new File(itemDir, id + ".png"));
+            if (rocks.contains("S") || rocks.contains("N") || rocks.contains("E")) save(oreOverlay(color, new Random(id.hashCode() + 1L), false), new File(overlays, id + ".png"));
+            if (rocks.contains("D")) save(oreOverlay(color, new Random(id.hashCode() + 2L), true), new File(overlays, "deepslate_" + id + ".png"));
+        }
+        save(sprite(rows(0,
+                "................", "............oo..", "...........ohso.", "..........ohso..", ".........ohso...", "........ohso....",
+                ".......osso.....", "......owo.......", ".....owo........", "....owo.........", "...owo..........", "..oso...........",
+                "..oo............", "................", "................", "................"), 0x9A9AA0), new File(itemDir, "chisel.png"));
+        System.out.println("Generated gem textures");
     }
 
     // ---- accessories ----

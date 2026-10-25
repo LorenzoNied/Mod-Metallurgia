@@ -177,6 +177,29 @@ public final class ModMechanicTexts {
         k("item.metallurgia.forged_bow.named", "Arco de %s", "%s Bow");
         k("item.metallurgia.forged_crossbow", "Besta Forjada", "Forged Crossbow");
         k("item.metallurgia.forged_crossbow.named", "Besta de %s", "%s Crossbow");
+        // ---- gems ----
+        k("block.metallurgia.lapidary_table", "Mesa de Lapidação", "Lapidary Table");
+        k("item.metallurgia.chisel", "Cinzel", "Chisel");
+        k("lapidary.metallurgia.empty", "Coloque pedras brutas na mesa primeiro", "Put rough gems on the table first");
+        k("lapidary.metallurgia.need", "Precisa de %s pedras para: %s", "Needs %s gems for: %s");
+        k("lapidary.metallurgia.clean", "Corte limpo! (%s/%s)", "Clean cut! (%s/%s)");
+        k("lapidary.metallurgia.chip", "A pedra lascou... (%s/%s)", "The stone chipped... (%s/%s)");
+        k("lapidary.metallurgia.done", "%s lapidada! Qualidade do corte: %s", "%s cut! Cut quality: %s");
+        k("lapidary.metallurgia.gems", "Pedras: %s (o corte precisa de %s) · %s", "Gems: %s (the cut needs %s) · %s");
+        k("lapidary.metallurgia.full", "A mesa só aceita até 9 pedras de um tipo", "The table only takes up to 9 gems of one kind");
+        k("lapidary.metallurgia.cut", "Corte: %s (%s pedras)", "Cut: %s (%s gems)");
+        g("gems.title", "Pedras e Cristais", "Gems and Crystals");
+        g("gems.1", "Pedras não derretem no forno: são lapidadas. Coloque pedras brutas na Mesa de Lapidação (um tipo por vez), escolha o corte com agachado + clique e bata com o Cinzel no brilho: 5 golpes fazem a peça. Golpe no brilho = corte limpo (mais qualidade); fora dele a pedra lasca.",
+                "Gems do not melt in the furnace: they are cut. Put rough gems on the Lapidary Table (one kind at a time), pick the cut with sneak + click and strike with the Chisel on the sparkle: 5 strikes make the piece. A strike on the sparkle = a clean cut (better quality); off it the stone chips.");
+        g("gems.2", "Cortes: placa (2 pedras), guarda, lâminas de espada, adaga, ponta de flecha e núcleo de acessório. Monte as peças na Bancada de Ferreiro como as de metal: placas + rebites + couro = armadura; lâmina + guarda + couro = espada.",
+                "Cuts: plate (2 gems), guard, sword blades, dagger, arrowhead and accessory core. Assemble them on the Smithing Bench like metal pieces: plates + rivets + leather = armor; blade + guard + leather = sword.");
+        g("gems.3", "Onde achar: Jade nas selvas, Rubi nos desertos e badlands, Safira nos oceanos e praias, Topázio nas savanas e colinas. Esmeralda, Ametista e Quartzo são os do Minecraft. Cristais mágicos: Sangue (floresta carmesim), Solar (deltas de basalto), Espiritual (vale das almas), Etéreo e do Vazio (ilhas do End), Glacial (picos gelados, bem fundo).",
+                "Where to find them: Jade in jungles, Ruby in deserts and badlands, Sapphire in oceans and beaches, Topaz in savannas and hills. Emerald, Amethyst and Quartz are Minecraft's. Magic crystals: Blood (crimson forest), Solar (basalt deltas), Spirit (soul sand valley), Ethereal and Void (End islands), Glacial (frozen peaks, deep down).");
+        g("gems.4", "Armadura completa: Jade regenera, Rubi dá força, Safira respira na água e nada rápido, Topázio dá velocidade, Esmeralda dá Herói da Vila, Ametista dá visão noturna, Quartzo dá pressa. Etéreo: pulo alto e plana; Sangue: rouba vida; Vazio: 25% de chance de escapar teleportando; Solar: imune a fogo; Glacial: congela quem bate; Espiritual: resistência.",
+                "Full armor: Jade regenerates, Ruby gives strength, Sapphire breathes underwater and swims fast, Topaz gives speed, Emerald gives Hero of the Village, Amethyst night vision, Quartz haste. Ethereal: high jumps and gliding; Blood: steals life; Void: 25% chance to blink away; Solar: immune to fire; Glacial: freezes attackers; Spirit: resistance.");
+        g("gems.5", "Armas: Jade cura um pouco, Rubi queima, Safira deixa lento, Topázio e Quartzo batem mais forte, Ametista enfraquece. Cristais: Etéreo faz levitar, Sangue rouba vida, Vazio cega, Solar queima e marca, Glacial congela, Espiritual seca (wither). Os cristais mágicos contam como lendários: precisam de ferreiro nível 30 e servem para acessórios.",
+                "Weapons: Jade heals a little, Ruby burns, Sapphire slows, Topaz and Quartz hit harder, Amethyst weakens. Crystals: Ethereal levitates, Blood steals life, Void blinds, Solar burns and marks, Glacial freezes, Spirit withers. The magic crystals count as legendary: they need a level 30 smith and work for accessories.");
+
         // ---- mechanism ----
         String[][] parts = {{"shaft", "Eixo", "Shaft"}, {"cogwheel", "Engrenagem", "Cogwheel"}, {"large_cogwheel", "Engrenagem Grande", "Large Cogwheel"},
                 {"gearbox", "Caixa de Engrenagens", "Gearbox"}, {"clutch", "Embreagem", "Clutch"}, {"water_wheel", "Roda d'Água", "Water Wheel"}, {"windmill", "Moinho de Vento", "Windmill"}};

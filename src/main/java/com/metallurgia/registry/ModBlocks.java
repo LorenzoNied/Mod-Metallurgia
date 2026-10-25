@@ -61,6 +61,14 @@ public final class ModBlocks {
                     .mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
                     .requiresCorrectToolForDrops().strength(5.0F, 6.0F)));
         }
+        // Gem and crystal ores (they drop the gem itself, with experience, like diamond ore).
+        for (Metal gem : Metal.gemOres()) {
+            Map<OreBase, DeferredBlock<DropExperienceBlock>> ores = new EnumMap<>(OreBase.class);
+            for (OreBase base : gem.oreBases()) {
+                ores.put(base, BLOCKS.registerBlock(base.oreId(gem), p -> new DropExperienceBlock(net.minecraft.util.valueproviders.UniformInt.of(3, 7), p), base::properties));
+            }
+            ORES.put(gem, ores);
+        }
         // Alloys have no ore: only the metal block (phase 7).
         for (Metal metal : Metal.alloys()) {
             STORAGE_BLOCKS.put(metal, BLOCKS.registerSimpleBlock(metal.id() + "_block", () -> BlockBehaviour.Properties.of()
@@ -141,6 +149,11 @@ public final class ModBlocks {
 
     public static final DeferredBlock<BellowsBlock> BLOWER = BLOCKS.registerBlock("blower", p -> new BellowsBlock(p, BellowsBlock.Type.BLOWER),
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+
+    // ---- gems: the Lapidary Table cuts rough gems into pieces ----
+
+    public static final DeferredBlock<com.metallurgia.gem.LapidaryTableBlock> LAPIDARY_TABLE = BLOCKS.registerBlock("lapidary_table", com.metallurgia.gem.LapidaryTableBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F).sound(SoundType.STONE).noOcclusion());
 
     // ---- mechanism (like the Create mod): water wheels and windmills turn shafts and cogwheels; they drive the bellows ----
 

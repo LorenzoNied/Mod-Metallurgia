@@ -67,6 +67,23 @@ public class ModLanguageProvider extends LanguageProvider {
             }
         }
 
+        // Gems and crystals: the rough gem and its ores.
+        for (Metal gem : Metal.gemOres()) {
+            String n = portuguese ? gem.portugueseName() : gem.englishName();
+            addItem(ModItems.GEMS.get(gem), n);
+            ModBlocks.ORES.get(gem).forEach((base, ore) -> addBlock(ore, portuguese ? "Minério de " + n + switch (base) {
+                case STONE -> "";
+                case DEEPSLATE -> " de Ardosiabissal";
+                case NETHERRACK -> " do Nether";
+                case END_STONE -> " do End";
+            } : switch (base) {
+                case STONE -> "";
+                case DEEPSLATE -> "Deepslate ";
+                case NETHERRACK -> "Nether ";
+                case END_STONE -> "End ";
+            } + n + " Ore"));
+        }
+
         // Alloys (phase 7): nugget, ingot and block.
         for (Metal metal : Metal.alloys()) {
             String n = portuguese ? metal.portugueseName() : metal.englishName();

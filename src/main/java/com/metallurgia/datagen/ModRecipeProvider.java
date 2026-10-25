@@ -161,6 +161,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .key('I', Items.IRON_INGOT).key('R', ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT).get()).key('B', ModItems.BELLOWS.get())
                 .key('P', ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get()).save("blower");
         kineticRecipes();
+        metalworking(ModItems.LAPIDARY_TABLE.get(), 1).row("ICCI").row("SSSS").row("P  P")
+                .key('I', Items.IRON_INGOT).key('C', ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get())
+                .key('S', Items.SMOOTH_STONE).key('P', tag(ItemTags.PLANKS)).save("lapidary_table");
+        metalworking(ModItems.CHISEL.get(), 1).row("I").row("S").key('I', Items.IRON_INGOT).key('S', Items.STICK).save("chisel");
         metalworking(ModItems.HEATING_SLAB.get(), 2).row("GGGG").row("RRRR")
                 .key('G', Items.IRON_BARS).key('R', ModItems.REFRACTORY_BRICK.get()).save("heating_slab");
 

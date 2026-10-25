@@ -70,6 +70,13 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
                 pickaxe.add(block.key());
             }
         }
+        for (Metal gem : Metal.gemOres()) {
+            for (DeferredBlock<?> block : ModBlocks.ORES.get(gem).values()) {
+                builder(gem.tier().tag()).add(block.key());
+                builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.key());
+            }
+        }
+        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.LAPIDARY_TABLE.key());
         // Alloy blocks: any pickaxe from stone up.
         for (Metal metal : Metal.alloys()) {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.STORAGE_BLOCKS.get(metal).key());

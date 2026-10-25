@@ -1,0 +1,95 @@
+package com.metallurgia.gem;
+
+import com.metallurgia.registry.ModBlockEntities;
+import com.metallurgia.registry.ModItems;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * The Lapidary Table (gems never go in the furnace).
+ * - Right-click with a rough gem: puts one on the table (one kind at a time, up to 9).
+ * - Sneak + right-click with an empty hand: the next cut (plate, guard, blades...).
+ * - Right-click with the chisel: one strike, on the sparkle for a clean cut; 5 strikes finish the piece.
+ * - Right-click with an empty hand: takes the gems back.
+ */
+public class LapidaryTableBlock extends BaseEntityBlock {
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 14, 16);
+
+    public LapidaryTableBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new LapidaryTableBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide() ? null : createTickerHelper(type, ModBlockEntities.LAPIDARY_TABLE.get(), LapidaryTableBlockEntity::serverTick);
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
+        if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof LapidaryTableBlockEntity table)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (stack.is(ModItems.CHISEL.get())) {
+            if (level instanceof ServerLevel server) {
+                player.sendOverlayMessage(table.strike(server, player));
+                stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (Gems.of(stack) == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!level.isClientSide()) {
+            if (table.addGem(stack)) {
+                if (!player.isCreative()) stack.shrink(1);
+                player.sendOverlayMessage(Component.translatable("lapidary.metallurgia.gems", table.gems(),
+                        Gems.cost(level.registryAccess(), table.cutId()), table.cutName()));
+            } else {
+                player.sendOverlayMessage(Component.translatable("lapidary.metallurgia.full"));
+            }
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof LapidaryTableBlockEntity table)) return InteractionResult.PASS;
+        if (!level.isClientSide()) {
+            if (player.isShiftKeyDown()) {
+                table.nextCut();
+                player.sendOverlayMessage(Component.translatable("lapidary.metallurgia.cut", table.cutName(), Gems.cost(level.registryAccess(), table.cutId())));
+            } else {
+                ItemStack gems = table.takeGems();
+                if (!gems.isEmpty()) player.getInventory().placeItemBackInInventory(gems, Prediction.SERVER_ONLY);
+            }
+        }
+        return InteractionResult.SUCCESS;
+    }
+}

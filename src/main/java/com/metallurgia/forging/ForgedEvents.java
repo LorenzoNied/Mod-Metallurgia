@@ -50,7 +50,8 @@ public final class ForgedEvents {
     /** Changes the damage a living entity is about to take (called from LivingEntityMixin). */
         public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
         // Esperite armor may save the target from a deadly hit (after every other change).
-        return LegendaryPowers.onHurt(target, com.metallurgia.accessory.Accessories.modifyDamage(target, source, changeDamage(target, source, amount)));
+        return LegendaryPowers.onHurt(target, com.metallurgia.gem.GemPowers.onHurt(target, source,
+                com.metallurgia.accessory.Accessories.modifyDamage(target, source, changeDamage(target, source, amount))));
     }
 
     private static float changeDamage(LivingEntity target, DamageSource source, float amount) {
@@ -127,6 +128,8 @@ public final class ForgedEvents {
             Runes.onHit(weapon, target);
             Metal legendary = weapon.get(ModDataComponents.CAST_METAL.get());
             if (legendary != null && legendary.isLegendary()) amount = LegendaryPowers.onHit(attacker, target, legendary, amount);
+            Metal gem = com.metallurgia.gem.GemPowers.gemOf(weapon);
+            if (gem != null) amount = com.metallurgia.gem.GemPowers.onHit(attacker, target, gem, amount); // gem weapons
         }
         // Stiletto in the off hand adds a quick extra stab to every main-hand hit.
         if (kindOf(attacker.getOffhandItem()) == ForgedKind.STILETTO && kind != ForgedKind.STILETTO) {
@@ -148,6 +151,7 @@ public final class ForgedEvents {
      */
     private static void metalEffects(Player player) {
         LegendaryPowers.armorTick(player);
+        com.metallurgia.gem.GemPowers.armorTick(player); // full gem armor sets
         int orichalcum = 0;
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             ItemStack armor = player.getItemBySlot(slot);

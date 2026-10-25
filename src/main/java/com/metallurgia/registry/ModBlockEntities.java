@@ -41,6 +41,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BellowsBlock.BlowerBlockEntity>> BLOWER =
             BLOCK_ENTITIES.register("blower", () -> FabricBlockEntityTypeBuilder.create(BellowsBlock.BlowerBlockEntity::new, ModBlocks.BLOWER.get()).build());
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.gem.LapidaryTableBlockEntity>> LAPIDARY_TABLE =
+            BLOCK_ENTITIES.register("lapidary_table", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.gem.LapidaryTableBlockEntity::new, ModBlocks.LAPIDARY_TABLE.get()).build());
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.kinetic.KineticBlockEntity>> KINETIC =
             BLOCK_ENTITIES.register("kinetic", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.kinetic.KineticBlockEntity::new,
                     ModBlocks.KINETIC.values().stream().map(b -> b.get()).toArray(net.minecraft.world.level.block.Block[]::new)).build());

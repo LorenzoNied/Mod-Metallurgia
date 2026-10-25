@@ -49,7 +49,18 @@ public final class ModOreGeneration {
             , Map.entry(Metal.UMBRITE, OUTER_END), Map.entry(Metal.SOLARITE, OUTER_END)
             , Map.entry(Metal.FULGURITE, BiomeSelectors.includeByKey(Biomes.END_HIGHLANDS))
             , Map.entry(Metal.ABYSSITE, OUTER_END), Map.entry(Metal.ESPERITE, OUTER_END)
-            , Map.entry(Metal.RESOLVITE, BiomeSelectors.includeByKey(Biomes.THE_END)));
+            , Map.entry(Metal.RESOLVITE, BiomeSelectors.includeByKey(Biomes.THE_END))
+            // Gems and crystals.
+            , Map.entry(Metal.JADE, BiomeSelectors.tag(BiomeTags.IS_JUNGLE))
+            , Map.entry(Metal.RUBY, BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS))
+            , Map.entry(Metal.SAPPHIRE, BiomeSelectors.tag(BiomeTags.IS_OCEAN).or(BiomeSelectors.tag(BiomeTags.IS_BEACH)))
+            , Map.entry(Metal.TOPAZ, BiomeSelectors.tag(BiomeTags.IS_SAVANNA).or(BiomeSelectors.includeByKey(Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS)))
+            , Map.entry(Metal.BLOOD_CRYSTAL, BiomeSelectors.includeByKey(Biomes.CRIMSON_FOREST))
+            , Map.entry(Metal.SOLAR_CRYSTAL, BiomeSelectors.includeByKey(Biomes.BASALT_DELTAS))
+            , Map.entry(Metal.SPIRIT_CRYSTAL, BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY))
+            , Map.entry(Metal.ETHEREAL_CRYSTAL, BiomeSelectors.includeByKey(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS))
+            , Map.entry(Metal.VOID_CRYSTAL, OUTER_END)
+            , Map.entry(Metal.GLACIAL_CRYSTAL, BiomeSelectors.includeByKey(Biomes.FROZEN_PEAKS, Biomes.ICE_SPIKES, Biomes.SNOWY_SLOPES, Biomes.JAGGED_PEAKS)));
 
     public static void register() {
         BIOMES.forEach((metal, biomes) -> BiomeModifications.addFeature(biomes, GenerationStep.Decoration.UNDERGROUND_ORES, placedKey(metal)));

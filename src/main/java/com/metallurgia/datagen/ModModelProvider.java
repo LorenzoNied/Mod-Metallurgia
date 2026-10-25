@@ -165,6 +165,31 @@ public class ModModelProvider extends FabricModelProvider {
         }
     }
 
+    /** Gems: ores like the metal ores (the gem drawn over the rock), flat gem items, the chisel and the Lapidary Table (hand-made model). */
+    private void gemModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        for (Metal gem : Metal.gemOres()) {
+            ModBlocks.ORES.get(gem).forEach((base, ore) -> {
+                String rock = switch (base) {
+                    case STONE -> "stone";
+                    case DEEPSLATE -> "deepslate";
+                    case NETHERRACK -> "netherrack";
+                    case END_STONE -> "end_stone";
+                };
+                Identifier model = ORE_TEMPLATE.create(ore.get(), new TextureMapping()
+                        .put(ORE_BASE, new Material(Identifier.withDefaultNamespace("block/" + rock)))
+                        .put(ORE_OVERLAY, new Material(id("block/ore_overlay/" + (base == OreBase.DEEPSLATE ? "deepslate_" : "") + gem.id()))),
+                        blockModels.modelOutput);
+                blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ore.get(), BlockModelGenerators.plainVariant(model)));
+                blockModels.registerSimpleItemModel(ore.get(), model);
+            });
+            itemModels.generateFlatItem(ModItems.GEMS.get(gem).get(), ModelTemplates.FLAT_ITEM);
+        }
+        itemModels.generateFlatItem(ModItems.CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        Identifier table = id("block/lapidary_table");
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.LAPIDARY_TABLE.get(), BlockModelGenerators.plainVariant(table)));
+        blockModels.registerSimpleItemModel(ModBlocks.LAPIDARY_TABLE.get(), table);
+    }
+
     /** Mechanism parts: hand-made models (models/block/kinetic, along the Y axis) turned by the axis; the clutch shows its lever up or down. */
     private void kineticModels(BlockModelGenerators blockModels) {
         com.metallurgia.registry.ModBlocks.KINETIC.forEach((kind, block) -> {
@@ -333,6 +358,7 @@ public class ModModelProvider extends FabricModelProvider {
         decorModels(blockModels, itemModels);
                 displayModels(blockModels);
         kineticModels(blockModels);
+        gemModels(blockModels, itemModels);
         // Accessories: flat icons (textures/item/accessory_*.png).
         ModItems.ACCESSORIES.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
         // Tapestries: a cloth panel with the metal's emblem, hung on a rod of the metal block.

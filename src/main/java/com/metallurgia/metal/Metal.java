@@ -76,10 +76,26 @@ public enum Metal {
     ECLIPSITE(Kind.ALLOY, "eclipsite", "Eclipsite", "Eclipsita", 0x6A4A20),  // shadow + light
     TEMPESTITE(Kind.ALLOY, "tempestite", "Tempestite", "Tempestita", 0x5A7AE0), // lightning + water
 
+    // ---- gems and crystals: never melt; cut on the Lapidary Table into plates and blades (then assembled like metal pieces) ----
+    JADE(Kind.GEM, "jade", "Jade", "Jade", 0x3FAF6A, MiningTier.STONE, OreBase.STONE, OreBase.DEEPSLATE),             // jungles
+    RUBY(Kind.GEM, "ruby", "Ruby", "Rubi", 0xD0203A, MiningTier.IRON, OreBase.STONE, OreBase.DEEPSLATE),             // deserts and badlands
+    SAPPHIRE(Kind.GEM, "sapphire", "Sapphire", "Safira", 0x2A55D0, MiningTier.IRON, OreBase.STONE, OreBase.DEEPSLATE), // oceans and beaches
+    TOPAZ(Kind.GEM, "topaz", "Topaz", "Topázio", 0xF0A830, MiningTier.IRON, OreBase.STONE, OreBase.DEEPSLATE),       // savannas and windswept hills
+    EMERALD(Kind.GEM, "emerald", "Emerald", "Esmeralda", 0x17DD62, null),     // vanilla gem
+    AMETHYST(Kind.GEM, "amethyst", "Amethyst", "Ametista", 0x9A5CC6, null),   // vanilla amethyst shards
+    QUARTZ(Kind.GEM, "quartz", "Quartz", "Quartzo", 0xEAE4DA, null),          // vanilla Nether quartz
+    // Fantasy crystals (legendary: magic armor and swords, accessories).
+    ETHEREAL_CRYSTAL(Kind.GEM, "ethereal_crystal", "Ethereal Crystal", "Cristal Etéreo", 0xCFF6FF, MiningTier.ASTRAL, OreBase.END_STONE),
+    BLOOD_CRYSTAL(Kind.GEM, "blood_crystal", "Blood Crystal", "Cristal de Sangue", 0x9A0A1E, MiningTier.ASTRAL, OreBase.NETHERRACK),
+    VOID_CRYSTAL(Kind.GEM, "void_crystal", "Void Crystal", "Cristal do Vazio", 0x3A1A5A, MiningTier.ASTRAL, OreBase.END_STONE),
+    SOLAR_CRYSTAL(Kind.GEM, "solar_crystal", "Solar Crystal", "Cristal Solar", 0xFFC84A, MiningTier.ASTRAL, OreBase.NETHERRACK),
+    GLACIAL_CRYSTAL(Kind.GEM, "glacial_crystal", "Glacial Crystal", "Cristal Glacial", 0xA8E8FF, MiningTier.ASTRAL, OreBase.DEEPSLATE),
+    SPIRIT_CRYSTAL(Kind.GEM, "spirit_crystal", "Spirit Crystal", "Cristal Espiritual", 0x7FE0D0, MiningTier.ASTRAL, OreBase.NETHERRACK),
+
     // ---- additives: go into the furnace tank to make alloys, but have no fluid or items of their own ----
     CARBON(Kind.ADDITIVE, "carbon", "Carbon", "Carbono", 0x2B2B2B);
 
-    public enum Kind { ORE, VANILLA, ALLOY, ADDITIVE }
+    public enum Kind { ORE, VANILLA, ALLOY, ADDITIVE, GEM }
 
     private final Kind kind;
     private final String id;
@@ -92,6 +108,17 @@ public enum Metal {
     // New metal with ores.
     Metal(String id, String englishName, String portugueseName, int color, MiningTier tier, OreBase... oreBases) {
         this.kind = Kind.ORE;
+        this.id = id;
+        this.englishName = englishName;
+        this.portugueseName = portugueseName;
+        this.color = color;
+        this.tier = tier;
+        this.oreBases = List.of(oreBases);
+    }
+
+    // Gem or crystal (ore bases empty for the vanilla gems).
+    Metal(Kind kind, String id, String englishName, String portugueseName, int color, MiningTier tier, OreBase... oreBases) {
+        this.kind = kind;
         this.id = id;
         this.englishName = englishName;
         this.portugueseName = portugueseName;
@@ -153,7 +180,8 @@ public enum Metal {
     public boolean isLegendary() {
         return switch (this) {
             case IGNITE, GLACITE, UMBRITE, SOLARITE, FULGURITE, ABYSSITE, RESOLVITE, COURAGITE, FURORITE, ESPERITE,
-                 VAPORITE, ECLIPSITE, TEMPESTITE -> true;
+                 VAPORITE, ECLIPSITE, TEMPESTITE,
+                 ETHEREAL_CRYSTAL, BLOOD_CRYSTAL, VOID_CRYSTAL, SOLAR_CRYSTAL, GLACIAL_CRYSTAL, SPIRIT_CRYSTAL -> true;
             default -> false;
         };
     }
@@ -163,9 +191,24 @@ public enum Metal {
         return Arrays.stream(values()).filter(m -> m.kind == Kind.ORE || m.kind == Kind.ALLOY).toList();
     }
 
-    /** Metals that exist as a fluid (everything but additives such as carbon). */
+    /** Metals that exist as a fluid (everything but additives such as carbon, and gems). */
     public boolean hasFluid() {
-        return kind != Kind.ADDITIVE;
+        return kind != Kind.ADDITIVE && kind != Kind.GEM;
+    }
+
+    /** Gems and crystals: cut, not melted. */
+    public boolean isGem() {
+        return kind == Kind.GEM;
+    }
+
+    /** The 13 gems and crystals. */
+    public static List<Metal> gems() {
+        return byKind(Kind.GEM);
+    }
+
+    /** Gems with an ore of their own (not the vanilla ones). */
+    public static List<Metal> gemOres() {
+        return gems().stream().filter(m -> !m.oreBases.isEmpty()).toList();
     }
 
     /** Saves a metal as its id ("tin") in JSON and in item data. */

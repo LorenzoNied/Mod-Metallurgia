@@ -76,6 +76,20 @@ public final class ModMetalStats {
         add(context, Metal.VAPORITE, 2600, 10.5F, 6.5F, 22, L6, 3, 8, 7, 3, 3.5F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.ECLIPSITE, 2600, 11.0F, 6.5F, 24, L6, 3, 8, 7, 3, 3.5F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.TEMPESTITE, 2500, 11.5F, 6.5F, 22, L6, 3, 8, 7, 3, 3.5F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
+        // Gems: lighter than metal (a little speed), sharp but more brittle. Fantasy crystals: like the legendary metals.
+        add(context, Metal.JADE, 400, 6.5F, 2.5F, 18, L2, 2, 6, 5, 2, 0.5F, 0F, 18, 0.01F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.RUBY, 700, 7.5F, 3.5F, 16, L3, 3, 7, 5, 2, 1.0F, 0F, 24, 0.01F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.SAPPHIRE, 700, 7.5F, 3.0F, 18, L3, 3, 7, 6, 2, 1.0F, 0F, 26, 0.01F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.TOPAZ, 600, 8.0F, 3.0F, 16, L3, 2, 6, 5, 2, 0.5F, 0F, 22, 0.02F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.EMERALD, 900, 8.0F, 3.5F, 24, L4, 3, 7, 6, 3, 1.5F, 0F, 28, 0.01F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.AMETHYST, 350, 7.0F, 2.5F, 22, L2, 2, 5, 4, 2, 0.5F, 0F, 16, 0.02F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.QUARTZ, 300, 7.0F, 3.0F, 14, L2, 2, 5, 4, 1, 0F, 0F, 14, 0.02F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.ETHEREAL_CRYSTAL, 2200, 10.5F, 6.0F, 26, L6, 3, 8, 6, 3, 3.5F, 0.05F, 46, 0.03F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.BLOOD_CRYSTAL, 2300, 11.0F, 6.5F, 20, L6, 3, 8, 6, 3, 3.5F, 0.1F, 46, 0.02F, 0F, 0, 1F, 0.05F, 0F);
+        add(context, Metal.VOID_CRYSTAL, 2300, 10.5F, 6.5F, 22, L6, 3, 8, 7, 3, 3.5F, 0.1F, 48, 0.02F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.SOLAR_CRYSTAL, 2300, 10.5F, 6.0F, 24, L6, 3, 8, 6, 3, 3.5F, 0.1F, 46, 0.02F, 0F, 4, 1F, 0F, 0F);
+        add(context, Metal.GLACIAL_CRYSTAL, 2400, 10.0F, 6.0F, 22, L6, 3, 8, 7, 3, 3.5F, 0.15F, 50, 0.02F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.SPIRIT_CRYSTAL, 2400, 10.5F, 6.0F, 26, L6, 4, 9, 7, 4, 4.0F, 0.1F, 52, 0.02F, 0.1F, 0, 1.5F, 0F, 0F);
     }
 
     private static void add(BootstrapContext<MetalStats> context, Metal metal, int durability, float speed, float attack, int enchant,

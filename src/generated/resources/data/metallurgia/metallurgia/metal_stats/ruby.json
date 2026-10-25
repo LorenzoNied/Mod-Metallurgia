@@ -1,0 +1,16 @@
+{
+  "armor": [
+    3,
+    7,
+    5,
+    2
+  ],
+  "armor_durability": 24,
+  "attack_bonus": 3.5,
+  "durability": 700,
+  "enchantability": 16,
+  "incorrect_blocks": "#metallurgia:incorrect_for_tier_3",
+  "mining_speed": 7.5,
+  "movement_speed": 0.01,
+  "toughness": 1.0
+}

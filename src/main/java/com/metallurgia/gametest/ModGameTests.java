@@ -768,6 +768,40 @@ public class ModGameTests {
         });
     }
 
+    /** Gems: cut on the Lapidary Table (2 rubies -> a ruby plate after 5 chisel strikes), assembled into armor, a full ruby set gives strength. */
+    @GameTest
+    public void gems(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        helper.assertFalse(Metal.RUBY.hasFluid(), "Gems never melt");
+        helper.assertTrue(com.metallurgia.gem.Gems.of(new ItemStack(Items.EMERALD)) == Metal.EMERALD, "The vanilla emerald is a gem");
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.LAPIDARY_TABLE.get().defaultBlockState());
+        var table = helper.getBlockEntity(pos, com.metallurgia.gem.LapidaryTableBlockEntity.class);
+        helper.assertTrue(table.cutId().equals("plate") && com.metallurgia.gem.Gems.cost(registries, "plate") == 2, "A plate takes 2 gems");
+        table.addGem(new ItemStack(ModItems.GEMS.get(Metal.RUBY).get()));
+        helper.assertFalse(table.addGem(new ItemStack(Items.EMERALD)), "One kind of gem at a time");
+        table.addGem(new ItemStack(ModItems.GEMS.get(Metal.RUBY).get()));
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        for (int i = 0; i < com.metallurgia.gem.LapidaryTableBlockEntity.CUTS; i++) table.strike(helper.getLevel(), player);
+        helper.assertTrue(table.gems() == 0, "The 2 rubies were used");
+        var dropped = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(helper.absolutePos(pos)).inflate(2));
+        helper.assertTrue(dropped.size() == 1 && dropped.getFirst().getItem().get(ModDataComponents.CAST_METAL.get()) == Metal.RUBY, "A ruby piece came out");
+        ItemStack plate = dropped.getFirst().getItem();
+        ItemStack helmet = AssemblyRecipe.find(List.of(plate.copyWithCount(3), new ItemStack(Items.IRON_NUGGET, 2), new ItemStack(Items.LEATHER)), registries);
+        helper.assertTrue(helmet != null && helmet.get(ModDataComponents.CAST_METAL.get()) == Metal.RUBY, "3 ruby plates + rivets + leather = ruby helmet");
+        ForgedKind[] armor = {ForgedKind.HELMET, ForgedKind.CHESTPLATE, ForgedKind.LEGGINGS, ForgedKind.BOOTS};
+        net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+        for (int i = 0; i < 4; i++) {
+            ItemStack piece = ModItems.FORGED.get(armor[i]).toStack();
+            ForgedStats.apply(piece, armor[i], Metal.RUBY, 30, false, registries);
+            player.setItemSlot(slots[i], piece);
+        }
+        com.metallurgia.gem.GemPowers.armorTick(player);
+        helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.STRENGTH), "Full ruby armor: strength");
+        helper.succeed();
+    }
+
     /** Accessories: core of a legendary metal + extra part = accessory; it works only with a full legendary set, goes only in its slot, and the rune halo cuts damage. */
     @GameTest
     public void accessories(GameTestHelper helper) {

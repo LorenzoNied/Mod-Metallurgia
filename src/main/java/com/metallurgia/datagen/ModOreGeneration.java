@@ -95,6 +95,17 @@ public final class ModOreGeneration {
             ,new OreSpec(Metal.ABYSSITE, 1, 3, 0, 50, OUTER_END)
             ,new OreSpec(Metal.ESPERITE, 1, 2, 0, 100, OUTER_END)
             ,new OreSpec(Metal.RESOLVITE, 1, 2, 0, 80, b -> HolderSet.direct(b.getOrThrow(Biomes.THE_END)))
+            // Gems (biomes in registry/ModOreGeneration) and the rare fantasy crystals.
+            ,new OreSpec(Metal.JADE, 6, 5, -16, 96, OVERWORLD)
+            ,new OreSpec(Metal.RUBY, 5, 4, -32, 80, OVERWORLD)
+            ,new OreSpec(Metal.SAPPHIRE, 5, 4, -32, 64, OVERWORLD)
+            ,new OreSpec(Metal.TOPAZ, 5, 4, -16, 96, OVERWORLD)
+            ,new OreSpec(Metal.BLOOD_CRYSTAL, 1, 3, 10, 100, NETHER)
+            ,new OreSpec(Metal.SOLAR_CRYSTAL, 1, 3, 10, 100, NETHER)
+            ,new OreSpec(Metal.SPIRIT_CRYSTAL, 1, 3, 10, 100, NETHER)
+            ,new OreSpec(Metal.ETHEREAL_CRYSTAL, 1, 3, 40, 120, OUTER_END)
+            ,new OreSpec(Metal.VOID_CRYSTAL, 1, 3, 0, 60, OUTER_END)
+            ,new OreSpec(Metal.GLACIAL_CRYSTAL, 1, 3, -64, -16, OVERWORLD)
     );
 
     public static void features(BootstrapContext<Feature> context) {

@@ -11,6 +11,12 @@
     "metallurgia:chromium_ore",
     "metallurgia:deepslate_chromium_ore",
     "metallurgia:raw_chromium_block",
-    "metallurgia:chromium_block"
+    "metallurgia:chromium_block",
+    "metallurgia:ruby_ore",
+    "metallurgia:deepslate_ruby_ore",
+    "metallurgia:sapphire_ore",
+    "metallurgia:deepslate_sapphire_ore",
+    "metallurgia:topaz_ore",
+    "metallurgia:deepslate_topaz_ore"
   ]
 }

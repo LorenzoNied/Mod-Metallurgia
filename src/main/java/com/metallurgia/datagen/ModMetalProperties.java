@@ -61,6 +61,14 @@ public final class ModMetalProperties {
             Map.entry(Metal.VAPORITE, new MetalProperties(3600, 5)),
             Map.entry(Metal.ECLIPSITE, new MetalProperties(3700, 5)),
             Map.entry(Metal.TEMPESTITE, new MetalProperties(3650, 5)),
+            // gems and crystals never melt (they are cut on the Lapidary Table)
+            Map.entry(Metal.JADE, new MetalProperties(9999, 5)), Map.entry(Metal.RUBY, new MetalProperties(9999, 5)),
+            Map.entry(Metal.SAPPHIRE, new MetalProperties(9999, 5)), Map.entry(Metal.TOPAZ, new MetalProperties(9999, 5)),
+            Map.entry(Metal.EMERALD, new MetalProperties(9999, 5)), Map.entry(Metal.AMETHYST, new MetalProperties(9999, 5)),
+            Map.entry(Metal.QUARTZ, new MetalProperties(9999, 5)), Map.entry(Metal.ETHEREAL_CRYSTAL, new MetalProperties(9999, 5)),
+            Map.entry(Metal.BLOOD_CRYSTAL, new MetalProperties(9999, 5)), Map.entry(Metal.VOID_CRYSTAL, new MetalProperties(9999, 5)),
+            Map.entry(Metal.SOLAR_CRYSTAL, new MetalProperties(9999, 5)), Map.entry(Metal.GLACIAL_CRYSTAL, new MetalProperties(9999, 5)),
+            Map.entry(Metal.SPIRIT_CRYSTAL, new MetalProperties(9999, 5)),
             // additive: "melts" at any temperature as soon as it enters the furnace
             Map.entry(Metal.CARBON, new MetalProperties(0, 1))
     );

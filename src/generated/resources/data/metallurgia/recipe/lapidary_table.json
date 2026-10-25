@@ -1,0 +1,17 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "C": "metallurgia:cogwheel",
+    "I": "minecraft:iron_ingot",
+    "P": "#minecraft:planks",
+    "S": "minecraft:smooth_stone"
+  },
+  "pattern": [
+    "ICCI",
+    "SSSS",
+    "P  P"
+  ],
+  "result": {
+    "id": "metallurgia:lapidary_table"
+  }
+}
