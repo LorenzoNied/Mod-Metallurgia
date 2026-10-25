@@ -708,6 +708,43 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Block mold: a cold block piece is the metal block; a mold the furnace ran out on closes with what it has and gives ingots and nuggets. */
+    @GameTest(maxTicks = 600)
+    public void blockMoldAndLeftovers(GameTestHelper helper) { // waits for the metal to solidify
+        helper.assertTrue(CastPieces.cold(Metal.TIN, CastPieces.BLOCK).is(ModBlocks.STORAGE_BLOCKS.get(Metal.TIN).get().asItem()), "A block piece of tin is a tin block");
+        helper.assertTrue(CastPieces.cold(Metal.IRON, CastPieces.BLOCK).is(Items.IRON_BLOCK), "...and of iron, an iron block");
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.CASTING_MOLD.get().defaultBlockState());
+        var mold = helper.getBlockEntity(pos, com.metallurgia.casting.CastingMoldBlockEntity.class);
+        ItemStack moldItem = new ItemStack(ModItems.CERAMIC_MOLD.get());
+        moldItem.set(ModDataComponents.MOLD_SHAPE.get(), CastPieces.INGOT);
+        mold.setMold(moldItem);
+        mold.fill(helper.getLevel(), Metal.TIN, 55); // only 55 of 90 mB left in the furnace
+        helper.assertTrue(mold.finishPartial(helper.getLevel()), "The ingot mold closes with what it got");
+        helper.runAfterDelay(FurnaceConfig.SOLIDIFY_TICKS.get() + 2, () -> {
+            ItemStack taken = mold.takePiece(helper.getLevel());
+            helper.assertTrue(taken.isEmpty(), "55 mB: no whole ingot");
+            helper.assertItemEntityPresent(ModItems.NUGGETS.get(Metal.TIN).get(), pos.above(), 1.5);
+            helper.succeed();
+        });
+    }
+
+    /** Shield mount hangs on a wall; the mannequin item makes a posed armor stand with arms. */
+    @GameTest
+    public void shieldMountAndMannequin(GameTestHelper helper) {
+        helper.assertTrue(com.metallurgia.display.DisplayType.SHIELD_MOUNT.onWall() && com.metallurgia.display.DisplayType.SHIELD_MOUNT.slots == 1, "The shield mount hangs on a wall and holds 1 shield");
+        helper.setBlock(new BlockPos(1, 0, 1), Blocks.STONE.defaultBlockState());
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.CREATIVE);
+        ItemStack mannequin = new ItemStack(ModItems.MANNEQUIN.get());
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, mannequin);
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(new BlockPos(1, 0, 1))).add(0, 0.5, 0),
+                Direction.UP, helper.absolutePos(new BlockPos(1, 0, 1)), false);
+        mannequin.useOn(new net.minecraft.world.item.context.UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+        var stands = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(1, 1, 1))).inflate(1));
+        helper.assertTrue(stands.size() == 1 && stands.getFirst().showArms(), "The mannequin is an armor stand with arms");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

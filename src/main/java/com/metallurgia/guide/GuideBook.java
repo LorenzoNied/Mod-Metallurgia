@@ -146,7 +146,7 @@ public final class GuideBook {
                     new Showcase(ForgedKind.HALO), new Assembly(ForgedKind.HALO),
                     new Showcase(ForgedKind.HORNS), new Assembly(ForgedKind.HORNS)),
             chapter("display", () -> com.metallurgia.registry.ModDisplay.ITEMS.get("oak_katana_rack").toStack(),
-                    text("display.1"), animation("anim_display", 5, 72, 72), text("display.2"),
+                    text("display.1"), animation("anim_display", 5, 72, 72), text("display.2"), text("display.3"), recipe("mannequin"),
                     recipe("oak_wall_mount"), recipe("oak_katana_rack"), recipe("oak_armory_rack"), recipe("display_case"), recipe("stone_pedestal")),
             chapter("recycling", () -> new ItemStack(Items.IRON_PICKAXE), text("recycling.1")),
             chapter("all_recipes", () -> ModItems.METALWORKING_TABLE.toStack(),

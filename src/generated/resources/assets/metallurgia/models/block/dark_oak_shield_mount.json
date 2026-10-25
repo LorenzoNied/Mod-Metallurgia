@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/display/shield_mount",
+  "textures": {
+    "log": "minecraft:block/dark_oak_log",
+    "planks": "minecraft:block/dark_oak_planks"
+  }
+}

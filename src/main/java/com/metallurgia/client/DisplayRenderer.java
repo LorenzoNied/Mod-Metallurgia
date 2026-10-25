@@ -81,10 +81,14 @@ public class DisplayRenderer implements BlockEntityRenderer<DisplayBlockEntity, 
     /** Moves and turns the pose to where item number i sits on this kind of block. */
     private static void place(State state, int i, PoseStack pose) {
         switch (state.type) {
-            case WALL_MOUNT -> { // flat against the plaque, turned in 45° steps
+            case WALL_MOUNT -> { // flat against the plaque, blade pointing down, turned in 45° steps
                 pose.translate(0.5, 0.5, 0.86);
-                pose.rotateDegrees(Axis.ZP, -45 + 45 * state.rotation);
+                pose.rotateDegrees(Axis.ZP, 135 + 45 * state.rotation);
                 pose.scale(0.75F, 0.75F, 0.75F);
+            }
+            case SHIELD_MOUNT -> { // a shield hanging flat on the wall plaque, a bit bigger
+                pose.translate(0.5, 0.5, 0.82);
+                pose.scale(1.1F, 1.1F, 1.1F);
             }
             case KATANA_RACK -> { // lying across the two posts, lower and upper
                 pose.translate(0.5, i == 0 ? 0.38 : 0.66, 0.5);

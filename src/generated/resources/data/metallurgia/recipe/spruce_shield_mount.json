@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "L": "minecraft:spruce_log",
+    "P": "minecraft:spruce_planks"
+  },
+  "pattern": [
+    " PP ",
+    "PLLP",
+    " PP "
+  ],
+  "result": {
+    "id": "metallurgia:spruce_shield_mount"
+  }
+}

@@ -11,6 +11,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public enum DisplayType {
     /** On a wall, one weapon or tool hanging like a trophy. Sneak-click turns it. */
     WALL_MOUNT("wall_mount", 1, true, Block.box(2, 3, 14, 14, 13, 16)),
+    /** On a wall, a round wooden plaque for a shield. */
+    SHIELD_MOUNT("shield_mount", 1, false, Block.box(1, 1, 14, 15, 15, 16)),
     /** Low wooden stand with two weapons lying across, one above the other (like a katana stand). */
     KATANA_RACK("katana_rack", 2, false, Shapes.or(Block.box(1, 0, 4, 15, 2, 12), Block.box(2, 2, 6, 4, 12, 10), Block.box(12, 2, 6, 14, 12, 10))),
     /** Glass case on a stone base; the item floats inside, slowly turning. */
@@ -34,7 +36,12 @@ public enum DisplayType {
 
     /** Wooden kinds come in oak, spruce and dark oak; the case and the pedestal are stone. */
     public boolean wooden() {
-        return this == WALL_MOUNT || this == KATANA_RACK || this == ARMORY_RACK;
+        return this == WALL_MOUNT || this == SHIELD_MOUNT || this == KATANA_RACK || this == ARMORY_RACK;
+    }
+
+    /** Hung on the side of a block (wall mount, shield mount). */
+    public boolean onWall() {
+        return this == WALL_MOUNT || this == SHIELD_MOUNT;
     }
 
     /**

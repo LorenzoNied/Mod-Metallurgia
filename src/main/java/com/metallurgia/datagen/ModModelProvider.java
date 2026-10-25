@@ -314,7 +314,10 @@ public class ModModelProvider extends FabricModelProvider {
         blockModels.createTrivialCube(ModBlocks.SLAG_BRICKS.get());
         blockModels.createTrivialBlock(ModBlocks.DRAWPLATE.get(), TexturedModel.CUBE_TOP);
         decorModels(blockModels, itemModels);
-        displayModels(blockModels);
+                displayModels(blockModels);
+        // Mannequin: the vanilla armor stand picture.
+        itemModels.itemModelOutput.accept(ModItems.MANNEQUIN.get(), ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(id("item/mannequin"),
+                TextureMapping.layer0(new Material(Identifier.withDefaultNamespace("item/armor_stand"))), itemModels.modelOutput)));
         itemModels.generateFlatItem(ModItems.SLAG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SKIMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         ModItems.CRUSHED.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));

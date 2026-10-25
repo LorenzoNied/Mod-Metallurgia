@@ -20,6 +20,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -44,6 +46,8 @@ public class CastingMoldBlockEntity extends BlockEntity {
     private int capacity;
     private long phaseStart;     // game time the current phase began
     private long lastPour = -100;
+    private boolean partial; // filled only part way because the furnace ran out: gives ingots and nuggets
+
 
     public CastingMoldBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CASTING_MOLD.get(), pos, state);
@@ -138,9 +142,33 @@ public class CastingMoldBlockEntity extends BlockEntity {
      * Removes the finished piece (hot or cold) and wears the mold by one use.
      * Returns the piece, or EMPTY if there is none. If the mold breaks, the block is removed.
      */
+    /**
+     * The furnace ran out of this metal while an ingot or block mold was filling: the mold closes with
+     * what it has (it then gives ingots and nuggets), so the furnace can be emptied to the last drop.
+     * Leftovers under 10 mB are lost. Returns true if it closed.
+     */
+    public boolean finishPartial(ServerLevel level) {
+        ResourceKey<MoldShape> shape = shape();
+        boolean emptiesFurnace = CastPieces.INGOT.equals(shape) || CastPieces.BLOCK.equals(shape);
+        if (phase != Phase.FILLING || !emptiesFurnace || amount <= 0) return false;
+        partial = true;
+        capacity = amount;
+        setPhase(Phase.SOLIDIFYING, level.getGameTime());
+        return true;
+    }
+
     public ItemStack takePiece(ServerLevel level) {
         if ((phase != Phase.HOT && phase != Phase.COLD) || metal == null || shape() == null) {
             return ItemStack.EMPTY;
+        }
+        if (partial) { // part of an ingot or block: ingots and nuggets for the metal it holds
+            Item ingotItem = CastPieces.ingot(metal), nuggetItem = CastPieces.nugget(metal);
+            int ingots = amount / 90, nuggets = (amount % 90) / 10;
+            if (nuggets > 0 && nuggetItem != null) Block.popResource(level, worldPosition.above(), new ItemStack(nuggetItem, nuggets));
+            ItemStack result = ingots > 0 && ingotItem != null ? new ItemStack(ingotItem, ingots) : ItemStack.EMPTY;
+            partial = false;
+            reset();
+            return result;
         }
         ItemStack piece = phase == Phase.HOT
                 ? CastPieces.hot(metal, shape(), new Heat(phaseStart, meltingPoint(level)))
@@ -237,6 +265,7 @@ public class CastingMoldBlockEntity extends BlockEntity {
         amount = input.getIntOr("amount", 0);
         capacity = input.getIntOr("capacity", 0);
         purityLoss = input.getIntOr("purity_loss", 0);
+        partial = input.getBooleanOr("partial", false);
         phaseStart = input.read("phase_start", com.mojang.serialization.Codec.LONG).orElse(0L);
         lastPour = input.read("last_pour", com.mojang.serialization.Codec.LONG).orElse(-100L);
     }
@@ -250,6 +279,7 @@ public class CastingMoldBlockEntity extends BlockEntity {
         output.putInt("amount", amount);
         output.putInt("capacity", capacity);
         output.putInt("purity_loss", purityLoss);
+        output.putBoolean("partial", partial);
         output.store("phase_start", com.mojang.serialization.Codec.LONG, phaseStart);
         output.store("last_pour", com.mojang.serialization.Codec.LONG, lastPour);
     }

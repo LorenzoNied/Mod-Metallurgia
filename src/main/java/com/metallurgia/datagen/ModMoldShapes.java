@@ -19,7 +19,8 @@ public final class ModMoldShapes {
     // The order in this list is the order of the buttons in the shaping table.
     public static final List<Entry> SHAPES = List.of(
             new Entry("ingot", 2, 90, "Ingot", "Lingote"),
-            new Entry("nugget", 1, 10, "Nugget", "Pepita"),
+                        new Entry("nugget", 1, 10, "Nugget", "Pepita"),
+            new Entry("block", 4, 810, "Block", "Bloco"),
             new Entry("plate", 2, 180, "Plate", "Placa"),
             new Entry("handle", 1, 45, "Handle", "Cabo"),
             new Entry("guard", 1, 90, "Guard", "Guarda"),

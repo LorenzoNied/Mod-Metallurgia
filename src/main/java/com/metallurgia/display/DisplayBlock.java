@@ -60,7 +60,7 @@ public class DisplayBlock extends BaseEntityBlock {
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        if (type == DisplayType.WALL_MOUNT) {
+        if (type.onWall()) {
             Direction face = context.getClickedFace();
             if (face.getAxis().isVertical()) return null; // only on the side of a block
             return defaultBlockState().setValue(FACING, face);
@@ -70,7 +70,7 @@ public class DisplayBlock extends BaseEntityBlock {
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        if (type != DisplayType.WALL_MOUNT) return true;
+        if (!type.onWall()) return true;
         BlockPos wall = pos.relative(state.getValue(FACING).getOpposite());
         return level.getBlockState(wall).isFaceSturdy(level, wall, state.getValue(FACING));
     }

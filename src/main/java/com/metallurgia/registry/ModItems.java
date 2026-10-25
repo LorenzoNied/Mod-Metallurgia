@@ -161,6 +161,9 @@ public final class ModItems {
         ModDisplay.registerItems();
     }
 
+    // Smith's mannequin: a posed armor stand holding a sword in front of it.
+    public static final DeferredItem<com.metallurgia.display.MannequinItem> MANNEQUIN = ITEMS.registerItem("mannequin", com.metallurgia.display.MannequinItem::new, p -> p.stacksTo(16));
+
     // ---- guide ----
 
     public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book", GuideBookItem::new, p -> p.stacksTo(1));

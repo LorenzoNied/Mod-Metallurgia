@@ -7,6 +7,7 @@ import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModItems;
+import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModRegistries;
 
 import net.minecraft.core.component.DataComponents;
@@ -27,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 public final class CastPieces {
     public static final ResourceKey<MoldShape> INGOT = ModRegistries.shapeKey("ingot");
     public static final ResourceKey<MoldShape> NUGGET = ModRegistries.shapeKey("nugget");
+    public static final ResourceKey<MoldShape> BLOCK = ModRegistries.shapeKey("block");
 
     public static ItemStack hot(Metal metal, ResourceKey<MoldShape> shape, Heat heat) {
         ItemStack stack = new ItemStack(ModItems.HOT_PIECE.get());
@@ -39,7 +41,7 @@ public final class CastPieces {
 
     /** The cooled-down result of a piece with this metal and shape. */
     public static ItemStack cold(Metal metal, ResourceKey<MoldShape> shape) {
-        Item simple = shape.equals(INGOT) ? ingot(metal) : shape.equals(NUGGET) ? nugget(metal) : null;
+                Item simple = shape.equals(INGOT) ? ingot(metal) : shape.equals(NUGGET) ? nugget(metal) : shape.equals(BLOCK) ? block(metal) : null;
         if (simple != null) {
             return new ItemStack(simple);
         }
@@ -77,6 +79,16 @@ public final class CastPieces {
             case GOLD -> Items.GOLD_INGOT;
             case COPPER -> Items.COPPER_INGOT;
             default -> ModItems.INGOTS.containsKey(metal) ? ModItems.INGOTS.get(metal).get() : null; // alloy ingots: phase 7
+        };
+    }
+
+    /** The block of a metal (vanilla iron, gold, copper or a mod metal block): what the block mold makes. */
+    public static @Nullable Item block(Metal metal) {
+        return switch (metal) {
+            case IRON -> Items.IRON_BLOCK;
+            case GOLD -> Items.GOLD_BLOCK;
+            case COPPER -> Items.COPPER_BLOCK.weathering().unaffected();
+            default -> ModBlocks.STORAGE_BLOCKS.containsKey(metal) ? ModBlocks.STORAGE_BLOCKS.get(metal).get().asItem() : null;
         };
     }
 

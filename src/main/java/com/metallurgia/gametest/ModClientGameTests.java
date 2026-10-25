@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * (build/clientgametest/screenshots). Used to check the book's pictures by eye.
  */
 public class ModClientGameTests implements FabricClientGameTest {
-    private static final List<String> CHAPTERS = List.of("legendary");
+    private static final List<String> CHAPTERS = List.of("display");
 
     public ModClientGameTests() {}
 
@@ -71,6 +71,22 @@ public class ModClientGameTests implements FabricClientGameTest {
                 var player = server.getPlayerList().getPlayers().getFirst();
                 BlockPos start = player.blockPosition().north(4).west(4).east(0);
                 String[] names = {"oak_wall_mount", "spruce_katana_rack", "dark_oak_armory_rack", "display_case", "stone_pedestal"};
+                // Shield mount and a dressed mannequin next to them.
+                BlockPos shieldPos = start.east(10);
+                level.setBlockAndUpdate(shieldPos.north(), Blocks.STONE_BRICKS.defaultBlockState());
+                level.setBlockAndUpdate(shieldPos, com.metallurgia.registry.ModDisplay.BLOCKS.get("oak_shield_mount").get().defaultBlockState()
+                        .setValue(com.metallurgia.display.DisplayBlock.FACING, Direction.SOUTH));
+                if (level.getBlockEntity(shieldPos) instanceof com.metallurgia.display.DisplayBlockEntity display) display.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHIELD));
+                var stand = net.minecraft.world.entity.EntityTypes.ARMOR_STAND.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                stand.snapTo(start.getX() - 1.5, start.getY(), start.getZ() + 0.5, 0, 0); // faces south, towards the camera
+                stand.setShowArms(true);
+                stand.setRightArmPose(com.metallurgia.display.MannequinItem.RIGHT_ARM);
+                stand.setLeftArmPose(com.metallurgia.display.MannequinItem.LEFT_ARM);
+                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
+                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE));
+                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_LEGGINGS));
+                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+                level.addFreshEntity(stand);
                 for (int i = 0; i < names.length; i++) {
                     BlockPos p = start.east(i * 2);
                     var block = com.metallurgia.registry.ModDisplay.BLOCKS.get(names[i]).get();
@@ -84,6 +100,21 @@ public class ModClientGameTests implements FabricClientGameTest {
             world.getServer().runCommand("tp  ~ ~ ~ 180 10");
             context.waitTicks(40);
             context.takeScreenshot("metallurgia_display_blocks");
+            // Close-ups: the dressed mannequin, then the shield mount.
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                var stand = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, player.getBoundingBox().inflate(20)).getFirst();
+                player.teleportTo(server.overworld(), stand.getX(), stand.getY(), stand.getZ() + 2.5, java.util.Set.of(), 180, 10, false);
+            });
+            context.waitTicks(30);
+            context.takeScreenshot("metallurgia_mannequin");
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                var stand = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, player.getBoundingBox().inflate(20)).getFirst();
+                player.teleportTo(server.overworld(), stand.getX() + 11.5, stand.getY(), stand.getZ() + 2, java.util.Set.of(), 180, 10, false);
+            });
+            context.waitTicks(30);
+            context.takeScreenshot("metallurgia_shield_mount");
 
             // Full ignite armor, seen from behind: the fire aura should show.
             world.getServer().runOnServer(server -> {

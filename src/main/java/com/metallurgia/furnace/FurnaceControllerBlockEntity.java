@@ -500,6 +500,11 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
                 else tank.put(metal, available - accepted);
                 changed = true;
             }
+                        // The tank ran out of this metal: an ingot or block mold closes with what it got (empties the furnace).
+            if (!tank.containsKey(metal) && mold.finishPartial(level)) {
+                FaucetBlock.setOpen(level, faucetPos, faucet, false);
+                continue;
+            }
             if (mold.isFull()) {
                 FaucetBlock.setOpen(level, faucetPos, faucet, false); // a full mold closes the faucet
             }

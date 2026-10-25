@@ -127,7 +127,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .key('I', Items.IRON_INGOT).key('S', Items.STICK).save("skimmer");
         metalworking(ModItems.SLAG_BRICKS.get(), 1).row("SS").row("SS").key('S', ModItems.SLAG.get()).save("slag_bricks");
         metalworking(ModItems.DRAWPLATE.get(), 1).row("IIII").row("I  I").row("IIII").key('I', Items.IRON_INGOT).save("drawplate");
-        displayRecipes();
+                displayRecipes();
+        mannequinRecipe();
         metalworking(ModItems.CRUSHER.get(), 1).row("SFFS").row("SIIS").row("SSSS")
                 .key('S', Items.COBBLESTONE).key('F', Items.FLINT).key('I', Items.IRON_INGOT).save("crusher");
         metalworking(ModItems.FURNACE_CONTROLLER.get(), 1).row("BBBB").row("BGGB").row("BBBB")
@@ -225,13 +226,18 @@ public class ModRecipeProvider extends RecipeProvider {
         cook(SmeltingRecipe::new, Items.COAL, ModItems.COKE.get(), 200, "_from_smelting_");
     }
 
+    private void mannequinRecipe() {
+        metalworking(ModItems.MANNEQUIN.get(), 1).add(Items.ARMOR_STAND, 1).add(Items.IRON_INGOT, 2).add(Items.STICK, 2).save("mannequin");
+    }
+
     /** Display blocks (Metalworking Table): wooden ones from planks, sticks and logs; the case from glass; the pedestal from stone bricks. */
     private void displayRecipes() {
         com.metallurgia.registry.ModDisplay.BLOCKS.forEach((name, block) -> {
             var wood = com.metallurgia.registry.ModDisplay.MATERIALS.get(name);
             var item = com.metallurgia.registry.ModDisplay.ITEMS.get(name).get();
             switch (com.metallurgia.registry.ModDisplay.TYPES.get(name)) {
-                case WALL_MOUNT -> metalworking(item, 1).row("PPPP").row(" LL ").key('P', wood.planks()).key('L', wood.log()).save(name);
+                                case WALL_MOUNT -> metalworking(item, 1).row("PPPP").row(" LL ").key('P', wood.planks()).key('L', wood.log()).save(name);
+                case SHIELD_MOUNT -> metalworking(item, 1).row(" PP ").row("PLLP").row(" PP ").key('P', wood.planks()).key('L', wood.log()).save(name);
                 case KATANA_RACK -> metalworking(item, 1).row("L  L").row("L  L").row("PPPP").key('P', wood.planks()).key('L', wood.log()).save(name);
                 case ARMORY_RACK -> metalworking(item, 1).row("PPPP").row("LLLL").row("PPPP").key('P', wood.planks()).key('L', wood.log()).save(name);
                 case DISPLAY_CASE -> metalworking(item, 1).row("GGGG").row("G  G").row("SSSS").key('G', Items.GLASS).key('S', Items.SMOOTH_STONE).save(name);
