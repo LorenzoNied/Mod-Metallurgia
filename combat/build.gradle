@@ -34,3 +34,9 @@ java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
+
+// This mod is played inside Metallurgia: "gradlew runClient" opens the game from the main project
+// only (otherwise Gradle would also start a second game with just this mod).
+tasks.configureEach {
+    if (name == 'runClient' || name == 'runServer') enabled = false
+}
