@@ -1,0 +1,9 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:obsidian"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "result": "metallurgia:accessory_gravity_stones"
+}

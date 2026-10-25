@@ -315,6 +315,8 @@ public class ModModelProvider extends FabricModelProvider {
         blockModels.createTrivialBlock(ModBlocks.DRAWPLATE.get(), TexturedModel.CUBE_TOP);
         decorModels(blockModels, itemModels);
                 displayModels(blockModels);
+        // Accessories: flat icons (textures/item/accessory_*.png).
+        ModItems.ACCESSORIES.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
         // Tapestries: a cloth panel with the metal's emblem, hung on a rod of the metal block.
         TextureSlot cloth = TextureSlot.create("cloth"), rod = TextureSlot.create("rod");
         ModelTemplate tapestry = new ModelTemplate(Optional.of(id("block/display/tapestry")), Optional.empty(), cloth, rod);

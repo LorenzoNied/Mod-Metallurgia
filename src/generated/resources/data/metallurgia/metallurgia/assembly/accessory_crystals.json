@@ -1,0 +1,9 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:amethyst_shard"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "result": "metallurgia:accessory_crystals"
+}

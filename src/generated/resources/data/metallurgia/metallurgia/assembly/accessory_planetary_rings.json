@@ -1,0 +1,9 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:ender_eye"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "result": "metallurgia:accessory_planetary_rings"
+}

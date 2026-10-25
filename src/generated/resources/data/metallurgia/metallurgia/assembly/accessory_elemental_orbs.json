@@ -1,0 +1,9 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:ender_pearl"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "result": "metallurgia:accessory_elemental_orbs"
+}

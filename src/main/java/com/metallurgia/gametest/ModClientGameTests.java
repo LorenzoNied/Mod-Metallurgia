@@ -163,6 +163,28 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
             context.waitTicks(40);
             context.takeScreenshot("metallurgia_ignite_aura");
+            // Accessories, two at a time (the 2 slots), seen from behind with the ignite armor on.
+            var effects = com.metallurgia.accessory.AccessoryEffect.values();
+            world.getServer().runOnServer(server -> { // out on the open grass, facing away from the display blocks
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.teleportTo(server.overworld(), player.getX(), player.getY(), player.getZ() + 14, java.util.Set.of(), 0, 8, false);
+            });
+            for (int e = 0; e < effects.length; e++) {
+                var first = effects[e];
+                var second = effects[e];
+                world.getServer().runOnServer(server -> {
+                    var player = server.getPlayerList().getPlayers().getFirst();
+                    com.metallurgia.accessory.Accessories.setWorn(player, 0, com.metallurgia.registry.ModItems.ACCESSORIES.get(first).toStack());
+                    com.metallurgia.accessory.Accessories.setWorn(player, 1, com.metallurgia.registry.ModItems.ACCESSORIES.get(second).toStack());
+                });
+                context.waitTicks(25);
+                context.takeScreenshot("metallurgia_accessory_" + first.id);
+            }
+            context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            context.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
+            context.waitTicks(10);
+            context.takeScreenshot("metallurgia_accessory_slots");
+            context.setScreen(() -> null);
             context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
 
             OpenGuidePayload payload = world.getServer().computeOnServer(server -> GuideBookItem.createPayload(server.overworld()));

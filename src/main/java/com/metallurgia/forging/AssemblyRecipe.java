@@ -114,6 +114,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         if (metal == null || mainFound != mainCount) return null;
         if (this.metal.isPresent() && this.metal.get() != metal) return null;
         if (this.result instanceof ForgedItem forged && forged.kind().isFantasy() && !metal.isLegendary()) return null; // fantasy pieces: legendary metals only
+        if (this.result instanceof com.metallurgia.accessory.AccessoryItem && !metal.isLegendary()) return null; // accessories too
         for (int e = 0; e < extras.size(); e++) {
             if (extraFound[e] != extras.get(e).count()) return null;
         }

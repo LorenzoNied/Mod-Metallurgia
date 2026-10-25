@@ -92,6 +92,7 @@ public final class ModCreativeTabs {
                 ModDisplay.ITEMS.values().forEach(output::accept); // display blocks
                 ModDecor.TAPESTRY_ITEMS.values().forEach(output::accept); // wall banners
                 output.accept(ModItems.MANNEQUIN);
+                ModItems.ACCESSORIES.values().forEach(output::accept); // accessories
                 output.accept(ModItems.ARCHERY_BENCH);
                 ModItems.CRUSHED.values().forEach(output::accept);
                 output.accept(ModItems.FAUCET);

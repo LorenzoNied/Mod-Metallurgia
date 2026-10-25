@@ -167,6 +167,16 @@ public final class ModItems {
 
     // Smith's mannequin: a posed armor stand holding a sword in front of it.
     public static final DeferredItem<com.metallurgia.display.MannequinItem> MANNEQUIN = ITEMS.registerItem("mannequin", com.metallurgia.display.MannequinItem::new, p -> p.stacksTo(16));
+    /** Accessories (2 inventory slots, with a full legendary armor set): one item per effect. */
+    public static final Map<com.metallurgia.accessory.AccessoryEffect, DeferredItem<com.metallurgia.accessory.AccessoryItem>> ACCESSORIES = registerAccessories();
+
+    private static Map<com.metallurgia.accessory.AccessoryEffect, DeferredItem<com.metallurgia.accessory.AccessoryItem>> registerAccessories() {
+        Map<com.metallurgia.accessory.AccessoryEffect, DeferredItem<com.metallurgia.accessory.AccessoryItem>> map = new java.util.EnumMap<>(com.metallurgia.accessory.AccessoryEffect.class);
+        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
+            map.put(effect, ITEMS.registerItem(effect.itemId(), p -> new com.metallurgia.accessory.AccessoryItem(p, effect), p -> p.rarity(net.minecraft.world.item.Rarity.EPIC)));
+        }
+        return map;
+    }
 
     // Archery: the bench, forged bows and crossbows (metal in components).
     public static final DeferredItem<BlockItem> ARCHERY_BENCH = ITEMS.registerSimpleBlockItem(ModBlocks.ARCHERY_BENCH);

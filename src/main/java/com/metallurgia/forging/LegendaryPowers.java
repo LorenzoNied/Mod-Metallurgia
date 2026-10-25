@@ -193,7 +193,7 @@ public final class LegendaryPowers {
         return metal != null && metal.isLegendary() && pieces(entity, metal) >= 4 ? metal : null;
     }
 
-    private static ParticleOptions auraParticle(Metal metal) {
+    public static ParticleOptions auraParticle(Metal metal) {
         return switch (metal) {
             case IGNITE -> ParticleTypes.FLAME;
             case GLACITE -> ParticleTypes.SNOWFLAKE;

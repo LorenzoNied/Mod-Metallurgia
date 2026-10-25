@@ -50,7 +50,7 @@ public final class ForgedEvents {
     /** Changes the damage a living entity is about to take (called from LivingEntityMixin). */
         public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
         // Esperite armor may save the target from a deadly hit (after every other change).
-        return LegendaryPowers.onHurt(target, changeDamage(target, source, amount));
+        return LegendaryPowers.onHurt(target, com.metallurgia.accessory.Accessories.modifyDamage(target, source, changeDamage(target, source, amount)));
     }
 
     private static float changeDamage(LivingEntity target, DamageSource source, float amount) {

@@ -174,6 +174,7 @@ public class GenerateTextures {
         generateMoltenMetal(blockDir);
         applyArtOverrides(blockDir);
         generateMechanics(blockDir, itemDir);
+        generateAccessories(itemDir);
         generateGuideArt(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         applyAllArt(blockDir.getParentFile());
@@ -407,6 +408,7 @@ public class GenerateTextures {
         CAVITIES.put("claw_blades", grid(2, "#..#..#.....", "#..#..#.....", "#..#..#.....", "#########...", ".#######...."));
         CAVITIES.put("lance_head", grid(1, ".....##.....", "....####....", "....####....", "...######...", "...######...", "..########.."));
         CAVITIES.put("double_blade", grid(4, "############", "#####..#####", "############"));
+        CAVITIES.put("accessory_core", grid(2, "....####....", "...#....#...", "....####....", "..########..", ".##########.", ".##########.", "..########..", "....####...."));
         CAVITIES.put("bow_limb", grid(1, "........##..", ".......##...", "......##....", ".....##.....", "....##......", "...##.......", "...#........", "...#........"));
         CAVITIES.put("ingot", grid(4, "...######...", "..########..", "..########..", "..########..", "...######..."));
         CAVITIES.put("nugget", grid(4, ".....##.....", "....####....", "....####....", ".....##....."));
@@ -1099,6 +1101,190 @@ public class GenerateTextures {
 
     static int opaque(int rgb) {
         return 0xFF000000 | rgb;
+    }
+
+    // ---- accessories ----
+
+    /**
+     * Accessory icons (an amulet with the effect's motif) and the effect sprites drawn around the
+     * player (textures/entity/accessory, light gray so the game can tint them with the metal color).
+     */
+    static void generateAccessories(File itemDir) throws IOException {
+        File entityDir = new File(itemDir.getParentFile(), "entity/accessory");
+        entityDir.mkdirs();
+        File slotDir = new File(itemDir.getParentFile(), "gui/sprites/container/slot");
+        slotDir.mkdirs();
+        // Empty accessory slot: a faint amulet outline.
+        BufferedImage empty = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        String[] amuletShape = {"....######......", "...#......#.....", "....#....#......", ".....####.......", "....######......", "...#......#.....",
+                "..#........#....", "..#........#....", "..#........#....", "...#......#.....", "....######......"};
+        for (int y = 0; y < amuletShape.length; y++) for (int x = 0; x < 14; x++) {
+            if (amuletShape[y].charAt(x) == '#') empty.setRGB(x + 2, y + 3, 0x80373737);
+        }
+        save(empty, new File(slotDir, "accessory.png"));
+
+        // Icons: a gold amulet on a short chain, with a 6x6 motif inside in the effect's color.
+        String[] amulet = rows(0,
+                "......oooo......", ".....o....o.....", "......o..o......", ".......oo.......", "....oooooooo....", "...ohhhhhhhhso...",
+                "..ohm......mso..", "..oh........so..", "..oh........so..", "..oh........so..", "..oh........so..", "..ohm......mso..",
+                "...ossssssssso..", "....oooooooo....", "................", "................");
+        Object[][] motifs = {
+                {"orbiting_swords", 0xC8D8E8, new String[]{"#....#", ".#..#.", "..##..", "..##..", ".#..#.", "#....#"}},
+                {"orbiting_shields", 0x7FA8D8, new String[]{".####.", "######", "######", "######", ".####.", "..##.."}},
+                {"guardian_angel", 0xFFF2B0, new String[]{"..##..", "#.##.#", "######", ".####.", ".####.", "######"}},
+                {"comets", 0xFF8A3A, new String[]{"....##", "...###", "..###.", ".##...", "##....", "#....."}},
+                {"magic_circle", 0x6FA0FF, new String[]{".####.", "#.##.#", "##..##", "##..##", "#.##.#", ".####."}},
+                {"elemental_orbs", 0x9AF0FF, new String[]{"##..##", "##..##", "......", "..##..", "..##..", "......"}},
+                {"wings_of_light", 0xFFFFFF, new String[]{"#....#", "##..##", "######", "######", ".#..#.", "......"}},
+                {"rune_halo", 0xFFE060, new String[]{"......", ".####.", "#....#", "#....#", ".####.", "......"}},
+                {"grimoire", 0xB06AE0, new String[]{"......", "##..##", "#.##.#", "#.##.#", "######", "......"}},
+                {"crystals", 0xD080FF, new String[]{"..#...", ".###.#", ".###.#", ".###.#", "..#.##", "....#."}},
+                {"spectral_chains", 0xA0B0C0, new String[]{"##....", "#.#...", ".##.#.", "...#.#", "...#.#", "....#."}},
+                {"spirit_lantern", 0xFFD070, new String[]{"..##..", ".####.", "#.##.#", "#.##.#", ".####.", "..##.."}},
+                {"elemental_steps", 0xFF6040, new String[]{"##....", "##....", "......", "...##.", "...##.", "......"}},
+                {"shadow_clone", 0x6A5A8A, new String[]{"..##..", ".####.", "######", ".####.", ".#..#.", ".#..#."}},
+                {"flame_crown", 0xFF7020, new String[]{"#.##.#", "#.##.#", "######", "######", "......", "......"}},
+                {"falling_feathers", 0xF0F0F0, new String[]{"....##", "...###", "..###.", ".###..", "##....", "#....."}},
+                {"familiar", 0x80FFD0, new String[]{".####.", "######", "#.##.#", "######", "######", "#.#.#."}},
+                {"planetary_rings", 0x60D0A0, new String[]{"......", "#....#", ".####.", "#.##.#", ".####.", "......"}},
+                {"light_pillar", 0xFFFFC0, new String[]{"..##..", "..##..", "..##..", "..##..", "..##..", "######"}},
+                {"gravity_stones", 0x8A7AA0, new String[]{"##....", "##..##", "....##", ".##...", ".##.##", "....##"}}};
+        for (Object[] m : motifs) {
+            BufferedImage icon = sprite(amulet, 0xD4AF37);
+            int color = (int) m[1];
+            String[] motif = (String[]) m[2];
+            for (int y = 0; y < 6; y++) for (int x = 0; x < 6; x++) {
+                if (motif[y].charAt(x) == '#') icon.setRGB(x + 5, y + 6, opaque(hueShade(color, (2 - y) * 0.06F)));
+            }
+            save(icon, new File(itemDir, "accessory_" + m[0] + ".png"));
+        }
+
+        // Effect sprites (white-gray, alpha = shape).
+        save(magicCircle(64), new File(entityDir, "circle.png"));
+        save(ringSprite(64, 22, 31, 0), new File(entityDir, "ring.png"));
+        save(ringSprite(32, 10, 14, 8), new File(entityDir, "halo.png"));
+        save(glow(16, false), new File(entityDir, "orb.png"));
+        save(glow(16, true), new File(entityDir, "wisp.png"));
+        save(pixelSprite(32, 6, new String[]{
+                "...............##...............", "..............####..............", "..............####..............", "...............##...............",
+                "#..............##..............#", "##............####............##", "###..........######..........###", ".####.......########.......####.",
+                "..#####....##########....#####..", "...#######..########..#######...", "....######..########..######....", ".....####...########...####.....",
+                "......##...########...##......", "...........##########...........", "..........############..........", "..........############..........",
+                ".........##############.........", ".........##############.........", "........################........", "........################........"}),
+                new File(entityDir, "angel.png"));
+        save(pixelSprite(32, 8, new String[]{
+                "#...............................", "###.............................", "######..........................", "#########.......................",
+                ".###########....................", "..#############.................", "...###############..............", "....#################...........",
+                ".....###################........", "......#####################.....", ".......#####################....", "........##################......",
+                ".........##############.........", "..........##########............", "...........######...............", "............###................."}),
+                new File(entityDir, "wing.png"));
+        save(pixelSprite(16, 1, new String[]{"......####......", ".....######.....", "....########....", "....########....", "...##########...", "...##########...",
+                "...##########...", "...##########...", "...##########...", "...##########...", "....########....", "....########....", ".....######.....",
+                "......####......"}), new File(entityDir, "crystal.png"));
+        save(pixelSprite(32, 10, new String[]{"..############....############..", ".#............#..#............#.", ".#.#########..#..#..#########.#.",
+                ".#............#..#............#.", ".#.##########.#..#.##########.#.", ".#............#..#............#.", ".#.#######....#..#....#######.#.",
+                ".#............#..#............#.", ".#.#########..#..#..#########.#.", ".#............#..#............#.", "..##############.##############.",
+                "..............######............"}), new File(entityDir, "grimoire.png"));
+        save(pixelSprite(16, 5, new String[]{"##....##....##..", "##...####...##..", "###..####..###..", "##############..", "##############..",
+                "##.###..###.##..", "##############.."}), new File(entityDir, "crown.png"));
+        String[] body = {
+                "............########............", "...........##########...........", "...........##########...........", "...........##########...........",
+                "...........##########...........", "............########............", ".......##################.......", "......####################......",
+                ".....######################.....", ".....######################.....", ".....######################.....", ".....######################.....",
+                ".....######################.....", ".....######################.....", ".....######################.....", "......####################......",
+                "........################........", "........################........", "........#######..#######........", "........#######..#######........",
+                "........#######..#######........", "........#######..#######........", "........#######..#######........", "........#######..#######........",
+                "........#######..#######........", "........#######..#######........", "........#######..#######........", "........#######..#######........",
+                "........#######..#######........", "........#######..#######........", "........#######..#######........", "........#######..#######........"};
+        BufferedImage shadow = pixelSprite(32, 0, body);
+        BufferedImage tall = new BufferedImage(32, 64, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 64; y++) for (int x = 0; x < 32; x++) tall.setRGB(x, y, shadow.getRGB(x, y / 2));
+        save(tall, new File(entityDir, "shadow.png"));
+        BufferedImage pillar = new BufferedImage(16, 64, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 64; y++) for (int x = 0; x < 16; x++) {
+            double edge = 1 - Math.abs(x - 7.5) / 8.0, fade = Math.min(1, Math.min(y / 24.0, (63 - y) / 10.0));
+            int a = (int) (255 * Math.pow(edge, 1.5) * fade);
+            pillar.setRGB(x, y, a << 24 | 0xF0F0F0);
+        }
+        save(pillar, new File(entityDir, "pillar.png"));
+        System.out.println("Generated accessory textures");
+    }
+
+    /** A sprite drawn from '#' rows (light gray, opaque), starting at this row of a square of this size. */
+    static BufferedImage pixelSprite(int size, int top, String[] rows) {
+        BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < rows.length && y + top < size; y++) {
+            for (int x = 0; x < rows[y].length() && x < size; x++) {
+                if (rows[y].charAt(x) == '#') img.setRGB(x, y + top, opaque(mix(0xFFFFFF, 0xB8B8B8, (float) y / rows.length)));
+            }
+        }
+        return img;
+    }
+
+    /** A soft round glow (with two dark eyes for the familiar's wisp). */
+    static BufferedImage glow(int size, boolean eyes) {
+        BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        double c = (size - 1) / 2.0;
+        for (int y = 0; y < size; y++) for (int x = 0; x < size; x++) {
+            double d = Math.hypot(x - c, y - c) / (size / 2.0);
+            if (d >= 1) continue;
+            int a = (int) (255 * Math.min(1, (1 - d) * 1.8));
+            img.setRGB(x, y, a << 24 | (d < 0.35 ? 0xFFFFFF : 0xE0E0E0));
+        }
+        if (eyes) {
+            for (int[] e : new int[][]{{5, 6}, {10, 6}}) {
+                img.setRGB(e[0], e[1], 0xFF202020);
+                img.setRGB(e[0], e[1] + 1, 0xFF202020);
+            }
+        }
+        return img;
+    }
+
+    /** A ring between two radii; with marks > 0, that many bright rune squares on it. */
+    static BufferedImage ringSprite(int size, double inner, double outer, int marks) {
+        BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        double c = (size - 1) / 2.0;
+        for (int y = 0; y < size; y++) for (int x = 0; x < size; x++) {
+            double d = Math.hypot(x - c, y - c);
+            if (d < inner || d > outer) continue;
+            double band = 1 - Math.abs(d - (inner + outer) / 2) / ((outer - inner) / 2 + 0.5);
+            int a = (int) (90 + 165 * band);
+            boolean gap = marks == 0 && Math.abs(d - ((inner + outer) / 2 + 2)) < 0.6;
+            img.setRGB(x, y, (gap ? a / 3 : a) << 24 | 0xE8E8E8);
+        }
+        for (int i = 0; i < marks; i++) {
+            double angle = Math.PI * 2 * i / marks, r = (inner + outer) / 2;
+            int mx = (int) Math.round(c + Math.cos(angle) * r), my = (int) Math.round(c + Math.sin(angle) * r);
+            for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) {
+                if (mx + dx >= 0 && mx + dx < size && my + dy >= 0 && my + dy < size) img.setRGB(mx + dx, my + dy, 0xFFFFFFFF);
+            }
+        }
+        return img;
+    }
+
+    /** The magic circle: two rings with rune marks between them, a hexagram and a small inner circle. */
+    static BufferedImage magicCircle(int size) {
+        BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        double c = (size - 1) / 2.0;
+        int line = 0xFFF4F4F4;
+        for (int y = 0; y < size; y++) for (int x = 0; x < size; x++) {
+            double d = Math.hypot(x - c, y - c), angle = Math.atan2(y - c, x - c);
+            boolean ring = Math.abs(d - 30.5) < 1 || Math.abs(d - 24.5) < 0.7 || Math.abs(d - 9) < 0.7;
+            int sector = (int) Math.floor((angle + Math.PI) / (Math.PI * 2) * 32);
+            boolean rune = d > 26 && d < 29 && sector % 2 == 0 && (((int) d) + sector) % 3 != 0;
+            if (ring) img.setRGB(x, y, line);
+            else if (rune) img.setRGB(x, y, 0xC0D0D0D0);
+        }
+        for (int t = 0; t < 2; t++) { // two triangles = hexagram
+            int[] px = new int[3], py = new int[3];
+            for (int i = 0; i < 3; i++) {
+                double a = Math.PI * 2 * i / 3 + t * Math.PI / 3 - Math.PI / 2;
+                px[i] = (int) Math.round(c + Math.cos(a) * 24);
+                py[i] = (int) Math.round(c + Math.sin(a) * 24);
+            }
+            for (int i = 0; i < 3; i++) drawLine(img, px[i], py[i], px[(i + 1) % 3], py[(i + 1) % 3], line);
+        }
+        return img;
     }
 
     static void save(BufferedImage img, File file) throws IOException {

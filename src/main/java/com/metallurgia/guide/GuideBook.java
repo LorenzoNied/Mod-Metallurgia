@@ -123,6 +123,7 @@ public final class GuideBook {
             chapter("chainmail", () -> ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).toStack(), text("chainmail.1"), animation("anim_chainmail", 3, 72, 66), recipe("drawplate"),
                     text("chainmail.2"), assembly(ForgedKind.MAIL_COIF), assembly(ForgedKind.MAIL_SHIRT), assembly(ForgedKind.MAIL_LEGGINGS), assembly(ForgedKind.MAIL_BOOTS)),
             chapter("archery", () -> ModItems.FORGED_BOW.toStack(), text("archery.1"), animation("anim_archery", 3, 64, 68), recipe("archery_bench"), text("archery.2")),
+            chapter("accessories", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ORBITING_SWORDS).toStack(), accessoryPages()),
             chapter("shields", () -> ModItems.FORGED.get(ForgedKind.SHIELD).toStack(),
                     text("shields.1"), new Showcase(ForgedKind.SHIELD), assembly(ForgedKind.SHIELD)),
             chapter("horses", () -> ModItems.FORGED.get(ForgedKind.HORSESHOES).toStack(),
@@ -193,6 +194,13 @@ public final class GuideBook {
 
     private static Heading heading(String key) {
         return new Heading(key);
+    }
+
+    /** The accessories chapter: how they work, then one text per effect. */
+    private static Block[] accessoryPages() {
+        List<Block> blocks = new java.util.ArrayList<>(List.of(text("accessories.1"), text("accessories.2")));
+        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) blocks.add(text("accessories.effect." + effect.id));
+        return blocks.toArray(new Block[0]);
     }
 
     private static Text text(String key) {

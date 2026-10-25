@@ -95,6 +95,11 @@ public final class ModAssembly {
         add(context, ForgedKind.HALO, "plate", 1, item(Items.GLOWSTONE_DUST, 2));
         add(context, ForgedKind.HORNS, "plate", 2, item(Items.BONE, 2));
         add(context, ForgedKind.SCEPTER, "handle", 1, item(Items.GOLD_INGOT, 1), rivets(1));
+        // Accessories: a cast accessory core (legendary metals only) + the item that gives the effect.
+        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
+            context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, effect.itemId())),
+                    new AssemblyRecipe(ModRegistries.shapeKey("accessory_core"), 1, List.of(item(effect.extra, 1)), ModItems.ACCESSORIES.get(effect).get(), 1));
+        }
         // Chainmail: mail rings (drawplate) + leather lining.
         add(context, ForgedKind.MAIL_COIF, "rings", 10, item(Items.LEATHER, 1));
         add(context, ForgedKind.MAIL_SHIRT, "rings", 16, item(Items.LEATHER, 2));

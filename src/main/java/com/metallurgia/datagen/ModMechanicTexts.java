@@ -177,6 +177,20 @@ public final class ModMechanicTexts {
         k("item.metallurgia.forged_bow.named", "Arco de %s", "%s Bow");
         k("item.metallurgia.forged_crossbow", "Besta Forjada", "Forged Crossbow");
         k("item.metallurgia.forged_crossbow.named", "Besta de %s", "%s Crossbow");
+        // ---- accessories ----
+        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
+            k("item.metallurgia." + effect.itemId(), effect.portuguese, effect.english);
+            k("accessory.metallurgia." + effect.id + ".desc", effect.portugueseDescription, effect.englishDescription);
+            g("accessories.effect." + effect.id, effect.portuguese + ": " + effect.portugueseDescription + ". Peça extra: " + extraName(effect, true) + ".",
+                    effect.english + ": " + effect.englishDescription + ". Extra part: " + extraName(effect, false) + ".");
+        }
+        k("accessory.metallurgia.needs_set", "Só funciona com a armadura lendária completa", "Works only with a full legendary armor set");
+        k("accessory.metallurgia.guardian_angel.saved", "Seu anjo guardião te salvou!", "Your guardian angel saved you!");
+        g("accessories.title", "Acessórios", "Accessories");
+        g("accessories.1", "O inventário tem 2 slots de acessório, acima da mão secundária. Um acessório só funciona com a armadura lendária completa (4 peças do mesmo metal lendário), e o efeito aparece em volta de você na cor desse metal. Os acessórios não caem quando você morre.",
+                "The inventory has 2 accessory slots, above the off hand. An accessory works only with a full legendary armor set (4 pieces of the same legendary metal), and its effect shows around you in that metal's color. Accessories stay with you when you die.");
+        g("accessories.2", "Funda um Núcleo de Acessório (molde novo) de metal lendário. Na Bancada de Ferreiro, coloque o núcleo e a peça extra do efeito e bata os rebites.",
+                "Cast an Accessory Core (new mold) of a legendary metal. On the Smithing Bench, lay the core and the effect's extra part and strike the rivets.");
         g("archery.title", "Arcos e Bestas", "Bows and Crossbows");
         g("archery.1", "Funda 2 Braços de Arco (molde novo). Na Bancada de Arqueiro, coloque as peças e bata os rebites na faísca, como na Bancada de Ferreiro.",
                 "Cast 2 Bow Limbs (new mold). On the Archery Bench, lay the parts and strike the rivets on the spark, like on the Smithing Bench.");
@@ -405,6 +419,33 @@ public final class ModMechanicTexts {
     /** Frame captions: pairs of Portuguese and English texts, frame 0 first. */
     private static void steps(String animation, String... texts) {
         for (int i = 0; i < texts.length / 2; i++) g(animation + "." + i, texts[i * 2], texts[i * 2 + 1]);
+    }
+
+    /** The extra part of each accessory recipe, by name. */
+    private static String extraName(com.metallurgia.accessory.AccessoryEffect effect, boolean portuguese) {
+        String[] names = switch (effect) {
+            case ORBITING_SWORDS -> new String[]{"Espada de Ferro", "Iron Sword"};
+            case ORBITING_SHIELDS -> new String[]{"Escudo", "Shield"};
+            case GUARDIAN_ANGEL -> new String[]{"Totem da Imortalidade", "Totem of Undying"};
+            case COMETS -> new String[]{"Bola de Fogo", "Fire Charge"};
+            case MAGIC_CIRCLE -> new String[]{"Bloco de Lápis-lazúli", "Block of Lapis Lazuli"};
+            case ELEMENTAL_ORBS -> new String[]{"Pérola do Ender", "Ender Pearl"};
+            case WINGS_OF_LIGHT -> new String[]{"Membrana de Phantom", "Phantom Membrane"};
+            case RUNE_HALO -> new String[]{"Pó de Pedra Luminosa", "Glowstone Dust"};
+            case GRIMOIRE -> new String[]{"Livro", "Book"};
+            case CRYSTALS -> new String[]{"Fragmento de Ametista", "Amethyst Shard"};
+            case SPECTRAL_CHAINS -> new String[]{"Corrente de Ferro", "Iron Chain"};
+            case SPIRIT_LANTERN -> new String[]{"Lanterna", "Lantern"};
+            case ELEMENTAL_STEPS -> new String[]{"Pó de Blaze", "Blaze Powder"};
+            case SHADOW_CLONE -> new String[]{"Fragmento de Eco", "Echo Shard"};
+            case FLAME_CROWN -> new String[]{"Capacete de Ouro", "Golden Helmet"};
+            case FALLING_FEATHERS -> new String[]{"Pena", "Feather"};
+            case FAMILIAR -> new String[]{"Lágrima de Ghast", "Ghast Tear"};
+            case PLANETARY_RINGS -> new String[]{"Olho do Ender", "Eye of Ender"};
+            case LIGHT_PILLAR -> new String[]{"Vara do End", "End Rod"};
+            case GRAVITY_STONES -> new String[]{"Obsidiana", "Obsidian"};
+        };
+        return names[portuguese ? 0 : 1];
     }
 
     /** A plain translation key. */

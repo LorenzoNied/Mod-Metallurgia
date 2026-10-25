@@ -53,6 +53,7 @@ public class Metallurgia implements ModInitializer {
         ModOreGeneration.register();
         GuideEvents.register();
         ForgedEvents.register();
+        com.metallurgia.accessory.Accessories.register(); // 2 accessory slots: effects with a full legendary armor set
         com.metallurgia.processing.Crushing.register();
     }
 }

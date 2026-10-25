@@ -52,6 +52,7 @@ public final class ModMoldShapes {
             new Entry("lance_head", 3, 270, "Lance Head", "Ponta de Lança"),
             new Entry("double_blade", 3, 360, "Double Blade", "Lâmina Dupla"),
             new Entry("bow_limb", 2, 90, "Bow Limb", "Braço de Arco"),
+            new Entry("accessory_core", 2, 180, "Accessory Core", "Núcleo de Acessório"),
             // Drawn at the drawplate (not molds): 1 ingot = 4 wires, 1 wire = 2 rings.
             new Entry("wire", 1, 22, "Wire", "Arame"),
             new Entry("rings", 1, 11, "Mail Rings", "Anéis de Malha"),
