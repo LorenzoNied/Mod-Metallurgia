@@ -1,9 +1,16 @@
 package com.metallurgia.guide;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.accessory.AccessoryItem;
+import com.metallurgia.casting.TongsItem;
+import com.metallurgia.forge.Crucibles;
+import com.metallurgia.forging.ForgedItem;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModDataComponents;
@@ -30,18 +37,30 @@ import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 
 /**
- * What the Smith's Manual knows about a player: the materials they have found (the first time a raw
- * ore, ore, ingot, nugget, gem or piece of a material is in their inventory it gets its own page, and
- * a toast says so), discovery flags that open chapters (the first gem, legendary metal) and the
- * chapters they have already read (the others show "NEW").
+ * What the Smith's Manual knows about a player, found by looking at their inventory every 2 seconds:
+ * - the materials they have found (raw ore, ore, ingot, gem, cast piece...): each gets a page, with where
+ *   it was first found ({@link #FOUND_AT}) and a page the player writes on ({@link #NOTES});
+ * - flags of what they have done: "flag:melted" (a crucible of molten metal), "flag:cast" and "cast:&lt;shape&gt;"
+ *   (a piece out of a mold), "made:&lt;kind&gt;" and "family:&lt;family&gt;" (a forged item), "flag:gem", "flag:legendary";
+ *   they open chapters and recipes ({@link GuideRecipes});
+ * - the chapters already read (the others show "NEW").
+ * A toast tells about each new material, recipe and chapter.
  */
 public final class GuideProgress {
     public static final AttachmentType<List<String>> DISCOVERED = AttachmentRegistry.create(
             Identifier.fromNamespaceAndPath(Metallurgia.MODID, "guide_discovered"), b -> b.persistent(Codec.STRING.listOf()).copyOnDeath());
     public static final AttachmentType<List<String>> SEEN = AttachmentRegistry.create(
             Identifier.fromNamespaceAndPath(Metallurgia.MODID, "guide_seen"), b -> b.persistent(Codec.STRING.listOf()).copyOnDeath());
+    /** Where each material was first found: "dimension|biome|y" (ids, translated by the book). */
+    public static final AttachmentType<Map<String, String>> FOUND_AT = AttachmentRegistry.create(
+            Identifier.fromNamespaceAndPath(Metallurgia.MODID, "guide_found_at"), b -> b.persistent(Codec.unboundedMap(Codec.STRING, Codec.STRING)).copyOnDeath());
+    /** What the player wrote on each material's page. */
+    public static final AttachmentType<Map<String, String>> NOTES = AttachmentRegistry.create(
+            Identifier.fromNamespaceAndPath(Metallurgia.MODID, "guide_notes"), b -> b.persistent(Codec.unboundedMap(Codec.STRING, Codec.STRING)).copyOnDeath());
+    /** The longest note on a material's page. */
+    public static final int NOTE_LIMIT = 1200;
 
-    /** Server -> client: a new note in the manual (kind "material" with the metal id, or "chapter" with the chapter id). */
+    /** Server -> client: something new in the manual (kind "material", "recipe" or "chapter", and its id). */
     public record ToastPayload(String kind, String id) implements CustomPacketPayload {
         public static final Type<ToastPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "guide_toast"));
         public static final StreamCodec<RegistryFriendlyByteBuf, ToastPayload> STREAM_CODEC = StreamCodec.composite(
@@ -64,17 +83,44 @@ public final class GuideProgress {
         }
     }
 
+    /** Client -> server: the player wrote this on a material's page. */
+    public record NotePayload(String material, String text) implements CustomPacketPayload {
+        public static final Type<NotePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "guide_note"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, NotePayload> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.STRING_UTF8, NotePayload::material, ByteBufCodecs.STRING_UTF8, NotePayload::text, NotePayload::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Chapters opened by a flag, with the toast they give. */
+    private static final Map<String, List<String>> CHAPTERS_OF_FLAG = Map.of(
+            "flag:melted", List.of("molds"),
+            "flag:cast", List.of("assembly"));
+
     private GuideProgress() {}
 
     public static void register() {
         PayloadTypeRegistry.clientboundPlay().register(ToastPayload.TYPE, ToastPayload.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SeenPayload.TYPE, SeenPayload.STREAM_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(NotePayload.TYPE, NotePayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(SeenPayload.TYPE, (payload, context) -> {
             List<String> seen = new ArrayList<>(context.player().getAttachedOrElse(SEEN, List.of()));
             if (!seen.contains(payload.key()) && payload.key().length() < 64 && seen.size() < 2000) {
                 seen.add(payload.key());
                 context.player().setAttached(SEEN, List.copyOf(seen));
             }
+        });
+        ServerPlayNetworking.registerGlobalReceiver(NotePayload.TYPE, (payload, context) -> {
+            // Only for materials the player found (any in creative); the text is cut to the limit.
+            if (!discovered(context.player()).contains(payload.material()) && !context.player().isCreative()) return;
+            Map<String, String> notes = new HashMap<>(context.player().getAttachedOrElse(NOTES, Map.of()));
+            String text = payload.text().length() > NOTE_LIMIT ? payload.text().substring(0, NOTE_LIMIT) : payload.text();
+            if (text.isBlank()) notes.remove(payload.material());
+            else notes.put(payload.material(), text);
+            context.player().setAttached(NOTES, Map.copyOf(notes));
         });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (server.getTickCount() % 40 != 0) return;
@@ -104,16 +150,51 @@ public final class GuideProgress {
                 if (metal.isGem()) add(known, found, "flag:gem");
                 if (metal.isLegendary()) add(known, found, "flag:legendary");
             }
+            // A piece out of a mold: its shape's recipes.
+            var shape = stack.get(ModDataComponents.MOLD_SHAPE.get());
+            if (shape != null && (stack.is(ModItems.CAST_PIECE.get()) || stack.is(ModItems.HOT_PIECE.get()))) {
+                add(known, found, "flag:cast");
+                add(known, found, "cast:" + shape.identifier().getPath());
+            }
+            // A forged item: its family's recipes.
+            if (stack.getItem() instanceof ForgedItem forged) {
+                add(known, found, GuideRecipes.made(forged.kind()));
+                add(known, found, GuideRecipes.family(GuideRecipes.family(forged.kind())));
+            }
+            if (stack.getItem() instanceof AccessoryItem) add(known, found, GuideRecipes.family(GuideRecipes.Family.ACCESSORIES));
+            // Molten metal: in a crucible, or in one held by tongs.
+            ItemStack crucible = TongsItem.isTongs(stack) ? TongsItem.heldCrucible(stack) : stack;
+            if (Crucibles.isCrucible(crucible) && Crucibles.contents(crucible).liquidAmount() > 0) add(known, found, "flag:melted");
         }
         if (found.isEmpty()) return;
+        Set<String> recipesBefore = GuideRecipes.known(player.level().registryAccess(), known);
         List<String> all = new ArrayList<>(known);
         all.addAll(found);
         player.setAttached(DISCOVERED, List.copyOf(all));
+        boolean canSend = ServerPlayNetworking.canSend(player, ToastPayload.TYPE);
+        Map<String, String> foundAt = new HashMap<>(player.getAttachedOrElse(FOUND_AT, Map.of()));
         for (String id : found) {
-            if (id.startsWith("flag:")) continue;
-            if (ServerPlayNetworking.canSend(player, ToastPayload.TYPE)) ServerPlayNetworking.send(player, new ToastPayload("material", id));
+            if (id.contains(":")) {
+                for (String chapter : CHAPTERS_OF_FLAG.getOrDefault(id, List.of())) {
+                    if (canSend) ServerPlayNetworking.send(player, new ToastPayload("chapter", chapter));
+                }
+                continue;
+            }
+            foundAt.putIfAbsent(id, place(player));
+            if (canSend) ServerPlayNetworking.send(player, new ToastPayload("material", id));
+        }
+        player.setAttached(FOUND_AT, Map.copyOf(foundAt));
+        for (String recipe : GuideRecipes.known(player.level().registryAccess(), all)) {
+            if (!recipesBefore.contains(recipe) && canSend) ServerPlayNetworking.send(player, new ToastPayload("recipe", recipe));
         }
         player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.0F);
+    }
+
+    /** Where the player is now: "dimension|biome|y". */
+    private static String place(ServerPlayer player) {
+        String dimension = player.level().dimension().identifier().toString();
+        String biome = player.level().getBiome(player.blockPosition()).unwrapKey().map(k -> k.identifier().toString()).orElse("");
+        return dimension + "|" + biome + "|" + player.blockPosition().getY();
     }
 
     private static void add(List<String> known, List<String> found, String id) {

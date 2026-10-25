@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * (build/clientgametest/screenshots). Used to check the book's pictures by eye.
  */
 public class ModClientGameTests implements FabricClientGameTest {
-    private static final List<String> CHAPTERS = List.of("forge", "heat", "crucible", "forges");
+    private static final List<String> CHAPTERS = List.of("forge", "heat", "crucible", "forges", "alloys", "weapons");
 
     public ModClientGameTests() {}
 
@@ -297,17 +297,25 @@ public class ModClientGameTests implements FabricClientGameTest {
                     context.takeScreenshot("metallurgia_book_" + chapter + "_" + s);
                 }
             }
-            // The manual as a level 4 survival smith sees it: some materials found, chapters locked, "NEW" tags.
-            OpenGuidePayload smith = new OpenGuidePayload(payload.recipes(), 4, false,
-                    List.of("tin", "iron", "copper", "bronze", "ignite", "ruby", "flag:gem", "flag:legendary"), List.of("m:tin"), payload.materials());
+            // The manual as a level 5 survival smith sees it: a few materials found (one with notes), the first metal melted,
+            // a longsword blade cast and a pickaxe made; chapters locked, "NEW" tags, recipes known and "???".
+            OpenGuidePayload smith = new OpenGuidePayload(payload.recipes(), 5, false,
+                    List.of("tin", "iron", "copper", "bronze", "flag:melted", "flag:cast", "cast:longsword_blade", "made:pickaxe", "family:tools"), List.of("m:tin"),
+                    java.util.Map.of("tin", "minecraft:overworld|minecraft:plains|34", "iron", "minecraft:overworld|minecraft:dripstone_caves|-12"),
+                    java.util.Map.of("tin", "Derreteu cedo, ainda vermelho escuro. Achei perto do rio."));
             context.setScreen(() -> new GuideScreen(smith));
             context.waitForScreen(GuideScreen.class);
-            for (String chapter : List.of("progress", "material:ignite", "material:bronze", "material:ruby", "anvil", "damascus")) {
+            for (String chapter : List.of("progress", "material:tin", "material:iron", "alloys", "tools", "weapons", "armor", "damascus")) {
                 context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openChapter(chapter));
                 context.waitTicks(5);
                 context.takeScreenshot("metallurgia_progress_" + chapter.replace(':', '_'));
             }
-            // The anvil's last spread: the level 4 note in the margin.
+            // The alloys' second spread: the hints (and "???" for the alloys of metals not found).
+            context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openChapter("alloys"));
+            context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).turnPages(1));
+            context.waitTicks(5);
+            context.takeScreenshot("metallurgia_progress_alloy_hints");
+            // The anvil's last spread: the level 4 note in the margin (seen from level 4 on).
             context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openChapter("anvil"));
             context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).turnPages(2));
             context.waitTicks(5);

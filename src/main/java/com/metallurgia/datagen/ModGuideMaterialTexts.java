@@ -3,118 +3,18 @@ package com.metallurgia.datagen;
 import java.util.function.BiConsumer;
 
 /**
- * Texts of the Smith's Manual that grow with the player: one page per material found (where it is,
- * what it does), the smith's notes that appear with the smith level, locked chapters and progress.
+ * Texts of the Smith's Manual that grow with the player: the smith's notes that appear with the smith
+ * level, locked chapters and progress.
  */
 public final class ModGuideMaterialTexts {
     private ModGuideMaterialTexts() {}
-
-    /** id, where (pt, en), what it does (pt, en). Alloys get their recipe instead of "where". */
-    private static final String[][] MATERIALS = {
-            {"tin", "Comum no subterrâneo de todo o mundo normal (Y 0 a 96).", "Common underground all over the overworld (Y 0 to 96).",
-                    "Mole e barato: ferramentas fracas. Seu uso é nas ligas (bronze).", "Soft and cheap: weak tools. It is for alloys (bronze)."},
-            {"zinc", "No subterrâneo do mundo normal (Y 0 a 80).", "Underground in the overworld (Y 0 to 80).",
-                    "Ferramentas simples; a base do latão.", "Simple tools; the base of brass."},
-            {"lead", "No subterrâneo, mais fundo (Y -32 a 48).", "Deeper underground (Y -32 to 48).",
-                    "Pesado: as armas empurram mais e a armadura segura o empurrão, mas deixa você um pouco mais lento.",
-                    "Heavy: weapons knock back more and armor resists knockback, but it slows you a little."},
-            {"silver", "No subterrâneo (Y -48 a 32).", "Underground (Y -48 to 32).",
-                    "Armas fazem o dobro de dano em mortos-vivos; a armadura protege contra eles.", "Weapons deal double damage to undead; armor protects against them."},
-            {"nickel", "No subterrâneo fundo (Y -48 a 16).", "Deep underground (Y -48 to 16).",
-                    "Resistente; misturado ao aço vira aço-níquel.", "Tough; mixed into steel it makes nickel steel."},
-            {"cobalt", "Em ardósia profunda (Y -64 a -16).", "In deep deepslate (Y -64 to -16).",
-                    "Duro e rápido de minerar: picareta de nível 4.", "Hard and fast at mining: a level 4 pickaxe."},
-            {"titanium", "Bem fundo, em ardósia (Y -64 a -32).", "Very deep, in deepslate (Y -64 to -32).",
-                    "Muito durável, e a armadura é leve: você fica mais rápido.", "Very durable, and the armor is light: you are faster."},
-            {"platinum", "Raro, bem fundo (Y -64 a -40).", "Rare, very deep (Y -64 to -40).",
-                    "Muito fácil de encantar.", "Very easy to enchant."},
-            {"brasanium", "No Nether, entre Y 10 e 40.", "In the Nether, between Y 10 and 40.",
-                    "Armas incendeiam o alvo. Em pó, é o combustível mais quente da forja.", "Weapons set the target on fire. As dust it is the hottest forge fuel."},
-            {"umbralium", "Só no Deep Dark, bem fundo.", "Only in the Deep Dark, very deep.",
-                    "Armas roubam 10% do dano como vida.", "Weapons steal 10% of the damage as health."},
-            {"tungsten", "Muito raro, no fundo do mundo (Y -64 a -48).", "Very rare, at the bottom of the world (Y -64 to -48).",
-                    "O mais pesado: muito durável, empurra mais, mas deixa um pouco mais lento.", "The heaviest: very durable, knocks back more, but slows you a little."},
-            {"astralium", "Nas ilhas de fora do End.", "On the outer End islands.",
-                    "Um dos metais mais fortes; com platina vira aurorita.", "One of the strongest metals; with platinum it makes aurorite."},
-            {"chromium", "Nas badlands.", "In the badlands.",
-                    "Misturado ao aço vira aço inox.", "Mixed into steel it makes stainless steel."},
-            {"bismuth", "Nos pântanos.", "In swamps.",
-                    "Funde muito baixo (271 °C) e o minério rende mais metal.", "Melts very low (271 °C) and its ore gives more metal."},
-            {"orichalcum", "No fundo dos oceanos profundos.", "Under the deep oceans.",
-                    "A armadura (capacete ou 2 peças) deixa respirar debaixo d'água.", "Armor (a helmet or 2 pieces) lets you breathe underwater."},
-            {"mithril", "No alto dos picos nevados (Y 96 ou mais).", "High on snowy peaks (Y 96 and up).",
-                    "Armadura leve que deixa você mais rápido.", "Light armor that makes you faster."},
-            {"adamantite", "Na floresta escura, bem fundo.", "Under the dark forest, very deep.",
-                    "O metal mais resistente antes da netherita.", "The toughest metal before netherite."},
-            {"luminium", "Nas cavernas exuberantes.", "In lush caves.",
-                    "Na mão dá visão noturna; o que ele acerta brilha através das paredes.", "In hand it gives night vision; what it hits glows through walls."},
-            {"ignite", "Nos deltas de basalto do Nether.", "In the Nether's basalt deltas.",
-                    "Armas incendeiam (e às vezes explodem). Armadura completa: imune a fogo.", "Weapons burn (and sometimes explode). Full armor: immune to fire."},
-            {"glacite", "No vale das almas do Nether.", "In the Nether's soul sand valley.",
-                    "Armas congelam e deixam lento. Armadura completa: a água congela onde você pisa.", "Weapons freeze and slow. Full armor: water freezes where you step."},
-            {"umbrite", "Nas ilhas de fora do End.", "On the outer End islands.",
-                    "Armas roubam vida e cegam. Armadura completa: invisível agachado.", "Weapons steal health and blind. Full armor: invisible while sneaking."},
-            {"solarite", "No alto das ilhas de fora do End.", "High on the outer End islands.",
-                    "Armas: +50% em mortos-vivos e marcam o alvo. Armadura completa: visão noturna e regeneração ao sol.",
-                    "Weapons: +50% to undead and they mark the target. Full armor: night vision and regeneration in the sun."},
-            {"fulgurite", "Nos planaltos do End.", "In the End highlands.",
-                    "Armas às vezes chamam um raio. Armadura completa: velocidade.", "Weapons sometimes call lightning. Full armor: speed."},
-            {"abyssite", "Embaixo das ilhas de fora do End.", "Under the outer End islands.",
-                    "Armas puxam o alvo. Armadura completa: respira e nada rápido na água.", "Weapons pull the target in. Full armor: breathe and swim fast in water."},
-            {"resolvite", "Na ilha principal do End.", "On the End's main island.",
-                    "Armas batem mais forte quanto menos vida você tem. Armadura completa: resistência.", "Weapons hit harder the less health you have. Full armor: resistance."},
-            {"couragite", "Nos ermos do Nether.", "In the Nether wastes.",
-                    "Armas: +30% contra inimigos maiores que você. Armadura completa: força.", "Weapons: +30% against foes bigger than you. Full armor: strength."},
-            {"furorite", "Na floresta carmesim do Nether.", "In the Nether's crimson forest.",
-                    "Cada golpe seguido bate mais forte (até +40%). Armadura completa: pressa.", "Each hit in a row hits harder (up to +40%). Full armor: haste."},
-            {"esperite", "Nas ilhas de fora do End.", "On the outer End islands.",
-                    "Armas curam a cada golpe. Armadura completa: regeneração, e te salva da morte uma vez por minuto.",
-                    "Weapons heal on every hit. Full armor: regeneration, and it saves you from death once a minute."},
-            {"gold", "O minério de ouro do Minecraft.", "Minecraft's gold ore.", "Muito fácil de encantar, mas frágil.", "Very easy to enchant, but brittle."},
-            {"copper", "O minério de cobre do Minecraft.", "Minecraft's copper ore.", "Barato e fácil; a base do bronze e do latão.", "Cheap and easy; the base of bronze and brass."},
-            {"iron", "O minério de ferro do Minecraft.", "Minecraft's iron ore.", "O metal de referência: equilibrado em tudo.", "The reference metal: balanced in everything."},
-            {"bronze", "", "", "Mais forte que o cobre e fácil de fundir.", "Stronger than copper and easy to melt."},
-            {"brass", "", "", "Bonito e encantável, bom para peças decorativas.", "Handsome and enchantable, good for decorative pieces."},
-            {"electrum", "", "", "O mais fácil de encantar; frágil.", "The easiest to enchant; brittle."},
-            {"steel", "", "", "Forte e confiável: a base de muitas ligas.", "Strong and reliable: the base of many alloys."},
-            {"nickel_steel", "", "", "Um aço ainda mais duro.", "An even harder steel."},
-            {"tungsten_carbide", "", "", "Durabilidade enorme.", "Huge durability."},
-            {"aurorite", "", "", "O maior dano antes dos metais lendários.", "The highest damage before the legendary metals."},
-            {"stainless_steel", "", "", "Aço durável.", "Durable steel."},
-            {"damascus_steel", "Aço dobrado com níquel na bigorna (veja o capítulo Aço Damasco).", "Steel folded with nickel on the anvil (see the Damascus Steel chapter).",
-                    "O fio de uma afiação dura o dobro.", "A sharpened edge lasts twice as long."},
-            {"vaporite", "", "", "Armas queimam e deixam lento. Armadura completa: imune a fogo e congela a água.",
-                    "Weapons burn and slow. Full armor: immune to fire and freezes water."},
-            {"eclipsite", "", "", "Armas: +20% de dano. Armadura completa: visão noturna e invisível agachado.",
-                    "Weapons: +20% damage. Full armor: night vision and invisible while sneaking."},
-            {"tempestite", "", "", "Armas: raios que atingem quem está perto. Armadura completa: velocidade e respira na água.",
-                    "Weapons: lightning that strikes those nearby. Full armor: speed and water breathing."},
-            {"jade", "Nas selvas.", "In jungles.", "Armadura completa: regeneração. Armas curam um pouco.", "Full armor: regeneration. Weapons heal a little."},
-            {"ruby", "Nos desertos e badlands.", "In deserts and badlands.", "Armadura completa: força. Armas queimam.", "Full armor: strength. Weapons burn."},
-            {"sapphire", "Nos oceanos e praias.", "In oceans and beaches.", "Armadura completa: respira e nada rápido na água. Armas deixam lento.",
-                    "Full armor: breathe and swim fast in water. Weapons slow."},
-            {"topaz", "Nas savanas e colinas.", "In savannas and hills.", "Armadura completa: velocidade. Armas: +1 de dano.", "Full armor: speed. Weapons: +1 damage."},
-            {"emerald", "Nas montanhas, e com os aldeões.", "In mountains, and from villagers.", "Armadura completa: Herói da Vila.", "Full armor: Hero of the Village."},
-            {"amethyst", "Nos geodos de ametista.", "In amethyst geodes.", "Armadura completa: visão noturna. Armas enfraquecem.", "Full armor: night vision. Weapons weaken."},
-            {"quartz", "No Nether.", "In the Nether.", "Armadura completa: pressa. Armas: +1 de dano.", "Full armor: haste. Weapons: +1 damage."},
-            {"ethereal_crystal", "Nos planaltos do End.", "In the End highlands.", "Armadura completa: pulo alto e planar. Armas fazem levitar.",
-                    "Full armor: high jumps and gliding. Weapons levitate."},
-            {"blood_crystal", "Na floresta carmesim.", "In the crimson forest.", "Rouba vida (na armadura e nas armas).", "Steals health (armor and weapons)."},
-            {"void_crystal", "Nas ilhas de fora do End.", "On the outer End islands.", "Armadura completa: 25% de chance de escapar teleportando. Armas cegam.",
-                    "Full armor: 25% chance to blink away. Weapons blind."},
-            {"solar_crystal", "Nos deltas de basalto.", "In basalt deltas.", "Armadura completa: imune a fogo e visão noturna. Armas queimam e marcam.",
-                    "Full armor: immune to fire and night vision. Weapons burn and mark."},
-            {"glacial_crystal", "Nos picos gelados, bem fundo.", "Under frozen peaks, very deep.", "Armadura completa: congela quem te bate. Armas congelam.",
-                    "Full armor: freezes attackers. Weapons freeze."},
-            {"spirit_crystal", "No vale das almas.", "In the soul sand valley.", "Armadura completa: resistência. Armas secam (wither).",
-                    "Full armor: resistance. Weapons wither."}};
 
     /** The smith's notes: key, pt, en. */
     private static final String[][] NOTES = {
             {"forge", "A vara de blaze esquenta quase o dobro de rápido que o carvão e chega a 3.000 °C: guarde para os metais duros.",
                     "A blaze rod heats almost twice as fast as coal and reaches 3,000 °C: keep it for the hard metals."},
-            {"forges", "Tungstênio e astrálio só derretem com vara de blaze ou pó de brasânio na forja 3x3, com o fole soprando.",
-                    "Tungsten and astralium only melt with blaze rods or brasanium dust in a 3x3 forge, with the bellows blowing."},
+            {"forges", "Os metais mais duros só derretem com vara de blaze ou pó de brasânio na forja 3x3, com o fole soprando.",
+                    "The hardest metals only melt with blaze rods or brasanium dust in a 3x3 forge, with the bellows blowing."},
             {"casting", "Acima de 2.000 °C o molde de cerâmica racha: use o molde refratário.", "Above 2,000 °C the ceramic mold cracks: use the refractory mold."},
             {"alloys", "Na liga, conta a proporção, não a ordem: coloque os metais em qualquer ordem.", "In an alloy the proportions count, not the order: add the metals in any order."},
             {"alloys.heat", "O cadinho precisa chegar no ponto de fusão da liga para ela se formar.", "The crucible must reach the alloy's melting point for it to form."},
@@ -133,10 +33,6 @@ public final class ModGuideMaterialTexts {
                     "Lower the grill right over the embers, with brasanium dust or blaze rods, the bellows blowing and a refractory crucible."}};
 
     public static void add(BiConsumer<String, String> out, boolean pt) {
-        for (String[] m : MATERIALS) {
-            if (!m[1].isEmpty()) out.accept("guide.metallurgia.material." + m[0] + ".where", pt ? m[1] : m[2]);
-            out.accept("guide.metallurgia.material." + m[0] + ".effect", pt ? m[3] : m[4]);
-        }
         for (String[] n : NOTES) out.accept("guide.metallurgia.note." + n[0], pt ? n[1] : n[2]);
         String[][] keys = {
                 {"note.label", "✎ Anotação (nível %s): ", "✎ Note (level %s): "},
@@ -152,7 +48,7 @@ public final class ModGuideMaterialTexts {
                         "The manual writes itself as you work: every new material gets a page, and new notes appear as you rise as a smith."},
                 {"progress.level", "Ferreiro nível %s", "Smith level %s"},
                 {"progress.materials", "Materiais descobertos: %s de %s", "Materials found: %s of %s"},
-                {"progress.chapters", "Capítulos abertos: %s de %s", "Chapters open: %s of %s"},
+                {"progress.chapters", "Capítulos abertos: %s", "Chapters open: %s"},
                 {"progress.next", "Próximo nível %s abre: %s", "Next, level %s opens: %s"},
                 {"material.kind.ore", "Metal de minério", "Ore metal"},
                 {"material.kind.vanilla", "Metal do Minecraft", "Minecraft metal"},

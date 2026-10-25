@@ -20,11 +20,7 @@ public class MechanicsClient implements ClientModInitializer {
         DisplayHud.register();
         // Smith's Manual: a toast when a material gets its page.
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(com.metallurgia.guide.GuideProgress.ToastPayload.TYPE, (payload, context) -> {
-            Component what = payload.kind().equals("material") ? Component.translatable("metal.metallurgia." + payload.id())
-                    : Component.translatable("guide.metallurgia." + payload.id() + ".title");
-            net.minecraft.client.gui.components.toasts.SystemToast.addOrUpdate(context.client().gui.toastManager(),
-                    net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
-                    Component.translatable("guide.metallurgia.toast.title"), Component.translatable("guide.metallurgia.toast.material", what));
+            GuideToasts.show(context.client(), payload); // a new material, recipe or step in the Smith's Manual
         });
         AccessoryParticles.register();
         EntityRendererRegistry.register(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);

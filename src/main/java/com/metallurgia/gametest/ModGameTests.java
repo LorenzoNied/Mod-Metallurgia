@@ -452,7 +452,11 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** The manual learns a material the first time it is in the inventory, and chapters open by level, discovery or creative. */
+    /**
+     * The manual learns a material the first time it is in the inventory (and where it was found), the forging steps
+     * from what the player holds (molten metal, a cast piece, a forged item), and which recipes that shows; chapters
+     * open by level, discovery or creative.
+     */
     @GameTest
     public void guideProgress(GameTestHelper helper) {
         var player = helper.makeMockServerPlayerInLevel();
@@ -466,6 +470,11 @@ public class ModGameTests {
         helper.assertTrue(found.contains("tin") && found.contains("iron") && found.contains("ruby"), "Expected tin, iron and ruby to be found, got " + found);
         helper.assertTrue(found.contains("flag:gem") && !found.contains("flag:legendary"), "A ruby should open the gem chapter, not the legendary one: " + found);
         helper.assertFalse(found.contains("copper"), "Copper was never picked up");
+        helper.assertTrue(player.getAttachedOrElse(com.metallurgia.guide.GuideProgress.FOUND_AT, java.util.Map.of()).getOrDefault("tin", "").startsWith("minecraft:overworld|"),
+                "Where tin was found is written down");
+        var registries = helper.getLevel().registryAccess();
+        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.KATANA, found, false), "No recipe before any piece is cast");
+        helper.assertFalse(GuideBook.unlocked("molds", 30, found, false), "The molds open by melting a metal, not by level");
         // A second look finds nothing new (no repeats).
         com.metallurgia.guide.GuideProgress.scan(player);
         helper.assertTrue(com.metallurgia.guide.GuideProgress.discovered(player).size() == found.size(), "Materials should be found only once");
@@ -475,6 +484,23 @@ public class ModGameTests {
         helper.assertTrue(GuideBook.unlocked("damascus", 20, found, false), "Damascus opens at smith level 20");
         helper.assertTrue(GuideBook.unlocked("legendary", 1, List.of(), true), "Creative opens everything");
         helper.assertTrue(GuideBook.unlocked("anvil", 1, List.of(), false), "Chapters without a requirement are always open");
+        // Molten metal in a crucible, a katana blade out of a mold, a forged pickaxe.
+        ItemStack crucible = ModItems.CERAMIC_CRUCIBLES.get(com.metallurgia.forge.CrucibleSize.SMALL).toStack();
+        crucible.set(ModDataComponents.CRUCIBLE.get(), new com.metallurgia.forge.CrucibleContents(List.of(),
+                List.of(new com.metallurgia.forge.CrucibleContents.Liquid(Metal.TIN, 90)), 600, helper.getLevel().getGameTime(), 0, 0, 0, 0));
+        player.getInventory().add(crucible);
+        player.getInventory().add(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("katana_blade")));
+        ItemStack pickaxe = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
+        ForgedStats.apply(pickaxe, ForgedKind.PICKAXE, Metal.IRON, 30, false, registries);
+        player.getInventory().add(pickaxe);
+        com.metallurgia.guide.GuideProgress.scan(player);
+        List<String> worked = com.metallurgia.guide.GuideProgress.discovered(player);
+        helper.assertTrue(worked.contains("flag:melted") && worked.contains("flag:cast") && worked.contains("cast:katana_blade"), "Melting and casting are noticed: " + worked);
+        helper.assertTrue(GuideBook.unlocked("molds", 1, worked, false) && GuideBook.unlocked("tools", 1, worked, false), "Molds and recipes open");
+        helper.assertTrue(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.KATANA, worked, false), "A cast katana blade shows the katana");
+        helper.assertTrue(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.SHOVEL, worked, false), "A forged pickaxe shows the other tools");
+        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.CHESTPLATE, worked, false), "...but not the armor");
+        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.WINGS, worked, false), "Fantasy pieces need a legendary metal");
         helper.succeed();
     }
 

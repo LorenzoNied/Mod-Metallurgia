@@ -42,14 +42,9 @@ public class GuideBookItem extends Item {
                 }
             });
         }
-        List<OpenGuidePayload.Material> materials = new ArrayList<>();
-        var properties = level.registryAccess().lookupOrThrow(com.metallurgia.registry.ModRegistries.METAL);
-        for (com.metallurgia.metal.Metal metal : com.metallurgia.metal.Metal.values()) {
-            properties.get(com.metallurgia.registry.ModRegistries.key(metal)).ifPresent(h ->
-                    materials.add(new OpenGuidePayload.Material(metal.id(), h.value().meltingPoint())));
-        }
-        if (player == null) return new OpenGuidePayload(entries, 99, true, List.of(), List.of(), materials);
+        if (player == null) return new OpenGuidePayload(entries, 99, true, List.of(), List.of(), java.util.Map.of(), java.util.Map.of());
         return new OpenGuidePayload(entries, com.metallurgia.forging.SmithSkill.level(player), player.isCreative(),
-                GuideProgress.discovered(player), GuideProgress.seen(player), materials);
+                GuideProgress.discovered(player), GuideProgress.seen(player),
+                player.getAttachedOrElse(GuideProgress.FOUND_AT, java.util.Map.of()), player.getAttachedOrElse(GuideProgress.NOTES, java.util.Map.of()));
     }
 }

@@ -1,6 +1,8 @@
 package com.metallurgia.guide;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.metallurgia.Metallurgia;
 
@@ -14,11 +16,11 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 /**
  * Server -> client message: "open the Smith's Manual, here are the recipes it shows" (in Minecraft
  * 26.x clients do not know every recipe, so the server sends the display form of the ones the book
- * needs), and what this player has unlocked: smith level, found materials (with their melting point
- * which only the server knows), discovery flags and the chapters already read.
+ * needs), and what this player has unlocked: smith level, found materials and flags, the chapters
+ * already read, where each material was found and what the player wrote on its page.
  */
 public record OpenGuidePayload(List<Entry> recipes, int level, boolean creative, List<String> discovered, List<String> seen,
-                               List<Material> materials) implements CustomPacketPayload {
+                               Map<String, String> foundAt, Map<String, String> notes) implements CustomPacketPayload {
     public record Entry(Identifier id, RecipeDisplay display) {
         static final StreamCodec<RegistryFriendlyByteBuf, Entry> STREAM_CODEC = StreamCodec.composite(
                 Identifier.STREAM_CODEC, Entry::id,
@@ -26,12 +28,8 @@ public record OpenGuidePayload(List<Entry> recipes, int level, boolean creative,
                 Entry::new);
     }
 
-    /** What the server knows about a material: its melting point (°C). */
-    public record Material(String id, int meltingPoint) {
-        static final StreamCodec<RegistryFriendlyByteBuf, Material> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.STRING_UTF8, Material::id, ByteBufCodecs.VAR_INT, Material::meltingPoint,
-                Material::new);
-    }
+    private static final StreamCodec<RegistryFriendlyByteBuf, Map<String, String>> TEXTS =
+            ByteBufCodecs.<RegistryFriendlyByteBuf, String, String, Map<String, String>>map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.STRING_UTF8);
 
     public static final Type<OpenGuidePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "open_guide"));
     public static final StreamCodec<RegistryFriendlyByteBuf, OpenGuidePayload> STREAM_CODEC = StreamCodec.composite(
@@ -40,7 +38,8 @@ public record OpenGuidePayload(List<Entry> recipes, int level, boolean creative,
             ByteBufCodecs.BOOL, OpenGuidePayload::creative,
             ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), OpenGuidePayload::discovered,
             ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), OpenGuidePayload::seen,
-            Material.STREAM_CODEC.apply(ByteBufCodecs.list()), OpenGuidePayload::materials,
+            TEXTS, OpenGuidePayload::foundAt,
+            TEXTS, OpenGuidePayload::notes,
             OpenGuidePayload::new);
 
     @Override
