@@ -152,7 +152,18 @@ public final class Movesets {
                     dashSlash, null, Weight.MEDIUM, "special_slash", "special_slash");
         };
         boolean twoHanded = kind.twoHanded || kind == ForgedKind.KATANA || kind == ForgedKind.CLAWS || kind == ForgedKind.DOUBLE_BLADE;
-        return new Moveset(plan.combo(), plan.dash(), airSlam, plan.quickDraw(), plan.weight(), guards(kind), twoHanded,
+        String pose = switch (kind) {
+            case KATANA -> "katana";
+            case GREATSWORD -> "greatsword";
+            case DAGGER, STILETTO, THROWING_KNIFE, CHAKRAM -> "dagger";
+            case CLAWS -> "claws";
+            case PIKE, LANCE, FORGED_TRIDENT, HALBERD, GLAIVE, SCYTHE -> "spear";
+            case WARHAMMER, ANCHOR, THUNDER_HAMMER -> "heavy";
+            case FLANGED_MACE, WAR_AXE, THROWING_AXE, FLAIL -> "axe";
+            case DOUBLE_BLADE -> "dual";
+            default -> "sword";
+        };
+        return new Moveset(plan.combo(), plan.dash(), airSlam, plan.quickDraw(), plan.weight(), guards(kind), twoHanded, pose,
                 anim(twoHanded ? "charge_two" : "charge_one"),
                 (player, weapon, charged) -> WeaponSkills.use(player, charged ? WeaponSkills.CHARGED : WeaponSkills.HOLD),
                 anim(plan.special()), anim(plan.charged()));

@@ -190,9 +190,9 @@ public class ModClientGameTests implements FabricClientGameTest {
             });
             context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
             context.waitTicks(20);
-            String[][] poses = {{"sword_1", "0.3"}, {"sword_1", "0.6"}, {"sword_2", "0.55"}, {"sword_3", "0.5"}, {"katana_draw", "0.5"}, {"greatsword_3", "0.35"},
+            String[][] poses = {{"sword_1", "0.36"}, {"sword_1", "0.56"}, {"sword_2", "0.56"}, {"sword_3", "0.5"}, {"katana_draw", "0.5"}, {"greatsword_3", "0.35"},
                     {"greatsword_3", "0.6"}, {"thrust_check", "0"}, {"spear_1", "0.55"}, {"heavy_3", "0.62"}, {"roll_forward", "0.4"}, {"roll_left", "0.45"},
-                    {"guard_one", "0.2"}, {"parry", "0.4"}, {"charge_two", "0.2"}, {"idle_aggressive_one", "0.2"}, {"idle_defensive_one", "0.2"}, {"special_slam", "0.38"}, {"air_slam", "0.3"}, {"dash_slash", "0.5"}};
+                    {"guard_one", "0.2"}, {"parry", "0.4"}, {"charge_two", "0.2"}, {"idle_aggressive_katana", "0.2"}, {"idle_aggressive_heavy", "0.2"}, {"special_slam", "0.38"}, {"air_slam", "0.3"}, {"dash_slash", "0.5"}};
             for (String[] pose : poses) {
                 String name = pose[0].equals("thrust_check") ? "rapier_4" : pose[0];
                 float at = pose[0].equals("thrust_check") ? 0.55F : Float.parseFloat(pose[1]);
@@ -212,9 +212,9 @@ public class ModClientGameTests implements FabricClientGameTest {
                 mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
                 com.metallurgia.combat.client.anim.Animator.play(mc.player.getId(), net.minecraft.resources.Identifier.fromNamespaceAndPath("metallurgia_combat", "sword_1"), 100);
             });
-            context.waitTicks(25);
+            context.waitTicks(36);
             context.takeScreenshot("metallurgia_pose_first_person_windup");
-            context.waitTicks(25);
+            context.waitTicks(14);
             context.takeScreenshot("metallurgia_pose_first_person_strike");
 
             // Full ignite armor, seen from behind: the fire aura should show.

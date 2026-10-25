@@ -120,8 +120,9 @@ public final class Animator {
         // 1. Idle pose of the stance (only arms and body), while holding a move set weapon.
         if (set != null) {
             Stance stance = entry == null ? Stance.BALANCED : entry.stance;
-            String idle = "idle_" + stance.name().toLowerCase() + (set.twoHanded() ? "_two" : "_one");
-            Animation animation = Animations.get(Identifier.fromNamespaceAndPath(MetallurgiaCombat.MODID, idle));
+            String prefix = "idle_" + stance.name().toLowerCase() + "_";
+            Animation animation = Animations.get(Identifier.fromNamespaceAndPath(MetallurgiaCombat.MODID, prefix + set.pose())); // how this kind of weapon is held
+            if (animation == null) animation = Animations.get(Identifier.fromNamespaceAndPath(MetallurgiaCombat.MODID, prefix + (set.twoHanded() ? "two" : "one")));
             if (animation != null) apply(animation, (float) ((now() / 20 % animation.length) / animation.length), 1, out);
         }
         if (entry == null) return out;

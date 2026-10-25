@@ -29,7 +29,12 @@ public final class PoseApplier {
             String bone = mirror ? mirrorBone(BONES[i]) : BONES[i];
             ModelPart part = parts[i];
             float[] r = pose.rotation.get(bone);
-            if (r != null) {
+            if (r != null && bone.equals("head")) { // the head adds to where you look
+                float w = pose.rotationWeight.get(bone), s = mirror ? -1 : 1;
+                part.xRot += r[0] * w;
+                part.yRot += r[1] * w * s;
+                part.zRot += r[2] * w * s;
+            } else if (r != null) {
                 float w = pose.rotationWeight.get(bone);
                 float s = mirror ? -1 : 1;
                 part.xRot = Mth.lerp(w, part.xRot, r[0]);
