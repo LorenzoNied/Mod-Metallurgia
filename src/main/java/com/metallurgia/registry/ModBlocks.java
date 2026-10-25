@@ -160,6 +160,7 @@ public final class ModBlocks {
 
     static {
         ModDecor.registerBlocks(); // bars, chains, lanterns and gates in every metal
+        ModDecor.registerTapestries(); // wall banners with each metal's emblem
         ModDisplay.registerBlocks(); // wall mounts, racks, display case and pedestal
     }
 

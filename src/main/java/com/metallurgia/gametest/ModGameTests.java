@@ -813,6 +813,18 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Tapestries: one per metal, hung on a wall (it falls without one) and you walk through the cloth. */
+    @GameTest
+    public void tapestries(GameTestHelper helper) {
+        var tapestry = com.metallurgia.registry.ModDecor.TAPESTRIES.get(Metal.COBALT).get();
+        helper.assertTrue(com.metallurgia.registry.ModDecor.TAPESTRIES.size() == Metal.ingotMetals().size(), "A banner for every metal");
+        helper.setBlock(new BlockPos(1, 1, 2), Blocks.STONE.defaultBlockState());
+        var state = tapestry.defaultBlockState().setValue(com.metallurgia.display.TapestryBlock.FACING, Direction.NORTH);
+        helper.assertTrue(state.canSurvive(helper.getLevel(), helper.absolutePos(new BlockPos(1, 1, 1))), "It hangs on the stone behind it");
+        helper.assertFalse(state.canSurvive(helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 1))), "Without a wall it cannot hang");
+        helper.succeed();
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

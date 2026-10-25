@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/display/tapestry",
+  "textures": {
+    "cloth": "metallurgia:block/silver_tapestry",
+    "rod": "metallurgia:block/silver_block"
+  }
+}

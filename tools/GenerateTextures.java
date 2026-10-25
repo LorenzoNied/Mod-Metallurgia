@@ -1295,6 +1295,32 @@ public class GenerateTextures {
                 }
             }
         }
+        // Tapestries: a dark cloth with a border and an emblem in the metal color (a different emblem shape for each metal).
+        String[][] emblems = {
+                {"......##......", ".....####.....", "....######....", ".....####.....", "......##......"},           // diamond
+                {"....######....", "...##....##...", "...##....##...", "...##....##...", "....######...."},           // ring
+                {"......##......", "......##......", "..##########..", "......##......", "......##......"},           // cross
+                {"......##......", ".##..####..##.", "..##########..", "....######....", "...##....##..."},           // star
+                {"..##......##..", "...##....##...", "....######....", "...##....##...", "..##......##.."},           // X
+                {"......##......", ".....####.....", "....##..##....", "...##....##...", "..##########.."},           // triangle
+                {"....######....", "...########...", "...########...", "....######....", "......##......"},           // shield
+                {"..##..##..##..", "..##########..", "...########...", "...########...", "..##########.."}};         // crown
+        int emblemIndex = 0;
+        for (Object[] m : METALS) {
+            int color = (int) m[1];
+            BufferedImage tapestry = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            Random clothRandom = new Random(((String) m[0]).hashCode());
+            for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+                boolean border = x == 1 || x == 14 || y == 0 || y == 15 || (y == 13 && x % 2 == 0);
+                int cloth = hueShade(0x2A2230, (clothRandom.nextFloat() - 0.5F) * 0.15F);
+                tapestry.setRGB(x, y, opaque(border ? color : cloth));
+            }
+            String[] emblem = emblems[emblemIndex++ % emblems.length];
+            for (int r = 0; r < emblem.length; r++) for (int c = 0; c < emblem[r].length(); c++) {
+                if (emblem[r].charAt(c) == '#') tapestry.setRGB(c + 1, r + 4, opaque(hueShade(color, (r - 2) * -0.05F)));
+            }
+            save(tapestry, new File(blockDir, m[0] + "_tapestry.png"));
+        }
         System.out.println("Generated mechanics textures");
     }
 

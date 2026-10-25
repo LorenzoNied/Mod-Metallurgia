@@ -51,6 +51,10 @@ public final class ModDecor {
     public static final Map<Kind, Map<Metal, DeferredBlock<Block>>> BLOCKS = new EnumMap<>(Kind.class);
     public static final Map<Kind, Map<Metal, DeferredItem<BlockItem>>> ITEMS = new EnumMap<>(Kind.class);
 
+    /** Wall banners (tapestries) with each metal's emblem, in its color. */
+    public static final Map<Metal, DeferredBlock<com.metallurgia.display.TapestryBlock>> TAPESTRIES = new EnumMap<>(Metal.class);
+    public static final Map<Metal, DeferredItem<BlockItem>> TAPESTRY_ITEMS = new EnumMap<>(Metal.class);
+
     /** Called from ModBlocks / ModItems static init, so they are registered with the other blocks and items. */
     static void registerBlocks() {
         for (Kind kind : Kind.values()) {
@@ -63,12 +67,20 @@ public final class ModDecor {
         }
     }
 
+    static void registerTapestries() {
+        for (Metal metal : Metal.ingotMetals()) {
+            TAPESTRIES.put(metal, ModBlocks.BLOCKS.registerBlock(metal.id() + "_tapestry", com.metallurgia.display.TapestryBlock::new,
+                    () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.8F).sound(SoundType.WOOL).noOcclusion().ignitedByLava()));
+        }
+    }
+
     static void registerItems() {
         for (Kind kind : Kind.values()) {
             Map<Metal, DeferredItem<BlockItem>> items = new EnumMap<>(Metal.class);
             BLOCKS.get(kind).forEach((metal, block) -> items.put(metal, ModItems.ITEMS.registerSimpleBlockItem(block)));
             ITEMS.put(kind, items);
         }
+        TAPESTRIES.forEach((metal, block) -> TAPESTRY_ITEMS.put(metal, ModItems.ITEMS.registerSimpleBlockItem(block)));
     }
 
     private static Block create(Kind kind, BlockBehaviour.Properties properties) {

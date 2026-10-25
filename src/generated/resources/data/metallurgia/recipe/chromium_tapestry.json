@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "N": "metallurgia:chromium_nugget",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WNW",
+    "WWW"
+  ],
+  "result": {
+    "count": 2,
+    "id": "metallurgia:chromium_tapestry"
+  }
+}

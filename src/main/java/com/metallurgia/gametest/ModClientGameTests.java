@@ -77,6 +77,14 @@ public class ModClientGameTests implements FabricClientGameTest {
                 level.setBlockAndUpdate(shieldPos, com.metallurgia.registry.ModDisplay.BLOCKS.get("oak_shield_mount").get().defaultBlockState()
                         .setValue(com.metallurgia.display.DisplayBlock.FACING, Direction.SOUTH));
                 if (level.getBlockEntity(shieldPos) instanceof com.metallurgia.display.DisplayBlockEntity display) display.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHIELD));
+                // Three wall banners (cobalt, ignite, solarite) to the left of the shield mount.
+                com.metallurgia.metal.Metal[] banners = {com.metallurgia.metal.Metal.COBALT, com.metallurgia.metal.Metal.IGNITE, com.metallurgia.metal.Metal.SOLARITE};
+                for (int b = 0; b < banners.length; b++) {
+                    BlockPos bannerPos = shieldPos.west(b + 1);
+                    level.setBlockAndUpdate(bannerPos.north(), Blocks.STONE_BRICKS.defaultBlockState());
+                    level.setBlockAndUpdate(bannerPos, com.metallurgia.registry.ModDecor.TAPESTRIES.get(banners[b]).get().defaultBlockState()
+                            .setValue(com.metallurgia.display.TapestryBlock.FACING, Direction.SOUTH));
+                }
                 // The interactive bench with a blade, a guard and leather on it, next to the shield mount.
                 BlockPos benchPos = shieldPos.east(2);
                 level.setBlockAndUpdate(benchPos, ModBlocks.SMITHING_BENCH.get().defaultBlockState());
@@ -119,7 +127,7 @@ public class ModClientGameTests implements FabricClientGameTest {
             world.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
                 var stand = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, player.getBoundingBox().inflate(20)).getFirst();
-                player.teleportTo(server.overworld(), stand.getX() + 12.5, stand.getY() + 1, stand.getZ() + 1.5, java.util.Set.of(), 180, 35, false);
+                player.teleportTo(server.overworld(), stand.getX() + 10.5, stand.getY(), stand.getZ() + 3.0, java.util.Set.of(), 180, 15, false);
             });
             context.waitTicks(30);
             context.takeScreenshot("metallurgia_shield_mount");

@@ -90,6 +90,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.SLAG_BRICKS);
                 ModDecor.ITEMS.values().forEach(map -> map.values().forEach(output::accept)); // decorative metalwork
                 ModDisplay.ITEMS.values().forEach(output::accept); // display blocks
+                ModDecor.TAPESTRY_ITEMS.values().forEach(output::accept); // wall banners
                 output.accept(ModItems.MANNEQUIN);
                 output.accept(ModItems.ARCHERY_BENCH);
                 ModItems.CRUSHED.values().forEach(output::accept);

@@ -134,7 +134,7 @@ public final class GuideBook {
             chapter("runes", () -> new ItemStack(Items.AMETHYST_SHARD), text("runes.1"), animation("anim_runes", 3, 49, 55), text("runes.2")),
             chapter("orders", () -> new ItemStack(Items.EMERALD), text("orders.1"), new Diagram("order"), text("orders.2")),
             chapter("decor", () -> com.metallurgia.registry.ModDecor.ITEMS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(Metal.COBALT).toStack(),
-                    text("decor.1"), animation("anim_decor", 4, 61, 63), text("decor.2")),
+                                        text("decor.1"), animation("anim_decor", 4, 61, 63), text("decor.2"), text("decor.3"), recipe("cobalt_tapestry")),
             chapter("legendary", () -> ModItems.INGOTS.get(Metal.SOLARITE).toStack(),
                     text("legendary.1"), animation("anim_legendary", 4, 94, 79), text("legendary.2"),
                     heading("legendary.elements"), text("legendary.3"),

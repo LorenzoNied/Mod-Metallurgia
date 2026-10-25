@@ -129,6 +129,9 @@ public class ModRecipeProvider extends RecipeProvider {
         metalworking(ModItems.DRAWPLATE.get(), 1).row("IIII").row("I  I").row("IIII").key('I', Items.IRON_INGOT).save("drawplate");
                 displayRecipes();
         mannequinRecipe();
+        // Tapestries: 5 wool + 1 nugget of the metal = 2 wall banners with its emblem.
+        com.metallurgia.registry.ModDecor.TAPESTRY_ITEMS.forEach((metal, item) -> metalworking(item.get(), 2).row("WNW").row("WWW")
+                .key('W', tag(ItemTags.WOOL)).key('N', ModItems.NUGGETS.get(metal).get()).save(metal.id() + "_tapestry"));
         metalworking(ModItems.ARCHERY_BENCH.get(), 1).row("FSSF").row("PPPP").row("P  P").key('F', Items.FLINT).key('S', Items.STRING)
                 .key('P', tag(ItemTags.PLANKS)).save("archery_bench");
         metalworking(ModItems.CRUSHER.get(), 1).row("SFFS").row("SIIS").row("SSSS")

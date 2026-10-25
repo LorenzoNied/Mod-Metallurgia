@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/umbrite_tapestry",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/umbrite_tapestry"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/umbrite_tapestry",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/umbrite_tapestry",
+      "y": 270
+    }
+  }
+}

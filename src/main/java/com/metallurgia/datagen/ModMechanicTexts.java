@@ -155,6 +155,11 @@ public final class ModMechanicTexts {
                 k("block.metallurgia." + kind.blockId(metal), String.format(kind.portuguese, metal.portugueseName()), String.format(kind.english, metal.englishName()));
             }
         }
+        for (var metal : com.metallurgia.registry.ModDecor.TAPESTRIES.keySet()) {
+            k("block.metallurgia." + metal.id() + "_tapestry", "Estandarte de " + metal.portugueseName(), metal.englishName() + " Banner");
+        }
+        g("decor.3", "Estandartes: 5 lãs + 1 pepita do metal = 2 estandartes com o símbolo do metal, na cor dele. Pendure numa parede.",
+                "Banners: 5 wool + 1 nugget of the metal = 2 banners with the metal's emblem, in its color. Hang them on a wall.");
         g("decor.title", "Forja Decorativa", "Decorative Metalwork");
         g("decor.1", "Moldes novos: Grade, Elo de Corrente, Armação de Lanterna e Portão. Funda no metal que quiser.",
                 "New molds: Bars, Chain Link, Lantern Frame and Gate. Cast them in any metal you like.");

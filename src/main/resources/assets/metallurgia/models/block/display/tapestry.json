@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "#cloth"},
+  "elements": [
+    {"from": [1, 0, 15], "to": [15, 16, 16], "faces": {
+      "north": {"uv": [1, 0, 15, 16], "texture": "#cloth"},
+      "south": {"uv": [1, 0, 15, 16], "texture": "#cloth"},
+      "east": {"uv": [0, 0, 1, 16], "texture": "#cloth"},
+      "west": {"uv": [15, 0, 16, 16], "texture": "#cloth"},
+      "up": {"uv": [1, 0, 15, 1], "texture": "#cloth"},
+      "down": {"uv": [1, 15, 15, 16], "texture": "#cloth"}}},
+    {"from": [0, 15, 14], "to": [16, 16, 15], "faces": {
+      "north": {"texture": "#rod"}, "south": {"texture": "#rod"}, "east": {"texture": "#rod"},
+      "west": {"texture": "#rod"}, "up": {"texture": "#rod"}, "down": {"texture": "#rod"}}}
+  ]
+}

@@ -315,6 +315,15 @@ public class ModModelProvider extends FabricModelProvider {
         blockModels.createTrivialBlock(ModBlocks.DRAWPLATE.get(), TexturedModel.CUBE_TOP);
         decorModels(blockModels, itemModels);
                 displayModels(blockModels);
+        // Tapestries: a cloth panel with the metal's emblem, hung on a rod of the metal block.
+        TextureSlot cloth = TextureSlot.create("cloth"), rod = TextureSlot.create("rod");
+        ModelTemplate tapestry = new ModelTemplate(Optional.of(id("block/display/tapestry")), Optional.empty(), cloth, rod);
+        com.metallurgia.registry.ModDecor.TAPESTRIES.forEach((metal, block) -> {
+            Identifier model = tapestry.create(block.get(), new TextureMapping().put(cloth, new Material(id("block/" + metal.id() + "_tapestry")))
+                    .put(rod, new Material(id("block/" + metal.id() + "_block"))), blockModels.modelOutput);
+            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block.get(), BlockModelGenerators.plainVariant(model))
+                    .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        });
         // Archery: the bench and the forged bow and crossbow (with their pulling pictures).
         blockModels.createTrivialBlock(ModBlocks.ARCHERY_BENCH.get(), TexturedModel.CUBE_BOTTOM_TOP);
         ModelTemplates.BOW.create(ModItems.FORGED_BOW.get(), TextureMapping.layer0(ModItems.FORGED_BOW.get()), itemModels.modelOutput);

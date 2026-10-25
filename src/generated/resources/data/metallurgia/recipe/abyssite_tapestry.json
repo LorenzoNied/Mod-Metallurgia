@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "N": "metallurgia:abyssite_nugget",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WNW",
+    "WWW"
+  ],
+  "result": {
+    "count": 2,
+    "id": "metallurgia:abyssite_tapestry"
+  }
+}
