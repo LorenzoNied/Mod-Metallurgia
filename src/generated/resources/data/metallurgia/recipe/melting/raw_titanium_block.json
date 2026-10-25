@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 1080,
-  "ingredient": "metallurgia:raw_titanium_block",
-  "metal": "metallurgia:titanium"
-}

@@ -84,11 +84,11 @@ public final class ModForgingTexts {
         add.accept("container.metallurgia.metalworking", pt ? "Bancada de Metalurgia" : "Metalworking Table");
 
         add.accept("metallurgia.anvil.empty", pt ? "Coloque uma peça fundida na bigorna primeiro." : "Put a cast piece on the anvil first.");
-        add.accept("metallurgia.anvil.too_cold", pt ? "A peça esfriou demais: reaqueça no forno." : "The piece is too cold: reheat it in the furnace.");
+        add.accept("metallurgia.anvil.too_cold", pt ? "A peça esfriou demais: reaqueça na forja." : "The piece is too cold: reheat it in the forge.");
         add.accept("gui.metallurgia.forging.help", pt ? "Clique ou aperte Espaço no amarelo!" : "Click or press Space on the yellow!");
         add.accept("gui.metallurgia.forging.purity", pt ? "Pureza: %s%%" : "Purity: %s%%");
         add.accept("gui.metallurgia.forging.temperature", pt ? "Temperatura: %s °C" : "Temperature: %s °C");
-        add.accept("gui.metallurgia.forging.too_cold", pt ? "Fria demais! Reaqueça no forno." : "Too cold! Reheat it in the furnace.");
+        add.accept("gui.metallurgia.forging.too_cold", pt ? "Fria demais! Reaqueça na forja." : "Too cold! Reheat it in the forge.");
         add.accept("gui.metallurgia.forging.result.0", pt ? "Errou! -pureza" : "Miss! -purity");
         add.accept("gui.metallurgia.forging.result.1", pt ? "Bom!" : "Good!");
         add.accept("gui.metallurgia.forging.result.2", pt ? "Perfeito!" : "Perfect!");

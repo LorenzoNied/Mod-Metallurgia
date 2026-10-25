@@ -5,38 +5,42 @@ import java.util.List;
 import com.metallurgia.platform.ModConfigSpec;
 
 /**
- * Furnace balancing (file: config/metallurgia-furnace.json, created by the game on first start).
+ * Forge balancing (file: config/metallurgia-furnace.json, created by the game on first start).
  * Read live by the server, so edits apply without recompiling.
  */
 public final class FurnaceConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.DoubleValue HEATING_RATE = BUILDER
-            .comment("Degrees Celsius per second the furnace heats up while fuel burns (3x3 furnace).")
-            .defineInRange("heatingRate", 5.0, 0.1, 10000.0);
+            .comment("Degrees Celsius per second a hearth heats up while coal burns (hotter fuels heat faster: blaze rods about 2x).")
+            .defineInRange("hearthHeatingRate", 25.0, 0.1, 10000.0);
 
     public static final ModConfigSpec.DoubleValue COOLING_RATE = BUILDER
-            .comment("Degrees Celsius per second the furnace cools down without fuel (3x3 furnace).")
-            .defineInRange("coolingRate", 10.0, 0.1, 10000.0);
+            .comment("Degrees Celsius per second a hearth cools down without fuel.")
+            .defineInRange("hearthCoolingRate", 10.0, 0.1, 10000.0);
+
+    public static final ModConfigSpec.DoubleValue CRUCIBLE_HEATING_RATE = BUILDER
+            .comment("Degrees Celsius per second a small crucible follows the heat of its forge (medium x0.75, large x0.5).")
+            .defineInRange("crucibleHeatingRate", 60.0, 0.1, 10000.0);
+
+    public static final ModConfigSpec.DoubleValue CRUCIBLE_COOLING_RATE = BUILDER
+            .comment("Degrees Celsius per second a crucible cools down out of the forge (held with tongs, on the ground).")
+            .defineInRange("crucibleCoolingRate", 10.0, 0.1, 10000.0);
 
     public static final ModConfigSpec.IntValue AMBIENT_TEMPERATURE = BUILDER
-            .comment("Temperature of a cold furnace, in degrees Celsius.")
+            .comment("Temperature of a cold forge or crucible, in degrees Celsius.")
             .defineInRange("ambientTemperature", 20, -100, 1000);
 
     public static final ModConfigSpec.IntValue MELT_TICKS_PER_INGOT = BUILDER
-            .comment("Ticks (20 = 1 s) to melt 90 mB when the furnace is 200 °C above the melting point.",
+            .comment("Ticks (20 = 1 s) to melt 90 mB when the crucible is 200 °C above the melting point.",
                     "Hotter melts faster, cooler slower; bigger items take proportionally longer.")
             .defineInRange("meltTicksPerIngot", 100, 1, 100000);
 
     public static final ModConfigSpec.IntValue CRACK_INTERVAL = BUILDER
-            .comment("Seconds above the wall limit before a wall block cracks (a cracked block breaks on the next crack).")
-            .defineInRange("crackIntervalSeconds", 10, 1, 100000);
+            .comment("Seconds above its limit before a crucible cracks once more (after 3 cracks it bursts).")
+            .defineInRange("crucibleCrackSeconds", 8, 1, 100000);
 
     // ---- casting (phase 5) ----
-
-    public static final ModConfigSpec.IntValue POUR_RATE = BUILDER
-            .comment("mB of molten metal an open faucet pours per tick (20 ticks = 1 s).")
-            .defineInRange("pourRate", 10, 1, 10000);
 
     public static final ModConfigSpec.IntValue SOLIDIFY_TICKS = BUILDER
             .comment("Ticks a full mold takes to solidify into a hot piece.")
@@ -52,17 +56,11 @@ public final class FurnaceConfig {
             .comment("Bonus added by each click on manual bellows (0.03 = +3% over the fuel temperature).")
             .defineInRange("bellowsStep", 0.03, 0.0, 10.0);
     public static final ModConfigSpec.DoubleValue BELLOWS_MAX = BUILDER
-            .comment("Maximum bellows bonus (0.3 = +30%). Powered mechanical bellows keep this value.")
+            .comment("Maximum bellows bonus (0.3 = +30%).")
             .defineInRange("bellowsMax", 0.30, 0.0, 10.0);
     public static final ModConfigSpec.DoubleValue BELLOWS_DECAY = BUILDER
             .comment("How much of the bonus is lost per second without pumping (0.02 = 2%).")
             .defineInRange("bellowsDecayPerSecond", 0.02, 0.0, 10.0);
-    public static final ModConfigSpec.DoubleValue NO_BLOWER_LIMIT = BUILDER
-            .comment("Without a powered blower the fire only reaches this share of the fuel temperature (0.6 = 60%).")
-            .defineInRange("noBlowerLimit", 0.6, 0.0, 1.0);
-    public static final ModConfigSpec.DoubleValue BLOWER_SPEED = BUILDER
-            .comment("A powered blower multiplies the heating speed by this.")
-            .defineInRange("blowerSpeed", 3.0, 1.0, 100.0);
 
     // ---- forging (phase 9) ----
 

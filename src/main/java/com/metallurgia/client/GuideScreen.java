@@ -244,7 +244,7 @@ public class GuideScreen extends Screen {
                         RecipeDisplay display = recipes.get(recipe.id());
                         if (display != null) layout.place(recipeHeight(display) + 8, y -> new RecipeElement(display, y));
                     }
-                    case GuideBook.Diagram diagram -> layout.place(diagram.type().equals("brick_chain") ? 34 : diagram.type().equals("order") ? 44 : 136,
+                    case GuideBook.Diagram diagram -> layout.place(diagramHeight(diagram),
                             y -> new DiagramElement(diagram.type(), y));
                     case GuideBook.Image image -> {
                         int scale = Math.max(1, Math.min(3, Math.min(textW() / image.width(), (textH() - 20) / image.height())));
@@ -354,7 +354,9 @@ public class GuideScreen extends Screen {
         }
         OpenGuidePayload.Material heat = materials.get(metal.id());
         if (metal.isGem()) line(layout, "◆ ", Component.translatable("guide.metallurgia.material.cut"));
-        else if (heat != null) line(layout, "♨ ", Component.translatable("guide.metallurgia.material.melts", heat.meltingPoint(), heat.furnaceLevel()));
+        else if (heat != null) line(layout, "♨ ", Component.translatable("guide.metallurgia.material.melts", heat.meltingPoint(),
+                Component.translatable(heat.meltingPoint() > com.metallurgia.forge.Crucibles.CERAMIC_LIMIT ? "guide.metallurgia.material.crucible_refractory"
+                        : "guide.metallurgia.material.crucible_ceramic")));
         com.metallurgia.skill.Element element = com.metallurgia.skill.Element.of(metal);
         if (element != com.metallurgia.skill.Element.NONE) {
             line(layout, "✦ ", Component.translatable("guide.metallurgia.material.element",
@@ -422,7 +424,7 @@ public class GuideScreen extends Screen {
     private int blockHeight(GuideBook.Block block) {
         return switch (block) {
             case GuideBook.Recipe recipe -> recipes.containsKey(recipe.id()) ? recipeHeight(recipes.get(recipe.id())) + 8 : 0;
-            case GuideBook.Diagram diagram -> diagram.type().equals("brick_chain") ? 34 : diagram.type().equals("order") ? 44 : 136;
+            case GuideBook.Diagram diagram -> diagramHeight(diagram);
             case GuideBook.Image image -> image.height() * Math.max(1, Math.min(3, Math.min(textW() / image.width(), (textH() - 20) / image.height()))) + 8;
             case GuideBook.Animation a -> a.height() * Math.max(1, Math.min(3, Math.min(textW() / a.width(), (textH() - 50) / a.height()))) + 8 + 3 * LINE + 8;
             case GuideBook.Showcase showcase -> 76;
@@ -598,9 +600,8 @@ public class GuideScreen extends Screen {
                     drawRecipe(graphics, recipe.display(), x0 + (w - rw) / 2, y0 + recipe.y() + 4, mouseX, mouseY, context);
                 }
                 case DiagramElement diagram -> {
-                    if (diagram.type().equals("brick_chain")) drawBrickChain(graphics, x0 + (w - 114) / 2, y0 + diagram.y(), mouseX, mouseY);
-                    else if (diagram.type().equals("order")) drawOrderDiagram(graphics, x0 + (w - 110) / 2, y0 + diagram.y(), mouseX, mouseY);
-                    else drawFurnaceDiagram(graphics, x0, w, y0 + diagram.y(), mouseX, mouseY);
+                    if (diagram.type().equals("order")) drawOrderDiagram(graphics, x0 + (w - 110) / 2, y0 + diagram.y(), mouseX, mouseY);
+                    else drawHeatColors(graphics, x0, w, y0 + diagram.y());
                 }
                 case AnimationElement animation -> drawAnimation(graphics, animation, x0, y0, w);
                 case ShowcaseElement showcase -> drawShowcase(graphics, showcase, x0, y0, w, mouseX, mouseY);
@@ -918,54 +919,35 @@ public class GuideScreen extends Screen {
 
     // ---- diagrams ----
 
-    /** Clay + sand -> furnace clay -> (fired) furnace brick -> (x4) furnace bricks block, as icons with arrows. */
-    private void drawBrickChain(GuiGraphicsExtractor graphics, int x, int y, int mx, int my) {
-        icon(graphics, new ItemStack(Items.CLAY_BALL), x, y + 2, mx, my);
-        graphics.text(font, "+", x + 17, y + 6, 0xFF5A4A30, false);
-        icon(graphics, new ItemStack(Items.SAND), x + 22, y + 2, mx, my);
-        arrow(graphics, x + 36, y + 6);
-        icon(graphics, ModItems.FURNACE_CLAY.toStack(), x + 48, y + 2, mx, my);
-        arrow(graphics, x + 62, y + 6);
-        Component fire = Component.translatable("guide.metallurgia.diagram.fire");
-        graphics.text(font, fire, x + 69 - font.width(fire) / 2, y + 21, 0xFF8A3A10, false);
-        icon(graphics, ModItems.FURNACE_BRICK.toStack(), x + 74, y + 2, mx, my);
-        arrow(graphics, x + 86, y + 6);
-        graphics.text(font, "x4", x + 89, y - 6, 0xFF5A4A30, false);
-        icon(graphics, ModItems.FURNACE_BRICKS.toStack(), x + 98, y + 2, mx, my);
+    /** Height of a diagram on the page. */
+    private static int diagramHeight(GuideBook.Diagram diagram) {
+        return diagram.type().equals("order") ? 44 : com.metallurgia.forge.HeatColor.CHART_KEYS.length * 13 + 6;
+    }
+
+    /** The heat colors: a glowing swatch per step, its name and about how hot it is. */
+    private void drawHeatColors(GuiGraphicsExtractor graphics, int x, int w, int y) {
+        for (int i = 0; i < com.metallurgia.forge.HeatColor.CHART_KEYS.length; i++) {
+            int temperature = com.metallurgia.forge.HeatColor.CHART_TEMPERATURES[i];
+            int color = 0xFF000000 | com.metallurgia.forge.HeatColor.rgb(temperature);
+            int top = y + 3 + i * 13;
+            graphics.fill(x, top, x + 20, top + 11, 0xFF3A2A1A);
+            graphics.fill(x + 1, top + 1, x + 19, top + 10, color);
+            Component name = Component.translatable("guide.metallurgia.heat.color." + com.metallurgia.forge.HeatColor.CHART_KEYS[i]);
+            String degrees = "~" + String.format("%,d", temperature).replace(',', '.') + "°";
+            // Name on the left, degrees on the right; both shrink if the page is narrow.
+            float scale = Math.min(1F, (w - 26) / (float) (font.width(name) + font.width(degrees) + 6));
+            graphics.pose().pushMatrix();
+            graphics.pose().translate(x + 24, top + 2 + (1 - scale) * 4);
+            graphics.pose().scale(scale, scale);
+            graphics.text(font, name, 0, 0, INK, false);
+            graphics.text(font, degrees, Math.round((w - 24) / scale) - font.width(degrees), 0, HEADING, false);
+            graphics.pose().popMatrix();
+        }
     }
 
     private void icon(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, int mx, int my) {
         graphics.item(stack, x, y);
         if (mx >= x && mx < x + 16 && my >= y && my < y + 16) hovered = stack;
-    }
-
-    /** The two layers of the smallest furnace, drawn with the real blocks' icons. */
-    private void drawFurnaceDiagram(GuiGraphicsExtractor graphics, int x, int w, int y, int mx, int my) {
-        ItemStack brick = ModItems.FURNACE_BRICKS.toStack();
-        ItemStack[][] base = {{brick, brick, brick}, {brick, ItemStack.EMPTY, brick}, {brick, ModItems.FIREBOX.toStack(), brick}};
-        ItemStack[][] body = {{brick, brick, brick}, {brick, ItemStack.EMPTY, brick}, {brick, ModItems.FURNACE_CONTROLLER.toStack(), brick}};
-        layer(graphics, Component.translatable("guide.metallurgia.diagram.body"), body, x, w, y, mx, my);
-        layer(graphics, Component.translatable("guide.metallurgia.diagram.base"), base, x, w, y + 56, mx, my);
-        List<FormattedCharSequence> note = font.split(Component.translatable("guide.metallurgia.diagram.front"), w);
-        for (int i = 0; i < note.size() && i < 2; i++) graphics.text(font, note.get(i), x, y + 114 + i * LINE, 0xFF5A4A30, false);
-    }
-
-    /** One ring as a 3x3 grid, with its name to the right (wrapped). */
-    private void layer(GuiGraphicsExtractor graphics, Component label, ItemStack[][] cells, int x, int w, int y, int mx, int my) {
-        List<FormattedCharSequence> lines = font.split(label, Math.max(20, w - 58));
-        for (int i = 0; i < lines.size() && i < 3; i++) graphics.text(font, lines.get(i), x + 57, y + 14 + i * LINE, HEADING, false);
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                int cx = x + col * 17, cy = y + row * 17;
-                graphics.fill(cx, cy, cx + 17, cy + 17, 0xFF8B7355);
-                graphics.fill(cx + 1, cy + 1, cx + 16, cy + 16, 0xFFE6D8B4);
-                ItemStack stack = cells[row][col];
-                if (!stack.isEmpty()) {
-                    graphics.item(stack, cx, cy);
-                    if (mx >= cx && mx < cx + 16 && my >= cy && my < cy + 16) hovered = stack;
-                }
-            }
-        }
     }
 
     // ---- input ----

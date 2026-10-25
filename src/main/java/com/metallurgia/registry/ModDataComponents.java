@@ -107,5 +107,17 @@ public final class ModDataComponents {
                     .persistent(Codec.string(1, 64))
                     .networkSynchronized(ByteBufCodecs.STRING_UTF8));
 
+    /** What is inside a crucible: pieces, molten metal, temperature, cracks (see {@link com.metallurgia.forge.Crucibles}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.metallurgia.forge.CrucibleContents>> CRUCIBLE =
+            COMPONENTS.registerComponentType("crucible", builder -> builder
+                    .persistent(com.metallurgia.forge.CrucibleContents.CODEC)
+                    .networkSynchronized(com.metallurgia.forge.CrucibleContents.STREAM_CODEC));
+
+    /** The crucible a pair of tongs is holding (to pour it into molds). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.ItemStack>> HELD_CRUCIBLE =
+            COMPONENTS.registerComponentType("held_crucible", builder -> builder
+                    .persistent(net.minecraft.world.item.ItemStack.CODEC)
+                    .networkSynchronized(net.minecraft.world.item.ItemStack.STREAM_CODEC));
+
     private ModDataComponents() {}
 }

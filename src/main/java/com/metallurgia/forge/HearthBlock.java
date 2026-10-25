@@ -1,0 +1,170 @@
+package com.metallurgia.forge;
+
+import com.metallurgia.registry.ModBlockEntities;
+import com.metallurgia.registry.ModDataMaps;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Prediction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * The forge hearth: a stone bed where fuel burns (up to 8 pieces, piled up). It is the floor of every forge:
+ * - alone (1x1): a small crucible goes on the embers;
+ * - 8 around a heating slab (3x3): the slab takes crucibles of any size and pieces to reheat;
+ * - 9 under the grill (3x3): the grill hangs over them on a chain, closer = hotter.
+ * Click with fuel to add a piece (sneaking: as many as fit), with flint and steel or a fire charge
+ * to light it (the fire spreads to the hearths it touches), with a shovel to clear the ash, with water
+ * to put it out; an empty hand takes back fuel that is not burning. It glows with its heat.
+ */
+public class HearthBlock extends BaseEntityBlock {
+    public static final BooleanProperty LIT = BlockStateProperties.LIT;
+    /** 0 cold, 1 dark red, 2 red, 3 orange, 4 yellow, 5 white, 6 blue-white (see {@link HeatColor#step}). */
+    public static final IntegerProperty HEAT = IntegerProperty.create("heat", 0, 6);
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 12, 16);
+    private static final int[] LIGHT = {0, 6, 8, 10, 12, 14, 15};
+
+    public HearthBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(HEAT, 0));
+    }
+
+    public static int light(BlockState state) {
+        int light = LIGHT[state.getValue(HEAT)];
+        return state.getValue(LIT) ? Math.max(4, light) : light;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(LIT, HEAT);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new HearthBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide() ? null : createTickerHelper(type, ModBlockEntities.FORGE_HEARTH.get(), HearthBlockEntity::serverTick);
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof HearthBlockEntity hearth)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (ModDataMaps.fuel(stack) != null) {
+            if (!level.isClientSide()) {
+                int added = 0;
+                do {
+                    if (!hearth.addFuel(stack.copyWithCount(1))) break;
+                    if (!player.isCreative()) stack.shrink(1);
+                    added++;
+                } while (player.isSecondaryUseActive() && !stack.isEmpty());
+                if (added > 0) level.playSound(null, pos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
+                else ForgeInteractions.tell(player, "metallurgia.hearth.full");
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (stack.is(Items.FLINT_AND_STEEL) || stack.is(Items.FIRE_CHARGE)) {
+            if (level instanceof ServerLevel server) {
+                if (hearth.light(server)) {
+                    if (stack.is(Items.FLINT_AND_STEEL)) stack.hurtAndBreak(1, player, hand);
+                    else if (!player.isCreative()) stack.shrink(1);
+                    level.playSound(null, pos, stack.is(Items.FIRE_CHARGE) ? SoundEvents.FIRECHARGE_USE : SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                } else {
+                    ForgeInteractions.tell(player, "metallurgia.hearth.no_fuel");
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (stack.is(ItemTags.SHOVELS) && hearth.ash() > 0) {
+            if (!level.isClientSide()) {
+                hearth.clearAsh();
+                level.playSound(null, pos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.8F, 1.2F);
+                ((ServerLevel) level).sendParticles(ParticleTypes.ASH, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 12, 0.3, 0.1, 0.3, 0.02);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        InteractionResult crucible = ForgeInteractions.useItem(hearth, stack, level, pos, player, hand);
+        if (crucible != null) return crucible;
+        if (ForgeInteractions.isWater(stack) && hearth.isLit()) {
+            if (level instanceof ServerLevel server) {
+                hearth.extinguish(server);
+                ItemStack empty = new ItemStack(stack.is(Items.WATER_BUCKET) ? Items.BUCKET : Items.GLASS_BOTTLE);
+                player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(stack, player, empty));
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof HearthBlockEntity hearth)) return InteractionResult.PASS;
+        InteractionResult crucible = ForgeInteractions.useEmpty(hearth, level, pos, player);
+        if (crucible != null) return crucible;
+        if (!level.isClientSide()) {
+            ItemStack fuel = hearth.takeFuel();
+            if (!fuel.isEmpty()) player.getInventory().placeItemBackInInventory(fuel, Prediction.SERVER_ONLY);
+            else if (hearth.isLit()) ForgeInteractions.tell(player, "metallurgia.hearth.burning");
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Walking on burning embers hurts, like magma (sneaking does not). */
+    @Override
+    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+        if (level instanceof ServerLevel server && state.getValue(HEAT) >= 1 && entity instanceof LivingEntity living
+                && !entity.isSteppingCarefully() && !entity.fireImmune()) {
+            living.hurtServer(server, level.damageSources().hotFloor(), 1.0F);
+        }
+        super.stepOn(level, pos, state, entity);
+    }
+
+    /** Sparks, small flames and smoke while it burns; more and brighter the hotter it is. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        int heat = state.getValue(HEAT);
+        if (!state.getValue(LIT) && heat == 0) return;
+        double x = pos.getX() + 0.2 + random.nextDouble() * 0.6, y = pos.getY() + 0.85, z = pos.getZ() + 0.2 + random.nextDouble() * 0.6;
+        if (state.getValue(LIT) && random.nextInt(3) == 0) level.addParticle(ParticleTypes.SMOKE, x, y + 0.1, z, 0, 0.03, 0);
+        if (heat >= 1 && random.nextInt(5 - Math.min(4, heat / 2)) == 0) level.addParticle(ParticleTypes.SMALL_FLAME, x, y, z, 0, 0.01, 0);
+        if (heat >= 3 && random.nextInt(4) == 0) level.addParticle(ParticleTypes.LAVA, x, y, z, 0, 0, 0);
+        if (heat >= 6 && random.nextInt(3) == 0) level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y + 0.1, z, 0, 0.05, 0);
+        if (state.getValue(LIT) && random.nextInt(24) == 0) {
+            level.playLocalSound(pos, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.6F + random.nextFloat(), 0.8F + random.nextFloat() * 0.4F, false);
+        }
+    }
+}

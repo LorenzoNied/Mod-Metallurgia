@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 10,
-  "ingredient": "metallurgia:nickel_nugget",
-  "metal": "metallurgia:nickel"
-}

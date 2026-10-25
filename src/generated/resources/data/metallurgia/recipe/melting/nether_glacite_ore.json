@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:nether_glacite_ore",
-  "metal": "metallurgia:glacite"
-}

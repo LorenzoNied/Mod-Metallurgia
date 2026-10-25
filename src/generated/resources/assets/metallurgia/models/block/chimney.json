@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "metallurgia:block/chimney_top",
-    "side": "metallurgia:block/furnace_bricks"
-  }
-}

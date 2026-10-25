@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 810,
-  "ingredient": "metallurgia:ignite_block",
-  "metal": "metallurgia:ignite"
-}

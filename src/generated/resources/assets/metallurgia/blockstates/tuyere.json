@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/tuyere",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/tuyere"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/tuyere",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/tuyere",
+      "y": 270
+    }
+  }
+}

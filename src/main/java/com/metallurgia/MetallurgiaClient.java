@@ -1,14 +1,11 @@
 package com.metallurgia;
 
 import com.metallurgia.casting.Heat;
-import com.metallurgia.client.BlowerRenderer;
 import com.metallurgia.client.CastingMoldRenderer;
-import com.metallurgia.client.FurnaceMetalRenderer;
 import com.metallurgia.client.MetalworkingScreen;
 import com.metallurgia.client.HeatingSlabRenderer;
 import com.metallurgia.client.ForgingAnvilRenderer;
 import com.metallurgia.client.ForgingScreen;
-import com.metallurgia.client.FurnaceScreen;
 import com.metallurgia.client.GuideScreen;
 import com.metallurgia.client.ShapingTableScreen;
 import com.metallurgia.client.SmithingBenchScreen;
@@ -60,7 +57,7 @@ public class MetallurgiaClient implements ClientModInitializer {
         // When the server says "open the manual", open the book screen.
         ClientPlayNetworking.registerGlobalReceiver(OpenGuidePayload.TYPE,
                 (payload, context) -> context.client().execute(() -> Minecraft.getInstance().gui.setScreen(new GuideScreen(payload))));
-        // The fuel table, so the furnace screen knows which items are fuel.
+        // The forge fuel table (temperature and burn time of each fuel).
         ClientPlayNetworking.registerGlobalReceiver(ModDataMaps.FuelSync.TYPE,
                 (payload, context) -> context.client().execute(() -> ModDataMaps.receiveFuels(payload.fuels())));
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> addHeatTooltip(stack, lines));
@@ -70,8 +67,6 @@ public class MetallurgiaClient implements ClientModInitializer {
         BlockEntityRendererRegistry.register(ModBlockEntities.CASTING_MOLD.get(), context -> new CastingMoldRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.FORGING_ANVIL.get(), ForgingAnvilRenderer::new);
         BlockEntityRendererRegistry.register(ModBlockEntities.HEATING_SLAB.get(), HeatingSlabRenderer::new);
-        BlockEntityRendererRegistry.register(ModBlockEntities.BLOWER.get(), context -> new BlowerRenderer());
-        BlockEntityRendererRegistry.register(ModBlockEntities.FURNACE_CONTROLLER.get(), context -> new FurnaceMetalRenderer());
         EntityRendererRegistry.register(ModEntities.THROWING_KNIFE.get(), ThrownItemRenderer::new);
     }
 
@@ -123,7 +118,6 @@ public class MetallurgiaClient implements ClientModInitializer {
     /** Links each menu type to the screen class that draws it. */
     private static void registerScreens() {
         MenuScreens.register(ModMenus.SHAPING_TABLE.get(), ShapingTableScreen::new);
-        MenuScreens.register(ModMenus.FURNACE.get(), FurnaceScreen::new);
         MenuScreens.register(ModMenus.FORGING.get(), ForgingScreen::new);
         MenuScreens.register(ModMenus.SMITHING_BENCH.get(), SmithingBenchScreen::new);
         MenuScreens.register(ModMenus.METALWORKING.get(), MetalworkingScreen::new);

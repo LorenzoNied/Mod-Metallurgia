@@ -4,9 +4,12 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import com.metallurgia.client.GuideScreen;
-import com.metallurgia.furnace.FireboxBlock;
-import com.metallurgia.furnace.FurnaceControllerBlock;
-import com.metallurgia.furnace.FurnaceStructure;
+import com.metallurgia.forge.CrucibleContents;
+import com.metallurgia.forge.CrucibleSize;
+import com.metallurgia.forge.HearthBlockEntity;
+import com.metallurgia.metal.Metal;
+import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModItems;
 import com.metallurgia.guide.GuideBookItem;
 import com.metallurgia.guide.OpenGuidePayload;
 import com.metallurgia.registry.ModBlocks;
@@ -21,14 +24,45 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Client tests (./gradlew runClientGametest): the real game opens, makes a world, builds the furnace
- * exactly like the manual shows and takes pictures of it and of the manual's pages
+ * Client tests (./gradlew runClientGametest): the real game opens, makes a world, builds the three
+ * forges of the manual (lit, with crucibles) and takes pictures of them and of the manual's pages
  * (build/clientgametest/screenshots). Used to check the book's pictures by eye.
  */
 public class ModClientGameTests implements FabricClientGameTest {
-    private static final List<String> CHAPTERS = List.of("display");
+    private static final List<String> CHAPTERS = List.of("forge", "heat", "crucible", "forges");
 
     public ModClientGameTests() {}
+
+    /** Puts the player (the camera) at origin + (x, y, z), looking that way, flying so it stays there. */
+    private static void look(TestSingleplayerContext world, BlockPos origin, double x, double y, double z, float yaw, float pitch) {
+        world.getServer().runOnServer(server -> {
+            var player = server.getPlayerList().getPlayers().getFirst();
+            player.getAbilities().mayfly = true;
+            player.getAbilities().flying = y > 0;
+            player.onUpdateAbilities();
+            player.teleportTo(server.overworld(), origin.getX() + x, origin.getY() + y, origin.getZ() + z, java.util.Set.of(), yaw, pitch, false);
+        });
+    }
+
+    /** A lit hearth with some fuel, already at a given temperature. */
+    private static void hearth(ServerLevel level, BlockPos pos, net.minecraft.world.item.Item fuel, int count, int temperature) {
+        level.setBlockAndUpdate(pos, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        var hearth = (HearthBlockEntity) level.getBlockEntity(pos);
+        for (int i = 0; i < count; i++) hearth.addFuel(new net.minecraft.world.item.ItemStack(fuel));
+        hearth.light(level);
+        hearth.setTemperature(temperature);
+    }
+
+    /** A crucible item with these pieces, this much molten metal, at this temperature, with these cracks. */
+    private static net.minecraft.world.item.ItemStack crucible(ServerLevel level, CrucibleSize size, boolean refractory, List<net.minecraft.world.item.ItemStack> pieces,
+                                                               Metal metal, int amount, int temperature, int cracks) {
+        var stack = (refractory ? ModItems.REFRACTORY_CRUCIBLES : ModItems.CERAMIC_CRUCIBLES).get(size).toStack();
+        for (var piece : pieces) com.metallurgia.forge.Crucibles.insert(level, stack, piece.copy());
+        var c = com.metallurgia.forge.Crucibles.contents(stack);
+        var liquid = metal == null ? List.<CrucibleContents.Liquid>of() : List.of(new CrucibleContents.Liquid(metal, amount));
+        stack.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(c.solids(), liquid, temperature, level.getGameTime(), cracks, 0, 0, 0));
+        return stack;
+    }
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -43,27 +77,55 @@ public class ModClientGameTests implements FabricClientGameTest {
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             world.getServer().runCommand("time set day");
             world.getServer().runCommand("weather clear");
-            // The 3x3 furnace of the manual, 4 blocks in front (north) of the player.
-            String result = world.getServer().computeOnServer(server -> {
+            // The three forges of the manual in front (north) of the player, lit: 1x1 with a small crucible,
+            // 3x3 with the slab and a medium crucible, 3x3 with the grill on its chain, tuyere and bellows.
+            BlockPos forge = world.getServer().computeOnServer(server -> {
                 ServerLevel level = server.overworld();
                 var player = server.getPlayerList().getPlayers().getFirst();
-                BlockPos origin = player.blockPosition().north(6).west(1);
-                BlockState bricks = ModBlocks.FURNACE_BRICKS.get().defaultBlockState();
-                for (int x = 0; x < 3; x++) for (int z = 0; z < 3; z++) for (int y = 0; y < 3; y++) {
-                    boolean wall = x != 1 || z != 1;
-                    level.setBlockAndUpdate(origin.offset(x, y, z), y < 2 && wall ? bricks : Blocks.AIR.defaultBlockState());
+                BlockPos origin = player.blockPosition().north(8);
+                for (BlockPos p : BlockPos.betweenClosed(origin.offset(-8, 0, -3), origin.offset(8, 6, 4))) level.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
+                // 1x1: coal, dark red, a small crucible of molten copper on the embers.
+                hearth(level, origin.offset(-6, 0, 0), net.minecraft.world.item.Items.COAL, 6, 800);
+                ((HearthBlockEntity) level.getBlockEntity(origin.offset(-6, 0, 0))).setCrucible(crucible(level, CrucibleSize.SMALL, false, List.of(), Metal.COPPER, 270, 1150, 0));
+                // 3x3 with the slab: blaze rods, yellow-white; a medium refractory crucible with iron still melting.
+                BlockPos slab = origin.offset(-2, 0, 0);
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+                    if (dx != 0 || dz != 0) hearth(level, slab.offset(dx, 0, dz), net.minecraft.world.item.Items.BLAZE_ROD, 5, 1700);
                 }
-                // Front = south side (towards the player): firebox below, controller above, both facing south.
-                level.setBlockAndUpdate(origin.offset(1, 0, 2), ModBlocks.FIREBOX.get().defaultBlockState().setValue(FireboxBlock.FACING, Direction.SOUTH));
-                BlockPos controller = origin.offset(1, 1, 2);
-                level.setBlockAndUpdate(controller, ModBlocks.FURNACE_CONTROLLER.get().defaultBlockState().setValue(FurnaceControllerBlock.FACING, Direction.SOUTH));
-                var check = FurnaceStructure.check(level, controller, Direction.SOUTH);
-                return check.valid() ? "valid, capacity " + check.capacity() : "INVALID: " + check.error().getString();
+                level.setBlockAndUpdate(slab, ModBlocks.HEATING_SLAB.get().defaultBlockState());
+                ((com.metallurgia.furnace.HeatingSlabBlockEntity) level.getBlockEntity(slab)).setCrucible(crucible(level, CrucibleSize.MEDIUM, true,
+                        List.of(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON)),
+                        Metal.IRON, 270, 1600, 0));
+                // 3x3 with the grill: brasanium dust, blue-white; the grill 2 blocks up on its chain, a large crucible of molten gold.
+                BlockPos bed = origin.offset(4, 0, 0);
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) hearth(level, bed.offset(dx, 0, dz), ModItems.BRASANIUM_DUST.get(), 8, 3300);
+                level.setBlockAndUpdate(bed.above(5), ModBlocks.FORGE_PULLEY.get().defaultBlockState());
+                level.setBlockAndUpdate(bed.above(5).east(), ModBlocks.FORGE_CRANK.get().defaultBlockState().setValue(com.metallurgia.forge.CrankBlock.FACING, Direction.EAST));
+                level.setBlockAndUpdate(bed.above(2), ModBlocks.FORGE_GRILL.get().defaultBlockState());
+                com.metallurgia.forge.Grills.hang(level, bed.above(2));
+                ((com.metallurgia.forge.GrillBlockEntity) level.getBlockEntity(bed.above(2))).setCrucible(crucible(level, CrucibleSize.LARGE, true, List.of(), Metal.GOLD, 810, 1300, 0));
+                level.setBlockAndUpdate(bed.east(2), ModBlocks.TUYERE.get().defaultBlockState().setValue(com.metallurgia.forge.TuyereBlock.FACING, Direction.WEST));
+                level.setBlockAndUpdate(bed.east(3), ModBlocks.BELLOWS.get().defaultBlockState().setValue(com.metallurgia.furnace.BellowsBlock.FACING, Direction.EAST));
+                // On the ground in front: a cold crucible with ore inside, and a cracked one.
+                BlockPos ground = origin.offset(-6, 0, 3);
+                level.setBlockAndUpdate(ground.below(), Blocks.STONE.defaultBlockState());
+                com.metallurgia.forge.CrucibleItem.place(level, ground, crucible(level, CrucibleSize.MEDIUM, false,
+                        List.of(new net.minecraft.world.item.ItemStack(ModItems.RAW.get(Metal.TIN).get()), new net.minecraft.world.item.ItemStack(ModItems.CRUSHED.get(Metal.TIN).get()),
+                                new net.minecraft.world.item.ItemStack(ModItems.INGOTS.get(Metal.COBALT).get())), null, 0, 20, 0));
+                level.setBlockAndUpdate(ground.east(2).below(), Blocks.STONE.defaultBlockState());
+                com.metallurgia.forge.CrucibleItem.place(level, ground.east(2), crucible(level, CrucibleSize.SMALL, false, List.of(), Metal.TIN, 180, 20, 2));
+                return origin;
             });
-            System.out.println("[metallurgia-client-test] furnace like the manual: " + result);
-            world.getServer().runCommand("tp @a ~ ~ ~ 180 20");
+            look(world, forge, 0.5, 4.5, 9.5, 180, 30);
             context.waitTicks(40);
-            context.takeScreenshot("metallurgia_furnace_world");
+            context.takeScreenshot("metallurgia_forge_world");
+            look(world, forge, -4.5, 2.6, 4.2, 160, 42);
+            context.waitTicks(20);
+            context.takeScreenshot("metallurgia_forge_close");
+            look(world, forge, 4.5, 4.0, 5.5, 180, 32);
+            context.waitTicks(20);
+            context.takeScreenshot("metallurgia_forge_grill");
+            look(world, forge, 0.5, 0, 8.5, 180, 0);
 
             // The display blocks in a row, each with an iron sword (to check the items sit right).
             world.getServer().runOnServer(server -> {
@@ -93,20 +155,6 @@ public class ModClientGameTests implements FabricClientGameTest {
                     bench.addPart(com.metallurgia.casting.CastPieces.cold(com.metallurgia.metal.Metal.COPPER, com.metallurgia.registry.ModRegistries.shapeKey("guard")));
                     bench.addPart(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER));
                 }
-                // Mechanism: a water wheel in water turning a shaft, two meshing cogwheels and a blower.
-                BlockPos wheelPos = shieldPos.east(8).above();
-                var kinds = com.metallurgia.registry.ModBlocks.KINETIC;
-                var axisZ = net.minecraft.core.Direction.Axis.Z;
-                level.setBlockAndUpdate(wheelPos.below(), Blocks.WATER.defaultBlockState());
-                level.setBlockAndUpdate(wheelPos, kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
-                level.setBlockAndUpdate(wheelPos.north(), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
-                level.setBlockAndUpdate(wheelPos.north(2), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
-                level.setBlockAndUpdate(wheelPos.north(2).above(), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
-                level.setBlockAndUpdate(wheelPos.north(3), ModBlocks.BLOWER.get().defaultBlockState());
-                level.setBlockAndUpdate(wheelPos.east(3), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.LARGE_COGWHEEL).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
-                level.setBlockAndUpdate(wheelPos.east(5), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.WINDMILL).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
-                level.setBlockAndUpdate(wheelPos.east(3).south(), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.GEARBOX).get().defaultBlockState());
-                level.setBlockAndUpdate(wheelPos.east(4).south(), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.CLUTCH).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, net.minecraft.core.Direction.Axis.X));
                 // An ingot shelf with 13 mixed ingots (the top board half full), past the bench.
                 BlockPos shelfPos = shieldPos.east(4);
                 level.setBlockAndUpdate(shelfPos, com.metallurgia.registry.ModDisplay.BLOCKS.get("oak_ingot_shelf").get().defaultBlockState()
@@ -139,34 +187,6 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.waitTicks(40);
             context.takeScreenshot("metallurgia_display_blocks");
             // Close-ups: the dressed mannequin, then the shield mount.
-            world.getServer().runOnServer(server -> {
-                var player = server.getPlayerList().getPlayers().getFirst();
-                var stand = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, player.getBoundingBox().inflate(20)).getFirst();
-                player.teleportTo(server.overworld(), stand.getX(), stand.getY() + 0.2, stand.getZ() + 2.3, java.util.Set.of(), 180, 10, false);
-            });
-            context.waitTicks(30);
-            context.takeScreenshot("metallurgia_mannequin");
-            world.getServer().runOnServer(server -> {
-                var player = server.getPlayerList().getPlayers().getFirst();
-                var stand = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, player.getBoundingBox().inflate(20)).getFirst();
-                player.teleportTo(server.overworld(), stand.getX() + 10.5, stand.getY(), stand.getZ() + 3.0, java.util.Set.of(), 180, 15, false);
-            });
-            context.waitTicks(30);
-            context.takeScreenshot("metallurgia_shield_mount");
-            world.getServer().runOnServer(server -> {
-                var player = server.getPlayerList().getPlayers().getFirst();
-                var stand = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, player.getBoundingBox().inflate(30)).getFirst();
-                player.teleportTo(server.overworld(), stand.getX() + 16.0, stand.getY() - 0.2, stand.getZ() + 1.6, java.util.Set.of(), 180, 25, false);
-            });
-            context.waitTicks(30);
-            context.takeScreenshot("metallurgia_ingot_shelf");
-            world.getServer().runOnServer(server -> {
-                var player = server.getPlayerList().getPlayers().getFirst();
-                var stand = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, player.getBoundingBox().inflate(30)).getFirst();
-                player.teleportTo(server.overworld(), stand.getX() + 22.0, stand.getY() + 1.5, stand.getZ() + 6.5, java.util.Set.of(), 180, 15, false);
-            });
-            context.waitTicks(40);
-            context.takeScreenshot("metallurgia_mechanism");
             // Skill effects in front of the camera: a fire magic circle, an earth shockwave ring, a light beam and a shadow orb.
             world.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();

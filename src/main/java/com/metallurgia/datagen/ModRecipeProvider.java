@@ -119,12 +119,7 @@ public class ModRecipeProvider extends RecipeProvider {
         metalworking(ModItems.REFRACTORY_CLAY_BALL.get(), 4)
                 .add(Items.CLAY_BALL, 4).add(Items.SAND, 4).add(Items.QUARTZ, 1).save("refractory_clay_ball");
 
-        // Furnace: clay + sand -> furnace clay (fired in a vanilla furnace into bricks), 4 bricks = 1 block.
-        metalworking(ModItems.FURNACE_CLAY.get(), 2).add(Items.CLAY_BALL, 1).add(Items.SAND, 1).save("furnace_clay");
-        metalworking(ModItems.FURNACE_BRICKS.get(), 1).row("BB").row("BB").key('B', ModItems.FURNACE_BRICK.get()).save("furnace_bricks");
-        metalworking(ModItems.CHIMNEY.get(), 2).row("B B").row("B B").row("B B").key('B', ModItems.FURNACE_BRICK.get()).save("chimney");
-        metalworking(ModItems.SKIMMER.get(), 1).row("II  ").row("II  ").row("  S ").row("   S")
-                .key('I', Items.IRON_INGOT).key('S', Items.STICK).save("skimmer");
+        forgeRecipes();
         metalworking(ModItems.SLAG_BRICKS.get(), 1).row("SS").row("SS").key('S', ModItems.SLAG.get()).save("slag_bricks");
         metalworking(ModItems.DRAWPLATE.get(), 1).row("IIII").row("I  I").row("IIII").key('I', Items.IRON_INGOT).save("drawplate");
                 displayRecipes();
@@ -136,42 +131,21 @@ public class ModRecipeProvider extends RecipeProvider {
                 .key('P', tag(ItemTags.PLANKS)).save("archery_bench");
         metalworking(ModItems.CRUSHER.get(), 1).row("SFFS").row("SIIS").row("SSSS")
                 .key('S', Items.COBBLESTONE).key('F', Items.FLINT).key('I', Items.IRON_INGOT).save("crusher");
-        metalworking(ModItems.FURNACE_CONTROLLER.get(), 1).row("BBBB").row("BGGB").row("BBBB")
-                .key('B', ModItems.FURNACE_BRICK.get()).key('G', Items.GLASS).save("furnace_controller");
-        metalworking(ModItems.FIREBOX.get(), 1).row("BBBB").row("BIIB").row("BBBB")
-                .key('B', ModItems.FURNACE_BRICK.get()).key('I', Items.IRON_BARS).save("firebox");
         metalworking(ModItems.BRASANIUM_DUST.get(), 2).add(ModItems.RAW.get(Metal.BRASANIUM).get(), 1).save("brasanium_dust");
         metalworking(ModItems.COAL_DUST.get(), 2).add(Items.COAL, 1).save("coal_dust_from_coal");
         metalworking(ModItems.COAL_DUST.get(), 2).add(Items.CHARCOAL, 1).save("coal_dust_from_charcoal");
 
-        // Walls of levels 3 to 5.
-        metalworking(ModItems.REFRACTORY_BRICKS.get(), 1).row("RR").row("RR").key('R', ModItems.REFRACTORY_BRICK.get()).save("refractory_bricks");
-        metalworking(ModItems.NETHER_BASALT_BRICKS.get(), 8).row("BBBB").row("BPPB").row("BBBB")
-                .key('B', Items.POLISHED_BASALT).key('P', Items.BLAZE_POWDER).save("nether_basalt_bricks");
-        metalworking(ModItems.ASTRAL_BRICK.get(), 1).add(ModItems.REFRACTORY_BRICK.get(), 1)
-                .add(ModItems.NUGGETS.get(Metal.ASTRALIUM).get(), 1).save("astral_brick");
-        metalworking(ModItems.ASTRAL_BRICKS.get(), 1).row("AA").row("AA").key('A', ModItems.ASTRAL_BRICK.get()).save("astral_bricks");
-
         // Air for the fire.
         metalworking(ModItems.BELLOWS.get(), 1).row("PPPP").row("LLLL").row("PPPP")
                 .key('P', tag(ItemTags.PLANKS)).key('L', Items.LEATHER).save("bellows");
-        metalworking(ModItems.MECHANICAL_BELLOWS.get(), 1).add(ModItems.BELLOWS.get(), 1).add(ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get(), 1)
-                .add(Items.IRON_INGOT, 2).save("mechanical_bellows");
-        metalworking(ModItems.BLOWER.get(), 1).row("IIII").row("RBPR").row("IIII")
-                .key('I', Items.IRON_INGOT).key('R', ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT).get()).key('B', ModItems.BELLOWS.get())
-                .key('P', ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get()).save("blower");
-        kineticRecipes();
         metalworking(ModItems.LAPIDARY_TABLE.get(), 1).row("ICCI").row("SSSS").row("P  P")
-                .key('I', Items.IRON_INGOT).key('C', ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get())
+                .key('I', Items.IRON_INGOT).key('C', Items.GRINDSTONE)
                 .key('S', Items.SMOOTH_STONE).key('P', tag(ItemTags.PLANKS)).save("lapidary_table");
-        metalworking(ModItems.MECHANICAL_HAMMER.get(), 1).row("LSSL").row("L  L").row(" B  ")
-                .key('L', Items.STRIPPED_SPRUCE_LOG).key('S', ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT).get()).key('B', Items.IRON_BLOCK).save("mechanical_hammer");
         metalworking(ModItems.CHISEL.get(), 1).row("I").row("S").key('I', Items.IRON_INGOT).key('S', Items.STICK).save("chisel");
         metalworking(ModItems.HEATING_SLAB.get(), 2).row("GGGG").row("RRRR")
                 .key('G', Items.IRON_BARS).key('R', ModItems.REFRACTORY_BRICK.get()).save("heating_slab");
 
         // Casting.
-        metalworking(ModItems.FAUCET.get(), 1).row("CCCC").row("   C").key('C', Items.COPPER_INGOT).save("faucet");
         metalworking(ModItems.TONGS.get(), 1).row("C  C").row(" CC ").row(" SS ")
                 .key('C', Items.COPPER_INGOT).key('S', Items.STICK).save("tongs");
 
@@ -224,42 +198,50 @@ public class ModRecipeProvider extends RecipeProvider {
         }
     }
 
-    // ---- furnace levels 2 to 5 (phase 8) ----
+    // ---- refractory bricks (refractory crucibles) ----
 
     private void wallRecipes() {
-        // Refractory clay fired into refractory bricks (blocks are made in the Metalworking Table).
+        // Refractory clay fired into refractory bricks.
         cook(SmeltingRecipe::new, ModItems.REFRACTORY_CLAY_BALL.get(), ModItems.REFRACTORY_BRICK.get(), 200, "_from_smelting_");
     }
 
-    // ---- furnace (phase 4) ----
+    // ---- forge fuel ----
 
     private void furnaceRecipes() {
-        // Furnace clay fired in a vanilla furnace becomes a furnace brick; coke = coal baked in a furnace.
-        cook(SmeltingRecipe::new, ModItems.FURNACE_CLAY.get(), ModItems.FURNACE_BRICK.get(), 200, "_from_smelting_");
+        // Coke = coal baked in a furnace (a hotter forge fuel).
         cook(SmeltingRecipe::new, Items.COAL, ModItems.COKE.get(), 200, "_from_smelting_");
+    }
+
+    /**
+     * The forge (Metalworking Table): the hearth of stone bricks and iron bars, crucibles of fired bricks
+     * (vanilla bricks = ceramic, refractory bricks = refractory), the grill, its pulley and crank, the tuyere.
+     */
+    private void forgeRecipes() {
+        metalworking(ModItems.FORGE_HEARTH.get(), 2).row("SSSS").row("SBBS").row("SSSS")
+                .key('S', Items.STONE_BRICKS).key('B', Items.IRON_BARS).save("forge_hearth");
+        for (boolean refractory : new boolean[]{false, true}) {
+            var bricks = refractory ? ModItems.REFRACTORY_BRICK.get() : Items.BRICK;
+            var crucibles = refractory ? ModItems.REFRACTORY_CRUCIBLES : ModItems.CERAMIC_CRUCIBLES;
+            String kind = refractory ? "_refractory_crucible" : "_ceramic_crucible";
+            metalworking(crucibles.get(com.metallurgia.forge.CrucibleSize.SMALL).get(), 1).row("B B").row("BBB")
+                    .key('B', bricks).save("small" + kind);
+            metalworking(crucibles.get(com.metallurgia.forge.CrucibleSize.MEDIUM).get(), 1).row("B  B").row("B  B").row("BBBB")
+                    .key('B', bricks).save("medium" + kind);
+            metalworking(crucibles.get(com.metallurgia.forge.CrucibleSize.LARGE).get(), 1).row("B  B").row("B  B").row("B  B").row("BBBB")
+                    .key('B', bricks).save("large" + kind);
+        }
+        metalworking(ModItems.FORGE_GRILL.get(), 1).row("IBBI").row("BBBB").row("IBBI")
+                .key('I', Items.IRON_INGOT).key('B', Items.IRON_BARS).save("forge_grill");
+        metalworking(ModItems.FORGE_PULLEY.get(), 1).row(" I ").row("IPI").row(" C ")
+                .key('I', Items.IRON_INGOT).key('P', tag(ItemTags.PLANKS)).key('C', Items.IRON_CHAIN).save("forge_pulley");
+        metalworking(ModItems.FORGE_CRANK.get(), 1).row("SS ").row(" S ").row(" PP")
+                .key('S', Items.STICK).key('P', tag(ItemTags.PLANKS)).save("forge_crank");
+        metalworking(ModItems.TUYERE.get(), 1).row("SSS").row("CCC").row("SSS")
+                .key('S', Items.SMOOTH_STONE).key('C', Items.COPPER_INGOT).save("tuyere");
     }
 
     private void mannequinRecipe() {
         metalworking(ModItems.MANNEQUIN.get(), 1).add(Items.ARMOR_STAND, 1).add(Items.IRON_INGOT, 2).add(Items.STICK, 2).save("mannequin");
-    }
-
-    /** Mechanism (Metalworking Table): shafts from stripped logs, cogwheels from planks around a shaft, the rest from those. */
-    private void kineticRecipes() {
-        var parts = ModItems.KINETIC;
-        java.util.function.Function<com.metallurgia.kinetic.KineticBlock.Kind, net.minecraft.world.item.Item> k = kind -> parts.get(kind).get();
-        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT), 8).row("S").row("S").row("S").key('S', Items.STRIPPED_OAK_LOG).save("shaft");
-        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL), 1).row(" P ").row("PSP").row(" P ")
-                .key('P', tag(ItemTags.PLANKS)).key('S', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT)).save("cogwheel");
-        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.LARGE_COGWHEEL), 1).row("PPP").row("PCP").row("PPP")
-                .key('P', tag(ItemTags.PLANKS)).key('C', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL)).save("large_cogwheel");
-        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.GEARBOX), 1).row(" C ").row("CLC").row(" C ")
-                .key('C', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL)).key('L', Items.STRIPPED_SPRUCE_LOG).save("gearbox");
-        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.CLUTCH), 1).row("ISI").row(" V ")
-                .key('I', Items.IRON_INGOT).key('S', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT)).key('V', Items.LEVER).save("clutch");
-        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL), 1).row("PPP").row("PSP").row("PPP")
-                .key('P', tag(ItemTags.PLANKS)).key('S', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT)).save("water_wheel");
-        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.WINDMILL), 1).row("WWW").row("WSW").row("WWW")
-                .key('W', tag(ItemTags.WOOL)).key('S', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT)).save("windmill");
     }
 
     /** Display blocks (Metalworking Table): wooden ones from planks, sticks and logs; the case from glass; the pedestal from stone bricks. */
@@ -280,41 +262,27 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     /**
-     * What melts into how many mB: ingot 90, nugget 10, block 810,
-     * raw ore and ore blocks 120 (bonus for using the furnace), raw ore block 1080 (9 x 120).
+     * What melts in a crucible, in mB: ingot 90, raw ore 90 (bismuth 110: rich ore), crushed ore 60
+     * (2 per raw ore = 120, the reward for crushing), coal dust 10 of carbon, vanilla tools and armor
+     * half of their ingots. Blocks and nuggets do not go into a crucible.
      */
     private void meltingRecipes() {
         for (Metal metal : Metal.oreMetals()) {
             String m = metal.id();
             melting(m + "_ingot", ModItems.INGOTS.get(metal).get(), metal, 90);
-            melting(m + "_nugget", ModItems.NUGGETS.get(metal).get(), metal, 10);
-            melting(m + "_block", ModBlocks.STORAGE_BLOCKS.get(metal).get(), metal, 810);
-            int raw = metal == Metal.BISMUTH ? 150 : 120; // bismuth ore is rich: more metal per raw ore
+            int raw = metal == Metal.BISMUTH ? 110 : 90; // bismuth ore is rich: more metal per raw ore
             melting("raw_" + m, ModItems.RAW.get(metal).get(), metal, raw);
-            melting("raw_" + m + "_block", ModBlocks.RAW_BLOCKS.get(metal).get(), metal, raw * 9);
-            ModBlocks.ORES.get(metal).values().forEach(ore -> melting(getItemName(ore.get()), ore.get(), metal, raw));
         }
         for (Metal metal : Metal.alloys()) {
             melting(metal.id() + "_ingot", ModItems.INGOTS.get(metal).get(), metal, 90);
-            melting(metal.id() + "_nugget", ModItems.NUGGETS.get(metal).get(), metal, 10);
-            melting(metal.id() + "_block", ModBlocks.STORAGE_BLOCKS.get(metal).get(), metal, 810);
         }
-        // Crushed ore: half of a raw ore each (washing it instead gives more metal).
+        // Crushed ore: 2 per raw ore, 60 each (washing it instead gives more metal).
         ModItems.CRUSHED.forEach((metal, item) -> melting(getItemName(item.get()), item.get(), metal, metal == Metal.BISMUTH ? 75 : 60));
         // Carbon for steel and tungsten carbide: 1 coal dust = 10 mB.
         melting("coal_dust", ModItems.COAL_DUST.get(), Metal.CARBON, 10);
-        vanillaMelting(Metal.IRON, Items.IRON_INGOT, Items.IRON_NUGGET, Items.IRON_BLOCK, Items.RAW_IRON, Items.RAW_IRON_BLOCK,
-                Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE);
-        vanillaMelting(Metal.GOLD, Items.GOLD_INGOT, Items.GOLD_NUGGET, Items.GOLD_BLOCK, Items.RAW_GOLD, Items.RAW_GOLD_BLOCK,
-                Items.GOLD_ORE, Items.DEEPSLATE_GOLD_ORE);
-        vanillaMelting(Metal.COPPER, Items.COPPER_INGOT, Items.COPPER_NUGGET, Items.COPPER_BLOCK.weathering().unaffected(),
-                Items.RAW_COPPER, Items.RAW_COPPER_BLOCK, Items.COPPER_ORE, Items.DEEPSLATE_COPPER_ORE);
-        // Oxidized and waxed copper blocks melt too.
-        for (Item block : Items.COPPER_BLOCK.asList()) {
-            if (block != Items.COPPER_BLOCK.weathering().unaffected()) {
-                melting(getItemName(block), block, Metal.COPPER, 810);
-            }
-        }
+        vanillaMelting(Metal.IRON, Items.IRON_INGOT, Items.RAW_IRON);
+        vanillaMelting(Metal.GOLD, Items.GOLD_INGOT, Items.RAW_GOLD);
+        vanillaMelting(Metal.COPPER, Items.COPPER_INGOT, Items.RAW_COPPER);
         // Vanilla tools and armor give back half of their ingots (45 mB per ingot used).
         vanillaRecycling(Metal.IRON, Items.IRON_PICKAXE, Items.IRON_AXE, Items.IRON_SHOVEL, Items.IRON_HOE, Items.IRON_SWORD,
                 Items.IRON_SPEAR, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS);
@@ -332,15 +300,9 @@ public class ModRecipeProvider extends RecipeProvider {
         }
     }
 
-    private void vanillaMelting(Metal metal, ItemLike ingot, ItemLike nugget, ItemLike block, ItemLike raw, ItemLike rawBlock,
-                                ItemLike ore, ItemLike deepslateOre) {
+    private void vanillaMelting(Metal metal, ItemLike ingot, ItemLike raw) {
         melting(getItemName(ingot), ingot, metal, 90);
-        melting(getItemName(nugget), nugget, metal, 10);
-        melting(getItemName(block), block, metal, 810);
-        melting(getItemName(raw), raw, metal, 120);
-        melting(getItemName(rawBlock), rawBlock, metal, 1080);
-        melting(getItemName(ore), ore, metal, 120);
-        melting(getItemName(deepslateOre), deepslateOre, metal, 120);
+        melting(getItemName(raw), raw, metal, 90);
     }
 
     private void melting(String name, ItemLike input, Metal metal, int amount) {

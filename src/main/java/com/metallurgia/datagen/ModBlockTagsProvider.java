@@ -76,20 +76,17 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
                 builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.key());
             }
         }
-        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.LAPIDARY_TABLE.key(), ModBlocks.MECHANICAL_HAMMER.key());
+        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.LAPIDARY_TABLE.key());
         // Alloy blocks: any pickaxe from stone up.
         for (Metal metal : Metal.alloys()) {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.STORAGE_BLOCKS.get(metal).key());
             builder(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STORAGE_BLOCKS.get(metal).key());
         }
         builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SHAPING_TABLE.key());
-        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FURNACE_BRICKS.key(), ModBlocks.CHIMNEY.key(), ModBlocks.CRUSHER.key(), ModBlocks.SLAG_BRICKS.key(), ModBlocks.DRAWPLATE.key(), ModBlocks.CRACKED_FURNACE_BRICKS.key(),
-                ModBlocks.FURNACE_CONTROLLER.key(), ModBlocks.FIREBOX.key(), ModBlocks.FAUCET.key(), ModBlocks.MECHANICAL_BELLOWS.key(), ModBlocks.BLOWER.key(), ModBlocks.HEATING_SLAB.key(),
-                ModBlocks.CRACKED_BRICKS.key(), ModBlocks.REFRACTORY_BRICKS.key(), ModBlocks.CRACKED_REFRACTORY_BRICKS.key(),
-                ModBlocks.NETHER_BASALT_BRICKS.key(), ModBlocks.CRACKED_NETHER_BASALT_BRICKS.key(),
-                ModBlocks.ASTRAL_BRICKS.key(), ModBlocks.CRACKED_ASTRAL_BRICKS.key());
-        builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key(), ModBlocks.SMITHING_BENCH.key());
-        ModBlocks.KINETIC.values().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(block.key()));
+        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRUSHER.key(), ModBlocks.SLAG_BRICKS.key(), ModBlocks.DRAWPLATE.key(), ModBlocks.HEATING_SLAB.key(),
+                ModBlocks.FORGE_HEARTH.key(), ModBlocks.FORGE_GRILL.key(), ModBlocks.FORGE_PULLEY.key(), ModBlocks.TUYERE.key(),
+                ModBlocks.SMALL_CRUCIBLE.key(), ModBlocks.MEDIUM_CRUCIBLE.key(), ModBlocks.LARGE_CRUCIBLE.key());
+        builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key(), ModBlocks.SMITHING_BENCH.key(), ModBlocks.FORGE_CRANK.key());
         builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.ARCHERY_BENCH.key());
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FORGING_ANVIL.key(), ModBlocks.METALWORKING_TABLE.key());
         // Decorative metalwork: pickaxe; gates also join the fence gate tag (fences connect to them).

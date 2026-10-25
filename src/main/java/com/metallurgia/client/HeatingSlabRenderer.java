@@ -17,13 +17,14 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/** Shows the piece lying flat on the heating slab, glowing while hot (full brightness). */
+/** Shows the piece lying flat on the heating slab, glowing while hot (full brightness), or the crucible standing on it. */
 public class HeatingSlabRenderer implements BlockEntityRenderer<HeatingSlabBlockEntity, HeatingSlabRenderer.State> {
     private final ItemModelResolver itemModelResolver;
 
     public static class State extends BlockEntityRenderState {
         final ItemStackRenderState item = new ItemStackRenderState();
         boolean hasItem;
+        final CrucibleRenderer.View crucible = new CrucibleRenderer.View();
     }
 
     public HeatingSlabRenderer(BlockEntityRendererProvider.Context context) {
@@ -43,10 +44,17 @@ public class HeatingSlabRenderer implements BlockEntityRenderer<HeatingSlabBlock
         if (state.hasItem) {
             itemModelResolver.updateForTopItem(state.item, slab.piece(), ItemDisplayContext.FIXED, slab.getLevel(), null, 0);
         }
+        CrucibleRenderer.extract(slab.getLevel(), slab.crucible(), itemModelResolver, state.crucible);
     }
 
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.crucible.present) {
+            poseStack.pushPose();
+            poseStack.translate(0.5, 8 / 16.0, 0.5);
+            CrucibleRenderer.draw(state.crucible, poseStack, collector, state.lightCoords);
+            poseStack.popPose();
+        }
         if (!state.hasItem) return;
         poseStack.pushPose();
         poseStack.translate(0.5, 8.5 / 16.0, 0.5);

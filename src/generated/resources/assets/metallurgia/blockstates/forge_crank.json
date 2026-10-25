@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/forge_crank",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/forge_crank"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/forge_crank",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/forge_crank",
+      "y": 270
+    }
+  }
+}

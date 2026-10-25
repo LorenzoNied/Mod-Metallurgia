@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:orichalcum_ore",
-  "metal": "metallurgia:orichalcum"
-}

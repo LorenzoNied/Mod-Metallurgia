@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:deepslate_silver_ore",
-  "metal": "metallurgia:silver"
-}

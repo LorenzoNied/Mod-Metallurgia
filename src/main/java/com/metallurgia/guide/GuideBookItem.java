@@ -46,7 +46,7 @@ public class GuideBookItem extends Item {
         var properties = level.registryAccess().lookupOrThrow(com.metallurgia.registry.ModRegistries.METAL);
         for (com.metallurgia.metal.Metal metal : com.metallurgia.metal.Metal.values()) {
             properties.get(com.metallurgia.registry.ModRegistries.key(metal)).ifPresent(h ->
-                    materials.add(new OpenGuidePayload.Material(metal.id(), h.value().meltingPoint(), h.value().furnaceLevel())));
+                    materials.add(new OpenGuidePayload.Material(metal.id(), h.value().meltingPoint())));
         }
         if (player == null) return new OpenGuidePayload(entries, 99, true, List.of(), List.of(), materials);
         return new OpenGuidePayload(entries, com.metallurgia.forging.SmithSkill.level(player), player.isCreative(),

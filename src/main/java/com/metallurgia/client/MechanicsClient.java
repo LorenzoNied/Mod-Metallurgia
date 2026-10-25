@@ -30,7 +30,7 @@ public class MechanicsClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);
         EntityRendererRegistry.register(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
         EntityRendererRegistry.register(ModEntities.HEAVY_THROWN.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
-        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(com.metallurgia.registry.ModBlockEntities.KINETIC.get(), KineticRenderer::new);
+        ForgeClient.register(); // the forge: hearths with their embers, crucibles, the grill
         // Accessories: their effects are drawn around every player.
         net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
             if (renderer instanceof net.minecraft.client.renderer.entity.ArmorStandRenderer stand) {

@@ -31,12 +31,12 @@ public class SmithHammerItem extends Item {
                 || (stack.getItem() instanceof ForgedItem forged && forged.kind() == ForgedKind.HAMMER);
     }
 
-    /** The hammer's metal level: 0 for the basic hammer, 1-5 for forged hammers (the furnace level their metal needs). */
+    /** The hammer's metal level: 0 for the basic hammer, 1-5 for forged hammers (the tier of their metal). */
     public static int tier(ItemStack hammer, HolderLookup.Provider registries) {
         Metal metal = hammer.get(ModDataComponents.CAST_METAL.get());
         if (metal == null || !(hammer.getItem() instanceof ForgedItem)) return 0;
         return registries.lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal))
-                .map(h -> h.value().furnaceLevel()).orElse(1);
+                .map(h -> h.value().tier()).orElse(1);
     }
 
     public static Bonus bonus(ItemStack hammer, HolderLookup.Provider registries) {

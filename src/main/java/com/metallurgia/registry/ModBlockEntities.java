@@ -3,9 +3,6 @@ package com.metallurgia.registry;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlockEntity;
 import com.metallurgia.forging.ForgingAnvilBlockEntity;
-import com.metallurgia.furnace.FireboxBlockEntity;
-import com.metallurgia.furnace.BellowsBlock;
-import com.metallurgia.furnace.FurnaceControllerBlockEntity;
 import com.metallurgia.furnace.HeatingSlabBlockEntity;
 
 import net.minecraft.core.registries.Registries;
@@ -21,10 +18,13 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 public final class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Metallurgia.MODID);
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FurnaceControllerBlockEntity>> FURNACE_CONTROLLER =
-            BLOCK_ENTITIES.register("furnace_controller", () -> FabricBlockEntityTypeBuilder.create(FurnaceControllerBlockEntity::new, ModBlocks.FURNACE_CONTROLLER.get()).build());
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FireboxBlockEntity>> FIREBOX =
-            BLOCK_ENTITIES.register("firebox", () -> FabricBlockEntityTypeBuilder.create(FireboxBlockEntity::new, ModBlocks.FIREBOX.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.HearthBlockEntity>> FORGE_HEARTH =
+            BLOCK_ENTITIES.register("forge_hearth", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.HearthBlockEntity::new, ModBlocks.FORGE_HEARTH.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.CrucibleBlockEntity>> CRUCIBLE =
+            BLOCK_ENTITIES.register("crucible", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.CrucibleBlockEntity::new,
+                    ModBlocks.SMALL_CRUCIBLE.get(), ModBlocks.MEDIUM_CRUCIBLE.get(), ModBlocks.LARGE_CRUCIBLE.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.GrillBlockEntity>> FORGE_GRILL =
+            BLOCK_ENTITIES.register("forge_grill", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.GrillBlockEntity::new, ModBlocks.FORGE_GRILL.get()).build());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CastingMoldBlockEntity>> CASTING_MOLD =
             BLOCK_ENTITIES.register("casting_mold", () -> FabricBlockEntityTypeBuilder.create(CastingMoldBlockEntity::new, ModBlocks.CASTING_MOLD.get()).build());
@@ -38,22 +38,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatingSlabBlockEntity>> HEATING_SLAB =
             BLOCK_ENTITIES.register("heating_slab", () -> FabricBlockEntityTypeBuilder.create(HeatingSlabBlockEntity::new, ModBlocks.HEATING_SLAB.get()).build());
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BellowsBlock.BlowerBlockEntity>> BLOWER =
-            BLOCK_ENTITIES.register("blower", () -> FabricBlockEntityTypeBuilder.create(BellowsBlock.BlowerBlockEntity::new, ModBlocks.BLOWER.get()).build());
-
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.kinetic.MechanicalHammerBlock.Entity>> MECHANICAL_HAMMER =
-            BLOCK_ENTITIES.register("mechanical_hammer", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.kinetic.MechanicalHammerBlock.Entity::new, ModBlocks.MECHANICAL_HAMMER.get()).build());
-
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.gem.LapidaryTableBlockEntity>> LAPIDARY_TABLE =
             BLOCK_ENTITIES.register("lapidary_table", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.gem.LapidaryTableBlockEntity::new, ModBlocks.LAPIDARY_TABLE.get()).build());
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.kinetic.KineticBlockEntity>> KINETIC =
-            BLOCK_ENTITIES.register("kinetic", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.kinetic.KineticBlockEntity::new,
-                    ModBlocks.KINETIC.values().stream().map(b -> b.get()).toArray(net.minecraft.world.level.block.Block[]::new)).build());
-
     public static void register() {
         BLOCK_ENTITIES.register();
-        // Hoppers insert fuel into the firebox by themselves: it is a WorldlyContainer (sided slots).
     }
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.processing.CrusherBlockEntity>> CRUSHER =

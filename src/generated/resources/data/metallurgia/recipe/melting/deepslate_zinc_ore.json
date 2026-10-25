@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:deepslate_zinc_ore",
-  "metal": "metallurgia:zinc"
-}

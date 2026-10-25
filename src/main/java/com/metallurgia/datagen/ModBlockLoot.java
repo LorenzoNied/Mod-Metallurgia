@@ -38,28 +38,20 @@ public class ModBlockLoot extends FabricBlockLootSubProvider {
             ModBlocks.ORES.get(gem).values().forEach(ore -> add(ore.get(), createOreDrop(ore.get(), ModItems.GEMS.get(gem).get())));
         }
         dropSelf(ModBlocks.LAPIDARY_TABLE.get());
-        dropSelf(ModBlocks.MECHANICAL_HAMMER.get());
         dropSelf(ModBlocks.SHAPING_TABLE.get());
-        dropSelf(ModBlocks.FURNACE_BRICKS.get());
-        dropSelf(ModBlocks.CHIMNEY.get());
         dropSelf(ModBlocks.CRUSHER.get());
         dropSelf(ModBlocks.SLAG_BRICKS.get());
         dropSelf(ModBlocks.DRAWPLATE.get());
         dropSelf(ModBlocks.ARCHERY_BENCH.get());
-        ModBlocks.KINETIC.values().forEach(block -> dropSelf(block.get()));
         com.metallurgia.registry.ModDecor.TAPESTRIES.values().forEach(block -> dropSelf(block.get()));
         com.metallurgia.registry.ModDecor.BLOCKS.values().forEach(map -> map.values().forEach(block -> dropSelf(block.get())));
         com.metallurgia.registry.ModDisplay.BLOCKS.values().forEach(block -> dropSelf(block.get()));
-        dropSelf(ModBlocks.CRACKED_FURNACE_BRICKS.get());
-        dropSelf(ModBlocks.FURNACE_CONTROLLER.get());
-        dropSelf(ModBlocks.FIREBOX.get());
-        dropSelf(ModBlocks.FAUCET.get());
         dropSelf(ModBlocks.FORGING_ANVIL.get());
         dropSelf(ModBlocks.SMITHING_BENCH.get());
         dropSelf(ModBlocks.METALWORKING_TABLE.get());
-        for (var block : java.util.List.of(ModBlocks.BELLOWS, ModBlocks.MECHANICAL_BELLOWS, ModBlocks.BLOWER, ModBlocks.HEATING_SLAB, ModBlocks.CRACKED_BRICKS, ModBlocks.REFRACTORY_BRICKS,
-                ModBlocks.CRACKED_REFRACTORY_BRICKS, ModBlocks.NETHER_BASALT_BRICKS, ModBlocks.CRACKED_NETHER_BASALT_BRICKS,
-                ModBlocks.ASTRAL_BRICKS, ModBlocks.CRACKED_ASTRAL_BRICKS)) {
+        // The forge (crucibles have no loot table: their block entity drops the crucible with what is inside).
+        for (var block : java.util.List.of(ModBlocks.BELLOWS, ModBlocks.HEATING_SLAB, ModBlocks.FORGE_HEARTH, ModBlocks.FORGE_GRILL,
+                ModBlocks.FORGE_PULLEY, ModBlocks.FORGE_CRANK, ModBlocks.TUYERE)) {
             dropSelf(block.get());
         }
     }

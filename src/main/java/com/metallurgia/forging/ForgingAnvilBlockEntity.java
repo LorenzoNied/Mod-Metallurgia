@@ -76,12 +76,12 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
                 .map(h -> h.value().meltingPoint()).orElse(1000);
     }
 
-    /** Difficulty 1-5 = the furnace level the metal needs (harder metals = faster marker, smaller zone). */
+    /** Difficulty 1-5 = the tier of the metal (harder metals = faster marker, smaller zone). */
     public int difficulty(ServerLevel level) {
         Metal metal = piece.get(ModDataComponents.CAST_METAL.get());
         if (metal == null) return 1;
         return level.registryAccess().lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal))
-                .map(h -> h.value().furnaceLevel()).orElse(1);
+                .map(h -> h.value().tier()).orElse(1);
     }
 
     public int temperature(ServerLevel level) {

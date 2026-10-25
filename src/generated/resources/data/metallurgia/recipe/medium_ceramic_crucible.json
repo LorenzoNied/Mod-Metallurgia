@@ -1,0 +1,14 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "B": "minecraft:brick"
+  },
+  "pattern": [
+    "B  B",
+    "B  B",
+    "BBBB"
+  ],
+  "result": {
+    "id": "metallurgia:medium_ceramic_crucible"
+  }
+}

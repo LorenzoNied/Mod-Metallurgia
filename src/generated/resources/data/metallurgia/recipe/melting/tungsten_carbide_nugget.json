@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 10,
-  "ingredient": "metallurgia:tungsten_carbide_nugget",
-  "metal": "metallurgia:tungsten_carbide"
-}

@@ -79,51 +79,44 @@ public final class ModItems {
     public static final DeferredItem<MoldItem> REFRACTORY_MOLD =
             ITEMS.registerItem("refractory_mold", MoldItem::new, p -> p.durability(StartupConfig.REFRACTORY_MOLD_USES.get()));
 
-    // ---- furnace (phase 4) ----
+    // ---- the forge: fuels, hearth, crucibles, grill, tuyere ----
 
-    public static final DeferredItem<Item> FURNACE_CLAY = ITEMS.registerSimpleItem("furnace_clay");
-    public static final DeferredItem<Item> FURNACE_BRICK = ITEMS.registerSimpleItem("furnace_brick");
     public static final DeferredItem<Item> COKE = ITEMS.registerSimpleItem("coke");
     public static final DeferredItem<Item> BRASANIUM_DUST = ITEMS.registerSimpleItem("brasanium_dust");
-    public static final DeferredItem<BlockItem> FURNACE_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.FURNACE_BRICKS);
-    public static final DeferredItem<BlockItem> CRACKED_FURNACE_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_FURNACE_BRICKS);
-    public static final DeferredItem<BlockItem> CHIMNEY = ITEMS.registerSimpleBlockItem(ModBlocks.CHIMNEY);
-    public static final DeferredItem<BlockItem> FURNACE_CONTROLLER = ITEMS.registerSimpleBlockItem(ModBlocks.FURNACE_CONTROLLER);
-    public static final DeferredItem<BlockItem> FIREBOX = ITEMS.registerSimpleBlockItem(ModBlocks.FIREBOX);
+    public static final DeferredItem<BlockItem> FORGE_HEARTH = ITEMS.registerSimpleBlockItem(ModBlocks.FORGE_HEARTH);
+    public static final DeferredItem<BlockItem> FORGE_GRILL = ITEMS.registerSimpleBlockItem(ModBlocks.FORGE_GRILL);
+    public static final DeferredItem<BlockItem> FORGE_PULLEY = ITEMS.registerSimpleBlockItem(ModBlocks.FORGE_PULLEY);
+    public static final DeferredItem<BlockItem> FORGE_CRANK = ITEMS.registerSimpleBlockItem(ModBlocks.FORGE_CRANK);
+    public static final DeferredItem<BlockItem> TUYERE = ITEMS.registerSimpleBlockItem(ModBlocks.TUYERE);
+    /** Crucibles: 3 sizes, ceramic or refractory. They place a crucible block; what is inside travels with the item. */
+    public static final Map<com.metallurgia.forge.CrucibleSize, DeferredItem<com.metallurgia.forge.CrucibleItem>> CERAMIC_CRUCIBLES = crucibles(false);
+    public static final Map<com.metallurgia.forge.CrucibleSize, DeferredItem<com.metallurgia.forge.CrucibleItem>> REFRACTORY_CRUCIBLES = crucibles(true);
+
+    private static Map<com.metallurgia.forge.CrucibleSize, DeferredItem<com.metallurgia.forge.CrucibleItem>> crucibles(boolean refractory) {
+        Map<com.metallurgia.forge.CrucibleSize, DeferredItem<com.metallurgia.forge.CrucibleItem>> map = new EnumMap<>(com.metallurgia.forge.CrucibleSize.class);
+        for (var size : com.metallurgia.forge.CrucibleSize.values()) {
+            map.put(size, ITEMS.registerItem(size.id + (refractory ? "_refractory_crucible" : "_ceramic_crucible"),
+                    p -> new com.metallurgia.forge.CrucibleItem(p, size, refractory), p -> p.stacksTo(1)));
+        }
+        return map;
+    }
 
     // ---- casting (phase 5) ----
 
-    public static final DeferredItem<BlockItem> FAUCET = ITEMS.registerSimpleBlockItem(ModBlocks.FAUCET);
     public static final DeferredItem<TongsItem> TONGS = ITEMS.registerItem("tongs", TongsItem::new, p -> p.durability(250));
     // One hot piece per stack: each has its own heat.
     public static final DeferredItem<HotPieceItem> HOT_PIECE = ITEMS.registerItem("hot_piece", HotPieceItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<CastPieceItem> CAST_PIECE = ITEMS.registerItem("cast_piece", CastPieceItem::new, p -> p.stacksTo(16));
 
-    // ---- furnace levels 2 to 5 (phase 8) ----
-
+    // Refractory brick: for refractory crucibles.
     public static final DeferredItem<Item> REFRACTORY_BRICK = ITEMS.registerSimpleItem("refractory_brick");
-    public static final DeferredItem<Item> ASTRAL_BRICK = ITEMS.registerSimpleItem("astral_brick");
-    public static final DeferredItem<BlockItem> CRACKED_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_BRICKS);
-    public static final DeferredItem<BlockItem> REFRACTORY_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.REFRACTORY_BRICKS);
-    public static final DeferredItem<BlockItem> CRACKED_REFRACTORY_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_REFRACTORY_BRICKS);
-    public static final DeferredItem<BlockItem> NETHER_BASALT_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.NETHER_BASALT_BRICKS);
-    public static final DeferredItem<BlockItem> CRACKED_NETHER_BASALT_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_NETHER_BASALT_BRICKS);
-    public static final DeferredItem<BlockItem> ASTRAL_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.ASTRAL_BRICKS);
-    public static final DeferredItem<BlockItem> CRACKED_ASTRAL_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_ASTRAL_BRICKS);
 
-    // ---- bellows (phase 6) and alloys (phase 7) ----
+    // ---- bellows and alloys ----
 
     public static final DeferredItem<BlockItem> BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS);
-    public static final DeferredItem<BlockItem> MECHANICAL_BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_BELLOWS);
-    public static final DeferredItem<BlockItem> BLOWER = ITEMS.registerSimpleBlockItem(ModBlocks.BLOWER);
-    public static final DeferredItem<BlockItem> MECHANICAL_HAMMER = ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_HAMMER);
     public static final DeferredItem<BlockItem> LAPIDARY_TABLE = ITEMS.registerSimpleBlockItem(ModBlocks.LAPIDARY_TABLE);
     /** The chisel: strikes on the Lapidary Table. */
     public static final DeferredItem<Item> CHISEL = ITEMS.registerItem("chisel", Item::new, p -> p.durability(200));
-    public static final Map<com.metallurgia.kinetic.KineticBlock.Kind, DeferredItem<BlockItem>> KINETIC = new EnumMap<>(com.metallurgia.kinetic.KineticBlock.Kind.class);
-    static {
-        ModBlocks.KINETIC.forEach((kind, block) -> KINETIC.put(kind, ITEMS.registerSimpleBlockItem(block)));
-    }
     public static final DeferredItem<BlockItem> HEATING_SLAB = ITEMS.registerSimpleBlockItem(ModBlocks.HEATING_SLAB);
     public static final DeferredItem<Item> COAL_DUST = ITEMS.registerSimpleItem("coal_dust");
 
@@ -165,9 +158,8 @@ public final class ModItems {
         }
     }
 
-    // ---- slag: skimmer, slag item, slag bricks ----
+    // ---- slag (rises out of crucibles melting raw ore) and slag bricks ----
 
-    public static final DeferredItem<com.metallurgia.furnace.SkimmerItem> SKIMMER = ITEMS.registerItem("skimmer", com.metallurgia.furnace.SkimmerItem::new, p -> p.durability(64));
     public static final DeferredItem<Item> SLAG = ITEMS.registerSimpleItem("slag");
     public static final DeferredItem<BlockItem> SLAG_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.SLAG_BRICKS);
 

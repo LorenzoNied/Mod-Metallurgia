@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:tin_ore",
-  "metal": "metallurgia:tin"
-}

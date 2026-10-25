@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 1080,
-  "ingredient": "metallurgia:raw_abyssite_block",
-  "metal": "metallurgia:abyssite"
-}

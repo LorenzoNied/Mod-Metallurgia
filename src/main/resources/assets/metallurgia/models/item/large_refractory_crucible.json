@@ -1,0 +1,6 @@
+{
+  "parent": "metallurgia:item/crucible_large",
+  "textures": {
+    "crucible": "metallurgia:block/crucible_refractory"
+  }
+}

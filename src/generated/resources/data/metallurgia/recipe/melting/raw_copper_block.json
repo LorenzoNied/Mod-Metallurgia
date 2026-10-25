@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 1080,
-  "ingredient": "minecraft:raw_copper_block",
-  "metal": "metallurgia:copper"
-}

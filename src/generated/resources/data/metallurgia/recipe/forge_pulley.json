@@ -1,0 +1,16 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "C": "minecraft:iron_chain",
+    "I": "minecraft:iron_ingot",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    " I ",
+    "IPI",
+    " C "
+  ],
+  "result": {
+    "id": "metallurgia:forge_pulley"
+  }
+}

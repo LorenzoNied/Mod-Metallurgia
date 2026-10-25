@@ -30,7 +30,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A fired mold placed in the world, under a faucet. Life of a casting:
+ * A fired mold placed in the world (metal is poured in from a crucible held with tongs). Life of a casting:
  * EMPTY -> FILLING (metal arrives) -> SOLIDIFYING (full, a few seconds) -> HOT (piece ready,
  * take it with tongs) -> COLD (nobody took it in time; no longer hot enough to hammer).
  * Taking the piece costs one use of the mold. The client gets a copy of the state to draw
@@ -46,7 +46,7 @@ public class CastingMoldBlockEntity extends BlockEntity {
     private int capacity;
     private long phaseStart;     // game time the current phase began
     private long lastPour = -100;
-    private boolean partial; // filled only part way because the furnace ran out: gives ingots and nuggets
+    private boolean partial; // filled only part way because the crucible ran out: gives ingots and nuggets
 
 
     public CastingMoldBlockEntity(BlockPos pos, BlockState state) {
@@ -65,7 +65,7 @@ public class CastingMoldBlockEntity extends BlockEntity {
         } else if (mold.phase == Phase.HOT && now - mold.phaseStart >= FurnaceConfig.COOL_TICKS.get()) {
             mold.setPhase(Phase.COLD, now);
         }
-        // The stream disappears a moment after the faucet stops.
+        // The stream disappears a moment after pouring stops.
         if (now - mold.lastPour == 4) mold.sync();
     }
 
@@ -86,7 +86,7 @@ public class CastingMoldBlockEntity extends BlockEntity {
         return mold.get(ModDataComponents.MOLD_SHAPE.get());
     }
 
-    /** Purity lost by the piece because of slag in the furnace (set by the furnace before pouring). */
+    /** Purity lost by the piece (dirty metal); 0 unless set before pouring. */
     private int purityLoss;
 
     public void setPurityLoss(int loss) {
@@ -143,8 +143,8 @@ public class CastingMoldBlockEntity extends BlockEntity {
      * Returns the piece, or EMPTY if there is none. If the mold breaks, the block is removed.
      */
     /**
-     * The furnace ran out of this metal while an ingot or block mold was filling: the mold closes with
-     * what it has (it then gives ingots and nuggets), so the furnace can be emptied to the last drop.
+     * The crucible ran out of this metal while an ingot or block mold was filling: the mold closes with
+     * what it has (it then gives ingots and nuggets), so the crucible can be emptied to the last drop.
      * Leftovers under 10 mB are lost. Returns true if it closed.
      */
     public boolean finishPartial(ServerLevel level) {

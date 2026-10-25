@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A fired mold placed on the ground (it is placed by using a ceramic or refractory mold item).
+ * - With tongs holding a crucible of molten metal: right-click pours it in (as much as the mold takes).
  * - With tongs: right-click takes the finished piece (hot or cold); 1 tongs durability for a hot one.
  * - Empty hand: takes a cold piece; a hot piece burns you and falls to the ground.
  * - Sneak + empty hand on an empty mold: picks the mold back up.
@@ -65,6 +66,19 @@ public class CastingMoldBlock extends BaseEntityBlock {
                                           InteractionHand hand, BlockHitResult hit) {
         if (!TongsItem.isTongs(stack) || !(level.getBlockEntity(pos) instanceof CastingMoldBlockEntity mold)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+        ItemStack crucible = TongsItem.heldCrucible(stack);
+        if (!crucible.isEmpty()) {
+            if (level instanceof ServerLevel serverLevel) {
+                String problem = com.metallurgia.forge.Crucibles.pour(serverLevel, crucible, mold);
+                if (problem != null) {
+                    player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.pour." + problem).withStyle(net.minecraft.ChatFormatting.GOLD));
+                } else {
+                    TongsItem.setHeldCrucible(stack, crucible);
+                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_LAVA, net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 1.2F);
+                }
+            }
+            return InteractionResult.SUCCESS;
         }
         if (level instanceof ServerLevel serverLevel) {
             boolean hot = mold.phase() == CastingMoldBlockEntity.Phase.HOT;

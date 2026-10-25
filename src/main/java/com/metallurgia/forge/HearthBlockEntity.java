@@ -1,0 +1,294 @@
+package com.metallurgia.forge;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import com.metallurgia.config.FurnaceConfig;
+import com.metallurgia.furnace.FurnaceFuel;
+import com.metallurgia.registry.ModBlockEntities;
+import com.metallurgia.registry.ModDataMaps;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
+/**
+ * A forge hearth: the fuel piled on it (bottom piece first), the piece burning now, its temperature
+ * and the ash. While lit it burns one piece after the other; the temperature moves towards the fuel's
+ * (more with the bellows: up to +30%), faster for hotter fuels. As a 1x1 forge it heats a small
+ * crucible on its embers to 75% of its own temperature (at most 2400 °C).
+ */
+public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
+    public static final int MAX_FUEL = 8, MAX_ASH = 8;
+    /** The 1x1 forge: share of the hearth's heat its crucible gets, and the most it can reach. */
+    public static final float SINGLE_SHARE = 0.75F;
+    public static final int SINGLE_MAX = 2400;
+
+    private final List<ItemStack> fuel = new ArrayList<>();
+    private ItemStack burning = ItemStack.EMPTY;
+    private int burnTime, burnTotal, burnTemperature;
+    private boolean lit;
+    private float temperature = Float.NaN;
+    private float bellows;
+    private int ash;
+    private ItemStack crucible = ItemStack.EMPTY;
+    private int lastLook = Integer.MIN_VALUE;
+
+    public HearthBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.FORGE_HEARTH.get(), pos, state);
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, HearthBlockEntity hearth) {
+        hearth.tick((ServerLevel) level, state);
+    }
+
+    private void tick(ServerLevel level, BlockState state) {
+        int ambient = FurnaceConfig.AMBIENT_TEMPERATURE.get();
+        if (Float.isNaN(temperature)) temperature = ambient;
+        // Burning: one piece after the other while lit.
+        if (lit && burnTime <= 0) {
+            if (!burning.isEmpty()) {
+                burning = ItemStack.EMPTY;
+                ash = Math.min(MAX_ASH, ash + 1);
+            }
+            FurnaceFuel next = fuel.isEmpty() ? null : ModDataMaps.fuel(fuel.get(0));
+            if (next == null) {
+                lit = false; // burned out
+                fuel.clear();
+            } else {
+                burning = fuel.remove(0);
+                burnTime = burnTotal = next.burnTime();
+                burnTemperature = next.temperature();
+            }
+        }
+        if (lit && burnTime > 0) burnTime--;
+        if (bellows > 0) bellows = Math.max(0, bellows - FurnaceConfig.BELLOWS_DECAY.get().floatValue() / 20F);
+
+        float target = lit && burnTime > 0 ? burnTemperature * (1 + bellows) : ambient;
+        double perSecond = target > temperature
+                ? FurnaceConfig.HEATING_RATE.get() * Math.max(0.4, burnTemperature / 1600.0) * (bellows > 0 ? 1.5 : 1.0)
+                : FurnaceConfig.COOLING_RATE.get();
+        float rate = (float) perSecond / 20F;
+        temperature += Math.max(-rate, Math.min(rate, target - temperature));
+
+        if (!crucible.isEmpty() && Crucibles.tick(level, worldPosition, crucible, singleHeat())) {
+            crucible = ItemStack.EMPTY;
+        }
+
+        int heat = HeatColor.step(temperature);
+        if (state.getValue(HearthBlock.LIT) != lit || state.getValue(HearthBlock.HEAT) != heat) {
+            level.setBlock(worldPosition, state.setValue(HearthBlock.LIT, lit).setValue(HearthBlock.HEAT, heat), 3);
+        }
+        setChanged();
+        int look = fuel.size() * 7 + (burning.isEmpty() ? 0 : 3) + ash * 101 + Math.round(HeatColor.strength(temperature) * 16) * 1009
+                + Math.round(temperature / 100) * 10007 + CrucibleBlockEntity.look(level, crucible) * 31;
+        if (look != lastLook) {
+            lastLook = look;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    /** The heat a crucible on this hearth gets (the 1x1 forge). */
+    public float singleHeat() {
+        return Math.min(SINGLE_MAX, temperature() * SINGLE_SHARE);
+    }
+
+    // ---- fuel ----
+
+    public boolean addFuel(ItemStack piece) {
+        if (fuel.size() + (burning.isEmpty() ? 0 : 1) >= MAX_FUEL) return false;
+        fuel.add(piece);
+        changed();
+        return true;
+    }
+
+    /** Takes the top piece back (not the one burning). */
+    public ItemStack takeFuel() {
+        if (fuel.isEmpty() || lit) return ItemStack.EMPTY;
+        ItemStack piece = fuel.remove(fuel.size() - 1);
+        changed();
+        return piece;
+    }
+
+    /** Lights this hearth and every hearth touching it (that has fuel). Returns false if there is nothing to burn. */
+    public boolean light(ServerLevel level) {
+        boolean any = false;
+        for (HearthBlockEntity hearth : connected(level, worldPosition)) {
+            if (hearth.lit || hearth.fuel.isEmpty() && hearth.burnTime <= 0) continue;
+            hearth.lit = true;
+            hearth.changed();
+            any = true;
+        }
+        return any;
+    }
+
+    public void extinguish(ServerLevel level) {
+        lit = false;
+        burnTime = 0;
+        burning = ItemStack.EMPTY;
+        temperature = Math.min(temperature, 300);
+        level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
+        changed();
+    }
+
+    public void clearAsh() {
+        ash = 0;
+        changed();
+    }
+
+    /** A pump of the bellows (through a tuyere): a little more heat, fading if you stop. */
+    public void pump() {
+        bellows = (float) Math.min(FurnaceConfig.BELLOWS_MAX.get(), bellows + FurnaceConfig.BELLOWS_STEP.get());
+        setChanged();
+    }
+
+    /** The hearths joined to this one side by side (same height), this one included. */
+    public static List<HearthBlockEntity> connected(Level level, BlockPos start) {
+        List<HearthBlockEntity> found = new ArrayList<>();
+        Set<BlockPos> seen = new HashSet<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        queue.add(start);
+        seen.add(start);
+        while (!queue.isEmpty() && found.size() < 32) {
+            BlockPos pos = queue.poll();
+            if (!(level.getBlockEntity(pos) instanceof HearthBlockEntity hearth)) continue;
+            found.add(hearth);
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                BlockPos next = pos.relative(dir);
+                if (seen.add(next)) queue.add(next);
+            }
+        }
+        return found;
+    }
+
+    // ---- read by forges, renderers and tests ----
+
+    public int temperature() {
+        return Float.isNaN(temperature) ? FurnaceConfig.AMBIENT_TEMPERATURE.get() : Math.round(temperature);
+    }
+
+    /** For tests: sets the temperature directly. */
+    public void setTemperature(float value) {
+        temperature = value;
+        setChanged();
+    }
+
+    public boolean isLit() {
+        return lit;
+    }
+
+    public float bellows() {
+        return bellows;
+    }
+
+    public List<ItemStack> fuel() {
+        return fuel;
+    }
+
+    public ItemStack burning() {
+        return burning;
+    }
+
+    /** 0..1: how much of the burning piece is left (it shrinks as it burns). */
+    public float burnLeft() {
+        return burnTotal <= 0 ? 0 : burnTime / (float) burnTotal;
+    }
+
+    public int ash() {
+        return ash;
+    }
+
+    @Override
+    public ItemStack crucible() {
+        return crucible;
+    }
+
+    @Override
+    public void setCrucible(ItemStack stack) {
+        crucible = stack;
+        changed();
+    }
+
+    /** Only the small crucible fits on the embers of a single hearth. */
+    @Override
+    public boolean fits(ItemStack other) {
+        return Crucibles.size(other) == CrucibleSize.SMALL;
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null && !level.isClientSide()) {
+            lastLook = Integer.MIN_VALUE;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (level == null) return;
+        for (ItemStack piece : fuel) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, piece);
+        fuel.clear();
+        if (!crucible.isEmpty()) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, crucible);
+        crucible = ItemStack.EMPTY;
+    }
+
+    // ---- saving and client sync ----
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        fuel.clear();
+        fuel.addAll(input.read("fuel", ItemStack.CODEC.listOf()).orElse(List.of()));
+        burning = input.read("burning", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        burnTime = input.getIntOr("burn_time", 0);
+        burnTotal = input.getIntOr("burn_total", 0);
+        burnTemperature = input.getIntOr("burn_temperature", 0);
+        lit = input.getBooleanOr("lit", false);
+        temperature = input.getFloatOr("temperature", FurnaceConfig.AMBIENT_TEMPERATURE.get());
+        bellows = input.getFloatOr("bellows", 0F);
+        ash = input.getIntOr("ash", 0);
+        crucible = input.read("crucible", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.store("fuel", ItemStack.CODEC.listOf(), List.copyOf(fuel));
+        if (!burning.isEmpty()) output.store("burning", ItemStack.CODEC, burning);
+        output.putInt("burn_time", burnTime);
+        output.putInt("burn_total", burnTotal);
+        output.putInt("burn_temperature", burnTemperature);
+        output.putBoolean("lit", lit);
+        output.putFloat("temperature", temperature());
+        output.putFloat("bellows", bellows);
+        output.putInt("ash", ash);
+        if (!crucible.isEmpty()) output.store("crucible", ItemStack.CODEC, crucible);
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+}

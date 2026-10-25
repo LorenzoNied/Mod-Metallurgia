@@ -17,14 +17,10 @@ public final class ModGuideTexts {
         String p = "guide.metallurgia.";
         add.accept("item.metallurgia.guide_book", pt ? "Manual do Ferreiro" : "Smith's Manual");
         t("index", "Capítulos", "Chapters");
-        t("diagram.body", "Anel de cima", "Top ring");
-        t("diagram.base", "Anel de baixo", "Bottom ring");
-        t("diagram.front", "Embaixo: frente do forno", "Bottom row: furnace front");
-        t("diagram.fire", "forno", "smelt");
 
         t("intro.title", "O Ciclo do Ferreiro", "The Smith's Cycle");
-        t("intro.1", "Minerar → moldar → derreter → despejar → martelar → montar.",
-                "Mine → mold → melt → pour → hammer → assemble.");
+        t("intro.1", "Minerar → moldar → derreter no cadinho → despejar → martelar → montar.",
+                "Mine → mold → melt in a crucible → pour → hammer → assemble.");
         t("intro.2", "Tudo do mod sai da Bancada de Metalurgia (4x4):", "Everything in the mod comes from the Metalworking Table (4x4):");
         t("intro.3", "Clique num capítulo à esquerda. Passe o mouse nos itens para ver o nome.",
                 "Click a chapter on the left. Hover over items to see their names.");
@@ -33,7 +29,8 @@ public final class ModGuideTexts {
         t("metals.1", "Pedra: estanho, zinco, chumbo. Ferro: prata, níquel.", "Stone pickaxe: tin, zinc, lead. Iron: silver, nickel.");
         t("metals.2", "Diamante: cobalto, titânio, platina, tungstênio, brasânio (Nether), umbrálio (Deep Dark). Netherite: astrálio (End).",
                 "Diamond: cobalt, titanium, platinum, tungsten, brasanium (Nether), umbralium (Deep Dark). Netherite: astralium (End).");
-        t("metals.3", "Minério bruto no forno de fundição rende 120 mB (lingote = 90).", "Raw ore in the smelting furnace gives 120 mB (ingot = 90).");
+        t("metals.3", "No cadinho: minério bruto rende 90 mB (lingote = 90); triturado, 60 cada (2 por minério = 120).",
+                "In a crucible: raw ore gives 90 mB (ingot = 90); crushed ore 60 each (2 per ore = 120).");
         t("metals.4", "Outros biomas: Cromo (Badlands) · Bismuto (pântanos) · Oricalco (oceano profundo) · Mithril (picos nevados, bem alto) · Adamantita (Floresta Escura, bem fundo) · Lumínio (Cavernas Exuberantes).",
                 "Other biomes: Chromium (Badlands) · Bismuth (swamps) · Orichalcum (deep ocean) · Mithril (snowy peaks, high up) · Adamantite (Dark Forest, deep) · Luminium (Lush Caves).");
         t("metals.5", "Poderes: oricalco respira na água · mithril é leve · adamantita é a mais dura · lumínio dá visão noturna e faz brilhar quem você acerta · aço inox não gasta na água · bismuto rende mais metal.",
@@ -48,10 +45,10 @@ public final class ModGuideTexts {
                 "What each ore needs: tin, zinc, lead, bismuth = 1 · silver, nickel, chromium = 2 · cobalt, titanium, platinum, orichalcum, mithril, luminium = 3 · adamantite, brasanium, umbralium, tungsten = 4 · astralium = 5.");
 
         t("melting_table.title", "Tabela de Fusão", "Melting Table");
-        t("melting_table.1", "Nível 1: Estanho 232° · Bismuto 271° · Chumbo 327° · Zinco 420° · Latão 930° · Bronze 950° · Prata 962° · Electrum 1.000° · Ouro 1.064° · Cobre 1.085°",
-                "Level 1: Tin 232° · Bismuth 271° · Lead 327° · Zinc 420° · Brass 930° · Bronze 950° · Silver 962° · Electrum 1,000° · Gold 1,064° · Copper 1,085°");
-        t("melting_table.2", "Nível 2: Aço 1.450° · Aço-níquel 1.450° · Níquel 1.455° · Cobalto 1.495° · Ferro 1.538°\nNível 3: Titânio 1.668° · Platina 1.768°\nNível 4: Brasânio 2.600° · Carbeto 2.870° · Umbrálio 3.200° · Tungstênio 3.422°\nNível 5: Aurorita 3.600° · Astrálio 3.800°",
-                "Level 2: Steel 1,450° · Nickel steel 1,450° · Nickel 1,455° · Cobalt 1,495° · Iron 1,538°\nLevel 3: Titanium 1,668° · Platinum 1,768°\nLevel 4: Brasanium 2,600° · Carbide 2,870° · Umbralium 3,200° · Tungsten 3,422°\nLevel 5: Aurorite 3,600° · Astralium 3,800°");
+        t("melting_table.1", "Cadinho de cerâmica (até 1.800°): Estanho 232° · Bismuto 271° · Chumbo 327° · Zinco 420° · Latão 930° · Bronze 950° · Prata 962° · Electrum 1.000° · Ouro 1.064° · Cobre 1.085° · Oricalco 1.350° · Aço 1.450° · Níquel 1.455° · Cobalto 1.495° · Lumínio 1.500° · Ferro 1.538° · Titânio 1.668° · Platina 1.768°",
+                "Ceramic crucible (up to 1,800°): Tin 232° · Bismuth 271° · Lead 327° · Zinc 420° · Brass 930° · Bronze 950° · Silver 962° · Electrum 1,000° · Gold 1,064° · Copper 1,085° · Orichalcum 1,350° · Steel 1,450° · Nickel 1,455° · Cobalt 1,495° · Luminium 1,500° · Iron 1,538° · Titanium 1,668° · Platinum 1,768°");
+        t("melting_table.2", "Cadinho refratário (até 4.000°): Cromo 1.907° · Mithril 2.100° · Brasânio 2.600° · Carbeto 2.870° · Adamantita 3.100° · Umbrálio 3.200° · Tungstênio 3.422° · Aurorita 3.600° · Astrálio 3.800° · Lendários 3.550° a 3.900°",
+                "Refractory crucible (up to 4,000°): Chromium 1,907° · Mithril 2,100° · Brasanium 2,600° · Carbide 2,870° · Adamantite 3,100° · Umbralium 3,200° · Tungsten 3,422° · Aurorite 3,600° · Astralium 3,800° · Legendary 3,550° to 3,900°");
 
         t("molten.title", "Metal Fundido", "Molten Metal");
         t("molten.1", "Lingote 90 mB · pepita 10 mB · bloco 810 mB · balde 1.000 mB.", "Ingot 90 mB · nugget 10 mB · block 810 mB · bucket 1,000 mB.");
@@ -62,65 +59,32 @@ public final class ModGuideTexts {
         t("molds.2", "Acima de 2.000 °C use argila refratária:", "Above 2,000 °C use refractory clay:");
         t("molds.3", "Queime o molde cru. Cerâmica: 10 usos. Refratário: 20.", "Fire the unfired mold. Ceramic: 10 uses. Refractory: 20.");
 
-        t("furnace.title", "Forno de Fundição", "Smelting Furnace");
-        t("furnace.0", "O forno pronto, com torneira e molde.", "The finished furnace, with faucet and mold.");
-        t("furnace.1", "Do barro ao bloco de tijolos:", "From clay to brick block:");
-        t("furnace.1a", "1. Argila + areia = 2 barros.", "1. Clay + sand = 2 furnace clay.");
-        t("furnace.1b", "2. Queime o barro na fornalha.", "2. Fire the clay in a furnace.");
-        t("furnace.1c", "3. 4 tijolos = 1 bloco. São 14 blocos.", "3. 4 bricks = 1 block. You need 14.");
-        t("furnace.1d", "4. Controlador e Boca de Fogo:", "4. Controller and Firebox:");
-        t("furnace.2", "Dois anéis de tijolos, um em cima do outro. O MEIO FICA OCO: nenhum bloco dentro, até o chão (grama não atrapalha). A boca de fogo vai no meio da frente do anel de baixo; o controlador logo acima dela.",
-                "Two rings of bricks, one on top of the other. THE MIDDLE STAYS HOLLOW: no block inside, down to the ground (grass is fine). The firebox goes in the middle of the front of the bottom ring; the controller right above it.");
-        t("furnace.3", "Combustível: madeira 900° · carvão 1.300° · coque 1.700° · blaze 2.400° · brasânio 3.000°.",
-                "Fuel: wood 900° · coal 1,300° · coke 1,700° · blaze 2,400° · brasanium 3,000°.");
-        t("furnace.4", "Acima do limite da parede os tijolos racham. Troque os rachados!", "Above the wall limit bricks crack. Replace cracked ones!");
-        t("furnace.5", "3 itens e 1.000 mB por bloco oco. Mais quente = mais rápido.", "3 items and 1,000 mB per hollow block. Hotter = faster.");
-        t("furnace.slab", "Laje de Aquecimento: em cima da parede. Ponha a peça fria nela para esquentar de novo (até 3 vezes).",
-                "Heating Slab: on top of the wall. Put a cold piece on it to heat it again (up to 3 times).");
-
-        t("furnaces.title", "Os 5 Fornos", "The 5 Furnaces");
-        t("furnaces.intro", "Mesmo formato; a parede decide nível e temperatura.", "Same shape; the wall sets the level and temperature.");
-        t("furnaces.l1", "Nível 1 · 1.200 °C", "Level 1 · 1,200 °C");
-        t("furnaces.l1.text", "Tijolos de Barro.", "Furnace Bricks.");
-        t("furnaces.l2", "Nível 2 · 1.600 °C", "Level 2 · 1,600 °C");
-        t("furnaces.l2.text", "Tijolos comuns. Libera ferro e aço.", "Vanilla bricks. Unlocks iron and steel.");
-        t("furnaces.l3", "Nível 3 · 2.200 °C", "Level 3 · 2,200 °C");
-        t("furnaces.l3.text", "Tijolos Refratários. Libera titânio e platina.", "Refractory Bricks. Unlocks titanium and platinum.");
-        t("furnaces.l4", "Nível 4 · 3.500 °C", "Level 4 · 3,500 °C");
-        t("furnaces.l4.text", "Basalto do Nether. Libera brasânio, umbrálio e tungstênio.", "Nether Basalt. Unlocks brasanium, umbralium and tungsten.");
-        t("furnaces.l5", "Nível 5 · 4.000 °C", "Level 5 · 4,000 °C");
-        t("furnaces.l5.text", "Tijolos Astrais. Libera astrálio e aurorita.", "Astral Bricks. Unlocks astralium and aurorite.");
-
-        t("casting.title", "Torneira e Fundição", "Faucet and Casting");
-        t("casting.1", "Torneira na parede do forno, virada para fora:", "Faucet on the furnace wall, pointing out:");
-        t("casting.2", "Molde embaixo da torneira. Escolha o metal na tela e clique na torneira.",
-                "Mold under the faucet. Pick the metal on the screen and click the faucet.");
+        t("casting.title", "Moldes e Fundição", "Molds and Casting");
+        t("casting.1", "Ponha o molde queimado no chão. Com o cadinho na Tenaz, clique no molde: o metal desce.",
+                "Put the fired mold on the ground. With the crucible in your Tongs, click the mold: the metal pours in.");
+        t("casting.2", "Um cadinho enche vários moldes até esvaziar. Lingote e bloco aceitam o que sobrar.",
+                "One crucible fills several molds until it is empty. Ingot and block molds take what is left.");
         t("casting.3", "A peça sai quente: pegue com a Tenaz!", "The piece comes out hot: take it with Tongs!");
         t("casting.4", "Esfria em 1 minuto. Acima de 2.000 °C só molde refratário.", "Cools in 1 minute. Above 2,000 °C only refractory molds.");
 
-        t("bellows.title", "Soprador e Fole", "Blower and Bellows");
-        t("bellows.1", "Sem soprador o fogo para em 60%. O Soprador (girado pelo mecanismo) leva a 100% e 3x mais rápido:",
-                "Without a blower the fire stops at 60%. The Blower (turned by the mechanism) takes it to 100%, 3x faster:");
-        t("bellows.2", "Foles somam até +30%. Manual = cliques; mecânico = girado pelo mecanismo (veja Mecanismo).", "Bellows add up to +30%. Manual = clicks; mechanical = turned by the mechanism (see Mechanism).");
+        t("bellows.title", "Ventaneira e Fole", "Tuyere and Bellows");
+        t("bellows.1", "A Ventaneira é uma pedra com um tubo: encoste-a no Chão da Forja.", "The Tuyere is a stone with a pipe: put it against the Forge Hearth.");
+        t("bellows.2", "Ponha o Fole encostado nela e clique: cada sopro vale para todos os chãos ligados (+3% por clique, até +30%). Parou de soprar, o extra some.",
+                "Put the Bellows against it and click: each puff goes to every joined hearth (+3% per click, up to +30%). Stop and the extra fades.");
 
         t("alloys.title", "Ligas", "Alloys");
-        t("alloys.1", "Derreta os metais juntos na proporção certa. Carbono = pó de carvão:",
-                "Melt metals together in the right proportion. Carbon = coal dust:");
+        t("alloys.1", "Derreta os metais juntos no mesmo cadinho, na proporção certa. Carbono = pó de carvão:",
+                "Melt metals together in the same crucible, in the right proportion. Carbon = coal dust:");
         t("alloys.2", "Bronze 9 cobre:1 estanho · Latão 2 cobre:1 zinco · Electrum 1 ouro:1 prata · Aço 98 ferro:2 carbono · Aço-níquel 9 aço:1 níquel · Carbeto 93 tungstênio:7 carbono · Aurorita 3 astrálio:1 platina · Aço inox 85 aço:15 cromo",
                 "Bronze 9 copper:1 tin · Brass 2 copper:1 zinc · Electrum 1 gold:1 silver · Steel 98 iron:2 carbon · Nickel steel 9 steel:1 nickel · Carbide 93 tungsten:7 carbon · Aurorite 3 astralium:1 platinum · Stainless steel 85 steel:15 chromium");
-        t("alloys.3", "A tela avisa qual liga quase deu certo.", "The screen tells you which alloy almost worked.");
-
-        t("levels.title", "Forno 5x5", "The 5x5 Furnace");
-        t("levels.1", "Anéis 5x5, até 5 de altura: mais metal, esquenta mais devagar.", "5x5 rings, up to 5 high: more metal, heats slower.");
-        t("levels.2", "O nível é o da parede mais fraca.", "The level is that of the weakest wall.");
-        t("levels.3", "Veja \"Os 5 Fornos\" e a \"Tabela de Fusão\".", "See \"The 5 Furnaces\" and the \"Melting Table\".");
+        t("alloys.3", "Quando tudo derrete na proporção e no calor da liga, o metal vira a liga.", "When everything is molten in proportion and hot enough for the alloy, it turns into the alloy.");
 
         t("anvil.title", "Bigorna e Qualidade", "Anvil and Quality");
         t("anvil.1", "Peça quente na bigorna, clique com o martelo:", "Hot piece on the anvil, click with the hammer:");
         t("anvil.2", "Clique ou Espaço no amarelo. Perfeito +8 · bom +3 · erro −5 de pureza.",
                 "Click or Space on the yellow. Perfect +8 · good +3 · miss −5 purity.");
-        t("anvil.3", "Pureza: Rústica <20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Fria? Laje de Aquecimento:",
-                "Purity: Rustic <20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Heating Slab:");
+        t("anvil.3", "Pureza: Rústica <20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Fria? Reaqueça na laje ou na grelha da forja.",
+                "Purity: Rustic <20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Reheat it on the forge's slab or grill.");
         t("anvil.4", "Martelo de metal melhor = zona maior e marcador lento. Perfeitos seguidos: +1% por golpe (até +15%).",
                 "Better metal hammer = wider zone, slower marker. Perfects in a row: +1% each (up to +15%).");
 
@@ -142,8 +106,8 @@ public final class ModGuideTexts {
         t("armor.2", "Titânio leve · chumbo segura empurrões · prata contra mortos-vivos.", "Titanium light · lead resists knockback · silver vs undead.");
 
         t("recycling.title", "Reciclagem", "Recycling");
-        t("recycling.1", "Ferramentas e armaduras vanilla devolvem metade. Peças fundidas voltam inteiras; itens forjados, metade.",
-                "Vanilla tools and armor give back half. Cast pieces come back whole; forged items, half.");
+        t("recycling.1", "No cadinho: ferramentas e armaduras vanilla devolvem metade. Peças fundidas voltam inteiras; itens forjados, metade.",
+                "In a crucible: vanilla tools and armor give back half. Cast pieces come back whole; forged items, half.");
 
         t("all_recipes.title", "Todas as Receitas", "All Recipes");
         t("all_recipes.1", "Tudo na Bancada de Metalurgia (4x4).", "Everything in the Metalworking Table (4x4).");

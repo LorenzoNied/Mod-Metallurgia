@@ -34,6 +34,19 @@ public class ForgedItem extends Item {
         return super.use(level, player, hand);
     }
 
+    /** Forged tongs holding a crucible set it down on the ground, like the basic tongs. */
+    @Override
+    public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
+        if (kind == ForgedKind.TONGS) return com.metallurgia.casting.TongsItem.setDown(context);
+        return super.useOn(context);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> builder, net.minecraft.world.item.TooltipFlag flag) {
+        if (kind == ForgedKind.TONGS) com.metallurgia.casting.TongsItem.held(stack, builder);
+    }
+
     /** Sword-like weapons sweep (hit enemies around the target), like vanilla swords. */
     @Override
     public Component getName(ItemStack stack) {

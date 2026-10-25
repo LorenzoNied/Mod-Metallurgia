@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 10,
-  "ingredient": "metallurgia:abyssite_nugget",
-  "metal": "metallurgia:abyssite"
-}

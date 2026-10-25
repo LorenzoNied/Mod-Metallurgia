@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "minecraft:iron_ore",
-  "metal": "metallurgia:iron"
-}

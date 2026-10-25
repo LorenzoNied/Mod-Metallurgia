@@ -60,38 +60,29 @@ public final class ModCreativeTabs {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SMELTING = TABS.register("smelting", () -> FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.metallurgia.smelting"))
-            .icon(() -> ModItems.FURNACE_CONTROLLER.toStack())
+            .icon(() -> ModItems.FORGE_HEARTH.toStack())
             .displayItems((parameters, output) -> {
                 output.accept(ModItems.GUIDE_BOOK);
                 output.accept(ModItems.METALWORKING_TABLE);
                 output.accept(ModItems.SHAPING_TABLE);
                 output.accept(ModItems.SMITHING_BENCH);
                 output.accept(ModItems.FORGING_ANVIL);
-                // Furnace.
-                output.accept(ModItems.FURNACE_CLAY);
-                output.accept(ModItems.FURNACE_BRICK);
-                output.accept(ModItems.FURNACE_BRICKS);
-                output.accept(ModItems.CRACKED_FURNACE_BRICKS);
-                output.accept(ModItems.FURNACE_CONTROLLER);
-                output.accept(ModItems.FIREBOX);
-                output.accept(ModItems.CHIMNEY);
-                for (var item : List.of(ModItems.CRACKED_BRICKS, ModItems.REFRACTORY_BRICK, ModItems.REFRACTORY_BRICKS,
-                        ModItems.CRACKED_REFRACTORY_BRICKS, ModItems.NETHER_BASALT_BRICKS, ModItems.CRACKED_NETHER_BASALT_BRICKS,
-                        ModItems.ASTRAL_BRICK, ModItems.ASTRAL_BRICKS, ModItems.CRACKED_ASTRAL_BRICKS)) {
-                    output.accept(item);
-                }
+                // The forge: hearth, crucibles, grill on its pulley and crank, tuyere and bellows.
+                output.accept(ModItems.FORGE_HEARTH);
+                ModItems.CERAMIC_CRUCIBLES.values().forEach(output::accept);
+                output.accept(ModItems.REFRACTORY_BRICK);
+                ModItems.REFRACTORY_CRUCIBLES.values().forEach(output::accept);
+                output.accept(ModItems.FORGE_GRILL);
+                output.accept(ModItems.FORGE_PULLEY);
+                output.accept(ModItems.FORGE_CRANK);
+                output.accept(ModItems.TUYERE);
                 output.accept(ModItems.BELLOWS);
-                output.accept(ModItems.MECHANICAL_BELLOWS);
-                output.accept(ModItems.BLOWER);
-                ModItems.KINETIC.values().forEach(output::accept); // mechanism
-                output.accept(ModItems.MECHANICAL_HAMMER);
                 output.accept(ModItems.LAPIDARY_TABLE);
                 output.accept(ModItems.CHISEL);
                 ModItems.GEMS.values().forEach(output::accept); // rough gems
                 for (Metal gem : Metal.gemOres()) ModBlocks.ORES.get(gem).values().forEach(output::accept);
                 output.accept(ModItems.HEATING_SLAB);
                 output.accept(ModItems.CRUSHER);
-                output.accept(ModItems.SKIMMER);
                 output.accept(ModItems.SLAG);
                 output.accept(ModItems.SLAG_BRICKS);
                 ModDecor.ITEMS.values().forEach(map -> map.values().forEach(output::accept)); // decorative metalwork
@@ -101,7 +92,6 @@ public final class ModCreativeTabs {
                 ModItems.ACCESSORIES.values().forEach(output::accept); // accessories
                 output.accept(ModItems.ARCHERY_BENCH);
                 ModItems.CRUSHED.values().forEach(output::accept);
-                output.accept(ModItems.FAUCET);
                 // Molds: refractory clay, then every shape in each of the 4 mold states.
                 output.accept(ModItems.REFRACTORY_CLAY_BALL);
                 parameters.holders().lookup(ModRegistries.MOLD_SHAPE).ifPresent(shapes -> {

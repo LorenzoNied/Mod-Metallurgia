@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 1080,
-  "ingredient": "metallurgia:raw_esperite_block",
-  "metal": "metallurgia:esperite"
-}

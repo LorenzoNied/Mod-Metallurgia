@@ -1,0 +1,13 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "B": "metallurgia:refractory_brick"
+  },
+  "pattern": [
+    "B B",
+    "BBB"
+  ],
+  "result": {
+    "id": "metallurgia:small_refractory_crucible"
+  }
+}

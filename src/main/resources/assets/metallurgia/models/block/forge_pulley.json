@@ -1,0 +1,351 @@
+{
+  "__comment": "Pulley: fixed under the ceiling; the grill chain hangs from it, the crank turns it.",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "iron": "minecraft:block/iron_block",
+    "wheel": "minecraft:block/spruce_planks",
+    "particle": "minecraft:block/iron_block"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        15,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#iron",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#iron",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#iron",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#iron",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#iron",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        6,
+        4
+      ],
+      "to": [
+        13,
+        15,
+        5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron",
+          "uv": [
+            3,
+            11,
+            13,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#iron",
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ]
+        },
+        "north": {
+          "texture": "#iron",
+          "uv": [
+            3,
+            1,
+            13,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#iron",
+          "uv": [
+            3,
+            1,
+            13,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#iron",
+          "uv": [
+            4,
+            1,
+            5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#iron",
+          "uv": [
+            11,
+            1,
+            12,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        6,
+        11
+      ],
+      "to": [
+        13,
+        15,
+        12
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron",
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#iron",
+          "uv": [
+            3,
+            11,
+            13,
+            12
+          ]
+        },
+        "north": {
+          "texture": "#iron",
+          "uv": [
+            3,
+            1,
+            13,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#iron",
+          "uv": [
+            3,
+            1,
+            13,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#iron",
+          "uv": [
+            11,
+            1,
+            12,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#iron",
+          "uv": [
+            4,
+            1,
+            5,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        7,
+        5
+      ],
+      "to": [
+        12,
+        14,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#wheel",
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#wheel",
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#wheel",
+          "uv": [
+            4,
+            2,
+            12,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#wheel",
+          "uv": [
+            4,
+            2,
+            12,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#wheel",
+          "uv": [
+            5,
+            2,
+            11,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#wheel",
+          "uv": [
+            5,
+            2,
+            11,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        9.5,
+        3
+      ],
+      "to": [
+        9,
+        11.5,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron",
+          "uv": [
+            7,
+            3,
+            9,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#iron",
+          "uv": [
+            7,
+            3,
+            9,
+            13
+          ]
+        },
+        "north": {
+          "texture": "#iron",
+          "uv": [
+            7,
+            4.5,
+            9,
+            6.5
+          ]
+        },
+        "south": {
+          "texture": "#iron",
+          "uv": [
+            7,
+            4.5,
+            9,
+            6.5
+          ]
+        },
+        "west": {
+          "texture": "#iron",
+          "uv": [
+            3,
+            4.5,
+            13,
+            6.5
+          ]
+        },
+        "east": {
+          "texture": "#iron",
+          "uv": [
+            3,
+            4.5,
+            13,
+            6.5
+          ]
+        }
+      }
+    }
+  ]
+}

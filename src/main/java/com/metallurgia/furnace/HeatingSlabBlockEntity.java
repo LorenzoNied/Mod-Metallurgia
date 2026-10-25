@@ -1,41 +1,61 @@
 package com.metallurgia.furnace;
 
-import com.metallurgia.casting.CastPieces;
-import com.metallurgia.casting.Heat;
-import com.metallurgia.config.FurnaceConfig;
-import com.metallurgia.metal.Metal;
+import com.metallurgia.forge.CrucibleBlockEntity;
+import com.metallurgia.forge.CrucibleHolder;
+import com.metallurgia.forge.Crucibles;
+import com.metallurgia.forge.ForgeHeat;
+import com.metallurgia.forge.HeatColor;
+import com.metallurgia.forge.Reheat;
 import com.metallurgia.registry.ModBlockEntities;
-import com.metallurgia.registry.ModDataComponents;
-import com.metallurgia.registry.ModRegistries;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * Holds one cast piece on top of a furnace. The furnace controller calls {@link #heat} every tick:
- * when the piece is below its working temperature and the furnace is above it, the piece becomes
- * hot again after a few seconds (reheatTicks), at most maxReheats times. Purity is kept.
+ * The heating slab in the middle of a 3x3 forge (8 hearths around it). It holds a crucible of any
+ * size, or one cast piece to reheat (see {@link Reheat}); its heat is the average of the 8 hearths
+ * ({@link ForgeHeat#slab}). Out of a forge it gives no heat.
  */
-public class HeatingSlabBlockEntity extends BlockEntity {
+public class HeatingSlabBlockEntity extends BlockEntity implements CrucibleHolder {
     private ItemStack piece = ItemStack.EMPTY;
+    private ItemStack crucible = ItemStack.EMPTY;
     private int progress;
+    private float heat;
+    private int lastLook = Integer.MIN_VALUE;
 
     public HeatingSlabBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.HEATING_SLAB.get(), pos, state);
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, HeatingSlabBlockEntity slab) {
+        ServerLevel server = (ServerLevel) level;
+        slab.heat = ForgeHeat.slab(level, pos);
+        if (!slab.crucible.isEmpty() && Crucibles.tick(server, pos, slab.crucible, slab.heat)) {
+            slab.crucible = ItemStack.EMPTY;
+        }
+        if (!slab.piece.isEmpty()) {
+            ItemStack[] hot = new ItemStack[1];
+            slab.progress = Reheat.tick(server, pos, slab.piece, slab.heat, slab.progress, hot);
+            if (hot[0] != null) slab.setPiece(hot[0]);
+        }
+        slab.setChanged();
+        int look = CrucibleBlockEntity.look(level, slab.crucible) + Math.round(HeatColor.strength(slab.heat) * 8) * 7919 + (slab.piece.isEmpty() ? 0 : slab.piece.hashCode());
+        if (look != slab.lastLook) {
+            slab.lastLook = look;
+            level.sendBlockUpdated(pos, state, state, 3);
+        }
     }
 
     public ItemStack piece() {
@@ -45,64 +65,65 @@ public class HeatingSlabBlockEntity extends BlockEntity {
     public void setPiece(ItemStack stack) {
         piece = stack;
         progress = 0;
-        setChanged();
-        if (level != null && !level.isClientSide()) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-        }
+        changed();
     }
 
-    /** One tick of heat from the furnace below. */
-    public void heat(ServerLevel level, float furnaceTemperature) {
-        Metal metal = piece.get(ModDataComponents.CAST_METAL.get());
-        var shape = piece.get(ModDataComponents.MOLD_SHAPE.get());
-        if (!FurnaceControllerBlockEntity.canReheat(piece) || metal == null || shape == null
-                || piece.getOrDefault(ModDataComponents.REHEATS.get(), 0) >= FurnaceConfig.MAX_REHEATS.get()) {
-            progress = 0;
-            return;
-        }
-        int meltingPoint = level.registryAccess().lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal))
-                .map(h -> h.value().meltingPoint()).orElse(1000);
-        int work = (int) Math.round(meltingPoint * FurnaceConfig.WORK_TEMPERATURE.get());
-        Heat heat = piece.get(ModDataComponents.HEAT.get());
-        int pieceTemperature = heat == null ? FurnaceConfig.AMBIENT_TEMPERATURE.get() : heat.temperature(level.getGameTime());
-        if (pieceTemperature >= work || furnaceTemperature < work) {
-            progress = 0; // still hot enough to hammer, or the furnace is too cold: nothing to do
-            return;
-        }
-        if (level.getGameTime() % 10 == 0) {
-            level.sendParticles(ParticleTypes.SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 0.6, worldPosition.getZ() + 0.5,
-                    1, 0.15, 0.02, 0.15, 0.01);
-        }
-        if (++progress >= FurnaceConfig.REHEAT_TICKS.get()) {
-            ItemStack hot = CastPieces.hot(metal, shape, new Heat(level.getGameTime(), Math.min((int) furnaceTemperature, meltingPoint)));
-            CastPieces.copyForging(piece, hot);
-            hot.set(ModDataComponents.REHEATS.get(), piece.getOrDefault(ModDataComponents.REHEATS.get(), 0) + 1);
-            level.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4F, 1.4F);
-            setPiece(hot);
+    /** The heat it gets from the forge now (server side). */
+    public float heat() {
+        return heat;
+    }
+
+    @Override
+    public ItemStack crucible() {
+        return crucible;
+    }
+
+    @Override
+    public void setCrucible(ItemStack stack) {
+        crucible = stack;
+        changed();
+    }
+
+    /** Any crucible, if no piece lies on it. */
+    @Override
+    public boolean fits(ItemStack other) {
+        return piece.isEmpty();
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null && !level.isClientSide()) {
+            lastLook = Integer.MIN_VALUE;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
     }
 
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        if (level != null && !piece.isEmpty()) {
-            Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, piece);
-        }
+        if (level == null) return;
+        if (!piece.isEmpty()) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, piece);
+        if (!crucible.isEmpty()) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, crucible);
+        piece = crucible = ItemStack.EMPTY;
     }
 
-    // ---- saving and client sync (the renderer shows the piece lying on the slab) ----
+    // ---- saving and client sync (the renderer shows the piece or the crucible on the slab) ----
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         piece = input.read("piece", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        crucible = input.read("crucible", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         progress = input.getIntOr("progress", 0);
+        heat = input.getFloatOr("heat", 0F);
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         if (!piece.isEmpty()) output.store("piece", ItemStack.CODEC, piece);
+        if (!crucible.isEmpty()) output.store("crucible", ItemStack.CODEC, crucible);
         output.putInt("progress", progress);
+        output.putFloat("heat", heat);
     }
 
     @Override

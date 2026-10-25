@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "B": "minecraft:iron_bars",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "IBBI",
+    "BBBB",
+    "IBBI"
+  ],
+  "result": {
+    "id": "metallurgia:forge_grill"
+  }
+}

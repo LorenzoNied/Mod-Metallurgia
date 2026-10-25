@@ -1,0 +1,58 @@
+package com.metallurgia.forge;
+
+import com.metallurgia.casting.CastPieces;
+import com.metallurgia.casting.Heat;
+import com.metallurgia.config.FurnaceConfig;
+import com.metallurgia.metal.Metal;
+import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModItems;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * Reheating a cast piece in the forge (on the heating slab or the grill): when the piece is below
+ * its working temperature and the forge is above it, it becomes hot again after a few seconds
+ * (reheatTicks), at most maxReheats times. Purity and forging progress are kept.
+ */
+public final class Reheat {
+    private Reheat() {}
+
+    /** Cast pieces (hot or cold) can be reheated to be hammered again. */
+    public static boolean canReheat(ItemStack stack) {
+        return stack.is(ModItems.HOT_PIECE.get()) || stack.is(ModItems.CAST_PIECE.get());
+    }
+
+    /**
+     * One tick of heat. {@code progress} is the piece's reheating progress (ticks), kept by the holder.
+     * Returns the new progress; when the piece became hot, {@code out[0]} is the new hot piece.
+     */
+    public static int tick(ServerLevel level, BlockPos pos, ItemStack piece, float heat, int progress, ItemStack[] out) {
+        out[0] = null;
+        Metal metal = piece.get(ModDataComponents.CAST_METAL.get());
+        var shape = piece.get(ModDataComponents.MOLD_SHAPE.get());
+        if (!canReheat(piece) || metal == null || shape == null
+                || piece.getOrDefault(ModDataComponents.REHEATS.get(), 0) >= FurnaceConfig.MAX_REHEATS.get()) {
+            return 0;
+        }
+        int meltingPoint = Crucibles.meltingPoint(level.registryAccess(), metal);
+        int work = (int) Math.round(meltingPoint * FurnaceConfig.WORK_TEMPERATURE.get());
+        Heat current = piece.get(ModDataComponents.HEAT.get());
+        int temperature = current == null ? FurnaceConfig.AMBIENT_TEMPERATURE.get() : current.temperature(level.getGameTime());
+        if (temperature >= work || heat < work) return 0; // still hot enough to hammer, or the forge is too cold
+        if (level.getGameTime() % 10 == 0) {
+            level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 1, 0.15, 0.02, 0.15, 0.01);
+        }
+        if (++progress < FurnaceConfig.REHEAT_TICKS.get()) return progress;
+        ItemStack hot = CastPieces.hot(metal, shape, new Heat(level.getGameTime(), Math.min((int) heat, meltingPoint)));
+        CastPieces.copyForging(piece, hot);
+        hot.set(ModDataComponents.REHEATS.get(), piece.getOrDefault(ModDataComponents.REHEATS.get(), 0) + 1);
+        level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4F, 1.4F);
+        out[0] = hot;
+        return 0;
+    }
+}

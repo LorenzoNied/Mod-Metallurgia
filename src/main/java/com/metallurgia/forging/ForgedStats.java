@@ -226,9 +226,9 @@ public final class ForgedStats {
         }
     }
 
-    /** The furnace level a metal needs (1 to 5): how "strong" it is. */
+    /** The tier of a metal (1 to 5): how "strong" it is. */
     public static int metalLevel(HolderLookup.Provider registries, Metal metal) {
-        return registries.lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal)).map(h -> h.value().furnaceLevel()).orElse(1);
+        return registries.lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal)).map(h -> h.value().tier()).orElse(1);
     }
 
     private static Identifier id(String path) {

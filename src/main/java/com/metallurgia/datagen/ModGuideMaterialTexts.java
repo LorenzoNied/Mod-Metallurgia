@@ -29,7 +29,7 @@ public final class ModGuideMaterialTexts {
             {"platinum", "Raro, bem fundo (Y -64 a -40).", "Rare, very deep (Y -64 to -40).",
                     "Muito fácil de encantar.", "Very easy to enchant."},
             {"brasanium", "No Nether, entre Y 10 e 40.", "In the Nether, between Y 10 and 40.",
-                    "Armas incendeiam o alvo. Em pó, é o combustível mais quente do forno.", "Weapons set the target on fire. As dust it is the hottest furnace fuel."},
+                    "Armas incendeiam o alvo. Em pó, é o combustível mais quente da forja.", "Weapons set the target on fire. As dust it is the hottest forge fuel."},
             {"umbralium", "Só no Deep Dark, bem fundo.", "Only in the Deep Dark, very deep.",
                     "Armas roubam 10% do dano como vida.", "Weapons steal 10% of the damage as health."},
             {"tungsten", "Muito raro, no fundo do mundo (Y -64 a -48).", "Very rare, at the bottom of the world (Y -64 to -48).",
@@ -111,28 +111,26 @@ public final class ModGuideMaterialTexts {
 
     /** The smith's notes: key, pt, en. */
     private static final String[][] NOTES = {
-            {"furnace", "Fogo baixo não derrete nada difícil: sem soprador o fogo para em 60% da temperatura do combustível.",
-                    "A low fire melts nothing hard: without a blower the fire stops at 60% of the fuel's temperature."},
-            {"furnaces", "Para o tungstênio e o astrálio, só forno nível 4 ou 5: tijolos de basalto do Nether e tijolos astrais.",
-                    "For tungsten and astralium, only a level 4 or 5 furnace: Nether basalt bricks and astral bricks."},
+            {"forge", "A vara de blaze esquenta quase o dobro de rápido que o carvão e chega a 3.000 °C: guarde para os metais duros.",
+                    "A blaze rod heats almost twice as fast as coal and reaches 3,000 °C: keep it for the hard metals."},
+            {"forges", "Tungstênio e astrálio só derretem com vara de blaze ou pó de brasânio na forja 3x3, com o fole soprando.",
+                    "Tungsten and astralium only melt with blaze rods or brasanium dust in a 3x3 forge, with the bellows blowing."},
             {"casting", "Acima de 2.000 °C o molde de cerâmica racha: use o molde refratário.", "Above 2,000 °C the ceramic mold cracks: use the refractory mold."},
-            {"slag", "Funda o minério triturado: ele sai com menos escória que o minério bruto.", "Melt crushed ore: it gives less slag than raw ore."},
             {"alloys", "Na liga, conta a proporção, não a ordem: coloque os metais em qualquer ordem.", "In an alloy the proportions count, not the order: add the metals in any order."},
-            {"alloys.heat", "O forno precisa chegar no ponto de fusão do metal mais difícil da liga.", "The furnace must reach the melting point of the hardest metal in the alloy."},
-            {"anvil", "Bata enquanto a peça brilha: abaixo de 60% do ponto de fusão ela não aceita golpes. Uma chapa aquecida esquenta de novo.",
-                    "Strike while the piece glows: below 60% of its melting point it takes no blows. A heating slab warms it again."},
+            {"alloys.heat", "O cadinho precisa chegar no ponto de fusão da liga para ela se formar.", "The crucible must reach the alloy's melting point for it to form."},
+            {"anvil", "Bata enquanto a peça brilha: abaixo de 60% do ponto de fusão ela não aceita golpes. A forja esquenta de novo.",
+                    "Strike while the piece glows: below 60% of its melting point it takes no blows. The forge warms it again."},
             {"anvil.streak", "Golpes perfeitos seguidos ficam guardados na peça e viram bônus no item pronto.", "Perfect strikes in a row are kept on the piece and become a bonus on the finished item."},
             {"tempering", "Cada cor da têmpera muda o dano e a durabilidade: olhe a dica no item antes de travar a cor.",
                     "Each temper color changes damage and durability: read the hint on the item before you lock the color."},
             {"assembly", "Na bancada, bata os rebites no brilho: cada acerto dá +2 de pureza; fora do ritmo o rebite fica frouxo.",
                     "On the bench, strike the rivets on the spark: each hit gives +2 purity; off the beat the rivet is loose."},
-            {"mechanism", "Duas rodas d'água na mesma rede somam a força; o moinho de vento rende mais no alto e na chuva.",
-                    "Two water wheels in one network add up their power; the windmill gives more up high and in rain."},
             {"combat", "Espere a barrinha ficar rosa antes de soltar: a habilidade carregada bate 50% mais forte.", "Wait for the bar to turn pink before letting go: the charged skill hits 50% harder."},
             {"gems", "Os cortes limpos sobem a pureza da peça: lapide no ritmo do brilho.", "Clean cuts raise the piece's purity: cut on the beat of the sparkle."},
             {"damascus", "Três dobras com níquel transformam o aço em Damasco.", "Three folds with nickel turn steel into Damascus."},
             {"runes", "As runas gravadas ficam na arma para sempre: escolha bem.", "Engraved runes stay on the weapon for good: choose well."},
-            {"legendary", "Prepare um forno nível 5 bem quente: pó de brasânio, soprador, foles e chaminé.", "Prepare a very hot level 5 furnace: brasanium dust, blower, bellows and chimney."}};
+            {"legendary", "Prepare a grelha bem baixa sobre a brasa, com pó de brasânio ou vara de blaze, o fole soprando e um cadinho refratário.",
+                    "Lower the grill right over the embers, with brasanium dust or blaze rods, the bellows blowing and a refractory crucible."}};
 
     public static void add(BiConsumer<String, String> out, boolean pt) {
         for (String[] m : MATERIALS) {
@@ -147,7 +145,6 @@ public final class ModGuideMaterialTexts {
                 {"locked.short", "??? (nível %s)", "??? (level %s)"},
                 {"locked.text", "Esta parte do manual ainda está em branco.", "This part of the manual is still blank."},
                 {"locked.level", "Alcance ferreiro nível %s.", "Reach smith level %s."},
-                {"locked.flag.mechanism", "Ou faça a sua primeira peça de mecanismo (um eixo, por exemplo).", "Or make your first mechanism part (a shaft, for example)."},
                 {"locked.flag.gem", "Ou encontre a sua primeira pedra preciosa.", "Or find your first gem."},
                 {"locked.flag.legendary", "Ou encontre um metal lendário (Nether ou End).", "Or find a legendary metal (Nether or End)."},
                 {"progress.title", "Progresso", "Progress"},
@@ -164,7 +161,7 @@ public final class ModGuideMaterialTexts {
                 {"material.kind.gem", "Pedra preciosa", "Gem"},
                 {"material.kind.crystal", "Cristal mágico (lendário)", "Magic crystal (legendary)"},
                 {"material.alloy_of", "Liga de: %s", "Alloy of: %s"},
-                {"material.melts", "Funde a %s °C · forno nível %s", "Melts at %s °C · furnace level %s"},
+                {"material.melts", "Funde a %s °C · cadinho %s", "Melts at %s °C · %s crucible"},
                 {"material.cut", "Não derrete: é lapidado na Mesa de Lapidação.", "Does not melt: it is cut on the Lapidary Table."},
                 {"material.element", "Elemento: %s", "Element: %s"},
                 {"material.signature", "Poder exclusivo: %s", "Exclusive power: %s"},

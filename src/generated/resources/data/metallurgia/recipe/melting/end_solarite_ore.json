@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:end_solarite_ore",
-  "metal": "metallurgia:solarite"
-}

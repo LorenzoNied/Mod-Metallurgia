@@ -10,7 +10,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.furnace.FurnaceFuel;
-import com.metallurgia.furnace.FurnaceWall;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 
@@ -34,34 +33,19 @@ import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Extra data attached to existing blocks and items through JSON, e.g. "coal burns at 1300 °C":
- * - data/&lt;namespace&gt;/data_maps/block/furnace_wall.json: which blocks are furnace walls (level, limit),
- * - data/&lt;namespace&gt;/data_maps/item/furnace_fuel.json: which items are fuel (temperature, burn time).
- * Format: {"values": {"minecraft:bricks": {...}, "#minecraft:planks": {...}}} (a "#" key is a block/item tag).
+ * Extra data attached to existing items through JSON, e.g. "coal burns at 1600 °C":
+ * - data/&lt;namespace&gt;/data_maps/item/furnace_fuel.json: which items are forge fuel (temperature, burn time).
+ * Format: {"values": {"minecraft:coal": {...}, "#minecraft:planks": {...}}} (a "#" key is an item tag).
  * Changing the JSON (or a datapack) rebalances without recompiling, and /reload applies it.
- * Fuels are also sent to the players, so the furnace screen knows what it accepts.
+ * Fuels are also sent to the players.
  */
 public final class ModDataMaps {
-    private static final String WALL_FILE = "data_maps/block/furnace_wall.json";
     private static final String FUEL_FILE = "data_maps/item/furnace_fuel.json";
 
-    private static Map<String, FurnaceWall> walls = Map.of();
     private static Map<String, FurnaceFuel> fuels = Map.of();
-
-    public static @Nullable FurnaceWall wall(BlockState state) {
-        FurnaceWall direct = walls.get(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
-        if (direct != null) return direct;
-        for (Map.Entry<String, FurnaceWall> e : walls.entrySet()) {
-            if (e.getKey().startsWith("#") && state.is(TagKey.create(Registries.BLOCK, Identifier.parse(e.getKey().substring(1))))) {
-                return e.getValue();
-            }
-        }
-        return null;
-    }
 
     public static @Nullable FurnaceFuel fuel(ItemStack stack) {
         if (stack.isEmpty()) return null;
@@ -77,21 +61,20 @@ public final class ModDataMaps {
 
     // ---- loading ----
 
-    private record Loaded(Map<String, FurnaceWall> walls, Map<String, FurnaceFuel> fuels) {}
+    private record Loaded(Map<String, FurnaceFuel> fuels) {}
 
     public static void register() {
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "data_maps"),
                 new SimplePreparableReloadListener<Loaded>() {
                     @Override
                     protected Loaded prepare(ResourceManager manager, ProfilerFiller profiler) {
-                        return new Loaded(read(manager, WALL_FILE, FurnaceWall.CODEC), read(manager, FUEL_FILE, FurnaceFuel.CODEC));
+                        return new Loaded(read(manager, FUEL_FILE, FurnaceFuel.CODEC));
                     }
 
                     @Override
                     protected void apply(Loaded loaded, ResourceManager manager, ProfilerFiller profiler) {
-                        walls = loaded.walls();
                         fuels = loaded.fuels();
-                        Metallurgia.LOGGER.info("Loaded {} furnace walls and {} furnace fuels", walls.size(), fuels.size());
+                        Metallurgia.LOGGER.info("Loaded {} forge fuels", fuels.size());
                     }
                 });
 

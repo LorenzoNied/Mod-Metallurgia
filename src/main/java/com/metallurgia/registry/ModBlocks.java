@@ -5,14 +5,11 @@ import java.util.Map;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlock;
-import com.metallurgia.casting.FaucetBlock;
 import com.metallurgia.crafting.MetalworkingTableBlock;
 import com.metallurgia.forging.ForgingAnvilBlock;
 import com.metallurgia.forging.SmithingBenchBlock;
 import com.metallurgia.furnace.BellowsBlock;
 import com.metallurgia.furnace.HeatingSlabBlock;
-import com.metallurgia.furnace.FireboxBlock;
-import com.metallurgia.furnace.FurnaceControllerBlock;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
 import com.metallurgia.mold.ShapingTableBlock;
@@ -82,22 +79,32 @@ public final class ModBlocks {
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
                     .strength(2.5F).sound(SoundType.WOOD).ignitedByLava());
 
-    // ---- furnace (phase 4) ----
+    // ---- the forge: hearths with fuel, crucibles, the grill on its chain, the tuyere for the bellows ----
 
-    // Furnace bricks: hardness like vanilla bricks; wall data (level 1, 1200 °C) is in the furnace_wall data map.
-    public static final DeferredBlock<Block> FURNACE_BRICKS = BLOCKS.registerSimpleBlock("furnace_bricks", () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F));
-    public static final DeferredBlock<Block> CRACKED_FURNACE_BRICKS = BLOCKS.registerSimpleBlock("cracked_furnace_bricks", () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 3.0F));
-    // Chimney: stacked on a wall of the furnace top ring, +5% fire temperature per block (up to 3).
-    public static final DeferredBlock<Block> CHIMNEY = BLOCKS.registerSimpleBlock("chimney", () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F));
-    public static final DeferredBlock<FurnaceControllerBlock> FURNACE_CONTROLLER = BLOCKS.registerBlock("furnace_controller", FurnaceControllerBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops().strength(3.5F));
-    public static final DeferredBlock<FireboxBlock> FIREBOX = BLOCKS.registerBlock("firebox", FireboxBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
-                    .requiresCorrectToolForDrops().strength(3.5F).lightLevel(state -> state.getValue(FireboxBlock.LIT) ? 13 : 0));
+    // Forge hearth: a stone bed for up to 8 pieces of fuel; glows with its heat (HEAT 0..6 gives the light).
+    public static final DeferredBlock<com.metallurgia.forge.HearthBlock> FORGE_HEARTH = BLOCKS.registerBlock("forge_hearth", com.metallurgia.forge.HearthBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
+                    .strength(2.5F, 6.0F).noOcclusion().lightLevel(com.metallurgia.forge.HearthBlock::light));
+    // Placed crucibles (the crucible items place them): no loot table, the block entity drops the crucible with what is inside.
+    public static final DeferredBlock<com.metallurgia.forge.CrucibleBlock> SMALL_CRUCIBLE = crucible("small_crucible", com.metallurgia.forge.CrucibleSize.SMALL);
+    public static final DeferredBlock<com.metallurgia.forge.CrucibleBlock> MEDIUM_CRUCIBLE = crucible("medium_crucible", com.metallurgia.forge.CrucibleSize.MEDIUM);
+    public static final DeferredBlock<com.metallurgia.forge.CrucibleBlock> LARGE_CRUCIBLE = crucible("large_crucible", com.metallurgia.forge.CrucibleSize.LARGE);
+    // The grill hangs on a chain from the pulley; the crank next to the pulley lowers and raises it.
+    public static final DeferredBlock<com.metallurgia.forge.GrillBlock> FORGE_GRILL = BLOCKS.registerBlock("forge_grill", com.metallurgia.forge.GrillBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<com.metallurgia.forge.PulleyBlock> FORGE_PULLEY = BLOCKS.registerBlock("forge_pulley", com.metallurgia.forge.PulleyBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<com.metallurgia.forge.CrankBlock> FORGE_CRANK = BLOCKS.registerBlock("forge_crank", com.metallurgia.forge.CrankBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion());
+    // Tuyere: a stone block with a pipe that takes the air of the bellows into the hearths it touches.
+    public static final DeferredBlock<com.metallurgia.forge.TuyereBlock> TUYERE = BLOCKS.registerBlock("tuyere", com.metallurgia.forge.TuyereBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.5F, 6.0F));
+
+    private static DeferredBlock<com.metallurgia.forge.CrucibleBlock> crucible(String name, com.metallurgia.forge.CrucibleSize size) {
+        return BLOCKS.registerBlock(name, p -> new com.metallurgia.forge.CrucibleBlock(p, size),
+                () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
+                        .strength(0.6F).sound(SoundType.DECORATED_POT).noOcclusion().noLootTable());
+    }
 
     // ---- casting (phase 5) ----
 
@@ -105,25 +112,6 @@ public final class ModBlocks {
     public static final DeferredBlock<CastingMoldBlock> CASTING_MOLD = BLOCKS.registerBlock("casting_mold", CastingMoldBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
                     .strength(0.5F).sound(SoundType.DECORATED_POT).noOcclusion().noLootTable());
-    public static final DeferredBlock<FaucetBlock> FAUCET = BLOCKS.registerBlock("faucet", FaucetBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.COPPER).noOcclusion());
-
-    // ---- furnace levels 2 to 5 (phase 8) ----
-
-    // Vanilla bricks are level 2; this is what they crack into.
-    public static final DeferredBlock<Block> CRACKED_BRICKS = wall("cracked_bricks", MapColor.COLOR_RED, 1.5F);
-    public static final DeferredBlock<Block> REFRACTORY_BRICKS = wall("refractory_bricks", MapColor.SAND, 3.0F);
-    public static final DeferredBlock<Block> CRACKED_REFRACTORY_BRICKS = wall("cracked_refractory_bricks", MapColor.SAND, 2.0F);
-    public static final DeferredBlock<Block> NETHER_BASALT_BRICKS = wall("nether_basalt_bricks", MapColor.COLOR_BLACK, 4.0F);
-    public static final DeferredBlock<Block> CRACKED_NETHER_BASALT_BRICKS = wall("cracked_nether_basalt_bricks", MapColor.COLOR_BLACK, 3.0F);
-    public static final DeferredBlock<Block> ASTRAL_BRICKS = wall("astral_bricks", MapColor.COLOR_LIGHT_BLUE, 6.0F);
-    public static final DeferredBlock<Block> CRACKED_ASTRAL_BRICKS = wall("cracked_astral_bricks", MapColor.COLOR_LIGHT_BLUE, 4.0F);
-
-    /** A furnace wall material: stone-like, needs a pickaxe. Its furnace level is in the furnace_wall data map. */
-    private static DeferredBlock<Block> wall(String name, MapColor color, float hardness) {
-        return BLOCKS.registerSimpleBlock(name, () -> BlockBehaviour.Properties.of().mapColor(color)
-                .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(hardness, 6.0F));
-    }
 
     // ---- forging (phase 9) ----
 
@@ -142,40 +130,19 @@ public final class ModBlocks {
 
     // ---- bellows (phase 6) ----
 
-    public static final DeferredBlock<BellowsBlock> BELLOWS = BLOCKS.registerBlock("bellows", p -> new BellowsBlock(p, BellowsBlock.Type.MANUAL),
+    public static final DeferredBlock<BellowsBlock> BELLOWS = BLOCKS.registerBlock("bellows", BellowsBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).ignitedByLava().noOcclusion());
-    public static final DeferredBlock<BellowsBlock> MECHANICAL_BELLOWS = BLOCKS.registerBlock("mechanical_bellows", p -> new BellowsBlock(p, BellowsBlock.Type.MECHANICAL),
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.METAL).noOcclusion());
-
-    public static final DeferredBlock<BellowsBlock> BLOWER = BLOCKS.registerBlock("blower", p -> new BellowsBlock(p, BellowsBlock.Type.BLOWER),
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
-
-    public static final DeferredBlock<com.metallurgia.kinetic.MechanicalHammerBlock> MECHANICAL_HAMMER = BLOCKS.registerBlock("mechanical_hammer", com.metallurgia.kinetic.MechanicalHammerBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).noOcclusion());
 
     // ---- gems: the Lapidary Table cuts rough gems into pieces ----
 
     public static final DeferredBlock<com.metallurgia.gem.LapidaryTableBlock> LAPIDARY_TABLE = BLOCKS.registerBlock("lapidary_table", com.metallurgia.gem.LapidaryTableBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F).sound(SoundType.STONE).noOcclusion());
 
-    // ---- mechanism (like the Create mod): water wheels and windmills turn shafts and cogwheels; they drive the bellows ----
-
-    public static final java.util.Map<com.metallurgia.kinetic.KineticBlock.Kind, DeferredBlock<com.metallurgia.kinetic.KineticBlock>> KINETIC = registerKinetic();
-
-    private static java.util.Map<com.metallurgia.kinetic.KineticBlock.Kind, DeferredBlock<com.metallurgia.kinetic.KineticBlock>> registerKinetic() {
-        var map = new java.util.EnumMap<com.metallurgia.kinetic.KineticBlock.Kind, DeferredBlock<com.metallurgia.kinetic.KineticBlock>>(com.metallurgia.kinetic.KineticBlock.Kind.class);
-        for (var kind : com.metallurgia.kinetic.KineticBlock.Kind.values()) {
-            map.put(kind, BLOCKS.registerBlock(kind.id, p -> new com.metallurgia.kinetic.KineticBlock(p, kind),
-                    () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion()));
-        }
-        return map;
-    }
-
-    // Heating slab: placed on top of a furnace wall; a piece left on it gets hot again.
+    // Heating slab: in the middle of 8 hearths (a 3x3 forge) it holds a crucible of any size or a piece to reheat.
     public static final DeferredBlock<HeatingSlabBlock> HEATING_SLAB = BLOCKS.registerBlock("heating_slab", HeatingSlabBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion());
 
-    // Ore crusher (ore processing): raw ore -> 2 crushed ore, by hand crank or redstone.
+    // Ore crusher (ore processing): raw ore -> 2 crushed ore, by hand crank.
     public static final DeferredBlock<com.metallurgia.processing.CrusherBlock> CRUSHER = BLOCKS.registerBlock("crusher", com.metallurgia.processing.CrusherBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
 

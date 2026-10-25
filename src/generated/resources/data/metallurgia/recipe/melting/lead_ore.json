@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:lead_ore",
-  "metal": "metallurgia:lead"
-}

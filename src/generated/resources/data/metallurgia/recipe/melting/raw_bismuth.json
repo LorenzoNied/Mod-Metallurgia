@@ -1,6 +1,6 @@
 {
   "type": "metallurgia:melting",
-  "amount": 150,
+  "amount": 110,
   "ingredient": "metallurgia:raw_bismuth",
   "metal": "metallurgia:bismuth"
 }

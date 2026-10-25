@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "SS ",
+    " S ",
+    " PP"
+  ],
+  "result": {
+    "id": "metallurgia:forge_crank"
+  }
+}

@@ -22,8 +22,8 @@ public final class ModMechanicTexts {
         }
         k("metallurgia.crusher.empty", "Ponha minério bruto no triturador primeiro.", "Put raw ore in the crusher first.");
         g("crushing.title", "Triturar e Lavar", "Crushing and Washing");
-        g("crushing.1", "Clique no Triturador com minério bruto para colocar. Depois clique com a mão vazia para girar a manivela (ou encoste um eixo do mecanismo num lado): 4 voltas = 1 minério vira 2 triturados.",
-                "Click the Crusher with raw ore to put it in. Then click with an empty hand to turn the crank (or touch one side with a shaft of the mechanism): 4 turns = 1 ore becomes 2 crushed.");
+        g("crushing.1", "Clique no Triturador com minério bruto para colocar. Depois clique com a mão vazia para girar a manivela: 4 voltas = 1 minério vira 2 triturados.",
+                "Click the Crusher with raw ore to put it in. Then click with an empty hand to turn the crank: 4 turns = 1 ore becomes 2 crushed.");
         g("crushing.2", "Lave 2 triturados num caldeirão com água: 1 lingote e 4 ou 5 pepitas. Rende uns 50% a mais que derreter o minério bruto. Um baú ou funil embaixo do triturador recolhe tudo sozinho.",
                 "Wash 2 crushed ore in a water cauldron: 1 ingot and 4 or 5 nuggets. About 50% more than melting the raw ore. A chest or hopper under the crusher collects everything by itself.");
         steps("anim_crushing",
@@ -233,8 +233,8 @@ public final class ModMechanicTexts {
         k("lapidary.metallurgia.full", "A mesa só aceita até 9 pedras de um tipo", "The table only takes up to 9 gems of one kind");
         k("lapidary.metallurgia.cut", "Corte: %s (%s pedras)", "Cut: %s (%s gems)");
         g("gems.title", "Pedras e Cristais", "Gems and Crystals");
-        g("gems.1", "Pedras não derretem no forno: são lapidadas. Coloque pedras brutas na Mesa de Lapidação (um tipo por vez), escolha o corte com agachado + clique e bata com o Cinzel no brilho: 5 golpes fazem a peça. Golpe no brilho = corte limpo (mais qualidade); fora dele a pedra lasca.",
-                "Gems do not melt in the furnace: they are cut. Put rough gems on the Lapidary Table (one kind at a time), pick the cut with sneak + click and strike with the Chisel on the sparkle: 5 strikes make the piece. A strike on the sparkle = a clean cut (better quality); off it the stone chips.");
+        g("gems.1", "Pedras não derretem no cadinho: são lapidadas. Coloque pedras brutas na Mesa de Lapidação (um tipo por vez), escolha o corte com agachado + clique e bata com o Cinzel no brilho: 5 golpes fazem a peça. Golpe no brilho = corte limpo (mais qualidade); fora dele a pedra lasca.",
+                "Gems do not melt in a crucible: they are cut. Put rough gems on the Lapidary Table (one kind at a time), pick the cut with sneak + click and strike with the Chisel on the sparkle: 5 strikes make the piece. A strike on the sparkle = a clean cut (better quality); off it the stone chips.");
         g("gems.2", "Cortes: placa (2 pedras), guarda, lâminas de espada, adaga, ponta de flecha e núcleo de acessório. Monte as peças na Bancada de Ferreiro como as de metal: placas + rebites + couro = armadura; lâmina + guarda + couro = espada.",
                 "Cuts: plate (2 gems), guard, sword blades, dagger, arrowhead and accessory core. Assemble them on the Smithing Bench like metal pieces: plates + rivets + leather = armor; blade + guard + leather = sword.");
         g("gems.3", "Onde achar: Jade nas selvas, Rubi nos desertos e badlands, Safira nos oceanos e praias, Topázio nas savanas e colinas. Esmeralda, Ametista e Quartzo são os do Minecraft. Cristais mágicos: Sangue (floresta carmesim), Solar (deltas de basalto), Espiritual (vale das almas), Etéreo e do Vazio (ilhas do End), Glacial (picos gelados, bem fundo).",
@@ -326,16 +326,16 @@ public final class ModMechanicTexts {
         k("guide.metallurgia.special.horns", "Força", "Strength");
         k("guide.metallurgia.special.scepter", "Raio do elemento (recarga 3 s)", "Elemental beam (3 s cooldown)");
         g("legendary.title", "Metais Lendários", "Legendary Metals");
-        g("legendary.1", "Minérios dos elementos e dos sentimentos, só no Nether e no End. Precisam de picareta nível 6 (astrálio ou aurorita), do forno nível 5 (tijolos astrais) a mais de 3.500 °C e de ferreiro nível 30.",
-                "Ores of the elements and feelings, only in the Nether and the End. They need a level 6 pickaxe (astralium or aurorite), the level 5 furnace (astral bricks) above 3,500 °C and a level 30 smith.");
-        g("legendary.2", "Para chegar a 3.500 °C: pó de brasânio, soprador ligado, foles e chaminé.",
-                "To reach 3,500 °C: brasanium dust, a powered blower, bellows and a chimney.");
+        g("legendary.1", "Minérios dos elementos e dos sentimentos, só no Nether e no End. Precisam de picareta nível 6 (astrálio ou aurorita), de um cadinho refratário a mais de 3.500 °C e de ferreiro nível 30.",
+                "Ores of the elements and feelings, only in the Nether and the End. They need a level 6 pickaxe (astralium or aurorite), a refractory crucible above 3,500 °C and a level 30 smith.");
+        g("legendary.2", "Para chegar a 3.500 °C: forja com grelha bem baixa, pó de brasânio ou vara de blaze e o fole soprando.",
+                "To reach 3,500 °C: a forge with the grill right over the embers, brasanium dust or blaze rods and the bellows blowing.");
         g("legendary.elements", "Elementos", "Elements");
         g("legendary.3", "Ignita (fogo, Deltas de Basalto): queima e explode · armadura: imune a fogo\nGlaciar (gelo, Vale das Almas): congela · armadura: anda sobre a água\nUmbrita (sombra, ilhas do End): rouba vida e cega · armadura: invisível agachado\nSolarita (luz, alto nas ilhas do End): forte contra mortos-vivos · armadura: regenera no sol\nFulgurita (raio, Planaltos do End): chama raios · armadura: velocidade\nAbissita (abismo, embaixo das ilhas do End): puxa o alvo · armadura: respira e nada rápido",
                 "Ignite (fire, Basalt Deltas): burns and explodes · armor: fire immune\nGlacite (ice, Soul Sand Valley): freezes · armor: walks on water\nUmbrite (shadow, End islands): steals life and blinds · armor: invisible while sneaking\nSolarite (light, high on the End islands): strong against undead · armor: regenerates in the sun\nFulgurite (lightning, End Highlands): calls lightning · armor: speed\nAbyssite (abyss, under the End islands): pulls the target · armor: breathes and swims fast");
         g("legendary.alloys", "Ligas de elementos", "Element alloys");
-        g("legendary.4", "No forno, meio a meio: Vaporita = Ignita + Glaciar (queima e congela) · Eclipsita = Umbrita + Solarita (+20% de dano) · Tempestita = Fulgurita + Abissita (raio que atinge todos em volta).\nArmadura completa: Vaporita imune a fogo e anda sobre a água · Eclipsita visão noturna e invisível agachado · Tempestita velocidade e respira na água.\nToda armadura lendária completa solta uma aura de partículas do seu elemento.",
-                "In the furnace, half and half: Vaporite = Ignite + Glacite (burns and freezes) · Eclipsite = Umbrite + Solarite (+20% damage) · Tempestite = Fulgurite + Abyssite (lightning that hits everyone around).\nFull armor: Vaporite fire immune and walks on water · Eclipsite night vision and invisible while sneaking · Tempestite speed and water breathing.\nEvery full legendary armor gives off an aura of particles of its element.");
+        g("legendary.4", "No cadinho, meio a meio: Vaporita = Ignita + Glaciar (queima e congela) · Eclipsita = Umbrita + Solarita (+20% de dano) · Tempestita = Fulgurita + Abissita (raio que atinge todos em volta).\nArmadura completa: Vaporita imune a fogo e anda sobre a água · Eclipsita visão noturna e invisível agachado · Tempestita velocidade e respira na água.\nToda armadura lendária completa solta uma aura de partículas do seu elemento.",
+                "In the crucible, half and half: Vaporite = Ignite + Glacite (burns and freezes) · Eclipsite = Umbrite + Solarite (+20% damage) · Tempestite = Fulgurite + Abyssite (lightning that hits everyone around).\nFull armor: Vaporite fire immune and walks on water · Eclipsite night vision and invisible while sneaking · Tempestite speed and water breathing.\nEvery full legendary armor gives off an aura of particles of its element.");
         g("legendary.feelings", "Sentimentos", "Feelings");
         g("legendary.5", "Vontadita (força de vontade, ilha do dragão): quanto menos vida, mais forte · armadura: resistência\nCoragita (coragem, Ermos do Nether): mais dano em inimigos maiores · armadura: força\nFurorita (fúria, Floresta Carmesim): cada golpe seguido bate mais · armadura: pressa\nEsperita (esperança, ilhas do End): cada golpe cura um pouco · armadura: regeneração e sobrevive a um golpe mortal por minuto",
                 "Resolvite (willpower, the dragon's island): the less health, the stronger · armor: resistance\nCouragite (courage, Nether Wastes): more damage to bigger foes · armor: strength\nFurorite (fury, Crimson Forest): each hit in a row hits harder · armor: haste\nEsperite (hope, End islands): each hit heals a little · armor: regeneration and survives a deadly hit once a minute");
@@ -344,7 +344,7 @@ public final class ModMechanicTexts {
                 "Legendary metals only: Wings (a chestplate that glides), Crown (+2 hearts), Scepter (elemental beam), Halo (regeneration) and Horns (strength).");
         steps("anim_legendary",
                 "1. Minério lendário no Nether ou no End", "1. Legendary ore in the Nether or the End",
-                "2. Forno nível 5 bem quente", "2. A very hot level 5 furnace",
+                "2. Grelha baixa, bem quente", "2. The grill low, very hot",
                 "3. Ferreiro nível 30 na bigorna", "3. Level 30 smith on the anvil",
                 "4. Armas com poderes, asas e coroa!", "4. Weapons with powers, wings and crown!");
 

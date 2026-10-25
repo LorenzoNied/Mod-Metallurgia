@@ -41,7 +41,6 @@ public class CrusherBlockEntity extends BlockEntity implements WorldlyContainer 
 
     private ItemStack input = ItemStack.EMPTY;
     private int turns;
-    private int turnTimer;
 
     public CrusherBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CRUSHER.get(), pos, state);
@@ -86,15 +85,6 @@ public class CrusherBlockEntity extends BlockEntity implements WorldlyContainer 
         Container below = HopperBlockEntity.getContainerAt(level, worldPosition.below());
         if (below != null) result = HopperBlockEntity.addItem(null, below, result, Direction.UP);
         if (!result.isEmpty()) Block.popResource(level, worldPosition.above(), result);
-    }
-
-    public static void serverTick(Level level, BlockPos pos, BlockState state, CrusherBlockEntity crusher) {
-        float speed = com.metallurgia.kinetic.Kinetics.machineSpeed(level, pos);
-        if (speed <= 0 || crusher.input.isEmpty()) return;
-        if (++crusher.turnTimer >= Math.max(2, Math.round(160 / speed))) { // 16 RPM = a turn every 10 ticks
-            crusher.turnTimer = 0;
-            crusher.turn((ServerLevel) level);
-        }
     }
 
     public void dropContents() {

@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * What the Smith's Manual knows about a player: the materials they have found (the first time a raw
  * ore, ore, ingot, nugget, gem or piece of a material is in their inventory it gets its own page, and
- * a toast says so), discovery flags that open chapters (the first shaft, gem, legendary metal) and the
+ * a toast says so), discovery flags that open chapters (the first gem, legendary metal) and the
  * chapters they have already read (the others show "NEW").
  */
 public final class GuideProgress {
@@ -104,7 +104,6 @@ public final class GuideProgress {
                 if (metal.isGem()) add(known, found, "flag:gem");
                 if (metal.isLegendary()) add(known, found, "flag:legendary");
             }
-            if (ModItems.KINETIC.values().stream().anyMatch(k -> stack.is(k.get()))) add(known, found, "flag:mechanism");
         }
         if (found.isEmpty()) return;
         List<String> all = new ArrayList<>(known);

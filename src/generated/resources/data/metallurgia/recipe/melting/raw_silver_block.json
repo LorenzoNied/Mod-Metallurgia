@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 1080,
-  "ingredient": "metallurgia:raw_silver_block",
-  "metal": "metallurgia:silver"
-}

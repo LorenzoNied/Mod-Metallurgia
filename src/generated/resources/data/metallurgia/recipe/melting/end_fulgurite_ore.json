@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:end_fulgurite_ore",
-  "metal": "metallurgia:fulgurite"
-}

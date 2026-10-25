@@ -11,7 +11,6 @@ import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.furnace.BellowsBlock;
-import com.metallurgia.furnace.FireboxBlock;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
 import com.metallurgia.mold.MoldShape;
@@ -185,29 +184,9 @@ public class ModModelProvider extends FabricModelProvider {
             itemModels.generateFlatItem(ModItems.GEMS.get(gem).get(), ModelTemplates.FLAT_ITEM);
         }
         itemModels.generateFlatItem(ModItems.CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        Identifier hammer = id("block/mechanical_hammer");
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.MECHANICAL_HAMMER.get(), BlockModelGenerators.plainVariant(hammer)));
-        blockModels.registerSimpleItemModel(ModBlocks.MECHANICAL_HAMMER.get(), hammer);
         Identifier table = id("block/lapidary_table");
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.LAPIDARY_TABLE.get(), BlockModelGenerators.plainVariant(table)));
         blockModels.registerSimpleItemModel(ModBlocks.LAPIDARY_TABLE.get(), table);
-    }
-
-    /** Mechanism parts: hand-made models (models/block/kinetic, along the Y axis) turned by the axis; the clutch shows its lever up or down. */
-    private void kineticModels(BlockModelGenerators blockModels) {
-        com.metallurgia.registry.ModBlocks.KINETIC.forEach((kind, block) -> {
-            Identifier model = id("block/kinetic/" + kind.id);
-            if (kind == com.metallurgia.kinetic.KineticBlock.Kind.CLUTCH) {
-                Identifier locked = id("block/kinetic/clutch_locked");
-                blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block.get())
-                        .with(net.minecraft.client.data.models.blockstates.PropertyDispatch.initial(com.metallurgia.kinetic.KineticBlock.LOCKED)
-                                .generate(on -> BlockModelGenerators.plainVariant(on ? locked : model)))
-                        .with(BlockModelGenerators.createRotatedPillar()));
-            } else {
-                blockModels.createAxisAlignedPillarBlockCustomModel(block.get(), BlockModelGenerators.plainVariant(model));
-            }
-            blockModels.registerSimpleItemModel(block.get(), model);
-        });
     }
 
     /** Display blocks: hand-made parent models (models/block/display) filled with vanilla wood, glass and stone textures, turned by facing. */
@@ -260,21 +239,15 @@ public class ModModelProvider extends FabricModelProvider {
     // ---- bellows (phase 6), alloys (phase 7), furnace levels (phase 8) ----
 
     private void laterPhaseModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        // Medieval bellows: hand-made models (models/block/bellows.json, mechanical_bellows.json, blower.json).
+        // Medieval bellows: hand-made model (models/block/bellows.json).
         medievalBellows(blockModels, itemModels, ModBlocks.BELLOWS.get(), "bellows");
-        medievalBellows(blockModels, itemModels, ModBlocks.MECHANICAL_BELLOWS.get(), "mechanical_bellows");
-        medievalBellows(blockModels, itemModels, ModBlocks.BLOWER.get(), "blower");
         // Heating slab: a bottom slab with a glowing grate on top.
         Identifier slab = ModelTemplates.SLAB_BOTTOM.create(ModBlocks.HEATING_SLAB.get(), new TextureMapping()
                 .put(TextureSlot.BOTTOM, new Material(id("block/heating_slab_side")))
                 .put(TextureSlot.TOP, new Material(id("block/heating_slab_top")))
                 .put(TextureSlot.SIDE, new Material(id("block/heating_slab_side"))), blockModels.modelOutput);
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.HEATING_SLAB.get(), BlockModelGenerators.plainVariant(slab)));
-        for (var block : List.of(ModBlocks.CRACKED_BRICKS, ModBlocks.REFRACTORY_BRICKS, ModBlocks.CRACKED_REFRACTORY_BRICKS,
-                ModBlocks.NETHER_BASALT_BRICKS, ModBlocks.CRACKED_NETHER_BASALT_BRICKS, ModBlocks.ASTRAL_BRICKS, ModBlocks.CRACKED_ASTRAL_BRICKS)) {
-            blockModels.createTrivialCube(block.get());
-        }
-        for (Item item : List.of(ModItems.COAL_DUST.get(), ModItems.REFRACTORY_BRICK.get(), ModItems.ASTRAL_BRICK.get())) {
+        for (Item item : List.of(ModItems.COAL_DUST.get(), ModItems.REFRACTORY_BRICK.get())) {
             itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
     }
@@ -282,11 +255,8 @@ public class ModModelProvider extends FabricModelProvider {
     // ---- casting (phase 5) and the manual ----
 
     private void castingModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        // The faucet and mold models are written by hand (models/block/faucet.json, casting_mold_*.json)
-        // because they are not simple cubes; here we only generate the blockstates pointing at them.
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FAUCET.get(),
-                BlockModelGenerators.plainVariant(id("block/faucet"))).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
-        itemModels.itemModelOutput.accept(ModItems.FAUCET.get(), ItemModelUtils.plainModel(id("block/faucet")));
+        // The mold models are written by hand (models/block/casting_mold_*.json) because they are not
+        // simple cubes; here we only generate the blockstates pointing at them.
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.CASTING_MOLD.get()).with(
                 PropertyDispatch.initial(CastingMoldBlock.REFRACTORY)
                         .select(false, BlockModelGenerators.plainVariant(id("block/casting_mold_ceramic")))
@@ -352,15 +322,13 @@ public class ModModelProvider extends FabricModelProvider {
     // ---- furnace (phase 4) ----
 
     private void furnaceModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        blockModels.createTrivialCube(ModBlocks.FURNACE_BRICKS.get());
-        blockModels.createTrivialCube(ModBlocks.CRACKED_FURNACE_BRICKS.get());
         // Crusher: millstone on top, wooden frame with a crank on the sides.
         blockModels.createTrivialBlock(ModBlocks.CRUSHER.get(), TexturedModel.CUBE_BOTTOM_TOP);
         blockModels.createTrivialCube(ModBlocks.SLAG_BRICKS.get());
         blockModels.createTrivialBlock(ModBlocks.DRAWPLATE.get(), TexturedModel.CUBE_TOP);
         decorModels(blockModels, itemModels);
                 displayModels(blockModels);
-        kineticModels(blockModels);
+        ModForgeModels.register(blockModels, itemModels); // the forge: hearth, crucibles, grill, pulley, crank, tuyere
         gemModels(blockModels, itemModels);
         // Accessories: flat icons (textures/item/accessory_*.png).
         ModItems.ACCESSORIES.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
@@ -383,28 +351,8 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.itemModelOutput.accept(ModItems.MANNEQUIN.get(), ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(id("item/mannequin"),
                 TextureMapping.layer0(new Material(Identifier.withDefaultNamespace("item/armor_stand"))), itemModels.modelOutput)));
         itemModels.generateFlatItem(ModItems.SLAG.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.SKIMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         ModItems.CRUSHED.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
-        // Chimney: furnace bricks on the sides, a sooty hole on top and bottom.
-        Identifier chimney = ModelTemplates.CUBE_COLUMN.create(ModBlocks.CHIMNEY.get(),
-                TextureMapping.column(new Material(id("block/furnace_bricks")), new Material(id("block/chimney_top"))), blockModels.modelOutput);
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.CHIMNEY.get(), BlockModelGenerators.plainVariant(chimney)));
-        // Like the vanilla furnace: front / side / top textures, rotated to face the player.
-        blockModels.createHorizontallyRotatedBlock(ModBlocks.FURNACE_CONTROLLER.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
-        // The firebox also has a lit front (firebox_front_on) while fuel burns.
-        // 3D firebox (models/block/firebox.json and firebox_on.json): stone arch, iron door open while lit.
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FIREBOX.get()).with(
-                PropertyDispatch.initial(FireboxBlock.FACING, FireboxBlock.LIT).generate((facing, lit) -> {
-                    var variant = BlockModelGenerators.plainVariant(id(lit ? "block/firebox_on" : "block/firebox"));
-                    return switch (facing) {
-                        case EAST -> variant.with(BlockModelGenerators.Y_ROT_90);
-                        case SOUTH -> variant.with(BlockModelGenerators.Y_ROT_180);
-                        case WEST -> variant.with(BlockModelGenerators.Y_ROT_270);
-                        default -> variant;
-                    };
-                })));
-        itemModels.itemModelOutput.accept(ModItems.FIREBOX.get(), ItemModelUtils.plainModel(id("block/firebox")));
-        for (Item item : List.of(ModItems.FURNACE_CLAY.get(), ModItems.FURNACE_BRICK.get(), ModItems.COKE.get(), ModItems.BRASANIUM_DUST.get())) {
+        for (Item item : List.of(ModItems.COKE.get(), ModItems.BRASANIUM_DUST.get())) {
             itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
     }

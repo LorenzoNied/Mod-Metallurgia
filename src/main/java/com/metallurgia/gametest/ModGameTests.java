@@ -9,7 +9,6 @@ import com.metallurgia.forging.ForgedStats;
 import com.metallurgia.forging.SmithHammerItem;
 import com.metallurgia.casting.CastPieces;
 import com.metallurgia.casting.CastingMoldBlockEntity;
-import com.metallurgia.casting.FaucetBlock;
 import com.metallurgia.casting.Heat;
 import com.metallurgia.forging.AssemblyRecipe;
 import com.metallurgia.forging.ForgedKind;
@@ -19,14 +18,17 @@ import com.metallurgia.forging.Quality;
 import com.metallurgia.forging.Rune;
 import com.metallurgia.forging.Sharpening;
 import com.metallurgia.forging.VillagerOrders;
-import com.metallurgia.furnace.FireboxBlock;
-import com.metallurgia.furnace.FireboxBlockEntity;
-import com.metallurgia.furnace.FurnaceControllerBlock;
 import com.metallurgia.config.FurnaceConfig;
-import com.metallurgia.furnace.FurnaceControllerBlockEntity;
+import com.metallurgia.forge.CrucibleContents;
+import com.metallurgia.forge.CrucibleSize;
+import com.metallurgia.forge.Crucibles;
+import com.metallurgia.forge.ForgeHeat;
+import com.metallurgia.forge.GrillBlockEntity;
+import com.metallurgia.forge.Grills;
+import com.metallurgia.forge.HearthBlock;
+import com.metallurgia.forge.HearthBlockEntity;
+import com.metallurgia.forge.Reheat;
 import com.metallurgia.furnace.HeatingSlabBlockEntity;
-import com.metallurgia.furnace.FurnaceMenu;
-import com.metallurgia.furnace.FurnaceStructure;
 import com.metallurgia.guide.GuideBook;
 import com.metallurgia.guide.GuideBookItem;
 import com.metallurgia.metal.Metal;
@@ -189,14 +191,14 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** The melting recipes give the agreed amounts (ingot 90, raw ore 120, block 810). */
+    /** The melting recipes give the agreed amounts (ingot 90, raw ore 90, crushed ore 60). */
     @GameTest
     public void meltingRecipes(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         checkMelting(helper, level, ModItems.INGOTS.get(Metal.TIN).get(), Metal.TIN, 90);
-        checkMelting(helper, level, ModItems.RAW.get(Metal.TIN).get(), Metal.TIN, 120);
-        checkMelting(helper, level, Items.RAW_IRON, Metal.IRON, 120);
-        checkMelting(helper, level, Items.COPPER_BLOCK.weathering().unaffected(), Metal.COPPER, 810);
+        checkMelting(helper, level, ModItems.RAW.get(Metal.TIN).get(), Metal.TIN, 90);
+        checkMelting(helper, level, Items.RAW_IRON, Metal.IRON, 90);
+        checkMelting(helper, level, ModItems.CRUSHED.get(Metal.IRON).get(), Metal.IRON, 60);
         // Vanilla tools and armor give back half: pickaxe 3 ingots -> 135 mB, chestplate 8 -> 360 mB.
         checkMelting(helper, level, Items.IRON_PICKAXE, Metal.IRON, 135);
         checkMelting(helper, level, Items.GOLDEN_CHESTPLATE, Metal.GOLD, 360);
@@ -210,52 +212,222 @@ public class ModGameTests {
                 item + " melts into " + recipe.get().value().amount() + " mB of " + recipe.get().value().metal());
     }
 
-    /**
-     * Builds a 3x3 furnace with 1 body layer, relative to the test origin:
-     * base at y=0 (firebox at 1,0,0), body at y=1 (controller at 1,1,0 facing north).
-     * Returns the controller position (relative).
-     */
-    private static BlockPos buildFurnace(GameTestHelper helper) {
-        BlockState bricks = ModBlocks.FURNACE_BRICKS.get().defaultBlockState();
-        for (int x = 0; x < 3; x++) {
-            for (int z = 0; z < 3; z++) {
-                // Two rings: hollow inside down to the ground.
-                helper.setBlock(new BlockPos(x, 0, z), x == 1 && z == 1 ? Blocks.AIR.defaultBlockState() : bricks);
-                helper.setBlock(new BlockPos(x, 1, z), x == 1 && z == 1 ? Blocks.AIR.defaultBlockState() : bricks);
-                helper.setBlock(new BlockPos(x, 2, z), Blocks.AIR.defaultBlockState());
-            }
-        }
-        helper.setBlock(new BlockPos(1, 0, 0), ModBlocks.FIREBOX.get().defaultBlockState().setValue(FireboxBlock.FACING, Direction.NORTH));
-        BlockPos controller = new BlockPos(1, 1, 0);
-        helper.setBlock(controller, ModBlocks.FURNACE_CONTROLLER.get().defaultBlockState().setValue(FurnaceControllerBlock.FACING, Direction.NORTH));
-        return controller;
+    /** A forge hearth with fuel, once lit, burns one piece at a time and heats up; blaze rods heat faster; the fire spreads to the hearth beside it. */
+    @GameTest(maxTicks = 300)
+    public void hearthHeats(GameTestHelper helper) {
+        BlockPos coalPos = new BlockPos(1, 1, 1), nextPos = new BlockPos(2, 1, 1), blazePos = new BlockPos(1, 1, 3);
+        for (BlockPos p : List.of(coalPos, nextPos, blazePos)) helper.setBlock(p, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        var coal = helper.getBlockEntity(coalPos, HearthBlockEntity.class);
+        var next = helper.getBlockEntity(nextPos, HearthBlockEntity.class);
+        var blaze = helper.getBlockEntity(blazePos, HearthBlockEntity.class);
+        helper.assertTrue(coal.addFuel(new ItemStack(Items.COAL)) && next.addFuel(new ItemStack(Items.CHARCOAL)) && blaze.addFuel(new ItemStack(Items.BLAZE_ROD)),
+                "Fuel goes on the hearths");
+        for (int i = 1; i < HearthBlockEntity.MAX_FUEL; i++) coal.addFuel(new ItemStack(Items.COAL));
+        helper.assertFalse(coal.addFuel(new ItemStack(Items.COAL)), "At most 8 pieces");
+        helper.assertTrue(coal.light(helper.getLevel()), "It lights");
+        helper.assertTrue(next.isLit(), "The fire spreads to the hearth beside it");
+        blaze.light(helper.getLevel());
+        helper.runAfterDelay(200, () -> {
+            helper.assertTrue(coal.temperature() > 200, "Coal heats the hearth: " + coal.temperature());
+            helper.assertTrue(blaze.temperature() > coal.temperature(), "A blaze rod heats faster: " + blaze.temperature() + " vs " + coal.temperature());
+            helper.assertTrue(coal.fuel().size() == 7 && !coal.burning().isEmpty(), "One piece burns at a time");
+            helper.assertTrue(helper.getBlockState(coalPos).getValue(HearthBlock.LIT), "The block shows it burning");
+            helper.succeed();
+        });
     }
 
-    /** A complete furnace is valid (level 1, 1200 °C, 2000 mB: two hollow blocks); removing a wall gives a "wall missing" error. */
+    /**
+     * A small crucible takes raw ore, crushed ore and ingots (never blocks or nuggets) up to 270 mB; on a hot hearth
+     * (the 1x1 forge, which only takes the small one) the tin melts into liquid.
+     */
+    @GameTest(maxTicks = 800)
+    public void crucibleMeltsTin(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack crucible = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack();
+        helper.assertTrue(Crucibles.insert(level, crucible, new ItemStack(ModItems.INGOTS.get(Metal.TIN).get())) == Crucibles.Insert.OK, "A tin ingot goes in");
+        helper.assertTrue(Crucibles.insert(level, crucible, new ItemStack(ModBlocks.STORAGE_BLOCKS.get(Metal.TIN).get())) == Crucibles.Insert.NOT_MELTABLE, "Blocks do not go in");
+        helper.assertTrue(Crucibles.insert(level, crucible, new ItemStack(ModItems.NUGGETS.get(Metal.TIN).get())) == Crucibles.Insert.NOT_MELTABLE, "Nuggets do not go in");
+        helper.assertTrue(Crucibles.insert(level, crucible, new ItemStack(ModItems.RAW.get(Metal.TIN).get())) == Crucibles.Insert.OK, "Raw ore goes in");
+        helper.assertTrue(Crucibles.insert(level, crucible, new ItemStack(ModItems.INGOTS.get(Metal.TIN).get())) == Crucibles.Insert.OK, "A third piece: 270 mB");
+        helper.assertTrue(Crucibles.insert(level, crucible, new ItemStack(ModItems.CRUSHED.get(Metal.TIN).get())) == Crucibles.Insert.FULL, "Then it is full");
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        var hearth = helper.getBlockEntity(pos, HearthBlockEntity.class);
+        helper.assertFalse(hearth.fits(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.MEDIUM).toStack()), "A single hearth only takes the small crucible");
+        hearth.setCrucible(crucible);
+        helper.succeedWhen(() -> {
+            hearth.setTemperature(800); // no fuel: kept hot by hand (the crucible gets 75% = 600 °C)
+            var c = Crucibles.contents(hearth.crucible());
+            helper.assertTrue(c.solids().isEmpty() && c.liquidAmount() == 270, "Waiting for the tin to melt: " + c.liquidAmount() + " mB at " + c.temperature() + " °C");
+            helper.assertTrue(Crucibles.isMolten(level, hearth.crucible()), "The tin is molten");
+        });
+    }
+
+    /** 10 copper ingots and 1 tin ingot melted in a large crucible turn into 990 mB of bronze. */
     @GameTest
-    public void furnaceValidation(GameTestHelper helper) {
-        BlockPos controller = helper.absolutePos(buildFurnace(helper));
-        var result = FurnaceStructure.check(helper.getLevel(), controller, Direction.NORTH);
-        helper.assertTrue(result.valid(), "Furnace should be valid: " + result.error());
-        helper.assertTrue(result.level() == 1 && result.maxTemperature() == 1200 && result.capacity() == 2000,
-                "Unexpected level/limit/capacity: " + result.level() + " " + result.maxTemperature() + " " + result.capacity());
-        helper.setBlock(new BlockPos(0, 1, 1), Blocks.AIR.defaultBlockState());
-        var broken = FurnaceStructure.check(helper.getLevel(), controller, Direction.NORTH);
-        helper.assertTrue(!broken.valid() && broken.wallMissing(), "Removing a wall should break the furnace");
+    public void crucibleAlloy(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack crucible = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack();
+        for (int i = 0; i < 10; i++) Crucibles.insert(level, crucible, new ItemStack(Items.COPPER_INGOT));
+        Crucibles.insert(level, crucible, new ItemStack(ModItems.INGOTS.get(Metal.TIN).get()));
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        for (int i = 0; i < 20 * 60 * 5 && !Crucibles.contents(crucible).solids().isEmpty(); i++) Crucibles.tick(level, pos, crucible, 1250);
+        Crucibles.tick(level, pos, crucible, 1250);
+        var liquid = Crucibles.contents(crucible).liquid();
+        helper.assertTrue(liquid.size() == 1 && liquid.get(0).metal() == Metal.BRONZE && liquid.get(0).amount() == 990, "Expected 990 mB of bronze, got " + liquid);
         helper.succeed();
     }
 
-    /** With coal in the firebox, a tin ingot melts into 90 mB of molten tin. */
-    // Needs time: heat up, then melt (up to 1 minute of game time).
-    @GameTest(maxTicks = 1200)
-    public void furnaceMeltsTin(GameTestHelper helper) {
-        BlockPos controllerPos = buildFurnace(helper);
-        var firebox = helper.getBlockEntity(new BlockPos(1, 0, 0), FireboxBlockEntity.class);
-        firebox.setItem(0, new ItemStack(Items.COAL, 4));
-        var furnace = helper.getBlockEntity(controllerPos, FurnaceControllerBlockEntity.class);
-        furnace.setItem(0, new ItemStack(ModItems.INGOTS.get(Metal.TIN).get()));
-        helper.succeedWhen(() -> helper.assertTrue(furnace.fluidAmount(Metal.TIN) == 90,
-                "Tin in tank: " + furnace.fluidAmount(Metal.TIN) + " mB at " + furnace.temperature() + " °C"));
+    /** Pouring: molten tin from a crucible fills an ingot mold (the rest stays in the crucible); solidified metal does not pour; the piece cools into an ingot. */
+    @GameTest(maxTicks = 400)
+    public void castingFromCrucible(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack crucible = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack();
+        crucible.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(), List.of(new CrucibleContents.Liquid(Metal.TIN, 135)), 600, level.getGameTime(), 0, 0, 0, 0));
+        ItemStack cold = crucible.copy();
+        cold.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(), List.of(new CrucibleContents.Liquid(Metal.TIN, 135)), 100, level.getGameTime(), 0, 0, 0, 0));
+        BlockPos moldPos = new BlockPos(1, 1, 1);
+        helper.setBlock(moldPos, ModBlocks.CASTING_MOLD.get().defaultBlockState());
+        var mold = helper.getBlockEntity(moldPos, CastingMoldBlockEntity.class);
+        mold.setMold(ModItems.CERAMIC_MOLD.get().withShape(CastPieces.INGOT));
+        helper.assertTrue("solid".equals(Crucibles.pour(level, cold, mold)), "Metal that cooled down and set does not pour");
+        helper.assertTrue(Crucibles.pour(level, crucible, mold) == null, "The molten tin pours");
+        helper.assertTrue(Crucibles.contents(crucible).liquidAmount() == 45, "90 mB went into the ingot mold, 45 stay in the crucible");
+        helper.assertTrue(mold.isFull(), "The ingot mold is full");
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(mold.phase() == CastingMoldBlockEntity.Phase.HOT, "Waiting for the piece: " + mold.phase()))
+                .thenExecute(() -> {
+                    ItemStack hot = mold.takePiece(helper.getLevel());
+                    helper.assertTrue(hot.is(ModItems.HOT_PIECE.get()), "Expected a hot piece, got " + hot);
+                    helper.assertTrue(CastPieces.cooled(hot).is(ModItems.INGOTS.get(Metal.TIN).get()), "The hot piece should cool into a tin ingot");
+                })
+                .thenSucceed();
+    }
+
+    /** A ceramic crucible above 1800 °C cracks every few seconds and bursts after 3 cracks; a refractory one holds; water cools at once. */
+    @GameTest
+    public void crucibleCracks(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        ItemStack ceramic = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack();
+        ceramic.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(), List.of(), 2000, level.getGameTime(), 0, 0, 0, 0));
+        boolean burst = false;
+        int ticks = 0;
+        while (!burst && ticks < 20 * 120) {
+            burst = Crucibles.tick(level, pos, ceramic, 2100);
+            ticks++;
+            if (ticks == FurnaceConfig.CRACK_INTERVAL.get() * 20) {
+                helper.assertTrue(Crucibles.contents(ceramic).cracks() == 1, "One crack after " + ticks + " ticks");
+            }
+        }
+        helper.assertTrue(burst && ticks == FurnaceConfig.CRACK_INTERVAL.get() * 20 * (Crucibles.MAX_CRACKS + 1), "It bursts after 3 cracks, at tick " + ticks);
+        ItemStack refractory = ModItems.REFRACTORY_CRUCIBLES.get(CrucibleSize.SMALL).toStack();
+        refractory.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(), List.of(), 2000, level.getGameTime(), 0, 0, 0, 0));
+        for (int i = 0; i < 20 * 40; i++) helper.assertFalse(Crucibles.tick(level, pos, refractory, 2100), "A refractory crucible holds 2,100 °C");
+        helper.assertTrue(Crucibles.contents(refractory).cracks() == 0, "...without cracking");
+        helper.assertFalse(Crucibles.quench(level, pos, refractory), "Water does not break a refractory crucible");
+        helper.assertTrue(Crucibles.temperature(refractory, level.getGameTime()) < 400, "Water cools it at once: " + Crucibles.temperature(refractory, level.getGameTime()));
+        helper.succeed();
+    }
+
+    /** The 3x3 forge with a slab: the slab gets the average heat of its 8 hearths, and a cold piece on it gets hot again; one hearth missing = no heat. */
+    @GameTest
+    public void slabForge(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos slabPos = new BlockPos(2, 1, 2);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx != 0 || dz != 0) helper.setBlock(slabPos.offset(dx, 0, dz), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+            }
+        }
+        helper.setBlock(slabPos, ModBlocks.HEATING_SLAB.get().defaultBlockState());
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx == 0 && dz == 0) continue;
+                helper.getBlockEntity(slabPos.offset(dx, 0, dz), HearthBlockEntity.class).setTemperature(dx == 1 && dz == 1 ? 1800 : 1000);
+            }
+        }
+        BlockPos slabAbs = helper.absolutePos(slabPos);
+        helper.assertTrue(Math.abs(ForgeHeat.slab(level, slabAbs) - 1100) < 1, "Average of 7 x 1000 and 1800 = 1100, got " + ForgeHeat.slab(level, slabAbs));
+        var slab = helper.getBlockEntity(slabPos, HeatingSlabBlockEntity.class);
+        helper.assertTrue(slab.fits(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack()), "The slab takes a large crucible");
+        ItemStack piece = part(Metal.TIN, "plate", 42, false, 1);
+        ItemStack[] hot = new ItemStack[1];
+        int progress = 0;
+        for (int i = 0; i < FurnaceConfig.REHEAT_TICKS.get(); i++) progress = Reheat.tick(level, slabAbs, piece, 1100, progress, hot);
+        helper.assertTrue(hot[0] != null && hot[0].is(ModItems.HOT_PIECE.get()), "The piece on the slab should be hot now");
+        helper.assertTrue(hot[0].getOrDefault(ModDataComponents.PURITY.get(), 0) == 42, "Purity should be kept");
+        helper.assertTrue(hot[0].getOrDefault(ModDataComponents.REHEATS.get(), 0) == 1, "One reheat should be counted");
+        helper.setBlock(slabPos.offset(-1, 0, 0), Blocks.STONE.defaultBlockState());
+        helper.assertTrue(ForgeHeat.slab(level, slabAbs) == FurnaceConfig.AMBIENT_TEMPERATURE.get(), "Without all 8 hearths the slab gets no heat");
+        helper.succeed();
+    }
+
+    /**
+     * The grill hangs from the pulley on a chain; the crank moves it down to the embers and up again, carrying its crucible.
+     * Right over 9 hearths it gets 110% of their heat, 25% less per block higher.
+     */
+    @GameTest
+    public void grillOnChain(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos center = new BlockPos(2, 1, 2);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) helper.setBlock(center.offset(dx, 0, dz), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        }
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) helper.getBlockEntity(center.offset(dx, 0, dz), HearthBlockEntity.class).setTemperature(1000);
+        }
+        BlockPos pulley = center.above(5), grill = center.above(3);
+        helper.setBlock(pulley, ModBlocks.FORGE_PULLEY.get().defaultBlockState());
+        helper.setBlock(grill, ModBlocks.FORGE_GRILL.get().defaultBlockState());
+        Grills.hang(level, helper.absolutePos(grill));
+        helper.assertBlockPresent(Blocks.IRON_CHAIN, center.above(4));
+        helper.getBlockEntity(grill, GrillBlockEntity.class).setCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack());
+        float high = ForgeHeat.grill(level, helper.absolutePos(grill)); // 3 blocks up: 50%
+        helper.assertTrue(Math.abs(high - (20 + (1100 - 20) * 0.5F)) < 2, "3 blocks up: half the heat, got " + high);
+        BlockPos pulleyAbs = helper.absolutePos(pulley);
+        helper.assertTrue(Grills.move(level, pulleyAbs, true) == null && Grills.move(level, pulleyAbs, true) == null, "The crank lowers it twice");
+        helper.assertBlockPresent(ModBlocks.FORGE_GRILL.get(), center.above(1));
+        helper.assertBlockPresent(Blocks.IRON_CHAIN, center.above(3));
+        helper.assertTrue(Math.abs(ForgeHeat.grill(level, helper.absolutePos(center.above(1))) - 1100) < 2, "Right over the embers: 110%");
+        helper.assertTrue("metallurgia.grill.bottom".equals(Grills.move(level, pulleyAbs, true)), "It cannot go into the hearths");
+        var moved = helper.getBlockEntity(center.above(1), GrillBlockEntity.class);
+        helper.assertTrue(Crucibles.isCrucible(moved.crucible()), "The crucible moved with the grill");
+        helper.assertTrue(Grills.move(level, pulleyAbs, false) == null, "Sneaking raises it");
+        helper.assertBlockPresent(ModBlocks.FORGE_GRILL.get(), center.above(2));
+        helper.assertBlockPresent(Blocks.AIR, center.above(1));
+        helper.succeed();
+    }
+
+    /** Bellows against a tuyere that touches a hearth: each pump reaches every joined hearth, up to +30%; without a tuyere nothing. */
+    @GameTest
+    public void bellowsThroughTuyere(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        helper.setBlock(new BlockPos(2, 1, 1), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        helper.setBlock(new BlockPos(3, 1, 1), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        helper.setBlock(new BlockPos(1, 1, 1), ModBlocks.TUYERE.get().defaultBlockState());
+        helper.setBlock(new BlockPos(0, 1, 1), ModBlocks.BELLOWS.get().defaultBlockState());
+        var hearths = com.metallurgia.furnace.BellowsBlock.hearths(level, helper.absolutePos(new BlockPos(0, 1, 1)));
+        helper.assertTrue(hearths.size() == 2, "Both joined hearths get the air, found " + hearths.size());
+        for (int i = 0; i < 20; i++) hearths.forEach(HearthBlockEntity::pump);
+        var far = helper.getBlockEntity(new BlockPos(3, 1, 1), HearthBlockEntity.class);
+        helper.assertTrue(Math.abs(far.bellows() - 0.30F) < 0.001F, "Bonus should cap at 30%, got " + far.bellows());
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.STONE.defaultBlockState());
+        helper.assertTrue(com.metallurgia.furnace.BellowsBlock.hearths(level, helper.absolutePos(new BlockPos(0, 1, 1))).isEmpty(), "Without the tuyere the bellows reach nothing");
+        helper.succeed();
+    }
+
+    /** Raw ore leaves slag: every 4 raw ores melted, one Slag rises out of the crucible. */
+    @GameTest
+    public void crucibleSlag(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack crucible = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.MEDIUM).toStack();
+        for (int i = 0; i < 4; i++) Crucibles.insert(level, crucible, new ItemStack(ModItems.RAW.get(Metal.TIN).get()));
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        for (int i = 0; i < 20 * 60 * 3 && !Crucibles.contents(crucible).solids().isEmpty(); i++) Crucibles.tick(level, pos, crucible, 600);
+        helper.assertTrue(Crucibles.contents(crucible).liquidAmount() == 360, "4 raw tin = 360 mB, got " + Crucibles.contents(crucible).liquidAmount());
+        helper.assertItemEntityPresent(ModItems.SLAG.get(), new BlockPos(1, 2, 1), 2.0);
+        helper.succeed();
     }
 
     /** Cooling results: ingot molds give real ingots, other shapes give a cast piece of that metal. */
@@ -269,38 +441,6 @@ public class ModGameTests {
         ItemStack bronze = CastPieces.cold(Metal.BRONZE, CastPieces.INGOT);
         helper.assertTrue(bronze.is(ModItems.INGOTS.get(Metal.BRONZE).get()), "Bronze ingot mold should give a bronze ingot (phase 7)");
         helper.succeed();
-    }
-
-    /**
-     * The whole casting chain: furnace melts a tin ingot, a faucet on the west wall pours it into a
-     * ceramic ingot mold below, the mold solidifies, and the piece taken out cools into a tin ingot.
-     */
-    @GameTest(maxTicks = 1600)
-    public void castingTinIngot(GameTestHelper helper) {
-        BlockPos controllerPos = buildFurnace(helper);
-        BlockPos faucetPos = new BlockPos(-1, 1, 1);
-        BlockPos moldPos = faucetPos.below();
-        helper.setBlock(faucetPos, ModBlocks.FAUCET.get().defaultBlockState().setValue(FaucetBlock.FACING, Direction.WEST));
-        helper.setBlock(moldPos, ModBlocks.CASTING_MOLD.get().defaultBlockState());
-        var mold = helper.getBlockEntity(moldPos, CastingMoldBlockEntity.class);
-        mold.setMold(ModItems.CERAMIC_MOLD.get().withShape(CastPieces.INGOT));
-        helper.getBlockEntity(new BlockPos(1, 0, 0), FireboxBlockEntity.class).setItem(0, new ItemStack(Items.COAL, 4));
-        var furnace = helper.getBlockEntity(controllerPos, FurnaceControllerBlockEntity.class);
-        furnace.setItem(0, new ItemStack(ModItems.INGOTS.get(Metal.TIN).get()));
-
-        helper.startSequence()
-                .thenWaitUntil(() -> helper.assertTrue(furnace.fluidAmount(Metal.TIN) == 90, "Waiting for tin to melt"))
-                .thenExecute(() -> helper.setBlock(faucetPos, helper.getBlockState(faucetPos).setValue(FaucetBlock.OPEN, true)))
-                .thenWaitUntil(() -> helper.assertTrue(mold.phase() == CastingMoldBlockEntity.Phase.HOT, "Waiting for the piece: " + mold.phase()))
-                .thenExecute(() -> {
-                    helper.assertTrue(furnace.fluidAmount(Metal.TIN) == 0, "The tank should be empty after pouring");
-                    helper.assertFalse(helper.getBlockState(faucetPos).getValue(FaucetBlock.OPEN), "A full mold should close the faucet");
-                    ItemStack hot = mold.takePiece(helper.getLevel());
-                    helper.assertTrue(hot.is(ModItems.HOT_PIECE.get()), "Expected a hot piece, got " + hot);
-                    helper.assertTrue(CastPieces.cooled(hot).is(ModItems.INGOTS.get(Metal.TIN).get()), "The hot piece should cool into a tin ingot");
-                    helper.assertTrue(mold.mold().getDamageValue() == 1, "Casting should use 1 durability of the mold");
-                })
-                .thenSucceed();
     }
 
     /** Every recipe the Smith's Manual shows exists and can be drawn. */
@@ -338,20 +478,6 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Bellows on the base are found; pumping raises the bonus up to the 30% cap. */
-    @GameTest
-    public void bellowsBonus(GameTestHelper helper) {
-        BlockPos controllerPos = buildFurnace(helper);
-        BlockPos bellowsPos = new BlockPos(-1, 0, 1); // against the west side of the base
-        helper.setBlock(bellowsPos, ModBlocks.BELLOWS.get().defaultBlockState());
-        var furnace = helper.getBlockEntity(controllerPos, FurnaceControllerBlockEntity.class);
-        var result = furnace.revalidate(helper.getLevel(), helper.getBlockState(controllerPos));
-        helper.assertTrue(result.valid() && result.bellows().contains(helper.absolutePos(bellowsPos)), "The bellows should be found on the base");
-        for (int i = 0; i < 20; i++) furnace.pump();
-        helper.assertTrue(furnace.data.get(FurnaceMenu.DATA_BELLOWS) == 300, "Bonus should cap at 30%, got " + furnace.data.get(FurnaceMenu.DATA_BELLOWS));
-        helper.succeed();
-    }
-
     /** Bronze forms only with copper 85-92% and tin 8-15%; other metals in the tank do not count. */
     @GameTest
     public void alloyProportions(GameTestHelper helper) {
@@ -364,29 +490,6 @@ public class ModGameTests {
         helper.assertTrue(alloy.inProportion(Map.of(Metal.COPPER, 810, Metal.TIN, 90, Metal.IRON, 500)), "Iron in the tank should not matter");
         helper.assertFalse(alloy.inProportion(Map.of(Metal.COPPER, 450, Metal.TIN, 450)), "50/50 is out of range");
         helper.assertFalse(alloy.inProportion(Map.of(Metal.COPPER, 900)), "Tin missing");
-        helper.succeed();
-    }
-
-    /** A 5x5 furnace with two rings: 3x3 hollow inside on both = 18000 mB and 27 item slots, level 2 with vanilla bricks. */
-    @GameTest
-    public void furnace5x5(GameTestHelper helper) {
-        BlockState bricks = Blocks.BRICKS.defaultBlockState();
-        for (int x = 0; x < 5; x++) {
-            for (int z = 0; z < 5; z++) {
-                boolean inside = x > 0 && x < 4 && z > 0 && z < 4;
-                helper.setBlock(new BlockPos(x, 0, z), inside ? Blocks.AIR.defaultBlockState() : bricks);
-                helper.setBlock(new BlockPos(x, 1, z), inside ? Blocks.AIR.defaultBlockState() : bricks);
-                helper.setBlock(new BlockPos(x, 2, z), Blocks.AIR.defaultBlockState());
-            }
-        }
-        helper.setBlock(new BlockPos(2, 0, 0), ModBlocks.FIREBOX.get().defaultBlockState().setValue(FireboxBlock.FACING, Direction.NORTH));
-        BlockPos controller = new BlockPos(2, 1, 0);
-        helper.setBlock(controller, ModBlocks.FURNACE_CONTROLLER.get().defaultBlockState().setValue(FurnaceControllerBlock.FACING, Direction.NORTH));
-        var result = FurnaceStructure.check(helper.getLevel(), helper.absolutePos(controller), Direction.NORTH);
-        helper.assertTrue(result.valid(), "5x5 furnace should be valid: " + result.error());
-        helper.assertTrue(result.size() == 5 && result.capacity() == 18000 && result.itemSlots() == 27 && result.level() == 2
-                        && result.maxTemperature() == 1600,
-                "Unexpected 5x5 values: size " + result.size() + ", " + result.capacity() + " mB, " + result.itemSlots() + " slots, level " + result.level());
         helper.succeed();
     }
 
@@ -438,55 +541,13 @@ public class ModGameTests {
 
         // Recycling: a cast piece melts back whole, a forged item gives half of the metal of its head.
         int headAmount = registries.lookupOrThrow(ModRegistries.MOLD_SHAPE).getOrThrow(ModRegistries.shapeKey("pickaxe_head")).value().amount();
-        var piece = FurnaceControllerBlockEntity.componentMelting(head, registries);
+        var piece = Crucibles.componentMelting(head, registries);
         helper.assertTrue(piece != null && piece.metal() == Metal.IRON && piece.amount() == headAmount, "Cast pickaxe head should melt into " + headAmount + " mB of iron");
-        var recycled = FurnaceControllerBlockEntity.componentMelting(pickaxe, registries);
+        var recycled = Crucibles.componentMelting(pickaxe, registries);
         helper.assertTrue(recycled != null && recycled.amount() == headAmount / 2, "Forged pickaxe should melt into " + headAmount / 2 + " mB, got " + (recycled == null ? "none" : recycled.amount()));
         helper.succeed();
     }
 
-
-    /**
-     * A blower on the base turned by a water wheel (through a shaft) switches "blowing" on; without the shaft it stops.
-     * A cold cast piece on a heating slab becomes hot again, keeps its purity and counts one reheat.
-     */
-    @GameTest(maxTicks = 200)
-    public void blowerAndSlab(GameTestHelper helper) {
-        BlockPos controllerPos = buildFurnace(helper);
-        BlockPos blowerPos = new BlockPos(-1, 0, 1);
-        BlockPos shaft = new BlockPos(-2, 0, 1), wheel = new BlockPos(-3, 0, 1);
-        var x = com.metallurgia.kinetic.KineticBlock.AXIS;
-        BlockPos slabPos = new BlockPos(0, 2, 1); // on top of the west wall
-        helper.setBlock(blowerPos, ModBlocks.BLOWER.get().defaultBlockState());
-        helper.setBlock(shaft, ModBlocks.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT).get().defaultBlockState().setValue(x, net.minecraft.core.Direction.Axis.X));
-        helper.setBlock(wheel, ModBlocks.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL).get().defaultBlockState().setValue(x, net.minecraft.core.Direction.Axis.X));
-        helper.setBlock(wheel.above(), Blocks.WATER.defaultBlockState());
-        helper.setBlock(slabPos, ModBlocks.HEATING_SLAB.get().defaultBlockState());
-        BlockPos groundSlab = new BlockPos(1, 0, -1); // on the ground, in front of the firebox
-        helper.setBlock(groundSlab, ModBlocks.HEATING_SLAB.get().defaultBlockState());
-        var furnace = helper.getBlockEntity(controllerPos, FurnaceControllerBlockEntity.class);
-        var result = furnace.revalidate(helper.getLevel(), helper.getBlockState(controllerPos));
-        helper.assertTrue(result.valid() && result.bellows().contains(helper.absolutePos(blowerPos)), "The blower should be found on the base");
-        helper.assertTrue(result.heatingSlabs().contains(helper.absolutePos(slabPos)), "The heating slab should be found on the wall");
-        helper.assertTrue(result.heatingSlabs().contains(helper.absolutePos(groundSlab)), "A heating slab on the ground against the base should be found");
-
-        var slab = helper.getBlockEntity(slabPos, HeatingSlabBlockEntity.class);
-        slab.setPiece(part(Metal.TIN, "plate", 42, false, 1));
-        for (int i = 0; i < FurnaceConfig.REHEAT_TICKS.get(); i++) slab.heat(helper.getLevel(), 1000F);
-        ItemStack hot = slab.piece();
-        helper.assertTrue(hot.is(ModItems.HOT_PIECE.get()), "The piece on the slab should be hot now");
-        helper.assertTrue(hot.getOrDefault(ModDataComponents.PURITY.get(), 0) == 42, "Purity should be kept");
-        helper.assertTrue(hot.getOrDefault(ModDataComponents.REHEATS.get(), 0) == 1, "One reheat should be counted");
-
-        helper.runAfterDelay(25, () -> { // the mechanism is solved every 10 ticks
-            helper.assertTrue(furnace.data.get(FurnaceMenu.DATA_BLOWER) == 1, "A blower turned by the water wheel should be blowing");
-            helper.setBlock(shaft, Blocks.AIR.defaultBlockState());
-            helper.runAfterDelay(25, () -> {
-                helper.assertTrue(furnace.data.get(FurnaceMenu.DATA_BLOWER) == 0, "Without the shaft the blower stops");
-                helper.succeed();
-            });
-        });
-    }
 
     /**
      * Metalworking Table: tongs (4x4 pattern) are found anywhere in the grid and mirrored; the vanilla
@@ -539,44 +600,6 @@ public class ModGameTests {
         helper.assertTrue(chest.getItem(0).is(ModItems.CRUSHED.get(Metal.TIN).get()) && chest.getItem(0).getCount() == 2, "2 crushed tin should be in the chest");
         helper.assertTrue(crusher.input().getCount() == 2, "One raw ore used");
         helper.assertTrue(com.metallurgia.processing.Crushing.crush(new ItemStack(Items.RAW_IRON)).is(ModItems.CRUSHED.get(Metal.IRON).get()), "Raw iron crushes into crushed iron");
-        helper.succeed();
-    }
-
-    /** Machines on the mechanism: a water wheel turns a crusher (it crushes by itself) and a mechanical hammer gets driven. */
-    @GameTest(maxTicks = 300)
-    public void kineticMachines(GameTestHelper helper) {
-        var axis = com.metallurgia.kinetic.KineticBlock.AXIS;
-        var x = net.minecraft.core.Direction.Axis.X;
-        for (int z : new int[]{1, 4}) {
-            helper.setBlock(new BlockPos(1, 2, z), ModBlocks.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL).get().defaultBlockState().setValue(axis, x));
-            helper.setBlock(new BlockPos(1, 3, z), Blocks.WATER.defaultBlockState());
-            helper.setBlock(new BlockPos(1, 1, z), Blocks.WATER.defaultBlockState());
-            helper.setBlock(new BlockPos(2, 2, z), ModBlocks.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT).get().defaultBlockState().setValue(axis, x));
-        }
-        BlockPos crusherPos = new BlockPos(3, 2, 1), hammerPos = new BlockPos(3, 2, 4);
-        helper.setBlock(new BlockPos(3, 1, 1), Blocks.CHEST.defaultBlockState());
-        helper.setBlock(crusherPos, ModBlocks.CRUSHER.get().defaultBlockState());
-        helper.getBlockEntity(crusherPos, com.metallurgia.processing.CrusherBlockEntity.class).insert(new ItemStack(ModItems.RAW.get(Metal.TIN).get(), 2));
-        helper.setBlock(new BlockPos(3, 1, 4), ModBlocks.FORGING_ANVIL.get().defaultBlockState());
-        helper.setBlock(hammerPos, ModBlocks.MECHANICAL_HAMMER.get().defaultBlockState());
-        helper.runAfterDelay(120, () -> {
-            var chest = helper.getBlockEntity(new BlockPos(3, 1, 1), net.minecraft.world.level.block.entity.ChestBlockEntity.class);
-            helper.assertTrue(chest.getItem(0).is(ModItems.CRUSHED.get(Metal.TIN).get()), "The turning crusher crushed tin by itself");
-            helper.assertTrue(com.metallurgia.kinetic.Kinetics.machineSpeed(helper.getLevel(), helper.absolutePos(hammerPos)) == 16, "The mechanical hammer is driven at 16 RPM");
-            helper.succeed();
-        });
-    }
-
-    /** Slag: raw ore and ores are dirty, crushed ore less, ingots clean; a clean furnace gives nothing to the skimmer. */
-    @GameTest
-    public void slag(GameTestHelper helper) {
-        helper.assertTrue(FurnaceControllerBlockEntity.slagOf(new ItemStack(ModItems.RAW.get(Metal.TIN).get())) == 4, "Raw tin: 4 slag");
-        helper.assertTrue(FurnaceControllerBlockEntity.slagOf(new ItemStack(ModItems.CRUSHED.get(Metal.TIN).get())) == 2, "Crushed tin: 2 slag");
-        helper.assertTrue(FurnaceControllerBlockEntity.slagOf(new ItemStack(Items.RAW_IRON_BLOCK)) == 30, "Raw iron block: 30 slag");
-        helper.assertTrue(FurnaceControllerBlockEntity.slagOf(new ItemStack(ModItems.INGOTS.get(Metal.TIN).get())) == 0, "Ingots are clean");
-        BlockPos controller = buildFurnace(helper);
-        var furnace = helper.getBlockEntity(controller, FurnaceControllerBlockEntity.class);
-        helper.assertTrue(furnace.slag() == 0 && furnace.skim() == 0, "A new furnace has no slag");
         helper.succeed();
     }
 
@@ -737,12 +760,13 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Legendary metals: need pickaxe level 6 and furnace level 5; fantasy pieces only in legendary metals; wings glide; resolvite hits harder when hurt. */
+    /** Legendary metals: need pickaxe level 6, tier 5 and a refractory crucible; fantasy pieces only in legendary metals; wings glide; resolvite hits harder when hurt. */
     @GameTest
     public void legendaryMetals(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         var props = registries.lookupOrThrow(ModRegistries.METAL).getOrThrow(ModRegistries.key(Metal.IGNITE)).value();
-        helper.assertTrue(props.furnaceLevel() == 5 && props.meltingPoint() > 3500, "Ignite melts only in the level 5 furnace above 3,500 °C");
+        helper.assertTrue(props.tier() == 5 && props.meltingPoint() > 3500 && props.meltingPoint() < Crucibles.REFRACTORY_LIMIT,
+                "Ignite is tier 5 and melts above 3,500 °C, in a refractory crucible");
         helper.assertTrue(Metal.IGNITE.tier() == MiningTier.ASTRAL, "Legendary ores need a level 6 pickaxe");
         ItemStack ironWings = AssemblyRecipe.find(List.of(part(Metal.IRON, "plate", 30, false, 4), new ItemStack(Items.PHANTOM_MEMBRANE, 2), new ItemStack(Items.IRON_NUGGET, 2)), registries);
         helper.assertTrue(ironWings == null, "No iron wings: fantasy pieces need a legendary metal");
@@ -779,44 +803,6 @@ public class ModGameTests {
         com.metallurgia.forging.LegendaryPowers.armorTick(player);
         helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE), "Full vaporite armor: fire resistance");
         helper.succeed();
-    }
-
-    /** Mechanism: a water wheel turns a shaft and meshing cogwheels (the other way); a locked clutch stops it; too big a load stops everything. */
-    @GameTest(maxTicks = 200)
-    public void mechanism(GameTestHelper helper) {
-        var kinetic = ModBlocks.KINETIC;
-        var axis = com.metallurgia.kinetic.KineticBlock.AXIS;
-        java.util.function.BiConsumer<BlockPos, com.metallurgia.kinetic.KineticBlock.Kind> place = (pos, kind) ->
-                helper.setBlock(pos, kinetic.get(kind).get().defaultBlockState().setValue(axis, net.minecraft.core.Direction.Axis.X));
-        // Network 1: wheel, shaft, cogwheel, a second cogwheel above it, a locked clutch and a shaft after it.
-        place.accept(new BlockPos(1, 1, 1), com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL);
-        helper.setBlock(new BlockPos(1, 2, 1), Blocks.WATER.defaultBlockState());
-        place.accept(new BlockPos(2, 1, 1), com.metallurgia.kinetic.KineticBlock.Kind.SHAFT);
-        place.accept(new BlockPos(3, 1, 1), com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL);
-        place.accept(new BlockPos(3, 2, 1), com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL);
-        place.accept(new BlockPos(4, 1, 1), com.metallurgia.kinetic.KineticBlock.Kind.CLUTCH);
-        helper.setBlock(new BlockPos(4, 1, 1), helper.getBlockState(new BlockPos(4, 1, 1)).setValue(com.metallurgia.kinetic.KineticBlock.LOCKED, true));
-        place.accept(new BlockPos(5, 1, 1), com.metallurgia.kinetic.KineticBlock.Kind.SHAFT);
-        // Network 2: a wheel with 1 water block (64 SU) and a blower (8 x 16 = 128 SU): overstressed.
-        BlockPos wheel = new BlockPos(1, 2, 5);
-        for (BlockPos p : BlockPos.betweenClosed(wheel.offset(0, -1, -1), wheel.offset(0, 1, 1))) {
-            if (!p.equals(wheel)) helper.setBlock(p, Blocks.STONE.defaultBlockState());
-        }
-        helper.setBlock(wheel.above(), Blocks.WATER.defaultBlockState());
-        place.accept(wheel, com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL);
-        place.accept(wheel.east(), com.metallurgia.kinetic.KineticBlock.Kind.SHAFT);
-        helper.setBlock(wheel.east(2), ModBlocks.BLOWER.get().defaultBlockState());
-        helper.runAfterDelay(25, () -> {
-            float[] gen = com.metallurgia.kinetic.Kinetics.generator(helper.getLevel(), helper.absolutePos(wheel));
-            helper.assertTrue(gen != null && gen[1] == 64, "1 water block = 64 SU");
-            java.util.function.Function<BlockPos, Float> speed = pos -> helper.getBlockEntity(pos, com.metallurgia.kinetic.KineticBlockEntity.class).speed();
-            helper.assertTrue(speed.apply(new BlockPos(2, 1, 1)) == 16, "The shaft turns at the wheel's 16 RPM");
-            helper.assertTrue(speed.apply(new BlockPos(3, 2, 1)) == -16, "The meshing cogwheel turns the other way");
-            helper.assertTrue(speed.apply(new BlockPos(5, 1, 1)) == 0, "Past a locked clutch nothing turns");
-            helper.assertTrue(helper.getBlockEntity(wheel.east(), com.metallurgia.kinetic.KineticBlockEntity.class).overstressed(), "A blower on one water block is too much");
-            helper.assertFalse(helper.getBlockState(wheel.east(2)).getValue(com.metallurgia.furnace.BellowsBlock.POWERED), "...so the blower does not run");
-            helper.succeed();
-        });
     }
 
     /** Heavy weapons: an anchor head + 2 chains = anchor; thrown on a zombie it hurts it and stays on its chain; holding it slows you. */
@@ -981,7 +967,7 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Block mold: a cold block piece is the metal block; a mold the furnace ran out on closes with what it has and gives ingots and nuggets. */
+    /** Block mold: a cold block piece is the metal block; a mold the crucible ran out on closes with what it has and gives ingots and nuggets. */
     @GameTest(maxTicks = 600)
     public void blockMoldAndLeftovers(GameTestHelper helper) { // waits for the metal to solidify
         helper.assertTrue(CastPieces.cold(Metal.TIN, CastPieces.BLOCK).is(ModBlocks.STORAGE_BLOCKS.get(Metal.TIN).get().asItem()), "A block piece of tin is a tin block");
@@ -992,7 +978,7 @@ public class ModGameTests {
         ItemStack moldItem = new ItemStack(ModItems.CERAMIC_MOLD.get());
         moldItem.set(ModDataComponents.MOLD_SHAPE.get(), CastPieces.INGOT);
         mold.setMold(moldItem);
-        mold.fill(helper.getLevel(), Metal.TIN, 55); // only 55 of 90 mB left in the furnace
+        mold.fill(helper.getLevel(), Metal.TIN, 55); // only 55 of 90 mB left in the crucible
         helper.assertTrue(mold.finishPartial(helper.getLevel()), "The ingot mold closes with what it got");
         helper.runAfterDelay(FurnaceConfig.SOLIDIFY_TICKS.get() + 2, () -> {
             ItemStack taken = mold.takePiece(helper.getLevel());
@@ -1095,35 +1081,6 @@ public class ModGameTests {
         var state = tapestry.defaultBlockState().setValue(com.metallurgia.display.TapestryBlock.FACING, Direction.NORTH);
         helper.assertTrue(state.canSurvive(helper.getLevel(), helper.absolutePos(new BlockPos(1, 1, 1))), "It hangs on the stone behind it");
         helper.assertFalse(state.canSurvive(helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 1))), "Without a wall it cannot hang");
-        helper.succeed();
-    }
-
-    /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
-    @GameTest
-    public void furnaceIgnoresGrass(GameTestHelper helper) {
-        BlockPos controller = buildFurnace(helper);
-        helper.setBlock(new BlockPos(1, -1, 1), Blocks.GRASS_BLOCK.defaultBlockState());
-        helper.setBlock(new BlockPos(1, 0, 1), Blocks.SHORT_GRASS.defaultBlockState());
-        var furnace = helper.getBlockEntity(controller, FurnaceControllerBlockEntity.class);
-        var result = furnace.revalidate(helper.getLevel(), helper.getBlockState(controller));
-        helper.assertTrue(result.valid(), "Grass inside should not break the furnace: " + result.error());
-        helper.assertBlockPresent(Blocks.AIR, new BlockPos(1, 0, 1));
-        helper.setBlock(new BlockPos(1, 0, 1), Blocks.DIRT.defaultBlockState());
-        var blocked = furnace.revalidate(helper.getLevel(), helper.getBlockState(controller));
-        helper.assertTrue(!blocked.valid() && helper.absolutePos(new BlockPos(1, 0, 1)).equals(blocked.errorPos()), "A dirt block inside should be reported");
-        helper.succeed();
-    }
-
-    /** Two chimney blocks on a top wall are found; a third block on another wall does not add up (the tallest column counts). */
-    @GameTest
-    public void chimney(GameTestHelper helper) {
-        BlockPos controller = buildFurnace(helper);
-        helper.setBlock(new BlockPos(0, 2, 1), ModBlocks.CHIMNEY.get().defaultBlockState());
-        helper.setBlock(new BlockPos(0, 3, 1), ModBlocks.CHIMNEY.get().defaultBlockState());
-        helper.setBlock(new BlockPos(2, 2, 1), ModBlocks.CHIMNEY.get().defaultBlockState());
-        var result = FurnaceStructure.check(helper.getLevel(), helper.absolutePos(controller), Direction.NORTH);
-        helper.assertTrue(result.valid() && result.chimney() == 2, "Chimney height should be 2, got " + result.chimney());
-        helper.assertTrue(helper.absolutePos(new BlockPos(0, 3, 1)).equals(result.chimneyTop()), "The smoke comes out of the top block");
         helper.succeed();
     }
 

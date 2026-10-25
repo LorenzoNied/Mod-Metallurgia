@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:end_astralium_ore",
-  "metal": "metallurgia:astralium"
-}

@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:nickel_ore",
-  "metal": "metallurgia:nickel"
-}

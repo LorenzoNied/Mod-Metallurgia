@@ -1,6 +1,0 @@
-{
-  "type": "metallurgia:melting",
-  "amount": 120,
-  "ingredient": "metallurgia:deepslate_adamantite_ore",
-  "metal": "metallurgia:adamantite"
-}
