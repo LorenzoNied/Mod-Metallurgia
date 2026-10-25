@@ -84,6 +84,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.MECHANICAL_BELLOWS);
                 output.accept(ModItems.BLOWER);
                 ModItems.KINETIC.values().forEach(output::accept); // mechanism
+                output.accept(ModItems.MECHANICAL_HAMMER);
                 output.accept(ModItems.LAPIDARY_TABLE);
                 output.accept(ModItems.CHISEL);
                 ModItems.GEMS.values().forEach(output::accept); // rough gems

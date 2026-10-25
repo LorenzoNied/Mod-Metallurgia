@@ -39,7 +39,7 @@ import org.jspecify.annotations.Nullable;
  *   temperature (without one it stops at 60%) and the furnace heats up 3x faster.
  * The bonus can take the furnace above its wall limit, and then the walls crack.
  */
-public class BellowsBlock extends Block implements EntityBlock {
+public class BellowsBlock extends Block implements EntityBlock, com.metallurgia.kinetic.KineticMachine {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public enum Type { MANUAL, MECHANICAL, BLOWER }
@@ -54,6 +54,23 @@ public class BellowsBlock extends Block implements EntityBlock {
 
     public boolean isMechanical() {
         return type == Type.MECHANICAL;
+    }
+
+    /** Driven by the mechanism: the blower uses 8 SU per RPM, the mechanical bellows 4; the manual bellows are worked by hand. */
+    @Override
+    public int impact(BlockState state) {
+        return type == Type.BLOWER ? 8 : type == Type.MECHANICAL ? 4 : 0;
+    }
+
+    /** Any side but the nozzle. */
+    @Override
+    public boolean acceptsFrom(BlockState state, Direction face) {
+        return face != state.getValue(FACING).getOpposite();
+    }
+
+    @Override
+    public void setDriven(ServerLevel level, BlockPos pos, BlockState state, boolean driven) {
+        if (state.getValue(POWERED) != driven) level.setBlock(pos, state.setValue(POWERED, driven), Block.UPDATE_CLIENTS);
     }
 
     /** The blower: while powered, the fuel reaches its full temperature and the furnace heats 3x faster. */

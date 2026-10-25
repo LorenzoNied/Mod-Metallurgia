@@ -76,7 +76,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
                 builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.key());
             }
         }
-        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.LAPIDARY_TABLE.key());
+        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.LAPIDARY_TABLE.key(), ModBlocks.MECHANICAL_HAMMER.key());
         // Alloy blocks: any pickaxe from stone up.
         for (Metal metal : Metal.alloys()) {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.STORAGE_BLOCKS.get(metal).key());

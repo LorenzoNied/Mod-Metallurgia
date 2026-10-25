@@ -1,0 +1,16 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "B": "minecraft:iron_block",
+    "L": "minecraft:stripped_spruce_log",
+    "S": "metallurgia:shaft"
+  },
+  "pattern": [
+    "LSSL",
+    "L  L",
+    " B  "
+  ],
+  "result": {
+    "id": "metallurgia:mechanical_hammer"
+  }
+}

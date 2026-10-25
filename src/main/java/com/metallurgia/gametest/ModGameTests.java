@@ -516,6 +516,31 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Machines on the mechanism: a water wheel turns a crusher (it crushes by itself) and a mechanical hammer gets driven. */
+    @GameTest(maxTicks = 300)
+    public void kineticMachines(GameTestHelper helper) {
+        var axis = com.metallurgia.kinetic.KineticBlock.AXIS;
+        var x = net.minecraft.core.Direction.Axis.X;
+        for (int z : new int[]{1, 4}) {
+            helper.setBlock(new BlockPos(1, 2, z), ModBlocks.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL).get().defaultBlockState().setValue(axis, x));
+            helper.setBlock(new BlockPos(1, 3, z), Blocks.WATER.defaultBlockState());
+            helper.setBlock(new BlockPos(1, 1, z), Blocks.WATER.defaultBlockState());
+            helper.setBlock(new BlockPos(2, 2, z), ModBlocks.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT).get().defaultBlockState().setValue(axis, x));
+        }
+        BlockPos crusherPos = new BlockPos(3, 2, 1), hammerPos = new BlockPos(3, 2, 4);
+        helper.setBlock(new BlockPos(3, 1, 1), Blocks.CHEST.defaultBlockState());
+        helper.setBlock(crusherPos, ModBlocks.CRUSHER.get().defaultBlockState());
+        helper.getBlockEntity(crusherPos, com.metallurgia.processing.CrusherBlockEntity.class).insert(new ItemStack(ModItems.RAW.get(Metal.TIN).get(), 2));
+        helper.setBlock(new BlockPos(3, 1, 4), ModBlocks.FORGING_ANVIL.get().defaultBlockState());
+        helper.setBlock(hammerPos, ModBlocks.MECHANICAL_HAMMER.get().defaultBlockState());
+        helper.runAfterDelay(120, () -> {
+            var chest = helper.getBlockEntity(new BlockPos(3, 1, 1), net.minecraft.world.level.block.entity.ChestBlockEntity.class);
+            helper.assertTrue(chest.getItem(0).is(ModItems.CRUSHED.get(Metal.TIN).get()), "The turning crusher crushed tin by itself");
+            helper.assertTrue(com.metallurgia.kinetic.Kinetics.machineSpeed(helper.getLevel(), helper.absolutePos(hammerPos)) == 16, "The mechanical hammer is driven at 16 RPM");
+            helper.succeed();
+        });
+    }
+
     /** Slag: raw ore and ores are dirty, crushed ore less, ingots clean; a clean furnace gives nothing to the skimmer. */
     @GameTest
     public void slag(GameTestHelper helper) {

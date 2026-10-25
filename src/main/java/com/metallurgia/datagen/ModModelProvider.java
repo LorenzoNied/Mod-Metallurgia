@@ -185,6 +185,9 @@ public class ModModelProvider extends FabricModelProvider {
             itemModels.generateFlatItem(ModItems.GEMS.get(gem).get(), ModelTemplates.FLAT_ITEM);
         }
         itemModels.generateFlatItem(ModItems.CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        Identifier hammer = id("block/mechanical_hammer");
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.MECHANICAL_HAMMER.get(), BlockModelGenerators.plainVariant(hammer)));
+        blockModels.registerSimpleItemModel(ModBlocks.MECHANICAL_HAMMER.get(), hammer);
         Identifier table = id("block/lapidary_table");
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.LAPIDARY_TABLE.get(), BlockModelGenerators.plainVariant(table)));
         blockModels.registerSimpleItemModel(ModBlocks.LAPIDARY_TABLE.get(), table);

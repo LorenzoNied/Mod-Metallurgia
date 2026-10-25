@@ -22,8 +22,8 @@ public final class ModMechanicTexts {
         }
         k("metallurgia.crusher.empty", "Ponha minério bruto no triturador primeiro.", "Put raw ore in the crusher first.");
         g("crushing.title", "Triturar e Lavar", "Crushing and Washing");
-        g("crushing.1", "Clique no Triturador com minério bruto para colocar. Depois clique com a mão vazia para girar a manivela (ou ligue redstone): 4 voltas = 1 minério vira 2 triturados.",
-                "Click the Crusher with raw ore to put it in. Then click with an empty hand to turn the crank (or power it with redstone): 4 turns = 1 ore becomes 2 crushed.");
+        g("crushing.1", "Clique no Triturador com minério bruto para colocar. Depois clique com a mão vazia para girar a manivela (ou encoste um eixo do mecanismo num lado): 4 voltas = 1 minério vira 2 triturados.",
+                "Click the Crusher with raw ore to put it in. Then click with an empty hand to turn the crank (or touch one side with a shaft of the mechanism): 4 turns = 1 ore becomes 2 crushed.");
         g("crushing.2", "Lave 2 triturados num caldeirão com água: 1 lingote e 4 ou 5 pepitas. Rende uns 50% a mais que derreter o minério bruto. Um baú ou funil embaixo do triturador recolhe tudo sozinho.",
                 "Wash 2 crushed ore in a water cauldron: 1 ingot and 4 or 5 nuggets. About 50% more than melting the raw ore. A chest or hopper under the crusher collects everything by itself.");
         steps("anim_crushing",
@@ -209,6 +209,9 @@ public final class ModMechanicTexts {
         k("kinetic.metallurgia.overstressed", "Sobrecarregado! %s/%s SU", "Overstressed! %s/%s SU");
         k("kinetic.metallurgia.clutch.locked", "Embreagem travada: a força não passa", "Clutch locked: the power does not pass");
         k("kinetic.metallurgia.clutch.free", "Embreagem solta: a força passa", "Clutch free: the power passes");
+        k("block.metallurgia.mechanical_hammer", "Martelo Mecânico", "Mechanical Hammer");
+        g("mechanism.5", "Outras máquinas: o Triturador gira sozinho com um eixo num lado (6 SU por RPM). O Martelo Mecânico vai em cima da Bigorna de Forja e bate na peça quente sozinho, uma vez por segundo a 16 RPM (8 SU por RPM). Os golpes dele são sempre bons (+3), nunca perfeitos: o ferreiro na mão ainda é melhor.",
+                "Other machines: the Crusher turns by itself with a shaft on one side (6 SU per RPM). The Mechanical Hammer goes on top of the Forging Anvil and strikes the hot piece by itself, once a second at 16 RPM (8 SU per RPM). Its strikes are always good (+3), never perfect: the smith by hand is still better.");
         g("mechanism.title", "Mecanismo", "Mechanism");
         g("mechanism.1", "A Roda d'Água gira com água em volta dela (16 RPM; cada bloco de água nos 8 em volta dá 64 SU de força). O Moinho de Vento precisa de céu aberto e espaço livre em volta das pás; quanto mais alto, mais rápido (até 24 RPM, mais na chuva), e dá 512 SU.",
                 "The Water Wheel turns with water around it (16 RPM; each water block among the 8 around it gives 64 SU of power). The Windmill needs open sky and free space around its sails; the higher, the faster (up to 24 RPM, more in rain), and it gives 512 SU.");

@@ -150,6 +150,9 @@ public final class ModBlocks {
     public static final DeferredBlock<BellowsBlock> BLOWER = BLOCKS.registerBlock("blower", p -> new BellowsBlock(p, BellowsBlock.Type.BLOWER),
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
 
+    public static final DeferredBlock<com.metallurgia.kinetic.MechanicalHammerBlock> MECHANICAL_HAMMER = BLOCKS.registerBlock("mechanical_hammer", com.metallurgia.kinetic.MechanicalHammerBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).noOcclusion());
+
     // ---- gems: the Lapidary Table cuts rough gems into pieces ----
 
     public static final DeferredBlock<com.metallurgia.gem.LapidaryTableBlock> LAPIDARY_TABLE = BLOCKS.registerBlock("lapidary_table", com.metallurgia.gem.LapidaryTableBlock::new,

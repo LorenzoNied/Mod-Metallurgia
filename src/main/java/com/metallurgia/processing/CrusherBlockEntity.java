@@ -31,7 +31,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The crusher holds raw ore (one stack, also fed by hoppers from the top or the sides). Each turn of
- * the crank (a click with an empty hand, or every half second while powered by redstone) grinds a
+ * the crank (a click with an empty hand, or by itself while the mechanism turns it: every half second at 16 RPM) grinds a
  * little; every {@link #TURNS} turns one raw ore becomes 2 crushed ore, which go into a container
  * below (chest, hopper) or pop out on top.
  */
@@ -41,7 +41,7 @@ public class CrusherBlockEntity extends BlockEntity implements WorldlyContainer 
 
     private ItemStack input = ItemStack.EMPTY;
     private int turns;
-    private int redstoneTimer;
+    private int turnTimer;
 
     public CrusherBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CRUSHER.get(), pos, state);
@@ -89,9 +89,10 @@ public class CrusherBlockEntity extends BlockEntity implements WorldlyContainer 
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CrusherBlockEntity crusher) {
-        if (!level.hasNeighborSignal(pos) || crusher.input.isEmpty()) return;
-        if (++crusher.redstoneTimer >= 10) {
-            crusher.redstoneTimer = 0;
+        float speed = com.metallurgia.kinetic.Kinetics.machineSpeed(level, pos);
+        if (speed <= 0 || crusher.input.isEmpty()) return;
+        if (++crusher.turnTimer >= Math.max(2, Math.round(160 / speed))) { // 16 RPM = a turn every 10 ticks
+            crusher.turnTimer = 0;
             crusher.turn((ServerLevel) level);
         }
     }

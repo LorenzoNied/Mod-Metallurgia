@@ -38,6 +38,7 @@ public class ModBlockLoot extends FabricBlockLootSubProvider {
             ModBlocks.ORES.get(gem).values().forEach(ore -> add(ore.get(), createOreDrop(ore.get(), ModItems.GEMS.get(gem).get())));
         }
         dropSelf(ModBlocks.LAPIDARY_TABLE.get());
+        dropSelf(ModBlocks.MECHANICAL_HAMMER.get());
         dropSelf(ModBlocks.SHAPING_TABLE.get());
         dropSelf(ModBlocks.FURNACE_BRICKS.get());
         dropSelf(ModBlocks.CHIMNEY.get());

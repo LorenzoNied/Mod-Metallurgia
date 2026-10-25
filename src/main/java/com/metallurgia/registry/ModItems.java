@@ -116,6 +116,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS);
     public static final DeferredItem<BlockItem> MECHANICAL_BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_BELLOWS);
     public static final DeferredItem<BlockItem> BLOWER = ITEMS.registerSimpleBlockItem(ModBlocks.BLOWER);
+    public static final DeferredItem<BlockItem> MECHANICAL_HAMMER = ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_HAMMER);
     public static final DeferredItem<BlockItem> LAPIDARY_TABLE = ITEMS.registerSimpleBlockItem(ModBlocks.LAPIDARY_TABLE);
     /** The chisel: strikes on the Lapidary Table. */
     public static final DeferredItem<Item> CHISEL = ITEMS.registerItem("chisel", Item::new, p -> p.durability(200));

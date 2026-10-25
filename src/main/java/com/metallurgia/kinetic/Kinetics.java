@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import com.metallurgia.furnace.BellowsBlock;
 import com.metallurgia.kinetic.KineticBlock.Kind;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -31,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * Connections: shafts, cogwheels, clutches and wheels pass rotation along their axis; a gearbox on
  * all 6 sides; two cogwheels side by side on the same axis mesh (turning the other way); a large
  * cogwheel meshes with a small one on its diagonal (the small one turns twice as fast). A locked
- * clutch passes nothing. Machines (mechanical bellows, blower) take it from any side but their nozzle.
+ * clutch passes nothing. Machines ({@link KineticMachine}: bellows, blower, crusher, mechanical hammer) take it from their sides.
  */
 public final class Kinetics {
     /** Water wheel: 16 RPM; each water block in the 8 around it adds 64 SU. */
@@ -43,6 +42,7 @@ public final class Kinetics {
     private static final Map<ResourceKey<Level>, Set<BlockPos>> LOADED = new HashMap<>();
     /** Machines powered after the last solve (to switch off the ones no longer reached). */
     private static final Map<ResourceKey<Level>, Set<BlockPos>> POWERED = new HashMap<>();
+    private static final Map<ResourceKey<Level>, Map<BlockPos, Float>> MACHINE_SPEEDS = new HashMap<>();
 
     private Kinetics() {}
 
@@ -58,11 +58,13 @@ public final class Kinetics {
 
     /** SU used per RPM by a machine block, or 0 if it is not a machine. */
     public static int impact(BlockState state) {
-        if (state.getBlock() instanceof BellowsBlock bellows) {
-            if (bellows.isBlower()) return 8;
-            if (bellows.isMechanical()) return 4;
-        }
-        return 0;
+        return state.getBlock() instanceof KineticMachine machine ? machine.impact(state) : 0;
+    }
+
+    /** The speed (RPM, always positive) a machine is driven at now, 0 if it is not. */
+    public static float machineSpeed(Level level, BlockPos pos) {
+        Map<BlockPos, Float> speeds = MACHINE_SPEEDS.get(level.dimension());
+        return speeds == null ? 0 : speeds.getOrDefault(pos, 0F);
     }
 
     /** Solves every network in this level (also called by the game tests). */
@@ -70,6 +72,8 @@ public final class Kinetics {
         Set<BlockPos> parts = LOADED.remove(level.dimension());
         Set<BlockPos> wasPowered = POWERED.getOrDefault(level.dimension(), Set.of());
         Set<BlockPos> powered = new HashSet<>();
+        Map<BlockPos, Float> machineSpeeds = new HashMap<>();
+        MACHINE_SPEEDS.put(level.dimension(), machineSpeeds);
         if (parts != null) {
             Set<BlockPos> done = new HashSet<>();
             for (BlockPos start : parts) {
@@ -140,15 +144,16 @@ public final class Kinetics {
         for (BlockPos machine : machines) {
             boolean on = !overstressed && speeds.getOrDefault(machine, 0F) != 0;
             setMachine(level, machine, on);
-            if (on) powered.add(machine);
+            if (on) {
+                powered.add(machine);
+                MACHINE_SPEEDS.get(level.dimension()).put(machine.immutable(), Math.abs(speeds.get(machine)));
+            }
         }
     }
 
     private static void setMachine(ServerLevel level, BlockPos pos, boolean on) {
         BlockState state = level.getBlockState(pos);
-        if (state.getBlock() instanceof BellowsBlock && state.hasProperty(BellowsBlock.POWERED) && state.getValue(BellowsBlock.POWERED) != on) {
-            level.setBlock(pos, state.setValue(BellowsBlock.POWERED, on), Block.UPDATE_CLIENTS);
-        }
+        if (state.getBlock() instanceof KineticMachine machine) machine.setDriven(level, pos, state, on);
     }
 
     /** The faces of a part that pass rotation. */
@@ -168,7 +173,7 @@ public final class Kinetics {
             BlockPos next = pos.relative(face);
             BlockState other = level.getBlockState(next);
             if (faces(other).contains(face.getOpposite())) out.add(new Link(next, 1));
-            else if (impact(other) > 0 && other.getValue(BellowsBlock.FACING).getOpposite() != face.getOpposite()) out.add(new Link(next, 1)); // not into the nozzle
+            else if (impact(other) > 0 && ((KineticMachine) other.getBlock()).acceptsFrom(other, face.getOpposite())) out.add(new Link(next, 1));
         }
         if (state.getBlock() instanceof KineticBlock block && (block.kind() == Kind.COGWHEEL || block.kind() == Kind.LARGE_COGWHEEL)) {
             Direction.Axis axis = state.getValue(KineticBlock.AXIS);

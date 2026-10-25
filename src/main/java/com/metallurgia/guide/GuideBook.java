@@ -99,7 +99,7 @@ public final class GuideBook {
                     text("bellows.2"), recipe("bellows"), recipe("mechanical_bellows")),
             chapter("mechanism", () -> ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL).toStack(),
                     text("mechanism.1"), recipe("water_wheel"), recipe("windmill"), text("mechanism.2"), recipe("shaft"), recipe("cogwheel"), recipe("large_cogwheel"),
-                    recipe("gearbox"), text("mechanism.3"), recipe("clutch"), text("mechanism.4")),
+                    recipe("gearbox"), text("mechanism.3"), recipe("clutch"), text("mechanism.4"), text("mechanism.5"), recipe("mechanical_hammer")),
             chapter("alloys", () -> ModItems.INGOTS.get(Metal.BRONZE).toStack(),
                     text("alloys.1"), recipe("coal_dust_from_coal"),
                     text("alloys.2"), text("alloys.3")),
