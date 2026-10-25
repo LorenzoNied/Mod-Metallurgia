@@ -20,5 +20,9 @@ public final class ModEntities {
             ENTITIES.registerEntityType("forged_arrow", com.metallurgia.forging.ForgedArrowEntity::new, MobCategory.MISC,
                     builder -> builder.sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).noLootTable());
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.metallurgia.forging.HeavyThrownEntity>> HEAVY_THROWN =
+            ENTITIES.registerEntityType("heavy_thrown", com.metallurgia.forging.HeavyThrownEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.6F, 0.6F).clientTrackingRange(6).updateInterval(2).noLootTable());
+
     private ModEntities() {}
 }

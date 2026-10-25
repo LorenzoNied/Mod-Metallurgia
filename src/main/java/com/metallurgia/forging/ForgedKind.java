@@ -45,6 +45,10 @@ public enum ForgedKind {
     CLAWS("claws", 0.60F, 0.70F, 0F, false, Special.DUAL),               // very fast; one in each hand hits harder
     LANCE("lance", 1.20F, -0.35F, 2.0F, true, Special.CHARGE),           // much stronger on horseback
     DOUBLE_BLADE("double_blade", 1.10F, 0.10F, 0.5F, true, Special.DOUBLE), // two blades: sometimes hits twice
+    // ---- heavy throwing weapons (any metal; you are a little slower holding them, see HeavyThrowItem) ----
+    ANCHOR("anchor", 1.45F, -0.45F, 0F, true, Special.HEAVY),                 // thrown: shockwave; sneak pulls it back by the chain
+    THUNDER_HAMMER("thunder_hammer", 1.35F, -0.35F, 0F, true, Special.HEAVY), // thrown: shockwave, flies back; lightning in storm metals
+    THROWING_AXE("throwing_axe", 1.15F, -0.25F, 0F, false, Special.HEAVY),    // thrown spinning: goes through 2 enemies
 
     // ---- armor (phase 12) ----
     HELMET(EquipmentSlot.HEAD, "helmet", 0, 11),
@@ -83,12 +87,13 @@ public enum ForgedKind {
     public enum Category { TOOL, WEAPON, ARMOR, GEAR }
 
         public enum Special { NONE, CRITICAL, ARMOR_PIERCING, WIDE_SWEEP, BACKSTAB, OFFHAND, THROWABLE, DISMOUNT, STUN, SHIELD_BREAKER,
-        REAP, FLAIL, DUAL, CHARGE, DOUBLE }
+        REAP, FLAIL, DUAL, CHARGE, DOUBLE, HEAVY }
 
     /** Fantasy weapons have flat pictures (no 3D model yet). */
     public boolean flatModel() {
         return category == Category.ARMOR || category == Category.GEAR
-                || this == SCYTHE || this == FORGED_TRIDENT || this == FLAIL || this == CHAKRAM || this == CLAWS || this == LANCE || this == DOUBLE_BLADE;
+                || this == SCYTHE || this == FORGED_TRIDENT || this == FLAIL || this == CHAKRAM || this == CLAWS || this == LANCE || this == DOUBLE_BLADE
+                || this == ANCHOR || this == THUNDER_HAMMER || this == THROWING_AXE;
     }
 
     public final Category category;

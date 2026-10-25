@@ -48,6 +48,9 @@ public final class ModForgingTexts {
             Map.entry(ForgedKind.FORGED_TRIDENT, new String[]{"Tridente de %s", "%s Trident", "Tridente Forjado", "Forged Trident"}),
             Map.entry(ForgedKind.FLAIL, new String[]{"Mangual de %s", "%s Flail", "Mangual", "Flail"}),
             Map.entry(ForgedKind.CHAKRAM, new String[]{"Chakram de %s", "%s Chakram", "Chakram", "Chakram"}),
+            Map.entry(ForgedKind.ANCHOR, new String[]{"Âncora de %s", "%s Anchor", "Âncora", "Anchor"}),
+            Map.entry(ForgedKind.THUNDER_HAMMER, new String[]{"Martelo de Trovão de %s", "%s Thunder Hammer", "Martelo de Trovão", "Thunder Hammer"}),
+            Map.entry(ForgedKind.THROWING_AXE, new String[]{"Machado de Arremesso de %s", "%s Throwing Axe", "Machado de Arremesso", "Throwing Axe"}),
             Map.entry(ForgedKind.CLAWS, new String[]{"Garras de %s", "%s Claws", "Garras", "Claws"}),
             Map.entry(ForgedKind.LANCE, new String[]{"Lança de Cavaleiro de %s", "%s Lance", "Lança de Cavaleiro", "Lance"}),
             Map.entry(ForgedKind.DOUBLE_BLADE, new String[]{"Lâmina Dupla de %s", "%s Double Blade", "Lâmina Dupla", "Double Blade"})

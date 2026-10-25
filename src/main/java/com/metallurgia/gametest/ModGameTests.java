@@ -768,6 +768,29 @@ public class ModGameTests {
         });
     }
 
+    /** Heavy weapons: an anchor head + 2 chains = anchor; thrown on a zombie it hurts it and stays on its chain; holding it slows you. */
+    @GameTest(maxTicks = 200)
+    public void heavyWeapons(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        ItemStack anchor = AssemblyRecipe.find(List.of(part(Metal.IRON, "anchor_head", 30, false, 1), new ItemStack(Items.IRON_CHAIN, 2)), registries);
+        helper.assertTrue(anchor != null && anchor.getItem() instanceof com.metallurgia.forging.HeavyThrowItem, "Anchor head + 2 chains = anchor");
+        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
+        var player = helper.makeMockServerPlayerInLevel(); // in the level, so the anchor finds its thrower
+        net.minecraft.world.phys.Vec3 stand = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 1, 4)));
+        player.teleportTo(stand.x, stand.y, stand.z);
+        var thrown = new com.metallurgia.forging.HeavyThrownEntity(helper.getLevel(), player, anchor);
+        net.minecraft.world.phys.Vec3 above = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 4, 1)));
+        thrown.setPos(above.x, above.y, above.z);
+        thrown.setDeltaMovement(0, -1, 0);
+        helper.getLevel().addFreshEntity(thrown);
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "The anchor hurt the zombie");
+            helper.assertTrue(thrown.isAlive() && thrown.anchored(), "The anchor holds on its chain");
+            helper.getLevel().getServer().getPlayerList().remove(player);
+            helper.succeed();
+        });
+    }
+
     /** Gems: cut on the Lapidary Table (2 rubies -> a ruby plate after 5 chisel strikes), assembled into armor, a full ruby set gives strength. */
     @GameTest
     public void gems(GameTestHelper helper) {

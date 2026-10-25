@@ -38,6 +38,7 @@ public final class ForgedEvents {
         // Damage changes are applied by LivingEntityMixin, which calls modifyDamage.
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
             updateTwoHanded(player);
+            updateHeavy(player);
                         if (server.getTickCount() % 20 == 0) metalEffects(player);
             if (server.getTickCount() % 4 == 0) LegendaryPowers.auraTick(player); // full legendary armor: particles
         }));
@@ -169,6 +170,17 @@ public final class ForgedEvents {
     }
 
     /** Two-handed weapons attack 50% slower while the off hand holds something. */
+    private static final Identifier HEAVY = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "heavy_weapon");
+
+    /** Holding a heavy throwing weapon (anchor, thunder hammer, throwing axe) makes you 10% slower. */
+    private static void updateHeavy(Player player) {
+        boolean heavy = kindOf(player.getMainHandItem()) instanceof ForgedKind kind && kind.special == ForgedKind.Special.HEAVY;
+        AttributeInstance speed = player.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed == null) return;
+        if (heavy && !speed.hasModifier(HEAVY)) speed.addTransientModifier(new AttributeModifier(HEAVY, -0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        else if (!heavy && speed.hasModifier(HEAVY)) speed.removeModifier(HEAVY);
+    }
+
     private static void updateTwoHanded(Player player) {
         ForgedKind kind = kindOf(player.getMainHandItem());
         boolean penalty = kind != null && kind.twoHanded && !player.getOffhandItem().isEmpty();

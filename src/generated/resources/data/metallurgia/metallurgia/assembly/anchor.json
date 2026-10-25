@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:iron_chain"
+    }
+  ],
+  "main_shape": "metallurgia:anchor_head",
+  "result": "metallurgia:forged_anchor"
+}
