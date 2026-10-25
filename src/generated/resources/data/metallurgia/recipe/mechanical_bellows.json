@@ -2,7 +2,7 @@
   "type": "metallurgia:metalworking",
   "ingredients": [
     "metallurgia:bellows",
-    "minecraft:piston",
+    "metallurgia:cogwheel",
     "minecraft:iron_ingot",
     "minecraft:iron_ingot"
   ],

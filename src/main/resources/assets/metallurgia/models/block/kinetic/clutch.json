@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"casing": "minecraft:block/smooth_stone", "axle": "minecraft:block/polished_andesite", "lever": "minecraft:block/oak_planks", "particle": "minecraft:block/smooth_stone"},
+  "display": {"gui": {"rotation": [30, 225, 0], "scale": [0.625, 0.625, 0.625]}, "fixed": {"scale": [0.625, 0.625, 0.625]}, "ground": {"scale": [0.25, 0.25, 0.25]}},
+  "elements": [
+    {"from": [2, 2, 2], "to": [14, 14, 14], "faces": {"north": {"texture": "#casing", "uv": [0, 0, 16, 16]}, "south": {"texture": "#casing", "uv": [0, 0, 16, 16]}, "east": {"texture": "#casing", "uv": [0, 0, 16, 16]}, "west": {"texture": "#casing", "uv": [0, 0, 16, 16]}, "up": {"texture": "#casing", "uv": [0, 0, 16, 16]}, "down": {"texture": "#casing", "uv": [0, 0, 16, 16]}}}
+,
+    {"from": [6, 0, 6], "to": [10, 16, 10], "faces": {"north": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "south": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "east": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "west": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "up": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "down": {"texture": "#axle", "uv": [0, 0, 16, 16]}}}
+,
+    {"from": [14, 6, 7], "to": [16, 10, 9], "faces": {"north": {"texture": "#lever", "uv": [0, 0, 16, 16]}, "south": {"texture": "#lever", "uv": [0, 0, 16, 16]}, "east": {"texture": "#lever", "uv": [0, 0, 16, 16]}, "west": {"texture": "#lever", "uv": [0, 0, 16, 16]}, "up": {"texture": "#lever", "uv": [0, 0, 16, 16]}, "down": {"texture": "#lever", "uv": [0, 0, 16, 16]}}}
+  ]
+}

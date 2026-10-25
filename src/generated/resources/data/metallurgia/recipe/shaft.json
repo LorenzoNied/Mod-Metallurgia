@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "S": "minecraft:stripped_oak_log"
+  },
+  "pattern": [
+    "S",
+    "S",
+    "S"
+  ],
+  "result": {
+    "count": 8,
+    "id": "metallurgia:shaft"
+  }
+}

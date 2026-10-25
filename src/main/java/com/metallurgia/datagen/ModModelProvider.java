@@ -165,6 +165,23 @@ public class ModModelProvider extends FabricModelProvider {
         }
     }
 
+    /** Mechanism parts: hand-made models (models/block/kinetic, along the Y axis) turned by the axis; the clutch shows its lever up or down. */
+    private void kineticModels(BlockModelGenerators blockModels) {
+        com.metallurgia.registry.ModBlocks.KINETIC.forEach((kind, block) -> {
+            Identifier model = id("block/kinetic/" + kind.id);
+            if (kind == com.metallurgia.kinetic.KineticBlock.Kind.CLUTCH) {
+                Identifier locked = id("block/kinetic/clutch_locked");
+                blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block.get())
+                        .with(net.minecraft.client.data.models.blockstates.PropertyDispatch.initial(com.metallurgia.kinetic.KineticBlock.LOCKED)
+                                .generate(on -> BlockModelGenerators.plainVariant(on ? locked : model)))
+                        .with(BlockModelGenerators.createRotatedPillar()));
+            } else {
+                blockModels.createAxisAlignedPillarBlockCustomModel(block.get(), BlockModelGenerators.plainVariant(model));
+            }
+            blockModels.registerSimpleItemModel(block.get(), model);
+        });
+    }
+
     /** Display blocks: hand-made parent models (models/block/display) filled with vanilla wood, glass and stone textures, turned by facing. */
     private void displayModels(BlockModelGenerators blockModels) {
         TextureSlot planks = TextureSlot.create("planks"), log = TextureSlot.create("log"), base = TextureSlot.create("base"),
@@ -315,6 +332,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockModels.createTrivialBlock(ModBlocks.DRAWPLATE.get(), TexturedModel.CUBE_TOP);
         decorModels(blockModels, itemModels);
                 displayModels(blockModels);
+        kineticModels(blockModels);
         // Accessories: flat icons (textures/item/accessory_*.png).
         ModItems.ACCESSORIES.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
         // Tapestries: a cloth panel with the metal's emblem, hung on a rod of the metal block.

@@ -93,6 +93,20 @@ public class ModClientGameTests implements FabricClientGameTest {
                     bench.addPart(com.metallurgia.casting.CastPieces.cold(com.metallurgia.metal.Metal.COPPER, com.metallurgia.registry.ModRegistries.shapeKey("guard")));
                     bench.addPart(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER));
                 }
+                // Mechanism: a water wheel in water turning a shaft, two meshing cogwheels and a blower.
+                BlockPos wheelPos = shieldPos.east(8).above();
+                var kinds = com.metallurgia.registry.ModBlocks.KINETIC;
+                var axisZ = net.minecraft.core.Direction.Axis.Z;
+                level.setBlockAndUpdate(wheelPos.below(), Blocks.WATER.defaultBlockState());
+                level.setBlockAndUpdate(wheelPos, kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
+                level.setBlockAndUpdate(wheelPos.north(), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
+                level.setBlockAndUpdate(wheelPos.north(2), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
+                level.setBlockAndUpdate(wheelPos.north(2).above(), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
+                level.setBlockAndUpdate(wheelPos.north(3), ModBlocks.BLOWER.get().defaultBlockState());
+                level.setBlockAndUpdate(wheelPos.east(3), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.LARGE_COGWHEEL).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
+                level.setBlockAndUpdate(wheelPos.east(5), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.WINDMILL).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, axisZ));
+                level.setBlockAndUpdate(wheelPos.east(3).south(), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.GEARBOX).get().defaultBlockState());
+                level.setBlockAndUpdate(wheelPos.east(4).south(), kinds.get(com.metallurgia.kinetic.KineticBlock.Kind.CLUTCH).get().defaultBlockState().setValue(com.metallurgia.kinetic.KineticBlock.AXIS, net.minecraft.core.Direction.Axis.X));
                 // An ingot shelf with 13 mixed ingots (the top board half full), past the bench.
                 BlockPos shelfPos = shieldPos.east(4);
                 level.setBlockAndUpdate(shelfPos, com.metallurgia.registry.ModDisplay.BLOCKS.get("oak_ingot_shelf").get().defaultBlockState()
@@ -146,6 +160,13 @@ public class ModClientGameTests implements FabricClientGameTest {
             });
             context.waitTicks(30);
             context.takeScreenshot("metallurgia_ingot_shelf");
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                var stand = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, player.getBoundingBox().inflate(30)).getFirst();
+                player.teleportTo(server.overworld(), stand.getX() + 22.0, stand.getY() + 1.5, stand.getZ() + 6.5, java.util.Set.of(), 180, 15, false);
+            });
+            context.waitTicks(40);
+            context.takeScreenshot("metallurgia_mechanism");
 
             // Full ignite armor, seen from behind: the fire aura should show.
             world.getServer().runOnServer(server -> {

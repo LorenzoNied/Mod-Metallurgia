@@ -83,6 +83,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.BELLOWS);
                 output.accept(ModItems.MECHANICAL_BELLOWS);
                 output.accept(ModItems.BLOWER);
+                ModItems.KINETIC.values().forEach(output::accept); // mechanism
                 output.accept(ModItems.HEATING_SLAB);
                 output.accept(ModItems.CRUSHER);
                 output.accept(ModItems.SKIMMER);

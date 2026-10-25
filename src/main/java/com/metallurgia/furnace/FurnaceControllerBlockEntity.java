@@ -570,7 +570,8 @@ public class FurnaceControllerBlockEntity extends BlockEntity implements Contain
         boolean blower = false;
         if (structure != null) {
             for (BlockPos p : structure.bellows()) {
-                if (!(level.getBlockState(p).getBlock() instanceof BellowsBlock b) || !level.hasNeighborSignal(p)) continue;
+                BlockState bellowsState = level.getBlockState(p);
+                if (!(bellowsState.getBlock() instanceof BellowsBlock b) || !bellowsState.getValue(BellowsBlock.POWERED)) continue; // turned by the mechanism
                 if (b.isMechanical()) powered = true;
                 if (b.isBlower()) blower = true;
             }

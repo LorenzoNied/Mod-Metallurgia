@@ -54,6 +54,7 @@ public class Metallurgia implements ModInitializer {
         GuideEvents.register();
         ForgedEvents.register();
         com.metallurgia.accessory.Accessories.register(); // 2 accessory slots: effects with a full legendary armor set
+        com.metallurgia.kinetic.Kinetics.register(); // mechanism: water wheels, windmills, shafts and cogwheels
         com.metallurgia.processing.Crushing.register();
     }
 }

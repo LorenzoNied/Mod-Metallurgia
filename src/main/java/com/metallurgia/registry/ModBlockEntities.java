@@ -41,6 +41,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BellowsBlock.BlowerBlockEntity>> BLOWER =
             BLOCK_ENTITIES.register("blower", () -> FabricBlockEntityTypeBuilder.create(BellowsBlock.BlowerBlockEntity::new, ModBlocks.BLOWER.get()).build());
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.kinetic.KineticBlockEntity>> KINETIC =
+            BLOCK_ENTITIES.register("kinetic", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.kinetic.KineticBlockEntity::new,
+                    ModBlocks.KINETIC.values().stream().map(b -> b.get()).toArray(net.minecraft.world.level.block.Block[]::new)).build());
+
     public static void register() {
         BLOCK_ENTITIES.register();
         // Hoppers insert fuel into the firebox by themselves: it is a WorldlyContainer (sided slots).

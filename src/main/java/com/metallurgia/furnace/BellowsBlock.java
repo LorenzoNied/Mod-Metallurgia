@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -34,8 +33,8 @@ import org.jspecify.annotations.Nullable;
  * Bellows: placed against the outside of the furnace base. They blow air into the fire,
  * pushing the temperature above what the fuel alone reaches (up to +30% by default).
  * - Manual bellows: every right-click adds a little; the bonus fades a few seconds after you stop.
- * - Mechanical bellows: while powered by redstone they keep the full bonus by themselves.
- * - Blower: a medieval smith's bellows (two boards and a leather bag). While powered by redstone
+ * - Mechanical bellows: while turned by the mechanism (a water wheel or windmill, see kinetic.Kinetics) they keep the full bonus by themselves.
+ * - Blower: a medieval smith's bellows (two boards and a leather bag). While turned by the mechanism
  *   it opens and closes by itself (drawn by BlowerRenderer), the fuel reaches 100% of its
  *   temperature (without one it stops at 60%) and the furnace heats up 3x faster.
  * The bonus can take the furnace above its wall limit, and then the walls crack.
@@ -70,18 +69,10 @@ public class BellowsBlock extends Block implements EntityBlock {
     /** FACING points at the player who placed it; the blower's nozzle points the other way (into the furnace). */
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
-    /** POWERED follows the redstone signal, so the client knows when to animate the blower. */
-    @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston) {
-        boolean powered = level.hasNeighborSignal(pos);
-        if (!level.isClientSide() && powered != state.getValue(POWERED)) {
-            level.setBlock(pos, state.setValue(POWERED, powered), Block.UPDATE_CLIENTS);
-        }
-    }
+    // POWERED = turned by the mechanism (set by Kinetics), so the client knows when to animate the blower.
 
     /** The bellows are low (about 4 pixels, more when the blower opens). */
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 6, 16);
@@ -115,7 +106,7 @@ public class BellowsBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (type != Type.MANUAL) {
-            return InteractionResult.PASS; // powered by redstone, not by hand
+            return InteractionResult.PASS; // turned by the mechanism, not by hand
         }
         if (level instanceof ServerLevel serverLevel) {
             FurnaceControllerBlockEntity furnace = FurnaceControllerBlockEntity.findForBellows(serverLevel, pos);

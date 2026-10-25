@@ -155,10 +155,12 @@ public class ModRecipeProvider extends RecipeProvider {
         // Air for the fire.
         metalworking(ModItems.BELLOWS.get(), 1).row("PPPP").row("LLLL").row("PPPP")
                 .key('P', tag(ItemTags.PLANKS)).key('L', Items.LEATHER).save("bellows");
-        metalworking(ModItems.MECHANICAL_BELLOWS.get(), 1).add(ModItems.BELLOWS.get(), 1).add(Items.PISTON, 1)
+        metalworking(ModItems.MECHANICAL_BELLOWS.get(), 1).add(ModItems.BELLOWS.get(), 1).add(ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get(), 1)
                 .add(Items.IRON_INGOT, 2).save("mechanical_bellows");
         metalworking(ModItems.BLOWER.get(), 1).row("IIII").row("RBPR").row("IIII")
-                .key('I', Items.IRON_INGOT).key('R', Items.REDSTONE).key('B', ModItems.BELLOWS.get()).key('P', Items.PISTON).save("blower");
+                .key('I', Items.IRON_INGOT).key('R', ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT).get()).key('B', ModItems.BELLOWS.get())
+                .key('P', ModItems.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL).get()).save("blower");
+        kineticRecipes();
         metalworking(ModItems.HEATING_SLAB.get(), 2).row("GGGG").row("RRRR")
                 .key('G', Items.IRON_BARS).key('R', ModItems.REFRACTORY_BRICK.get()).save("heating_slab");
 
@@ -233,6 +235,25 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private void mannequinRecipe() {
         metalworking(ModItems.MANNEQUIN.get(), 1).add(Items.ARMOR_STAND, 1).add(Items.IRON_INGOT, 2).add(Items.STICK, 2).save("mannequin");
+    }
+
+    /** Mechanism (Metalworking Table): shafts from stripped logs, cogwheels from planks around a shaft, the rest from those. */
+    private void kineticRecipes() {
+        var parts = ModItems.KINETIC;
+        java.util.function.Function<com.metallurgia.kinetic.KineticBlock.Kind, net.minecraft.world.item.Item> k = kind -> parts.get(kind).get();
+        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT), 8).row("S").row("S").row("S").key('S', Items.STRIPPED_OAK_LOG).save("shaft");
+        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL), 1).row(" P ").row("PSP").row(" P ")
+                .key('P', tag(ItemTags.PLANKS)).key('S', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT)).save("cogwheel");
+        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.LARGE_COGWHEEL), 1).row("PPP").row("PCP").row("PPP")
+                .key('P', tag(ItemTags.PLANKS)).key('C', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL)).save("large_cogwheel");
+        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.GEARBOX), 1).row(" C ").row("CLC").row(" C ")
+                .key('C', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL)).key('L', Items.STRIPPED_SPRUCE_LOG).save("gearbox");
+        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.CLUTCH), 1).row("ISI").row(" V ")
+                .key('I', Items.IRON_INGOT).key('S', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT)).key('V', Items.LEVER).save("clutch");
+        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL), 1).row("PPP").row("PSP").row("PPP")
+                .key('P', tag(ItemTags.PLANKS)).key('S', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT)).save("water_wheel");
+        metalworking(k.apply(com.metallurgia.kinetic.KineticBlock.Kind.WINDMILL), 1).row("WWW").row("WSW").row("WWW")
+                .key('W', tag(ItemTags.WOOL)).key('S', k.apply(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT)).save("windmill");
     }
 
     /** Display blocks (Metalworking Table): wooden ones from planks, sticks and logs; the case from glass; the pedestal from stone bricks. */

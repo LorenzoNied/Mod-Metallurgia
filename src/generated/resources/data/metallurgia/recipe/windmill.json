@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "S": "metallurgia:shaft",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WWW",
+    "WSW",
+    "WWW"
+  ],
+  "result": {
+    "id": "metallurgia:windmill"
+  }
+}

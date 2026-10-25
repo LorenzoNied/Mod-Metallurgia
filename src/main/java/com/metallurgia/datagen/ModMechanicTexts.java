@@ -177,6 +177,25 @@ public final class ModMechanicTexts {
         k("item.metallurgia.forged_bow.named", "Arco de %s", "%s Bow");
         k("item.metallurgia.forged_crossbow", "Besta Forjada", "Forged Crossbow");
         k("item.metallurgia.forged_crossbow.named", "Besta de %s", "%s Crossbow");
+        // ---- mechanism ----
+        String[][] parts = {{"shaft", "Eixo", "Shaft"}, {"cogwheel", "Engrenagem", "Cogwheel"}, {"large_cogwheel", "Engrenagem Grande", "Large Cogwheel"},
+                {"gearbox", "Caixa de Engrenagens", "Gearbox"}, {"clutch", "Embreagem", "Clutch"}, {"water_wheel", "Roda d'Água", "Water Wheel"}, {"windmill", "Moinho de Vento", "Windmill"}};
+        for (String[] part : parts) k("block.metallurgia." + part[0], part[1], part[2]);
+        k("kinetic.metallurgia.info", "%s RPM · carga %s/%s SU", "%s RPM · load %s/%s SU");
+        k("kinetic.metallurgia.stopped", "Parado", "Stopped");
+        k("kinetic.metallurgia.overstressed", "Sobrecarregado! %s/%s SU", "Overstressed! %s/%s SU");
+        k("kinetic.metallurgia.clutch.locked", "Embreagem travada: a força não passa", "Clutch locked: the power does not pass");
+        k("kinetic.metallurgia.clutch.free", "Embreagem solta: a força passa", "Clutch free: the power passes");
+        g("mechanism.title", "Mecanismo", "Mechanism");
+        g("mechanism.1", "A Roda d'Água gira com água em volta dela (16 RPM; cada bloco de água nos 8 em volta dá 64 SU de força). O Moinho de Vento precisa de céu aberto e espaço livre em volta das pás; quanto mais alto, mais rápido (até 24 RPM, mais na chuva), e dá 512 SU.",
+                "The Water Wheel turns with water around it (16 RPM; each water block among the 8 around it gives 64 SU of power). The Windmill needs open sky and free space around its sails; the higher, the faster (up to 24 RPM, more in rain), and it gives 512 SU.");
+        g("mechanism.2", "Eixos levam a força em linha reta. Duas engrenagens lado a lado giram juntas (ao contrário); uma grande na diagonal de uma pequena faz a pequena girar 2x mais rápido. A Caixa de Engrenagens passa a força para os 6 lados.",
+                "Shafts carry the power in a straight line. Two cogwheels side by side turn together (the other way); a large one diagonal to a small one makes the small one turn 2x faster. The Gearbox passes the power to all 6 sides.");
+        g("mechanism.3", "Embreagem: clique nela para travar ou soltar a alavanca. Travada, a força para ali. Um sinal de redstone também trava.",
+                "Clutch: click it to lock or free the lever. Locked, the power stops there. A redstone signal also locks it.");
+        g("mechanism.4", "Encoste o eixo no Fole Mecânico (4 SU por RPM) ou no Soprador (8 SU por RPM), por qualquer lado menos o bico. Se as máquinas pedirem mais que a força, tudo para. Agachado + clique em uma peça mostra a velocidade e a carga.",
+                "Touch the Mechanical Bellows (4 SU per RPM) or the Blower (8 SU per RPM) with the shaft, on any side but the nozzle. If the machines need more than the power, everything stops. Sneak + click a part to see the speed and the load.");
+
         // ---- accessories ----
         for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
             k("item.metallurgia." + effect.itemId(), effect.portuguese, effect.english);

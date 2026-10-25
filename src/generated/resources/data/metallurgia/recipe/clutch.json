@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "metallurgia:shaft",
+    "V": "minecraft:lever"
+  },
+  "pattern": [
+    "ISI",
+    " V "
+  ],
+  "result": {
+    "id": "metallurgia:clutch"
+  }
+}

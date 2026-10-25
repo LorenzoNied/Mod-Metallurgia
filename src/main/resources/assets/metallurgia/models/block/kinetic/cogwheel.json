@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"axle": "minecraft:block/polished_andesite", "wood": "minecraft:block/spruce_planks", "particle": "minecraft:block/spruce_planks"},
+  "display": {"gui": {"rotation": [30, 225, 0], "scale": [0.625, 0.625, 0.625]}, "fixed": {"scale": [0.625, 0.625, 0.625]}, "ground": {"scale": [0.25, 0.25, 0.25]}},
+  "elements": [
+    {"from": [6, 0, 6], "to": [10, 16, 10], "faces": {"north": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "south": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "east": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "west": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "up": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "down": {"texture": "#axle", "uv": [0, 0, 16, 16]}}}
+,
+    {"from": [2, 6, 2], "to": [14, 10, 14], "faces": {"north": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "south": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "east": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "west": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "up": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "down": {"texture": "#wood", "uv": [0, 0, 16, 16]}}}
+,
+    {"from": [7, 6, 0], "to": [9, 10, 16], "faces": {"north": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "south": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "east": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "west": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "up": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "down": {"texture": "#wood", "uv": [0, 0, 16, 16]}}}
+,
+    {"from": [0, 6, 7], "to": [16, 10, 9], "faces": {"north": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "south": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "east": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "west": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "up": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "down": {"texture": "#wood", "uv": [0, 0, 16, 16]}}}
+,
+    {"from": [7, 6, 0], "to": [9, 10, 16], "rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]}, "faces": {"north": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "south": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "east": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "west": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "up": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "down": {"texture": "#wood", "uv": [0, 0, 16, 16]}}}
+,
+    {"from": [0, 6, 7], "to": [16, 10, 9], "rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]}, "faces": {"north": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "south": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "east": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "west": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "up": {"texture": "#wood", "uv": [0, 0, 16, 16]}, "down": {"texture": "#wood", "uv": [0, 0, 16, 16]}}}
+  ]
+}

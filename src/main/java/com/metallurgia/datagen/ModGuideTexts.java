@@ -99,9 +99,9 @@ public final class ModGuideTexts {
         t("casting.4", "Esfria em 1 minuto. Acima de 2.000 °C só molde refratário.", "Cools in 1 minute. Above 2,000 °C only refractory molds.");
 
         t("bellows.title", "Soprador e Fole", "Blower and Bellows");
-        t("bellows.1", "Sem soprador o fogo para em 60%. O Soprador (redstone) leva a 100% e 3x mais rápido:",
-                "Without a blower the fire stops at 60%. The Blower (redstone) takes it to 100%, 3x faster:");
-        t("bellows.2", "Foles somam até +30%. Manual = cliques; mecânico = redstone.", "Bellows add up to +30%. Manual = clicks; mechanical = redstone.");
+        t("bellows.1", "Sem soprador o fogo para em 60%. O Soprador (girado pelo mecanismo) leva a 100% e 3x mais rápido:",
+                "Without a blower the fire stops at 60%. The Blower (turned by the mechanism) takes it to 100%, 3x faster:");
+        t("bellows.2", "Foles somam até +30%. Manual = cliques; mecânico = girado pelo mecanismo (veja Mecanismo).", "Bellows add up to +30%. Manual = clicks; mechanical = turned by the mechanism (see Mechanism).");
 
         t("alloys.title", "Ligas", "Alloys");
         t("alloys.1", "Derreta os metais juntos na proporção certa. Carbono = pó de carvão:",

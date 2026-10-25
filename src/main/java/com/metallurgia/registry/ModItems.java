@@ -109,6 +109,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS);
     public static final DeferredItem<BlockItem> MECHANICAL_BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_BELLOWS);
     public static final DeferredItem<BlockItem> BLOWER = ITEMS.registerSimpleBlockItem(ModBlocks.BLOWER);
+    public static final Map<com.metallurgia.kinetic.KineticBlock.Kind, DeferredItem<BlockItem>> KINETIC = new EnumMap<>(com.metallurgia.kinetic.KineticBlock.Kind.class);
+    static {
+        ModBlocks.KINETIC.forEach((kind, block) -> KINETIC.put(kind, ITEMS.registerSimpleBlockItem(block)));
+    }
     public static final DeferredItem<BlockItem> HEATING_SLAB = ITEMS.registerSimpleBlockItem(ModBlocks.HEATING_SLAB);
     public static final DeferredItem<Item> COAL_DUST = ITEMS.registerSimpleItem("coal_dust");
 

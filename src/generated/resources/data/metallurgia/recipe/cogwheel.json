@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "metallurgia:shaft"
+  },
+  "pattern": [
+    " P ",
+    "PSP",
+    " P "
+  ],
+  "result": {
+    "id": "metallurgia:cogwheel"
+  }
+}

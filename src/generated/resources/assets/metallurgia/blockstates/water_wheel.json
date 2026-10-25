@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "metallurgia:block/kinetic/water_wheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "metallurgia:block/kinetic/water_wheel"
+    },
+    "axis=z": {
+      "model": "metallurgia:block/kinetic/water_wheel",
+      "x": 90
+    }
+  }
+}

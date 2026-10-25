@@ -142,6 +142,19 @@ public final class ModBlocks {
     public static final DeferredBlock<BellowsBlock> BLOWER = BLOCKS.registerBlock("blower", p -> new BellowsBlock(p, BellowsBlock.Type.BLOWER),
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
 
+    // ---- mechanism (like the Create mod): water wheels and windmills turn shafts and cogwheels; they drive the bellows ----
+
+    public static final java.util.Map<com.metallurgia.kinetic.KineticBlock.Kind, DeferredBlock<com.metallurgia.kinetic.KineticBlock>> KINETIC = registerKinetic();
+
+    private static java.util.Map<com.metallurgia.kinetic.KineticBlock.Kind, DeferredBlock<com.metallurgia.kinetic.KineticBlock>> registerKinetic() {
+        var map = new java.util.EnumMap<com.metallurgia.kinetic.KineticBlock.Kind, DeferredBlock<com.metallurgia.kinetic.KineticBlock>>(com.metallurgia.kinetic.KineticBlock.Kind.class);
+        for (var kind : com.metallurgia.kinetic.KineticBlock.Kind.values()) {
+            map.put(kind, BLOCKS.registerBlock(kind.id, p -> new com.metallurgia.kinetic.KineticBlock(p, kind),
+                    () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion()));
+        }
+        return map;
+    }
+
     // Heating slab: placed on top of a furnace wall; a piece left on it gets hot again.
     public static final DeferredBlock<HeatingSlabBlock> HEATING_SLAB = BLOCKS.registerBlock("heating_slab", HeatingSlabBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion());

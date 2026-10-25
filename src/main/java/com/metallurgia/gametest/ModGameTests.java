@@ -421,17 +421,20 @@ public class ModGameTests {
 
 
     /**
-     * A powered blower on the base is found and switches "blowing" on; without redstone it is off.
+     * A blower on the base turned by a water wheel (through a shaft) switches "blowing" on; without the shaft it stops.
      * A cold cast piece on a heating slab becomes hot again, keeps its purity and counts one reheat.
      */
-    @GameTest
+    @GameTest(maxTicks = 200)
     public void blowerAndSlab(GameTestHelper helper) {
         BlockPos controllerPos = buildFurnace(helper);
         BlockPos blowerPos = new BlockPos(-1, 0, 1);
-        BlockPos redstone = new BlockPos(-2, 0, 1);
+        BlockPos shaft = new BlockPos(-2, 0, 1), wheel = new BlockPos(-3, 0, 1);
+        var x = com.metallurgia.kinetic.KineticBlock.AXIS;
         BlockPos slabPos = new BlockPos(0, 2, 1); // on top of the west wall
         helper.setBlock(blowerPos, ModBlocks.BLOWER.get().defaultBlockState());
-        helper.setBlock(redstone, Blocks.REDSTONE_BLOCK.defaultBlockState());
+        helper.setBlock(shaft, ModBlocks.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.SHAFT).get().defaultBlockState().setValue(x, net.minecraft.core.Direction.Axis.X));
+        helper.setBlock(wheel, ModBlocks.KINETIC.get(com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL).get().defaultBlockState().setValue(x, net.minecraft.core.Direction.Axis.X));
+        helper.setBlock(wheel.above(), Blocks.WATER.defaultBlockState());
         helper.setBlock(slabPos, ModBlocks.HEATING_SLAB.get().defaultBlockState());
         BlockPos groundSlab = new BlockPos(1, 0, -1); // on the ground, in front of the firebox
         helper.setBlock(groundSlab, ModBlocks.HEATING_SLAB.get().defaultBlockState());
@@ -449,11 +452,11 @@ public class ModGameTests {
         helper.assertTrue(hot.getOrDefault(ModDataComponents.PURITY.get(), 0) == 42, "Purity should be kept");
         helper.assertTrue(hot.getOrDefault(ModDataComponents.REHEATS.get(), 0) == 1, "One reheat should be counted");
 
-        helper.runAfterDelay(3, () -> {
-            helper.assertTrue(furnace.data.get(FurnaceMenu.DATA_BLOWER) == 1, "A powered blower should be blowing");
-            helper.setBlock(redstone, Blocks.AIR.defaultBlockState());
-            helper.runAfterDelay(3, () -> {
-                helper.assertTrue(furnace.data.get(FurnaceMenu.DATA_BLOWER) == 0, "Without redstone the blower stops");
+        helper.runAfterDelay(25, () -> { // the mechanism is solved every 10 ticks
+            helper.assertTrue(furnace.data.get(FurnaceMenu.DATA_BLOWER) == 1, "A blower turned by the water wheel should be blowing");
+            helper.setBlock(shaft, Blocks.AIR.defaultBlockState());
+            helper.runAfterDelay(25, () -> {
+                helper.assertTrue(furnace.data.get(FurnaceMenu.DATA_BLOWER) == 0, "Without the shaft the blower stops");
                 helper.succeed();
             });
         });
@@ -725,6 +728,44 @@ public class ModGameTests {
         com.metallurgia.forging.LegendaryPowers.armorTick(player);
         helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE), "Full vaporite armor: fire resistance");
         helper.succeed();
+    }
+
+    /** Mechanism: a water wheel turns a shaft and meshing cogwheels (the other way); a locked clutch stops it; too big a load stops everything. */
+    @GameTest(maxTicks = 200)
+    public void mechanism(GameTestHelper helper) {
+        var kinetic = ModBlocks.KINETIC;
+        var axis = com.metallurgia.kinetic.KineticBlock.AXIS;
+        java.util.function.BiConsumer<BlockPos, com.metallurgia.kinetic.KineticBlock.Kind> place = (pos, kind) ->
+                helper.setBlock(pos, kinetic.get(kind).get().defaultBlockState().setValue(axis, net.minecraft.core.Direction.Axis.X));
+        // Network 1: wheel, shaft, cogwheel, a second cogwheel above it, a locked clutch and a shaft after it.
+        place.accept(new BlockPos(1, 1, 1), com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL);
+        helper.setBlock(new BlockPos(1, 2, 1), Blocks.WATER.defaultBlockState());
+        place.accept(new BlockPos(2, 1, 1), com.metallurgia.kinetic.KineticBlock.Kind.SHAFT);
+        place.accept(new BlockPos(3, 1, 1), com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL);
+        place.accept(new BlockPos(3, 2, 1), com.metallurgia.kinetic.KineticBlock.Kind.COGWHEEL);
+        place.accept(new BlockPos(4, 1, 1), com.metallurgia.kinetic.KineticBlock.Kind.CLUTCH);
+        helper.setBlock(new BlockPos(4, 1, 1), helper.getBlockState(new BlockPos(4, 1, 1)).setValue(com.metallurgia.kinetic.KineticBlock.LOCKED, true));
+        place.accept(new BlockPos(5, 1, 1), com.metallurgia.kinetic.KineticBlock.Kind.SHAFT);
+        // Network 2: a wheel with 1 water block (64 SU) and a blower (8 x 16 = 128 SU): overstressed.
+        BlockPos wheel = new BlockPos(1, 2, 5);
+        for (BlockPos p : BlockPos.betweenClosed(wheel.offset(0, -1, -1), wheel.offset(0, 1, 1))) {
+            if (!p.equals(wheel)) helper.setBlock(p, Blocks.STONE.defaultBlockState());
+        }
+        helper.setBlock(wheel.above(), Blocks.WATER.defaultBlockState());
+        place.accept(wheel, com.metallurgia.kinetic.KineticBlock.Kind.WATER_WHEEL);
+        place.accept(wheel.east(), com.metallurgia.kinetic.KineticBlock.Kind.SHAFT);
+        helper.setBlock(wheel.east(2), ModBlocks.BLOWER.get().defaultBlockState());
+        helper.runAfterDelay(25, () -> {
+            float[] gen = com.metallurgia.kinetic.Kinetics.generator(helper.getLevel(), helper.absolutePos(wheel));
+            helper.assertTrue(gen != null && gen[1] == 64, "1 water block = 64 SU");
+            java.util.function.Function<BlockPos, Float> speed = pos -> helper.getBlockEntity(pos, com.metallurgia.kinetic.KineticBlockEntity.class).speed();
+            helper.assertTrue(speed.apply(new BlockPos(2, 1, 1)) == 16, "The shaft turns at the wheel's 16 RPM");
+            helper.assertTrue(speed.apply(new BlockPos(3, 2, 1)) == -16, "The meshing cogwheel turns the other way");
+            helper.assertTrue(speed.apply(new BlockPos(5, 1, 1)) == 0, "Past a locked clutch nothing turns");
+            helper.assertTrue(helper.getBlockEntity(wheel.east(), com.metallurgia.kinetic.KineticBlockEntity.class).overstressed(), "A blower on one water block is too much");
+            helper.assertFalse(helper.getBlockState(wheel.east(2)).getValue(com.metallurgia.furnace.BellowsBlock.POWERED), "...so the blower does not run");
+            helper.succeed();
+        });
     }
 
     /** Accessories: core of a legendary metal + extra part = accessory; it works only with a full legendary set, goes only in its slot, and the rune halo cuts damage. */
