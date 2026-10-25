@@ -105,6 +105,7 @@ public final class ForgedStats {
                 stack.set(DataComponents.MAX_DAMAGE, (int) Math.max(1, Math.round(stats.durability() * kind.durabilityFactor * durability)));
                 if (kind.mineable != null) {
                     float speed = (float) (stats.miningSpeed() * bonus + 2 * master);
+                    if (com.metallurgia.skill.Element.of(metal) == com.metallurgia.skill.Element.EARTH) speed *= 1.3F; // earth metals dig faster
                     stack.set(DataComponents.TOOL, new Tool(List.of(
                             Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(stats.incorrectBlocks())),
                             Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(kind.mineable), speed)), 1.0F, 1, true));

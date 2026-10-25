@@ -167,6 +167,19 @@ public class ModClientGameTests implements FabricClientGameTest {
             });
             context.waitTicks(40);
             context.takeScreenshot("metallurgia_mechanism");
+            // Skill effects in front of the camera: a fire magic circle, an earth shockwave ring, a light beam and a shadow orb.
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                var level = server.overworld();
+                var look = player.getLookAngle();
+                var base = player.position().add(look.x * 5, 0, look.z * 5);
+                com.metallurgia.skill.SkillEffectEntity.spawn(level, com.metallurgia.skill.SkillEffectEntity.Shape.CIRCLE, base.add(-1.5, 2, 0), player.getYRot() + 180, 0, 2.5F, 0, com.metallurgia.skill.Element.FIRE.color, 200);
+                com.metallurgia.skill.SkillEffectEntity.spawn(level, com.metallurgia.skill.SkillEffectEntity.Shape.RING, base.add(1.5, 0.1, 0), 0, 0, 4F, 0, com.metallurgia.skill.Element.EARTH.color, 400);
+                com.metallurgia.skill.SkillEffectEntity.spawn(level, com.metallurgia.skill.SkillEffectEntity.Shape.BEAM, base.add(-4, 1, 0), player.getYRot() + 90, 0, 0.6F, 8, com.metallurgia.skill.Element.LIGHT.color, 400);
+                com.metallurgia.skill.SkillEffectEntity.spawn(level, com.metallurgia.skill.SkillEffectEntity.Shape.ORB, base.add(2.5, 2.2, 0), 0, 0, 1.5F, 0, com.metallurgia.skill.Element.SHADOW.color, 400);
+            });
+            context.waitTicks(10);
+            context.takeScreenshot("metallurgia_skill_effects");
 
             // Full ignite armor, seen from behind: the fire aura should show.
             world.getServer().runOnServer(server -> {

@@ -19,6 +19,9 @@ public class MechanicsClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(com.metallurgia.registry.ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
         DisplayHud.register();
         AccessoryParticles.register();
+        SkillKeys.register();
+        EntityRendererRegistry.register(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);
+        EntityRendererRegistry.register(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
         EntityRendererRegistry.register(ModEntities.HEAVY_THROWN.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(com.metallurgia.registry.ModBlockEntities.KINETIC.get(), KineticRenderer::new);
         // Accessories: their effects are drawn around every player.
@@ -38,6 +41,29 @@ public class MechanicsClient implements ClientModInitializer {
             }
             String forger = stack.get(ModDataComponents.FORGER.get());
             if (forger != null) lines.add(Component.translatable("tooltip.metallurgia.forger", forger).withStyle(ChatFormatting.GRAY));
+            // Weapon skills, the bow's charged shot, the tools' area mining and the exclusive power of magic materials.
+            var metal = stack.get(ModDataComponents.CAST_METAL.get());
+            var element = com.metallurgia.skill.Element.of(metal);
+            Component elementName = Component.translatable("element.metallurgia." + element.id);
+            if (stack.getItem() instanceof com.metallurgia.forging.ForgedItem forged) {
+                var kind = forged.kind();
+                if (com.metallurgia.skill.WeaponSkills.hasSkill(kind) && kind != com.metallurgia.forging.ForgedKind.SCEPTER) {
+                    lines.add(Component.translatable("tooltip.metallurgia.skill", SkillKeys.SKILL.getTranslatedKeyMessage(),
+                            Component.translatable(com.metallurgia.skill.WeaponSkills.skillKey(kind)), elementName).withStyle(ChatFormatting.AQUA));
+                }
+                if (kind.category == com.metallurgia.forging.ForgedKind.Category.TOOL && kind != com.metallurgia.forging.ForgedKind.TONGS
+                        && kind != com.metallurgia.forging.ForgedKind.HAMMER) {
+                    lines.add(Component.translatable("tooltip.metallurgia.tool_area").withStyle(ChatFormatting.AQUA));
+                }
+            }
+            if (stack.getItem() instanceof com.metallurgia.forging.ForgedBowItem) {
+                lines.add(Component.translatable("tooltip.metallurgia.bow_charge", elementName).withStyle(ChatFormatting.AQUA));
+            }
+            String signature = com.metallurgia.skill.Signatures.key(metal);
+            if (signature != null && (stack.getItem() instanceof com.metallurgia.forging.ForgedItem f && f.kind().category != com.metallurgia.forging.ForgedKind.Category.ARMOR
+                    || stack.getItem() instanceof com.metallurgia.forging.ForgedBowItem)) {
+                lines.add(Component.translatable("tooltip.metallurgia.signature", Component.translatable(signature)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            }
             Temper temper = stack.get(ModDataComponents.TEMPER.get());
             if (temper != null) {
                 lines.add(Component.translatable("tooltip.metallurgia.temper", temper.displayName(),

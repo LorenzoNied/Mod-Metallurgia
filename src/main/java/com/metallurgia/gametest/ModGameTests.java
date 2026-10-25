@@ -816,6 +816,58 @@ public class ModGameTests {
         });
     }
 
+    /** Tool skills: a steel pickaxe (level 3) mines 3x3, sneaking mines one block; an iron one only one. */
+    @GameTest(maxTicks = 100)
+    public void toolSkills(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        ItemStack steel = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
+        ForgedStats.apply(steel, ForgedKind.PICKAXE, Metal.STEEL, 30, false, registries);
+        ItemStack iron = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
+        ForgedStats.apply(iron, ForgedKind.PICKAXE, Metal.IRON, 30, false, registries);
+        ItemStack ignite = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
+        ForgedStats.apply(ignite, ForgedKind.PICKAXE, Metal.IGNITE, 30, false, registries);
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.radius(helper.getLevel(), iron) == 0, "Iron: 1 block");
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.radius(helper.getLevel(), steel) == 1, "Steel: 3x3");
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.radius(helper.getLevel(), ignite) == 2, "Legendary: 5x5");
+        // A wall of stone across x at z = 3; the player stands at z = 1 looking at it.
+        for (int x = 1; x <= 5; x++) for (int y = 1; y <= 5; y++) helper.setBlock(new BlockPos(x, y, 3), Blocks.STONE.defaultBlockState());
+        var player = helper.makeMockServerPlayerInLevel();
+        var eye = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 2, 1)));
+        player.snapTo(eye.x, eye.y - 1.62 + 1.0, eye.z, helper.getTestRotation().rotate(net.minecraft.core.Direction.SOUTH).toYRot(), 0);
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, steel);
+        player.gameMode.destroyBlock(helper.absolutePos(new BlockPos(3, 3, 3)));
+        int broken = 0;
+        for (int x = 1; x <= 5; x++) for (int y = 1; y <= 5; y++) if (helper.getBlockState(new BlockPos(x, y, 3)).isAir()) broken++;
+        helper.getLevel().getServer().getPlayerList().remove(player);
+        helper.assertTrue(broken == 9, "A steel pickaxe breaks 3x3, broke " + broken);
+        helper.succeed();
+    }
+
+    /** Weapon skills: the longsword's spin hurts the zombie next to you and the sword then waits its cooldown; the katana dashes forward. */
+    @GameTest(maxTicks = 100)
+    public void weaponSkills(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        ItemStack sword = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
+        ForgedStats.apply(sword, ForgedKind.LONGSWORD, Metal.IRON, 30, false, registries);
+        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(2, 1, 1));
+        var player = helper.makeMockServerPlayerInLevel();
+        var stand = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 1)));
+        player.teleportTo(stand.x, stand.y, stand.z);
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword);
+        com.metallurgia.skill.WeaponSkills.use(player, 0);
+        helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "The spin hurt the zombie");
+        helper.assertTrue(player.getCooldowns().isOnCooldown(sword), "The sword waits its cooldown");
+        ItemStack katana = ModItems.FORGED.get(ForgedKind.KATANA).toStack();
+        ForgedStats.apply(katana, ForgedKind.KATANA, Metal.IRON, 30, false, registries);
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, katana);
+        double before = player.getX() + player.getZ();
+        com.metallurgia.skill.WeaponSkills.use(player, 0);
+        double moved = Math.abs(player.getX() + player.getZ() - before);
+        helper.getLevel().getServer().getPlayerList().remove(player);
+        helper.assertTrue(moved > 2, "The katana dashed forward");
+        helper.succeed();
+    }
+
     /** Gems: cut on the Lapidary Table (2 rubies -> a ruby plate after 5 chisel strikes), assembled into armor, a full ruby set gives strength. */
     @GameTest
     public void gems(GameTestHelper helper) {

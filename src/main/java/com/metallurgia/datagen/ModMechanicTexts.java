@@ -177,6 +177,45 @@ public final class ModMechanicTexts {
         k("item.metallurgia.forged_bow.named", "Arco de %s", "%s Bow");
         k("item.metallurgia.forged_crossbow", "Besta Forjada", "Forged Crossbow");
         k("item.metallurgia.forged_crossbow.named", "Besta de %s", "%s Crossbow");
+        // ---- weapon and tool skills ----
+        k("key.metallurgia.skill", "Habilidade da arma", "Weapon skill");
+        String[][] skills = {
+                {"longsword", "Giro Cortante", "Spinning Slash"}, {"katana", "Avanço (segure: Iaijutsu)", "Dash (hold: Iaijutsu)"},
+                {"rapier", "Estocada Relâmpago", "Lightning Thrust"}, {"greatsword", "Onda de Lâmina", "Blade Wave"},
+                {"dagger", "Passo Sombrio", "Shadow Step"}, {"stiletto", "Passo Sombrio", "Shadow Step"}, {"throwing_knife", "Leque de Facas", "Fan of Knives"},
+                {"pike", "Investida", "Charge"}, {"lance", "Investida", "Charge"}, {"halberd", "Varredura Crescente", "Crescent Sweep"},
+                {"glaive", "Varredura Crescente", "Crescent Sweep"}, {"flanged_mace", "Terremoto", "Earthquake"}, {"warhammer", "Terremoto", "Earthquake"},
+                {"anchor", "Terremoto", "Earthquake"}, {"thunder_hammer", "Terremoto", "Earthquake"}, {"war_axe", "Giro Berserker", "Berserk Spin"},
+                {"throwing_axe", "Giro Berserker", "Berserk Spin"}, {"flail", "Giro do Mangual", "Flail Spin"}, {"double_blade", "Redemoinho", "Whirlwind"},
+                {"scythe", "Círculo Ceifador", "Reaping Circle"}, {"trident", "Chamado da Tempestade", "Call of the Storm"}, {"chakram", "Ricochete", "Ricochet"},
+                {"claws", "Frenesi", "Frenzy"}, {"shield", "Investida com Escudo", "Shield Bash"}};
+        for (String[] s : skills) k("skill.metallurgia." + s[0], s[1], s[2]);
+        for (var element : com.metallurgia.skill.Element.values()) k("element.metallurgia." + element.id, element.portuguese, element.english);
+        k("tooltip.metallurgia.skill", "Habilidade [%s]: %s · %s", "Skill [%s]: %s · %s");
+        k("tooltip.metallurgia.signature", "Poder exclusivo: %s", "Exclusive power: %s");
+        k("tooltip.metallurgia.bow_charge", "Segure 3 s: círculo mágico e tiro de %s", "Hold 3 s: magic circle and a %s shot");
+        k("tooltip.metallurgia.tool_area", "Em pé: minera em área (agachado: 1 bloco)", "Standing: mines an area (sneaking: 1 block)");
+        String[][] signatures = {
+                {"ignite", "Meteoro", "Meteor"}, {"glacite", "Prisão de Gelo", "Ice Prison"}, {"umbrite", "Buraco Negro", "Black Hole"},
+                {"solarite", "Pilar Solar", "Solar Pillar"}, {"fulgurite", "Raio em Cadeia", "Chain Lightning"}, {"abyssite", "Maremoto", "Tidal Wave"},
+                {"resolvite", "Vontade Inquebrável", "Unbreakable Will"}, {"couragite", "Grito de Guerra", "War Cry"}, {"furorite", "Fúria", "Frenzy"},
+                {"esperite", "Pulso de Esperança", "Pulse of Hope"}, {"vaporite", "Explosão de Vapor", "Steam Blast"}, {"eclipsite", "Eclipse", "Eclipse"},
+                {"tempestite", "Tempestade", "Storm"}, {"ethereal_crystal", "Fase Etérea", "Ethereal Phase"}, {"blood_crystal", "Nova de Sangue", "Blood Nova"},
+                {"void_crystal", "Fenda do Vazio", "Void Rift"}, {"solar_crystal", "Explosão Solar", "Sunburst"}, {"glacial_crystal", "Nevasca", "Blizzard"},
+                {"spirit_crystal", "Espíritos Guardiões", "Guardian Spirits"}};
+        for (String[] s : signatures) k("signature.metallurgia." + s[0], s[1], s[2]);
+        g("skills.title", "Habilidades", "Skills");
+        g("skills.1", "Toda arma forjada tem uma habilidade: aperte R (mude em Controles). Segure R por 1 segundo e solte para a versão carregada (mais forte). Depois a arma descansa alguns segundos (aparece na barra). O metal dá o elemento: Fogo queima, Gelo congela, Raio chama raios, Luz atira laser, Sombra abre buraco negro, Água empurra, Vento joga para cima, Terra treme, Vida cura, Sangue rouba vida, Arcano dá dano mágico, Vontade dá escudo.",
+                "Every forged weapon has a skill: press R (change it in Controls). Hold R for 1 second and let go for the charged version (stronger). Then the weapon rests a few seconds (shown on the hotbar). The metal gives the element: Fire burns, Ice freezes, Lightning calls bolts, Light shoots lasers, Shadow opens a black hole, Water pushes, Wind throws up, Earth shakes, Life heals, Blood steals life, Arcane deals magic damage, Will gives a shield.");
+        g("skills.2", "Katana: avanço; segurando, Iaijutsu (corte em linha). Espada Longa: giro. Montante: onda de lâmina. Rapieira: estocada tripla. Adagas: Passo Sombrio. Maças, martelos e âncora: terremoto. Machados, mangual e lâmina dupla: giro. Foice: rouba vida. Lanças: investida. Tridente: tempestade. Chakram: ricochete. Garras: frenesi. Escudo: investida.",
+                "Katana: dash; holding, Iaijutsu (a cut in a line). Longsword: spin. Greatsword: blade wave. Rapier: triple thrust. Daggers: Shadow Step. Maces, hammers and anchor: earthquake. Axes, flail and double blade: spin. Scythe: steals life. Spears: charge. Trident: storm. Chakram: ricochet. Claws: frenzy. Shield: bash.");
+        g("skills.3", "Arco: puxe por 3 segundos e um círculo mágico se forma; solte para o tiro do elemento (bola de fogo, raio, laser, estilhaços de gelo, mísseis arcanos...). Besta: aperte R para um virote que explode.",
+                "Bow: draw for 3 seconds and a magic circle forms; let go for the element's shot (fireball, lightning, laser, ice shards, arcane missiles...). Crossbow: press R for an exploding bolt.");
+        g("skills.4", "Metais mágicos e cristais têm um poder exclusivo a mais: Ignita = meteoro, Glaciar = prisão de gelo, Umbrita = buraco negro, Solarita = pilar solar, Fulgurita = raio em cadeia, Abissita = maremoto, Vontadita = vontade inquebrável, Coragita = grito de guerra, Furorita = fúria, Esperita = pulso de esperança, Vaporita = vapor, Eclipsita = eclipse, Tempestita = tempestade, Etéreo = fase etérea, Sangue = nova de sangue, Vazio = fenda, Solar = explosão solar, Glacial = nevasca, Espiritual = lobos espirituais.",
+                "Magic metals and crystals have one more, exclusive power: Ignite = meteor, Glacite = ice prison, Umbrite = black hole, Solarite = solar pillar, Fulgurite = chain lightning, Abyssite = tidal wave, Resolvite = unbreakable will, Couragite = war cry, Furorite = frenzy, Esperite = pulse of hope, Vaporite = steam, Eclipsite = eclipse, Tempestite = storm, Ethereal = ethereal phase, Blood = blood nova, Void = rift, Solar = sunburst, Glacial = blizzard, Spirit = spirit wolves.");
+        g("skills.5", "Ferramentas (em pé; agachado minera 1 bloco): metais médios (nível 3+) fazem 3x3 e os lendários 5x5. Picareta: veio inteiro de minério. Machado: a árvore inteira. Pá: área. Enxada: colhe em volta e replanta. Elemento: Fogo derrete o que minera, Sombra pega o minério inteiro, Vida dá colheita extra, Terra minera 30% mais rápido.",
+                "Tools (standing; sneaking mines 1 block): mid metals (level 3+) do 3x3 and legendary ones 5x5. Pickaxe: the whole ore vein. Axe: the whole tree. Shovel: an area. Hoe: harvests around and replants. Element: Fire smelts what it mines, Shadow takes the whole ore, Life gives extra crops, Earth mines 30% faster.");
+
         // ---- gems ----
         k("block.metallurgia.lapidary_table", "Mesa de Lapidação", "Lapidary Table");
         k("item.metallurgia.chisel", "Cinzel", "Chisel");

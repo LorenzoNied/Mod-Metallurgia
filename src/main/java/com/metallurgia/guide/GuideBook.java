@@ -126,6 +126,7 @@ public final class GuideBook {
             chapter("chainmail", () -> ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).toStack(), text("chainmail.1"), animation("anim_chainmail", 3, 72, 66), recipe("drawplate"),
                     text("chainmail.2"), assembly(ForgedKind.MAIL_COIF), assembly(ForgedKind.MAIL_SHIRT), assembly(ForgedKind.MAIL_LEGGINGS), assembly(ForgedKind.MAIL_BOOTS)),
             chapter("archery", () -> ModItems.FORGED_BOW.toStack(), text("archery.1"), animation("anim_archery", 3, 64, 68), recipe("archery_bench"), text("archery.2")),
+            chapter("skills", () -> ModItems.FORGED.get(ForgedKind.KATANA).toStack(), text("skills.1"), text("skills.2"), text("skills.3"), text("skills.4"), text("skills.5")),
             chapter("heavy", () -> ModItems.FORGED.get(ForgedKind.ANCHOR).toStack(), text("heavy.1"), assembly(ForgedKind.ANCHOR),
                     assembly(ForgedKind.THUNDER_HAMMER), assembly(ForgedKind.THROWING_AXE), text("heavy.2")),
             chapter("gems", () -> ModItems.GEMS.get(com.metallurgia.metal.Metal.RUBY).toStack(), text("gems.1"), recipe("lapidary_table"), recipe("chisel"),

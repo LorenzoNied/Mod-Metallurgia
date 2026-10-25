@@ -176,6 +176,7 @@ public class GenerateTextures {
         generateMechanics(blockDir, itemDir);
         generateAccessories(itemDir);
         generateGems(blockDir, itemDir);
+        generateSkills(itemDir);
         generateGuideArt(blockDir);
         save(sprite(BUCKET_FLUID, 0xD8D8D8), new File(itemDir, "molten_bucket_fluid.png"));
         applyAllArt(blockDir.getParentFile());
@@ -1176,6 +1177,37 @@ public class GenerateTextures {
                 ".......osso.....", "......owo.......", ".....owo........", "....owo.........", "...owo..........", "..oso...........",
                 "..oo............", "................", "................", "................"), 0x9A9AA0), new File(itemDir, "chisel.png"));
         System.out.println("Generated gem textures");
+    }
+
+    // ---- weapon skills ----
+
+    /** Skill effect pictures (textures/entity/skill, light gray: the game tints them with the element color). */
+    static void generateSkills(File itemDir) throws IOException {
+        File dir = new File(itemDir.getParentFile(), "entity/skill");
+        dir.mkdirs();
+        save(magicCircle(64), new File(dir, "circle.png"));
+        save(ringSprite(64, 26, 31, 12), new File(dir, "ring.png"));
+        save(glow(32, false), new File(dir, "orb.png"));
+        // Beam: a bright core along its length, fading to the edges.
+        BufferedImage beam = new BufferedImage(64, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 16; y++) for (int x = 0; x < 64; x++) {
+            double edge = 1 - Math.abs(y - 7.5) / 8.0;
+            int a = (int) (255 * Math.pow(edge, 1.8));
+            beam.setRGB(x, y, a << 24 | (edge > 0.8 ? 0xFFFFFF : 0xE0E0E0));
+        }
+        save(beam, new File(dir, "beam.png"));
+        // Slash: a crescent, thick in the middle and thin at the tips.
+        BufferedImage slash = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 32; y++) for (int x = 0; x < 64; x++) {
+            double dx = (x - 31.5) / 31.5, outer = Math.hypot(dx, (y - 34) / 30.0), inner = Math.hypot(dx * 1.1, (y - 40) / 30.0);
+            if (outer <= 1 && inner >= 1) {
+                double tip = 1 - Math.abs(dx);
+                int a = (int) (255 * Math.min(1, tip * 2.5));
+                slash.setRGB(x, y, a << 24 | 0xF4F4F4);
+            }
+        }
+        save(slash, new File(dir, "slash.png"));
+        System.out.println("Generated skill textures");
     }
 
     // ---- accessories ----

@@ -24,5 +24,13 @@ public final class ModEntities {
             ENTITIES.registerEntityType("heavy_thrown", com.metallurgia.forging.HeavyThrownEntity::new, MobCategory.MISC,
                     builder -> builder.sized(0.6F, 0.6F).clientTrackingRange(6).updateInterval(2).noLootTable());
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.metallurgia.skill.SkillEffectEntity>> SKILL_EFFECT =
+            ENTITIES.registerEntityType("skill_effect", com.metallurgia.skill.SkillEffectEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(1).noLootTable().noSave());
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.metallurgia.skill.SkillProjectile>> SKILL_PROJECTILE =
+            ENTITIES.registerEntityType("skill_projectile", com.metallurgia.skill.SkillProjectile::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(1).noLootTable());
+
     private ModEntities() {}
 }
