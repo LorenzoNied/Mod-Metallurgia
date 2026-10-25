@@ -389,12 +389,15 @@ public class GuideScreen extends Screen {
             net.minecraft.world.item.Item result = ModItems.FORGED.get(kind).get();
             if (com.metallurgia.guide.GuideRecipes.recipe(registries, result) == null) continue;
             layout.y += 2;
-            if (!com.metallurgia.guide.GuideRecipes.knows(registries, kind, discovered, creative)) {
+            // Only the metals the player has worked this item in (creative: the usual ones); "???" if none.
+            List<Metal> metals = creative ? null : com.metallurgia.guide.GuideRecipes.knownMetals(registries, kind, discovered, false).stream()
+                    .filter(m -> ForgedStats.stats(registries, m) != null).toList();
+            if (metals != null && metals.isEmpty()) {
                 layout.place(3 * 18 + 12, UnknownElement::new);
                 continue;
             }
             List<List<Cell>> variants = new ArrayList<>();
-            List<ItemStack> results = forgedVariants(kind);
+            List<ItemStack> results = metals == null ? forgedVariants(kind) : forgedIn(kind, metals);
             for (ItemStack stack : results) variants.add(assemblyCells(result, stack.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get())));
             if (variants.isEmpty() || variants.get(0).isEmpty()) continue;
             Component name = Component.translatable(result.getDescriptionId());
@@ -861,11 +864,15 @@ public class GuideScreen extends Screen {
 
     /** A forged item at Common quality in each shown metal, as the book shows it. */
     private List<ItemStack> forgedVariants(ForgedKind kind) {
-        List<ItemStack> stacks = new ArrayList<>();
         // Fantasy pieces exist only in legendary metals: show those instead.
-        List<Metal> metals = kind.isFantasy()
+        return forgedIn(kind, kind.isFantasy()
                 ? java.util.Arrays.stream(Metal.values()).filter(Metal::isLegendary).filter(m -> ForgedStats.stats(minecraft.level.registryAccess(), m) != null).toList()
-                : shownMetals();
+                : shownMetals());
+    }
+
+    /** A forged item at Common quality in each of these metals. */
+    private List<ItemStack> forgedIn(ForgedKind kind, List<Metal> metals) {
+        List<ItemStack> stacks = new ArrayList<>();
         for (Metal metal : metals) {
             ItemStack stack = ModItems.FORGED.get(kind).toStack();
             ForgedStats.apply(stack, kind, metal, 30, false, minecraft.level.registryAccess());

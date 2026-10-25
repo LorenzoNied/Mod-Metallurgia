@@ -300,7 +300,7 @@ public class ModClientGameTests implements FabricClientGameTest {
             // The manual as a level 5 survival smith sees it: a few materials found (one with notes), the first metal melted,
             // a longsword blade cast and a pickaxe made; chapters locked, "NEW" tags, recipes known and "???".
             OpenGuidePayload smith = new OpenGuidePayload(payload.recipes(), 5, false,
-                    List.of("tin", "iron", "copper", "bronze", "flag:melted", "flag:cast", "cast:longsword_blade", "made:pickaxe", "family:tools"), List.of("m:tin"),
+                    List.of("tin", "iron", "copper", "bronze", "flag:melted", "flag:cast", "cast:longsword_blade:iron", "made:pickaxe:iron", "family:tools:iron", "family:tools:bronze"), List.of("m:tin"),
                     java.util.Map.of("tin", "minecraft:overworld|minecraft:plains|34", "iron", "minecraft:overworld|minecraft:dripstone_caves|-12"),
                     java.util.Map.of("tin", "Derreteu cedo, ainda vermelho escuro. Achei perto do rio."));
             context.setScreen(() -> new GuideScreen(smith));

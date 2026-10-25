@@ -150,18 +150,19 @@ public final class GuideProgress {
                 if (metal.isGem()) add(known, found, "flag:gem");
                 if (metal.isLegendary()) add(known, found, "flag:legendary");
             }
-            // A piece out of a mold: its shape's recipes.
+            // A piece out of a mold: its shape's recipes, in its metal.
             var shape = stack.get(ModDataComponents.MOLD_SHAPE.get());
+            Metal cast = stack.get(ModDataComponents.CAST_METAL.get());
             if (shape != null && (stack.is(ModItems.CAST_PIECE.get()) || stack.is(ModItems.HOT_PIECE.get()))) {
                 add(known, found, "flag:cast");
-                add(known, found, "cast:" + shape.identifier().getPath());
+                if (cast != null) add(known, found, GuideRecipes.cast(shape.identifier().getPath(), cast));
             }
-            // A forged item: its family's recipes.
-            if (stack.getItem() instanceof ForgedItem forged) {
-                add(known, found, GuideRecipes.made(forged.kind()));
-                add(known, found, GuideRecipes.family(GuideRecipes.family(forged.kind())));
+            // A forged item: its family's recipes, in its metal.
+            if (stack.getItem() instanceof ForgedItem forged && cast != null) {
+                add(known, found, GuideRecipes.made(forged.kind(), cast));
+                add(known, found, GuideRecipes.family(GuideRecipes.family(forged.kind()), cast));
             }
-            if (stack.getItem() instanceof AccessoryItem) add(known, found, GuideRecipes.family(GuideRecipes.Family.ACCESSORIES));
+            if (stack.getItem() instanceof AccessoryItem) add(known, found, GuideRecipes.family(GuideRecipes.Family.ACCESSORIES, null));
             // Molten metal: in a crucible, or in one held by tongs.
             ItemStack crucible = TongsItem.isTongs(stack) ? TongsItem.heldCrucible(stack) : stack;
             if (Crucibles.isCrucible(crucible) && Crucibles.contents(crucible).liquidAmount() > 0) add(known, found, "flag:melted");
@@ -184,8 +185,14 @@ public final class GuideProgress {
             if (canSend) ServerPlayNetworking.send(player, new ToastPayload("material", id));
         }
         player.setAttached(FOUND_AT, Map.copyOf(foundAt));
+        // New recipes: one toast for a single one ("KATANA:iron"), one per metal for several ("7:iron").
+        Map<String, List<String>> newByMetal = new java.util.LinkedHashMap<>();
         for (String recipe : GuideRecipes.known(player.level().registryAccess(), all)) {
-            if (!recipesBefore.contains(recipe) && canSend) ServerPlayNetworking.send(player, new ToastPayload("recipe", recipe));
+            if (!recipesBefore.contains(recipe)) newByMetal.computeIfAbsent(recipe.contains(":") ? recipe.substring(recipe.indexOf(':') + 1) : "", k -> new ArrayList<>()).add(recipe);
+        }
+        if (canSend) {
+            newByMetal.forEach((metalId, recipes) -> ServerPlayNetworking.send(player, recipes.size() == 1
+                    ? new ToastPayload("recipe", recipes.get(0)) : new ToastPayload("recipes", recipes.size() + ":" + metalId)));
         }
         player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.0F);
     }

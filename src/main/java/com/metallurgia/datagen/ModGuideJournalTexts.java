@@ -35,8 +35,8 @@ public final class ModGuideJournalTexts {
         g("progress.found", "Materiais encontrados: %s", "Materials found: %s");
 
         // ---- the recipes appear while working ----
-        g("recipes.1", "As receitas aparecem enquanto você trabalha: tire uma peça do molde e a montagem dela aparece aqui; monte um item e aparecem os parecidos.",
-                "Recipes appear while you work: take a piece out of a mold and its assembly shows here; make an item and the similar ones appear.");
+        g("recipes.1", "As receitas aparecem enquanto você trabalha, no metal em que trabalhou: tire uma peça de ferro do molde e a montagem dela em ferro aparece aqui; monte um item de ferro e aparecem os parecidos em ferro.",
+                "Recipes appear while you work, in the metal you worked: take an iron piece out of a mold and its iron assembly shows here; make an iron item and the similar ones appear in iron.");
         g("recipe.unknown", "???", "???");
         g("tools.title", "Ferramentas", "Tools");
         g("gear.title", "Escudos e Cavalos", "Shields and Horses");
@@ -63,5 +63,7 @@ public final class ModGuideJournalTexts {
         // ---- toasts ----
         g("toast.recipe", "Nova receita: %s", "New recipe: %s");
         g("toast.chapter", "Nova etapa: %s", "New step: %s");
+        g("toast.recipes", "%s novas receitas em %s", "%s new recipes in %s");
+        g("toast.recipe_metal", "%s (%s)", "%s (%s)");
     }
 }

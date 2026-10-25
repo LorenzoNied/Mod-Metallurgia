@@ -473,7 +473,7 @@ public class ModGameTests {
         helper.assertTrue(player.getAttachedOrElse(com.metallurgia.guide.GuideProgress.FOUND_AT, java.util.Map.of()).getOrDefault("tin", "").startsWith("minecraft:overworld|"),
                 "Where tin was found is written down");
         var registries = helper.getLevel().registryAccess();
-        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.KATANA, found, false), "No recipe before any piece is cast");
+        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.KATANA, Metal.IRON, found, false), "No recipe before any piece is cast");
         helper.assertFalse(GuideBook.unlocked("molds", 30, found, false), "The molds open by melting a metal, not by level");
         // A second look finds nothing new (no repeats).
         com.metallurgia.guide.GuideProgress.scan(player);
@@ -495,12 +495,15 @@ public class ModGameTests {
         player.getInventory().add(pickaxe);
         com.metallurgia.guide.GuideProgress.scan(player);
         List<String> worked = com.metallurgia.guide.GuideProgress.discovered(player);
-        helper.assertTrue(worked.contains("flag:melted") && worked.contains("flag:cast") && worked.contains("cast:katana_blade"), "Melting and casting are noticed: " + worked);
+        helper.assertTrue(worked.contains("flag:melted") && worked.contains("flag:cast") && worked.contains("cast:katana_blade:iron"), "Melting and casting are noticed: " + worked);
         helper.assertTrue(GuideBook.unlocked("molds", 1, worked, false) && GuideBook.unlocked("tools", 1, worked, false), "Molds and recipes open");
-        helper.assertTrue(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.KATANA, worked, false), "A cast katana blade shows the katana");
-        helper.assertTrue(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.SHOVEL, worked, false), "A forged pickaxe shows the other tools");
-        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.CHESTPLATE, worked, false), "...but not the armor");
-        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.WINGS, worked, false), "Fantasy pieces need a legendary metal");
+        helper.assertTrue(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.KATANA, Metal.IRON, worked, false), "A cast iron katana blade shows the iron katana");
+        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.KATANA, Metal.GOLD, worked, false), "...but not the golden one");
+        helper.assertTrue(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.SHOVEL, Metal.IRON, worked, false), "An iron pickaxe shows the other iron tools");
+        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.SHOVEL, Metal.BRONZE, worked, false), "...not the bronze ones");
+        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.CHESTPLATE, Metal.IRON, worked, false), "...and not the armor");
+        helper.assertTrue(com.metallurgia.guide.GuideRecipes.knownMetals(registries, ForgedKind.SHOVEL, worked, false).equals(List.of(Metal.IRON)), "Only iron shovels are known");
+        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.WINGS, Metal.IGNITE, worked, false), "Fantasy pieces need a legendary metal");
         helper.succeed();
     }
 
