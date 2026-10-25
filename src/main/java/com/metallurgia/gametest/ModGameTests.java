@@ -745,6 +745,36 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Interactive bench: blade, guard and leather go on one by one; 3 rivets struck on the beat make the longsword with +6 purity. */
+    @GameTest(maxTicks = 200)
+    public void interactiveBench(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.SMITHING_BENCH.get().defaultBlockState());
+        var bench = helper.getBlockEntity(pos, com.metallurgia.forging.SmithingBenchBlockEntity.class);
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        ItemStack leather = new ItemStack(Items.LEATHER, 5);
+        helper.assertTrue(bench.addPart(part(Metal.IRON, "longsword_blade", 30, false, 1)) && bench.addPart(part(Metal.COPPER, "guard", 10, false, 1)) && bench.addPart(leather),
+                "Parts go on the bench");
+        helper.assertTrue(leather.getCount() == 4, "Only one leather is taken from the stack");
+        helper.assertTrue(bench.result(player) != null && bench.result(player).is(ModItems.FORGED.get(ForgedKind.LONGSWORD).get()), "The parts make a longsword");
+        // Strike exactly on the beat three times (the rhythm starts at the first strike).
+        helper.runAfterDelay(1, () -> bench.strike(helper.getLevel(), player));
+        helper.runAfterDelay(1 + com.metallurgia.forging.SmithingBenchBlockEntity.BEAT, () -> bench.strike(helper.getLevel(), player));
+        helper.runAfterDelay(1 + 2 * com.metallurgia.forging.SmithingBenchBlockEntity.BEAT, () -> {
+            bench.strike(helper.getLevel(), player);
+            helper.assertTrue(bench.parts().isEmpty(), "After 3 rivets the bench is empty");
+            boolean found = false;
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                ItemStack s = player.getInventory().getItem(i);
+                if (s.is(ModItems.FORGED.get(ForgedKind.LONGSWORD).get())) {
+                    found = s.getOrDefault(ModDataComponents.PURITY.get(), 0) == 36;
+                }
+            }
+            helper.assertTrue(found, "The player gets the longsword with 30 + 6 purity");
+            helper.succeed();
+        });
+    }
+
     /** Short grass in the hollow middle does not stop the furnace, and it is cleared when the furnace forms; a solid block does stop it. */
     @GameTest
     public void furnaceIgnoresGrass(GameTestHelper helper) {

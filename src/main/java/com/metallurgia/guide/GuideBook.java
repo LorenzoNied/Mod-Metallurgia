@@ -109,7 +109,7 @@ public final class GuideBook {
                     text("anvil.2"), text("anvil.3"), image("furnace_slab", 74, 67), text("anvil.4")),
             chapter("tempering", () -> new ItemStack(Items.WATER_BUCKET), text("tempering.1"), animation("anim_tempering", 4, 49, 46), text("tempering.2")),
             chapter("assembly", () -> ModItems.SMITHING_BENCH.toStack(),
-                    text("assembly.1"), text("assembly.2"), recipe("smithing_bench"),
+                    text("assembly.1"), text("assembly.2"), animation("anim_bench", 4, 64, 73), recipe("smithing_bench"),
                     assembly(ForgedKind.PICKAXE), assembly(ForgedKind.AXE), assembly(ForgedKind.SHOVEL), assembly(ForgedKind.HOE),
                     assembly(ForgedKind.HAMMER), assembly(ForgedKind.TONGS),
                     text("assembly.3")),

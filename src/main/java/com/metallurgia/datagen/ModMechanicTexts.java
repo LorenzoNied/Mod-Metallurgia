@@ -166,6 +166,17 @@ public final class ModMechanicTexts {
                 "Lanternas", "Lanterns",
                 "Portões", "Gates");
 
+        // ---- interactive smithing bench ----
+        k("metallurgia.bench.ready", "Pronto para rebitar: %s. Bata com o martelo na faísca!", "Ready to rivet: %s. Strike with the hammer on the spark!");
+        k("metallurgia.bench.not_ready", "Essas peças ainda não formam nada.", "These parts do not make anything yet.");
+        k("metallurgia.bench.rivet_perfect", "Rebite %s/%s: perfeito!", "Rivet %s/%s: perfect!");
+        k("metallurgia.bench.rivet_loose", "Rebite %s/%s: frouxo...", "Rivet %s/%s: loose...");
+        steps("anim_bench",
+                "1. Lâmina na bancada", "1. Blade on the bench",
+                "2. Guarda e couro junto", "2. Guard and leather with it",
+                "3. Martele os rebites na faísca", "3. Hammer the rivets on the spark",
+                "4. Espada pronta!", "4. Sword done!");
+
         // ---- legendary metals ----
         k("metallurgia.skill.too_low", "Só um ferreiro nível %s trabalha metais lendários.", "Only a level %s smith can work legendary metals.");
         k("guide.metallurgia.special.wings", "Plana como a élitra", "Glides like an elytra");

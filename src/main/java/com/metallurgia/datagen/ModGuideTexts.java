@@ -126,7 +126,8 @@ public final class ModGuideTexts {
 
         t("assembly.title", "Têmpera e Montagem", "Quenching and Assembly");
         t("assembly.1", "Peça quente no caldeirão com água = +10% de durabilidade.", "Hot piece in a water cauldron = +10% durability.");
-        t("assembly.2", "Monte na Bancada de Ferreiro:", "Assemble in the Smithing Bench:");
+                t("assembly.2", "Na Bancada de Ferreiro: clique com cada peça (lâmina, guarda, couro, gravetos...) para pôr em cima dela. Quando formar o item, sai uma faísca no ritmo: bata 3 rebites com o martelo, um a cada faísca. No tempo = +2 de pureza; fora = rebite frouxo (-5% de durabilidade). Mão vazia tira a última peça.",
+                "On the Smithing Bench: click with each part (blade, guard, leather, sticks...) to lay it on top. When they make the item, a spark pulses: strike 3 rivets with the hammer, one per spark. On time = +2 purity; off time = loose rivet (-5% durability). An empty hand takes the last part back.");
         t("assembly.3", "O metal da peça principal decide os números; a qualidade multiplica.", "The main part's metal sets the numbers; quality multiplies them.");
 
         t("weapons.title", "Armas", "Weapons");

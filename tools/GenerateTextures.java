@@ -1976,6 +1976,27 @@ public class GenerateTextures {
             legendFrames.add(boxes);
         }
         saveFrames(legendFrames, 15, out, "anim_legendary");
+        // 19. Interactive smithing bench: the blade, then guard and leather, rivets on the spark, the sword.
+        BufferedImage benchTopTex = ImageIO.read(new File(blockDir, "smithing_bench_top.png"));
+        BufferedImage benchSideTex = ImageIO.read(new File(blockDir, "smithing_bench_side.png"));
+        BufferedImage leatherTex = solid(0x8A5A30, 120), guardTex = solid(0xC07838, 121);
+        var benchFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 4; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            boxes.add(new Box(0, 0, 0, 1, 1, 1, benchTopTex, benchSideTex, benchSideTex));
+            if (i < 3) boxes.add(box(0.3, 1.0, 0.46, 0.95, 1.03, 0.54, steel));                 // blade
+            if (i >= 1 && i < 3) {
+                boxes.add(box(0.2, 1.0, 0.3, 0.27, 1.04, 0.7, guardTex));                    // guard
+                boxes.add(box(0.05, 1.0, 0.15, 0.25, 1.02, 0.3, leatherTex));                // leather
+            }
+            if (i == 2) {
+                hammer(boxes, 0.25, 1.06, wood, iron);
+                sparks(boxes, 0.25, 1.05, 0.5, spark, 50);
+            }
+            if (i == 3) blade(boxes, shine, wood, 1.0);
+            benchFrames.add(boxes);
+        }
+        saveFrames(benchFrames, 30, out, "anim_bench");
         System.out.println("Generated guide animations");
     }
 }
