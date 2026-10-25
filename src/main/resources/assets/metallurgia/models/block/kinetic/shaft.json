@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {"axle": "minecraft:block/polished_andesite", "particle": "minecraft:block/polished_andesite"},
-  "display": {"gui": {"rotation": [30, 225, 0], "scale": [0.625, 0.625, 0.625]}, "fixed": {"scale": [0.625, 0.625, 0.625]}, "ground": {"scale": [0.25, 0.25, 0.25]}},
-  "elements": [
-    {"from": [6, 0, 6], "to": [10, 16, 10], "faces": {"north": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "south": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "east": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "west": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "up": {"texture": "#axle", "uv": [0, 0, 16, 16]}, "down": {"texture": "#axle", "uv": [0, 0, 16, 16]}}}
-  ]
-}
