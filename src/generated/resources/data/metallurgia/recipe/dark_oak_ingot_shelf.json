@@ -1,0 +1,15 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "L": "minecraft:dark_oak_log",
+    "P": "minecraft:dark_oak_planks"
+  },
+  "pattern": [
+    "LPPL",
+    "L  L",
+    "LPPL"
+  ],
+  "result": {
+    "id": "metallurgia:dark_oak_ingot_shelf"
+  }
+}

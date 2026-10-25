@@ -20,7 +20,10 @@ public enum DisplayType {
     /** A sword standing in a stone, point down. Sneak-click turns it. */
     PEDESTAL("pedestal", 1, true, Block.box(2, 0, 2, 14, 8, 14)),
     /** A rack with four weapons standing side by side. */
-    ARMORY_RACK("armory_rack", 4, false, Shapes.or(Block.box(0, 0, 4, 16, 2, 16), Block.box(0, 0, 13, 16, 16, 16)));
+    ARMORY_RACK("armory_rack", 4, false, Shapes.or(Block.box(0, 0, 4, 16, 2, 16), Block.box(0, 0, 13, 16, 16, 16))),
+    /** A wooden shelf with two boards; ingots of any metal are stacked on them, 8 per board (2 layers of 4). */
+    INGOT_SHELF("ingot_shelf", 16, false, Shapes.or(Block.box(0, 0, 0, 16, 1, 16), Block.box(0, 8, 0, 16, 9, 16), Block.box(0, 15, 0, 16, 16, 16),
+            Block.box(0, 0, 0, 1, 16, 16), Block.box(15, 0, 0, 16, 16, 16), Block.box(0, 0, 15, 16, 16, 16)));
 
     public final String id;
     public final int slots;
@@ -36,7 +39,12 @@ public enum DisplayType {
 
     /** Wooden kinds come in oak, spruce and dark oak; the case and the pedestal are stone. */
     public boolean wooden() {
-        return this == WALL_MOUNT || this == SHIELD_MOUNT || this == KATANA_RACK || this == ARMORY_RACK;
+        return this == WALL_MOUNT || this == SHIELD_MOUNT || this == KATANA_RACK || this == ARMORY_RACK || this == INGOT_SHELF;
+    }
+
+    /** The ingot shelf fills like a pile: the next ingot goes on top, and the empty hand takes the top one. */
+    public boolean stacking() {
+        return this == INGOT_SHELF;
     }
 
     /** Hung on the side of a block (wall mount, shield mount). */

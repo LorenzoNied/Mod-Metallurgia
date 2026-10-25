@@ -246,6 +246,7 @@ public final class ModMechanicTexts {
                 case SHIELD_MOUNT -> "Suporte de Escudo de " + wood.portuguese();
                 case KATANA_RACK -> "Suporte de Katana de " + wood.portuguese();
                 case ARMORY_RACK -> "Armeiro de " + wood.portuguese();
+                case INGOT_SHELF -> "Estante de Barras de " + wood.portuguese();
                 case DISPLAY_CASE -> "Vitrine";
                 case PEDESTAL -> "Pedestal de Pedra";
             };
@@ -254,6 +255,7 @@ public final class ModMechanicTexts {
                 case SHIELD_MOUNT -> wood.english() + " Shield Mount";
                 case KATANA_RACK -> wood.english() + " Katana Rack";
                 case ARMORY_RACK -> wood.english() + " Armory Rack";
+                case INGOT_SHELF -> wood.english() + " Ingot Shelf";
                 case DISPLAY_CASE -> "Display Case";
                 case PEDESTAL -> "Stone Pedestal";
             };
@@ -264,6 +266,8 @@ public final class ModMechanicTexts {
         g("display.3", "Suporte de Escudo: pendure um escudo na parede. Manequim de Ferreiro: coloque em cima de um bloco; ele segura a espada no meio, na frente da armadura. Clique nele com armadura e espada para vestir.",
                 "Shield Mount: hang a shield on the wall. Smith's Mannequin: place it on top of a block; it holds the sword in the middle, in front of the armor. Click it with armor and a sword to dress it.");
         g("display.title", "Expositores", "Display Blocks");
+        g("display.4", "Estante de Barras: clique com uma barra de metal do mod para empilhar (8 em cada prateleira, 16 no total, pode misturar metais). Com a mão vazia, tira a barra de cima.",
+                "Ingot Shelf: click with one of the mod's metal ingots to stack it (8 on each board, 16 in all, metals can be mixed). With an empty hand, take the top ingot.");
         g("display.1", "Clique direito com qualquer item para expor; com a mão vazia, tira. Agachado + mão vazia gira o item (suporte de parede e pedestal). Olhe para o item para ver o nome e a qualidade.",
                 "Right-click with any item to display it; with an empty hand, take it back. Sneak + empty hand turns the item (wall mount and pedestal). Look at the item to see its name and quality.");
         g("display.2", "Suporte de Parede (1 item, na parede) · Suporte de Katana (2 espadas deitadas) · Armeiro (4 em pé) · Vitrine (o item flutua girando) · Pedestal de Pedra (espada cravada).",

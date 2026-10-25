@@ -60,7 +60,7 @@ public class DisplayRenderer implements BlockEntityRenderer<DisplayBlockEntity, 
         state.time = display.getLevel() == null ? 0 : (display.getLevel().getGameTime() + partialTicks);
         for (int i = 0; i < DisplayBlockEntity.MAX_SLOTS; i++) {
             state.has[i] = i < state.type.slots && !display.item(i).isEmpty();
-            if (state.has[i]) itemModelResolver.updateForTopItem(state.items[i], display.item(i), ItemDisplayContext.FIXED, display.getLevel(), null, i);
+            if (state.has[i]) itemModelResolver.updateForTopItem(state.items[i], display.item(i), state.type.stacking() ? ItemDisplayContext.NONE : ItemDisplayContext.FIXED, display.getLevel(), null, i);
         }
     }
 
@@ -110,6 +110,13 @@ public class DisplayRenderer implements BlockEntityRenderer<DisplayBlockEntity, 
                 pose.translate(0.125 + 0.25 * i, 0.55, 0.72);
                 pose.rotateDegrees(Axis.ZP, -45);
                 pose.scale(0.62F, 0.62F, 0.62F);
+            }
+            case INGOT_SHELF -> { // lying on the boards: 8 per board, 2 layers of 4 (2 across, 2 deep, back row first), a little askew
+                int board = i / 8, layer = (i % 8) / 4, column = i % 2, row = (i % 4) / 2;
+                pose.translate((column == 0 ? 4.75 : 11.25) / 16, (board * 8 + 1 + 1.25 + 2.5 * layer) / 16, (row == 0 ? 10.5 : 5.0) / 16); // back row first
+                pose.rotateDegrees(Axis.YP, ((i * 7) % 5 - 2) * 2.0F);
+                pose.scale(0.5F, 0.5F, 0.5F);
+                pose.translate(0, 1.0 / 16, 0); // the item renderer centers the model on (8, 8, 8); the 3D ingot sits at y = 7
             }
         }
     }

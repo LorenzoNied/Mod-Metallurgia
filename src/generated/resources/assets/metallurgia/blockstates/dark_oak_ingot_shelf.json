@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/dark_oak_ingot_shelf",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/dark_oak_ingot_shelf"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/dark_oak_ingot_shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/dark_oak_ingot_shelf",
+      "y": 270
+    }
+  }
+}

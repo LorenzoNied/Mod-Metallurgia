@@ -89,8 +89,9 @@ public class DisplayBlock extends BaseEntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof DisplayBlockEntity display)) return InteractionResult.TRY_WITH_EMPTY_HAND;
-        int slot = slotAt(state, pos, hit.getLocation());
-        if (!display.item(slot).isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (type.stacking() && !isIngot(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND; // the shelf only takes ingots
+        int slot = type.stacking() ? display.firstEmpty(type.slots) : slotAt(state, pos, hit.getLocation());
+        if (slot < 0 || !display.item(slot).isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!level.isClientSide()) {
             display.setItem(slot, stack.copyWithCount(1));
             if (!player.isCreative()) stack.shrink(1);
@@ -102,7 +103,7 @@ public class DisplayBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof DisplayBlockEntity display)) return InteractionResult.PASS;
-        int slot = slotAt(state, pos, hit.getLocation());
+        int slot = type.stacking() ? display.lastFilled(type.slots) : slotAt(state, pos, hit.getLocation());
         if (player.isShiftKeyDown() && type.rotatable) {
             if (!level.isClientSide()) {
                 display.turn();
@@ -110,13 +111,18 @@ public class DisplayBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        if (display.item(slot).isEmpty()) return InteractionResult.PASS;
+        if (slot < 0 || display.item(slot).isEmpty()) return InteractionResult.PASS;
         if (!level.isClientSide()) {
             player.getInventory().placeItemBackInInventory(display.item(slot), Prediction.SERVER_ONLY);
             display.setItem(slot, ItemStack.EMPTY);
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** The mod's ingots (the 3D ones) are the only items the ingot shelf takes. */
+    public static boolean isIngot(ItemStack stack) {
+        return com.metallurgia.registry.ModItems.INGOTS.values().stream().anyMatch(ingot -> stack.is(ingot.get()));
     }
 
     /** The slot under a point of the block (in world coordinates). */

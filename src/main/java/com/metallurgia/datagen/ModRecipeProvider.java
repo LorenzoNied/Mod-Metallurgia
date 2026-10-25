@@ -245,6 +245,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 case SHIELD_MOUNT -> metalworking(item, 1).row(" PP ").row("PLLP").row(" PP ").key('P', wood.planks()).key('L', wood.log()).save(name);
                 case KATANA_RACK -> metalworking(item, 1).row("L  L").row("L  L").row("PPPP").key('P', wood.planks()).key('L', wood.log()).save(name);
                 case ARMORY_RACK -> metalworking(item, 1).row("PPPP").row("LLLL").row("PPPP").key('P', wood.planks()).key('L', wood.log()).save(name);
+                case INGOT_SHELF -> metalworking(item, 1).row("LPPL").row("L  L").row("LPPL").key('P', wood.planks()).key('L', wood.log()).save(name);
                 case DISPLAY_CASE -> metalworking(item, 1).row("GGGG").row("G  G").row("SSSS").key('G', Items.GLASS).key('S', Items.SMOOTH_STONE).save(name);
                 case PEDESTAL -> metalworking(item, 1).row(" BB ").row("BBBB").key('B', Items.STONE_BRICKS).save(name);
             }

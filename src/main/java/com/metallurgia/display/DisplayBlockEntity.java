@@ -18,7 +18,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 /** What a display block shows: one item per slot (any item), and how far the item is turned (in 45° steps). */
 public class DisplayBlockEntity extends BlockEntity {
-    public static final int MAX_SLOTS = 4;
+    public static final int MAX_SLOTS = 16;
     private final NonNullList<ItemStack> items = NonNullList.withSize(MAX_SLOTS, ItemStack.EMPTY);
     private int rotation;
 
@@ -32,6 +32,18 @@ public class DisplayBlockEntity extends BlockEntity {
 
     public ItemStack item(int slot) {
         return items.get(slot);
+    }
+
+    /** First empty slot among the first n (-1 if full). */
+    public int firstEmpty(int n) {
+        for (int i = 0; i < n; i++) if (items.get(i).isEmpty()) return i;
+        return -1;
+    }
+
+    /** Last filled slot among the first n (-1 if empty). */
+    public int lastFilled(int n) {
+        for (int i = n - 1; i >= 0; i--) if (!items.get(i).isEmpty()) return i;
+        return -1;
     }
 
     public int rotation() {

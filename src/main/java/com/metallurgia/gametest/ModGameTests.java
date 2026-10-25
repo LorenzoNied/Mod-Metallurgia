@@ -664,6 +664,25 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Ingot shelf: takes only the mod's ingots, stacks them in order (16 at most) and the empty hand takes the top one. */
+    @GameTest
+    public void ingotShelf(GameTestHelper helper) {
+        var shelf = com.metallurgia.registry.ModDisplay.BLOCKS.get("oak_ingot_shelf").get();
+        helper.assertTrue(shelf.type().slots == 16 && shelf.type().stacking(), "The shelf holds 16, stacked");
+        helper.assertTrue(com.metallurgia.display.DisplayBlock.isIngot(new ItemStack(ModItems.INGOTS.get(Metal.COBALT).get())), "A cobalt ingot goes on the shelf");
+        helper.assertFalse(com.metallurgia.display.DisplayBlock.isIngot(new ItemStack(Items.IRON_SWORD)), "A sword does not");
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, shelf.defaultBlockState());
+        var display = helper.getBlockEntity(pos, com.metallurgia.display.DisplayBlockEntity.class);
+        helper.assertTrue(display.firstEmpty(16) == 0 && display.lastFilled(16) == -1, "Empty at first");
+        for (int i = 0; i < 16; i++) display.setItem(display.firstEmpty(16), new ItemStack(ModItems.INGOTS.get(i % 2 == 0 ? Metal.COBALT : Metal.SILVER).get()));
+        helper.assertTrue(display.firstEmpty(16) == -1, "Full with 16");
+        helper.assertTrue(display.item(display.lastFilled(16)).is(ModItems.INGOTS.get(Metal.SILVER).get()), "The top one is the last put in");
+        helper.destroyBlock(pos);
+        helper.assertItemEntityPresent(ModItems.INGOTS.get(Metal.COBALT).get(), pos, 2.0);
+        helper.succeed();
+    }
+
     /** Legendary metals: need pickaxe level 6 and furnace level 5; fantasy pieces only in legendary metals; wings glide; resolvite hits harder when hurt. */
     @GameTest
     public void legendaryMetals(GameTestHelper helper) {

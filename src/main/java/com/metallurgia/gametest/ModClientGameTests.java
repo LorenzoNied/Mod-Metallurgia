@@ -93,6 +93,14 @@ public class ModClientGameTests implements FabricClientGameTest {
                     bench.addPart(com.metallurgia.casting.CastPieces.cold(com.metallurgia.metal.Metal.COPPER, com.metallurgia.registry.ModRegistries.shapeKey("guard")));
                     bench.addPart(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER));
                 }
+                // An ingot shelf with 13 mixed ingots (the top board half full), past the bench.
+                BlockPos shelfPos = shieldPos.east(4);
+                level.setBlockAndUpdate(shelfPos, com.metallurgia.registry.ModDisplay.BLOCKS.get("oak_ingot_shelf").get().defaultBlockState()
+                        .setValue(com.metallurgia.display.DisplayBlock.FACING, Direction.SOUTH));
+                if (level.getBlockEntity(shelfPos) instanceof com.metallurgia.display.DisplayBlockEntity shelf) {
+                    com.metallurgia.metal.Metal[] ingots = {com.metallurgia.metal.Metal.COBALT, com.metallurgia.metal.Metal.IGNITE, com.metallurgia.metal.Metal.SILVER, com.metallurgia.metal.Metal.BRONZE};
+                    for (int s = 0; s < 13; s++) shelf.setItem(s, new net.minecraft.world.item.ItemStack(com.metallurgia.registry.ModItems.INGOTS.get(ingots[s % ingots.length]).get()));
+                }
                 var stand = net.minecraft.world.entity.EntityTypes.ARMOR_STAND.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                 stand.snapTo(start.getX() - 1.5, start.getY(), start.getZ() + 0.5, 0, 0); // faces south, towards the camera
                 stand.setShowArms(true);
@@ -131,6 +139,13 @@ public class ModClientGameTests implements FabricClientGameTest {
             });
             context.waitTicks(30);
             context.takeScreenshot("metallurgia_shield_mount");
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                var stand = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, player.getBoundingBox().inflate(30)).getFirst();
+                player.teleportTo(server.overworld(), stand.getX() + 16.0, stand.getY() - 0.2, stand.getZ() + 1.6, java.util.Set.of(), 180, 25, false);
+            });
+            context.waitTicks(30);
+            context.takeScreenshot("metallurgia_ingot_shelf");
 
             // Full ignite armor, seen from behind: the fire aura should show.
             world.getServer().runOnServer(server -> {
