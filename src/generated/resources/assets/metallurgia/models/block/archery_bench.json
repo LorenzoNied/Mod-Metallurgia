@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "metallurgia:block/archery_bench_bottom",
+    "side": "metallurgia:block/archery_bench_side",
+    "top": "metallurgia:block/archery_bench_top"
+  }
+}

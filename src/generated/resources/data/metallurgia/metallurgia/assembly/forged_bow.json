@@ -1,0 +1,13 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:string"
+    },
+    {
+      "ingredient": "minecraft:leather"
+    }
+  ],
+  "main_count": 2,
+  "main_shape": "metallurgia:bow_limb",
+  "result": "metallurgia:forged_bow"
+}

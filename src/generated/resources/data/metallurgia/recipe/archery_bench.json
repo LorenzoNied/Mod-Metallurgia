@@ -1,0 +1,16 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "F": "minecraft:flint",
+    "P": "#minecraft:planks",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "FSSF",
+    "PPPP",
+    "P  P"
+  ],
+  "result": {
+    "id": "metallurgia:archery_bench"
+  }
+}

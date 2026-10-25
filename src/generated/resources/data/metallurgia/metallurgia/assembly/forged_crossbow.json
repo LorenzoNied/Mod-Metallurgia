@@ -1,0 +1,16 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:string"
+    },
+    {
+      "ingredient": "minecraft:tripwire_hook"
+    },
+    {
+      "count": 2,
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "main_shape": "metallurgia:bow_limb",
+  "result": "metallurgia:forged_crossbow"
+}

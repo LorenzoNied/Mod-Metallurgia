@@ -120,6 +120,8 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         ItemStack result = new ItemStack(this.result, count);
         if (this.result instanceof ForgedItem forged) {
             ForgedStats.apply(result, forged.kind(), metal, puritySum / mainCount, allQuenched, streakSum / mainCount, temper, skillLevel, registries);
+                } else if (this.result instanceof ForgedBowItem || this.result instanceof ForgedCrossbowItem) {
+            ForgedBows.apply(result, metal, puritySum / mainCount, registries);
         } else if (this.result instanceof ForgedArrowItem) {
             ForgedArrowItem.setMetal(result, metal); // arrows only keep their metal
         }
@@ -131,10 +133,21 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         return find(grid, registries, 1);
     }
 
+        /** Bows and crossbows are made at the Archery Bench; everything else at the Smithing Bench. */
+    public boolean archery() {
+        return result instanceof ForgedBowItem || result instanceof ForgedCrossbowItem;
+    }
+
     public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries, int skillLevel) {
+        return find(grid, registries, skillLevel, false);
+    }
+
+    /** archery: true at the Archery Bench (bows only), false at the Smithing Bench (no bows). */
+    public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries, int skillLevel, boolean archery) {
         var recipes = registries.lookupOrThrow(ModRegistries.ASSEMBLY);
         List<AssemblyRecipe> all = new ArrayList<>(recipes.listElements().map(h -> h.value()).toList());
         for (AssemblyRecipe recipe : all) {
+                        if (recipe.archery() != archery) continue;
             ItemStack result = recipe.assemble(grid, registries, skillLevel);
             if (result != null) return result;
         }

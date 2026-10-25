@@ -315,6 +315,12 @@ public class ModModelProvider extends FabricModelProvider {
         blockModels.createTrivialBlock(ModBlocks.DRAWPLATE.get(), TexturedModel.CUBE_TOP);
         decorModels(blockModels, itemModels);
                 displayModels(blockModels);
+        // Archery: the bench and the forged bow and crossbow (with their pulling pictures).
+        blockModels.createTrivialBlock(ModBlocks.ARCHERY_BENCH.get(), TexturedModel.CUBE_BOTTOM_TOP);
+        ModelTemplates.BOW.create(ModItems.FORGED_BOW.get(), TextureMapping.layer0(ModItems.FORGED_BOW.get()), itemModels.modelOutput);
+        itemModels.generateBow(ModItems.FORGED_BOW.get());
+        ModelTemplates.CROSSBOW.create(ModItems.FORGED_CROSSBOW.get(), TextureMapping.layer0(new Material(id("item/forged_crossbow_standby"))), itemModels.modelOutput);
+        itemModels.generateCrossbow(ModItems.FORGED_CROSSBOW.get());
         // Mannequin: the vanilla armor stand picture.
         itemModels.itemModelOutput.accept(ModItems.MANNEQUIN.get(), ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(id("item/mannequin"),
                 TextureMapping.layer0(new Material(Identifier.withDefaultNamespace("item/armor_stand"))), itemModels.modelOutput)));

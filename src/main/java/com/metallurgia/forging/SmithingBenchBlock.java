@@ -25,8 +25,20 @@ import org.jspecify.annotations.Nullable;
  * - Right-click with an empty hand: takes the last part back; sneaking: takes them all.
  */
 public class SmithingBenchBlock extends BaseEntityBlock {
+    private final boolean archery;
+
     public SmithingBenchBlock(Properties properties) {
+        this(properties, false);
+    }
+
+    /** archery = the Archery Bench (bows and crossbows), else the Smithing Bench. */
+    public SmithingBenchBlock(Properties properties, boolean archery) {
         super(properties);
+        this.archery = archery;
+    }
+
+    public boolean archery() {
+        return archery;
     }
 
     @Override

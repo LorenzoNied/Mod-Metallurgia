@@ -91,6 +91,7 @@ public final class ModCreativeTabs {
                 ModDecor.ITEMS.values().forEach(map -> map.values().forEach(output::accept)); // decorative metalwork
                 ModDisplay.ITEMS.values().forEach(output::accept); // display blocks
                 output.accept(ModItems.MANNEQUIN);
+                output.accept(ModItems.ARCHERY_BENCH);
                 ModItems.CRUSHED.values().forEach(output::accept);
                 output.accept(ModItems.FAUCET);
                 // Molds: refractory clay, then every shape in each of the 4 mold states.
@@ -125,6 +126,15 @@ public final class ModCreativeTabs {
                 forged(parameters.holders(), ForgedKind.Category.WEAPON, output);
                 forged(parameters.holders(), ForgedKind.Category.ARMOR, output);
                 forged(parameters.holders(), ForgedKind.Category.GEAR, output);
+                // Forged bows and crossbows in every metal with stats.
+                for (Metal metal : Metal.values()) {
+                    if (parameters.holders().lookup(ModRegistries.METAL_STATS).isEmpty() || ForgedStats.stats(parameters.holders(), metal) == null) continue;
+                    for (var item : List.of(ModItems.FORGED_BOW.get(), ModItems.FORGED_CROSSBOW.get())) {
+                        ItemStack stack = new ItemStack(item);
+                        com.metallurgia.forging.ForgedBows.apply(stack, metal, CREATIVE_PURITY, parameters.holders());
+                        output.accept(stack);
+                    }
+                }
                 for (Metal metal : Metal.values()) { // forged arrows in every metal with stats
                     if (parameters.holders().lookup(ModRegistries.METAL_STATS).isEmpty() || ForgedStats.stats(parameters.holders(), metal) == null) continue;
                     ItemStack arrows = new ItemStack(ModItems.FORGED_ARROW.get()); // creative tabs only take single items

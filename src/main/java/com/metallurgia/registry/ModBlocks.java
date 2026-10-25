@@ -163,5 +163,9 @@ public final class ModBlocks {
         ModDisplay.registerBlocks(); // wall mounts, racks, display case and pedestal
     }
 
+    // Archery Bench: the interactive bench for bows and crossbows.
+    public static final DeferredBlock<com.metallurgia.forging.SmithingBenchBlock> ARCHERY_BENCH = BLOCKS.registerBlock("archery_bench",
+            p -> new com.metallurgia.forging.SmithingBenchBlock(p, true), () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD));
+
     private ModBlocks() {}
 }

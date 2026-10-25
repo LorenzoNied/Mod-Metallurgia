@@ -122,6 +122,7 @@ public final class GuideBook {
             chapter("arrows", () -> ModItems.FORGED_ARROW.toStack(), text("arrows.1"), animation("anim_arrows", 3, 105, 71), text("arrows.2")),
             chapter("chainmail", () -> ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).toStack(), text("chainmail.1"), animation("anim_chainmail", 3, 72, 66), recipe("drawplate"),
                     text("chainmail.2"), assembly(ForgedKind.MAIL_COIF), assembly(ForgedKind.MAIL_SHIRT), assembly(ForgedKind.MAIL_LEGGINGS), assembly(ForgedKind.MAIL_BOOTS)),
+            chapter("archery", () -> ModItems.FORGED_BOW.toStack(), text("archery.1"), animation("anim_archery", 3, 64, 68), recipe("archery_bench"), text("archery.2")),
             chapter("shields", () -> ModItems.FORGED.get(ForgedKind.SHIELD).toStack(),
                     text("shields.1"), new Showcase(ForgedKind.SHIELD), assembly(ForgedKind.SHIELD)),
             chapter("horses", () -> ModItems.FORGED.get(ForgedKind.HORSESHOES).toStack(),

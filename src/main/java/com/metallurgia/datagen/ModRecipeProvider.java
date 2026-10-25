@@ -129,6 +129,8 @@ public class ModRecipeProvider extends RecipeProvider {
         metalworking(ModItems.DRAWPLATE.get(), 1).row("IIII").row("I  I").row("IIII").key('I', Items.IRON_INGOT).save("drawplate");
                 displayRecipes();
         mannequinRecipe();
+        metalworking(ModItems.ARCHERY_BENCH.get(), 1).row("FSSF").row("PPPP").row("P  P").key('F', Items.FLINT).key('S', Items.STRING)
+                .key('P', tag(ItemTags.PLANKS)).save("archery_bench");
         metalworking(ModItems.CRUSHER.get(), 1).row("SFFS").row("SIIS").row("SSSS")
                 .key('S', Items.COBBLESTONE).key('F', Items.FLINT).key('I', Items.IRON_INGOT).save("crusher");
         metalworking(ModItems.FURNACE_CONTROLLER.get(), 1).row("BBBB").row("BGGB").row("BBBB")

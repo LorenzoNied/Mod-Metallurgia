@@ -40,6 +40,7 @@ public class ModBlockLoot extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.CRUSHER.get());
         dropSelf(ModBlocks.SLAG_BRICKS.get());
         dropSelf(ModBlocks.DRAWPLATE.get());
+        dropSelf(ModBlocks.ARCHERY_BENCH.get());
         com.metallurgia.registry.ModDecor.BLOCKS.values().forEach(map -> map.values().forEach(block -> dropSelf(block.get())));
         com.metallurgia.registry.ModDisplay.BLOCKS.values().forEach(block -> dropSelf(block.get()));
         dropSelf(ModBlocks.CRACKED_FURNACE_BRICKS.get());

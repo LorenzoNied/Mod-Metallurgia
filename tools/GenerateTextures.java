@@ -407,6 +407,7 @@ public class GenerateTextures {
         CAVITIES.put("claw_blades", grid(2, "#..#..#.....", "#..#..#.....", "#..#..#.....", "#########...", ".#######...."));
         CAVITIES.put("lance_head", grid(1, ".....##.....", "....####....", "....####....", "...######...", "...######...", "..########.."));
         CAVITIES.put("double_blade", grid(4, "############", "#####..#####", "############"));
+        CAVITIES.put("bow_limb", grid(1, "........##..", ".......##...", "......##....", ".....##.....", "....##......", "...##.......", "...#........", "...#........"));
         CAVITIES.put("ingot", grid(4, "...######...", "..########..", "..########..", "..########..", "...######..."));
         CAVITIES.put("nugget", grid(4, ".....##.....", "....####....", "....####....", ".....##....."));
         CAVITIES.put("plate", grid(1, ".##########.", ".##########.", ".##########.", ".##########.", ".##########.",
@@ -1267,6 +1268,33 @@ public class GenerateTextures {
                 }
             }
         }
+        // Archery: the bench, and the forged bow and crossbow (the vanilla pictures made metal-gray).
+        BufferedImage archTop = bricks(new Random(71), false, 0xA8824E, 0x6B5030), archSide = bricks(new Random(72), false, 0x8A6A40, 0x5A4028);
+        for (int x = 2; x < 14; x++) archTop.setRGB(x, 7, opaque(0xE8E8E8));                            // a string across the top
+        save(archTop, new File(blockDir, "archery_bench_top.png"));
+        save(archSide, new File(blockDir, "archery_bench_side.png"));
+        save(archSide, new File(blockDir, "archery_bench_bottom.png"));
+        if (mcJar.exists()) {
+            try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(mcJar)) {
+                String[][] bowPics = {{"bow", "forged_bow"}, {"bow_pulling_0", "forged_bow_pulling_0"}, {"bow_pulling_1", "forged_bow_pulling_1"},
+                        {"bow_pulling_2", "forged_bow_pulling_2"}, {"crossbow_standby", "forged_crossbow_standby"}, {"crossbow_pulling_0", "forged_crossbow_pulling_0"},
+                        {"crossbow_pulling_1", "forged_crossbow_pulling_1"}, {"crossbow_pulling_2", "forged_crossbow_pulling_2"},
+                        {"crossbow_arrow", "forged_crossbow_arrow"}, {"crossbow_firework", "forged_crossbow_firework"}};
+                for (String[] pic : bowPics) {
+                    var entry = zip.getEntry("assets/minecraft/textures/item/" + pic[0] + ".png");
+                    if (entry == null) continue;
+                    BufferedImage src = ImageIO.read(zip.getInputStream(entry));
+                    BufferedImage metal = new BufferedImage(src.getWidth(), src.getHeight(), BufferedImage.TYPE_INT_ARGB);
+                    for (int y = 0; y < src.getHeight(); y++) for (int x = 0; x < src.getWidth(); x++) {
+                        int p = src.getRGB(x, y);
+                        if ((p >>> 24) == 0) continue;
+                        int gray = (((p >> 16) & 0xFF) + ((p >> 8) & 0xFF) + (p & 0xFF)) / 3;
+                        metal.setRGB(x, y, (p & 0xFF000000) | multiply(0xC8CCD4, Math.min(1.4F, gray / 110F)));
+                    }
+                    save(metal, new File(itemDir, pic[1] + ".png"));
+                }
+            }
+        }
         System.out.println("Generated mechanics textures");
     }
 
@@ -2019,6 +2047,29 @@ public class GenerateTextures {
             benchFrames.add(boxes);
         }
         saveFrames(benchFrames, 30, out, "anim_bench");
+        // 20. Archery: two limbs, the parts on the archery bench, the bow.
+        BufferedImage archTopTex = ImageIO.read(new File(blockDir, "archery_bench_top.png")), archSideTex = ImageIO.read(new File(blockDir, "archery_bench_side.png"));
+        BufferedImage stringTex = solid(0xEEEEEE, 130), limbTex = solid(0xB8BCC4, 131);
+        var archFrames = new java.util.ArrayList<java.util.List<Box>>();
+        for (int i = 0; i < 3; i++) {
+            var boxes = new java.util.ArrayList<Box>();
+            boxes.add(new Box(0, 0, 0, 1, 1, 1, archTopTex, archSideTex, archSideTex));
+            if (i < 2) {
+                boxes.add(box(0.15, 1.0, 0.3, 0.45, 1.04, 0.38, limbTex));
+                boxes.add(box(0.55, 1.0, 0.3, 0.85, 1.04, 0.38, limbTex));
+            }
+            if (i == 1) {
+                boxes.add(box(0.1, 1.0, 0.6, 0.9, 1.01, 0.62, stringTex));
+                boxes.add(box(0.4, 1.0, 0.7, 0.6, 1.02, 0.85, solid(0x8A5A30, 132)));
+            }
+            if (i == 2) {
+                boxes.add(box(0.48, 1.0, 0.1, 0.53, 1.06, 0.9, limbTex));        // the bow, standing on its side
+                boxes.add(box(0.3, 1.0, 0.1, 0.33, 1.02, 0.9, stringTex));
+                sparks(boxes, 0.5, 1.05, 0.5, spark, 60);
+            }
+            archFrames.add(boxes);
+        }
+        saveFrames(archFrames, 30, out, "anim_archery");
         System.out.println("Generated guide animations");
     }
 }

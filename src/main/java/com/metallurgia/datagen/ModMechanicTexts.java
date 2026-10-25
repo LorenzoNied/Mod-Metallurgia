@@ -166,6 +166,22 @@ public final class ModMechanicTexts {
                 "Lanternas", "Lanterns",
                 "Portões", "Gates");
 
+        // ---- archery ----
+        k("block.metallurgia.archery_bench", "Bancada de Arqueiro", "Archery Bench");
+        k("item.metallurgia.forged_bow", "Arco Forjado", "Forged Bow");
+        k("item.metallurgia.forged_bow.named", "Arco de %s", "%s Bow");
+        k("item.metallurgia.forged_crossbow", "Besta Forjada", "Forged Crossbow");
+        k("item.metallurgia.forged_crossbow.named", "Besta de %s", "%s Crossbow");
+        g("archery.title", "Arcos e Bestas", "Bows and Crossbows");
+        g("archery.1", "Funda 2 Braços de Arco (molde novo). Na Bancada de Arqueiro, coloque as peças e bata os rebites na faísca, como na Bancada de Ferreiro.",
+                "Cast 2 Bow Limbs (new mold). On the Archery Bench, lay the parts and strike the rivets on the spark, like on the Smithing Bench.");
+        g("archery.2", "Arco: 2 braços + linha (ou 1 arame da Fieira) + couro. Besta: 1 braço + linha + gancho + 2 gravetos. Cada nível do metal: +8% de dano na flecha e +6% de velocidade para puxar.",
+                "Bow: 2 limbs + string (or 1 wire from the Drawplate) + leather. Crossbow: 1 limb + string + tripwire hook + 2 sticks. Each metal level: +8% arrow damage and +6% faster draw.");
+        steps("anim_archery",
+                "1. Dois braços de arco", "1. Two bow limbs",
+                "2. Corda e couro na bancada", "2. String and leather on the bench",
+                "3. Arco forjado!", "3. Forged bow!");
+
         // ---- fantasy weapons ----
         k("guide.metallurgia.special.scythe", "Corte largo; rouba um pouco de vida", "Wide cut; steals a little life");
         k("guide.metallurgia.special.trident", "Arremessa e volta (segure e solte)", "Throw it and it comes back (hold and let go)");

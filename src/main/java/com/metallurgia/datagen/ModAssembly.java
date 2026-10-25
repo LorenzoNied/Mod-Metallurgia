@@ -60,6 +60,13 @@ public final class ModAssembly {
         add(context, ForgedKind.CLAWS, "claw_blades", 2, item(Items.LEATHER, 2));
         add(context, ForgedKind.LANCE, "lance_head", 1, item(Items.STICK, 3), guard);
         add(context, ForgedKind.DOUBLE_BLADE, "double_blade", 1, leather, item(Items.STICK, 1));
+        // Archery Bench: bows (2 limbs + string or metal wire + leather grip) and crossbows.
+        context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged_bow")),
+                new AssemblyRecipe(ModRegistries.shapeKey("bow_limb"), 2, List.of(item(Items.STRING, 1), item(Items.LEATHER, 1)), ModItems.FORGED_BOW.get(), 1));
+        context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged_bow_wire")),
+                new AssemblyRecipe(ModRegistries.shapeKey("bow_limb"), 2, List.of(shape("wire", 1), item(Items.LEATHER, 1)), ModItems.FORGED_BOW.get(), 1));
+        context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged_crossbow")),
+                new AssemblyRecipe(ModRegistries.shapeKey("bow_limb"), 1, List.of(item(Items.STRING, 1), item(Items.TRIPWIRE_HOOK, 1), item(Items.STICK, 2)), ModItems.FORGED_CROSSBOW.get(), 1));
 
         add(context, ForgedKind.HELMET, "plate", 3, rivets(2), item(Items.LEATHER, 1));
         add(context, ForgedKind.CHESTPLATE, "plate", 4, rivets(4), item(Items.LEATHER, 2));

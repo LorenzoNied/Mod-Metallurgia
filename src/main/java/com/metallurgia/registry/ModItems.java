@@ -168,6 +168,12 @@ public final class ModItems {
     // Smith's mannequin: a posed armor stand holding a sword in front of it.
     public static final DeferredItem<com.metallurgia.display.MannequinItem> MANNEQUIN = ITEMS.registerItem("mannequin", com.metallurgia.display.MannequinItem::new, p -> p.stacksTo(16));
 
+    // Archery: the bench, forged bows and crossbows (metal in components).
+    public static final DeferredItem<BlockItem> ARCHERY_BENCH = ITEMS.registerSimpleBlockItem(ModBlocks.ARCHERY_BENCH);
+    public static final DeferredItem<com.metallurgia.forging.ForgedBowItem> FORGED_BOW = ITEMS.registerItem("forged_bow", com.metallurgia.forging.ForgedBowItem::new, p -> p.durability(384));
+    public static final DeferredItem<com.metallurgia.forging.ForgedCrossbowItem> FORGED_CROSSBOW = ITEMS.registerItem("forged_crossbow", com.metallurgia.forging.ForgedCrossbowItem::new,
+            p -> p.durability(465).component(net.minecraft.core.component.DataComponents.CHARGED_PROJECTILES, net.minecraft.world.item.component.ChargedProjectiles.EMPTY));
+
     // ---- guide ----
 
     public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book", GuideBookItem::new, p -> p.stacksTo(1));
