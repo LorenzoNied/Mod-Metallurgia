@@ -257,6 +257,22 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.setScreen(() -> null);
             context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
 
+            // Creative inventory: putting an accessory in its slot must reach the server (menu slot 46).
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                com.metallurgia.accessory.Accessories.setWorn(player, 0, net.minecraft.world.item.ItemStack.EMPTY);
+                player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            });
+            context.waitTicks(5);
+            var ring = com.metallurgia.registry.ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.MAGIC_CIRCLE).toStack();
+            context.runOnClient(mc -> mc.getConnection().send(new net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket(46, ring)));
+            context.waitTicks(5);
+            boolean saved = world.getServer().computeOnServer(server ->
+                    com.metallurgia.accessory.Accessories.worn(server.getPlayerList().getPlayers().getFirst(), 0).is(ring.getItem()));
+            if (!saved) throw new AssertionError("An accessory put in its slot in the creative inventory did not reach the server");
+            boolean seen = context.computeOnClient(mc -> com.metallurgia.accessory.Accessories.worn(mc.player, 0).is(ring.getItem()));
+            if (!seen) throw new AssertionError("The worn accessory was not synced back to the client");
+
             OpenGuidePayload payload = world.getServer().computeOnServer(server -> GuideBookItem.createPayload(server.overworld(), null));
             context.setScreen(() -> new GuideScreen(payload));
             context.waitForScreen(GuideScreen.class);
