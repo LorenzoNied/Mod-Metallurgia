@@ -2,8 +2,10 @@ package com.metallurgia.client;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.registry.ModRegistries;
@@ -12,17 +14,25 @@ import com.metallurgia.forging.ForgedStats;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.forging.AssemblyRecipe;
 import com.metallurgia.casting.CastPieces;
+import com.metallurgia.datagen.ModAlloys;
+import com.metallurgia.furnace.Alloy;
 import com.metallurgia.guide.GuideBook;
+import com.metallurgia.guide.GuideProgress;
+import com.metallurgia.skill.Signatures;
 import com.metallurgia.guide.OpenGuidePayload;
 import com.metallurgia.registry.ModItems;
 import com.mojang.blaze3d.platform.InputConstants;
 
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.context.ContextMap;
@@ -43,6 +53,9 @@ import org.jspecify.annotations.Nullable;
  *   on a new page. Text is wrapped to the page width; recipes, pictures and diagrams are centered,
  *   and pictures are drawn as big as the page allows.
  * - Turn pages with the arrows at the bottom, the mouse wheel or the left/right keys.
+ * The manual grows with the player: chapters above their smith level show "???" and what opens
+ * them, the smith's notes appear with the level, every material they found gets a page of its own,
+ * and what appeared since they last looked is marked "NEW" (creative: everything is open).
  */
 public class GuideScreen extends Screen {
     // Colors: leather cover, parchment, ink.
@@ -51,7 +64,7 @@ public class GuideScreen extends Screen {
     private static final int SIDEBAR_W = 132, MARGIN = 10, PAD = 12, FOOTER = 22, LINE = 11, ROW = 20;
 
     /** Something placed on a page at a vertical offset (relative to the page's text area). */
-    private sealed interface Element permits Title, TextLine, HeadingLine, RecipeElement, DiagramElement, ImageElement, ShowcaseElement, AssemblyElement, AnimationElement {}
+    private sealed interface Element permits Title, TextLine, HeadingLine, RecipeElement, DiagramElement, ImageElement, ShowcaseElement, AssemblyElement, AnimationElement, GridElement, GearElement {}
     private record Title(Component text, int y) implements Element {}
     private record TextLine(FormattedCharSequence text, int y) implements Element {}
     private record HeadingLine(Component text, int y) implements Element {}
@@ -63,6 +76,12 @@ public class GuideScreen extends Screen {
     /** A Smithing Bench recipe in several metals: the parts and the result of each, shown one after the other. */
     private record AssemblyElement(List<List<Cell>> variants, List<ItemStack> results, int y) implements Element {}
     private record AnimationElement(GuideBook.Animation animation, int scale, int y) implements Element {}
+    /** Icons in rows (the materials of the progress page; the ones not found yet are drawn as "?"). */
+    private record GridElement(List<ItemStack> icons, List<Boolean> found, int y) implements Element {}
+    /** The forged items of one material: a big one that changes, and all of them small below it. */
+    private record GearElement(List<ItemStack> stacks, int y) implements Element {}
+    /** A chapter as this player sees it: open or locked, and the key it is saved under once read (null: never "NEW"). */
+    private record Shown(String id, Component title, ItemStack icon, List<GuideBook.Block> blocks, boolean locked, boolean material, @Nullable String seenKey) {}
     /** One grid cell of an assembly: a real part (stack) or an ingredient that may cycle (display), and how many. */
     private record Cell(@Nullable ItemStack stack, @Nullable SlotDisplay display, int count) {}
 
@@ -70,6 +89,13 @@ public class GuideScreen extends Screen {
     private static final List<Metal> SHOWN_METALS = List.of(Metal.IRON, Metal.BRONZE, Metal.STEEL, Metal.MITHRIL, Metal.COBALT,
             Metal.DAMASCUS_STEEL, Metal.ADAMANTITE, Metal.ASTRALIUM);
     private static final long METAL_MILLIS = 1600, FRAME_MILLIS = 1300;
+    /** What each material page shows in its gear showcase (fantasy pieces only for legendary metals). */
+    private static final List<ForgedKind> GEAR = List.of(ForgedKind.PICKAXE, ForgedKind.AXE, ForgedKind.SHOVEL, ForgedKind.LONGSWORD, ForgedKind.KATANA,
+            ForgedKind.GREATSWORD, ForgedKind.WARHAMMER, ForgedKind.ANCHOR, ForgedKind.HELMET, ForgedKind.CHESTPLATE, ForgedKind.LEGGINGS, ForgedKind.BOOTS,
+            ForgedKind.SHIELD, ForgedKind.WINGS, ForgedKind.CROWN, ForgedKind.SCEPTER);
+    /** A piece can be worked above this fraction of its melting point (the default of the server setting). */
+    private static final double WORK_FRACTION = 0.6;
+    private static final int NOTE_COLOR = 0x2A4A8A, LOCKED_COLOR = 0x7A6A58, LINK_COLOR = 0x6A3A12;
 
     private final Map<Identifier, RecipeDisplay> recipes = new HashMap<>();
     private final List<List<Element>> pages = new ArrayList<>();
@@ -79,10 +105,83 @@ public class GuideScreen extends Screen {
     // Book geometry, computed in init().
     private int bookX, bookY, bookW, bookH, pageW, pageH, leftPageX, rightPageX, pageY;
     private @Nullable ItemStack hovered;
+    // What this player has unlocked (from the server).
+    private final int level;
+    private final boolean creative;
+    private final List<String> discovered;
+    private final Set<String> seen;
+    private final Map<String, OpenGuidePayload.Material> materials = new HashMap<>();
+    private final List<Shown> shown = new ArrayList<>();
 
     public GuideScreen(OpenGuidePayload payload) {
         super(Component.translatable("item.metallurgia.guide_book"));
         payload.recipes().forEach(e -> recipes.put(e.id(), e.display()));
+        level = payload.level();
+        creative = payload.creative();
+        discovered = payload.discovered();
+        seen = new HashSet<>(payload.seen());
+        payload.materials().forEach(m -> materials.put(m.id(), m));
+        buildChapters();
+    }
+
+    /** The chapters this player sees: locked ones as "???", and a page per material found right after "Metals". */
+    private void buildChapters() {
+        for (GuideBook.Chapter chapter : GuideBook.CHAPTERS) {
+            if (!GuideBook.unlocked(chapter.id(), level, discovered, creative)) {
+                shown.add(new Shown(chapter.id(), Component.translatable("guide.metallurgia.locked.title"), new ItemStack(Items.BOOK),
+                        List.of(new GuideBook.Locked(chapter.id())), true, false, null));
+                continue;
+            }
+            long notes = chapter.blocks().stream().filter(b -> b instanceof GuideBook.Note n && noteVisible(n)).count();
+            // Only what appeared later is "NEW": chapters opened by a level or a discovery, and chapters with new notes.
+            String key = GuideBook.UNLOCKS.containsKey(chapter.id()) || notes > 0 ? chapter.id() + "#" + notes : null;
+            shown.add(new Shown(chapter.id(), Component.translatable(chapter.titleKey()), chapter.icon().get(), chapter.blocks(), false, false, key));
+            if (chapter.id().equals("metals")) {
+                for (Metal metal : Metal.values()) {
+                    if (metal.kind() == Metal.Kind.ADDITIVE || !creative && !discovered.contains(metal.id())) continue;
+                    shown.add(new Shown("material:" + metal.id(), Component.translatable("metal.metallurgia." + metal.id()), materialIcon(metal),
+                            List.of(new GuideBook.MaterialPage(metal)), false, true, "m:" + metal.id()));
+                }
+            }
+        }
+    }
+
+    /** "??? (level 7)" for the chapter list. */
+    private static String lockedShort(String chapter) {
+        GuideBook.Unlock unlock = GuideBook.UNLOCKS.get(chapter);
+        return unlock == null ? "???" : Component.translatable("guide.metallurgia.locked.short", unlock.level()).getString();
+    }
+
+    private boolean noteVisible(GuideBook.Note note) {
+        return creative || level >= note.level();
+    }
+
+    private boolean isNew(Shown chapter) {
+        return !creative && chapter.seenKey() != null && !seen.contains(chapter.seenKey());
+    }
+
+    /** Marks a chapter on the open pages as read (tells the server once). */
+    private void markSeen(int index) {
+        if (index < 0 || index >= shown.size()) return;
+        Shown chapter = shown.get(index);
+        if (!isNew(chapter)) return;
+        seen.add(chapter.seenKey());
+        if (ClientPlayNetworking.canSend(GuideProgress.SeenPayload.TYPE)) ClientPlayNetworking.send(new GuideProgress.SeenPayload(chapter.seenKey()));
+    }
+
+    /** The ingot, gem or (for vanilla metals) the Minecraft item of a material. */
+    private static ItemStack materialIcon(Metal metal) {
+        if (ModItems.INGOTS.get(metal) != null) return ModItems.INGOTS.get(metal).toStack();
+        if (ModItems.GEMS.get(metal) != null) return ModItems.GEMS.get(metal).toStack();
+        return new ItemStack(switch (metal) {
+            case IRON -> Items.IRON_INGOT;
+            case GOLD -> Items.GOLD_INGOT;
+            case COPPER -> Items.COPPER_INGOT;
+            case EMERALD -> Items.EMERALD;
+            case AMETHYST -> Items.AMETHYST_SHARD;
+            case QUARTZ -> Items.QUARTZ;
+            default -> ModItems.RAW.get(metal) != null ? ModItems.RAW.get(metal).get() : Items.BOOK;
+        });
     }
 
     @Override
@@ -114,10 +213,10 @@ public class GuideScreen extends Screen {
     private void layoutPages() {
         pages.clear();
         chapterStart.clear();
-        for (GuideBook.Chapter chapter : GuideBook.CHAPTERS) {
+        for (Shown chapter : shown) {
             Layout layout = new Layout();
             chapterStart.add(pages.size() - 1);
-            layout.place(18, y -> new Title(Component.translatable(chapter.titleKey()), y));
+            layout.place(18, y -> new Title(chapter.title(), y));
             layout.y += 6;
             List<GuideBook.Block> blocks = chapter.blocks();
             for (int b = 0; b < blocks.size(); b++) {
@@ -167,9 +266,147 @@ public class GuideScreen extends Screen {
                             layout.place(3 * 18 + 12, y -> new AssemblyElement(variants, results, y));
                         }
                     }
+                    case GuideBook.Note note -> {
+                        if (noteVisible(note)) {
+                            layout.y += 2;
+                            layout.text(noteText(note.level(), Component.translatable("guide.metallurgia.note." + note.key())));
+                            layout.y += 5;
+                        }
+                    }
+                    case GuideBook.Locked locked -> layoutLocked(layout, locked.chapter());
+                    case GuideBook.Progress progress -> layoutProgress(layout);
+                    case GuideBook.MaterialPage page -> layoutMaterial(layout, page.metal());
                 }
             }
         }
+    }
+
+    /** A smith's note: blue italic, with the level it came at. */
+    private static Component noteText(int noteLevel, Component text) {
+        return Component.translatable("guide.metallurgia.note.label", noteLevel).append(text).withColor(NOTE_COLOR).withStyle(ChatFormatting.ITALIC);
+    }
+
+    /** A locked chapter: a blank page, and the level or discovery that opens it. */
+    private void layoutLocked(Layout layout, String chapter) {
+        layout.text(Component.translatable("guide.metallurgia.locked.text").withColor(LOCKED_COLOR).withStyle(ChatFormatting.ITALIC));
+        layout.y += 6;
+        GuideBook.Unlock unlock = GuideBook.UNLOCKS.get(chapter);
+        if (unlock == null) return;
+        layout.text(Component.literal("» ").append(Component.translatable("guide.metallurgia.locked.level", unlock.level())).withColor(LINK_COLOR));
+        if (unlock.flag() != null) {
+            layout.y += 2;
+            layout.text(Component.literal("» ").append(Component.translatable("guide.metallurgia.locked." + unlock.flag().replace(':', '.'))).withColor(LINK_COLOR));
+        }
+    }
+
+    /** Smith level, materials and chapters found, what the next level opens, and every material as an icon. */
+    private void layoutProgress(Layout layout) {
+        List<Metal> all = java.util.Arrays.stream(Metal.values()).filter(m -> m.kind() != Metal.Kind.ADDITIVE).toList();
+        long found = all.stream().filter(m -> creative || discovered.contains(m.id())).count();
+        long open = shown.stream().filter(c -> !c.material() && !c.locked()).count();
+        long chapters = shown.stream().filter(c -> !c.material()).count();
+        Component levelLine = Component.translatable("guide.metallurgia.progress.level", creative ? "∞" : String.valueOf(level));
+        layout.place(LINE + 4, y -> new HeadingLine(levelLine, y));
+        layout.text(Component.translatable("guide.metallurgia.progress.materials", found, all.size()));
+        layout.text(Component.translatable("guide.metallurgia.progress.chapters", open, chapters));
+        // The next level that opens something, and what.
+        int next = GuideBook.UNLOCKS.values().stream().mapToInt(GuideBook.Unlock::level).filter(l -> l > level).min().orElse(-1);
+        if (!creative && next > 0) {
+            String names = GuideBook.UNLOCKS.entrySet().stream().filter(e -> e.getValue().level() == next)
+                    .map(e -> Component.translatable("guide.metallurgia." + e.getKey() + ".title").getString()).sorted()
+                    .collect(java.util.stream.Collectors.joining(", "));
+            layout.y += 3;
+            layout.text(Component.translatable("guide.metallurgia.progress.next", next, names).withColor(NOTE_COLOR).withStyle(ChatFormatting.ITALIC));
+        }
+        layout.y += 6;
+        int perRow = Math.max(1, textW() / 18);
+        List<ItemStack> icons = all.stream().map(GuideScreen::materialIcon).toList();
+        List<Boolean> flags = all.stream().map(m -> creative || discovered.contains(m.id())).toList();
+        for (int start = 0; start < icons.size(); start += perRow * 4) {
+            int end = Math.min(icons.size(), start + perRow * 4);
+            int rows = (end - start + perRow - 1) / perRow;
+            List<ItemStack> part = icons.subList(start, end);
+            List<Boolean> partFound = flags.subList(start, end);
+            layout.place(rows * 18 + 4, y -> new GridElement(part, partFound, y));
+        }
+    }
+
+    /** A material's page: what it is, where to find it, how hot it melts, its element and powers, the alloys it makes, and its gear. */
+    private void layoutMaterial(Layout layout, Metal metal) {
+        String kind = metal.isGem() ? metal.isLegendary() ? "crystal" : "gem"
+                : metal.isLegendary() ? "legendary" : switch (metal.kind()) {
+                    case ALLOY -> "alloy";
+                    case VANILLA -> "vanilla";
+                    default -> "ore";
+                };
+        layout.place(LINE + 4, y -> new HeadingLine(Component.translatable("guide.metallurgia.material.kind." + kind), y));
+        String where = "guide.metallurgia.material." + metal.id() + ".where";
+        if (Language.getInstance().has(where)) line(layout, "⛏ ", Component.translatable(where));
+        Alloy recipe = ModAlloys.ALLOYS.stream().filter(a -> a.result() == metal).findFirst().orElse(null);
+        if (recipe != null) {
+            MutableComponent parts = Component.empty();
+            for (int i = 0; i < recipe.ingredients().size(); i++) {
+                Alloy.Ingredient part = recipe.ingredients().get(i);
+                if (i > 0) parts.append(", ");
+                parts.append(part.min() + "–" + part.max() + "% ").append(Component.translatable("metal.metallurgia." + part.metal().id()));
+            }
+            line(layout, "⚗ ", Component.translatable("guide.metallurgia.material.alloy_of", parts));
+        }
+        OpenGuidePayload.Material heat = materials.get(metal.id());
+        if (metal.isGem()) line(layout, "◆ ", Component.translatable("guide.metallurgia.material.cut"));
+        else if (heat != null) line(layout, "♨ ", Component.translatable("guide.metallurgia.material.melts", heat.meltingPoint(), heat.furnaceLevel()));
+        com.metallurgia.skill.Element element = com.metallurgia.skill.Element.of(metal);
+        if (element != com.metallurgia.skill.Element.NONE) {
+            line(layout, "✦ ", Component.translatable("guide.metallurgia.material.element",
+                    Component.translatable("element.metallurgia." + element.id).withColor(element.color & 0xFFFFFF)));
+        }
+        String effect = "guide.metallurgia.material." + metal.id() + ".effect";
+        if (Language.getInstance().has(effect)) line(layout, "", Component.translatable(effect));
+        String signature = Signatures.key(metal);
+        if (signature != null) {
+            line(layout, "★ ", Component.translatable("guide.metallurgia.material.signature", Component.translatable(signature)).withColor(0x7A2A9A));
+        }
+        List<Alloy> makes = ModAlloys.ALLOYS.stream().filter(a -> a.ingredients().stream().anyMatch(i -> i.metal() == metal)).toList();
+        if (!makes.isEmpty()) {
+            MutableComponent names = Component.empty();
+            for (int i = 0; i < makes.size(); i++) {
+                if (i > 0) names.append(", ");
+                names.append(Component.translatable("metal.metallurgia." + makes.get(i).result().id()));
+            }
+            line(layout, "⚗ ", Component.translatable("guide.metallurgia.material.makes", names));
+        }
+        // The heat note comes with smith level 5.
+        if (heat != null && !metal.isGem() && (creative || level >= 5)) {
+            layout.y += 2;
+            layout.text(noteText(5, Component.translatable("guide.metallurgia.note.heat", Math.round(heat.meltingPoint() * WORK_FRACTION))));
+            layout.y += 5;
+        }
+        List<ItemStack> gear = gearOf(metal);
+        if (!gear.isEmpty()) {
+            layout.y += 4;
+            layout.place(LINE + 4, y -> new HeadingLine(Component.translatable("guide.metallurgia.material.gear"), y));
+            int perRow = Math.max(1, textW() / 18);
+            layout.place(58 + (gear.size() + perRow - 1) / perRow * 18 + 4, y -> new GearElement(gear, y));
+        }
+    }
+
+    /** One line of a material page (wrapped), with a small symbol in front. */
+    private void line(Layout layout, String symbol, Component text) {
+        layout.text(Component.literal(symbol).append(text));
+        layout.y += 3;
+    }
+
+    /** The tools, weapons and armor of a material, at Common quality (only what this server has stats for). */
+    private List<ItemStack> gearOf(Metal metal) {
+        List<ItemStack> stacks = new ArrayList<>();
+        if (minecraft.level == null || ForgedStats.stats(minecraft.level.registryAccess(), metal) == null) return stacks;
+        for (ForgedKind kind : GEAR) {
+            if ((kind.isFantasy() || kind == ForgedKind.SCEPTER) && !metal.isLegendary()) continue;
+            ItemStack stack = ModItems.FORGED.get(kind).toStack();
+            ForgedStats.apply(stack, kind, metal, 30, false, minecraft.level.registryAccess());
+            stacks.add(stack);
+        }
+        return stacks;
     }
 
     /** Height a text takes on the page (wrapped lines and paragraph gaps). */
@@ -259,6 +496,8 @@ public class GuideScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         hovered = null;
+        markSeen(currentChapterLeft());
+        markSeen(currentChapter());
         drawSidebar(graphics, mouseX, mouseY);
         ContextMap context = SlotDisplayContext.fromLevel(minecraft.level);
         drawPageContent(graphics, spread, leftPageX, mouseX, mouseY, context);
@@ -277,29 +516,40 @@ public class GuideScreen extends Screen {
         int row = rowHeight();
         float iconScale = Math.min(1F, (row - 1) / 16F);
         int visible = visibleRows();
-        sidebarScroll = Math.max(0, Math.min(sidebarScroll, GuideBook.CHAPTERS.size() - visible));
+        sidebarScroll = Math.max(0, Math.min(sidebarScroll, shown.size() - visible));
         if (sidebarScroll > 0) graphics.text(font, "▲", bookX + SIDEBAR_W - 16, y - 12, 0xFFF0D8A0, false);
-        if (sidebarScroll + visible < GuideBook.CHAPTERS.size()) graphics.text(font, "▼", bookX + SIDEBAR_W - 16, y + visible * row, 0xFFF0D8A0, false);
-        for (int i = sidebarScroll; i < GuideBook.CHAPTERS.size() && i < sidebarScroll + visible; i++) {
+        if (sidebarScroll + visible < shown.size()) graphics.text(font, "▼", bookX + SIDEBAR_W - 16, y + visible * row, 0xFFF0D8A0, false);
+        for (int i = sidebarScroll; i < shown.size() && i < sidebarScroll + visible; i++) {
+            Shown chapter = shown.get(i);
+            int indent = chapter.material() ? 8 : 0; // material pages hang under Metals
             int rowY = y + (i - sidebarScroll) * row;
             boolean over = mouseX >= x - 2 && mouseX < bookX + SIDEBAR_W - 4 && mouseY >= rowY && mouseY < rowY + row;
             if (i == current) graphics.fill(x - 2, rowY, bookX + SIDEBAR_W - 4, rowY + row, 0xFF6B4528);
             else if (over) graphics.fill(x - 2, rowY, bookX + SIDEBAR_W - 4, rowY + row, 0xFF553420);
             graphics.pose().pushMatrix();
-            graphics.pose().translate(x, rowY + (row - 16 * iconScale) / 2);
+            graphics.pose().translate(x + indent, rowY + (row - 16 * iconScale) / 2);
             graphics.pose().scale(iconScale, iconScale);
-            graphics.item(GuideBook.CHAPTERS.get(i).icon().get(), 0, 0);
+            graphics.item(chapter.icon(), 0, 0);
             graphics.pose().popMatrix();
-            String title = Component.translatable(GuideBook.CHAPTERS.get(i).titleKey()).getString();
-            int maxW = SIDEBAR_W - 34;
+            String title = chapter.locked() ? lockedShort(chapter.id()) : chapter.title().getString();
+            String badge = isNew(chapter) ? Component.translatable("guide.metallurgia.new").getString() : "";
+            int maxW = SIDEBAR_W - 34 - indent - (badge.isEmpty() ? 0 : font.width(badge) + 3);
             if (font.width(title) > maxW) title = font.plainSubstrByWidth(title, maxW - font.width("…")) + "…";
-            graphics.text(font, title, x + 20, rowY + (row - 8) / 2, i == current ? 0xFFFFE8B0 : 0xFFE0C898, false);
+            int color = chapter.locked() ? 0xFF8A7458 : i == current ? 0xFFFFE8B0 : 0xFFE0C898;
+            graphics.text(font, title, x + 20 + indent, rowY + (row - 8) / 2, color, false);
+            if (!badge.isEmpty()) {
+                // A small yellow "NEW" tag at the end of the row, blinking softly.
+                int bx = bookX + SIDEBAR_W - 8 - font.width(badge), by = rowY + (row - 8) / 2;
+                boolean bright = System.currentTimeMillis() / 600 % 2 == 0;
+                graphics.fill(bx - 2, by - 1, bx + font.width(badge) + 1, by + 8, bright ? 0xFFE0B020 : 0xFFC09018);
+                graphics.text(font, badge, bx, by, 0xFF3A2212, false);
+            }
         }
     }
 
     /** Height of one chapter row: up to 20 pixels, smaller when the list would not fit (but at least 13; then the list scrolls). */
     private int rowHeight() {
-        return Math.max(13, Math.min(ROW, (bookH - 44) / Math.max(1, GuideBook.CHAPTERS.size())));
+        return Math.max(13, Math.min(ROW, (bookH - 44) / Math.max(1, shown.size())));
     }
 
     /** How many chapter rows fit in the list. */
@@ -311,6 +561,15 @@ public class GuideScreen extends Screen {
         int current = 0;
         for (int i = 0; i < chapterStart.size(); i++) {
             if (chapterStart.get(i) <= spread + 1) current = i;
+        }
+        return current;
+    }
+
+    /** The chapter the left page belongs to (the right page may already start the next one). */
+    private int currentChapterLeft() {
+        int current = 0;
+        for (int i = 0; i < chapterStart.size(); i++) {
+            if (chapterStart.get(i) <= spread) current = i;
         }
         return current;
     }
@@ -346,6 +605,8 @@ public class GuideScreen extends Screen {
                 case AnimationElement animation -> drawAnimation(graphics, animation, x0, y0, w);
                 case ShowcaseElement showcase -> drawShowcase(graphics, showcase, x0, y0, w, mouseX, mouseY);
                 case AssemblyElement assembly -> drawAssembly(graphics, assembly, x0 + (w - (3 * 18 + 42)) / 2, y0 + assembly.y() + 4, mouseX, mouseY, context);
+                case GridElement grid -> drawGrid(graphics, grid, x0, y0 + grid.y(), w, mouseX, mouseY);
+                case GearElement gear -> drawGear(graphics, gear, x0, y0 + gear.y(), w, mouseX, mouseY);
                 case ImageElement image -> {
                     GuideBook.Image img = image.image();
                     int iw = img.width() * image.scale(), ih = img.height() * image.scale();
@@ -583,6 +844,53 @@ public class GuideScreen extends Screen {
         graphics.text(font, special, x0 + (w - font.width(special)) / 2, y + 65, INK, false);
     }
 
+    /** Material icons in rows; the ones not found yet are a dark "?" (no tooltip, so nothing is spoiled). */
+    private void drawGrid(GuiGraphicsExtractor graphics, GridElement grid, int x0, int y, int w, int mx, int my) {
+        int perRow = Math.max(1, w / 18);
+        int left = x0 + (w - perRow * 18) / 2;
+        for (int i = 0; i < grid.icons().size(); i++) {
+            int cx = left + i % perRow * 18, cy = y + 2 + i / perRow * 18;
+            cell(graphics, cx, cy);
+            if (grid.found().get(i)) icon(graphics, grid.icons().get(i), cx + 1, cy + 1, mx, my);
+            else {
+                graphics.fill(cx + 1, cy + 1, cx + 17, cy + 17, 0xFFB8A888);
+                graphics.text(font, "?", cx + 9 - font.width("?") / 2, cy + 5, 0xFF6A5A48, false);
+            }
+        }
+    }
+
+    /** The material's gear: the current piece bigger (bobbing on its stand) with its name, and every piece small below (the current one framed). */
+    private void drawGear(GuiGraphicsExtractor graphics, GearElement gear, int x0, int y, int w, int mx, int my) {
+        int v = variant(gear.stacks().size());
+        ItemStack stack = gear.stacks().get(v);
+        int ix = x0 + (w - 48) / 2;
+        graphics.fill(ix - 6, y - 2, ix + 54, y + 44, 0xFFE8D8B0);
+        graphics.outline(ix - 6, y - 2, 60, 46, 0xFFB09870);
+        graphics.pose().pushMatrix();
+        float bob = (float) Math.sin(System.currentTimeMillis() / 400.0) * 1.5F;
+        graphics.pose().translate(ix + 4, y + 1 + bob);
+        graphics.pose().scale(2.5F, 2.5F);
+        graphics.item(stack, 0, 0);
+        graphics.pose().popMatrix();
+        if (mx >= ix && mx < ix + 48 && my >= y && my < y + 44) hovered = stack;
+        Component name = stack.getHoverName();
+        // Long names ("Tungsten Carbide Greatsword") are shrunk to fit the page.
+        float nameScale = Math.min(1F, (float) w / Math.max(1, font.width(name)));
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x0 + (w - font.width(name) * nameScale) / 2, y + 46);
+        graphics.pose().scale(nameScale, nameScale);
+        graphics.text(font, name, 0, 0, HEADING, false);
+        graphics.pose().popMatrix();
+        int perRow = Math.max(1, w / 18);
+        int left = x0 + (w - Math.min(perRow, gear.stacks().size()) * 18) / 2;
+        for (int i = 0; i < gear.stacks().size(); i++) {
+            int cx = left + i % perRow * 18, cy = y + 58 + i / perRow * 18;
+            if (i == v) graphics.fill(cx - 1, cy - 1, cx + 19, cy + 19, 0xFFD06A20);
+            cell(graphics, cx, cy);
+            icon(graphics, gear.stacks().get(i), cx + 1, cy + 1, mx, my);
+        }
+    }
+
     /** A 3x3 Smithing Bench grid with the parts (count in the corner), an arrow and the finished item. */
     private void drawAssembly(GuiGraphicsExtractor graphics, AssemblyElement assembly, int x, int y, int mx, int my, ContextMap context) {
         grid(graphics, x, y, 3);
@@ -664,8 +972,8 @@ public class GuideScreen extends Screen {
 
     /** Jumps to a chapter by id (used by the client tests that take pictures of the book). */
     public void openChapter(String id) {
-        for (int i = 0; i < GuideBook.CHAPTERS.size() && i < chapterStart.size(); i++) {
-            if (GuideBook.CHAPTERS.get(i).id().equals(id)) {
+        for (int i = 0; i < shown.size() && i < chapterStart.size(); i++) {
+            if (shown.get(i).id().equals(id)) {
                 spread = chapterStart.get(i) & ~1;
                 sidebarScroll = Math.max(0, i - 3);
             }

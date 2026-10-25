@@ -52,6 +52,7 @@ public class Metallurgia implements ModInitializer {
         ModDataMaps.register();
         ModOreGeneration.register();
         GuideEvents.register();
+        com.metallurgia.guide.GuideProgress.register(); // the manual grows: found materials, read chapters
         ForgedEvents.register();
         com.metallurgia.accessory.Accessories.register(); // 2 accessory slots: effects with a full legendary armor set
         com.metallurgia.kinetic.Kinetics.register(); // mechanism: water wheels, windmills, shafts and cogwheels

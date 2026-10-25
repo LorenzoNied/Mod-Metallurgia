@@ -18,6 +18,14 @@ public class MechanicsClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.FORGED_ARROW.get(), ForgedArrowRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(com.metallurgia.registry.ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
         DisplayHud.register();
+        // Smith's Manual: a toast when a material gets its page.
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(com.metallurgia.guide.GuideProgress.ToastPayload.TYPE, (payload, context) -> {
+            Component what = payload.kind().equals("material") ? Component.translatable("metal.metallurgia." + payload.id())
+                    : Component.translatable("guide.metallurgia." + payload.id() + ".title");
+            net.minecraft.client.gui.components.toasts.SystemToast.addOrUpdate(context.client().gui.toastManager(),
+                    net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
+                    Component.translatable("guide.metallurgia.toast.title"), Component.translatable("guide.metallurgia.toast.material", what));
+        });
         AccessoryParticles.register();
         EntityRendererRegistry.register(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);
         EntityRendererRegistry.register(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
@@ -25,6 +33,9 @@ public class MechanicsClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(com.metallurgia.registry.ModBlockEntities.KINETIC.get(), KineticRenderer::new);
         // Accessories: their effects are drawn around every player.
         net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+            if (renderer instanceof net.minecraft.client.renderer.entity.ArmorStandRenderer stand) {
+                helper.register(new StandAccessoryLayer(stand));
+            }
             if (renderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> avatar) {
                 helper.register(new AccessoryLayer((net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) avatar));
             }

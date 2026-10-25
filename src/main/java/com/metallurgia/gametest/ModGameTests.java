@@ -306,9 +306,35 @@ public class ModGameTests {
     /** Every recipe the Smith's Manual shows exists and can be drawn. */
     @GameTest
     public void guideRecipesExist(GameTestHelper helper) {
-        var payload = GuideBookItem.createPayload(helper.getLevel());
+        var payload = GuideBookItem.createPayload(helper.getLevel(), null);
         helper.assertTrue(payload.recipes().size() == GuideBook.recipeIds().size(),
                 "The manual references " + GuideBook.recipeIds().size() + " recipes but only " + payload.recipes().size() + " exist");
+        helper.succeed();
+    }
+
+    /** The manual learns a material the first time it is in the inventory, and chapters open by level, discovery or creative. */
+    @GameTest
+    public void guideProgress(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        player.getInventory().clearContent();
+        player.setAttached(com.metallurgia.guide.GuideProgress.DISCOVERED, List.of());
+        player.getInventory().add(ModItems.RAW.get(Metal.TIN).toStack());
+        player.getInventory().add(new ItemStack(net.minecraft.world.item.Items.IRON_INGOT));
+        player.getInventory().add(ModItems.GEMS.get(Metal.RUBY).toStack());
+        com.metallurgia.guide.GuideProgress.scan(player);
+        List<String> found = com.metallurgia.guide.GuideProgress.discovered(player);
+        helper.assertTrue(found.contains("tin") && found.contains("iron") && found.contains("ruby"), "Expected tin, iron and ruby to be found, got " + found);
+        helper.assertTrue(found.contains("flag:gem") && !found.contains("flag:legendary"), "A ruby should open the gem chapter, not the legendary one: " + found);
+        helper.assertFalse(found.contains("copper"), "Copper was never picked up");
+        // A second look finds nothing new (no repeats).
+        com.metallurgia.guide.GuideProgress.scan(player);
+        helper.assertTrue(com.metallurgia.guide.GuideProgress.discovered(player).size() == found.size(), "Materials should be found only once");
+
+        helper.assertTrue(GuideBook.unlocked("gems", 1, found, false), "Finding a gem should open the gems chapter at level 1");
+        helper.assertFalse(GuideBook.unlocked("damascus", 19, found, false), "Damascus needs smith level 20");
+        helper.assertTrue(GuideBook.unlocked("damascus", 20, found, false), "Damascus opens at smith level 20");
+        helper.assertTrue(GuideBook.unlocked("legendary", 1, List.of(), true), "Creative opens everything");
+        helper.assertTrue(GuideBook.unlocked("anvil", 1, List.of(), false), "Chapters without a requirement are always open");
         helper.succeed();
     }
 

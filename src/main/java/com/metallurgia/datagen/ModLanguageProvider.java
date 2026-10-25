@@ -114,6 +114,7 @@ public class ModLanguageProvider extends LanguageProvider {
         ModForgingTexts.add(this::add, portuguese);
         ModGuideTexts.add(this::add, portuguese);
         ModMechanicTexts.add(this::add, portuguese);
+        ModGuideMaterialTexts.add(this::add, portuguese);
     }
 
     // ---- phases 6 to 8 ----

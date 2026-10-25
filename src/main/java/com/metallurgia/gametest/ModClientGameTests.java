@@ -257,7 +257,7 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.setScreen(() -> null);
             context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
 
-            OpenGuidePayload payload = world.getServer().computeOnServer(server -> GuideBookItem.createPayload(server.overworld()));
+            OpenGuidePayload payload = world.getServer().computeOnServer(server -> GuideBookItem.createPayload(server.overworld(), null));
             context.setScreen(() -> new GuideScreen(payload));
             context.waitForScreen(GuideScreen.class);
             for (String chapter : CHAPTERS) {
@@ -271,6 +271,21 @@ public class ModClientGameTests implements FabricClientGameTest {
                     context.takeScreenshot("metallurgia_book_" + chapter + "_" + s);
                 }
             }
+            // The manual as a level 4 survival smith sees it: some materials found, chapters locked, "NEW" tags.
+            OpenGuidePayload smith = new OpenGuidePayload(payload.recipes(), 4, false,
+                    List.of("tin", "iron", "copper", "bronze", "ignite", "ruby", "flag:gem", "flag:legendary"), List.of("m:tin"), payload.materials());
+            context.setScreen(() -> new GuideScreen(smith));
+            context.waitForScreen(GuideScreen.class);
+            for (String chapter : List.of("progress", "material:ignite", "material:bronze", "material:ruby", "anvil", "damascus")) {
+                context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openChapter(chapter));
+                context.waitTicks(5);
+                context.takeScreenshot("metallurgia_progress_" + chapter.replace(':', '_'));
+            }
+            // The anvil's last spread: the level 4 note in the margin.
+            context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openChapter("anvil"));
+            context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).turnPages(2));
+            context.waitTicks(5);
+            context.takeScreenshot("metallurgia_progress_anvil_note");
             context.setScreen(() -> null);
         }
     }
