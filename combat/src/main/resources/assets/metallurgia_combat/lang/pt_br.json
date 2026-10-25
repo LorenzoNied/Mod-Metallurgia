@@ -1,11 +1,3 @@
 {
-  "key.metallurgia_combat.dodge": "Esquivar (cambalhota)",
-  "key.metallurgia_combat.stance": "Trocar postura de combate",
-  "stance.metallurgia_combat.balanced": "Postura: Equilibrada",
-  "stance.metallurgia_combat.aggressive": "Postura: Agressiva",
-  "stance.metallurgia_combat.defensive": "Postura: Defensiva",
-  "hud.metallurgia_combat.combo": "%s golpes",
-  "hud.metallurgia_combat.parry": "APARADO!",
-  "hud.metallurgia_combat.perfect_dodge": "ESQUIVA PERFEITA!",
   "entity.metallurgia_combat.trail": "Rastro de golpe"
 }

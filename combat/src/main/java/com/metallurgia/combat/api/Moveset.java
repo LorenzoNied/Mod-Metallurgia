@@ -1,26 +1,17 @@
 package com.metallurgia.combat.api;
 
-import java.util.List;
-
-import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
 /**
- * How a weapon fights.
+ * How a weapon fights. Attacks are Minecraft's own (with its animations); holding the attack button
+ * charges the special move, let go to use it.
  *
- * @param combo             the strikes of the left-click combo, in order
- * @param dash              the strike while sprinting (you rush forward)
- * @param air               the strike while falling: you dive and it lands when you touch the ground
- * @param quickDraw         the first strike after the weapon rested 5 seconds (a sheathed katana), or null
- * @param weight            light, medium or heavy: sounds, screen shake and hit stop
- * @param canGuard          right-click guards (and parries at the right moment)
- * @param twoHanded         held with both hands (the guard and charge poses use both arms)
- * @param pose              how it is held while idle: idle_&lt;stance&gt;_&lt;pose&gt; (sword, katana, greatsword, dagger, spear, heavy, axe, claws, dual)
- * @param charge            looping pose while holding the button for the special move
- * @param special           the special move (hold the button and let go), or null
- * @param specialAnimation  animation of the special move; chargedAnimation for the charged one (held longer)
+ * @param weight  light, medium or heavy: how hard the screen shakes on a hit
+ * @param trail   the shape of the trail a hit leaves (a slash, a thrust line, a ring, a shockwave)
+ * @param special the special move (hold the button and let go), or null
  */
-public record Moveset(List<Strike> combo, Strike dash, Strike air, @Nullable Strike quickDraw, Weight weight, boolean canGuard, boolean twoHanded, String pose,
-                      Identifier charge, @Nullable SpecialMove special, Identifier specialAnimation, Identifier chargedAnimation) {
+public record Moveset(Weight weight, Trail trail, @Nullable SpecialMove special) {
     public enum Weight { LIGHT, MEDIUM, HEAVY }
+
+    public enum Trail { SLASH, THRUST, RING, SLAM, NONE }
 }

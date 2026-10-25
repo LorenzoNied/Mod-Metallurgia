@@ -2,8 +2,8 @@
   "required": true,
   "package": "com.metallurgia.combat.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["LivingEntityMixin"],
-  "client": ["CameraMixin", "HumanoidModelMixin", "ItemInHandRendererMixin", "LivingEntityRendererMixin", "MinecraftAttackMixin"],
+  "mixins": [],
+  "client": ["CameraMixin"],
   "injectors": {
     "defaultRequire": 1
   }

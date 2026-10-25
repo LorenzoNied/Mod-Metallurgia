@@ -69,6 +69,9 @@ public class MechanicsClient implements ClientModInitializer {
             if (stack.getItem() instanceof com.metallurgia.forging.ForgedBowItem) {
                 lines.add(Component.translatable("tooltip.metallurgia.bow_charge", elementName).withStyle(ChatFormatting.AQUA));
             }
+            if (stack.getItem() instanceof com.metallurgia.forging.ForgedCrossbowItem) {
+                lines.add(Component.translatable("tooltip.metallurgia.skill", Component.translatable("skill.metallurgia.crossbow"), elementName).withStyle(ChatFormatting.AQUA));
+            }
             String signature = com.metallurgia.skill.Signatures.key(metal);
             if (signature != null && (stack.getItem() instanceof com.metallurgia.forging.ForgedItem f && f.kind().category != com.metallurgia.forging.ForgedKind.Category.ARMOR
                     || stack.getItem() instanceof com.metallurgia.forging.ForgedBowItem)) {

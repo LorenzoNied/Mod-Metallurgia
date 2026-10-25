@@ -2,7 +2,7 @@ package com.metallurgia.combat.client;
 
 import com.metallurgia.combat.MetallurgiaCombat;
 import com.metallurgia.combat.TrailEntity;
-import com.metallurgia.combat.api.Strike;
+import com.metallurgia.combat.api.Moveset;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -27,7 +27,7 @@ public class TrailRenderer extends EntityRenderer<TrailEntity, TrailRenderer.Sta
     private static final RenderType SLASH = type("slash"), THRUST = type("thrust"), RING = type("ring"), SHOCKWAVE = type("shockwave");
 
     public static class State extends EntityRenderState {
-        Strike.Trail shape = Strike.Trail.SLASH;
+        Moveset.Trail shape = Moveset.Trail.SLASH;
         int color = 0xFFFFFF;
         float size = 2, tilt, yRot, xRot, progress;
     }

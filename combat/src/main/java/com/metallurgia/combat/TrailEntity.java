@@ -28,8 +28,8 @@ public class TrailEntity extends Entity {
         noPhysics = true;
     }
 
-    public static void spawn(ServerLevel level, com.metallurgia.combat.api.Strike.Trail shape, Vec3 pos, float yRot, float xRot, float size, float tilt, int color, int lifetime) {
-        if (shape == com.metallurgia.combat.api.Strike.Trail.NONE) return;
+    public static void spawn(ServerLevel level, com.metallurgia.combat.api.Moveset.Trail shape, Vec3 pos, float yRot, float xRot, float size, float tilt, int color, int lifetime) {
+        if (shape == com.metallurgia.combat.api.Moveset.Trail.NONE) return;
         TrailEntity trail = new TrailEntity(MetallurgiaCombat.TRAIL, level);
         trail.entityData.set(SHAPE, shape.ordinal());
         trail.entityData.set(COLOR, color);
@@ -40,8 +40,8 @@ public class TrailEntity extends Entity {
         level.addFreshEntity(trail);
     }
 
-    public com.metallurgia.combat.api.Strike.Trail shape() {
-        var shapes = com.metallurgia.combat.api.Strike.Trail.values();
+    public com.metallurgia.combat.api.Moveset.Trail shape() {
+        var shapes = com.metallurgia.combat.api.Moveset.Trail.values();
         return shapes[Math.floorMod(entityData.get(SHAPE), shapes.length)];
     }
 

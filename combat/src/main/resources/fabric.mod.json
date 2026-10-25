@@ -3,7 +3,7 @@
   "id": "metallurgia_combat",
   "version": "${version}",
   "name": "Metallurgia Combat",
-  "description": "Combate de ação: movesets com combos, animações por quadros-chave, esquiva com cambalhota, defesa e aparar, posturas.",
+  "description": "Habilidades especiais de armas: segure o ataque para carregar e solte para usar (com barra de carga), rastros de golpe e tremor de tela. Ataques e animações são os do Minecraft.",
   "authors": ["Lorenzo"],
   "license": "MIT",
   "environment": "*",

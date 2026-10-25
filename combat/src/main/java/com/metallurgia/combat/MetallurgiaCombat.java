@@ -11,9 +11,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
 /**
- * Metallurgia Combat: action combat for weapons that register a move set (see api.CombatApi).
- * Left-click combos with keyframe animations, dash and air attacks, a special move (hold the
- * button), a dodge roll (Alt), guard and parry (right-click) and stances (V).
+ * Metallurgia Combat: special moves for weapons that register a move set (see api.CombatApi). The
+ * attacks and animations are Minecraft's own; holding the attack button charges the special move
+ * (a bar under the crosshair) and letting go uses it. Hits leave a trail and shake the screen.
  */
 public class MetallurgiaCombat implements ModInitializer {
     public static final String MODID = "metallurgia_combat";
@@ -24,8 +24,7 @@ public class MetallurgiaCombat implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        PayloadTypeRegistry.serverboundPlay().register(CombatPayloads.Action.TYPE, CombatPayloads.Action.STREAM_CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(CombatPayloads.Animate.TYPE, CombatPayloads.Animate.STREAM_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(CombatPayloads.Release.TYPE, CombatPayloads.Release.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(CombatPayloads.Feedback.TYPE, CombatPayloads.Feedback.STREAM_CODEC);
         CombatServer.register();
     }

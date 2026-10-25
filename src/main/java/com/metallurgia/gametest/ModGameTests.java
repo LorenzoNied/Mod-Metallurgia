@@ -842,44 +842,28 @@ public class ModGameTests {
         });
     }
 
-    /** Combat: a left-click strike of the longsword combo hurts the zombie in front when the blow lands; a dodge roll makes you untouchable for a moment; raising the guard just in time parries, later it only blocks part of the blow. */
-    @GameTest(maxTicks = 200)
+    /** Combat: forged weapons, the shield and the crossbow have a special move; letting go too early does nothing, holding long enough uses the weapon skill (the weapon then rests). */
+    @GameTest(maxTicks = 100)
     public void combat(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         ItemStack sword = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
         ForgedStats.apply(sword, ForgedKind.LONGSWORD, Metal.IRON, 30, false, registries);
-        helper.assertTrue(com.metallurgia.combat.api.CombatApi.moveset(sword) != null, "Forged longswords fight with a move set");
-        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(1, 1, 3));
+        ItemStack shield = ModItems.FORGED.get(ForgedKind.SHIELD).toStack();
+        ForgedStats.apply(shield, ForgedKind.SHIELD, Metal.IRON, 30, false, registries);
+        ItemStack pickaxe = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
+        helper.assertTrue(com.metallurgia.combat.api.CombatApi.moveset(sword) != null, "Forged longswords have a special move");
+        helper.assertTrue(com.metallurgia.combat.api.CombatApi.moveset(shield) != null, "The forged shield has a special move");
+        helper.assertTrue(com.metallurgia.combat.api.CombatApi.moveset(pickaxe) == null, "Tools have no special move (theirs is area mining)");
         var player = helper.makeMockServerPlayerInLevel();
         var stand = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 1)));
-        float south = helper.getTestRotation().rotate(net.minecraft.core.Direction.SOUTH).toYRot();
-        player.snapTo(stand.x, stand.y, stand.z, south, 0);
-        player.getAbilities().invulnerable = false; // the mock player is in creative mode
+        player.snapTo(stand.x, stand.y, stand.z, helper.getTestRotation().rotate(net.minecraft.core.Direction.SOUTH).toYRot(), 0);
         player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword);
-        com.metallurgia.combat.CombatServer.strike(player);
-        helper.runAfterDelay(8, () -> {
-            helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "The strike landed on the zombie");
-            // Dodge: untouchable right after.
-            player.setOnGround(true);
-            com.metallurgia.combat.CombatServer.dodge(player, 0);
-            var blow = helper.getLevel().damageSources().thorns(zombie);
-            helper.assertTrue(com.metallurgia.combat.CombatServer.defense(player, blow) == com.metallurgia.combat.CombatServer.Defense.DODGE, "A blow during the roll misses");
-            helper.runAfterDelay(20, () -> {
-                // Parry: the guard raised just now stops the blow from the front.
-                zombie.teleportTo(player.getX() + player.getLookAngle().x * 2, player.getY(), player.getZ() + player.getLookAngle().z * 2);
-                com.metallurgia.combat.CombatServer.guard(player, true);
-                var hit = helper.getLevel().damageSources().thorns(zombie);
-                helper.assertTrue(com.metallurgia.combat.CombatServer.defense(player, hit) == com.metallurgia.combat.CombatServer.Defense.PARRY, "Raising the guard just in time parries");
-                helper.runAfterDelay(15, () -> {
-                    var late = helper.getLevel().damageSources().thorns(zombie);
-                    helper.assertTrue(com.metallurgia.combat.CombatServer.defense(player, late) == com.metallurgia.combat.CombatServer.Defense.BLOCK, "Later the guard only blocks");
-                    float multiplier = com.metallurgia.combat.CombatServer.damageMultiplier(player, late);
-                    helper.getLevel().getServer().getPlayerList().remove(player);
-                    helper.assertTrue(multiplier > 0.2F && multiplier < 0.5F, "Blocking lets a third of it through, got " + multiplier);
-                    helper.succeed();
-                });
-            });
-        });
+        com.metallurgia.combat.CombatServer.special(player, com.metallurgia.combat.CombatServer.HOLD - 1);
+        helper.assertFalse(player.getCooldowns().isOnCooldown(sword), "Letting go too early does nothing");
+        com.metallurgia.combat.CombatServer.special(player, com.metallurgia.combat.CombatServer.HOLD);
+        helper.assertTrue(player.getCooldowns().isOnCooldown(sword), "Holding long enough uses the skill and the sword rests");
+        helper.getLevel().getServer().getPlayerList().remove(player);
+        helper.succeed();
     }
 
     /** Tool skills: a steel pickaxe (level 3) mines 3x3, sneaking mines one block; an iron one only one. */

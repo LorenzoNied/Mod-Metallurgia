@@ -1,8 +1,0 @@
-{
-  "length": 3,
-  "loop": true,
-  "blend": 0.25,
-  "bones": {
-    "right_arm": {"rotation": [[0, -28, 8, 6], [0.5, -31, 8, 7], [1, -28, 8, 6]]}
-  }
-}
