@@ -113,6 +113,12 @@ public final class ModDataComponents {
                     .persistent(com.metallurgia.forge.CrucibleContents.CODEC)
                     .networkSynchronized(com.metallurgia.forge.CrucibleContents.STREAM_CODEC));
 
+    /** How sooty a crucible is, 0-100: it darkens a little for every while it spends in the fire (see {@link com.metallurgia.forge.Crucibles#tick}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CRUCIBLE_SOOT =
+            COMPONENTS.registerComponentType("crucible_soot", builder -> builder
+                    .persistent(Codec.intRange(0, com.metallurgia.forge.Crucibles.MAX_SOOT))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
     /** The crucible a pair of tongs is holding (to pour it into molds). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.ItemStack>> HELD_CRUCIBLE =
             COMPONENTS.registerComponentType("held_crucible", builder -> builder

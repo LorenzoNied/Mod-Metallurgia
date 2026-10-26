@@ -3,7 +3,6 @@ package com.metallurgia;
 import com.metallurgia.casting.Heat;
 import com.metallurgia.client.CastingMoldRenderer;
 import com.metallurgia.client.MetalworkingScreen;
-import com.metallurgia.client.HeatingSlabRenderer;
 import com.metallurgia.client.ForgingAnvilRenderer;
 import com.metallurgia.client.ForgingScreen;
 import com.metallurgia.client.GuideScreen;
@@ -66,7 +65,6 @@ public class MetallurgiaClient implements ClientModInitializer {
     private static void registerRenderers() {
         BlockEntityRendererRegistry.register(ModBlockEntities.CASTING_MOLD.get(), context -> new CastingMoldRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.FORGING_ANVIL.get(), ForgingAnvilRenderer::new);
-        BlockEntityRendererRegistry.register(ModBlockEntities.HEATING_SLAB.get(), HeatingSlabRenderer::new);
         EntityRendererRegistry.register(ModEntities.THROWING_KNIFE.get(), ThrownItemRenderer::new);
     }
 

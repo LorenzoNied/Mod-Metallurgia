@@ -83,7 +83,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
             builder(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STORAGE_BLOCKS.get(metal).key());
         }
         builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SHAPING_TABLE.key());
-        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRUSHER.key(), ModBlocks.SLAG_BRICKS.key(), ModBlocks.DRAWPLATE.key(), ModBlocks.HEATING_SLAB.key(),
+        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRUSHER.key(), ModBlocks.SLAG_BRICKS.key(), ModBlocks.DRAWPLATE.key(),
                 ModBlocks.FORGE_HEARTH.key(), ModBlocks.FORGE_GRILL.key(), ModBlocks.FORGE_PULLEY.key(), ModBlocks.TUYERE.key(),
                 ModBlocks.SMALL_CRUCIBLE.key(), ModBlocks.MEDIUM_CRUCIBLE.key(), ModBlocks.LARGE_CRUCIBLE.key());
         builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key(), ModBlocks.SMITHING_BENCH.key(), ModBlocks.FORGE_CRANK.key());

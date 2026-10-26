@@ -17,7 +17,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -28,10 +30,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Bellows: placed against a tuyere, which touches the forge hearths. Every right-click blows air into
- * every hearth joined to the tuyere: a little more heat each time (up to +30% over the fuel, by
- * default), fading a few seconds after you stop. The extra heat can crack a crucible.
+ * every hearth joined to the tuyere: +9% heat each time (up to +30% over the fuel, by default), fading a
+ * few seconds after you stop. The extra heat can crack a crucible. The top board squeezes down with each
+ * pump and rises again slowly (BellowsRenderer).
  */
-public class BellowsBlock extends Block {
+public class BellowsBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     /** The bellows are low (about 4 pixels). */
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 6, 16);
@@ -58,10 +61,16 @@ public class BellowsBlock extends Block {
     }
 
     @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new BellowsBlockEntity(pos, state);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel serverLevel) {
             level.playSound(null, pos, SoundEvents.ENDER_DRAGON_FLAP, SoundSource.BLOCKS, 0.4F, 1.6F + level.getRandom().nextFloat() * 0.2F);
             serverLevel.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 3, 0.2, 0.1, 0.2, 0.01);
+            if (level.getBlockEntity(pos) instanceof BellowsBlockEntity bellows) bellows.pump(level.getGameTime());
             Set<HearthBlockEntity> hearths = hearths(level, pos);
             if (hearths.isEmpty()) ForgeInteractions.tell(player, "metallurgia.bellows.no_tuyere");
             for (HearthBlockEntity hearth : hearths) {

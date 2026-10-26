@@ -50,7 +50,7 @@ public class ModBlockLoot extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.SMITHING_BENCH.get());
         dropSelf(ModBlocks.METALWORKING_TABLE.get());
         // The forge (crucibles have no loot table: their block entity drops the crucible with what is inside).
-        for (var block : java.util.List.of(ModBlocks.BELLOWS, ModBlocks.HEATING_SLAB, ModBlocks.FORGE_HEARTH, ModBlocks.FORGE_GRILL,
+        for (var block : java.util.List.of(ModBlocks.BELLOWS, ModBlocks.FORGE_HEARTH, ModBlocks.FORGE_GRILL,
                 ModBlocks.FORGE_PULLEY, ModBlocks.FORGE_CRANK, ModBlocks.TUYERE)) {
             dropSelf(block.get());
         }

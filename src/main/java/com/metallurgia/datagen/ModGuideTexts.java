@@ -69,8 +69,8 @@ public final class ModGuideTexts {
 
         t("bellows.title", "Ventaneira e Fole", "Tuyere and Bellows");
         t("bellows.1", "A Ventaneira é uma pedra com um tubo: encoste-a no Chão da Forja.", "The Tuyere is a stone with a pipe: put it against the Forge Hearth.");
-        t("bellows.2", "Ponha o Fole encostado nela e clique: cada sopro vale para todos os chãos ligados (+3% por clique, até +30%). Parou de soprar, o extra some.",
-                "Put the Bellows against it and click: each puff goes to every joined hearth (+3% per click, up to +30%). Stop and the extra fades.");
+        t("bellows.2", "Ponha o Fole encostado nela e clique: cada sopro vale para todos os chãos ligados (+9% por clique, até +30%). Parou de soprar, o extra some.",
+                "Put the Bellows against it and click: each puff goes to every joined hearth (+9% per click, up to +30%). Stop and the extra fades.");
 
         t("alloys.title", "Ligas", "Alloys");
         t("alloys.1", "Derreta os metais juntos no mesmo cadinho, na proporção certa. Carbono = pó de carvão:",
@@ -83,8 +83,8 @@ public final class ModGuideTexts {
         t("anvil.1", "Peça quente na bigorna, clique com o martelo:", "Hot piece on the anvil, click with the hammer:");
         t("anvil.2", "Clique ou Espaço no amarelo. Perfeito +8 · bom +3 · erro −5 de pureza.",
                 "Click or Space on the yellow. Perfect +8 · good +3 · miss −5 purity.");
-        t("anvil.3", "Pureza: Rústica <20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Fria? Reaqueça na laje ou na grelha da forja.",
-                "Purity: Rustic <20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Reheat it on the forge's slab or grill.");
+        t("anvil.3", "Pureza: Rústica <20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Fria? Reaqueça nas brasas da forja (onde vai o cadinho) ou na grelha.",
+                "Purity: Rustic <20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Reheat it on the forge embers (where the crucible goes) or on the grill.");
         t("anvil.4", "Martelo de metal melhor = zona maior e marcador lento. Perfeitos seguidos: +1% por golpe (até +15%).",
                 "Better metal hammer = wider zone, slower marker. Perfects in a row: +1% each (up to +15%).");
 

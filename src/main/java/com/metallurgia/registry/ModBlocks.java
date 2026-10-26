@@ -9,7 +9,6 @@ import com.metallurgia.crafting.MetalworkingTableBlock;
 import com.metallurgia.forging.ForgingAnvilBlock;
 import com.metallurgia.forging.SmithingBenchBlock;
 import com.metallurgia.furnace.BellowsBlock;
-import com.metallurgia.furnace.HeatingSlabBlock;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
 import com.metallurgia.mold.ShapingTableBlock;
@@ -137,10 +136,6 @@ public final class ModBlocks {
 
     public static final DeferredBlock<com.metallurgia.gem.LapidaryTableBlock> LAPIDARY_TABLE = BLOCKS.registerBlock("lapidary_table", com.metallurgia.gem.LapidaryTableBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F).sound(SoundType.STONE).noOcclusion());
-
-    // Heating slab: in the middle of 8 hearths (a 3x3 forge) it holds a crucible of any size or a piece to reheat.
-    public static final DeferredBlock<HeatingSlabBlock> HEATING_SLAB = BLOCKS.registerBlock("heating_slab", HeatingSlabBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion());
 
     // Ore crusher (ore processing): raw ore -> 2 crushed ore, by hand crank.
     public static final DeferredBlock<com.metallurgia.processing.CrusherBlock> CRUSHER = BLOCKS.registerBlock("crusher", com.metallurgia.processing.CrusherBlock::new,

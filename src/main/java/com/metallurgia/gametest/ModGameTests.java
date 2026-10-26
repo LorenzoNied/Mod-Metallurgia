@@ -28,7 +28,6 @@ import com.metallurgia.forge.Grills;
 import com.metallurgia.forge.HearthBlock;
 import com.metallurgia.forge.HearthBlockEntity;
 import com.metallurgia.forge.Reheat;
-import com.metallurgia.furnace.HeatingSlabBlockEntity;
 import com.metallurgia.guide.GuideBook;
 import com.metallurgia.guide.GuideBookItem;
 import com.metallurgia.metal.Metal;
@@ -330,37 +329,28 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** The 3x3 forge with a slab: the slab gets the average heat of its 8 hearths, and a cold piece on it gets hot again; one hearth missing = no heat. */
-    @GameTest
-    public void slabForge(GameTestHelper helper) {
+    /** A cast piece reheats on the embers where a crucible would go (one on a lone hearth), never beside a crucible; purity is kept. */
+    @GameTest(maxTicks = 600)
+    public void hearthReheat(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        BlockPos slabPos = new BlockPos(2, 1, 2);
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                if (dx != 0 || dz != 0) helper.setBlock(slabPos.offset(dx, 0, dz), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
-            }
-        }
-        helper.setBlock(slabPos, ModBlocks.HEATING_SLAB.get().defaultBlockState());
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                if (dx == 0 && dz == 0) continue;
-                helper.getBlockEntity(slabPos.offset(dx, 0, dz), HearthBlockEntity.class).setTemperature(dx == 1 && dz == 1 ? 1800 : 1000);
-            }
-        }
-        BlockPos slabAbs = helper.absolutePos(slabPos);
-        helper.assertTrue(Math.abs(ForgeHeat.slab(level, slabAbs) - 1100) < 1, "Average of 7 x 1000 and 1800 = 1100, got " + ForgeHeat.slab(level, slabAbs));
-        var slab = helper.getBlockEntity(slabPos, HeatingSlabBlockEntity.class);
-        helper.assertTrue(slab.fits(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack()), "The slab takes a large crucible");
-        ItemStack piece = part(Metal.TIN, "plate", 42, false, 1);
-        ItemStack[] hot = new ItemStack[1];
-        int progress = 0;
-        for (int i = 0; i < FurnaceConfig.REHEAT_TICKS.get(); i++) progress = Reheat.tick(level, slabAbs, piece, 1100, progress, hot);
-        helper.assertTrue(hot[0] != null && hot[0].is(ModItems.HOT_PIECE.get()), "The piece on the slab should be hot now");
-        helper.assertTrue(hot[0].getOrDefault(ModDataComponents.PURITY.get(), 0) == 42, "Purity should be kept");
-        helper.assertTrue(hot[0].getOrDefault(ModDataComponents.REHEATS.get(), 0) == 1, "One reheat should be counted");
-        helper.setBlock(slabPos.offset(-1, 0, 0), Blocks.STONE.defaultBlockState());
-        helper.assertTrue(ForgeHeat.slab(level, slabAbs) == FurnaceConfig.AMBIENT_TEMPERATURE.get(), "Without all 8 hearths the slab gets no heat");
-        helper.succeed();
+        BlockPos pos = new BlockPos(1, 1, 1), other = new BlockPos(3, 1, 1);
+        helper.setBlock(pos, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        helper.setBlock(other, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        HearthBlockEntity hearth = helper.getBlockEntity(pos, HearthBlockEntity.class);
+        for (int i = 0; i < 8; i++) hearth.addFuel(new ItemStack(Items.COAL));
+        hearth.light(level);
+        hearth.setTemperature(1600);
+        helper.assertTrue(hearth.addPiece(part(Metal.TIN, "plate", 42, false, 1)), "A piece lies on the embers");
+        helper.assertFalse(hearth.addPiece(part(Metal.TIN, "plate", 42, false, 1)), "Only one on a lone hearth");
+        HearthBlockEntity withCrucible = helper.getBlockEntity(other, HearthBlockEntity.class);
+        withCrucible.setCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
+        helper.assertFalse(withCrucible.addPiece(part(Metal.TIN, "plate", 42, false, 1)), "No piece beside a crucible");
+        helper.succeedWhen(() -> {
+            ItemStack piece = hearth.pieces().get(0);
+            helper.assertTrue(piece.is(ModItems.HOT_PIECE.get()), "The piece should be hot again");
+            helper.assertTrue(piece.getOrDefault(ModDataComponents.PURITY.get(), 0) == 42, "Purity should be kept");
+            helper.assertTrue(piece.getOrDefault(ModDataComponents.REHEATS.get(), 0) == 1, "One reheat should be counted");
+        });
     }
 
     /** Nine hearths in a 3x3 build one bed: their fuel heaps in the middle (up to 64), one crucible of any size in the middle; breaking one undoes it. */
@@ -386,6 +376,10 @@ public class ModGameTests {
         int added = 0;
         while (west.master().addFuel(new ItemStack(Items.COAL))) added++;
         helper.assertTrue(added == 48 && middle.fuel().size() == 64, "The heap takes 64 pieces, took " + (16 + added));
+        // Three pieces to reheat fit in the middle of a bed.
+        for (int i = 0; i < 3; i++) helper.assertTrue(middle.addPiece(part(Metal.TIN, "plate", 42, false, 1)), "Piece " + (i + 1) + " in the bed");
+        helper.assertFalse(middle.addPiece(part(Metal.TIN, "plate", 42, false, 1)), "Three is the most");
+        for (int i = 0; i < 3; i++) middle.takePiece();
         ItemStack large = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack();
         helper.assertTrue(middle.fits(large) && !west.fits(large), "Any crucible in the middle");
         middle.setCrucible(large);
@@ -444,6 +438,20 @@ public class ModGameTests {
         // Without its pulley the grill falls (drops).
         helper.setBlock(pulley, Blocks.AIR.defaultBlockState());
         helper.succeedWhen(() -> helper.assertBlockNotPresent(ModBlocks.FORGE_GRILL.get(), center.above(2)));
+    }
+
+    /** A crucible in a fire of 500 °C or more blackens with soot, a step every 10 seconds. */
+    @GameTest(maxTicks = 300)
+    public void crucibleSoot(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        HearthBlockEntity hearth = helper.getBlockEntity(pos, HearthBlockEntity.class);
+        for (int i = 0; i < 8; i++) hearth.addFuel(new ItemStack(Items.COAL));
+        hearth.light(helper.getLevel());
+        hearth.setTemperature(1200);
+        hearth.setCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
+        helper.assertTrue(Crucibles.soot(hearth.crucible()) == 0, "A new crucible is clean");
+        helper.succeedWhen(() -> helper.assertTrue(Crucibles.soot(hearth.crucible()) > 0, "The fire blackens it"));
     }
 
     /** A crank links to a pulley with an iron chain (click the crank, then the pulley), up to 8 blocks away, and then turns that pulley. */

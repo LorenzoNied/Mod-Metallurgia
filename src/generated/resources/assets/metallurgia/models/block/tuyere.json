@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "metallurgia:block/tuyere_front",
-    "side": "metallurgia:block/tuyere_side",
-    "top": "metallurgia:block/tuyere_top"
-  }
-}

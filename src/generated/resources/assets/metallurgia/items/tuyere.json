@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/tuyere"
+    "model": "metallurgia:block/forge_tuyere"
   }
 }

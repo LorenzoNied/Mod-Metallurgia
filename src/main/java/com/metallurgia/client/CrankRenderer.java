@@ -25,8 +25,8 @@ import org.jspecify.annotations.Nullable;
  * when it is linked to a pulley, the chain from the crank up to the pulley.
  */
 public class CrankRenderer implements BlockEntityRenderer<CrankBlockEntity, CrankRenderer.State> {
-    private static final Identifier IRON = Identifier.withDefaultNamespace("textures/block/iron_block.png");
-    private static final Identifier WOOD = Identifier.withDefaultNamespace("textures/block/stripped_oak_log.png");
+    private static final Identifier IRON = Identifier.fromNamespaceAndPath(com.metallurgia.Metallurgia.MODID, "textures/block/forge_iron.png");
+    private static final Identifier WOOD = Identifier.fromNamespaceAndPath(com.metallurgia.Metallurgia.MODID, "textures/block/forge_wood.png");
     private static final float P = ForgeDraw.P;
 
     public static class State extends BlockEntityRenderState {
@@ -69,8 +69,13 @@ public class CrankRenderer implements BlockEntityRenderer<CrankBlockEntity, Cran
         pose.rotateDegrees(Axis.ZP, state.angle);
         pose.translate(-0.5, -0.5, -0.5);
         int light = state.lightCoords;
-        collector.submitCustomGeometry(pose, RenderTypes.entitySolid(IRON), (p, b) -> ForgeDraw.box(p, b, 7 * P, 7 * P, 7 * P, 9 * P, 14 * P, 9 * P, 0xFFFFFFFF, light, 0));
-        collector.submitCustomGeometry(pose, RenderTypes.entitySolid(WOOD), (p, b) -> ForgeDraw.box(p, b, 6.5F * P, 12 * P, 1 * P, 9.5F * P, 15 * P, 7 * P, 0xFFFFFFFF, light, 0));
+        collector.submitCustomGeometry(pose, RenderTypes.entitySolid(IRON), (p, b) -> ForgeDraw.box(p, b, 7 * P, 7 * P, 7 * P, 9 * P, 14 * P, 8 * P, 0xFFFFFFFF, light, 0));
+        // The handle: turned wood, rounded (a core, a fatter middle, a knob at the end).
+        collector.submitCustomGeometry(pose, RenderTypes.entitySolid(WOOD), (p, b) -> {
+            ForgeDraw.box(p, b, 7 * P, 12 * P, 1 * P, 9 * P, 15 * P, 7 * P, 0xFFFFFFFF, light, 0);
+            ForgeDraw.box(p, b, 6.5F * P, 12.5F * P, 1.5F * P, 9.5F * P, 14.5F * P, 6.5F * P, 0xFFFFFFFF, light, 0);
+            ForgeDraw.box(p, b, 7.5F * P, 13 * P, 0.5F * P, 8.5F * P, 14 * P, 1 * P, 0xFFFFFFFF, light, 0);
+        });
         pose.popPose();
         // The chain up to the pulley, from the axle's drum.
         if (state.pulley != null) {

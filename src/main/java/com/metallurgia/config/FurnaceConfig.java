@@ -53,8 +53,8 @@ public final class FurnaceConfig {
     // ---- bellows (phase 6) ----
 
     public static final ModConfigSpec.DoubleValue BELLOWS_STEP = BUILDER
-            .comment("Bonus added by each click on manual bellows (0.03 = +3% over the fuel temperature).")
-            .defineInRange("bellowsStep", 0.03, 0.0, 10.0);
+            .comment("Bonus added by each click on manual bellows (0.09 = +9% over the fuel temperature).")
+            .defineInRange("bellowsStep", 0.09, 0.0, 10.0);
     public static final ModConfigSpec.DoubleValue BELLOWS_MAX = BUILDER
             .comment("Maximum bellows bonus (0.3 = +30%).")
             .defineInRange("bellowsMax", 0.30, 0.0, 10.0);

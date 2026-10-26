@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=east": {
-      "model": "metallurgia:block/tuyere",
+      "model": "metallurgia:block/forge_tuyere",
       "y": 90
     },
     "facing=north": {
-      "model": "metallurgia:block/tuyere"
+      "model": "metallurgia:block/forge_tuyere"
     },
     "facing=south": {
-      "model": "metallurgia:block/tuyere",
+      "model": "metallurgia:block/forge_tuyere",
       "y": 180
     },
     "facing=west": {
-      "model": "metallurgia:block/tuyere",
+      "model": "metallurgia:block/forge_tuyere",
       "y": 270
     }
   }

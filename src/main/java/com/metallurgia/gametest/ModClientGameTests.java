@@ -86,7 +86,7 @@ public class ModClientGameTests implements FabricClientGameTest {
             world.getServer().runCommand("time set day");
             world.getServer().runCommand("weather clear");
             // The three forges of the manual in front (north) of the player, lit: 1x1 with a small crucible,
-            // 3x3 with the slab and a medium crucible, 3x3 with the grill on its chain, tuyere and bellows.
+            // a 1x1 reheating a piece, 3x3 with the grill on its chain, tuyere and bellows.
             BlockPos forge = world.getServer().computeOnServer(server -> {
                 ServerLevel level = server.overworld();
                 var player = server.getPlayerList().getPlayers().getFirst();
@@ -101,15 +101,10 @@ public class ModClientGameTests implements FabricClientGameTest {
                 // 1x1: coal, dark red, a small crucible of molten copper on the embers.
                 hearth(level, origin.offset(-6, 0, 0), net.minecraft.world.item.Items.COAL, 6, 800);
                 ((HearthBlockEntity) level.getBlockEntity(origin.offset(-6, 0, 0))).setCrucible(crucible(level, CrucibleSize.SMALL, false, List.of(), Metal.COPPER, 270, 1150, 0));
-                // 3x3 with the slab: blaze rods, yellow-white; a medium refractory crucible with iron still melting.
-                BlockPos slab = origin.offset(-2, 0, 0);
-                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
-                    if (dx != 0 || dz != 0) hearth(level, slab.offset(dx, 0, dz), net.minecraft.world.item.Items.BLAZE_ROD, 5, 1700);
-                }
-                level.setBlockAndUpdate(slab, ModBlocks.HEATING_SLAB.get().defaultBlockState());
-                ((com.metallurgia.furnace.HeatingSlabBlockEntity) level.getBlockEntity(slab)).setCrucible(crucible(level, CrucibleSize.MEDIUM, true,
-                        List.of(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON)),
-                        Metal.IRON, 270, 1600, 0));
+                // 1x1 with blaze rods, yellow: a cast iron blade lying on the embers to reheat.
+                BlockPos reheat = origin.offset(-2, 0, 0);
+                hearth(level, reheat, net.minecraft.world.item.Items.BLAZE_ROD, 5, 1700);
+                ((HearthBlockEntity) level.getBlockEntity(reheat)).addPiece(com.metallurgia.casting.CastPieces.cold(Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey("longsword_blade")));
                 // 3x3 with the grill: brasanium dust, blue-white; the grill 2 blocks up on its chain, a large crucible of molten gold.
                 BlockPos bed = origin.offset(4, 0, 0);
                 for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) level.setBlockAndUpdate(bed.offset(dx, 0, dz), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
@@ -138,6 +133,18 @@ public class ModClientGameTests implements FabricClientGameTest {
                                 new net.minecraft.world.item.ItemStack(ModItems.INGOTS.get(Metal.COBALT).get())), null, 0, 20, 0));
                 level.setBlockAndUpdate(ground.east(2).below(), Blocks.STONE.defaultBlockState());
                 com.metallurgia.forge.CrucibleItem.place(level, ground.east(2), crucible(level, CrucibleSize.SMALL, false, List.of(), Metal.TIN, 180, 20, 2));
+                // A row of the three shapes, ceramic and refractory: cold, sooty from use, and a large one of molten gold.
+                BlockPos row = origin.offset(-7, 0, -6);
+                CrucibleSize[] sizes = {CrucibleSize.SMALL, CrucibleSize.MEDIUM, CrucibleSize.LARGE};
+                for (int i = 0; i < 3; i++) {
+                    for (int k = 0; k < 2; k++) {
+                        BlockPos at = row.offset(i * 2, 0, k * 2);
+                        level.setBlockAndUpdate(at.below(), Blocks.STONE_BRICKS.defaultBlockState());
+                        var stack = crucible(level, sizes[i], k == 1, List.of(), i == 2 && k == 1 ? Metal.GOLD : null, i == 2 && k == 1 ? 900 : 0, i == 2 && k == 1 ? 1400 : 20, 0);
+                        if (k == 0 && i > 0) stack.set(ModDataComponents.CRUCIBLE_SOOT.get(), i * 50);
+                        com.metallurgia.forge.CrucibleItem.place(level, at, stack);
+                    }
+                }
                 return origin;
             });
             look(world, forge, 0.5, 4.5, 9.5, 180, 30);
@@ -155,6 +162,28 @@ public class ModClientGameTests implements FabricClientGameTest {
             look(world, forge, 2.4, 2.6, -2.0, 140, 45);
             context.waitTicks(20);
             context.takeScreenshot("metallurgia_forge_bed_crucible");
+            look(world, forge, -2.6, 0.6, -1.8, 144, 30);
+            context.waitTicks(20);
+            context.takeScreenshot("metallurgia_crucibles");
+            look(world, forge, 4.5, 2.3, 3.2, 180, -22);
+            context.waitTicks(20);
+            context.takeScreenshot("metallurgia_forge_pulley");
+            look(world, forge, 9.6, 1.2, -2.4, 40, 26);
+            context.waitTicks(20);
+            context.takeScreenshot("metallurgia_forge_tuyere_crank");
+            // The bellows halfway through a pump: the top board squeezed down on the leather.
+            look(world, forge, 8.6, 0.4, -1.5, 25, 38);
+            context.waitTicks(10);
+            context.takeScreenshot("metallurgia_bellows_open");
+            world.getServer().runOnServer(server -> {
+                var level = server.overworld();
+                BlockPos at = server.getPlayerList().getPlayers().getFirst().blockPosition();
+                for (BlockPos p : BlockPos.betweenClosed(at.offset(-4, -3, -4), at.offset(4, 2, 4))) {
+                    if (level.getBlockEntity(p) instanceof com.metallurgia.furnace.BellowsBlockEntity bellows) bellows.pump(level.getGameTime());
+                }
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("metallurgia_bellows_pump");
             look(world, forge, 0.5, 0, 8.5, 180, 0);
 
             // The display blocks in a row, each with an iron sword (to check the items sit right).

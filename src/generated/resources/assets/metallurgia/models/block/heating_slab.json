@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "metallurgia:block/heating_slab_side",
-    "side": "metallurgia:block/heating_slab_side",
-    "top": "metallurgia:block/heating_slab_top"
-  }
-}

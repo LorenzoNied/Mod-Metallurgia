@@ -43,6 +43,7 @@ import org.jspecify.annotations.Nullable;
  * - 9 in a 3x3: they join into one bed ({@link ForgeBeds}) with one pile of up to 64 pieces heaped in the
  *   middle and a crucible of any size on it; the grill can hang over it on a chain, closer = hotter. A grill
  *   lowered onto the bed covers it: crucibles and pieces then go on the grill.
+ * Instead of a crucible, cast pieces lie on the embers to be reheated (one on a lone hearth, three in a bed).
  * Click with fuel to add a piece (sneaking: as many as fit), with flint and steel or a fire charge
  * to light it (the fire spreads to the hearths it touches), with a shovel to clear the ash, with water
  * to put it out; an empty hand takes back fuel that is not burning. It glows with its heat.
@@ -121,6 +122,21 @@ public class HearthBlock extends BaseEntityBlock {
                 || Reheat.canReheat(stack) || ForgeInteractions.isWater(stack) && grill.hasCrucible())) {
             return GrillBlock.interact(grill, stack, level, player, hand, hit.getLocation());
         }
+        // A cast piece to reheat, where the crucible would go (never both).
+        if (Reheat.canReheat(stack)) {
+            if (!level.isClientSide()) {
+                if (!hearth.crucible().isEmpty()) ForgeInteractions.tell(player, "metallurgia.hearth.crucible_there");
+                else if (hearth.addPiece(stack.copyWithCount(1))) {
+                    if (!player.isCreative()) stack.shrink(1);
+                    level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.6F, 1.3F);
+                } else ForgeInteractions.tell(player, "metallurgia.hearth.pieces_full");
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (!hearth.pieces().isEmpty() && (Crucibles.isCrucible(stack) || com.metallurgia.casting.TongsItem.isTongs(stack) && !com.metallurgia.casting.TongsItem.heldCrucible(stack).isEmpty())) {
+            ForgeInteractions.tell(player, "metallurgia.hearth.pieces_there");
+            return InteractionResult.SUCCESS;
+        }
         if (ModDataMaps.fuel(stack) != null) {
             if (!level.isClientSide()) {
                 int added = 0;
@@ -178,6 +194,19 @@ public class HearthBlock extends BaseEntityBlock {
         pos = hearth.getBlockPos();
         GrillBlockEntity grill = loweredGrill(level, hearth);
         if (grill != null && !grill.isEmpty()) return GrillBlock.takeFrom(grill, level, player, hit.getLocation());
+        // A piece first (a hot one needs tongs in the inventory).
+        if (!hearth.pieces().isEmpty()) {
+            if (!level.isClientSide()) {
+                ItemStack piece = hearth.takePiece();
+                if (piece.getItem() instanceof com.metallurgia.casting.HotPieceItem && !player.isCreative() && !com.metallurgia.casting.TongsItem.hasTongs(player)) {
+                    com.metallurgia.casting.HotPieceItem.burn(player);
+                    Block.popResource(level, pos.above(), piece);
+                } else {
+                    player.getInventory().placeItemBackInInventory(piece, Prediction.SERVER_ONLY);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
         InteractionResult crucible = ForgeInteractions.useEmpty(hearth, level, pos, player);
         if (crucible != null) return crucible;
         if (!level.isClientSide()) {

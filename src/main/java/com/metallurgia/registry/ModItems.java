@@ -117,7 +117,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LAPIDARY_TABLE = ITEMS.registerSimpleBlockItem(ModBlocks.LAPIDARY_TABLE);
     /** The chisel: strikes on the Lapidary Table. */
     public static final DeferredItem<Item> CHISEL = ITEMS.registerItem("chisel", Item::new, p -> p.durability(200));
-    public static final DeferredItem<BlockItem> HEATING_SLAB = ITEMS.registerSimpleBlockItem(ModBlocks.HEATING_SLAB);
     public static final DeferredItem<Item> COAL_DUST = ITEMS.registerSimpleItem("coal_dust");
 
     // ---- forging (phase 9) ----

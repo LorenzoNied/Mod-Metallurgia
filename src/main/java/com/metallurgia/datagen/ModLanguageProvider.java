@@ -124,12 +124,10 @@ public class ModLanguageProvider extends LanguageProvider {
     private void laterTranslations() {
         if (portuguese) {
             addBlock(ModBlocks.BELLOWS, "Fole");
-            addBlock(ModBlocks.HEATING_SLAB, "Laje de Aquecimento");
             addItem(ModItems.COAL_DUST, "Pó de Carvão");
             addItem(ModItems.REFRACTORY_BRICK, "Tijolo Refratário");
         } else {
             addBlock(ModBlocks.BELLOWS, "Bellows");
-            addBlock(ModBlocks.HEATING_SLAB, "Heating Slab");
             addItem(ModItems.COAL_DUST, "Coal Dust");
             addItem(ModItems.REFRACTORY_BRICK, "Refractory Brick");
         }

@@ -36,9 +36,13 @@ import net.minecraft.world.level.storage.ValueOutput;
  * crucible on its embers to 75% of its own temperature (at most 2400 °C).
  * In a 3x3 bed ({@link ForgeBeds}) the center hearth holds the one pile (up to 64 pieces) and a crucible
  * of any size, heated to the bed's full temperature (at most 3500 °C); the other eight only show its heat.
+ * Instead of a crucible, cast pieces can lie on the embers to be reheated: one on a lone hearth, three in
+ * the middle of a bed ({@link Reheat}).
  */
 public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     public static final int MAX_FUEL = 8, MAX_BED_FUEL = 64, MAX_ASH = 8;
+    /** Cast pieces reheating on the embers: one on a lone hearth, three in the middle of a bed. */
+    public static final int MAX_PIECES = 1, MAX_BED_PIECES = 3;
     /** The 1x1 forge: share of the hearth's heat its crucible gets, and the most it can reach. */
     public static final float SINGLE_SHARE = 0.75F;
     public static final int SINGLE_MAX = 2400;
@@ -53,6 +57,8 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     private float bellows;
     private int ash;
     private ItemStack crucible = ItemStack.EMPTY;
+    private final List<ItemStack> pieces = new ArrayList<>();
+    private final int[] reheat = new int[MAX_BED_PIECES];
     private int lastLook = Integer.MIN_VALUE;
 
     public HearthBlockEntity(BlockPos pos, BlockState state) {
@@ -108,6 +114,14 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         if (!crucible.isEmpty() && Crucibles.tick(level, worldPosition, crucible, isBedCenter() ? bedHeat() : singleHeat())) {
             crucible = ItemStack.EMPTY;
         }
+        ItemStack[] hot = new ItemStack[1];
+        for (int i = 0; i < pieces.size(); i++) {
+            reheat[i] = Reheat.tick(level, worldPosition, pieces.get(i), isBedCenter() ? bedHeat() : singleHeat(), reheat[i], hot);
+            if (hot[0] != null) {
+                pieces.set(i, hot[0]);
+                lastLook = Integer.MIN_VALUE;
+            }
+        }
 
         int heat = HeatColor.step(temperature);
         if (state.getValue(HearthBlock.LIT) != lit || state.getValue(HearthBlock.HEAT) != heat) {
@@ -115,7 +129,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         }
         setChanged();
         int look = fuel.size() * 7 + (burning.isEmpty() ? 0 : 3) + ash * 101 + Math.round(HeatColor.strength(temperature) * 16) * 1009
-                + Math.round(temperature / 100) * 10007 + CrucibleBlockEntity.look(level, crucible) * 31;
+                + Math.round(temperature / 100) * 10007 + CrucibleBlockEntity.look(level, crucible) * 31 + pieces.size() * 7919;
         if (look != lastLook) {
             lastLook = look;
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -164,6 +178,8 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
             else Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, piece);
         }
         if (!side.crucible.isEmpty()) Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, side.crucible);
+        for (ItemStack piece : side.pieces) Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, piece);
+        side.pieces.clear();
         ash = Math.min(MAX_ASH, ash + side.ash);
         lit |= side.lit && !fuel.isEmpty();
         temperature = Math.max(temperature(), side.temperature());
@@ -185,7 +201,36 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
             Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, crucible);
             crucible = ItemStack.EMPTY;
         }
+        while (pieces.size() > MAX_PIECES) {
+            Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, pieces.remove(pieces.size() - 1));
+        }
         changed();
+    }
+
+    // ---- pieces to reheat ----
+
+    public List<ItemStack> pieces() {
+        return pieces;
+    }
+
+    public int maxPieces() {
+        return isBedCenter() ? MAX_BED_PIECES : MAX_PIECES;
+    }
+
+    /** Lays a cast piece on the embers; false if a crucible is there or there is no room. */
+    public boolean addPiece(ItemStack piece) {
+        if (!crucible.isEmpty() || pieces.size() >= maxPieces()) return false;
+        pieces.add(piece);
+        reheat[pieces.size() - 1] = 0;
+        changed();
+        return true;
+    }
+
+    public ItemStack takePiece() {
+        if (pieces.isEmpty()) return ItemStack.EMPTY;
+        ItemStack piece = pieces.remove(pieces.size() - 1);
+        changed();
+        return piece;
     }
 
     // ---- fuel ----
@@ -328,6 +373,8 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         fuel.clear();
         if (!crucible.isEmpty()) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, crucible);
         crucible = ItemStack.EMPTY;
+        for (ItemStack piece : pieces) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, piece);
+        pieces.clear();
     }
 
     // ---- saving and client sync ----
@@ -346,6 +393,8 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         bellows = input.getFloatOr("bellows", 0F);
         ash = input.getIntOr("ash", 0);
         crucible = input.read("crucible", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        pieces.clear();
+        pieces.addAll(input.read("pieces", ItemStack.CODEC.listOf()).orElse(List.of()));
     }
 
     @Override
@@ -361,6 +410,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         output.putFloat("bellows", bellows);
         output.putInt("ash", ash);
         if (!crucible.isEmpty()) output.store("crucible", ItemStack.CODEC, crucible);
+        if (!pieces.isEmpty()) output.store("pieces", ItemStack.CODEC.listOf(), List.copyOf(pieces));
     }
 
     @Override

@@ -15,7 +15,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Reheating a cast piece in the forge (on the heating slab or the grill): when the piece is below
+ * Reheating a cast piece in the forge (on the embers of a hearth or bed, or on the grill): when the piece is below
  * its working temperature and the forge is above it, it becomes hot again after a few seconds
  * (reheatTicks), at most maxReheats times. Purity and forging progress are kept.
  */

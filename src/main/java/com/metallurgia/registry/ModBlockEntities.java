@@ -3,7 +3,6 @@ package com.metallurgia.registry;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlockEntity;
 import com.metallurgia.forging.ForgingAnvilBlockEntity;
-import com.metallurgia.furnace.HeatingSlabBlockEntity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -25,6 +24,8 @@ public final class ModBlockEntities {
                     ModBlocks.SMALL_CRUCIBLE.get(), ModBlocks.MEDIUM_CRUCIBLE.get(), ModBlocks.LARGE_CRUCIBLE.get()).build());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.GrillBlockEntity>> FORGE_GRILL =
             BLOCK_ENTITIES.register("forge_grill", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.GrillBlockEntity::new, ModBlocks.FORGE_GRILL.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.furnace.BellowsBlockEntity>> BELLOWS =
+            BLOCK_ENTITIES.register("bellows", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.furnace.BellowsBlockEntity::new, ModBlocks.BELLOWS.get()).build());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.CrankBlockEntity>> FORGE_CRANK =
             BLOCK_ENTITIES.register("forge_crank", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.CrankBlockEntity::new, ModBlocks.FORGE_CRANK.get()).build());
 
@@ -37,8 +38,6 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ForgingAnvilBlockEntity>> FORGING_ANVIL =
             BLOCK_ENTITIES.register("forging_anvil", () -> FabricBlockEntityTypeBuilder.create(ForgingAnvilBlockEntity::new, ModBlocks.FORGING_ANVIL.get()).build());
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatingSlabBlockEntity>> HEATING_SLAB =
-            BLOCK_ENTITIES.register("heating_slab", () -> FabricBlockEntityTypeBuilder.create(HeatingSlabBlockEntity::new, ModBlocks.HEATING_SLAB.get()).build());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.gem.LapidaryTableBlockEntity>> LAPIDARY_TABLE =
             BLOCK_ENTITIES.register("lapidary_table", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.gem.LapidaryTableBlockEntity::new, ModBlocks.LAPIDARY_TABLE.get()).build());

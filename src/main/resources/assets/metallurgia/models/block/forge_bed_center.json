@@ -1,9 +1,10 @@
 {
-  "__comment": "Forge bed (center of a 3x3 of hearths): one floor across the nine, the rim only outside. The heap of embers is drawn by HearthRenderer.",
+  "__comment": "Forge bed (center of a 3x3 of hearths): one floor across the nine, a plinth and a rim of cut stones only outside. The heap of embers is drawn by HearthRenderer.",
   "parent": "minecraft:block/block",
   "textures": {
     "side": "metallurgia:block/forge_hearth_side",
     "top": "metallurgia:block/forge_hearth_top",
+    "bed": "metallurgia:block/forge_hearth_bed",
     "floor": "metallurgia:block/forge_bed_floor",
     "bottom": "minecraft:block/stone_bricks",
     "particle": "metallurgia:block/forge_hearth_side"
@@ -13,6 +14,29 @@
       "from": [
         0,
         0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
         0
       ],
       "to": [
@@ -28,8 +52,7 @@
             16,
             16
           ],
-          "texture": "#bottom",
-          "cullface": "down"
+          "texture": "#bottom"
         },
         "up": {
           "uv": [

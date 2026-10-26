@@ -44,6 +44,9 @@ public final class ModForgeTexts {
         k("metallurgia.crucible.hot", "Está quente! Pegue com a Tenaz.", "It is hot! Take it with Tongs.");
         k("metallurgia.hearth.full", "Está cheio (8 peças num Chão da Forja, 64 num leito 3x3).", "It is full (8 pieces on a hearth, 64 on a 3x3 bed).");
         k("metallurgia.hearth.crucible_taken", "O leito já tem um cadinho no meio.", "The bed already has a crucible in its middle.");
+        k("metallurgia.hearth.crucible_there", "Há um cadinho aí: tire-o para pôr peças nas brasas.", "There is a crucible there: take it out to lay pieces on the embers.");
+        k("metallurgia.hearth.pieces_there", "Há peças nas brasas: tire-as para pôr um cadinho.", "There are pieces on the embers: take them out to put a crucible.");
+        k("metallurgia.hearth.pieces_full", "Não cabem mais peças (1 no Chão da Forja, 3 no leito 3x3).", "No room for more pieces (1 on a hearth, 3 on a 3x3 bed).");
         k("metallurgia.hearth.no_fuel", "Não há combustível para acender.", "There is no fuel to light.");
         k("metallurgia.hearth.burning", "Está queimando: espere apagar para tirar o combustível.", "It is burning: wait for it to go out to take the fuel back.");
         k("metallurgia.grill.none", "Não há grelha pendurada nesta roldana.", "No grill hangs from this pulley.");
@@ -107,15 +110,13 @@ public final class ModForgeTexts {
         g("crucible.5", "Passou do limite? Ele racha (3 vezes) e estoura: perde o cadinho e o metal pega fogo. Água esfria na hora, mas pode rachar a cerâmica quente.",
                 "Over its limit it cracks (3 times) and bursts: the crucible is lost and the metal sets fire. Water cools it at once, but may crack hot ceramic.");
 
-        g("forges.title", "As Três Forjas", "The Three Forges");
+        g("forges.title", "As Forjas", "The Forges");
         g("forges.one", "Forja 1x1", "1x1 Forge");
-        g("forges.one.text", "Um Chão da Forja: só o cadinho pequeno, 75% do calor (até 2.400 °C).", "One Forge Hearth: small crucible only, 75% of the heat (up to 2,400 °C).");
-        g("forges.slab", "Forja 3x3 com Laje", "3x3 Forge with Slab");
-        g("forges.slab.text", "8 chãos em volta e a Laje de Aquecimento no meio: cadinho de qualquer tamanho ou uma peça para reaquecer. Calor = média dos 8 (até 3.500 °C).",
-                "8 hearths around the Heating Slab: a crucible of any size or a piece to reheat. Heat = the average of the 8 (up to 3,500 °C).");
+        g("forges.one.text", "Um Chão da Forja: só o cadinho pequeno (ou 1 peça para reaquecer), 75% do calor (até 2.400 °C).",
+                "One Forge Hearth: small crucible only (or 1 piece to reheat), 75% of the heat (up to 2,400 °C).");
         g("forges.bed", "Forja 3x3: o Leito", "3x3 Forge: the Bed");
-        g("forges.bed.text", "9 Chãos da Forja em 3x3 viram um leito só: a borda de pedra fica por fora e o combustível vai num monte no meio (até 64 peças), clicando em qualquer parte. Um cadinho de qualquer tamanho, só no meio, com todo o calor do leito (até 3.500 °C).",
-                "9 Forge Hearths in a 3x3 become one bed: the stone rim goes round the outside and the fuel heaps in the middle (up to 64 pieces), clicking any part. One crucible of any size, in the middle only, with all the bed's heat (up to 3,500 °C).");
+        g("forges.bed.text", "9 Chãos da Forja em 3x3 viram um leito só: a borda de pedra fica por fora e o combustível vai num monte no meio (até 64 peças), clicando em qualquer parte. Um cadinho de qualquer tamanho (ou até 3 peças para reaquecer), só no meio, com todo o calor do leito (até 3.500 °C).",
+                "9 Forge Hearths in a 3x3 become one bed: the stone rim goes round the outside and the fuel heaps in the middle (up to 64 pieces), clicking any part. One crucible of any size (or up to 3 pieces to reheat), in the middle only, with all the bed's heat (up to 3,500 °C).");
         g("forges.grill", "Forja 3x3: a Grelha", "3x3 Forge: the Grill");
         g("forges.grill.text", "No teto, a Roldana (até 8 blocos acima do leito). Clique na roldana com a Grelha: ela fica pendurada logo abaixo, presa na corrente. A Manivela pode ficar baixa, numa parede: clique nela com uma corrente de ferro e depois na roldana (até 8 blocos). Cada volta desce a grelha um bloco (agachado: sobe).",
                 "On the ceiling, the Pulley (up to 8 blocks over the bed). Click the pulley with the Grill: it hangs right under it, on its chain. The Crank can stay low, on a wall: click it with an iron chain, then the pulley (up to 8 blocks). Each turn lowers the grill a block (sneaking: raises it).");

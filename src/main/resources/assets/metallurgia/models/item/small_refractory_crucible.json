@@ -1,5 +1,5 @@
 {
-  "parent": "metallurgia:item/crucible_small",
+  "parent": "metallurgia:item/crucible_small_banded",
   "textures": {
     "crucible": "metallurgia:block/crucible_refractory"
   }

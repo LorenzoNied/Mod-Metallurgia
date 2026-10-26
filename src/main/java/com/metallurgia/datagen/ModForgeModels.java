@@ -11,7 +11,6 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
@@ -49,8 +48,24 @@ public final class ModForgeModels {
                         .select(Direction.SOUTH, BlockModelGenerators.plainVariant(crank).with(BlockModelGenerators.Y_ROT_180))
                         .select(Direction.WEST, BlockModelGenerators.plainVariant(crank).with(BlockModelGenerators.Y_ROT_270))));
         itemModels.itemModelOutput.accept(ModItems.FORGE_CRANK.get(), ItemModelUtils.plainModel(id("block/forge_crank_item")));
-        // The tuyere: stone with the pipe's mouth on the front (textures tuyere_front, tuyere_side, tuyere_top).
-        blockModels.createHorizontallyRotatedBlock(ModBlocks.TUYERE.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        // The bellows: the fixed part (the top board and leather move in BellowsRenderer), nozzle away from FACING; the whole bellows in the hand.
+        Identifier bellows = id("block/forge_bellows");
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.BELLOWS.get()).with(
+                PropertyDispatch.initial(com.metallurgia.furnace.BellowsBlock.FACING)
+                        .select(Direction.SOUTH, BlockModelGenerators.plainVariant(bellows))
+                        .select(Direction.WEST, BlockModelGenerators.plainVariant(bellows).with(BlockModelGenerators.Y_ROT_90))
+                        .select(Direction.NORTH, BlockModelGenerators.plainVariant(bellows).with(BlockModelGenerators.Y_ROT_180))
+                        .select(Direction.EAST, BlockModelGenerators.plainVariant(bellows).with(BlockModelGenerators.Y_ROT_270))));
+        itemModels.itemModelOutput.accept(ModItems.BELLOWS.get(), ItemModelUtils.plainModel(id("block/forge_bellows_item")));
+        // The tuyere: masonry with a clay nozzle on the front (hand-made model, front to the north), turned by facing.
+        Identifier tuyere = id("block/forge_tuyere");
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.TUYERE.get()).with(
+                PropertyDispatch.initial(com.metallurgia.forge.TuyereBlock.FACING)
+                        .select(Direction.NORTH, BlockModelGenerators.plainVariant(tuyere))
+                        .select(Direction.EAST, BlockModelGenerators.plainVariant(tuyere).with(BlockModelGenerators.Y_ROT_90))
+                        .select(Direction.SOUTH, BlockModelGenerators.plainVariant(tuyere).with(BlockModelGenerators.Y_ROT_180))
+                        .select(Direction.WEST, BlockModelGenerators.plainVariant(tuyere).with(BlockModelGenerators.Y_ROT_270))));
+        itemModels.itemModelOutput.accept(ModItems.TUYERE.get(), ItemModelUtils.plainModel(tuyere));
         for (Block block : new Block[]{ModBlocks.SMALL_CRUCIBLE.get(), ModBlocks.MEDIUM_CRUCIBLE.get(), ModBlocks.LARGE_CRUCIBLE.get()}) {
             blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(id("block/crucible_particles"))));
         }

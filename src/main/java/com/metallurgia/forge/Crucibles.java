@@ -49,12 +49,19 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Crucibles {
     public static final int CERAMIC_LIMIT = 1800, REFRACTORY_LIMIT = 4000, MAX_CRACKS = 3;
+    /** Soot: one more every 10 seconds in a fire of at least 500 °C, up to this (about 17 minutes of work). */
+    public static final int MAX_SOOT = 100, SOOT_HEAT = 500, SOOT_TICKS = 200;
     /** Above this a crucible (or a piece) burns bare hands. */
     public static final int HOT = 100;
 
     private static final RecipeManager.CachedCheck<SingleRecipeInput, MeltingRecipe> MELTING = RecipeManager.createCheck(ModRecipes.MELTING.get());
 
     private Crucibles() {}
+
+    /** How sooty this crucible is, 0-100. */
+    public static int soot(ItemStack crucible) {
+        return crucible.getOrDefault(ModDataComponents.CRUCIBLE_SOOT.get(), 0);
+    }
 
     public static boolean isCrucible(ItemStack stack) {
         return stack.getItem() instanceof CrucibleItem;
@@ -177,6 +184,11 @@ public final class Crucibles {
         float temperature = temperature(crucible, now);
         float rate = (float) (heat > temperature ? FurnaceConfig.CRUCIBLE_HEATING_RATE.get() * size(crucible).heating : FurnaceConfig.CRUCIBLE_COOLING_RATE.get()) / 20F;
         temperature += Math.max(-rate, Math.min(rate, heat - temperature));
+        // The fire blackens it, little by little.
+        if (heat >= SOOT_HEAT && now % SOOT_TICKS == 0) {
+            int soot = soot(crucible);
+            if (soot < MAX_SOOT) crucible.set(ModDataComponents.CRUCIBLE_SOOT.get(), soot + 1);
+        }
 
         List<CrucibleContents.Solid> solids = new ArrayList<>(c.solids());
         Map<Metal, Integer> liquid = new LinkedHashMap<>();

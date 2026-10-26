@@ -239,14 +239,7 @@ public class ModModelProvider extends FabricModelProvider {
     // ---- bellows (phase 6), alloys (phase 7), furnace levels (phase 8) ----
 
     private void laterPhaseModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        // Medieval bellows: hand-made model (models/block/bellows.json).
-        medievalBellows(blockModels, itemModels, ModBlocks.BELLOWS.get(), "bellows");
-        // Heating slab: a bottom slab with a glowing grate on top.
-        Identifier slab = ModelTemplates.SLAB_BOTTOM.create(ModBlocks.HEATING_SLAB.get(), new TextureMapping()
-                .put(TextureSlot.BOTTOM, new Material(id("block/heating_slab_side")))
-                .put(TextureSlot.TOP, new Material(id("block/heating_slab_top")))
-                .put(TextureSlot.SIDE, new Material(id("block/heating_slab_side"))), blockModels.modelOutput);
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.HEATING_SLAB.get(), BlockModelGenerators.plainVariant(slab)));
+        // (The bellows are made with the forge, in ModForgeModels.)
         for (Item item : List.of(ModItems.COAL_DUST.get(), ModItems.REFRACTORY_BRICK.get())) {
             itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
@@ -294,18 +287,6 @@ public class ModModelProvider extends FabricModelProvider {
                     ItemDisplayContext.FIRST_PERSON_LEFT_HAND, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, ItemDisplayContext.THIRD_PERSON_LEFT_HAND), tongs));
         }
         itemModels.itemModelOutput.accept(item, byShape);
-    }
-
-    /** A medieval bellows model turned so its nozzle points away from FACING (into the furnace). */
-    private static void medievalBellows(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String model) {
-        Identifier id = id("block/" + model);
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
-                PropertyDispatch.initial(BellowsBlock.FACING)
-                        .select(Direction.SOUTH, BlockModelGenerators.plainVariant(id))
-                        .select(Direction.WEST, BlockModelGenerators.plainVariant(id).with(BlockModelGenerators.Y_ROT_90))
-                        .select(Direction.NORTH, BlockModelGenerators.plainVariant(id).with(BlockModelGenerators.Y_ROT_180))
-                        .select(Direction.EAST, BlockModelGenerators.plainVariant(id).with(BlockModelGenerators.Y_ROT_270))));
-        itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(id));
     }
 
     private static final TextureSlot ORE_BASE = TextureSlot.create("base");

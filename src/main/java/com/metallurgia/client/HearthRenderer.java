@@ -54,6 +54,7 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
         float burnLeft, temperature;
         int ash, pieces;
         BedPart part = BedPart.SINGLE;
+        final List<ItemStackRenderState> reheating = new ArrayList<>();
         final CrucibleRenderer.View crucible = new CrucibleRenderer.View();
     }
 
@@ -94,6 +95,26 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
         state.temperature = hearth.temperature();
         state.ash = hearth.ash();
         CrucibleRenderer.extract(hearth.getLevel(), hearth.crucible(), resolver, state.crucible);
+        state.reheating.clear();
+        for (int i = 0; i < hearth.pieces().size(); i++) {
+            ItemStackRenderState item = new ItemStackRenderState();
+            resolver.updateForTopItem(item, hearth.pieces().get(i), ItemDisplayContext.FIXED, hearth.getLevel(), null, 50 + i);
+            state.reheating.add(item);
+        }
+    }
+
+    /** Cast pieces lying flat on the embers (with some thickness), around a point. */
+    private static void submitPieces(State state, PoseStack pose, SubmitNodeCollector collector, float x, float y, float z, float spread) {
+        for (int i = 0; i < state.reheating.size(); i++) {
+            double a = Math.toRadians(i * 120 + 30);
+            pose.pushPose();
+            pose.translate(x + (state.reheating.size() > 1 ? spread * (float) Math.cos(a) : 0), y, z + (state.reheating.size() > 1 ? spread * (float) Math.sin(a) : 0));
+            pose.rotateDegrees(Axis.YP, 25 + i * 120);
+            pose.rotateDegrees(Axis.XP, 90);
+            pose.scale(0.4F, 0.4F, 0.4F * 4);
+            state.reheating.get(i).submit(pose, collector, ForgeDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+            pose.popPose();
+        }
     }
 
     @Override
@@ -136,13 +157,15 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
             collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(GLOW), (p, b) ->
                     ForgeDraw.box(p, b, 2F / 16F, base, 2F / 16F, 14F / 16F, base + height, 14F / 16F, color, ForgeDraw.FULL_BRIGHT, 1));
         }
-        // A small crucible sits on the embers.
+        // A small crucible sits on the embers (or a piece lies there to reheat).
+        float onTop = base + (pile.size() > 4 ? 2.6F : pile.isEmpty() ? 0 : 1.4F) / 16F;
         if (state.crucible.present) {
             pose.pushPose();
-            pose.translate(0.5, base + (pile.size() > 4 ? 2.6F : pile.isEmpty() ? 0 : 1.4F) / 16F, 0.5);
+            pose.translate(0.5, onTop, 0.5);
             CrucibleRenderer.draw(state.crucible, pose, collector, state.lightCoords);
             pose.popPose();
         }
+        submitPieces(state, pose, collector, 0.5F, onTop + 0.02F, 0.5F, 0);
     }
 
     // ---- the heap of a 3x3 bed ----
@@ -229,13 +252,14 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
             item.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
-        // The crucible sits on the heap, sunk a little into it (two fifths of the heap's height).
+        // The crucible sits on the heap, sunk a little into it (two fifths of the heap's height); or the pieces lie on it to reheat.
         if (state.crucible.present) {
             pose.pushPose();
             pose.translate(0.5, base + peak * 0.6F / 16F, 0.5);
             CrucibleRenderer.draw(state.crucible, pose, collector, state.lightCoords);
             pose.popPose();
         }
+        submitPieces(state, pose, collector, 0.5F, base + (peak * 0.8F + 0.3F) / 16F, 0.5F, 0.3F);
     }
 
     /**
