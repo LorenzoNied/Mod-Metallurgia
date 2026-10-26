@@ -25,6 +25,8 @@ public final class ModBlockEntities {
                     ModBlocks.SMALL_CRUCIBLE.get(), ModBlocks.MEDIUM_CRUCIBLE.get(), ModBlocks.LARGE_CRUCIBLE.get()).build());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.GrillBlockEntity>> FORGE_GRILL =
             BLOCK_ENTITIES.register("forge_grill", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.GrillBlockEntity::new, ModBlocks.FORGE_GRILL.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.CrankBlockEntity>> FORGE_CRANK =
+            BLOCK_ENTITIES.register("forge_crank", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.CrankBlockEntity::new, ModBlocks.FORGE_CRANK.get()).build());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CastingMoldBlockEntity>> CASTING_MOLD =
             BLOCK_ENTITIES.register("casting_mold", () -> FabricBlockEntityTypeBuilder.create(CastingMoldBlockEntity::new, ModBlocks.CASTING_MOLD.get()).build());

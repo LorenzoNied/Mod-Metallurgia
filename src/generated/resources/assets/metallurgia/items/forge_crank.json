@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/forge_crank"
+    "model": "metallurgia:block/forge_crank_item"
   }
 }

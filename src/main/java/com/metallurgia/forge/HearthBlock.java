@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -39,7 +40,9 @@ import org.jspecify.annotations.Nullable;
  * The forge hearth: a stone bed where fuel burns (up to 8 pieces, piled up). It is the floor of every forge:
  * - alone (1x1): a small crucible goes on the embers;
  * - 8 around a heating slab (3x3): the slab takes crucibles of any size and pieces to reheat;
- * - 9 under the grill (3x3): the grill hangs over them on a chain, closer = hotter.
+ * - 9 in a 3x3: they join into one bed ({@link ForgeBeds}) with one pile of up to 64 pieces heaped in the
+ *   middle and a crucible of any size on it; the grill can hang over it on a chain, closer = hotter. A grill
+ *   lowered onto the bed covers it: crucibles and pieces then go on the grill.
  * Click with fuel to add a piece (sneaking: as many as fit), with flint and steel or a fire charge
  * to light it (the fire spreads to the hearths it touches), with a shovel to clear the ash, with water
  * to put it out; an empty hand takes back fuel that is not burning. It glows with its heat.
@@ -48,12 +51,14 @@ public class HearthBlock extends BaseEntityBlock {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     /** 0 cold, 1 dark red, 2 red, 3 orange, 4 yellow, 5 white, 6 blue-white (see {@link HeatColor#step}). */
     public static final IntegerProperty HEAT = IntegerProperty.create("heat", 0, 6);
+    /** Alone, or which of the nine places of a 3x3 bed (set by {@link ForgeBeds}). */
+    public static final EnumProperty<BedPart> PART = EnumProperty.create("part", BedPart.class);
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 12, 16);
     private static final int[] LIGHT = {0, 6, 8, 10, 12, 14, 15};
 
     public HearthBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(HEAT, 0));
+        registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(HEAT, 0).setValue(PART, BedPart.SINGLE));
     }
 
     public static int light(BlockState state) {
@@ -63,7 +68,31 @@ public class HearthBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT, HEAT);
+        builder.add(LIT, HEAT, PART);
+    }
+
+    /** A new hearth: next tick, see whether it completes (or joins) a 3x3 bed. */
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!oldState.is(this) && !level.isClientSide()) level.scheduleTick(pos, this, 1);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        ForgeBeds.update(level, pos);
+    }
+
+    /** A hearth gone: the bed it was part of comes apart. */
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+        ForgeBeds.update(level, pos);
+    }
+
+    /** The grill lowered right onto this bed (it covers the floor), or null. */
+    static @Nullable GrillBlockEntity loweredGrill(Level level, HearthBlockEntity hearth) {
+        return hearth.isBedCenter() && level.getBlockEntity(hearth.getBlockPos().above()) instanceof GrillBlockEntity grill ? grill : null;
     }
 
     @Override
@@ -83,7 +112,15 @@ public class HearthBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof HearthBlockEntity hearth)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!(level.getBlockEntity(pos) instanceof HearthBlockEntity clicked)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        // Any part of a bed works the bed: the pile and the crucible are in its middle.
+        HearthBlockEntity hearth = clicked.master();
+        pos = hearth.getBlockPos();
+        GrillBlockEntity grill = loweredGrill(level, hearth);
+        if (grill != null && (Crucibles.isCrucible(stack) || com.metallurgia.casting.TongsItem.isTongs(stack) || ForgeInteractions.mightMelt(stack)
+                || Reheat.canReheat(stack) || ForgeInteractions.isWater(stack) && grill.hasCrucible())) {
+            return GrillBlock.interact(grill, stack, level, player, hand, hit.getLocation());
+        }
         if (ModDataMaps.fuel(stack) != null) {
             if (!level.isClientSide()) {
                 int added = 0;
@@ -119,6 +156,10 @@ public class HearthBlock extends BaseEntityBlock {
         }
         InteractionResult crucible = ForgeInteractions.useItem(hearth, stack, level, pos, player, hand);
         if (crucible != null) return crucible;
+        if (hearth.isBedCenter() && Crucibles.isCrucible(stack)) {
+            ForgeInteractions.tell(player, "metallurgia.hearth.crucible_taken"); // one crucible, in the middle
+            return InteractionResult.SUCCESS;
+        }
         if (ForgeInteractions.isWater(stack) && hearth.isLit()) {
             if (level instanceof ServerLevel server) {
                 hearth.extinguish(server);
@@ -132,7 +173,11 @@ public class HearthBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof HearthBlockEntity hearth)) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof HearthBlockEntity clicked)) return InteractionResult.PASS;
+        HearthBlockEntity hearth = clicked.master();
+        pos = hearth.getBlockPos();
+        GrillBlockEntity grill = loweredGrill(level, hearth);
+        if (grill != null && !grill.isEmpty()) return GrillBlock.takeFrom(grill, level, player, hit.getLocation());
         InteractionResult crucible = ForgeInteractions.useEmpty(hearth, level, pos, player);
         if (crucible != null) return crucible;
         if (!level.isClientSide()) {
@@ -153,12 +198,20 @@ public class HearthBlock extends BaseEntityBlock {
         super.stepOn(level, pos, state, entity);
     }
 
-    /** Sparks, small flames and smoke while it burns; more and brighter the hotter it is. */
+    /** The color of the sparks at each heat step (see {@link HeatColor#step}). */
+    private static final int[] SPARK_TEMPERATURE = {0, 650, 900, 1200, 1550, 2400, 3400};
+
+    /** Sparks in the color of the heat, small flames and smoke while it burns; more and brighter the hotter it is. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         int heat = state.getValue(HEAT);
         if (!state.getValue(LIT) && heat == 0) return;
         double x = pos.getX() + 0.2 + random.nextDouble() * 0.6, y = pos.getY() + 0.85, z = pos.getZ() + 0.2 + random.nextDouble() * 0.6;
+        // A bed's pile is heaped in its middle: the sparks rise higher there.
+        if (state.getValue(PART) == BedPart.CENTER) y += 0.35;
+        if (heat >= 1 && random.nextInt(Math.max(1, 4 - heat / 2)) == 0) {
+            level.addParticle(new net.minecraft.core.particles.DustParticleOptions(HeatColor.rgb(SPARK_TEMPERATURE[heat]), 0.6F + heat * 0.1F), x, y, z, 0, 0.04, 0);
+        }
         if (state.getValue(LIT) && random.nextInt(3) == 0) level.addParticle(ParticleTypes.SMOKE, x, y + 0.1, z, 0, 0.03, 0);
         if (heat >= 1 && random.nextInt(5 - Math.min(4, heat / 2)) == 0) level.addParticle(ParticleTypes.SMALL_FLAME, x, y, z, 0, 0.01, 0);
         if (heat >= 3 && random.nextInt(4) == 0) level.addParticle(ParticleTypes.LAVA, x, y, z, 0, 0, 0);

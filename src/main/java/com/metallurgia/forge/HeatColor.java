@@ -8,7 +8,7 @@ package com.metallurgia.forge;
 public final class HeatColor {
     /** Temperature (°C) and RGB color of each step; colors in between are blended. */
     public static final int[][] STOPS = {
-            {450, 0x3A0C06}, {600, 0x6A1004}, {750, 0xA81806}, {900, 0xD8340A}, {1050, 0xF2600E},
+            {450, 0x5C1208}, {600, 0x941A08}, {750, 0xCC240A}, {900, 0xF2420C}, {1050, 0xFF6A10},
             {1200, 0xFF8A1C}, {1350, 0xFFB23A}, {1500, 0xFFD666}, {1800, 0xFFEEA8}, {2300, 0xFFFBE6},
             {2800, 0xFFFFFF}, {3300, 0xDDEBFF}, {4000, 0xB8D2FF}};
 
@@ -30,9 +30,10 @@ public final class HeatColor {
         return STOPS[STOPS.length - 1][1];
     }
 
-    /** How strong the glow is: 0 below 450 °C (no visible light), 1 from about 1050 °C. */
+    /** How strong the glow is: 0 below 420 °C (no visible light), a clear dull red from there, 1 from about 920 °C. */
     public static float strength(float temperature) {
-        return Math.max(0F, Math.min(1F, (temperature - 450F) / 600F));
+        if (temperature < 420F) return 0F;
+        return 0.3F + 0.7F * Math.min(1F, (temperature - 420F) / 500F);
     }
 
     /** Heat step 0-6 of a hearth (its block light): cold, dark red, red, orange, yellow, white, blue-white. */

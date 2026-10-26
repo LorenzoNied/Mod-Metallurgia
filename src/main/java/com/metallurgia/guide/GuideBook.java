@@ -136,6 +136,7 @@ public final class GuideBook {
             chapter("forges", () -> ModItems.FORGE_GRILL.toStack(),
                     heading("forges.one"), text("forges.one.text"),
                     heading("forges.slab"), text("forges.slab.text"), recipe("heating_slab"),
+                    heading("forges.bed"), text("forges.bed.text"),
                     heading("forges.grill"), text("forges.grill.text"), recipe("forge_grill"), recipe("forge_pulley"), recipe("forge_crank"),
                     text("forges.grill.heat"), note("forges", 8)),
             chapter("bellows", () -> ModItems.BELLOWS.toStack(),

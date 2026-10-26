@@ -3,6 +3,7 @@ package com.metallurgia.client;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.metallurgia.forge.GrillBlock;
 import com.metallurgia.forge.GrillBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -16,19 +17,29 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
-/** Draws the crucible in the middle of the grill and the pieces lying at its corners. */
+/**
+ * Draws what is on the grill (a crucible in each of three corners, the pieces in the fourth) and its chain: from
+ * the pulley straight down to a ring above the grill, and from the ring to the grill's four corners.
+ */
 public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, GrillRenderer.State> {
     private static final float TOP = 2 / 16F;
-    private static final float[][] CORNERS = {{3.5F, 3.5F}, {12.5F, 3.5F}, {3.5F, 12.5F}, {12.5F, 12.5F}};
+    /** How high over the grill the four chains meet at the ring. */
+    private static final float RING = 0.8F;
 
     public static class State extends BlockEntityRenderState {
         final List<ItemStackRenderState> pieces = new ArrayList<>();
-        final CrucibleRenderer.View crucible = new CrucibleRenderer.View();
+        final List<CrucibleRenderer.View> crucibles = new ArrayList<>();
+        boolean alongZ;
+        /** How far above the grill the pulley is, in blocks (0: no pulley). */
+        int pulleyHeight;
     }
 
     private final ItemModelResolver resolver;
@@ -43,6 +54,11 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
     }
 
     @Override
+    public boolean shouldRenderOffScreen() {
+        return true; // the chain goes up to the pulley
+    }
+
+    @Override
     public void extractRenderState(GrillBlockEntity grill, State state, float partialTicks, Vec3 cameraPosition,
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(grill, state, partialTicks, cameraPosition, breakProgress);
@@ -53,25 +69,53 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
             resolver.updateForTopItem(item, piece, ItemDisplayContext.FIXED, grill.getLevel(), null, seed++);
             state.pieces.add(item);
         }
-        CrucibleRenderer.extract(grill.getLevel(), grill.crucible(), resolver, state.crucible);
+        state.crucibles.clear();
+        for (ItemStack crucible : grill.crucibles()) {
+            CrucibleRenderer.View view = new CrucibleRenderer.View();
+            CrucibleRenderer.extract(grill.getLevel(), crucible, resolver, view);
+            state.crucibles.add(view);
+        }
+        state.alongZ = grill.getBlockState().getValue(GrillBlock.AXIS) == Direction.Axis.Z;
+        BlockPos pulley = grill.pulley();
+        state.pulleyHeight = pulley == null ? 0 : pulley.getY() - grill.getBlockPos().getY();
     }
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-        for (int i = 0; i < state.pieces.size() && i < CORNERS.length; i++) {
+        pose.pushPose();
+        // A grill along Z is one along X turned a quarter round its middle.
+        if (state.alongZ) {
+            pose.translate(0.5, 0, 0.5);
+            pose.rotateDegrees(Axis.YP, -90);
+            pose.translate(-0.5, 0, -0.5);
+        }
+        for (int i = 0; i < state.pieces.size() && i < GrillBlockEntity.PIECE_SPOTS.length; i++) {
             pose.pushPose();
-            pose.translate(CORNERS[i][0] / 16F, TOP + 0.01F, CORNERS[i][1] / 16F);
-            pose.rotateDegrees(Axis.YP, 45 + i * 90);
+            pose.translate(GrillBlockEntity.PIECE_SPOTS[i][0] / 16F, TOP + 0.01F, GrillBlockEntity.PIECE_SPOTS[i][1] / 16F);
+            pose.rotateDegrees(Axis.YP, 20 + i * 70);
             pose.rotateDegrees(Axis.XP, 90);
-            pose.scale(0.38F, 0.38F, 0.38F);
+            pose.scale(0.32F, 0.32F, 0.32F);
             state.pieces.get(i).submit(pose, collector, ForgeDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
-        if (state.crucible.present) {
+        for (int i = 0; i < state.crucibles.size() && i < GrillBlockEntity.MAX_CRUCIBLES; i++) {
             pose.pushPose();
-            pose.translate(0.5, TOP, 0.5);
-            CrucibleRenderer.draw(state.crucible, pose, collector, state.lightCoords);
+            pose.translate(GrillBlockEntity.CORNERS[i][0] / 16F, TOP, GrillBlockEntity.CORNERS[i][1] / 16F);
+            CrucibleRenderer.draw(state.crucibles.get(i), pose, collector, state.lightCoords);
             pose.popPose();
+        }
+        pose.popPose();
+        // The chain: pulley down to the ring, ring out to the corners.
+        if (state.pulleyHeight > 0) {
+            Vector3f top = new Vector3f(0.5F, state.pulleyHeight + 7 / 16F, 0.5F);
+            Vector3f ring = new Vector3f(0.5F, TOP + RING, 0.5F);
+            ChainDraw.chain(pose, collector, top, ring, 0, state.lightCoords);
+            float corner = (GrillBlockEntity.HALF - 1) / 16F;
+            for (int sx = -1; sx <= 1; sx += 2) {
+                for (int sz = -1; sz <= 1; sz += 2) {
+                    ChainDraw.chain(pose, collector, ring, new Vector3f(0.5F + sx * corner, TOP, 0.5F + sz * corner), 0, state.lightCoords);
+                }
+            }
         }
     }
 }

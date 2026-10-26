@@ -363,39 +363,107 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /**
-     * The grill hangs from the pulley on a chain; the crank moves it down to the embers and up again, carrying its crucible.
-     * Right over 9 hearths it gets 110% of their heat, 25% less per block higher.
-     */
+    /** Nine hearths in a 3x3 build one bed: their fuel heaps in the middle (up to 64), one crucible of any size in the middle; breaking one undoes it. */
     @GameTest
+    public void forgeBed(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos center = new BlockPos(2, 1, 2);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) helper.setBlock(center.offset(dx, 0, dz), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        }
+        // Fuel on two hearths before they join (the bed forms on the next tick; here at once).
+        for (int i = 0; i < 8; i++) {
+            helper.getBlockEntity(center.west(), HearthBlockEntity.class).addFuel(new ItemStack(Items.COAL));
+            helper.getBlockEntity(center, HearthBlockEntity.class).addFuel(new ItemStack(Items.COAL));
+        }
+        com.metallurgia.forge.ForgeBeds.update(level, helper.absolutePos(center));
+        helper.assertTrue(helper.getBlockState(center).getValue(com.metallurgia.forge.HearthBlock.PART) == com.metallurgia.forge.BedPart.CENTER, "The middle is the bed's center");
+        helper.assertTrue(helper.getBlockState(center.north().east()).getValue(com.metallurgia.forge.HearthBlock.PART) == com.metallurgia.forge.BedPart.NORTH_EAST, "A corner knows its place");
+        HearthBlockEntity middle = helper.getBlockEntity(center, HearthBlockEntity.class);
+        HearthBlockEntity west = helper.getBlockEntity(center.west(), HearthBlockEntity.class);
+        helper.assertTrue(middle.fuel().size() == 16 && west.fuel().isEmpty(), "The fuel heaps in the middle: " + middle.fuel().size() + " / " + west.fuel().size());
+        helper.assertTrue(west.master() == middle, "A side works the middle");
+        int added = 0;
+        while (west.master().addFuel(new ItemStack(Items.COAL))) added++;
+        helper.assertTrue(added == 48 && middle.fuel().size() == 64, "The heap takes 64 pieces, took " + (16 + added));
+        ItemStack large = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack();
+        helper.assertTrue(middle.fits(large) && !west.fits(large), "Any crucible in the middle");
+        middle.setCrucible(large);
+        middle.setTemperature(3000);
+        helper.assertTrue(Math.abs(middle.bedHeat() - 3000) < 1, "The middle's crucible gets the bed's heat");
+        // A hearth taken away: the bed comes apart, the middle keeps what a lone hearth holds.
+        helper.setBlock(center.east(), Blocks.AIR.defaultBlockState());
+        helper.assertTrue(helper.getBlockState(center).getValue(com.metallurgia.forge.HearthBlock.PART) == com.metallurgia.forge.BedPart.SINGLE, "No bed without nine hearths");
+        helper.assertTrue(middle.fuel().size() == 8 && middle.crucible().isEmpty(), "Back to 8 pieces and no large crucible: " + middle.fuel().size());
+        helper.succeed();
+    }
+
+    /**
+     * The grill is hung by clicking a pulley; its chain is drawn, not built. The crank moves it down to
+     * the embers and up again, carrying its crucibles: three medium or two large fit. Right over the bed
+     * it gets 110% of its heat, 25% less per block higher; it cannot come down onto a crucible on the bed,
+     * and it falls when its pulley goes.
+     */
+    @GameTest(maxTicks = 100)
     public void grillOnChain(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos center = new BlockPos(2, 1, 2);
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) helper.setBlock(center.offset(dx, 0, dz), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
         }
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) helper.getBlockEntity(center.offset(dx, 0, dz), HearthBlockEntity.class).setTemperature(1000);
-        }
-        BlockPos pulley = center.above(5), grill = center.above(3);
+        com.metallurgia.forge.ForgeBeds.update(level, helper.absolutePos(center));
+        HearthBlockEntity middle = helper.getBlockEntity(center, HearthBlockEntity.class);
+        middle.setTemperature(1000);
+        BlockPos pulley = center.above(5);
         helper.setBlock(pulley, ModBlocks.FORGE_PULLEY.get().defaultBlockState());
-        helper.setBlock(grill, ModBlocks.FORGE_GRILL.get().defaultBlockState());
-        Grills.hang(level, helper.absolutePos(grill));
-        helper.assertBlockPresent(Blocks.IRON_CHAIN, center.above(4));
-        helper.getBlockEntity(grill, GrillBlockEntity.class).setCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack());
-        float high = ForgeHeat.grill(level, helper.absolutePos(grill)); // 3 blocks up: 50%
-        helper.assertTrue(Math.abs(high - (20 + (1100 - 20) * 0.5F)) < 2, "3 blocks up: half the heat, got " + high);
         BlockPos pulleyAbs = helper.absolutePos(pulley);
-        helper.assertTrue(Grills.move(level, pulleyAbs, true) == null && Grills.move(level, pulleyAbs, true) == null, "The crank lowers it twice");
+        helper.assertTrue(Grills.hang(level, pulleyAbs, Direction.Axis.X) == null, "Hung on the pulley");
+        helper.assertBlockPresent(ModBlocks.FORGE_GRILL.get(), center.above(4));
+        GrillBlockEntity grill = helper.getBlockEntity(center.above(4), GrillBlockEntity.class);
+        // Three medium crucibles, or two large ones.
+        ItemStack largeA = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack(), largeB = largeA.copy();
+        helper.assertTrue(grill.addCrucible(largeA) && grill.addCrucible(largeB), "Two large crucibles fit");
+        helper.assertFalse(grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack()), "...and nothing beside them");
+        grill.slot(1).setCrucible(ItemStack.EMPTY);
+        grill.slot(0).setCrucible(ItemStack.EMPTY);
+        for (int i = 0; i < 3; i++) helper.assertTrue(grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.MEDIUM).toStack()), "Medium crucible " + (i + 1) + " fits");
+        helper.assertFalse(grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack()), "Three is the most");
+        float high = ForgeHeat.grill(level, helper.absolutePos(center.above(4))); // 4 blocks up: 25%
+        helper.assertTrue(Math.abs(high - (20 + (1100 - 20) * 0.25F)) < 2, "4 blocks up: a quarter of the heat, got " + high);
+        for (int i = 0; i < 3; i++) helper.assertTrue(Grills.move(level, pulleyAbs, true) == null, "The crank lowers it, turn " + (i + 1));
         helper.assertBlockPresent(ModBlocks.FORGE_GRILL.get(), center.above(1));
-        helper.assertBlockPresent(Blocks.IRON_CHAIN, center.above(3));
+        helper.assertBlockPresent(Blocks.AIR, center.above(2));
         helper.assertTrue(Math.abs(ForgeHeat.grill(level, helper.absolutePos(center.above(1))) - 1100) < 2, "Right over the embers: 110%");
         helper.assertTrue("metallurgia.grill.bottom".equals(Grills.move(level, pulleyAbs, true)), "It cannot go into the hearths");
-        var moved = helper.getBlockEntity(center.above(1), GrillBlockEntity.class);
-        helper.assertTrue(Crucibles.isCrucible(moved.crucible()), "The crucible moved with the grill");
+        helper.assertTrue(helper.getBlockEntity(center.above(1), GrillBlockEntity.class).crucibles().size() == 3, "The crucibles moved with the grill");
         helper.assertTrue(Grills.move(level, pulleyAbs, false) == null, "Sneaking raises it");
         helper.assertBlockPresent(ModBlocks.FORGE_GRILL.get(), center.above(2));
-        helper.assertBlockPresent(Blocks.AIR, center.above(1));
+        // A crucible in the middle of the bed: the grill cannot come down onto it.
+        middle.setCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
+        helper.assertTrue("metallurgia.grill.crucible_below".equals(Grills.move(level, pulleyAbs, true)), "A crucible below stops it");
+        // Without its pulley the grill falls (drops).
+        helper.setBlock(pulley, Blocks.AIR.defaultBlockState());
+        helper.succeedWhen(() -> helper.assertBlockNotPresent(ModBlocks.FORGE_GRILL.get(), center.above(2)));
+    }
+
+    /** A crank links to a pulley with an iron chain (click the crank, then the pulley), up to 8 blocks away, and then turns that pulley. */
+    @GameTest
+    public void crankLink(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        BlockPos pulley = new BlockPos(1, 7, 1), near = new BlockPos(1, 2, 6), far = new BlockPos(9, 1, 9);
+        helper.setBlock(pulley, ModBlocks.FORGE_PULLEY.get().defaultBlockState());
+        helper.setBlock(near, ModBlocks.FORGE_CRANK.get().defaultBlockState());
+        helper.setBlock(far, ModBlocks.FORGE_CRANK.get().defaultBlockState());
+        ItemStack chains = new ItemStack(Items.IRON_CHAIN, 3);
+        com.metallurgia.forge.CrankLinks.start(level, player, helper.absolutePos(far));
+        com.metallurgia.forge.CrankLinks.finish(level, player, chains, helper.absolutePos(pulley));
+        helper.assertTrue(helper.getBlockEntity(far, com.metallurgia.forge.CrankBlockEntity.class).pulley() == null && chains.getCount() == 3, "Too far: no link");
+        com.metallurgia.forge.CrankLinks.start(level, player, helper.absolutePos(near));
+        com.metallurgia.forge.CrankLinks.finish(level, player, chains, helper.absolutePos(pulley));
+        helper.assertTrue(helper.absolutePos(pulley).equals(helper.getBlockEntity(near, com.metallurgia.forge.CrankBlockEntity.class).pulley()), "Linked");
+        helper.assertTrue(chains.getCount() == 2, "The link costs a chain");
+        helper.assertTrue(helper.absolutePos(pulley).equals(com.metallurgia.forge.CrankBlock.pulley(level, helper.absolutePos(near), helper.getBlockState(near))), "The crank turns that pulley");
         helper.succeed();
     }
 

@@ -53,6 +53,14 @@ public class ModClientGameTests implements FabricClientGameTest {
         hearth.setTemperature(temperature);
     }
 
+    /** The pile of a 3x3 bed (in its middle), lit, at a given temperature. */
+    private static void hearthFuel(ServerLevel level, BlockPos center, net.minecraft.world.item.Item fuel, int count, int temperature) {
+        var hearth = (HearthBlockEntity) level.getBlockEntity(center);
+        for (int i = 0; i < count; i++) hearth.addFuel(new net.minecraft.world.item.ItemStack(fuel));
+        hearth.light(level);
+        hearth.setTemperature(temperature);
+    }
+
     /** A crucible item with these pieces, this much molten metal, at this temperature, with these cracks. */
     private static net.minecraft.world.item.ItemStack crucible(ServerLevel level, CrucibleSize size, boolean refractory, List<net.minecraft.world.item.ItemStack> pieces,
                                                                Metal metal, int amount, int temperature, int cracks) {
@@ -98,12 +106,22 @@ public class ModClientGameTests implements FabricClientGameTest {
                         Metal.IRON, 270, 1600, 0));
                 // 3x3 with the grill: brasanium dust, blue-white; the grill 2 blocks up on its chain, a large crucible of molten gold.
                 BlockPos bed = origin.offset(4, 0, 0);
-                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) hearth(level, bed.offset(dx, 0, dz), ModItems.BRASANIUM_DUST.get(), 8, 3300);
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) level.setBlockAndUpdate(bed.offset(dx, 0, dz), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+                com.metallurgia.forge.ForgeBeds.update(level, bed);
+                hearthFuel(level, bed, ModItems.BRASANIUM_DUST.get(), 40, 3300);
                 level.setBlockAndUpdate(bed.above(5), ModBlocks.FORGE_PULLEY.get().defaultBlockState());
-                level.setBlockAndUpdate(bed.above(5).east(), ModBlocks.FORGE_CRANK.get().defaultBlockState().setValue(com.metallurgia.forge.CrankBlock.FACING, Direction.EAST));
-                level.setBlockAndUpdate(bed.above(2), ModBlocks.FORGE_GRILL.get().defaultBlockState());
-                com.metallurgia.forge.Grills.hang(level, bed.above(2));
-                ((com.metallurgia.forge.GrillBlockEntity) level.getBlockEntity(bed.above(2))).setCrucible(crucible(level, CrucibleSize.LARGE, true, List.of(), Metal.GOLD, 810, 1300, 0));
+                com.metallurgia.forge.Grills.hang(level, bed.above(5), Direction.Axis.X);
+                com.metallurgia.forge.Grills.move(level, bed.above(5), true);
+                com.metallurgia.forge.Grills.move(level, bed.above(5), true);
+                var grill = (com.metallurgia.forge.GrillBlockEntity) level.getBlockEntity(bed.above(2));
+                grill.addCrucible(crucible(level, CrucibleSize.MEDIUM, true, List.of(), Metal.GOLD, 400, 1300, 0));
+                grill.addCrucible(crucible(level, CrucibleSize.MEDIUM, true, List.of(), Metal.COPPER, 300, 1200, 0));
+                grill.addCrucible(crucible(level, CrucibleSize.MEDIUM, false, List.of(new net.minecraft.world.item.ItemStack(ModItems.RAW.get(Metal.TIN).get())), null, 0, 600, 0));
+                grill.addPiece(com.metallurgia.casting.CastPieces.cold(Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey("katana_blade")));
+                // The crank low on a wall beside the forge, its chain up to the pulley.
+                level.setBlockAndUpdate(bed.offset(3, 1, 1), Blocks.STONE_BRICKS.defaultBlockState());
+                level.setBlockAndUpdate(bed.offset(3, 1, 0), ModBlocks.FORGE_CRANK.get().defaultBlockState().setValue(com.metallurgia.forge.CrankBlock.FACING, Direction.NORTH));
+                ((com.metallurgia.forge.CrankBlockEntity) level.getBlockEntity(bed.offset(3, 1, 0))).setPulley(bed.above(5));
                 level.setBlockAndUpdate(bed.east(2), ModBlocks.TUYERE.get().defaultBlockState().setValue(com.metallurgia.forge.TuyereBlock.FACING, Direction.WEST));
                 level.setBlockAndUpdate(bed.east(3), ModBlocks.BELLOWS.get().defaultBlockState().setValue(com.metallurgia.furnace.BellowsBlock.FACING, Direction.EAST));
                 // On the ground in front: a cold crucible with ore inside, and a cracked one.
@@ -125,6 +143,9 @@ public class ModClientGameTests implements FabricClientGameTest {
             look(world, forge, 4.5, 4.0, 5.5, 180, 32);
             context.waitTicks(20);
             context.takeScreenshot("metallurgia_forge_grill");
+            look(world, forge, 6.2, 3.4, 2.6, 135, 48);
+            context.waitTicks(20);
+            context.takeScreenshot("metallurgia_forge_bed");
             look(world, forge, 0.5, 0, 8.5, 180, 0);
 
             // The display blocks in a row, each with an iron sword (to check the items sit right).

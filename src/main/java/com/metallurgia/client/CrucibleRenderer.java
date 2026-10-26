@@ -120,7 +120,7 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         float w = view.size.width * ForgeDraw.P, h = view.size.height() * ForgeDraw.P, t = ForgeDraw.P, half = w / 2;
         float glow = HeatColor.strength(view.temperature);
         int heat = HeatColor.rgb(view.temperature);
-        int wallColor = ForgeDraw.shade(HeatColor.mix(0xFFFFFF, heat, glow * 0.6F), 1F);
+        int wallColor = ForgeDraw.shade(HeatColor.mix(0xFFFFFF, heat, glow * 0.75F), 1F);
         int wallLight = glow > 0.4F ? ForgeDraw.FULL_BRIGHT : light;
         Identifier texture = view.refractory ? REFRACTORY : CERAMIC;
         // The boxes are drawn from the block corner, so the texture maps like a block model.
@@ -135,10 +135,13 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
             ForgeDraw.box(p, b, hi - t, t, lo + t, hi, h, hi - t, wallColor, wallLight, 1 | 4 | 8); // east wall
         });
         if (glow > 0) {
-            int color = ForgeDraw.argb(heat, glow * 0.75F);
+            // The walls glow in the color of the heat, and the lip glows brightest (it is what a smith watches).
+            int color = ForgeDraw.argb(heat, 0.2F + glow * 0.75F);
+            int lip = ForgeDraw.argb(HeatColor.mix(heat, 0xFFFFFF, 0.25F), Math.min(1F, 0.45F + glow * 0.55F));
             collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(texture), (p, b) -> {
                 float o = 0.002F;
                 ForgeDraw.box(p, b, lo - o, -o, lo - o, hi + o, h + o, hi + o, color, ForgeDraw.FULL_BRIGHT, 1 | 2);
+                ForgeDraw.box(p, b, lo - 2 * o, h - t, lo - 2 * o, hi + 2 * o, h + 2 * o, hi + 2 * o, lip, ForgeDraw.FULL_BRIGHT, 1);
             });
         }
         if (view.cracks > 0) {
@@ -167,7 +170,7 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         // The metal: bright and glowing while molten, dull once it set again.
         if (view.fill > 0) {
             float surface = t + (h - 2 * t) * view.fill;
-            int color = view.molten ? ForgeDraw.shade(HeatColor.mix(view.liquidColor, heat, 0.35F), 1.1F) : ForgeDraw.shade(view.liquidColor, 0.55F);
+            int color = view.molten ? ForgeDraw.shade(HeatColor.mix(view.liquidColor, heat, 0.5F), 1.25F) : ForgeDraw.shade(view.liquidColor, 0.55F);
             int metalLight = view.molten ? ForgeDraw.FULL_BRIGHT : light;
             float a = -half + t, z = half - t;
             collector.submitCustomGeometry(pose, RenderTypes.entitySolid(METAL), (p, b) ->

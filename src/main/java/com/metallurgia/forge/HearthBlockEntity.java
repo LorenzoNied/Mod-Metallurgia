@@ -34,12 +34,16 @@ import net.minecraft.world.level.storage.ValueOutput;
  * and the ash. While lit it burns one piece after the other; the temperature moves towards the fuel's
  * (more with the bellows: up to +30%), faster for hotter fuels. As a 1x1 forge it heats a small
  * crucible on its embers to 75% of its own temperature (at most 2400 °C).
+ * In a 3x3 bed ({@link ForgeBeds}) the center hearth holds the one pile (up to 64 pieces) and a crucible
+ * of any size, heated to the bed's full temperature (at most 3500 °C); the other eight only show its heat.
  */
 public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
-    public static final int MAX_FUEL = 8, MAX_ASH = 8;
+    public static final int MAX_FUEL = 8, MAX_BED_FUEL = 64, MAX_ASH = 8;
     /** The 1x1 forge: share of the hearth's heat its crucible gets, and the most it can reach. */
     public static final float SINGLE_SHARE = 0.75F;
     public static final int SINGLE_MAX = 2400;
+    /** The crucible in the middle of a 3x3 bed: the bed's heat, up to this. */
+    public static final int BED_MAX = 3500;
 
     private final List<ItemStack> fuel = new ArrayList<>();
     private ItemStack burning = ItemStack.EMPTY;
@@ -62,6 +66,19 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     private void tick(ServerLevel level, BlockState state) {
         int ambient = FurnaceConfig.AMBIENT_TEMPERATURE.get();
         if (Float.isNaN(temperature)) temperature = ambient;
+        // The eight around the middle of a bed burn nothing themselves: they glow with the middle's heat.
+        if (state.getValue(HearthBlock.PART).formed() && state.getValue(HearthBlock.PART) != BedPart.CENTER) {
+            HearthBlockEntity middle = master();
+            if (middle != this) {
+                temperature = middle.temperature();
+                lit = middle.lit;
+            }
+            int heat = HeatColor.step(temperature);
+            if (state.getValue(HearthBlock.LIT) != lit || state.getValue(HearthBlock.HEAT) != heat) {
+                level.setBlock(worldPosition, state.setValue(HearthBlock.LIT, lit).setValue(HearthBlock.HEAT, heat), 3);
+            }
+            return;
+        }
         // Burning: one piece after the other while lit.
         if (lit && burnTime <= 0) {
             if (!burning.isEmpty()) {
@@ -88,7 +105,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         float rate = (float) perSecond / 20F;
         temperature += Math.max(-rate, Math.min(rate, target - temperature));
 
-        if (!crucible.isEmpty() && Crucibles.tick(level, worldPosition, crucible, singleHeat())) {
+        if (!crucible.isEmpty() && Crucibles.tick(level, worldPosition, crucible, isBedCenter() ? bedHeat() : singleHeat())) {
             crucible = ItemStack.EMPTY;
         }
 
@@ -110,10 +127,71 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         return Math.min(SINGLE_MAX, temperature() * SINGLE_SHARE);
     }
 
+    /** The heat the crucible in the middle of a 3x3 bed gets. */
+    public float bedHeat() {
+        return Math.min(BED_MAX, temperature());
+    }
+
+    // ---- the 3x3 bed ----
+
+    /** Where this hearth sits (alone, or one of the nine places of a bed). */
+    public BedPart part() {
+        return getBlockState().getValue(HearthBlock.PART);
+    }
+
+    public boolean isBedCenter() {
+        return part() == BedPart.CENTER;
+    }
+
+    /** The hearth that burns and holds the crucible: the middle of this hearth's bed, or this one. */
+    public HearthBlockEntity master() {
+        BedPart part = part();
+        if (!part.formed() || part == BedPart.CENTER || level == null) return this;
+        return level.getBlockEntity(worldPosition.offset(-part.dx, 0, -part.dz)) instanceof HearthBlockEntity middle ? middle : this;
+    }
+
+    public int maxFuel() {
+        return isBedCenter() ? MAX_BED_FUEL : MAX_FUEL;
+    }
+
+    /** The bed formed: this middle hearth takes the fuel, ash and heat of a hearth around it (what does not fit, and its crucible, drop). */
+    void absorb(ServerLevel level, HearthBlockEntity side) {
+        List<ItemStack> moving = new ArrayList<>();
+        if (!side.burning.isEmpty()) moving.add(side.burning);
+        moving.addAll(side.fuel);
+        for (ItemStack piece : moving) {
+            if (fuel.size() + (burning.isEmpty() ? 0 : 1) < MAX_BED_FUEL) fuel.add(piece);
+            else Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, piece);
+        }
+        if (!side.crucible.isEmpty()) Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, side.crucible);
+        ash = Math.min(MAX_ASH, ash + side.ash);
+        lit |= side.lit && !fuel.isEmpty();
+        temperature = Math.max(temperature(), side.temperature());
+        side.fuel.clear();
+        side.burning = ItemStack.EMPTY;
+        side.burnTime = 0;
+        side.crucible = ItemStack.EMPTY;
+        side.ash = 0;
+        side.changed();
+        changed();
+    }
+
+    /** The bed came apart: this hearth keeps what a lone hearth holds (the rest of the pile, and a crucible too big for it, drop). */
+    void leftAlone(ServerLevel level) {
+        while (fuel.size() + (burning.isEmpty() ? 0 : 1) > MAX_FUEL && !fuel.isEmpty()) {
+            Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, fuel.remove(fuel.size() - 1));
+        }
+        if (!crucible.isEmpty() && Crucibles.size(crucible) != CrucibleSize.SMALL) {
+            Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, crucible);
+            crucible = ItemStack.EMPTY;
+        }
+        changed();
+    }
+
     // ---- fuel ----
 
     public boolean addFuel(ItemStack piece) {
-        if (fuel.size() + (burning.isEmpty() ? 0 : 1) >= MAX_FUEL) return false;
+        if (fuel.size() + (burning.isEmpty() ? 0 : 1) >= maxFuel()) return false;
         fuel.add(piece);
         changed();
         return true;
@@ -127,10 +205,12 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         return piece;
     }
 
-    /** Lights this hearth and every hearth touching it (that has fuel). Returns false if there is nothing to burn. */
+    /** Lights this hearth and every hearth touching it (that has fuel; a bed burns in its middle). Returns false if there is nothing to burn. */
     public boolean light(ServerLevel level) {
         boolean any = false;
-        for (HearthBlockEntity hearth : connected(level, worldPosition)) {
+        Set<HearthBlockEntity> burners = new java.util.LinkedHashSet<>();
+        for (HearthBlockEntity hearth : connected(level, worldPosition)) burners.add(hearth.master());
+        for (HearthBlockEntity hearth : burners) {
             if (hearth.lit || hearth.fuel.isEmpty() && hearth.burnTime <= 0) continue;
             hearth.lit = true;
             hearth.changed();
@@ -153,10 +233,11 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         changed();
     }
 
-    /** A pump of the bellows (through a tuyere): a little more heat, fading if you stop. */
+    /** A pump of the bellows (through a tuyere): a little more heat, fading if you stop. A bed takes it in its middle. */
     public void pump() {
-        bellows = (float) Math.min(FurnaceConfig.BELLOWS_MAX.get(), bellows + FurnaceConfig.BELLOWS_STEP.get());
-        setChanged();
+        HearthBlockEntity burner = master();
+        burner.bellows = (float) Math.min(FurnaceConfig.BELLOWS_MAX.get(), burner.bellows + FurnaceConfig.BELLOWS_STEP.get());
+        burner.setChanged();
     }
 
     /** The hearths joined to this one side by side (same height), this one included. */
@@ -195,7 +276,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     }
 
     public float bellows() {
-        return bellows;
+        return master().bellows;
     }
 
     public List<ItemStack> fuel() {
@@ -226,10 +307,10 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         changed();
     }
 
-    /** Only the small crucible fits on the embers of a single hearth. */
+    /** Only the small crucible fits on the embers of a single hearth; any size in the middle of a bed. */
     @Override
     public boolean fits(ItemStack other) {
-        return Crucibles.size(other) == CrucibleSize.SMALL;
+        return isBedCenter() || Crucibles.size(other) == CrucibleSize.SMALL;
     }
 
     private void changed() {

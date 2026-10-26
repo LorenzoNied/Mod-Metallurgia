@@ -3,6 +3,7 @@ package com.metallurgia.forge;
 import com.metallurgia.registry.ModBlocks;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -12,37 +13,34 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The grill hangs from a pulley on an iron chain (up to 5 blocks below it). The crank next to the
- * pulley moves it: down one block per click (until it rests just over the embers), up when sneaking
- * (until it reaches the pulley). Moving it carries what is on it.
+ * The grill hangs from a pulley (up to 8 blocks below it). Its chain is not made of blocks: it is drawn,
+ * so the space between pulley and grill stays free. The crank linked to the pulley moves it: down one
+ * block per turn (until it rests just over the embers), up when sneaking (until it is right under the
+ * pulley). Moving it carries what is on it. A lowered grill covers the bed, so it cannot come down onto a
+ * bed whose middle holds a crucible.
  */
 public final class Grills {
-    public static final int MAX_DROP = 5;
+    public static final int MAX_DROP = 8;
 
     private Grills() {}
 
-    /** A grill was placed: if a pulley is above it (up to 5 blocks, only air or chain between), the chain is hung. */
-    public static void hang(Level level, BlockPos grill) {
-        for (int d = 1; d <= MAX_DROP; d++) {
-            BlockPos above = grill.above(d);
-            BlockState state = level.getBlockState(above);
-            if (state.is(ModBlocks.FORGE_PULLEY.get())) {
-                for (int i = 1; i < d; i++) {
-                    if (level.getBlockState(grill.above(i)).isAir()) level.setBlockAndUpdate(grill.above(i), Blocks.IRON_CHAIN.defaultBlockState());
-                }
-                level.playSound(null, grill, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
-                return;
-            }
-            if (!state.isAir() && !state.is(Blocks.IRON_CHAIN)) return;
-        }
+    /** Hangs a grill right under this pulley (its row across the player's view). Returns a message key if it cannot, else null. */
+    public static @Nullable String hang(ServerLevel level, BlockPos pulley, Direction.Axis axis) {
+        BlockPos below = pulley.below();
+        if (grillBelow(level, pulley) != null) return "metallurgia.grill.already";
+        if (!level.getBlockState(below).isAir()) return "metallurgia.grill.no_space";
+        level.setBlockAndUpdate(below, ModBlocks.FORGE_GRILL.get().defaultBlockState().setValue(GrillBlock.AXIS, axis));
+        if (level.getBlockEntity(below) instanceof GrillBlockEntity grill) grill.setPulley(pulley);
+        level.playSound(null, pulley, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        return null;
     }
 
-    /** The grill hanging from this pulley (down its chain), or null. */
+    /** The grill hanging from this pulley (down through the air under it), or null. */
     public static @Nullable BlockPos grillBelow(Level level, BlockPos pulley) {
         for (int d = 1; d <= MAX_DROP; d++) {
-            BlockState state = level.getBlockState(pulley.below(d));
-            if (state.is(ModBlocks.FORGE_GRILL.get())) return pulley.below(d);
-            if (!state.is(Blocks.IRON_CHAIN)) return null;
+            BlockPos pos = pulley.below(d);
+            if (level.getBlockEntity(pos) instanceof GrillBlockEntity grill) return pulley.equals(grill.pulley()) ? pos : null;
+            if (!level.getBlockState(pos).isAir()) return null;
         }
         return null;
     }
@@ -53,18 +51,24 @@ public final class Grills {
         if (grill == null) return "metallurgia.grill.none";
         BlockPos target = down ? grill.below() : grill.above();
         if (down) {
-            if (grill.getY() - pulley.getY() <= -MAX_DROP) return "metallurgia.grill.chain_end";
+            if (pulley.getY() - target.getY() > MAX_DROP) return "metallurgia.grill.chain_end";
             if (!level.getBlockState(target).isAir()) return "metallurgia.grill.bottom";
+            if (level.getBlockEntity(target.below()) instanceof HearthBlockEntity hearth && !hearth.master().crucible().isEmpty()) {
+                return "metallurgia.grill.crucible_below";
+            }
         } else if (target.equals(pulley)) {
             return "metallurgia.grill.top";
+        } else if (!level.getBlockState(target).isAir()) {
+            return "metallurgia.grill.blocked";
         }
         if (!(level.getBlockEntity(grill) instanceof GrillBlockEntity old)) return "metallurgia.grill.none";
         GrillBlockEntity.Contents contents = old.take();
         BlockState state = level.getBlockState(grill);
         level.setBlockAndUpdate(target, state);
-        level.setBlockAndUpdate(grill, down ? Blocks.IRON_CHAIN.defaultBlockState() : Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(grill, Blocks.AIR.defaultBlockState());
         if (level.getBlockEntity(target) instanceof GrillBlockEntity moved) moved.put(contents);
-        level.playSound(null, target, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 1.0F, down ? 0.8F : 1.2F);
+        level.playSound(null, pulley, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 1.0F, down ? 0.8F : 1.2F);
+        level.playSound(null, target, SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.5F, down ? 0.7F : 1.1F);
         return null;
     }
 }

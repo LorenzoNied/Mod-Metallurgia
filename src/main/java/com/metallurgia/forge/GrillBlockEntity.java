@@ -19,17 +19,31 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
 
 /**
- * The grill over a 3x3 bed of hearths: one crucible of any size and up to 4 cast pieces to reheat.
- * Its heat depends on how low it hangs ({@link ForgeHeat#grill}).
+ * The grill over a 3x3 bed: a grate one block and a third of each block around it wide (26 pixels).
+ * It holds up to 3 crucibles, each in a corner of its own (three medium ones, or only two large ones),
+ * and up to 3 cast pieces to reheat in the fourth corner. The grill's axis turns it to face the player who hung it.
+ * It knows the pulley it hangs from (if the pulley goes, the grill falls). Its heat depends on how low
+ * it hangs ({@link ForgeHeat#grill}).
  */
-public class GrillBlockEntity extends BlockEntity implements CrucibleHolder {
-    public static final int MAX_PIECES = 4;
+public class GrillBlockEntity extends BlockEntity {
+    public static final int MAX_CRUCIBLES = 3, MAX_PIECES = 3;
+    /** How wide the crucibles can be all together, in pixels (3 medium = 27, 2 large = 24). */
+    public static final int WIDTH = 27;
+    /** Half the grill's width in pixels (it reaches a third into the blocks beside it). */
+    public static final float HALF = 8 + 16 / 3F;
+    /** The middle of each corner (pixels in the block): crucibles in the first three, the pieces in the last. */
+    private static final float NEAR = 8 - HALF / 2, FAR = 8 + HALF / 2;
+    public static final float[][] CORNERS = {{NEAR, NEAR}, {FAR, NEAR}, {NEAR, FAR}, {FAR, FAR}};
+    /** Where the pieces lie in the fourth corner (pixels in the block). */
+    public static final float[][] PIECE_SPOTS = {{FAR - 2.5F, FAR - 2.5F}, {FAR + 2.5F, FAR - 1.5F}, {FAR - 0.5F, FAR + 2.5F}};
 
-    private ItemStack crucible = ItemStack.EMPTY;
+    private final List<ItemStack> crucibles = new ArrayList<>();
     private final List<ItemStack> pieces = new ArrayList<>();
     private final int[] progress = new int[MAX_PIECES];
+    private @Nullable BlockPos pulley;
     private float heat;
     private int lastLook = Integer.MIN_VALUE;
 
@@ -39,8 +53,15 @@ public class GrillBlockEntity extends BlockEntity implements CrucibleHolder {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, GrillBlockEntity grill) {
         ServerLevel server = (ServerLevel) level;
+        // Without its pulley the grill falls.
+        if (level.getGameTime() % 20 == 0 && (grill.pulley == null || !level.getBlockState(grill.pulley).is(com.metallurgia.registry.ModBlocks.FORGE_PULLEY.get()))) {
+            level.destroyBlock(pos, true);
+            return;
+        }
         grill.heat = ForgeHeat.grill(level, pos);
-        if (!grill.crucible.isEmpty() && Crucibles.tick(server, pos, grill.crucible, grill.heat)) grill.crucible = ItemStack.EMPTY;
+        for (int i = grill.crucibles.size() - 1; i >= 0; i--) {
+            if (Crucibles.tick(server, pos, grill.crucibles.get(i), grill.heat)) grill.crucibles.remove(i);
+        }
         ItemStack[] hot = new ItemStack[1];
         for (int i = 0; i < grill.pieces.size(); i++) {
             grill.progress[i] = Reheat.tick(server, pos, grill.pieces.get(i), grill.heat, grill.progress[i], hot);
@@ -50,7 +71,8 @@ public class GrillBlockEntity extends BlockEntity implements CrucibleHolder {
             }
         }
         grill.setChanged();
-        int look = CrucibleBlockEntity.look(level, grill.crucible) + grill.pieces.size() * 13 + Math.round(HeatColor.strength(grill.heat) * 8) * 7919;
+        int look = grill.pieces.size() * 13 + Math.round(HeatColor.strength(grill.heat) * 8) * 7919;
+        for (ItemStack crucible : grill.crucibles) look = look * 31 + CrucibleBlockEntity.look(level, crucible);
         if (look != grill.lastLook) {
             grill.lastLook = look;
             level.sendBlockUpdated(pos, state, state, 3);
@@ -60,6 +82,17 @@ public class GrillBlockEntity extends BlockEntity implements CrucibleHolder {
     public float heat() {
         return heat;
     }
+
+    public @Nullable BlockPos pulley() {
+        return pulley;
+    }
+
+    public void setPulley(BlockPos pulley) {
+        this.pulley = pulley.immutable();
+        changed();
+    }
+
+    // ---- pieces ----
 
     public List<ItemStack> pieces() {
         return pieces;
@@ -80,40 +113,97 @@ public class GrillBlockEntity extends BlockEntity implements CrucibleHolder {
         return piece;
     }
 
-    @Override
-    public ItemStack crucible() {
-        return crucible;
+    // ---- crucibles ----
+
+    public List<ItemStack> crucibles() {
+        return crucibles;
     }
 
-    @Override
-    public void setCrucible(ItemStack stack) {
-        crucible = stack;
+    public boolean hasCrucible() {
+        return !crucibles.isEmpty();
+    }
+
+    public boolean isEmpty() {
+        return crucibles.isEmpty() && pieces.isEmpty();
+    }
+
+    /** Whether one more crucible of this size fits beside the others. */
+    public boolean fits(ItemStack crucible) {
+        int width = Crucibles.size(crucible).width;
+        for (ItemStack other : crucibles) width += Crucibles.size(other).width;
+        return crucibles.size() < MAX_CRUCIBLES && width <= WIDTH;
+    }
+
+    /** Puts a crucible at the end of the row; false if it does not fit. */
+    public boolean addCrucible(ItemStack crucible) {
+        if (!fits(crucible)) return false;
+        crucibles.add(crucible);
         changed();
-    }
-
-    @Override
-    public boolean fits(ItemStack other) {
         return true;
     }
 
+    /** The crucible nearest to this place on the grill (pixels in the block, in the grill's own turn), or -1 if there is none. */
+    public int crucibleNear(float x, float z) {
+        int best = -1;
+        for (int i = 0; i < crucibles.size(); i++) {
+            if (best < 0 || dist(CORNERS[i], x, z) < dist(CORNERS[best], x, z)) best = i;
+        }
+        return best;
+    }
+
+    private static float dist(float[] corner, float x, float z) {
+        return (corner[0] - x) * (corner[0] - x) + (corner[1] - z) * (corner[1] - z);
+    }
+
+    /** One crucible of the row (an index past the end: a new one at the end), as a place a crucible sits in, for the clicks the forge shares. */
+    public CrucibleHolder slot(int index) {
+        return new CrucibleHolder() {
+            @Override
+            public ItemStack crucible() {
+                return index < crucibles.size() ? crucibles.get(index) : ItemStack.EMPTY;
+            }
+
+            @Override
+            public void setCrucible(ItemStack crucible) {
+                if (index >= crucibles.size()) {
+                    if (!crucible.isEmpty()) crucibles.add(crucible);
+                } else if (crucible.isEmpty()) {
+                    crucibles.remove(index);
+                } else {
+                    crucibles.set(index, crucible);
+                }
+                changed();
+            }
+
+            @Override
+            public boolean fits(ItemStack crucible) {
+                return index < crucibles.size() || GrillBlockEntity.this.fits(crucible);
+            }
+        };
+    }
+
+    // ---- moving along the chain ----
+
     /** Takes everything out (when the grill moves along its chain), to put it in the new grill. */
     public Contents take() {
-        Contents contents = new Contents(crucible, List.copyOf(pieces), heat);
-        crucible = ItemStack.EMPTY;
+        Contents contents = new Contents(List.copyOf(crucibles), List.copyOf(pieces), heat, pulley);
+        crucibles.clear();
         pieces.clear();
         setChanged();
         return contents;
     }
 
     public void put(Contents contents) {
-        crucible = contents.crucible();
+        crucibles.clear();
+        crucibles.addAll(contents.crucibles());
         pieces.clear();
         pieces.addAll(contents.pieces());
         heat = contents.heat();
+        pulley = contents.pulley();
         changed();
     }
 
-    public record Contents(ItemStack crucible, List<ItemStack> pieces, float heat) {}
+    public record Contents(List<ItemStack> crucibles, List<ItemStack> pieces, float heat, @Nullable BlockPos pulley) {}
 
     private void changed() {
         setChanged();
@@ -127,25 +217,28 @@ public class GrillBlockEntity extends BlockEntity implements CrucibleHolder {
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level == null) return;
         for (ItemStack piece : pieces) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, piece);
+        for (ItemStack crucible : crucibles) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, crucible);
         pieces.clear();
-        if (!crucible.isEmpty()) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, crucible);
-        crucible = ItemStack.EMPTY;
+        crucibles.clear();
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        crucible = input.read("crucible", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        crucibles.clear();
+        crucibles.addAll(input.read("crucibles", ItemStack.CODEC.listOf()).orElse(List.of()));
         pieces.clear();
         pieces.addAll(input.read("pieces", ItemStack.CODEC.listOf()).orElse(List.of()));
+        pulley = input.read("pulley", BlockPos.CODEC).orElse(null);
         heat = input.getFloatOr("heat", 0F);
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        if (!crucible.isEmpty()) output.store("crucible", ItemStack.CODEC, crucible);
+        output.store("crucibles", ItemStack.CODEC.listOf(), List.copyOf(crucibles));
         output.store("pieces", ItemStack.CODEC.listOf(), List.copyOf(pieces));
+        if (pulley != null) output.store("pulley", BlockPos.CODEC, pulley);
         output.putFloat("heat", heat);
     }
 

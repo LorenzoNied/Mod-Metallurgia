@@ -41,7 +41,9 @@ public class TuyereBlock extends Block {
     public static Set<HearthBlockEntity> hearths(Level level, BlockPos tuyere) {
         Set<HearthBlockEntity> found = new LinkedHashSet<>();
         for (Direction dir : Direction.values()) {
-            if (level.getBlockEntity(tuyere.relative(dir)) instanceof HearthBlockEntity) found.addAll(HearthBlockEntity.connected(level, tuyere.relative(dir)));
+            if (level.getBlockEntity(tuyere.relative(dir)) instanceof HearthBlockEntity) {
+                for (HearthBlockEntity hearth : HearthBlockEntity.connected(level, tuyere.relative(dir))) found.add(hearth.master()); // a bed breathes through its middle
+            }
         }
         return found;
     }

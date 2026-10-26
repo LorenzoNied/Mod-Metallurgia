@@ -29,10 +29,18 @@ public final class ModForgeModels {
     }
 
     public static void register(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        plain(blockModels, itemModels, ModBlocks.FORGE_HEARTH.get(), "block/forge_hearth");
-        plain(blockModels, itemModels, ModBlocks.FORGE_GRILL.get(), "block/forge_grill");
+        // The hearth: alone, or one of the nine parts of a 3x3 bed (block/forge_bed_<part>).
+        var hearth = PropertyDispatch.initial(com.metallurgia.forge.HearthBlock.PART);
+        for (com.metallurgia.forge.BedPart part : com.metallurgia.forge.BedPart.values()) {
+            hearth.select(part, BlockModelGenerators.plainVariant(id(part.formed() ? "block/forge_bed_" + part.getSerializedName() : "block/forge_hearth")));
+        }
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FORGE_HEARTH.get()).with(hearth));
+        itemModels.itemModelOutput.accept(ModItems.FORGE_HEARTH.get(), ItemModelUtils.plainModel(id("block/forge_hearth")));
+        // The grill: wide when placed, the small one in the hand.
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FORGE_GRILL.get(), BlockModelGenerators.plainVariant(id("block/forge_grill"))));
+        itemModels.itemModelOutput.accept(ModItems.FORGE_GRILL.get(), ItemModelUtils.plainModel(id("block/forge_grill_item")));
         plain(blockModels, itemModels, ModBlocks.FORGE_PULLEY.get(), "block/forge_pulley");
-        // The crank: its model points north (away from the pulley), turned by facing.
+        // The crank: its axle points north (away from the wall), turned by facing; the arm and handle are drawn turning.
         Identifier crank = id("block/forge_crank");
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FORGE_CRANK.get()).with(
                 PropertyDispatch.initial(CrankBlock.FACING)
@@ -40,7 +48,7 @@ public final class ModForgeModels {
                         .select(Direction.EAST, BlockModelGenerators.plainVariant(crank).with(BlockModelGenerators.Y_ROT_90))
                         .select(Direction.SOUTH, BlockModelGenerators.plainVariant(crank).with(BlockModelGenerators.Y_ROT_180))
                         .select(Direction.WEST, BlockModelGenerators.plainVariant(crank).with(BlockModelGenerators.Y_ROT_270))));
-        itemModels.itemModelOutput.accept(ModItems.FORGE_CRANK.get(), ItemModelUtils.plainModel(crank));
+        itemModels.itemModelOutput.accept(ModItems.FORGE_CRANK.get(), ItemModelUtils.plainModel(id("block/forge_crank_item")));
         // The tuyere: stone with the pipe's mouth on the front (textures tuyere_front, tuyere_side, tuyere_top).
         blockModels.createHorizontallyRotatedBlock(ModBlocks.TUYERE.get(), TexturedModel.ORIENTABLE_ONLY_TOP);
         for (Block block : new Block[]{ModBlocks.SMALL_CRUCIBLE.get(), ModBlocks.MEDIUM_CRUCIBLE.get(), ModBlocks.LARGE_CRUCIBLE.get()}) {

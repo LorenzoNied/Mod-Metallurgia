@@ -42,15 +42,27 @@ public final class ModForgeTexts {
         k("metallurgia.crucible.not_meltable", "Isso não vai no cadinho: só minério bruto, triturado, lingote, pó de carvão e peças.",
                 "That does not go in a crucible: only raw ore, crushed ore, ingots, coal dust and pieces.");
         k("metallurgia.crucible.hot", "Está quente! Pegue com a Tenaz.", "It is hot! Take it with Tongs.");
-        k("metallurgia.hearth.full", "O Chão da Forja está cheio (8 peças).", "The hearth is full (8 pieces).");
+        k("metallurgia.hearth.full", "Está cheio (8 peças num Chão da Forja, 64 num leito 3x3).", "It is full (8 pieces on a hearth, 64 on a 3x3 bed).");
+        k("metallurgia.hearth.crucible_taken", "O leito já tem um cadinho no meio.", "The bed already has a crucible in its middle.");
         k("metallurgia.hearth.no_fuel", "Não há combustível para acender.", "There is no fuel to light.");
         k("metallurgia.hearth.burning", "Está queimando: espere apagar para tirar o combustível.", "It is burning: wait for it to go out to take the fuel back.");
         k("metallurgia.grill.none", "Não há grelha pendurada nesta roldana.", "No grill hangs from this pulley.");
-        k("metallurgia.grill.chain_end", "A corrente acabou: a grelha desce no máximo 5 blocos.", "The chain ends here: the grill goes down 5 blocks at most.");
+        k("metallurgia.grill.chain_end", "A corrente acabou: a grelha desce no máximo 8 blocos.", "The chain ends here: the grill goes down 8 blocks at most.");
         k("metallurgia.grill.bottom", "A grelha já está encostada na brasa.", "The grill is already right over the embers.");
         k("metallurgia.grill.top", "A grelha já está lá em cima.", "The grill is already all the way up.");
-        k("metallurgia.grill.full", "A grelha já tem 4 peças.", "The grill already holds 4 pieces.");
-        k("metallurgia.crank.no_pulley", "A manivela precisa ficar encostada na Roldana.", "The crank must be fixed against the Pulley.");
+        k("metallurgia.grill.full", "A grelha está cheia (3 cadinhos e 3 peças).", "The grill is full (3 crucibles and 3 pieces).");
+        k("metallurgia.grill.no_room", "Esse cadinho não cabe mais na grelha: cabem 3 médios ou só 2 grandes.", "That crucible no longer fits on the grill: 3 medium or only 2 large fit.");
+        k("metallurgia.grill.need_pulley", "A grelha se pendura numa Roldana: clique na roldana com ela.", "The grill hangs from a Pulley: click the pulley with it.");
+        k("metallurgia.grill.already", "Já há uma grelha nesta roldana.", "A grill already hangs from this pulley.");
+        k("metallurgia.grill.no_space", "Não há espaço embaixo da roldana.", "There is no room under the pulley.");
+        k("metallurgia.grill.blocked", "Algo está no caminho da grelha.", "Something is in the grill's way.");
+        k("metallurgia.grill.crucible_below", "Há um cadinho no meio do leito: tire-o para descer a grelha.", "There is a crucible in the middle of the bed: take it out to lower the grill.");
+        k("metallurgia.crank.no_pulley", "A manivela não está ligada a uma Roldana: clique nela com uma corrente de ferro e depois na roldana.",
+                "The crank is not linked to a Pulley: click it with an iron chain, then the pulley.");
+        k("metallurgia.crank.link_start", "Agora clique na Roldana com a corrente (até 8 blocos).", "Now click the Pulley with the chain (up to 8 blocks away).");
+        k("metallurgia.crank.link_first", "Primeiro clique na Manivela com a corrente.", "First click the Crank with the chain.");
+        k("metallurgia.crank.too_far", "A roldana está longe demais (até 8 blocos).", "The pulley is too far (up to 8 blocks).");
+        k("metallurgia.crank.linked", "Manivela ligada à roldana.", "Crank linked to the pulley.");
         k("metallurgia.bellows.no_tuyere", "O fole precisa de uma Ventaneira encostada no Chão da Forja.", "The bellows need a Tuyere touching the Forge Hearth.");
 
         // ---- tooltips ----
@@ -101,11 +113,14 @@ public final class ModForgeTexts {
         g("forges.slab", "Forja 3x3 com Laje", "3x3 Forge with Slab");
         g("forges.slab.text", "8 chãos em volta e a Laje de Aquecimento no meio: cadinho de qualquer tamanho ou uma peça para reaquecer. Calor = média dos 8 (até 3.500 °C).",
                 "8 hearths around the Heating Slab: a crucible of any size or a piece to reheat. Heat = the average of the 8 (up to 3,500 °C).");
-        g("forges.grill", "Forja 3x3 com Grelha", "3x3 Forge with Grill");
-        g("forges.grill.text", "9 chãos. No teto, a Roldana (até 5 blocos acima); embaixo dela, a Grelha: a corrente aparece sozinha. A Manivela ao lado da roldana desce a grelha (agachado: sobe).",
-                "9 hearths. On the ceiling, the Pulley (up to 5 blocks up); under it, the Grill: the chain hangs by itself. The Crank beside the pulley lowers the grill (sneaking: raises it).");
-        g("forges.grill.heat", "Bem em cima da brasa a grelha tem 110% do calor; cada bloco mais alto, 25% a menos (até 4.000 °C). Cabe 1 cadinho e 4 peças.",
-                "Right over the embers the grill gets 110% of the heat; each block higher, 25% less (up to 4,000 °C). It holds 1 crucible and 4 pieces.");
+        g("forges.bed", "Forja 3x3: o Leito", "3x3 Forge: the Bed");
+        g("forges.bed.text", "9 Chãos da Forja em 3x3 viram um leito só: a borda de pedra fica por fora e o combustível vai num monte no meio (até 64 peças), clicando em qualquer parte. Um cadinho de qualquer tamanho, só no meio, com todo o calor do leito (até 3.500 °C).",
+                "9 Forge Hearths in a 3x3 become one bed: the stone rim goes round the outside and the fuel heaps in the middle (up to 64 pieces), clicking any part. One crucible of any size, in the middle only, with all the bed's heat (up to 3,500 °C).");
+        g("forges.grill", "Forja 3x3: a Grelha", "3x3 Forge: the Grill");
+        g("forges.grill.text", "No teto, a Roldana (até 8 blocos acima do leito). Clique na roldana com a Grelha: ela fica pendurada logo abaixo, presa na corrente. A Manivela pode ficar baixa, numa parede: clique nela com uma corrente de ferro e depois na roldana (até 8 blocos). Cada volta desce a grelha um bloco (agachado: sobe).",
+                "On the ceiling, the Pulley (up to 8 blocks over the bed). Click the pulley with the Grill: it hangs right under it, on its chain. The Crank can stay low, on a wall: click it with an iron chain, then the pulley (up to 8 blocks). Each turn lowers the grill a block (sneaking: raises it).");
+        g("forges.grill.heat", "Bem em cima da brasa a grelha tem 110% do calor; cada bloco mais alto, 25% a menos (até 4.000 °C). Cabem 3 cadinhos médios (ou só 2 grandes), um em cada canto, e 3 peças no quarto canto. Abaixada, a grelha cobre o leito: tire o cadinho do meio antes de descê-la.",
+                "Right over the embers the grill gets 110% of the heat; each block higher, 25% less (up to 4,000 °C). It holds 3 medium crucibles (or only 2 large), one in each corner, and 3 pieces in the fourth corner. Lowered, the grill covers the bed: take the crucible out of the middle before lowering it.");
         g("material.crucible_ceramic", "de cerâmica", "ceramic");
         g("material.crucible_refractory", "refratário", "refractory");
     }
