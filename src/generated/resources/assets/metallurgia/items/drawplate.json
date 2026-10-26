@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/drawplate"
+    "model": "metallurgia:block/bench/drawplate"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/metalworking_table"
+    "model": "metallurgia:block/bench/metalworking_table"
   }
 }

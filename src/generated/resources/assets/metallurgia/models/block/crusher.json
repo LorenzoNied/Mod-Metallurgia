@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "metallurgia:block/crusher_bottom",
-    "side": "metallurgia:block/crusher_side",
-    "top": "metallurgia:block/crusher_top"
-  }
-}

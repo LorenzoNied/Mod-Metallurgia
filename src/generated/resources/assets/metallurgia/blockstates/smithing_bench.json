@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "metallurgia:block/smithing_bench"
+      "model": "metallurgia:block/bench/smithing_bench"
     }
   }
 }

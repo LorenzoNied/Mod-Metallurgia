@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "metallurgia:block/drawplate"
+      "model": "metallurgia:block/bench/drawplate"
     }
   }
 }

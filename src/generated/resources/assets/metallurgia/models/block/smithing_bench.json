@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "metallurgia:block/smithing_bench_bottom",
-    "side": "metallurgia:block/smithing_bench_side",
-    "top": "metallurgia:block/smithing_bench_top"
-  }
-}

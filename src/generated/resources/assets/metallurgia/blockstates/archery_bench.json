@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "metallurgia:block/archery_bench"
+      "model": "metallurgia:block/bench/archery_bench"
     }
   }
 }

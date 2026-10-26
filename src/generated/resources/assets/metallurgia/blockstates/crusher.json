@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "metallurgia:block/crusher"
+      "model": "metallurgia:block/bench/crusher"
     }
   }
 }

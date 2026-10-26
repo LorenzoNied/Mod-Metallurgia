@@ -76,7 +76,7 @@ public final class ModBlocks {
     // Wooden table, like a crafting table (axe, burns).
     public static final DeferredBlock<ShapingTableBlock> SHAPING_TABLE = BLOCKS.registerBlock("shaping_table", ShapingTableBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-                    .strength(2.5F).sound(SoundType.WOOD).ignitedByLava());
+                    .strength(2.5F).sound(SoundType.WOOD).ignitedByLava().noOcclusion());
 
     // ---- the forge: hearths with fuel, crucibles, the grill on its chain, the tuyere for the bellows ----
 
@@ -120,12 +120,12 @@ public final class ModBlocks {
 
     // The Metalworking Table: every block and tool of the mod is made in its 4x4 grid.
     public static final DeferredBlock<MetalworkingTableBlock> METALWORKING_TABLE = BLOCKS.registerBlock("metalworking_table", MetalworkingTableBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASS).strength(3.0F).sound(SoundType.METAL));
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASS).strength(3.0F).sound(SoundType.METAL).noOcclusion());
 
     // ---- assembly (phase 10) ----
 
     public static final DeferredBlock<SmithingBenchBlock> SMITHING_BENCH = BLOCKS.registerBlock("smithing_bench", SmithingBenchBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD));
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
 
     // ---- bellows (phase 6) ----
 
@@ -139,7 +139,7 @@ public final class ModBlocks {
 
     // Ore crusher (ore processing): raw ore -> 2 crushed ore, by hand crank.
     public static final DeferredBlock<com.metallurgia.processing.CrusherBlock> CRUSHER = BLOCKS.registerBlock("crusher", com.metallurgia.processing.CrusherBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion());
 
     // Slag bricks: a building block made of furnace slag.
     public static final DeferredBlock<Block> SLAG_BRICKS = BLOCKS.registerSimpleBlock("slag_bricks", () -> BlockBehaviour.Properties.of()
@@ -147,7 +147,7 @@ public final class ModBlocks {
 
     // Drawplate: ingot -> wire -> mail rings (chainmail).
     public static final DeferredBlock<com.metallurgia.forging.DrawplateBlock> DRAWPLATE = BLOCKS.registerBlock("drawplate", com.metallurgia.forging.DrawplateBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
 
     static {
         ModDecor.registerBlocks(); // bars, chains, lanterns and gates in every metal
@@ -158,7 +158,7 @@ public final class ModBlocks {
 
     // Archery Bench: the interactive bench for bows and crossbows.
     public static final DeferredBlock<com.metallurgia.forging.SmithingBenchBlock> ARCHERY_BENCH = BLOCKS.registerBlock("archery_bench",
-            p -> new com.metallurgia.forging.SmithingBenchBlock(p, true), () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD));
+            p -> new com.metallurgia.forging.SmithingBenchBlock(p, true), () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
 
     private ModBlocks() {}
 }

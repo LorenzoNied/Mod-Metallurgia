@@ -57,6 +57,7 @@ public final class ModForgeModels {
                         .select(Direction.NORTH, BlockModelGenerators.plainVariant(bellows).with(BlockModelGenerators.Y_ROT_180))
                         .select(Direction.EAST, BlockModelGenerators.plainVariant(bellows).with(BlockModelGenerators.Y_ROT_270))));
         itemModels.itemModelOutput.accept(ModItems.BELLOWS.get(), ItemModelUtils.plainModel(id("block/forge_bellows_item")));
+        ModBenchModels.register(blockModels, itemModels); // the workbenches in 3D
         // The tuyere: masonry with a clay nozzle on the front (hand-made model, front to the north), turned by facing.
         Identifier tuyere = id("block/forge_tuyere");
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.TUYERE.get()).with(

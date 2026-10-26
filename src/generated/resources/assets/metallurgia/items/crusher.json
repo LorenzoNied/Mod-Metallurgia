@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/crusher"
+    "model": "metallurgia:block/bench/crusher"
   }
 }

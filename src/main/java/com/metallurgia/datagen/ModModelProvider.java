@@ -133,8 +133,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FORGING_ANVIL.get(),
                 BlockModelGenerators.plainVariant(id("block/forging_anvil"))));
         itemModels.itemModelOutput.accept(ModItems.FORGING_ANVIL.get(), ItemModelUtils.plainModel(id("block/forging_anvil")));
-        blockModels.createTrivialBlock(ModBlocks.SMITHING_BENCH.get(), TexturedModel.CUBE_BOTTOM_TOP);
-        blockModels.createTrivialBlock(ModBlocks.METALWORKING_TABLE.get(), TexturedModel.CUBE_BOTTOM_TOP);
+        // (The workbenches are 3D models: ModBenchModels.)
         // 3D models (tools/GenerateModels.java): tint 0 = wood/leather as is, tint 1 = the metal part.
         itemModels.itemModelOutput.accept(ModItems.SMITH_HAMMER.get(), ItemModelUtils.tintedModel(id("item/forged3d/smith_hammer"),
                 ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(COPPER)));
@@ -284,9 +283,7 @@ public class ModModelProvider extends FabricModelProvider {
 
     private void furnaceModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         // Crusher: millstone on top, wooden frame with a crank on the sides.
-        blockModels.createTrivialBlock(ModBlocks.CRUSHER.get(), TexturedModel.CUBE_BOTTOM_TOP);
         blockModels.createTrivialCube(ModBlocks.SLAG_BRICKS.get());
-        blockModels.createTrivialBlock(ModBlocks.DRAWPLATE.get(), TexturedModel.CUBE_TOP);
         ModDecorModels.register(blockModels, itemModels); // bars, chains, lanterns and gates: each metal its own
                 displayModels(blockModels);
         ModForgeModels.register(blockModels, itemModels); // the forge: hearth, crucibles, grill, pulley, crank, tuyere
@@ -303,7 +300,6 @@ public class ModModelProvider extends FabricModelProvider {
                     .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         });
         // Archery: the bench and the forged bow and crossbow (with their pulling pictures).
-        blockModels.createTrivialBlock(ModBlocks.ARCHERY_BENCH.get(), TexturedModel.CUBE_BOTTOM_TOP);
         ModelTemplates.BOW.create(ModItems.FORGED_BOW.get(), TextureMapping.layer0(ModItems.FORGED_BOW.get()), itemModels.modelOutput);
         itemModels.generateBow(ModItems.FORGED_BOW.get());
         ModelTemplates.CROSSBOW.create(ModItems.FORGED_CROSSBOW.get(), TextureMapping.layer0(new Material(id("item/forged_crossbow_standby"))), itemModels.modelOutput);
@@ -321,7 +317,6 @@ public class ModModelProvider extends FabricModelProvider {
     // ---- molds (phase 3) ----
 
     private void moldModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        blockModels.createTrivialBlock(ModBlocks.SHAPING_TABLE.get(), TexturedModel.CUBE_BOTTOM_TOP);
         itemModels.generateFlatItem(ModItems.REFRACTORY_CLAY_BALL.get(), ModelTemplates.FLAT_ITEM);
 
         // One grayscale picture per shape (item/mold/<shape>.png), shared by the 4 mold items.

@@ -241,6 +241,23 @@ public class ModClientGameTests implements FabricClientGameTest {
                 context.waitTicks(20);
                 context.takeScreenshot("metallurgia_specimens_" + group);
             }
+            // The workbenches in a row.
+            BlockPos benches = world.getServer().computeOnServer(server -> {
+                ServerLevel level = server.overworld();
+                BlockPos base = server.getPlayerList().getPlayers().getFirst().blockPosition().north(30);
+                for (BlockPos p : BlockPos.betweenClosed(base.offset(-12, -1, -2), base.offset(12, 4, 8))) {
+                    level.setBlockAndUpdate(p, p.getY() == base.getY() - 1 ? Blocks.SPRUCE_PLANKS.defaultBlockState() : Blocks.AIR.defaultBlockState());
+                }
+                var row = List.of(ModBlocks.SMITHING_BENCH, ModBlocks.ARCHERY_BENCH, ModBlocks.METALWORKING_TABLE, ModBlocks.SHAPING_TABLE, ModBlocks.CRUSHER, ModBlocks.DRAWPLATE, ModBlocks.LAPIDARY_TABLE);
+                for (int i = 0; i < row.size(); i++) level.setBlockAndUpdate(base.offset(-6 + i * 2, 0, 2), row.get(i).get().defaultBlockState());
+                return base;
+            });
+            look(world, benches, 0.5, 1.6, 7.5, 180, 22);
+            context.waitTicks(20);
+            context.takeScreenshot("metallurgia_benches");
+            look(world, benches, -3.5, 1.2, 4.6, 200, 30);
+            context.waitTicks(10);
+            context.takeScreenshot("metallurgia_benches_close");
             look(world, forge, 0.5, 0, 8.5, 180, 0);
 
             // The display blocks in a row, each with an iron sword (to check the items sit right).
