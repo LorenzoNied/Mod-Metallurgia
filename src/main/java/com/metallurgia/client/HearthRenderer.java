@@ -229,10 +229,10 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
             item.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
-        // The crucible sits on the heap, a little sunk into it.
+        // The crucible sits on the heap, sunk a little into it (two fifths of the heap's height).
         if (state.crucible.present) {
             pose.pushPose();
-            pose.translate(0.5, base + peak * 0.75F / 16F, 0.5);
+            pose.translate(0.5, base + peak * 0.6F / 16F, 0.5);
             CrucibleRenderer.draw(state.crucible, pose, collector, state.lightCoords);
             pose.popPose();
         }

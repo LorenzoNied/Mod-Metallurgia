@@ -91,7 +91,13 @@ public class ModClientGameTests implements FabricClientGameTest {
                 ServerLevel level = server.overworld();
                 var player = server.getPlayerList().getPlayers().getFirst();
                 BlockPos origin = player.blockPosition().north(8);
-                for (BlockPos p : BlockPos.betweenClosed(origin.offset(-8, 0, -3), origin.offset(8, 6, 4))) level.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
+                for (BlockPos p : BlockPos.betweenClosed(origin.offset(-8, 0, -8), origin.offset(8, 6, 4))) level.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
+                // Behind: a 3x3 bed without a grill, its heap of coal glowing orange and a large crucible of molten iron sunk into it.
+                BlockPos open = origin.offset(0, 0, -5);
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) level.setBlockAndUpdate(open.offset(dx, 0, dz), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+                com.metallurgia.forge.ForgeBeds.update(level, open);
+                hearthFuel(level, open, net.minecraft.world.item.Items.COAL, 48, 1250);
+                ((HearthBlockEntity) level.getBlockEntity(open)).setCrucible(crucible(level, CrucibleSize.LARGE, true, List.of(), Metal.IRON, 900, 1250, 0));
                 // 1x1: coal, dark red, a small crucible of molten copper on the embers.
                 hearth(level, origin.offset(-6, 0, 0), net.minecraft.world.item.Items.COAL, 6, 800);
                 ((HearthBlockEntity) level.getBlockEntity(origin.offset(-6, 0, 0))).setCrucible(crucible(level, CrucibleSize.SMALL, false, List.of(), Metal.COPPER, 270, 1150, 0));
@@ -146,6 +152,9 @@ public class ModClientGameTests implements FabricClientGameTest {
             look(world, forge, 6.2, 3.4, 2.6, 135, 48);
             context.waitTicks(20);
             context.takeScreenshot("metallurgia_forge_bed");
+            look(world, forge, 2.4, 2.6, -2.0, 140, 45);
+            context.waitTicks(20);
+            context.takeScreenshot("metallurgia_forge_bed_crucible");
             look(world, forge, 0.5, 0, 8.5, 180, 0);
 
             // The display blocks in a row, each with an iron sword (to check the items sit right).
