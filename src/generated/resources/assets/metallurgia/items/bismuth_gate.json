@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/bismuth_gate"
+    "model": "metallurgia:block/decor/bismuth_gate"
   }
 }

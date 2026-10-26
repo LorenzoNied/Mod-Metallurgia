@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/couragite_gate"
+    "model": "metallurgia:block/decor/couragite_gate"
   }
 }

@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/brasanium_chain",
+      "model": "metallurgia:block/decor/brasanium_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/brasanium_chain"
+      "model": "metallurgia:block/decor/brasanium_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/brasanium_chain",
+      "model": "metallurgia:block/decor/brasanium_chain",
       "x": 90
     }
   }

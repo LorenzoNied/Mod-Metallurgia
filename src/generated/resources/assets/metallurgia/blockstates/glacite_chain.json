@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/glacite_chain",
+      "model": "metallurgia:block/decor/glacite_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/glacite_chain"
+      "model": "metallurgia:block/decor/glacite_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/glacite_chain",
+      "model": "metallurgia:block/decor/glacite_chain",
       "x": 90
     }
   }

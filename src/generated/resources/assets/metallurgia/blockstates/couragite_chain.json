@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/couragite_chain",
+      "model": "metallurgia:block/decor/couragite_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/couragite_chain"
+      "model": "metallurgia:block/decor/couragite_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/couragite_chain",
+      "model": "metallurgia:block/decor/couragite_chain",
       "x": 90
     }
   }

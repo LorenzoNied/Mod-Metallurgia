@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/abyssite_chain"
+    "model": "metallurgia:block/decor/abyssite_chain"
   }
 }

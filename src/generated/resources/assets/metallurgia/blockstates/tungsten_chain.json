@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/tungsten_chain",
+      "model": "metallurgia:block/decor/tungsten_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/tungsten_chain"
+      "model": "metallurgia:block/decor/tungsten_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/tungsten_chain",
+      "model": "metallurgia:block/decor/tungsten_chain",
       "x": 90
     }
   }

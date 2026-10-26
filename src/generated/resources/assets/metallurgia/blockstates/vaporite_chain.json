@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/vaporite_chain",
+      "model": "metallurgia:block/decor/vaporite_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/vaporite_chain"
+      "model": "metallurgia:block/decor/vaporite_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/vaporite_chain",
+      "model": "metallurgia:block/decor/vaporite_chain",
       "x": 90
     }
   }

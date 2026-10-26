@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/abyssite_gate"
+    "model": "metallurgia:block/decor/abyssite_gate"
   }
 }

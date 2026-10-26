@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/bismuth_chain",
+      "model": "metallurgia:block/decor/bismuth_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/bismuth_chain"
+      "model": "metallurgia:block/decor/bismuth_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/bismuth_chain",
+      "model": "metallurgia:block/decor/bismuth_chain",
       "x": 90
     }
   }

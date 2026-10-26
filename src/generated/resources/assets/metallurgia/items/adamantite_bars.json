@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/adamantite_bars"
+    "model": "metallurgia:block/decor/adamantite_bars_item"
   }
 }

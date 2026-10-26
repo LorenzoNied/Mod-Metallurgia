@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/tempestite_lantern"
+    "model": "metallurgia:block/decor/tempestite_lantern"
   }
 }

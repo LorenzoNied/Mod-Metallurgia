@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/solarite_chain",
+      "model": "metallurgia:block/decor/solarite_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/solarite_chain"
+      "model": "metallurgia:block/decor/solarite_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/solarite_chain",
+      "model": "metallurgia:block/decor/solarite_chain",
       "x": 90
     }
   }

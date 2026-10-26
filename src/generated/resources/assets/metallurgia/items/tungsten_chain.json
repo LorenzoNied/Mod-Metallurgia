@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/tungsten_chain"
+    "model": "metallurgia:block/decor/tungsten_chain"
   }
 }

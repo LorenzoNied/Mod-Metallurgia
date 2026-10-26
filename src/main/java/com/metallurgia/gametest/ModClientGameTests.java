@@ -186,6 +186,38 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.takeScreenshot("metallurgia_bellows_pump");
             look(world, forge, 0.5, 0, 8.5, 180, 0);
 
+            // The decorative metalwork, five metals at a time: bars, gate, a hanging chain, a lantern standing and one hanging.
+            List<Metal> decorMetals = Metal.ingotMetals();
+            for (int group = 0; group * 5 < decorMetals.size(); group++) {
+                List<Metal> five = decorMetals.subList(group * 5, Math.min(decorMetals.size(), group * 5 + 5));
+                BlockPos gallery = world.getServer().computeOnServer(server -> {
+                    ServerLevel level = server.overworld();
+                    BlockPos base = server.getPlayerList().getPlayers().getFirst().blockPosition().north(30);
+                    for (BlockPos p : BlockPos.betweenClosed(base.offset(-9, -1, -2), base.offset(9, 4, 8))) {
+                        level.setBlockAndUpdate(p, p.getY() == base.getY() - 1 ? Blocks.STONE_BRICKS.defaultBlockState() : Blocks.AIR.defaultBlockState());
+                    }
+                    for (int i = 0; i < five.size(); i++) {
+                        Metal metal = five.get(i);
+                        int x = -7 + i * 3;
+                        var bars = com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.BARS).get(metal).get();
+                        for (int y = 0; y < 2; y++) for (int dx = 0; dx < 2; dx++) level.setBlockAndUpdate(base.offset(x + dx, y, 0), bars.defaultBlockState());
+                        level.setBlockAndUpdate(base.offset(x, 0, 2), com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.GATE).get(metal).get().defaultBlockState());
+                        level.setBlockAndUpdate(base.offset(x + 1, 3, 4), Blocks.STONE_BRICKS.defaultBlockState());
+                        var chain = com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.CHAIN).get(metal).get();
+                        level.setBlockAndUpdate(base.offset(x + 1, 2, 4), chain.defaultBlockState());
+                        level.setBlockAndUpdate(base.offset(x + 1, 1, 4), chain.defaultBlockState());
+                        var lantern = com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(metal).get();
+                        level.setBlockAndUpdate(base.offset(x, 0, 4), lantern.defaultBlockState());
+                        level.setBlockAndUpdate(base.offset(x + 1, 0, 4), lantern.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+                    }
+                    return base;
+                });
+                look(world, gallery, 0.5, 2.4, 9.0, 180, 22);
+                context.waitTicks(20);
+                context.takeScreenshot("metallurgia_decor_" + group);
+            }
+            look(world, forge, 0.5, 0, 8.5, 180, 0);
+
             // The display blocks in a row, each with an iron sword (to check the items sit right).
             world.getServer().runOnServer(server -> {
                 ServerLevel level = server.overworld();

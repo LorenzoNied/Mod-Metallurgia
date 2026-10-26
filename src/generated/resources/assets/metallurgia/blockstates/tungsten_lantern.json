@@ -1,10 +1,10 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "metallurgia:block/tungsten_lantern"
+      "model": "metallurgia:block/decor/tungsten_lantern"
     },
     "hanging=true": {
-      "model": "metallurgia:block/tungsten_lantern_hanging"
+      "model": "metallurgia:block/decor/tungsten_lantern_hanging"
     }
   }
 }

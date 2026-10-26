@@ -1,10 +1,10 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "metallurgia:block/resolvite_lantern"
+      "model": "metallurgia:block/decor/resolvite_lantern"
     },
     "hanging=true": {
-      "model": "metallurgia:block/resolvite_lantern_hanging"
+      "model": "metallurgia:block/decor/resolvite_lantern_hanging"
     }
   }
 }

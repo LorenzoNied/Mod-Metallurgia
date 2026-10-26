@@ -1,10 +1,10 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "metallurgia:block/silver_lantern"
+      "model": "metallurgia:block/decor/silver_lantern"
     },
     "hanging=true": {
-      "model": "metallurgia:block/silver_lantern_hanging"
+      "model": "metallurgia:block/decor/silver_lantern_hanging"
     }
   }
 }

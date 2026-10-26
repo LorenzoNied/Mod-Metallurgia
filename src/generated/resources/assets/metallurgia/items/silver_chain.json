@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/silver_chain"
+    "model": "metallurgia:block/decor/silver_chain"
   }
 }

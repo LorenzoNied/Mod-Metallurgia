@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/zinc_bars"
+    "model": "metallurgia:block/decor/zinc_bars_item"
   }
 }

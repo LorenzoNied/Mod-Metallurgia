@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_bars_cap_alt",
-  "textures": {
-    "bars": "metallurgia:block/orichalcum_bars",
-    "edge": "metallurgia:block/orichalcum_bars"
-  }
-}

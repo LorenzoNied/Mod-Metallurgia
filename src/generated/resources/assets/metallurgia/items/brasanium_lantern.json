@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/brasanium_lantern"
+    "model": "metallurgia:block/decor/brasanium_lantern"
   }
 }

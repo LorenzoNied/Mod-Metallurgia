@@ -1,10 +1,10 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "metallurgia:block/glacite_lantern"
+      "model": "metallurgia:block/decor/glacite_lantern"
     },
     "hanging=true": {
-      "model": "metallurgia:block/glacite_lantern_hanging"
+      "model": "metallurgia:block/decor/glacite_lantern_hanging"
     }
   }
 }

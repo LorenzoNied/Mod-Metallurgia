@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/titanium_bars"
+    "model": "metallurgia:block/decor/titanium_bars_item"
   }
 }

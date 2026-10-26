@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/orichalcum_chain",
+      "model": "metallurgia:block/decor/orichalcum_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/orichalcum_chain"
+      "model": "metallurgia:block/decor/orichalcum_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/orichalcum_chain",
+      "model": "metallurgia:block/decor/orichalcum_chain",
       "x": 90
     }
   }

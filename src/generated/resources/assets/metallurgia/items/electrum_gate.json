@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/electrum_gate"
+    "model": "metallurgia:block/decor/electrum_gate"
   }
 }

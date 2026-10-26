@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/aurorite_bars"
+    "model": "metallurgia:block/decor/aurorite_bars_item"
   }
 }

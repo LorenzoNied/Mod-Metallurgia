@@ -1,10 +1,10 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "metallurgia:block/couragite_lantern"
+      "model": "metallurgia:block/decor/couragite_lantern"
     },
     "hanging=true": {
-      "model": "metallurgia:block/couragite_lantern_hanging"
+      "model": "metallurgia:block/decor/couragite_lantern_hanging"
     }
   }
 }

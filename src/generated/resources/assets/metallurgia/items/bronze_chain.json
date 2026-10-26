@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/bronze_chain"
+    "model": "metallurgia:block/decor/bronze_chain"
   }
 }

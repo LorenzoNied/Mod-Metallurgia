@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/vaporite_gate"
+    "model": "metallurgia:block/decor/vaporite_gate"
   }
 }

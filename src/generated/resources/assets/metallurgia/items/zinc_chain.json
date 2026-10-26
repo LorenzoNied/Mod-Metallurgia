@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/zinc_chain"
+    "model": "metallurgia:block/decor/zinc_chain"
   }
 }

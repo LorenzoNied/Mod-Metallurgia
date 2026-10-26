@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/umbralium_chain"
+    "model": "metallurgia:block/decor/umbralium_chain"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/bismuth_bars"
+    "model": "metallurgia:block/decor/bismuth_bars_item"
   }
 }

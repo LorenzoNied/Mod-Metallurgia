@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/furorite_gate"
+    "model": "metallurgia:block/decor/furorite_gate"
   }
 }

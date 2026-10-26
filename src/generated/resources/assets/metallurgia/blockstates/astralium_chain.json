@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/astralium_chain",
+      "model": "metallurgia:block/decor/astralium_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/astralium_chain"
+      "model": "metallurgia:block/decor/astralium_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/astralium_chain",
+      "model": "metallurgia:block/decor/astralium_chain",
       "x": 90
     }
   }

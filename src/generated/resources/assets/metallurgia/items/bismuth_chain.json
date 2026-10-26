@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/bismuth_chain"
+    "model": "metallurgia:block/decor/bismuth_chain"
   }
 }

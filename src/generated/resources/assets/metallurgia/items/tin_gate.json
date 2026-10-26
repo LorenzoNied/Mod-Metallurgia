@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/tin_gate"
+    "model": "metallurgia:block/decor/tin_gate"
   }
 }

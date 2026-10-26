@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/eclipsite_gate"
+    "model": "metallurgia:block/decor/eclipsite_gate"
   }
 }

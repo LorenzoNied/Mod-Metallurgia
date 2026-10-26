@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/nickel_steel_lantern"
+    "model": "metallurgia:block/decor/nickel_steel_lantern"
   }
 }

@@ -1,10 +1,10 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "metallurgia:block/damascus_steel_lantern"
+      "model": "metallurgia:block/decor/damascus_steel_lantern"
     },
     "hanging=true": {
-      "model": "metallurgia:block/damascus_steel_lantern_hanging"
+      "model": "metallurgia:block/decor/damascus_steel_lantern_hanging"
     }
   }
 }

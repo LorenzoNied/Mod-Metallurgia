@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/brasanium_gate"
+    "model": "metallurgia:block/decor/brasanium_gate"
   }
 }

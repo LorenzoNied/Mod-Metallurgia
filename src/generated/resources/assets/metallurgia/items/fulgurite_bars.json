@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/fulgurite_bars"
+    "model": "metallurgia:block/decor/fulgurite_bars_item"
   }
 }

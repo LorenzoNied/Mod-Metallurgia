@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/platinum_chain",
+      "model": "metallurgia:block/decor/platinum_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/platinum_chain"
+      "model": "metallurgia:block/decor/platinum_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/platinum_chain",
+      "model": "metallurgia:block/decor/platinum_chain",
       "x": 90
     }
   }

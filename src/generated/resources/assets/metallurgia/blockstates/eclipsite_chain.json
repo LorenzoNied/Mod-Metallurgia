@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/eclipsite_chain",
+      "model": "metallurgia:block/decor/eclipsite_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/eclipsite_chain"
+      "model": "metallurgia:block/decor/eclipsite_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/eclipsite_chain",
+      "model": "metallurgia:block/decor/eclipsite_chain",
       "x": 90
     }
   }

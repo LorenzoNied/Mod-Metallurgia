@@ -1,10 +1,10 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "metallurgia:block/fulgurite_lantern"
+      "model": "metallurgia:block/decor/fulgurite_lantern"
     },
     "hanging=true": {
-      "model": "metallurgia:block/fulgurite_lantern_hanging"
+      "model": "metallurgia:block/decor/fulgurite_lantern_hanging"
     }
   }
 }

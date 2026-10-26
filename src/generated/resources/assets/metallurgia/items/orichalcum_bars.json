@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/orichalcum_bars"
+    "model": "metallurgia:block/decor/orichalcum_bars_item"
   }
 }

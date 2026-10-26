@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/electrum_bars"
+    "model": "metallurgia:block/decor/electrum_bars_item"
   }
 }

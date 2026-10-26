@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/chromium_gate"
+    "model": "metallurgia:block/decor/chromium_gate"
   }
 }

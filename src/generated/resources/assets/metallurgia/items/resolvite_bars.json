@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/resolvite_bars"
+    "model": "metallurgia:block/decor/resolvite_bars_item"
   }
 }

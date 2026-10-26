@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/orichalcum_lantern"
+    "model": "metallurgia:block/decor/orichalcum_lantern"
   }
 }

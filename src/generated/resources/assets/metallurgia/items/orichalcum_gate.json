@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/orichalcum_gate"
+    "model": "metallurgia:block/decor/orichalcum_gate"
   }
 }

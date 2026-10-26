@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/vaporite_chain"
+    "model": "metallurgia:block/decor/vaporite_chain"
   }
 }

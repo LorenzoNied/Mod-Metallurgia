@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/eclipsite_chain"
+    "model": "metallurgia:block/decor/eclipsite_chain"
   }
 }

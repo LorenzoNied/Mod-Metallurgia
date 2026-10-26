@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/couragite_chain"
+    "model": "metallurgia:block/decor/couragite_chain"
   }
 }

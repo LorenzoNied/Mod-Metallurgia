@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_bars_side",
-  "textures": {
-    "bars": "metallurgia:block/tungsten_carbide_bars",
-    "edge": "metallurgia:block/tungsten_carbide_bars"
-  }
-}

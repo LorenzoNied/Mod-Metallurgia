@@ -1,10 +1,10 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "metallurgia:block/brasanium_lantern"
+      "model": "metallurgia:block/decor/brasanium_lantern"
     },
     "hanging=true": {
-      "model": "metallurgia:block/brasanium_lantern_hanging"
+      "model": "metallurgia:block/decor/brasanium_lantern_hanging"
     }
   }
 }

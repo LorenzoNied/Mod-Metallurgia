@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/mithril_chain"
+    "model": "metallurgia:block/decor/mithril_chain"
   }
 }

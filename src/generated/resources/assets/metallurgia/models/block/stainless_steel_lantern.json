@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/template_lantern",
-  "textures": {
-    "lantern": "metallurgia:block/stainless_steel_lantern"
-  }
-}

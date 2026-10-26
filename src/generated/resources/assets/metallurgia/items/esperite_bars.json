@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/esperite_bars"
+    "model": "metallurgia:block/decor/esperite_bars_item"
   }
 }

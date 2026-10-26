@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/tungsten_carbide_gate"
+    "model": "metallurgia:block/decor/tungsten_carbide_gate"
   }
 }

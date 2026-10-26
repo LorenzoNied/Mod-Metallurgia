@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/lead_gate"
+    "model": "metallurgia:block/decor/lead_gate"
   }
 }

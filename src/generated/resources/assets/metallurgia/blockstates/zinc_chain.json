@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "metallurgia:block/zinc_chain",
+      "model": "metallurgia:block/decor/zinc_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "metallurgia:block/zinc_chain"
+      "model": "metallurgia:block/decor/zinc_chain"
     },
     "axis=z": {
-      "model": "metallurgia:block/zinc_chain",
+      "model": "metallurgia:block/decor/zinc_chain",
       "x": 90
     }
   }

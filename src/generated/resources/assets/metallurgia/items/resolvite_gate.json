@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/resolvite_gate"
+    "model": "metallurgia:block/decor/resolvite_gate"
   }
 }

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "metallurgia:item/stainless_steel_chain"
-  }
-}

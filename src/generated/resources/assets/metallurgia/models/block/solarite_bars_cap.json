@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_bars_cap",
-  "textures": {
-    "bars": "metallurgia:block/solarite_bars",
-    "edge": "metallurgia:block/solarite_bars"
-  }
-}

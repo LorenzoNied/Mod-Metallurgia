@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/glacite_gate"
+    "model": "metallurgia:block/decor/glacite_gate"
   }
 }

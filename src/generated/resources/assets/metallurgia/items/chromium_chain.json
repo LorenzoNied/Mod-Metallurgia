@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/chromium_chain"
+    "model": "metallurgia:block/decor/chromium_chain"
   }
 }
