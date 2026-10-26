@@ -1,0 +1,14 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "M": "metallurgia:void_crystal",
+    "S": "minecraft:dark_oak_slab"
+  },
+  "pattern": [
+    " MM ",
+    "SSSS"
+  ],
+  "result": {
+    "id": "metallurgia:void_crystal_specimen"
+  }
+}

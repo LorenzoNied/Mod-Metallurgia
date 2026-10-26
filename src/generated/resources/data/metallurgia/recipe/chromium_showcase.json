@@ -1,0 +1,16 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "B": "minecraft:polished_deepslate",
+    "M": "metallurgia:raw_chromium"
+  },
+  "pattern": [
+    " MM ",
+    "MMMM",
+    " BB ",
+    "BBBB"
+  ],
+  "result": {
+    "id": "metallurgia:chromium_showcase"
+  }
+}

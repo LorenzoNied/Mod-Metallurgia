@@ -1,0 +1,16 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "B": "minecraft:polished_deepslate",
+    "M": "metallurgia:raw_platinum"
+  },
+  "pattern": [
+    " MM ",
+    "MMMM",
+    " BB ",
+    "BBBB"
+  ],
+  "result": {
+    "id": "metallurgia:platinum_showcase"
+  }
+}

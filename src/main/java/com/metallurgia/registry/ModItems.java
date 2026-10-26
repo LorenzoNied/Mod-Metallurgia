@@ -171,6 +171,7 @@ public final class ModItems {
     static {
         ModDecor.registerItems();
         ModDisplay.registerItems();
+        ModSpecimens.registerItems();
     }
 
     // Smith's mannequin: a posed armor stand holding a sword in front of it.

@@ -95,6 +95,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
             if (kind == com.metallurgia.registry.ModDecor.Kind.GATE) builder(BlockTags.FENCE_GATES).add(block.key());
         }));
         // Display blocks: wooden ones with an axe, the case and the pedestal with a pickaxe.
+        com.metallurgia.registry.ModSpecimens.SMALL.values().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(block.key()));
+        com.metallurgia.registry.ModSpecimens.LARGE.values().forEach(block -> builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.key()));
         com.metallurgia.registry.ModDisplay.BLOCKS.forEach((name, block) -> builder(com.metallurgia.registry.ModDisplay.MATERIALS.containsKey(name) ? BlockTags.MINEABLE_WITH_AXE : BlockTags.MINEABLE_WITH_PICKAXE).add(block.key()));
         miningTiers();
     }

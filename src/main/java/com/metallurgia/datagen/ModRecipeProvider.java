@@ -257,6 +257,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 case PEDESTAL -> metalworking(item, 1).row(" BB ").row("BBBB").key('B', Items.STONE_BRICKS).save(name);
             }
         });
+        // Mineral specimens: the raw mineral on a plinth of dark oak; the showcase on a pedestal of polished deepslate.
+        com.metallurgia.registry.ModSpecimens.MINERALS.forEach(metal -> {
+            var mineral = com.metallurgia.registry.ModSpecimens.mineral(metal);
+            metalworking(com.metallurgia.registry.ModSpecimens.SMALL_ITEMS.get(metal).get(), 1).row(" MM ").row("SSSS")
+                    .key('M', mineral).key('S', Items.DARK_OAK_SLAB).save(metal.id() + "_specimen");
+            metalworking(com.metallurgia.registry.ModSpecimens.LARGE_ITEMS.get(metal).get(), 1).row(" MM ").row("MMMM").row(" BB ").row("BBBB")
+                    .key('M', mineral).key('B', Items.POLISHED_DEEPSLATE).save(metal.id() + "_showcase");
+        });
     }
 
     /**

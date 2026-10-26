@@ -1,0 +1,16 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "B": "minecraft:polished_deepslate",
+    "M": "minecraft:raw_iron"
+  },
+  "pattern": [
+    " MM ",
+    "MMMM",
+    " BB ",
+    "BBBB"
+  ],
+  "result": {
+    "id": "metallurgia:iron_showcase"
+  }
+}

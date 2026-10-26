@@ -1,0 +1,14 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "M": "minecraft:amethyst_shard",
+    "S": "minecraft:dark_oak_slab"
+  },
+  "pattern": [
+    " MM ",
+    "SSSS"
+  ],
+  "result": {
+    "id": "metallurgia:amethyst_specimen"
+  }
+}

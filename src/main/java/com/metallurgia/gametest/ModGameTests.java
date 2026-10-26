@@ -454,6 +454,21 @@ public class ModGameTests {
         helper.succeedWhen(() -> helper.assertTrue(Crucibles.soot(hearth.crucible()) > 0, "The fire blackens it"));
     }
 
+    /** A mineral showcase takes two blocks; taking the top half away takes the bottom one too. */
+    @GameTest
+    public void showcaseHalves(GameTestHelper helper) {
+        var showcase = com.metallurgia.registry.ModSpecimens.LARGE.get(Metal.TIN).get();
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, showcase.defaultBlockState());
+        helper.setBlock(pos.above(), showcase.defaultBlockState().setValue(com.metallurgia.display.ShowcaseBlock.HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+        helper.assertBlockPresent(showcase, pos);
+        helper.setBlock(pos.above(), Blocks.AIR.defaultBlockState());
+        helper.assertBlockNotPresent(showcase, pos);
+        helper.assertTrue(com.metallurgia.registry.ModSpecimens.MINERALS.size() == 44, "44 minerals have specimens, got " + com.metallurgia.registry.ModSpecimens.MINERALS.size());
+        helper.succeed();
+    }
+
     /** A crank links to a pulley with an iron chain (click the crank, then the pulley), up to 8 blocks away, and then turns that pulley. */
     @GameTest
     public void crankLink(GameTestHelper helper) {

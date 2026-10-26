@@ -1,0 +1,16 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "B": "minecraft:polished_deepslate",
+    "M": "metallurgia:glacial_crystal"
+  },
+  "pattern": [
+    " MM ",
+    "MMMM",
+    " BB ",
+    "BBBB"
+  ],
+  "result": {
+    "id": "metallurgia:glacial_crystal_showcase"
+  }
+}

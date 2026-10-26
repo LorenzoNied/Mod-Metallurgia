@@ -1,0 +1,14 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "M": "minecraft:raw_copper",
+    "S": "minecraft:dark_oak_slab"
+  },
+  "pattern": [
+    " MM ",
+    "SSSS"
+  ],
+  "result": {
+    "id": "metallurgia:copper_specimen"
+  }
+}

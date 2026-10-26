@@ -1,0 +1,14 @@
+{
+  "type": "metallurgia:metalworking",
+  "key": {
+    "M": "metallurgia:glacial_crystal",
+    "S": "minecraft:dark_oak_slab"
+  },
+  "pattern": [
+    " MM ",
+    "SSSS"
+  ],
+  "result": {
+    "id": "metallurgia:glacial_crystal_specimen"
+  }
+}

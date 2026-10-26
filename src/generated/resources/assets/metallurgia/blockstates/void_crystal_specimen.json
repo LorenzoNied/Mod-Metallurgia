@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/specimen/void_crystal_small",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/specimen/void_crystal_small"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/specimen/void_crystal_small",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/specimen/void_crystal_small",
+      "y": 270
+    }
+  }
+}

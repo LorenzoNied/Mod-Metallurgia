@@ -216,6 +216,31 @@ public class ModClientGameTests implements FabricClientGameTest {
                 context.waitTicks(20);
                 context.takeScreenshot("metallurgia_decor_" + group);
             }
+            // The mineral specimens (front row) and showcases (behind), eleven minerals at a time.
+            List<Metal> minerals = com.metallurgia.registry.ModSpecimens.MINERALS;
+            for (int group = 0; group * 11 < minerals.size(); group++) {
+                List<Metal> eleven = minerals.subList(group * 11, Math.min(minerals.size(), group * 11 + 11));
+                BlockPos gallery = world.getServer().computeOnServer(server -> {
+                    ServerLevel level = server.overworld();
+                    BlockPos base = server.getPlayerList().getPlayers().getFirst().blockPosition().north(30);
+                    for (BlockPos p : BlockPos.betweenClosed(base.offset(-12, -1, -2), base.offset(12, 4, 8))) {
+                        level.setBlockAndUpdate(p, p.getY() == base.getY() - 1 ? Blocks.SMOOTH_STONE.defaultBlockState() : Blocks.AIR.defaultBlockState());
+                    }
+                    for (int i = 0; i < eleven.size(); i++) {
+                        Metal mineral = eleven.get(i);
+                        int x = -10 + i * 2;
+                        level.setBlockAndUpdate(base.offset(x, 0, 4), com.metallurgia.registry.ModSpecimens.SMALL.get(mineral).get().defaultBlockState()
+                                .setValue(com.metallurgia.display.SpecimenBlock.FACING, Direction.SOUTH));
+                        var showcase = com.metallurgia.registry.ModSpecimens.LARGE.get(mineral).get().defaultBlockState().setValue(com.metallurgia.display.ShowcaseBlock.FACING, Direction.SOUTH);
+                        level.setBlockAndUpdate(base.offset(x, 0, 1), showcase);
+                        level.setBlockAndUpdate(base.offset(x, 1, 1), showcase.setValue(com.metallurgia.display.ShowcaseBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+                    }
+                    return base;
+                });
+                look(world, gallery, 0.5, 1.6, 10.5, 180, 14);
+                context.waitTicks(20);
+                context.takeScreenshot("metallurgia_specimens_" + group);
+            }
             look(world, forge, 0.5, 0, 8.5, 180, 0);
 
             // The display blocks in a row, each with an iron sword (to check the items sit right).

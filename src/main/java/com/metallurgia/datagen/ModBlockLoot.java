@@ -46,6 +46,9 @@ public class ModBlockLoot extends FabricBlockLootSubProvider {
         com.metallurgia.registry.ModDecor.TAPESTRIES.values().forEach(block -> dropSelf(block.get()));
         com.metallurgia.registry.ModDecor.BLOCKS.values().forEach(map -> map.values().forEach(block -> dropSelf(block.get())));
         com.metallurgia.registry.ModDisplay.BLOCKS.values().forEach(block -> dropSelf(block.get()));
+        com.metallurgia.registry.ModSpecimens.SMALL.values().forEach(block -> dropSelf(block.get()));
+        // A showcase: either half broken by the player drops it (the other half just goes).
+        com.metallurgia.registry.ModSpecimens.LARGE.values().forEach(block -> dropSelf(block.get()));
         dropSelf(ModBlocks.FORGING_ANVIL.get());
         dropSelf(ModBlocks.SMITHING_BENCH.get());
         dropSelf(ModBlocks.METALWORKING_TABLE.get());

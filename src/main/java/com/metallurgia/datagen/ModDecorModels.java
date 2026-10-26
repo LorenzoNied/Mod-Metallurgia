@@ -47,5 +47,32 @@ public final class ModDecorModels {
                     BlockModelGenerators.plainVariant(id(m + "_gate_wall")), true));
             itemModels.itemModelOutput.accept(gate.asItem(), ItemModelUtils.plainModel(id(m + "_gate")));
         }
+        // Mineral specimens and showcases: each mineral its own (models/block/specimen/<mineral>_small|large.json), turned by facing.
+        for (Metal mineral : com.metallurgia.registry.ModSpecimens.MINERALS) {
+            Identifier small = id("block/specimen/" + mineral.id() + "_small"), large = id("block/specimen/" + mineral.id() + "_large");
+            Block specimen = com.metallurgia.registry.ModSpecimens.SMALL.get(mineral).get();
+            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(specimen).with(turned(com.metallurgia.display.SpecimenBlock.FACING, small)));
+            itemModels.itemModelOutput.accept(specimen.asItem(), ItemModelUtils.plainModel(small));
+            Block showcase = com.metallurgia.registry.ModSpecimens.LARGE.get(mineral).get();
+            Identifier upper = id("block/specimen/upper");
+            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(showcase).with(PropertyDispatch.initial(com.metallurgia.display.ShowcaseBlock.HALF, com.metallurgia.display.ShowcaseBlock.FACING)
+                    .generate((half, facing) -> half == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER
+                            ? BlockModelGenerators.plainVariant(upper) : turn(BlockModelGenerators.plainVariant(large), facing))));
+            itemModels.itemModelOutput.accept(showcase.asItem(), ItemModelUtils.plainModel(id("block/specimen/" + mineral.id() + "_large_item")));
+        }
+    }
+
+    /** Models made facing north, turned to the block's facing. */
+    private static PropertyDispatch<net.minecraft.client.data.models.MultiVariant> turned(net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> facing, Identifier model) {
+        return PropertyDispatch.initial(facing).generate(dir -> turn(BlockModelGenerators.plainVariant(model), dir));
+    }
+
+    private static net.minecraft.client.data.models.MultiVariant turn(net.minecraft.client.data.models.MultiVariant variant, net.minecraft.core.Direction dir) {
+        return switch (dir) {
+            case EAST -> variant.with(BlockModelGenerators.Y_ROT_90);
+            case SOUTH -> variant.with(BlockModelGenerators.Y_ROT_180);
+            case WEST -> variant.with(BlockModelGenerators.Y_ROT_270);
+            default -> variant;
+        };
     }
 }

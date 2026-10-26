@@ -153,6 +153,7 @@ public final class ModBlocks {
         ModDecor.registerBlocks(); // bars, chains, lanterns and gates in every metal
         ModDecor.registerTapestries(); // wall banners with each metal's emblem
         ModDisplay.registerBlocks(); // wall mounts, racks, display case and pedestal
+        ModSpecimens.registerBlocks(); // a specimen and a showcase of every mineral
     }
 
     // Archery Bench: the interactive bench for bows and crossbows.

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/specimen/esperite_small",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/specimen/esperite_small"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/specimen/esperite_small",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/specimen/esperite_small",
+      "y": 270
+    }
+  }
+}

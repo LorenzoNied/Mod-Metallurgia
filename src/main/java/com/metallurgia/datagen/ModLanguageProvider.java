@@ -117,6 +117,7 @@ public class ModLanguageProvider extends LanguageProvider {
         ModGuideMaterialTexts.add(this::add, portuguese);
         ModForgeTexts.add(this::add, portuguese);
         ModGuideJournalTexts.add(this::add, portuguese);
+        ModSpecimenTexts.add(this::add, portuguese);
     }
 
     // ---- bellows and alloys ----
