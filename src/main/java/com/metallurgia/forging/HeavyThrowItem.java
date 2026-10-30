@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 
 /**
- * Heavy throwing weapons (anchor, thunder hammer, throwing axe): they hit in melee like a big
+ * Heavy throwing weapons (the anchor): they hit in melee like a big
  * weapon; hold right-click to wind up and let go to throw (see {@link HeavyThrownEntity}).
  * Holding one makes you a little slower (ForgedEvents).
  */
@@ -52,7 +52,6 @@ public class HeavyThrowItem extends ForgedItem {
             HeavyThrownEntity projectile = new HeavyThrownEntity(server, player, thrown);
             float speed = switch (kind()) {
                 case ANCHOR -> 1.3F;
-                case THUNDER_HAMMER -> 1.8F;
                 default -> 2.0F;
             };
             projectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, speed, 1.0F);

@@ -181,11 +181,10 @@ public final class ModMechanicTexts {
         String[][] skills = {
                 {"longsword", "Giro Cortante", "Spinning Slash"}, {"katana", "Avanço (segure: Iaijutsu)", "Dash (hold: Iaijutsu)"},
                 {"rapier", "Estocada Relâmpago", "Lightning Thrust"}, {"greatsword", "Onda de Lâmina", "Blade Wave"},
-                {"dagger", "Passo Sombrio", "Shadow Step"}, {"stiletto", "Passo Sombrio", "Shadow Step"}, {"throwing_knife", "Leque de Facas", "Fan of Knives"},
+                {"dagger", "Passo Sombrio", "Shadow Step"}, {"stiletto", "Passo Sombrio", "Shadow Step"}, {"cleaver", "Golpe do Açougueiro", "Butcher's Chop"},
                 {"pike", "Investida", "Charge"}, {"lance", "Investida", "Charge"}, {"halberd", "Varredura Crescente", "Crescent Sweep"},
                 {"glaive", "Varredura Crescente", "Crescent Sweep"}, {"flanged_mace", "Terremoto", "Earthquake"}, {"warhammer", "Terremoto", "Earthquake"},
-                {"anchor", "Terremoto", "Earthquake"}, {"thunder_hammer", "Terremoto", "Earthquake"}, {"war_axe", "Giro Berserker", "Berserk Spin"},
-                {"throwing_axe", "Giro Berserker", "Berserk Spin"}, {"flail", "Giro do Mangual", "Flail Spin"}, {"double_blade", "Redemoinho", "Whirlwind"},
+                {"anchor", "Terremoto", "Earthquake"}, {"war_axe", "Giro Berserker", "Berserk Spin"}, {"double_blade", "Redemoinho", "Whirlwind"},
                 {"scythe", "Círculo Ceifador", "Reaping Circle"}, {"trident", "Chamado da Tempestade", "Call of the Storm"}, {"chakram", "Ricochete", "Ricochet"},
                 {"claws", "Frenesi", "Frenzy"}, {"shield", "Investida com Escudo", "Shield Bash"}};
         for (String[] s : skills) k("skill.metallurgia." + s[0], s[1], s[2]);
@@ -293,16 +292,13 @@ public final class ModMechanicTexts {
         // ---- fantasy weapons ----
         k("guide.metallurgia.special.scythe", "Corte largo; rouba um pouco de vida", "Wide cut; steals a little life");
         k("guide.metallurgia.special.trident", "Arremessa e volta (segure e solte)", "Throw it and it comes back (hold and let go)");
-        k("guide.metallurgia.special.flail", "Contorna o escudo e atordoa", "Goes around shields and stuns");
         k("guide.metallurgia.special.chakram", "Disco arremessável que volta", "Thrown disc that comes back");
         k("guide.metallurgia.special.anchor", "Arremesso pesado: onda de choque; agache para puxar pela corrente", "Heavy throw: shockwave; sneak to pull it back by the chain");
-        k("guide.metallurgia.special.thunder_hammer", "Arremesso: onda de choque e volta; raio em fulgurita e tempestita", "Thrown: shockwave and comes back; lightning in fulgurite and tempestite");
-        k("guide.metallurgia.special.throwing_axe", "Arremesso girando: atravessa 2 inimigos", "Thrown spinning: goes through 2 enemies");
         g("heavy.title", "Armas Pesadas", "Heavy Weapons");
-        g("heavy.1", "Âncora, Martelo de Trovão e Machado de Arremesso: segure o clique direito para tomar impulso e solte para arremessar. São pesadas: você fica 10% mais lento segurando uma. Metais lendários e pedras somam seus poderes a cada golpe.",
-                "Anchor, Thunder Hammer and Throwing Axe: hold right-click to wind up and let go to throw. They are heavy: you are 10% slower holding one. Legendary metals and gems add their powers to every hit.");
-        g("heavy.2", "Âncora: cai com uma onda de choque (3 blocos) e fica presa na corrente; agache para puxá-la de volta, arrastando quem estiver perto. Martelo: onda menor e volta sozinho para a mão (raio se for de fulgurita ou tempestita). Machado: atravessa 2 inimigos e cai no chão.",
-                "Anchor: lands with a shockwave (3 blocks) and holds on its chain; sneak to pull it back, dragging whoever is next to it. Hammer: a smaller wave and it flies back to your hand (lightning if it is fulgurite or tempestite). Axe: goes through 2 enemies and drops on the ground.");
+        g("heavy.1", "Âncora: segure o clique direito para tomar impulso e solte para arremessar. É pesada: você fica 10% mais lento segurando uma. Metais lendários e pedras somam seus poderes a cada golpe.",
+                "Anchor: hold right-click to wind up and let go to throw. It is heavy: you are 10% slower holding one. Legendary metals and gems add their powers to every hit.");
+        g("heavy.2", "Ela cai com uma onda de choque (3 blocos) e fica presa na corrente; agache para puxá-la de volta, arrastando quem estiver perto.",
+                "It lands with a shockwave (3 blocks) and holds on its chain; sneak to pull it back, dragging whoever is next to it.");
         k("guide.metallurgia.special.claws", "Muito rápidas; uma em cada mão bate mais", "Very fast; one in each hand hits harder");
         k("guide.metallurgia.special.lance", "Muito mais forte a cavalo", "Much stronger on horseback");
         k("guide.metallurgia.special.double_blade", "Duas lâminas: às vezes acerta duas vezes", "Two blades: sometimes hits twice");

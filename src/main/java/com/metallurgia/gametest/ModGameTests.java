@@ -948,6 +948,21 @@ public class ModGameTests {
         });
     }
 
+    /** The cleaver: its blade and leather make one; its cut makes the target bleed (1 damage a second). */
+    @GameTest(maxTicks = 100)
+    public void cleaverBleeds(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        ItemStack cleaver = AssemblyRecipe.find(List.of(part(Metal.IRON, "cleaver_blade", 30, false, 1), new ItemStack(Items.LEATHER)), registries);
+        helper.assertTrue(cleaver != null && cleaver.is(ModItems.FORGED.get(ForgedKind.CLEAVER).get()), "Cleaver blade + leather = cleaver");
+        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
+        com.metallurgia.forging.Bleeding.apply(zombie, 3);
+        helper.assertTrue(com.metallurgia.forging.Bleeding.isBleeding(zombie), "The zombie bleeds");
+        helper.runAfterDelay(45, () -> {
+            helper.assertTrue(zombie.getHealth() <= zombie.getMaxHealth() - 2, "It lost 1 health a second");
+            helper.succeed();
+        });
+    }
+
     /** Combat: forged weapons, the shield and the crossbow have a special move; letting go too early does nothing, holding long enough uses the weapon skill (the weapon then rests). */
     @GameTest(maxTicks = 100)
     public void combat(GameTestHelper helper) {
@@ -1154,7 +1169,7 @@ public class ModGameTests {
         });
     }
 
-    /** Fantasy weapons: scythe, trident (with Loyalty), flail, chakram, claws, lance and double blade are all assembled from their cast heads. */
+    /** Fantasy weapons: scythe, trident (with Loyalty), chakram, claws, lance and double blade are all assembled from their cast heads. */
     @GameTest
     public void fantasyWeapons(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
@@ -1164,8 +1179,6 @@ public class ModGameTests {
         helper.assertTrue(trident != null && trident.getItem() instanceof com.metallurgia.forging.ForgedTridentItem, "Trident head + 3 sticks = forged trident");
         var loyalty = registries.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOYALTY);
         helper.assertTrue(net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(loyalty, trident) == 1, "The forged trident comes with Loyalty I");
-        ItemStack flail = AssemblyRecipe.find(List.of(part(Metal.IRON, "flail_head", 30, false, 1), new ItemStack(Items.IRON_CHAIN), part(Metal.COPPER, "handle", 10, false, 1)), registries);
-        helper.assertTrue(flail != null && flail.is(ModItems.FORGED.get(ForgedKind.FLAIL).get()), "Flail head + chain + handle = flail");
         ItemStack chakram = AssemblyRecipe.find(List.of(part(Metal.IRON, "chakram", 30, false, 1), new ItemStack(Items.LEATHER)), registries);
         helper.assertTrue(chakram != null && chakram.getItem() instanceof com.metallurgia.forging.ChakramItem, "Chakram + leather = chakram");
         ItemStack claws = AssemblyRecipe.find(List.of(part(Metal.IRON, "claw_blades", 30, false, 2), new ItemStack(Items.LEATHER, 2)), registries);

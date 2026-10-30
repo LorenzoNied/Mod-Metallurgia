@@ -4,6 +4,9 @@ import com.metallurgia.registry.ModEntities;
 import com.metallurgia.registry.ModItems;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,24 +22,24 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
 /**
- * A thrown knife. It hits for the knife's attack damage (a bit more, thanks to the throw)
- * and then drops on the ground so it can be picked up again (not in creative mode).
+ * A thrown chakram. It hits for the chakram's attack damage (a bit more, thanks to the throw)
+ * and flies back to the hand that threw it (it drops on the ground if the thrower is gone).
  */
-public class ThrowingKnifeEntity extends ThrowableItemProjectile {
-    public ThrowingKnifeEntity(EntityType<? extends ThrowingKnifeEntity> type, Level level) {
+public class ThrownChakramEntity extends ThrowableItemProjectile {
+    public ThrownChakramEntity(EntityType<? extends ThrownChakramEntity> type, Level level) {
         super(type, level);
     }
 
-    public ThrowingKnifeEntity(Level level, LivingEntity owner, ItemStack knife) {
-        super(ModEntities.THROWING_KNIFE.get(), owner, level, knife);
+    public ThrownChakramEntity(Level level, LivingEntity owner, ItemStack chakram) {
+        super(ModEntities.THROWN_CHAKRAM.get(), owner, level, chakram);
     }
 
     @Override
     protected Item getDefaultItem() {
-        return ModItems.FORGED.get(ForgedKind.THROWING_KNIFE).get();
+        return ModItems.FORGED.get(ForgedKind.CHAKRAM).get();
     }
 
-    /** Attack damage stored on the knife (player base 1 + the knife's modifier), +20% for the throw. */
+    /** Attack damage stored on the chakram (player base 1 + its modifier), +20% for the throw. */
     private float damage() {
         ItemAttributeModifiers modifiers = getItem().getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
         double amount = 1;
@@ -56,16 +59,13 @@ public class ThrowingKnifeEntity extends ThrowableItemProjectile {
     @Override
     protected void onHit(HitResult hit) {
         super.onHit(hit);
-        if (!level().isClientSide()) {
-            boolean creative = getOwner() instanceof Player player && player.isCreative();
-                        if (getItem().getItem() instanceof ChakramItem && getOwner() instanceof Player thrower) {
-                // The chakram flies back to the hand that threw it.
-                thrower.getInventory().placeItemBackInInventory(getItem().copyWithCount(1), net.minecraft.util.Prediction.SERVER_ONLY);
-                level().playSound(null, thrower.blockPosition(), net.minecraft.sounds.SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.4F);
-            } else if (!creative) {
-                Block.popResource(level(), blockPosition(), getItem().copyWithCount(1));
-            }
-            discard();
+        if (level().isClientSide()) return;
+        if (getOwner() instanceof Player thrower) {
+            if (!thrower.isCreative()) thrower.getInventory().placeItemBackInInventory(getItem().copyWithCount(1), Prediction.SERVER_ONLY);
+            level().playSound(null, thrower.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6F, 1.4F);
+        } else {
+            Block.popResource(level(), blockPosition(), getItem().copyWithCount(1));
         }
+        discard();
     }
 }

@@ -6,20 +6,17 @@
     "metallurgia:forged_greatsword",
     "metallurgia:forged_dagger",
     "metallurgia:forged_stiletto",
-    "metallurgia:forged_throwing_knife",
     "metallurgia:forged_pike",
     "metallurgia:forged_halberd",
     "metallurgia:forged_glaive",
     "metallurgia:forged_flanged_mace",
     "metallurgia:forged_warhammer",
+    "metallurgia:forged_cleaver",
     "metallurgia:forged_scythe",
-    "metallurgia:forged_flail",
     "metallurgia:forged_chakram",
     "metallurgia:forged_claws",
     "metallurgia:forged_lance",
     "metallurgia:forged_double_blade",
-    "metallurgia:forged_anchor",
-    "metallurgia:forged_thunder_hammer",
-    "metallurgia:forged_throwing_axe"
+    "metallurgia:forged_anchor"
   ]
 }

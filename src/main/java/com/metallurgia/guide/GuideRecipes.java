@@ -41,7 +41,7 @@ public final class GuideRecipes {
             case GEAR -> Family.GEAR;
             default -> switch (kind) {
                 case PIKE, HALBERD, GLAIVE, LANCE, SCYTHE, FORGED_TRIDENT -> Family.POLEARMS;
-                case FLANGED_MACE, WARHAMMER, WAR_AXE, FLAIL, ANCHOR, THUNDER_HAMMER, THROWING_AXE -> Family.HEAVY;
+                case FLANGED_MACE, WARHAMMER, WAR_AXE, ANCHOR -> Family.HEAVY;
                 default -> Family.BLADES;
             };
         };

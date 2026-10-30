@@ -45,25 +45,22 @@ public final class ModAssembly {
         add(context, ForgedKind.GREATSWORD, "greatsword_blade", 1, guard, leather);
         add(context, ForgedKind.DAGGER, "dagger_blade", 1, leather);
         add(context, ForgedKind.STILETTO, "stiletto_blade", 1, leather);
-        add(context, ForgedKind.THROWING_KNIFE, "throwing_knife_blade", 1, 4);
         add(context, ForgedKind.PIKE, "spear_head", 1, twoSticks);
         add(context, ForgedKind.HALBERD, "halberd_head", 1, twoSticks);
         add(context, ForgedKind.GLAIVE, "glaive_blade", 1, twoSticks);
         add(context, ForgedKind.FLANGED_MACE, "flanged_mace_head", 1, shape("handle", 1));
         add(context, ForgedKind.WARHAMMER, "warhammer_head", 1, twoSticks);
         add(context, ForgedKind.WAR_AXE, "war_axe_head", 1, twoSticks);
+        add(context, ForgedKind.CLEAVER, "cleaver_blade", 1, leather);
         // Fantasy weapons.
         add(context, ForgedKind.SCYTHE, "scythe_blade", 1, twoSticks);
         add(context, ForgedKind.FORGED_TRIDENT, "trident_head", 1, item(Items.STICK, 3));
-        add(context, ForgedKind.FLAIL, "flail_head", 1, item(Items.IRON_CHAIN, 1), shape("handle", 1));
         add(context, ForgedKind.CHAKRAM, "chakram", 1, leather);
         add(context, ForgedKind.CLAWS, "claw_blades", 2, item(Items.LEATHER, 2));
         add(context, ForgedKind.LANCE, "lance_head", 1, item(Items.STICK, 3), guard);
         add(context, ForgedKind.DOUBLE_BLADE, "double_blade", 1, leather, item(Items.STICK, 1));
         // Heavy throwing weapons (any metal).
         add(context, ForgedKind.ANCHOR, "anchor_head", 1, item(Items.IRON_CHAIN, 2));
-        add(context, ForgedKind.THUNDER_HAMMER, "thunder_hammer_head", 1, shape("handle", 1), leather);
-        add(context, ForgedKind.THROWING_AXE, "throwing_axe_head", 1, stick, leather);
         // Archery Bench: bows (2 limbs + string or metal wire + leather grip) and crossbows.
         context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged_bow")),
                 new AssemblyRecipe(ModRegistries.shapeKey("bow_limb"), 2, List.of(item(Items.STRING, 1), item(Items.LEATHER, 1)), ModItems.FORGED_BOW.get(), 1));

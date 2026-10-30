@@ -11,7 +11,6 @@ import com.metallurgia.config.StartupConfig;
 import com.metallurgia.forging.ForgedItem;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.forging.SmithHammerItem;
-import com.metallurgia.forging.ThrowingKnifeItem;
 import com.metallurgia.guide.GuideBookItem;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldItem;
@@ -138,8 +137,6 @@ public final class ModItems {
                 FORGED.put(kind, ITEMS.registerItem(kind.itemId(), p -> new com.metallurgia.forging.HeavyThrowItem(p, kind), p -> p.stacksTo(1)));
             } else if (kind == ForgedKind.CHAKRAM) {
                 FORGED.put(kind, ITEMS.registerItem(kind.itemId(), com.metallurgia.forging.ChakramItem::new, p -> p.stacksTo(1)));
-            } else if (kind == ForgedKind.THROWING_KNIFE) {
-                FORGED.put(kind, ITEMS.registerItem(kind.itemId(), ThrowingKnifeItem::new, p -> p.stacksTo(16)));
             } else {
                 FORGED.put(kind, ITEMS.registerItem(kind.itemId(), p -> new ForgedItem(p, kind), p -> p.stacksTo(1)));
             }

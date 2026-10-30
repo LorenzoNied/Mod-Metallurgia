@@ -23,7 +23,7 @@ public class ChakramItem extends ForgedItem {
         if (level instanceof ServerLevel server) {
             stack.hurtWithoutBreaking(1, player);
             ItemStack thrown = stack.copyWithCount(1);
-            Projectile.spawnProjectileFromRotation(ThrowingKnifeEntity::new, server, thrown, player, 0.0F, 1.6F, 0.5F);
+            Projectile.spawnProjectileFromRotation(ThrownChakramEntity::new, server, thrown, player, 0.0F, 1.6F, 0.5F);
             if (!player.isCreative()) stack.shrink(1);
         }
         player.getCooldowns().addCooldown(stack, 20);

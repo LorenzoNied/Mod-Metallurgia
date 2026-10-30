@@ -30,25 +30,22 @@ public enum ForgedKind {
     GREATSWORD("greatsword", 1.40F, -0.35F, 0F, true, Special.WIDE_SWEEP),
     DAGGER("dagger", 0.65F, 0.60F, 0F, false, Special.BACKSTAB),
     STILETTO("stiletto", 0.75F, 0.45F, 0F, false, Special.OFFHAND),
-    THROWING_KNIFE("throwing_knife", 0.60F, 0.0F, 0F, false, Special.THROWABLE),
     PIKE("pike", 1.10F, -0.15F, 1.5F, true, Special.NONE),
     HALBERD("halberd", 1.30F, -0.30F, 1.5F, true, Special.DISMOUNT),
     GLAIVE("glaive", 1.20F, -0.20F, 1.5F, true, Special.WIDE_SWEEP),
     FLANGED_MACE("flanged_mace", 1.20F, -0.25F, 0F, false, Special.ARMOR_PIERCING),
     WARHAMMER("warhammer", 1.50F, -0.40F, 0F, true, Special.STUN),
     WAR_AXE("war_axe", 1.35F, -0.30F, 0F, true, Special.SHIELD_BREAKER),
+    CLEAVER("cleaver", 1.25F, -0.20F, 0F, false, Special.CLEAVE),     // bites through some armor; the cut bleeds
     // ---- fantasy weapons ----
     SCYTHE("scythe", 1.30F, -0.30F, 1.0F, true, Special.REAP),           // wide sweep, steals a little life
     FORGED_TRIDENT("trident", 1.20F, -0.15F, 0.5F, false, Special.NONE), // thrown and comes back (ForgedTridentItem)
-    FLAIL("flail", 1.25F, -0.30F, 0F, false, Special.FLAIL),             // goes around shields, stuns
     CHAKRAM("chakram", 0.70F, 0.20F, 0F, false, Special.THROWABLE),      // thrown disc that comes back (ChakramItem)
     CLAWS("claws", 0.60F, 0.70F, 0F, false, Special.DUAL),               // very fast; one in each hand hits harder
     LANCE("lance", 1.20F, -0.35F, 2.0F, true, Special.CHARGE),           // much stronger on horseback
     DOUBLE_BLADE("double_blade", 1.10F, 0.10F, 0.5F, true, Special.DOUBLE), // two blades: sometimes hits twice
     // ---- heavy throwing weapons (any metal; you are a little slower holding them, see HeavyThrowItem) ----
     ANCHOR("anchor", 1.45F, -0.45F, 0F, true, Special.HEAVY),                 // thrown: shockwave; sneak pulls it back by the chain
-    THUNDER_HAMMER("thunder_hammer", 1.35F, -0.35F, 0F, true, Special.HEAVY), // thrown: shockwave, flies back; lightning in storm metals
-    THROWING_AXE("throwing_axe", 1.15F, -0.25F, 0F, false, Special.HEAVY),    // thrown spinning: goes through 2 enemies
 
     // ---- armor (phase 12) ----
     HELMET(EquipmentSlot.HEAD, "helmet", 0, 11),
@@ -87,13 +84,13 @@ public enum ForgedKind {
     public enum Category { TOOL, WEAPON, ARMOR, GEAR }
 
         public enum Special { NONE, CRITICAL, ARMOR_PIERCING, WIDE_SWEEP, BACKSTAB, OFFHAND, THROWABLE, DISMOUNT, STUN, SHIELD_BREAKER,
-        REAP, FLAIL, DUAL, CHARGE, DOUBLE, HEAVY }
+        REAP, CLEAVE, DUAL, CHARGE, DOUBLE, HEAVY }
 
     /** Fantasy weapons have flat pictures (no 3D model yet). */
     public boolean flatModel() {
         return category == Category.ARMOR || category == Category.GEAR
-                || this == SCYTHE || this == FORGED_TRIDENT || this == FLAIL || this == CHAKRAM || this == CLAWS || this == LANCE || this == DOUBLE_BLADE
-                || this == ANCHOR || this == THUNDER_HAMMER || this == THROWING_AXE;
+                || this == SCYTHE || this == FORGED_TRIDENT || this == CHAKRAM || this == CLAWS || this == LANCE || this == DOUBLE_BLADE
+                || this == ANCHOR || this == CLEAVER;
     }
 
     public final Category category;

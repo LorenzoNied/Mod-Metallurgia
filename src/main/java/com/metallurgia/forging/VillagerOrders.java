@@ -94,7 +94,7 @@ public final class VillagerOrders {
         else return List.of();
         return Arrays.stream(ForgedKind.values())
                 .filter(k -> k.category == category || (category == ForgedKind.Category.ARMOR && k == ForgedKind.SHIELD))
-                .filter(k -> k != ForgedKind.THROWING_KNIFE && k != ForgedKind.TONGS && k != ForgedKind.HAMMER)
+                .filter(k -> k != ForgedKind.TONGS && k != ForgedKind.HAMMER)
                 .toList();
     }
 

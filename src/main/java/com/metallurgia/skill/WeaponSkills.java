@@ -5,9 +5,9 @@ import java.util.Comparator;
 import java.util.List;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.forging.Bleeding;
 import com.metallurgia.forging.ForgedItem;
 import com.metallurgia.forging.ForgedKind;
-import com.metallurgia.forging.ThrowingKnifeEntity;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.skill.SkillEffectEntity.Shape;
@@ -71,10 +71,10 @@ public final class WeaponSkills {
     public static int cooldownSeconds(ForgedKind kind) {
         return switch (kind) {
             case KATANA, RAPIER, DAGGER, STILETTO, CLAWS -> 6;
-            case THROWING_KNIFE, CHAKRAM, SHIELD -> 5;
-            case LONGSWORD, GLAIVE, HALBERD, SCYTHE, DOUBLE_BLADE, FLAIL -> 8;
-            case GREATSWORD, PIKE, LANCE, WAR_AXE, THROWING_AXE -> 10;
-            case FLANGED_MACE, WARHAMMER, ANCHOR, THUNDER_HAMMER, FORGED_TRIDENT -> 12;
+            case CHAKRAM, SHIELD -> 5;
+            case LONGSWORD, GLAIVE, HALBERD, SCYTHE, DOUBLE_BLADE, CLEAVER -> 8;
+            case GREATSWORD, PIKE, LANCE, WAR_AXE -> 10;
+            case FLANGED_MACE, WARHAMMER, ANCHOR, FORGED_TRIDENT -> 12;
             default -> 8;
         };
     }
@@ -141,14 +141,14 @@ public final class WeaponSkills {
                 ElementEffects.hit(player, target, element, power * 2);
                 yield target.position();
             }
-            case THROWING_KNIFE -> { // Fan of Knives: three at once
-                for (int i = -1; i <= 1; i++) {
-                    ThrowingKnifeEntity knife = new ThrowingKnifeEntity(level, player, player.getMainHandItem().copyWithCount(1));
-                    knife.shootFromRotation(player, player.getXRot(), player.getYRot() + i * 12, 0, 2.0F, 1.0F);
-                    level.addFreshEntity(knife);
-                }
-                if (!player.isCreative()) player.getMainHandItem().shrink(Math.min(2, player.getMainHandItem().getCount() - 1));
-                yield player.position().add(flat.scale(5));
+            case CLEAVER -> { // Butcher's Chop: a heavy chop on the one in front, a deep cut that bleeds longer
+                LivingEntity target = inFront(level, player, 5);
+                if (target == null) yield null;
+                ElementEffects.hit(player, target, element, power * (charged ? 2.2F : 1.5F));
+                Bleeding.apply(target, charged ? 8 : 5);
+                SkillEffectEntity.spawn(level, Shape.SLASH, target.position().add(0, target.getBbHeight() * 0.6, 0), player.getYRot(), 80, 2F, 0, element.color, 8);
+                sound(level, player, SoundEvents.PLAYER_ATTACK_CRIT, 0.7F);
+                yield target.position();
             }
             case PIKE, LANCE -> dash(level, player, flat, charged ? 12 : 8, element, power); // Charge: run through them
             case HALBERD, GLAIVE -> { // Crescent Sweep: a wide arc in front that knocks down riders
@@ -161,8 +161,8 @@ public final class WeaponSkills {
                 sound(level, player, SoundEvents.PLAYER_ATTACK_SWEEP, 0.6F);
                 yield player.position().add(flat.scale(3));
             }
-            case FLANGED_MACE, WARHAMMER, ANCHOR, THUNDER_HAMMER -> quake(level, player, player.position(), charged ? 6 : 4, element, power); // Earthquake
-            case WAR_AXE, THROWING_AXE, FLAIL, DOUBLE_BLADE -> { // Berserk Spin (whirlwind pulls them in, the flail spins its ball)
+            case FLANGED_MACE, WARHAMMER, ANCHOR -> quake(level, player, player.position(), charged ? 6 : 4, element, power); // Earthquake
+            case WAR_AXE, DOUBLE_BLADE -> { // Berserk Spin (the double blade's whirlwind pulls them in)
                 int spins = charged ? 6 : 4;
                 for (int i = 0; i < spins; i++) schedule(level, i * 8, () -> {
                     if (kind == ForgedKind.DOUBLE_BLADE) pull(level, player, player.position(), 5, 0.4);

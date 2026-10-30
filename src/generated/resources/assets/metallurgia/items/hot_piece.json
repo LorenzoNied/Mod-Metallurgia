@@ -252,19 +252,6 @@
         {
           "model": {
             "type": "minecraft:model",
-            "model": "metallurgia:item/piece/throwing_knife_blade",
-            "tints": [
-              {
-                "type": "minecraft:constant",
-                "value": -30150
-              }
-            ]
-          },
-          "when": "metallurgia:throwing_knife_blade"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
             "model": "metallurgia:item/piece/spear_head",
             "tints": [
               {
@@ -343,6 +330,19 @@
         {
           "model": {
             "type": "minecraft:model",
+            "model": "metallurgia:item/piece/cleaver_blade",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -30150
+              }
+            ]
+          },
+          "when": "metallurgia:cleaver_blade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
             "model": "metallurgia:item/piece/arrowhead",
             "tints": [
               {
@@ -378,19 +378,6 @@
             ]
           },
           "when": "metallurgia:trident_head"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/piece/flail_head",
-            "tints": [
-              {
-                "type": "minecraft:constant",
-                "value": -30150
-              }
-            ]
-          },
-          "when": "metallurgia:flail_head"
         },
         {
           "model": {
@@ -469,32 +456,6 @@
             ]
           },
           "when": "metallurgia:anchor_head"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/piece/thunder_hammer_head",
-            "tints": [
-              {
-                "type": "minecraft:constant",
-                "value": -30150
-              }
-            ]
-          },
-          "when": "metallurgia:thunder_hammer_head"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/piece/throwing_axe_head",
-            "tints": [
-              {
-                "type": "minecraft:constant",
-                "value": -30150
-              }
-            ]
-          },
-          "when": "metallurgia:throwing_axe_head"
         },
         {
           "model": {

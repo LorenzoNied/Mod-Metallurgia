@@ -21,13 +21,13 @@ public final class ModForgingTexts {
             Map.entry(ForgedKind.GREATSWORD, new String[]{"Montante de %s", "%s Greatsword", "Montante", "Greatsword"}),
             Map.entry(ForgedKind.DAGGER, new String[]{"Adaga de %s", "%s Dagger", "Adaga", "Dagger"}),
             Map.entry(ForgedKind.STILETTO, new String[]{"Punhal de %s", "%s Stiletto", "Punhal", "Stiletto"}),
-            Map.entry(ForgedKind.THROWING_KNIFE, new String[]{"Faca de Arremesso de %s", "%s Throwing Knife", "Faca de Arremesso", "Throwing Knife"}),
             Map.entry(ForgedKind.PIKE, new String[]{"Pique de %s", "%s Pike", "Pique", "Pike"}),
             Map.entry(ForgedKind.HALBERD, new String[]{"Alabarda de %s", "%s Halberd", "Alabarda", "Halberd"}),
             Map.entry(ForgedKind.GLAIVE, new String[]{"Glaive de %s", "%s Glaive", "Glaive", "Glaive"}),
             Map.entry(ForgedKind.FLANGED_MACE, new String[]{"Maça Flangeada de %s", "%s Flanged Mace", "Maça Flangeada", "Flanged Mace"}),
             Map.entry(ForgedKind.WARHAMMER, new String[]{"Martelo de Guerra de %s", "%s Warhammer", "Martelo de Guerra", "Warhammer"}),
             Map.entry(ForgedKind.WAR_AXE, new String[]{"Machado de Guerra de %s", "%s War Axe", "Machado de Guerra", "War Axe"}),
+            Map.entry(ForgedKind.CLEAVER, new String[]{"Cutelo de %s", "%s Cleaver", "Cutelo", "Cleaver"}),
             Map.entry(ForgedKind.HELMET, new String[]{"Capacete de %s", "%s Helmet", "Capacete Forjado", "Forged Helmet"}),
             Map.entry(ForgedKind.CHESTPLATE, new String[]{"Peitoral de %s", "%s Chestplate", "Peitoral Forjado", "Forged Chestplate"}),
             Map.entry(ForgedKind.LEGGINGS, new String[]{"Calças de %s", "%s Leggings", "Calças Forjadas", "Forged Leggings"}),
@@ -46,11 +46,8 @@ public final class ModForgingTexts {
                         Map.entry(ForgedKind.SCEPTER, new String[]{"Cetro de %s", "%s Scepter", "Cetro Forjado", "Forged Scepter"}),
             Map.entry(ForgedKind.SCYTHE, new String[]{"Foice de %s", "%s Scythe", "Foice", "Scythe"}),
             Map.entry(ForgedKind.FORGED_TRIDENT, new String[]{"Tridente de %s", "%s Trident", "Tridente Forjado", "Forged Trident"}),
-            Map.entry(ForgedKind.FLAIL, new String[]{"Mangual de %s", "%s Flail", "Mangual", "Flail"}),
             Map.entry(ForgedKind.CHAKRAM, new String[]{"Chakram de %s", "%s Chakram", "Chakram", "Chakram"}),
             Map.entry(ForgedKind.ANCHOR, new String[]{"Âncora de %s", "%s Anchor", "Âncora", "Anchor"}),
-            Map.entry(ForgedKind.THUNDER_HAMMER, new String[]{"Martelo de Trovão de %s", "%s Thunder Hammer", "Martelo de Trovão", "Thunder Hammer"}),
-            Map.entry(ForgedKind.THROWING_AXE, new String[]{"Machado de Arremesso de %s", "%s Throwing Axe", "Machado de Arremesso", "Throwing Axe"}),
             Map.entry(ForgedKind.CLAWS, new String[]{"Garras de %s", "%s Claws", "Garras", "Claws"}),
             Map.entry(ForgedKind.LANCE, new String[]{"Lança de Cavaleiro de %s", "%s Lance", "Lança de Cavaleiro", "Lance"}),
             Map.entry(ForgedKind.DOUBLE_BLADE, new String[]{"Lâmina Dupla de %s", "%s Double Blade", "Lâmina Dupla", "Double Blade"})
@@ -63,7 +60,7 @@ public final class ModForgingTexts {
             add.accept(key, pt ? n[2] : n[3]);
             add.accept(key + ".named", pt ? n[0] : n[1]);
         }
-        add.accept("entity.metallurgia.throwing_knife", pt ? "Faca de Arremesso" : "Throwing Knife");
+        add.accept("entity.metallurgia.thrown_chakram", "Chakram");
         add.accept("item.metallurgia.smith_hammer", pt ? "Martelo de Ferreiro" : "Smith's Hammer");
         add.accept("block.metallurgia.forging_anvil", pt ? "Bigorna de Forja" : "Forging Anvil");
         add.accept("block.metallurgia.smithing_bench", pt ? "Bancada de Ferreiro" : "Smithing Bench");

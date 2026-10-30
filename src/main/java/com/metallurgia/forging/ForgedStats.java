@@ -145,7 +145,6 @@ public final class ForgedStats {
                     attributes.add(Attributes.ATTACK_KNOCKBACK, new AttributeModifier(id("weapon_knockback"), stats.knockbackBonus(), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
                 }
                 stack.set(DataComponents.WEAPON, new Weapon(1, kind.special == ForgedKind.Special.SHIELD_BREAKER ? 5.0F : 0.0F));
-                if (kind == ForgedKind.FLAIL) stack.set(DataComponents.WEAPON, new Weapon(1, 3.0F)); // knocks the shield away for 3 s
                 if (kind == ForgedKind.FORGED_TRIDENT) { // comes back like a trident with Loyalty
                     registries.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
                             .get(net.minecraft.world.item.enchantment.Enchantments.LOYALTY).ifPresent(loyalty -> stack.enchant(loyalty, 1));

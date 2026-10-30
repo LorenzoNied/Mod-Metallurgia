@@ -12,16 +12,13 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -38,14 +35,12 @@ import net.minecraft.world.phys.Vec3;
 /**
  * A thrown heavy weapon. It falls fast (it is heavy) and on impact:
  * - anchor: a shockwave around it (damage and push), then it stays there on its chain until the
- *   thrower sneaks: it is pulled back, dragging the creatures next to it, and returns to the inventory;
- * - thunder hammer: a smaller shockwave (and lightning if it is fulgurite or tempestite), then it flies back;
- * - throwing axe: goes through up to 2 creatures and drops where it lands.
+ *   thrower sneaks: it is pulled back, dragging the creatures next to it, and returns to the inventory.
  * Legendary metals and gems add their powers to every creature hit.
  */
 public class HeavyThrownEntity extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Boolean> ANCHORED = SynchedEntityData.defineId(HeavyThrownEntity.class, EntityDataSerializers.BOOLEAN);
-    private int pierced, anchoredTicks;
+    private int anchoredTicks;
 
     public HeavyThrownEntity(EntityType<? extends HeavyThrownEntity> type, Level level) {
         super(type, level);
@@ -109,8 +104,7 @@ public class HeavyThrownEntity extends ThrowableItemProjectile {
             return;
         }
         if (!(owner instanceof Player player) || !player.isAlive() || player.level() != level() || distanceTo(player) > 48 || anchoredTicks > 20 * 60) {
-            if (!(owner instanceof Player p && p.isCreative())) Block.popResource(level(), blockPosition(), getItem().copyWithCount(1));
-            discard();
+            drop();
             return;
         }
         if (!player.isShiftKeyDown()) return;
@@ -132,23 +126,14 @@ public class HeavyThrownEntity extends ThrowableItemProjectile {
     protected void onHitEntity(EntityHitResult hit) {
         if (level().isClientSide() || !(hit.getEntity() instanceof LivingEntity target) || target == getOwner()) return;
         strike(target, damage());
-        pierced++;
-        if (kind() != ForgedKind.THROWING_AXE) impact();
+        impact();
     }
 
     @Override
     protected void onHit(HitResult hit) {
         super.onHit(hit);
         if (level().isClientSide()) return;
-        if (hit.getType() == HitResult.Type.BLOCK) {
-            if (kind() == ForgedKind.THROWING_AXE) {
-                drop();
-            } else if (!anchored() && isAlive()) {
-                impact();
-            }
-        } else if (kind() == ForgedKind.THROWING_AXE && pierced >= 2) {
-            drop();
-        }
+        if (hit.getType() == HitResult.Type.BLOCK && !anchored() && isAlive()) impact();
     }
 
     /** One hit: the weapon's damage plus its metal or gem power. */
@@ -161,10 +146,10 @@ public class HeavyThrownEntity extends ThrowableItemProjectile {
         target.hurt(damageSources().thrown(this, getOwner()), amount);
     }
 
-    /** The heavy landing: a shockwave, then the anchor holds and the hammer flies back. */
+    /** The heavy landing: a shockwave, then the anchor holds on its chain. */
     private void impact() {
         if (!(level() instanceof ServerLevel level)) return;
-        double radius = kind() == ForgedKind.ANCHOR ? 3.0 : 2.5;
+        double radius = 3.0;
         for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(radius), e -> e != getOwner() && e.isAlive())) {
             strike(near, damage() * 0.6F);
             near.knockback(1.2, getX() - near.getX(), getZ() - near.getZ(), damageSources().thrown(this, getOwner()), damage());
@@ -173,23 +158,9 @@ public class HeavyThrownEntity extends ThrowableItemProjectile {
         level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY(), getZ(), 2, 0.5, 0.1, 0.5, 0);
         level.sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 20, radius / 2, 0.1, radius / 2, 0.05);
         level.playSound(null, blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.0F, 0.6F);
-        Metal metal = getItem().get(ModDataComponents.CAST_METAL.get());
-        if (kind() == ForgedKind.THUNDER_HAMMER) {
-            if (metal == Metal.FULGURITE || metal == Metal.TEMPESTITE) {
-                LightningBolt bolt = net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
-                if (bolt != null) {
-                    bolt.snapTo(getX(), getY(), getZ());
-                    if (getOwner() instanceof ServerPlayer player) bolt.setCause(player);
-                    level.addFreshEntity(bolt);
-                }
-            }
-            if (getOwner() instanceof Player player) returnTo(player);
-            else drop();
-        } else {
-            entityData.set(ANCHORED, true); // the anchor holds on its chain
-            setDeltaMovement(Vec3.ZERO);
-            setNoGravity(true);
-        }
+        entityData.set(ANCHORED, true); // the anchor holds on its chain
+        setDeltaMovement(Vec3.ZERO);
+        setNoGravity(true);
     }
 
     private void returnTo(Player player) {

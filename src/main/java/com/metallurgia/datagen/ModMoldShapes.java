@@ -35,18 +35,17 @@ public final class ModMoldShapes {
             new Entry("greatsword_blade", 4, 450, "Greatsword Blade", "Lâmina de Montante"),
             new Entry("dagger_blade", 2, 90, "Dagger Blade", "Lâmina de Adaga"),
             new Entry("stiletto_blade", 2, 90, "Stiletto Blade", "Lâmina de Punhal"),
-            new Entry("throwing_knife_blade", 2, 90, "Throwing Knife Blade", "Lâmina de Faca de Arremesso"),
             new Entry("spear_head", 3, 180, "Pike Head", "Ponta de Pique"),
             new Entry("halberd_head", 3, 360, "Halberd Head", "Cabeça de Alabarda"),
             new Entry("glaive_blade", 3, 270, "Glaive Blade", "Lâmina de Glaive"),
             new Entry("flanged_mace_head", 3, 270, "Flanged Mace Head", "Cabeça de Maça Flangeada"),
             new Entry("warhammer_head", 4, 450, "Warhammer Head", "Cabeça de Martelo de Guerra"),
             new Entry("war_axe_head", 4, 360, "War Axe Head", "Cabeça de Machado de Guerra"),
+            new Entry("cleaver_blade", 3, 270, "Cleaver Blade", "Lâmina de Cutelo"),
                         new Entry("arrowhead", 1, 20, "Arrowhead", "Ponta de Flecha"),
             // Fantasy weapons.
             new Entry("scythe_blade", 3, 270, "Scythe Blade", "Lâmina de Foice"),
             new Entry("trident_head", 3, 270, "Trident Head", "Ponta de Tridente"),
-            new Entry("flail_head", 3, 270, "Flail Head", "Bola de Mangual"),
             new Entry("chakram", 2, 180, "Chakram", "Chakram"),
             new Entry("claw_blades", 2, 90, "Claw Blades", "Lâminas de Garra"),
             new Entry("lance_head", 3, 270, "Lance Head", "Ponta de Lança"),
@@ -54,8 +53,6 @@ public final class ModMoldShapes {
             new Entry("bow_limb", 2, 90, "Bow Limb", "Braço de Arco"),
             // Heavy throwing weapons.
             new Entry("anchor_head", 4, 540, "Anchor", "Âncora"),
-            new Entry("thunder_hammer_head", 4, 450, "Thunder Hammer Head", "Cabeça de Martelo de Trovão"),
-            new Entry("throwing_axe_head", 3, 270, "Throwing Axe Head", "Cabeça de Machado de Arremesso"),
             new Entry("accessory_core", 2, 180, "Accessory Core", "Núcleo de Acessório"),
             // Drawn at the drawplate (not molds): 1 ingot = 4 wires, 1 wire = 2 rings.
             new Entry("wire", 1, 22, "Wire", "Arame"),

@@ -119,7 +119,7 @@ public final class ModGuideTexts {
         t("special.greatsword", "Duas mãos, varredura larga", "Two-handed, wide sweep");
         t("special.dagger", "Dano x2 pelas costas", "x2 damage from behind");
         t("special.stiletto", "Na outra mão: +1,5 de dano", "In the off hand: +1.5 damage");
-        t("special.throwing_knife", "Clique direito para lançar", "Right click to throw");
+        t("special.cleaver", "Corta parte da armadura; o alvo sangra (1 de dano/s por 3 s)", "Bites through some armor; the target bleeds (1 damage/s for 3 s)");
         t("special.pike", "Alcance de lança", "Spear reach");
         t("special.halberd", "Derruba da montaria", "Knocks riders off mounts");
         t("special.glaive", "Alcance e varredura larga", "Reach and wide sweep");

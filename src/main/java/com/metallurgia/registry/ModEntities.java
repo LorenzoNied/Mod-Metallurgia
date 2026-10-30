@@ -1,19 +1,19 @@
 package com.metallurgia.registry;
 
 import com.metallurgia.Metallurgia;
-import com.metallurgia.forging.ThrowingKnifeEntity;
+import com.metallurgia.forging.ThrownChakramEntity;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import com.metallurgia.platform.DeferredHolder;
 import com.metallurgia.platform.DeferredRegister;
 
-/** Entity types: the thrown knife. */
+/** Entity types: the thrown chakram, forged arrows, heavy weapons in flight and skill effects. */
 public final class ModEntities {
     public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(Metallurgia.MODID);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<ThrowingKnifeEntity>> THROWING_KNIFE =
-            ENTITIES.registerEntityType("throwing_knife", ThrowingKnifeEntity::new, MobCategory.MISC,
+    public static final DeferredHolder<EntityType<?>, EntityType<ThrownChakramEntity>> THROWN_CHAKRAM =
+            ENTITIES.registerEntityType("thrown_chakram", ThrownChakramEntity::new, MobCategory.MISC,
                     builder -> builder.sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).noLootTable());
 
     public static final DeferredHolder<EntityType<?>, EntityType<com.metallurgia.forging.ForgedArrowEntity>> FORGED_ARROW =

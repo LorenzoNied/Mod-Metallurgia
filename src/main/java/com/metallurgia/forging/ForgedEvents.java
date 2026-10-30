@@ -35,6 +35,7 @@ public final class ForgedEvents {
         Sharpening.register();
         HorseGear.register();
         VillagerOrders.register();
+        Bleeding.register();
         // Damage changes are applied by LivingEntityMixin, which calls modifyDamage.
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
             updateTwoHanded(player);
@@ -86,9 +87,9 @@ public final class ForgedEvents {
                 }
                                 case STUN -> target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
                 case REAP -> attacker.heal(amount * 0.1F); // scythe
-                case FLAIL -> { // the ball swings around the shield: hits through it and stuns
-                    if (target.isBlocking()) amount *= 1.5F;
-                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 2));
+                case CLEAVE -> { // cleaver: bites through some armor, and the cut bleeds
+                    amount *= 1 + Math.min(0.2F, target.getArmorValue() / 50F);
+                    Bleeding.apply(target, 3);
                 }
                 case DUAL -> { // claws: one in each hand
                     if (kindOf(attacker.getOffhandItem()) == ForgedKind.CLAWS) amount += 2.0F;

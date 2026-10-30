@@ -65,7 +65,7 @@ public class MetallurgiaClient implements ClientModInitializer {
     private static void registerRenderers() {
         BlockEntityRendererRegistry.register(ModBlockEntities.CASTING_MOLD.get(), context -> new CastingMoldRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.FORGING_ANVIL.get(), ForgingAnvilRenderer::new);
-        EntityRendererRegistry.register(ModEntities.THROWING_KNIFE.get(), ThrownItemRenderer::new);
+        EntityRendererRegistry.register(ModEntities.THROWN_CHAKRAM.get(), ThrownItemRenderer::new);
     }
 
     /** Hot pieces show their current temperature (calculated from the world clock). */

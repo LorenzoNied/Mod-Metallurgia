@@ -41,7 +41,7 @@ public final class Sharpening {
     public static boolean sharpenable(ItemStack stack) {
         if (!(stack.getItem() instanceof ForgedItem forged)) return false;
         ForgedKind kind = forged.kind();
-        return (kind.category == ForgedKind.Category.WEAPON && kind != ForgedKind.THROWING_KNIFE) || kind == ForgedKind.AXE;
+        return kind.category == ForgedKind.Category.WEAPON || kind == ForgedKind.AXE;
     }
 
     public static int hits(ItemStack stack) {
