@@ -8,7 +8,6 @@ import java.util.Map;
 import com.metallurgia.display.ShowcaseBlock;
 import com.metallurgia.display.SpecimenBlock;
 import com.metallurgia.metal.Metal;
-import com.metallurgia.metal.OreBase;
 import com.metallurgia.platform.DeferredBlock;
 import com.metallurgia.platform.DeferredItem;
 
@@ -69,19 +68,6 @@ public final class ModSpecimens {
             case AMETHYST -> Items.AMETHYST_SHARD;
             case QUARTZ -> Items.QUARTZ;
             default -> metal.isGem() ? ModItems.GEMS.get(metal).get() : ModItems.RAW.get(metal).get();
-        };
-    }
-
-    /** The rock the mineral sits in (a vanilla block texture). */
-    public static String rock(Metal metal) {
-        if (metal == Metal.AMETHYST) return "minecraft:block/calcite";
-        if (metal == Metal.QUARTZ) return "minecraft:block/netherrack";
-        OreBase base = metal.oreBases().isEmpty() ? OreBase.STONE : metal.oreBases().get(0);
-        return switch (base) {
-            case DEEPSLATE -> "minecraft:block/deepslate";
-            case NETHERRACK -> "minecraft:block/netherrack";
-            case END_STONE -> "minecraft:block/end_stone";
-            default -> "minecraft:block/stone";
         };
     }
 }

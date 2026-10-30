@@ -212,22 +212,34 @@ public final class GuideProgress {
     public static @Nullable Metal materialOf(ItemStack stack) {
         Metal cast = stack.get(ModDataComponents.CAST_METAL.get());
         if (cast != null && cast.hasFluid() || cast != null && cast.isGem()) return cast;
-        Item item = stack.getItem();
-        for (Metal metal : Metal.values()) {
-            if (is(item, ModItems.RAW.get(metal)) || is(item, ModItems.INGOTS.get(metal)) || is(item, ModItems.NUGGETS.get(metal)) || is(item, ModItems.GEMS.get(metal))) return metal;
-            var ores = ModBlocks.ORES.get(metal);
-            if (ores != null && ores.values().stream().anyMatch(ore -> item == ore.get().asItem())) return metal;
-        }
-        if (item == Items.RAW_IRON || item == Items.IRON_INGOT || item == Items.IRON_ORE || item == Items.DEEPSLATE_IRON_ORE) return Metal.IRON;
-        if (item == Items.RAW_GOLD || item == Items.GOLD_INGOT || item == Items.GOLD_ORE || item == Items.DEEPSLATE_GOLD_ORE || item == Items.NETHER_GOLD_ORE) return Metal.GOLD;
-        if (item == Items.RAW_COPPER || item == Items.COPPER_INGOT || item == Items.COPPER_ORE || item == Items.DEEPSLATE_COPPER_ORE) return Metal.COPPER;
-        if (item == Items.EMERALD || item == Items.EMERALD_ORE || item == Items.DEEPSLATE_EMERALD_ORE) return Metal.EMERALD;
-        if (item == Items.AMETHYST_SHARD) return Metal.AMETHYST;
-        if (item == Items.QUARTZ || item == Items.NETHER_QUARTZ_ORE) return Metal.QUARTZ;
-        return null;
+        return Materials.BY_ITEM.get(stack.getItem());
     }
 
-    private static boolean is(Item item, com.metallurgia.platform.DeferredItem<? extends Item> holder) {
-        return holder != null && holder.get() == item;
+    /** The metal of every raw ore, ore block, ingot, nugget and gem (the mod's and the vanilla ones), built once. */
+    private static final class Materials {
+        static final Map<Item, Metal> BY_ITEM = build();
+
+        private static Map<Item, Metal> build() {
+            Map<Item, Metal> map = new HashMap<>();
+            for (Metal metal : Metal.values()) {
+                for (var holder : List.of(ModItems.RAW, ModItems.INGOTS, ModItems.NUGGETS, ModItems.GEMS)) {
+                    var item = holder.get(metal);
+                    if (item != null) map.putIfAbsent(item.get(), metal);
+                }
+                var ores = ModBlocks.ORES.get(metal);
+                if (ores != null) for (var ore : ores.values()) map.putIfAbsent(ore.get().asItem(), metal);
+            }
+            vanilla(map, Metal.IRON, Items.RAW_IRON, Items.IRON_INGOT, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE);
+            vanilla(map, Metal.GOLD, Items.RAW_GOLD, Items.GOLD_INGOT, Items.GOLD_ORE, Items.DEEPSLATE_GOLD_ORE, Items.NETHER_GOLD_ORE);
+            vanilla(map, Metal.COPPER, Items.RAW_COPPER, Items.COPPER_INGOT, Items.COPPER_ORE, Items.DEEPSLATE_COPPER_ORE);
+            vanilla(map, Metal.EMERALD, Items.EMERALD, Items.EMERALD_ORE, Items.DEEPSLATE_EMERALD_ORE);
+            vanilla(map, Metal.AMETHYST, Items.AMETHYST_SHARD);
+            vanilla(map, Metal.QUARTZ, Items.QUARTZ, Items.NETHER_QUARTZ_ORE);
+            return map;
+        }
+
+        private static void vanilla(Map<Item, Metal> map, Metal metal, Item... items) {
+            for (Item item : items) map.putIfAbsent(item, metal);
+        }
     }
 }

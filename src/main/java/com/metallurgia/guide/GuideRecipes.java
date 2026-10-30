@@ -1,9 +1,12 @@
 package com.metallurgia.guide;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 import com.metallurgia.forging.AssemblyRecipe;
 import com.metallurgia.forging.ForgedKind;
@@ -53,14 +56,22 @@ public final class GuideRecipes {
         return kinds;
     }
 
+    /** The recipes by their result, for each loaded registry (the server's and the client's; a reload makes a new one). */
+    private static final Map<HolderLookup.RegistryLookup<AssemblyRecipe>, Map<Item, AssemblyRecipe>> BY_RESULT = new WeakHashMap<>();
+
     /** The Smithing Bench recipe that makes this item, or null. */
     public static @Nullable AssemblyRecipe recipe(HolderLookup.Provider registries, Item result) {
         var registry = registries.lookup(ModRegistries.ASSEMBLY);
         if (registry.isEmpty()) return null;
-        for (var holder : registry.get().listElements().toList()) {
-            if (holder.value().result() == result) return holder.value();
+        Map<Item, AssemblyRecipe> byResult;
+        synchronized (BY_RESULT) {
+            byResult = BY_RESULT.computeIfAbsent(registry.get(), lookup -> {
+                Map<Item, AssemblyRecipe> map = new HashMap<>();
+                lookup.listElements().forEach(holder -> map.putIfAbsent(holder.value().result(), holder.value()));
+                return map;
+            });
         }
-        return null;
+        return byResult.get(result);
     }
 
     /** The flag "made:&lt;kind&gt;:&lt;metal&gt;", set when the player holds that forged item. */

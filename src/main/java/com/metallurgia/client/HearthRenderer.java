@@ -188,8 +188,17 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
         return pieces <= 0 ? 0 : 0.05F + 0.42F * pieces / (float) HearthBlockEntity.MAX_BED_FUEL;
     }
 
-    /** Height of the heap (pixels over the floor) in each 2-pixel cell of the bed's inside. */
+    /** The heap for each amount of fuel, worked out once. */
+    private static final int[][][] HEIGHTS = new int[HearthBlockEntity.MAX_BED_FUEL + 1][][];
+
     private static int[][] heights(int pieces) {
+        int i = Math.max(0, Math.min(HearthBlockEntity.MAX_BED_FUEL, pieces));
+        if (HEIGHTS[i] == null) HEIGHTS[i] = computeHeights(i);
+        return HEIGHTS[i];
+    }
+
+    /** Height of the heap (pixels over the floor) in each 2-pixel cell of the bed's inside. */
+    private static int[][] computeHeights(int pieces) {
         int n = (INSIDE_TO - INSIDE_FROM) / CELL;
         int[][] h = new int[n][n];
         float radius = radius(pieces) * 16, top = height(pieces) * 16;

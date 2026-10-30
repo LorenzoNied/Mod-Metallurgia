@@ -36,9 +36,4 @@ public final class ForgeHeat {
         float ambient = FurnaceConfig.AMBIENT_TEMPERATURE.get();
         return Math.min(GRILL_MAX, ambient + (bed * GRILL_SHARE - ambient) * share);
     }
-
-    /** The middle of a formed 3x3 bed of hearths is here. */
-    public static boolean isBed(Level level, BlockPos center) {
-        return level.getBlockEntity(center) instanceof HearthBlockEntity hearth && hearth.isBedCenter();
-    }
 }

@@ -1,6 +1,7 @@
 package com.metallurgia.client;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
@@ -156,6 +157,16 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         }
     }
 
+    /** The clay and iron band boxes of each size, built once. */
+    private static final Map<CrucibleSize, List<float[]>> CLAY = new EnumMap<>(CrucibleSize.class), BAND = new EnumMap<>(CrucibleSize.class);
+
+    static {
+        SHAPES.forEach((size, shape) -> {
+            CLAY.put(size, List.copyOf(clay(shape)));
+            BAND.put(size, List.copyOf(band(shape)));
+        });
+    }
+
     /** The boxes of a crucible's clay (pixels, around the middle of its bottom). */
     private static List<float[]> clay(Shape shape) {
         List<float[]> boxes = new ArrayList<>();
@@ -195,8 +206,8 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         int wallColor = ForgeDraw.shade(HeatColor.mix(0xFFFFFF, heat, glow * 0.75F), 1F);
         int wallLight = glow > 0.4F ? ForgeDraw.FULL_BRIGHT : light;
         Identifier texture = view.refractory ? REFRACTORY : CERAMIC;
-        List<float[]> clay = clay(shape);
-        List<float[]> band = view.refractory ? band(shape) : List.of();
+        List<float[]> clay = CLAY.get(view.size);
+        List<float[]> band = view.refractory ? BAND.get(view.size) : List.of();
         collector.submitCustomGeometry(pose, RenderTypes.entitySolid(texture), (p, b) -> {
             for (float[] box : clay) wallBox(p, b, box, h, 0, wallColor, wallLight);
         });
