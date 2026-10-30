@@ -65,7 +65,15 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
     ).apply(i, AssemblyRecipe::new));
 
     private boolean isMain(ItemStack stack) {
-        return stack.is(ModItems.CAST_PIECE.get()) && mainShape.equals(stack.get(ModDataComponents.MOLD_SHAPE.get()));
+        return stack.is(ModItems.CAST_PIECE.get()) && mainShape.equals(stack.get(ModDataComponents.MOLD_SHAPE.get())) && forgedEnough(stack);
+    }
+
+    /**
+     * Metal parts of tools, weapons, armor and accessories must have been beaten on the anvil first.
+     * Decorative blocks (recipes for one metal) and arrowheads are cast and used as they are.
+     */
+    private boolean forgedEnough(ItemStack stack) {
+        return metal.isPresent() || result instanceof ForgedArrowItem || !stack.is(ModItems.CAST_PIECE.get()) || com.metallurgia.casting.CastPieces.isForged(stack);
     }
 
     /**
@@ -103,7 +111,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
             }
             boolean used = false;
             for (int e = 0; e < extras.size(); e++) {
-                if (extras.get(e).matches(stack)) {
+                if (extras.get(e).matches(stack) && forgedEnough(stack)) {
                     extraFound[e] += stack.getCount();
                     used = true;
                     break;

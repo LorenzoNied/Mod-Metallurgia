@@ -153,7 +153,7 @@ public final class GuideBook {
                     text("casting.4"), note("casting", 2)),
             chapter("anvil", () -> ModItems.FORGING_ANVIL.toStack(),
                     text("anvil.1"), animation("anim_anvil", 3, 51, 67), recipe("forging_anvil"), recipe("smith_hammer"),
-                    text("anvil.2"), text("anvil.3"), text("anvil.4"), note("anvil", 4), note("anvil.streak", 12)),
+                    text("anvil.2"), text("anvil.5"), text("anvil.3"), text("anvil.4"), note("anvil", 4), note("anvil.streak", 12)),
             chapter("tempering", () -> new ItemStack(Items.WATER_BUCKET), text("tempering.1"), animation("anim_tempering", 4, 49, 46), text("tempering.2"), note("tempering", 12)),
             chapter("assembly", () -> ModItems.SMITHING_BENCH.toStack(),
                     text("assembly.1"), text("assembly.2"), animation("anim_bench", 4, 64, 73), recipe("smithing_bench"),

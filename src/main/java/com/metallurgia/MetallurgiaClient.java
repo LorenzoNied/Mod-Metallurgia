@@ -76,6 +76,16 @@ public class MetallurgiaClient implements ClientModInitializer {
             int temperature = heat.temperature(player.level().getGameTime());
             lines.add(Component.translatable("tooltip.metallurgia.temperature", temperature).withStyle(ChatFormatting.GOLD));
         }
+        // Metal pieces: fresh cast (to the water), rough (to the anvil) or forged (to the bench), and their cracks.
+        if (stack.is(com.metallurgia.registry.ModItems.CAST_PIECE.get()) || stack.is(com.metallurgia.registry.ModItems.HOT_PIECE.get())) {
+            var stage = com.metallurgia.casting.CastPieces.stage(stack);
+            lines.add(Component.translatable("tooltip.metallurgia.stage." + stage.getSerializedName())
+                    .withStyle(stage == com.metallurgia.casting.PieceStage.FORGED ? ChatFormatting.GREEN : ChatFormatting.AQUA));
+            int cracks = stack.getOrDefault(ModDataComponents.CRACKS.get(), 0);
+            if (cracks > 0) {
+                lines.add(Component.translatable("tooltip.metallurgia.cracks", cracks, com.metallurgia.forging.ForgingAnvilBlockEntity.MAX_CRACKS).withStyle(ChatFormatting.RED));
+            }
+        }
         // Forged pieces and items: quality from purity, and whether they were quenched.
         Integer purity = stack.get(ModDataComponents.PURITY.get());
         if (purity != null) {

@@ -172,7 +172,7 @@ public class CastingMoldBlockEntity extends BlockEntity {
         }
         ItemStack piece = phase == Phase.HOT
                 ? CastPieces.hot(metal, shape(), new Heat(phaseStart, meltingPoint(level)))
-                : CastPieces.cold(metal, shape());
+                : CastPieces.airCooled(metal, shape());
         withLoss(piece);
         reset();
         mold.setDamageValue(mold.getDamageValue() + 1);
@@ -226,7 +226,7 @@ public class CastingMoldBlockEntity extends BlockEntity {
             if (phase == Phase.HOT || phase == Phase.COLD) {
                 ItemStack piece = phase == Phase.HOT && metal != null && shape() != null
                         ? CastPieces.hot(metal, shape(), new Heat(phaseStart, meltingPoint(serverLevel)))
-                        : metal != null && shape() != null ? CastPieces.cold(metal, shape()) : ItemStack.EMPTY;
+                        : metal != null && shape() != null ? CastPieces.airCooled(metal, shape()) : ItemStack.EMPTY;
                 withLoss(piece);
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, piece);
             }

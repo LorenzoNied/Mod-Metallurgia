@@ -82,11 +82,22 @@ public final class ModForgingTexts {
 
         add.accept("metallurgia.anvil.empty", pt ? "Coloque uma peça fundida na bigorna primeiro." : "Put a cast piece on the anvil first.");
         add.accept("metallurgia.anvil.too_cold", pt ? "A peça esfriou demais: reaqueça na forja." : "The piece is too cold: reheat it in the forge.");
+        add.accept("metallurgia.anvil.needs_quench", pt ? "Peça recém-fundida: esfrie na água e reaqueça antes de bater." : "A fresh cast: cool it in water and reheat it before beating it.");
+        add.accept("metallurgia.anvil.forged", pt ? "Impurezas removidas! A peça está forjada." : "Impurities beaten out! The piece is forged.");
+        add.accept("metallurgia.anvil.cracked", pt ? "A peça trincou! (%s/%s)" : "The piece cracked! (%s/%s)");
+        add.accept("metallurgia.anvil.broke", pt ? "A peça quebrou! Sobrou um pouco de metal para refundir." : "The piece broke! A little metal is left to melt again.");
+        add.accept("gui.metallurgia.forging.impurities", pt ? "Impurezas: faltam %s golpes" : "Impurities: %s strikes to go");
+        add.accept("gui.metallurgia.forging.forged", pt ? "Forjada! Pronta para montar" : "Forged! Ready to assemble");
+        add.accept("metallurgia.bench.rough", pt ? "Peça bruta: forje na bigorna antes de montar." : "A rough piece: forge it on the anvil before assembling it.");
+        add.accept("tooltip.metallurgia.stage.cast", pt ? "Recém-fundida: esfrie na água" : "Fresh cast: cool it in water");
+        add.accept("tooltip.metallurgia.stage.rough", pt ? "Bruta: reaqueça e bata na bigorna" : "Rough: reheat it and beat it on the anvil");
+        add.accept("tooltip.metallurgia.stage.forged", pt ? "Forjada: pronta para montar" : "Forged: ready to assemble");
+        add.accept("tooltip.metallurgia.cracks", pt ? "Trincas: %s/%s" : "Cracks: %s/%s");
         add.accept("gui.metallurgia.forging.help", pt ? "Clique ou aperte Espaço no amarelo!" : "Click or press Space on the yellow!");
         add.accept("gui.metallurgia.forging.purity", pt ? "Pureza: %s%%" : "Purity: %s%%");
         add.accept("gui.metallurgia.forging.temperature", pt ? "Temperatura: %s °C" : "Temperature: %s °C");
         add.accept("gui.metallurgia.forging.too_cold", pt ? "Fria demais! Reaqueça na forja." : "Too cold! Reheat it in the forge.");
-        add.accept("gui.metallurgia.forging.result.0", pt ? "Errou! -pureza" : "Miss! -purity");
+        add.accept("gui.metallurgia.forging.result.0", pt ? "Errou! Trincou" : "Miss! Cracked");
         add.accept("gui.metallurgia.forging.result.1", pt ? "Bom!" : "Good!");
         add.accept("gui.metallurgia.forging.result.2", pt ? "Perfeito!" : "Perfect!");
     }

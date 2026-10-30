@@ -125,6 +125,7 @@ public class LapidaryTableBlockEntity extends BlockEntity {
         // Finished: the cut piece (like a cast piece of the gem, with the cut's quality as purity).
         ItemStack piece = CastPieces.cold(gem, ModRegistries.shapeKey(cutId()));
         piece.set(ModDataComponents.PURITY.get(), purity);
+        piece.set(ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.FORGED); // cutting works a gem like the anvil works metal
         Containers.dropItemStack(level, x, y, z, piece);
         level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 1.2F);
         Component done = Component.translatable("lapidary.metallurgia.done", cutName(), purity);

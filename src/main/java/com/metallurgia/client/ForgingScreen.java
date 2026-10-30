@@ -25,7 +25,7 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     private int lastColor = 0xFFFFFFFF;
 
     public ForgingScreen(ForgingMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 176, 122);
+        super(menu, inventory, title, 176, 146);
     }
 
     // ---- minigame values (all derived from synced numbers, so the server sees the same rules) ----
@@ -151,11 +151,29 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
         graphics.text(font, tempText, bx, y + 82, 0xFFFFFFFF, false);
 
         graphics.text(font, Component.translatable("gui.metallurgia.forging.help"), bx, y + 18, 0xFFC0B8B0, false);
-        drawSkill(graphics, bx, y + 104);
+        drawWork(graphics, bx, y + 104);
+        drawSkill(graphics, bx, y + 128);
         if (!lastResult.isEmpty()) graphics.text(font, lastResult, bx + BAR_W - font.width(lastResult), y + 28, lastColor, false);
         int streak = menu.get(ForgingMenu.DATA_STREAK);
         if (streak >= 2) {
             graphics.text(font, Component.translatable("gui.metallurgia.forging.streak", streak), bx, y + 28, 0xFFFFE040, false);
+        }
+    }
+
+    /** Impurities still in the piece (they go as good strikes land) and its cracks (misses; the last one breaks it). */
+    private void drawWork(GuiGraphicsExtractor graphics, int x, int y) {
+        int work = menu.get(ForgingMenu.DATA_WORK), needed = Math.max(1, menu.get(ForgingMenu.DATA_WORK_NEEDED));
+        boolean forged = menu.get(ForgingMenu.DATA_FORGED) == 1;
+        int left = forged ? 0 : Math.max(0, needed - work);
+        graphics.text(font, forged ? Component.translatable("gui.metallurgia.forging.forged").withStyle(ChatFormatting.GOLD)
+                : Component.translatable("gui.metallurgia.forging.impurities", left), x, y, 0xFFFFFFFF, false);
+        graphics.fill(x, y + 10, x + BAR_W, y + 16, 0xFF222222);
+        graphics.fill(x, y + 10, x + BAR_W * left / needed, y + 16, 0xFF8A6A40);
+        // One mark per crack the piece can take: red = cracked.
+        int cracks = menu.get(ForgingMenu.DATA_CRACKS);
+        for (int i = 0; i < com.metallurgia.forging.ForgingAnvilBlockEntity.MAX_CRACKS; i++) {
+            int cx = x + BAR_W - 8 - i * 10;
+            graphics.fill(cx, y, cx + 7, y + 7, i < cracks ? 0xFFE04040 : 0xFF555555);
         }
     }
 

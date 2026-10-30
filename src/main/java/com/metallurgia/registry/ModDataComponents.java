@@ -71,6 +71,24 @@ public final class ModDataComponents {
                     .persistent(Codec.intRange(0, 1000))
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** Cast, rough or forged: a piece must cool, be reheated and beaten on the anvil before it can be assembled. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.metallurgia.casting.PieceStage>> PIECE_STAGE =
+            COMPONENTS.registerComponentType("piece_stage", builder -> builder
+                    .persistent(com.metallurgia.casting.PieceStage.CODEC)
+                    .networkSynchronized(com.metallurgia.casting.PieceStage.STREAM_CODEC));
+
+    /** Good anvil strikes a rough piece has taken (a perfect one counts twice); enough of them and it is forged. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WORK =
+            COMPONENTS.registerComponentType("work", builder -> builder
+                    .persistent(Codec.intRange(0, 1000))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Cracks from missed anvil strikes; the piece breaks at {@link com.metallurgia.forging.ForgingAnvilBlockEntity#MAX_CRACKS}. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CRACKS =
+            COMPONENTS.registerComponentType("cracks", builder -> builder
+                    .persistent(Codec.intRange(0, 100))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
     /** Hits left with a sharpened edge (grindstone): +2 damage on each hit until it runs out. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SHARPNESS =
             COMPONENTS.registerComponentType("sharpness", builder -> builder

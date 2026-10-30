@@ -62,10 +62,15 @@ public class SmithingBenchBlock extends BaseEntityBlock {
                     player.sendOverlayMessage(message);
                     stack.hurtAndBreak(1, player, hand);
                 }
-            } else if (bench.addPart(player.isCreative() ? stack.copy() : stack)) {
-                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 1.2F);
-                ItemStack preview = bench.result(player);
-                if (preview != null) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.ready", preview.getHoverName()));
+            } else {
+                boolean rough = stack.is(com.metallurgia.registry.ModItems.CAST_PIECE.get()) && !com.metallurgia.casting.CastPieces.isForged(stack);
+                if (bench.addPart(player.isCreative() ? stack.copy() : stack)) {
+                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 1.2F);
+                    ItemStack preview = bench.result(player);
+                    if (preview != null) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.ready", preview.getHoverName()));
+                    else if (rough) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.rough")
+                            .withStyle(net.minecraft.ChatFormatting.YELLOW));
+                }
             }
         }
         return InteractionResult.SUCCESS;

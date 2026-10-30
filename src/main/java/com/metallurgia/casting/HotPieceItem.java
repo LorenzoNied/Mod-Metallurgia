@@ -19,6 +19,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -50,10 +55,7 @@ public class HotPieceItem extends CastPieceItem {
         }
     }
 
-    /**
-     * Quenching (phase 10): using a hot piece on a water cauldron cools it at once, uses one
-     * level of water, and marks the part as quenched (extra durability for the finished item).
-     */
+    /** Into a water cauldron: uses one level of water (see {@link #quench}). */
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
@@ -62,22 +64,47 @@ public class HotPieceItem extends CastPieceItem {
         if (!state.is(Blocks.WATER_CAULDRON)) {
             return InteractionResult.PASS;
         }
-        if (level instanceof ServerLevel serverLevel) {
-            ItemStack hot = context.getItemInHand();
-            Heat heat = hot.get(ModDataComponents.HEAT.get());
-            ItemStack cooled = CastPieces.cooled(hot);
-            if (heat != null && !heat.isCold(level.getGameTime()) && cooled.is(com.metallurgia.registry.ModItems.CAST_PIECE.get())) {
-                cooled.set(ModDataComponents.QUENCHED.get(), true);
-                cooled.set(ModDataComponents.TEMPER_START.get(), level.getGameTime()); // now its temper color starts to change
-            }
-            if (context.getPlayer() != null) {
-                context.getPlayer().setItemInHand(context.getHand(), cooled);
-            }
+        if (level instanceof ServerLevel serverLevel && context.getPlayer() != null) {
+            context.getPlayer().setItemInHand(context.getHand(), quench(serverLevel, context.getItemInHand()));
             LayeredCauldronBlock.lowerFillLevel(state, level, pos);
-            level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
-            serverLevel.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 12, 0.25, 0.2, 0.25, 0.02);
+            hiss(serverLevel, Vec3.atCenterOf(pos).add(0, 0.5, 0));
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Into water in the world (a river, a lake, a pool): right-click while looking at it. */
+    @Override
+    public InteractionResult use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
+        BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+        if (hit.getType() != HitResult.Type.BLOCK || !level.getFluidState(hit.getBlockPos()).is(FluidTags.WATER)) {
+            return InteractionResult.PASS;
+        }
+        if (level instanceof ServerLevel serverLevel) {
+            player.setItemInHand(hand, quench(serverLevel, player.getItemInHand(hand)));
+            hiss(serverLevel, hit.getLocation());
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * Quenching cools a hot piece at once. A fresh cast just becomes a rough piece (without the stress
+     * of cooling in the air); a forged piece is hardened: it is marked as quenched (extra durability for
+     * the finished item) and starts its temper colors.
+     */
+    public static ItemStack quench(ServerLevel level, ItemStack hot) {
+        Heat heat = hot.get(ModDataComponents.HEAT.get());
+        boolean forged = CastPieces.isForged(hot);
+        ItemStack cooled = CastPieces.cooled(hot, true);
+        if (forged && heat != null && !heat.isCold(level.getGameTime()) && cooled.is(com.metallurgia.registry.ModItems.CAST_PIECE.get())) {
+            cooled.set(ModDataComponents.QUENCHED.get(), true);
+            cooled.set(ModDataComponents.TEMPER_START.get(), level.getGameTime()); // now its temper color starts to change
+        }
+        return cooled;
+    }
+
+    private static void hiss(ServerLevel level, Vec3 at) {
+        level.playSound(null, BlockPos.containing(at), SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 12, 0.25, 0.2, 0.25, 0.02);
     }
 
     /** Burning: like stepping into fire for a moment. */

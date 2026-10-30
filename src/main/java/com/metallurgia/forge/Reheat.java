@@ -22,9 +22,9 @@ import net.minecraft.world.item.ItemStack;
 public final class Reheat {
     private Reheat() {}
 
-    /** Cast pieces (hot or cold) can be reheated to be hammered again. */
+    /** Cast pieces (hot or cold) can be reheated to be hammered again; a fresh cast must cool down (in water) first. */
     public static boolean canReheat(ItemStack stack) {
-        return stack.is(ModItems.HOT_PIECE.get()) || stack.is(ModItems.CAST_PIECE.get());
+        return (stack.is(ModItems.HOT_PIECE.get()) || stack.is(ModItems.CAST_PIECE.get())) && CastPieces.stage(stack) != com.metallurgia.casting.PieceStage.CAST;
     }
 
     /**

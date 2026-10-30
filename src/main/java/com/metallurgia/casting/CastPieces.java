@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Creates the items that come out of a mold:
- * - a HOT piece right after solidifying (metal + shape + heat);
+ * - a HOT piece right after solidifying (metal + shape + heat), at stage {@link PieceStage#CAST};
  * - when it cools: an ingot or nugget of the metal for those shapes, otherwise a cold
  *   cast piece (e.g. "Copper Katana Blade") used by later phases.
  */
@@ -29,6 +29,8 @@ public final class CastPieces {
     public static final ResourceKey<MoldShape> INGOT = ModRegistries.shapeKey("ingot");
     public static final ResourceKey<MoldShape> NUGGET = ModRegistries.shapeKey("nugget");
     public static final ResourceKey<MoldShape> BLOCK = ModRegistries.shapeKey("block");
+    /** Purity a fresh cast loses when it is left to cool in the air instead of in water (the metal is stressed). */
+    public static final int AIR_COOLING_LOSS = 5;
 
     public static ItemStack hot(Metal metal, ResourceKey<MoldShape> shape, Heat heat) {
         ItemStack stack = new ItemStack(ModItems.HOT_PIECE.get());
@@ -36,6 +38,7 @@ public final class CastPieces {
         stack.set(ModDataComponents.MOLD_SHAPE.get(), shape);
         stack.set(ModDataComponents.HEAT.get(), heat);
         stack.set(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()); // raised on the anvil
+        stack.set(ModDataComponents.PIECE_STAGE.get(), PieceStage.CAST);
         return stack;
     }
 
@@ -53,24 +56,57 @@ public final class CastPieces {
         return stack;
     }
 
-    /** Cools a hot piece stack (keeps the count). Forging data (purity, reheats) stays on parts. */
+    /** A fresh cast that went cold in its mold: rough, and stressed by the slow cooling. */
+    public static ItemStack airCooled(Metal metal, ResourceKey<MoldShape> shape) {
+        ItemStack stack = cold(metal, shape);
+        if (stack.is(ModItems.CAST_PIECE.get())) {
+            stack.set(ModDataComponents.PURITY.get(), Math.max(0, FurnaceConfig.START_PURITY.get() - AIR_COOLING_LOSS));
+            stack.set(ModDataComponents.PIECE_STAGE.get(), PieceStage.ROUGH);
+        }
+        return stack;
+    }
+
+    public static PieceStage stage(ItemStack piece) {
+        return piece.getOrDefault(ModDataComponents.PIECE_STAGE.get(), PieceStage.ROUGH);
+    }
+
+    /** Beaten on the anvil (or drawn through the drawplate): ready to be assembled. */
+    public static boolean isForged(ItemStack piece) {
+        return stage(piece) == PieceStage.FORGED;
+    }
+
+    /** Cools a hot piece stack in the air (keeps the count). Forging data (purity, reheats) stays on parts. */
     public static ItemStack cooled(ItemStack hot) {
+        return cooled(hot, false);
+    }
+
+    /** A fresh cast becomes rough; cooling it in the air instead of in water costs it {@link #AIR_COOLING_LOSS} purity. */
+    public static ItemStack cooled(ItemStack hot, boolean inWater) {
         Metal metal = hot.get(ModDataComponents.CAST_METAL.get());
         ResourceKey<MoldShape> shape = hot.get(ModDataComponents.MOLD_SHAPE.get());
         if (metal == null || shape == null) {
             return ItemStack.EMPTY;
         }
         ItemStack cold = cold(metal, shape).copyWithCount(hot.getCount());
-        if (cold.is(ModItems.CAST_PIECE.get())) copyForging(hot, cold);
+        if (cold.is(ModItems.CAST_PIECE.get())) {
+            copyForging(hot, cold);
+            if (stage(hot) == PieceStage.CAST) {
+                cold.set(ModDataComponents.PIECE_STAGE.get(), PieceStage.ROUGH);
+                if (!inWater) cold.set(ModDataComponents.PURITY.get(), Math.max(0, cold.getOrDefault(ModDataComponents.PURITY.get(), 0) - AIR_COOLING_LOSS));
+            }
+        }
         return cold;
     }
 
-    /** Copies what the anvil gave a piece (purity, reheats, quenching, best streak) to its next form. */
+    /** Copies what the anvil gave a piece (stage, work, cracks, purity, reheats, quenching, best streak) to its next form. */
     public static void copyForging(ItemStack from, ItemStack to) {
         to.set(ModDataComponents.PURITY.get(), from.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()));
         to.set(ModDataComponents.REHEATS.get(), from.getOrDefault(ModDataComponents.REHEATS.get(), 0));
         if (from.has(ModDataComponents.QUENCHED.get())) to.set(ModDataComponents.QUENCHED.get(), true);
         if (from.has(ModDataComponents.BEST_STREAK.get())) to.set(ModDataComponents.BEST_STREAK.get(), from.get(ModDataComponents.BEST_STREAK.get()));
+        to.set(ModDataComponents.PIECE_STAGE.get(), stage(from));
+        if (from.has(ModDataComponents.WORK.get())) to.set(ModDataComponents.WORK.get(), from.get(ModDataComponents.WORK.get()));
+        if (from.has(ModDataComponents.CRACKS.get())) to.set(ModDataComponents.CRACKS.get(), from.get(ModDataComponents.CRACKS.get()));
     }
 
     public static @Nullable Item ingot(Metal metal) {

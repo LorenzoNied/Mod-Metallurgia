@@ -2,6 +2,7 @@ package com.metallurgia.forging;
 
 import com.metallurgia.casting.CastPieces;
 import com.metallurgia.casting.Heat;
+import com.metallurgia.casting.PieceStage;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlockEntities;
@@ -30,16 +31,25 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * The forging anvil holds one cast piece. While the piece is above its working temperature
- * (60% of the melting point by default), each hammer strike in the minigame changes its purity:
- * perfect +8, good +3, miss -5 (config). Every strike also cools the piece a little.
+ * The forging anvil holds one cast piece. A fresh cast must first be cooled (in water) and reheated
+ * until red. While the piece is above its working temperature (60% of the melting point by default),
+ * each hammer strike in the minigame changes its purity: perfect +8, good +3, miss -5 (config).
+ * Good strikes also beat the impurities out (a perfect one counts twice): after {@link #workNeeded}
+ * of them the rough piece is forged and can be assembled. A miss cracks it, and the third crack
+ * breaks it into a few nuggets. Every strike also cools the piece a little.
  */
 public class ForgingAnvilBlockEntity extends BlockEntity {
     /** Folds with nickel that turn a steel piece into Damascus steel. */
     public static final int DAMASCUS_FOLDS = 3;
+    /** Cracks (missed strikes) a piece survives; one more breaks it. */
+    public static final int MAX_CRACKS = 3;
+
+    /** What the last strike did to the piece, besides changing its purity (for the player's message). */
+    public enum StrikeEvent { NONE, FORGED, CRACKED, BROKE }
 
     private ItemStack piece = ItemStack.EMPTY;
     private long lastStrike = -100; // "long ago": the first strike is always allowed, even in a brand new world
+    private StrikeEvent lastEvent = StrikeEvent.NONE;
 
     public ForgingAnvilBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FORGING_ANVIL.get(), pos, state);
@@ -95,7 +105,21 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
 
     public boolean canStrike(ServerLevel level) {
         if (holdsForgedItem()) return piece.isDamaged(); // repairs need no heat
-        return piece.is(ModItems.HOT_PIECE.get()) && temperature(level) >= workTemperature(level);
+        return piece.is(ModItems.HOT_PIECE.get()) && !needsQuench() && temperature(level) >= workTemperature(level);
+    }
+
+    /** A fresh cast straight from the mold: it must be cooled in water and reheated before it is beaten. */
+    public boolean needsQuench() {
+        return CastPieces.stage(piece) == PieceStage.CAST;
+    }
+
+    /** Strike points (good 1, perfect 2) that forge a rough piece: harder metals need more. */
+    public static int workNeeded(int tier) {
+        return 4 + 2 * tier;
+    }
+
+    public StrikeEvent lastEvent() {
+        return lastEvent;
     }
 
     /**
@@ -106,6 +130,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         long now = level.getGameTime();
         if (holdsForgedItem() || !canStrike(level) || now - lastStrike < 4) return false;
         lastStrike = now;
+        lastEvent = StrikeEvent.NONE;
         int delta = switch (quality) {
             case 2 -> FurnaceConfig.PURITY_PERFECT.get() + extraPurity;
             case 1 -> FurnaceConfig.PURITY_GOOD.get();
@@ -125,8 +150,43 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, quality == 2 ? 1.4F : quality == 1 ? 1.1F : 0.7F);
         level.sendParticles(quality == 0 ? ParticleTypes.SMOKE : ParticleTypes.LAVA, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
                 worldPosition.getZ() + 0.5, quality == 2 ? 6 : 3, 0.15, 0.05, 0.15, 0.02);
+        if (quality == 0) {
+            int cracks = piece.getOrDefault(ModDataComponents.CRACKS.get(), 0) + 1;
+            if (cracks >= MAX_CRACKS) {
+                breakPiece(level);
+                return true;
+            }
+            piece.set(ModDataComponents.CRACKS.get(), cracks);
+            lastEvent = StrikeEvent.CRACKED;
+            level.playSound(null, worldPosition, SoundEvents.ITEM_BREAK.value(), SoundSource.BLOCKS, 0.4F, 1.6F);
+        } else if (!CastPieces.isForged(piece)) {
+            int work = piece.getOrDefault(ModDataComponents.WORK.get(), 0) + quality;
+            piece.set(ModDataComponents.WORK.get(), work);
+            if (work >= workNeeded(difficulty(level))) {
+                piece.set(ModDataComponents.PIECE_STAGE.get(), PieceStage.FORGED);
+                lastEvent = StrikeEvent.FORGED;
+                level.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.5F, 1.6F);
+                level.sendParticles(ParticleTypes.FLAME, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5, 12, 0.2, 0.05, 0.2, 0.03);
+            }
+        }
         setPiece(piece);
         return true;
+    }
+
+    /** The third crack: the piece falls apart; half of its metal is left, as nuggets, to be melted again. */
+    private void breakPiece(ServerLevel level) {
+        Metal metal = piece.get(ModDataComponents.CAST_METAL.get());
+        var shape = piece.get(ModDataComponents.MOLD_SHAPE.get());
+        Item nugget = metal == null ? null : CastPieces.nugget(metal);
+        int amount = shape == null ? 0 : level.registryAccess().lookupOrThrow(ModRegistries.MOLD_SHAPE).get(shape).map(h -> h.value().amount()).orElse(0);
+        int nuggets = amount / 2 / 10;
+        if (nugget != null && nuggets > 0) {
+            net.minecraft.world.level.block.Block.popResource(level, worldPosition.above(), new ItemStack(nugget, Math.min(64, nuggets)));
+        }
+        lastEvent = StrikeEvent.BROKE;
+        level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_SHATTER, SoundSource.BLOCKS, 0.8F, 1.2F);
+        level.sendParticles(ParticleTypes.LARGE_SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5, 10, 0.2, 0.1, 0.2, 0.02);
+        setPiece(ItemStack.EMPTY);
     }
 
     // ---- repair (forged items), folding (Damascus steel) and runes ----

@@ -26,7 +26,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * The forging anvil (not the vanilla repair anvil).
  * - Right-click with a cast piece: puts it on the anvil.
- * - Right-click with a smith's hammer: opens the hammering minigame (piece must be hot).
+ * - Right-click with a smith's hammer: opens the hammering minigame (piece must be cooled once in water, then reheated).
  * - Right-click with a damaged forged item, then the hammer: repair minigame (uses nuggets of its metal).
  * - Right-click hot steel with a nickel ingot: fold it (3 folds = Damascus steel).
  * - Right-click a forged item lying here with a gem: engrave a rune.
@@ -67,6 +67,8 @@ public class ForgingAnvilBlock extends BaseEntityBlock {
                     player.sendOverlayMessage(Component.translatable("metallurgia.anvil.empty").withStyle(ChatFormatting.RED));
                                 } else if (!SmithSkill.canWork(player, anvil.piece().get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.LEGENDARY_LEVEL).withStyle(ChatFormatting.RED));
+                } else if (anvil.needsQuench()) {
+                    player.sendOverlayMessage(Component.translatable("metallurgia.anvil.needs_quench").withStyle(ChatFormatting.RED));
                 } else if (!anvil.canStrike(serverLevel)) {
                     player.sendOverlayMessage(Component.translatable(anvil.holdsForgedItem() ? "metallurgia.anvil.not_damaged" : "metallurgia.anvil.too_cold")
                             .withStyle(ChatFormatting.RED));

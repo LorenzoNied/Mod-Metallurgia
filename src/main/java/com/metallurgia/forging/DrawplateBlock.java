@@ -65,6 +65,7 @@ public class DrawplateBlock extends Block {
     private static ItemStack piece(Metal metal, String shape, int count) {
         ItemStack piece = CastPieces.cold(metal, ModRegistries.shapeKey(shape)).copyWithCount(count);
         piece.set(ModDataComponents.PURITY.get(), PURITY);
+        piece.set(ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.FORGED); // drawing works the metal like the anvil does
         return piece;
     }
 

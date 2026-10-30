@@ -620,14 +620,70 @@ public class ModGameTests {
         helper.setBlock(pos, ModBlocks.FORGING_ANVIL.get().defaultBlockState());
         var anvil = helper.getBlockEntity(pos, ForgingAnvilBlockEntity.class);
         ServerLevel level = helper.getLevel();
-        anvil.setPiece(CastPieces.hot(Metal.IRON, ModRegistries.shapeKey("katana_blade"), new Heat(level.getGameTime(), 1538)));
+        ItemStack hot = CastPieces.hot(Metal.IRON, ModRegistries.shapeKey("katana_blade"), new Heat(level.getGameTime(), 1538));
+        anvil.setPiece(hot);
+        helper.assertFalse(anvil.canStrike(level), "A fresh cast must be cooled in water before it is beaten");
+        hot.set(ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.ROUGH); // as if cooled and reheated
+        anvil.setPiece(hot);
         int before = anvil.temperature(level);
-        helper.assertTrue(anvil.canStrike(level), "A fresh hot piece should be workable");
+        helper.assertTrue(anvil.canStrike(level), "A hot rough piece should be workable");
         helper.assertTrue(anvil.strike(level, 2, 0), "Strike should be accepted");
         helper.assertTrue(anvil.piece().get(ModDataComponents.PURITY.get()) == 18, "10 + 8 = 18 purity, got " + anvil.piece().get(ModDataComponents.PURITY.get()));
         helper.assertTrue(anvil.temperature(level) < before, "A strike should cool the piece");
         helper.assertFalse(anvil.strike(level, 2, 0), "A second strike in the same tick should be refused");
         helper.succeed();
+    }
+
+    /** The road of a piece: cast → water (rough) → reheated → beaten until forged → assembled; the third miss breaks it. */
+    @GameTest(maxTicks = 100)
+    public void quenchAndForge(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var shape = ModRegistries.shapeKey("dagger_blade");
+        ItemStack cast = CastPieces.hot(Metal.COPPER, shape, new Heat(level.getGameTime(), 1085));
+        helper.assertFalse(Reheat.canReheat(cast), "A fresh cast must cool down before it is reheated");
+        ItemStack rough = com.metallurgia.casting.HotPieceItem.quench(level, cast);
+        helper.assertTrue(rough.is(ModItems.CAST_PIECE.get()) && CastPieces.stage(rough) == com.metallurgia.casting.PieceStage.ROUGH
+                && !rough.has(ModDataComponents.QUENCHED.get()), "Water turns a fresh cast into a rough piece (not hardened yet)");
+        helper.assertTrue(rough.get(ModDataComponents.PURITY.get()) == FurnaceConfig.START_PURITY.get(), "Cooling in water costs no purity");
+        ItemStack inAir = CastPieces.cooled(CastPieces.hot(Metal.COPPER, shape, new Heat(level.getGameTime(), 1085)));
+        helper.assertTrue(inAir.get(ModDataComponents.PURITY.get()) == FurnaceConfig.START_PURITY.get() - CastPieces.AIR_COOLING_LOSS, "Cooling in the air stresses the metal");
+        helper.assertTrue(Reheat.canReheat(rough), "A rough piece goes back to the fire");
+        helper.assertTrue(AssemblyRecipe.find(List.of(rough, new ItemStack(Items.LEATHER)), level.registryAccess()) == null, "A rough blade cannot be assembled");
+
+        BlockPos pos = new BlockPos(0, 0, 0);
+        helper.setBlock(pos, ModBlocks.FORGING_ANVIL.get().defaultBlockState());
+        var anvil = helper.getBlockEntity(pos, ForgingAnvilBlockEntity.class);
+        anvil.setPiece(CastPieces.hot(Metal.COPPER, shape, new Heat(level.getGameTime(), 1085)));
+        helper.assertTrue(anvil.needsQuench() && !anvil.canStrike(level), "The anvil refuses a fresh cast");
+        ItemStack reheated = CastPieces.hot(Metal.COPPER, shape, new Heat(level.getGameTime(), 1085));
+        CastPieces.copyForging(rough, reheated); // what Reheat does
+        anvil.setPiece(reheated);
+        int perfects = (ForgingAnvilBlockEntity.workNeeded(anvil.difficulty(level)) + 1) / 2; // a perfect strike counts twice
+        for (int i = 0; i < perfects; i++) {
+            final boolean last = i == perfects - 1;
+            helper.runAfterDelay(1 + 5 * i, () -> {
+                helper.assertFalse(CastPieces.isForged(anvil.piece()), "Not forged before the last strike");
+                anvil.strike(helper.getLevel(), 2, 0);
+                if (last) helper.assertTrue(anvil.lastEvent() == ForgingAnvilBlockEntity.StrikeEvent.FORGED, "The last strike forges it");
+            });
+        }
+        int after = 1 + 5 * perfects;
+        helper.runAfterDelay(after, () -> {
+            ItemStack forged = CastPieces.cooled(anvil.piece());
+            helper.assertTrue(CastPieces.isForged(forged), "It stays forged when it cools");
+            ItemStack dagger = AssemblyRecipe.find(List.of(forged, new ItemStack(Items.LEATHER)), helper.getLevel().registryAccess());
+            helper.assertTrue(dagger != null && dagger.is(ModItems.FORGED.get(ForgedKind.DAGGER).get()), "A forged dagger blade makes a dagger");
+            ItemStack another = CastPieces.hot(Metal.COPPER, shape, new Heat(helper.getLevel().getGameTime(), 1085));
+            CastPieces.copyForging(rough, another);
+            anvil.setPiece(another);
+        });
+        for (int i = 0; i < ForgingAnvilBlockEntity.MAX_CRACKS; i++) {
+            helper.runAfterDelay(after + 1 + 5 * i, () -> anvil.strike(helper.getLevel(), 0, 0));
+        }
+        helper.runAfterDelay(after + 2 + 5 * ForgingAnvilBlockEntity.MAX_CRACKS, () -> {
+            helper.assertTrue(anvil.piece().isEmpty() && anvil.lastEvent() == ForgingAnvilBlockEntity.StrikeEvent.BROKE, "Three misses break the piece");
+            helper.succeed();
+        });
     }
 
     /** Assembling forged items applies metal stats, quality and quenching exactly as designed. */
@@ -1316,6 +1372,7 @@ public class ModGameTests {
         ItemStack stack = CastPieces.cold(metal, ModRegistries.shapeKey(shape)).copyWithCount(count);
         stack.set(ModDataComponents.PURITY.get(), purity);
         if (quenched) stack.set(ModDataComponents.QUENCHED.get(), true);
+        stack.set(ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.FORGED); // already beaten on the anvil
         return stack;
     }
 

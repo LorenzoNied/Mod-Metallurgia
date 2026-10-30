@@ -64,7 +64,8 @@ public final class ModGuideTexts {
                 "Put the fired mold on the ground. With the crucible in your Tongs, click the mold: the metal pours in.");
         t("casting.2", "Um cadinho enche vários moldes até esvaziar. Lingote e bloco aceitam o que sobrar.",
                 "One crucible fills several molds until it is empty. Ingot and block molds take what is left.");
-        t("casting.3", "A peça sai quente: pegue com a Tenaz!", "The piece comes out hot: take it with Tongs!");
+        t("casting.3", "A peça sai quente: pegue com a Tenaz e jogue na água (caldeirão, rio ou lago). Ela vira uma Peça Bruta. Se esfriar no ar, fica tensa: −5 de pureza.",
+                "The piece comes out hot: take it with Tongs and plunge it into water (a cauldron, river or lake). It becomes a Rough Piece. Left to cool in the air, it gets stressed: −5 purity.");
         t("casting.4", "Esfria em 1 minuto. Acima de 2.000 °C só molde refratário.", "Cools in 1 minute. Above 2,000 °C only refractory molds.");
 
         t("bellows.title", "Ventaneira e Fole", "Tuyere and Bellows");
@@ -80,9 +81,11 @@ public final class ModGuideTexts {
         t("alloys.3", "Quando tudo derrete na proporção e no calor da liga, o metal vira a liga.", "When everything is molten in proportion and hot enough for the alloy, it turns into the alloy.");
 
         t("anvil.title", "Bigorna e Qualidade", "Anvil and Quality");
-        t("anvil.1", "Peça quente na bigorna, clique com o martelo:", "Hot piece on the anvil, click with the hammer:");
-        t("anvil.2", "Clique ou Espaço no amarelo. Perfeito +8 · bom +3 · erro −5 de pureza.",
-                "Click or Space on the yellow. Perfect +8 · good +3 · miss −5 purity.");
+        t("anvil.1", "Reaqueça a Peça Bruta nas brasas até ficar vermelha. Ponha na bigorna e clique com o martelo:", "Reheat the Rough Piece on the embers until it glows red. Put it on the anvil and click with the hammer:");
+        t("anvil.2", "Clique ou Espaço no amarelo. Perfeito +8 · bom +3 · erro −5 de pureza e uma trinca. Na 3ª trinca a peça quebra (sobra metade do metal em pepitas).",
+                "Click or Space on the yellow. Perfect +8 · good +3 · miss −5 purity and a crack. At the 3rd crack the piece breaks (half the metal is left as nuggets).");
+        t("anvil.5", "Cada golpe bom tira impurezas (o perfeito vale 2). Zerou a barra, a peça fica Forjada: só peças forjadas vão para a bancada. Metais mais duros pedem mais golpes.",
+                "Every good strike beats impurities out (a perfect one counts twice). Once the bar is empty the piece is Forged: only forged pieces go to the bench. Harder metals need more strikes.");
         t("anvil.3", "Pureza: Rústica <20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Fria? Reaqueça nas brasas da forja (onde vai o cadinho) ou na grelha.",
                 "Purity: Rustic <20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Reheat it on the forge embers (where the crucible goes) or on the grill.");
         t("anvil.4", "Martelo de metal melhor = zona maior e marcador lento. Perfeitos seguidos: +1% por golpe (até +15%).",

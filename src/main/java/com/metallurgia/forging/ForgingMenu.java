@@ -29,7 +29,11 @@ public class ForgingMenu extends AbstractContainerMenu {
     public static final int DATA_STREAK = 8;         // consecutive perfect strikes
     public static final int DATA_SKILL_LEVEL = 9;    // the smith's level (SmithSkill)
     public static final int DATA_SKILL_PROGRESS = 10; // towards the next level, 0..1000
-    public static final int DATA_COUNT = 11;
+    public static final int DATA_WORK = 11;          // strike points beaten into the piece so far
+    public static final int DATA_WORK_NEEDED = 12;   // points that forge it (see ForgingAnvilBlockEntity.workNeeded)
+    public static final int DATA_CRACKS = 13;        // missed strikes; it breaks at MAX_CRACKS
+    public static final int DATA_FORGED = 14;        // 1 once the impurities are out
+    public static final int DATA_COUNT = 15;
 
     private final @Nullable ForgingAnvilBlockEntity anvil;
     private final ContainerData data;
@@ -64,6 +68,10 @@ public class ForgingMenu extends AbstractContainerMenu {
                     case DATA_SKILL_LEVEL -> SmithSkill.level(inventory.player);
                     case DATA_SKILL_PROGRESS -> SmithSkill.progress(inventory.player);
                     case DATA_HAS_PIECE -> piece.isEmpty() ? 0 : anvil.holdsForgedItem() ? 2 : 1;
+                    case DATA_WORK -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.WORK.get(), 0);
+                    case DATA_WORK_NEEDED -> ForgingAnvilBlockEntity.workNeeded(anvil.difficulty(level));
+                    case DATA_CRACKS -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.CRACKS.get(), 0);
+                    case DATA_FORGED -> com.metallurgia.casting.CastPieces.isForged(piece) ? 1 : 0;
                     default -> 0;
                 };
             }
@@ -101,6 +109,16 @@ public class ForgingMenu extends AbstractContainerMenu {
         if (struck) {
             SmithSkill.addXp(player, buttonId); // good +1, perfect +2
             if (critical && !anvil.holdsForgedItem()) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.skill.critical"));
+            switch (anvil.lastEvent()) {
+                case FORGED -> player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.anvil.forged")
+                        .withStyle(net.minecraft.ChatFormatting.GOLD));
+                case CRACKED -> player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.anvil.cracked",
+                        anvil.piece().getOrDefault(com.metallurgia.registry.ModDataComponents.CRACKS.get(), 0), ForgingAnvilBlockEntity.MAX_CRACKS)
+                        .withStyle(net.minecraft.ChatFormatting.RED));
+                case BROKE -> player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.anvil.broke")
+                        .withStyle(net.minecraft.ChatFormatting.DARK_RED));
+                default -> {}
+            }
         }
         if (struck) {
             hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
