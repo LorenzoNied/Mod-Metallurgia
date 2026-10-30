@@ -2,7 +2,7 @@
   "extras": [
     {
       "count": 2,
-      "ingredient": "minecraft:leather"
+      "ingredient": "metallurgia:leather_grip"
     }
   ],
   "main_count": 2,

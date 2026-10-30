@@ -98,7 +98,7 @@ public final class GuideProgress {
     /** Chapters opened by a flag, with the toast they give. */
     private static final Map<String, List<String>> CHAPTERS_OF_FLAG = Map.of(
             "flag:melted", List.of("molds"),
-            "flag:cast", List.of("assembly"));
+            "flag:cast", List.of("parts", "assembly"));
 
     private GuideProgress() {}
 

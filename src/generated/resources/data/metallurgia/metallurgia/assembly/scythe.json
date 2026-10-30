@@ -1,8 +1,7 @@
 {
   "extras": [
     {
-      "count": 2,
-      "ingredient": "minecraft:stick"
+      "ingredient": "metallurgia:long_shaft"
     }
   ],
   "main_shape": "metallurgia:scythe_blade",

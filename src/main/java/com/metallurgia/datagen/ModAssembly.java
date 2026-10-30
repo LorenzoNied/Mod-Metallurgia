@@ -22,43 +22,44 @@ import net.minecraft.world.level.ItemLike;
 
 /**
  * Default smithing bench recipes (data/metallurgia/metallurgia/assembly/*.json).
- * Tools: head + stick. Swords: blade + guard + leather grip. Polearms: head + 2 sticks.
+ * Tools, axes, hammers and maces: head + wooden handle. Swords: blade + guard + leather grip.
+ * Short blades: blade + leather grip. Polearms: head + long shaft.
  * Armor: plates + rivets (any nugget) + leather lining (phase 12 table).
  */
 public final class ModAssembly {
     public static void bootstrap(BootstrapContext<AssemblyRecipe> context) {
-        Extra stick = item(Items.STICK, 1);
-        Extra twoSticks = item(Items.STICK, 2);
-        Extra leather = item(Items.LEATHER, 1);
+        Extra handle = item(ModItems.WOODEN_HANDLE.get(), 1);
+        Extra shaft = item(ModItems.LONG_SHAFT.get(), 1);
+        Extra grip = item(ModItems.LEATHER_GRIP.get(), 1);
         Extra guard = shape("guard", 1);
 
-        add(context, ForgedKind.PICKAXE, "pickaxe_head", 1, stick);
-        add(context, ForgedKind.AXE, "axe_head", 1, stick);
-        add(context, ForgedKind.SHOVEL, "shovel_head", 1, stick);
-        add(context, ForgedKind.HOE, "hoe_head", 1, stick);
-        add(context, ForgedKind.HAMMER, "hammer_head", 1, stick);
+        add(context, ForgedKind.PICKAXE, "pickaxe_head", 1, handle);
+        add(context, ForgedKind.AXE, "axe_head", 1, handle);
+        add(context, ForgedKind.SHOVEL, "shovel_head", 1, handle);
+        add(context, ForgedKind.HOE, "hoe_head", 1, handle);
+        add(context, ForgedKind.HAMMER, "hammer_head", 1, handle);
         add(context, ForgedKind.TONGS, "handle", 2);
 
-        add(context, ForgedKind.LONGSWORD, "longsword_blade", 1, guard, leather);
-        add(context, ForgedKind.KATANA, "katana_blade", 1, guard, leather);
-        add(context, ForgedKind.RAPIER, "rapier_blade", 1, guard, leather);
-        add(context, ForgedKind.GREATSWORD, "greatsword_blade", 1, guard, leather);
-        add(context, ForgedKind.DAGGER, "dagger_blade", 1, leather);
-        add(context, ForgedKind.STILETTO, "stiletto_blade", 1, leather);
-        add(context, ForgedKind.PIKE, "spear_head", 1, twoSticks);
-        add(context, ForgedKind.HALBERD, "halberd_head", 1, twoSticks);
-        add(context, ForgedKind.GLAIVE, "glaive_blade", 1, twoSticks);
-        add(context, ForgedKind.FLANGED_MACE, "flanged_mace_head", 1, shape("handle", 1));
-        add(context, ForgedKind.WARHAMMER, "warhammer_head", 1, twoSticks);
-        add(context, ForgedKind.WAR_AXE, "war_axe_head", 1, twoSticks);
-        add(context, ForgedKind.CLEAVER, "cleaver_blade", 1, leather);
+        add(context, ForgedKind.LONGSWORD, "longsword_blade", 1, guard, grip);
+        add(context, ForgedKind.KATANA, "katana_blade", 1, guard, grip);
+        add(context, ForgedKind.RAPIER, "rapier_blade", 1, guard, grip);
+        add(context, ForgedKind.GREATSWORD, "greatsword_blade", 1, guard, grip);
+        add(context, ForgedKind.DAGGER, "dagger_blade", 1, grip);
+        add(context, ForgedKind.STILETTO, "stiletto_blade", 1, grip);
+        add(context, ForgedKind.PIKE, "spear_head", 1, shaft);
+        add(context, ForgedKind.HALBERD, "halberd_head", 1, shaft);
+        add(context, ForgedKind.GLAIVE, "glaive_blade", 1, shaft);
+        add(context, ForgedKind.FLANGED_MACE, "flanged_mace_head", 1, handle);
+        add(context, ForgedKind.WARHAMMER, "warhammer_head", 1, handle);
+        add(context, ForgedKind.WAR_AXE, "war_axe_head", 1, handle);
+        add(context, ForgedKind.CLEAVER, "cleaver_blade", 1, grip);
         // Fantasy weapons.
-        add(context, ForgedKind.SCYTHE, "scythe_blade", 1, twoSticks);
-        add(context, ForgedKind.FORGED_TRIDENT, "trident_head", 1, item(Items.STICK, 3));
-        add(context, ForgedKind.CHAKRAM, "chakram", 1, leather);
-        add(context, ForgedKind.CLAWS, "claw_blades", 2, item(Items.LEATHER, 2));
-        add(context, ForgedKind.LANCE, "lance_head", 1, item(Items.STICK, 3), guard);
-        add(context, ForgedKind.DOUBLE_BLADE, "double_blade", 1, leather, item(Items.STICK, 1));
+        add(context, ForgedKind.SCYTHE, "scythe_blade", 1, shaft);
+        add(context, ForgedKind.FORGED_TRIDENT, "trident_head", 1, shaft);
+        add(context, ForgedKind.CHAKRAM, "chakram", 1, grip);
+        add(context, ForgedKind.CLAWS, "claw_blades", 2, item(ModItems.LEATHER_GRIP.get(), 2));
+        add(context, ForgedKind.LANCE, "lance_head", 1, shaft, guard);
+        add(context, ForgedKind.DOUBLE_BLADE, "double_blade", 1, guard, grip);
         // Heavy throwing weapons (any metal).
         add(context, ForgedKind.ANCHOR, "anchor_head", 1, item(Items.IRON_CHAIN, 2));
         // Archery Bench: bows (2 limbs + string or metal wire + leather grip) and crossbows.

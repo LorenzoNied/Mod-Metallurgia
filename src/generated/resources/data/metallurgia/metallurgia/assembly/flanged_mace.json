@@ -1,7 +1,7 @@
 {
   "extras": [
     {
-      "shape": "metallurgia:handle"
+      "ingredient": "metallurgia:wooden_handle"
     }
   ],
   "main_shape": "metallurgia:flanged_mace_head",

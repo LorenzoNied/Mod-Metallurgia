@@ -286,7 +286,7 @@ public class ModClientGameTests implements FabricClientGameTest {
                 if (level.getBlockEntity(benchPos) instanceof com.metallurgia.forging.SmithingBenchBlockEntity bench) {
                     bench.addPart(com.metallurgia.casting.CastPieces.cold(com.metallurgia.metal.Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey("longsword_blade")));
                     bench.addPart(com.metallurgia.casting.CastPieces.cold(com.metallurgia.metal.Metal.COPPER, com.metallurgia.registry.ModRegistries.shapeKey("guard")));
-                    bench.addPart(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER));
+                    bench.addPart(com.metallurgia.registry.ModItems.LEATHER_GRIP.toStack());
                 }
                 // An ingot shelf with 13 mixed ingots (the top board half full), past the bench.
                 BlockPos shelfPos = shieldPos.east(4);

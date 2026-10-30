@@ -80,6 +80,14 @@ public final class ModGuideTexts {
                 "Bronze 9 copper:1 tin · Brass 2 copper:1 zinc · Electrum 1 gold:1 silver · Steel 98 iron:2 carbon · Nickel steel 9 steel:1 nickel · Carbide 93 tungsten:7 carbon · Aurorite 3 astralium:1 platinum · Stainless steel 85 steel:15 chromium");
         t("alloys.3", "Quando tudo derrete na proporção e no calor da liga, o metal vira a liga.", "When everything is molten in proportion and hot enough for the alloy, it turns into the alloy.");
 
+        t("parts.title", "Cabos, Hastes e Empunhaduras", "Handles, Shafts and Grips");
+        t("parts.1", "Cada arma é feita de partes. As de metal saem do molde e passam pela bigorna; as de madeira e couro se fazem na mesa de trabalho:",
+                "Every weapon is made of parts. Metal parts come from the mold and go through the anvil; wood and leather parts are made at the crafting table:");
+        t("parts.2", "Ferramentas, machados, martelos e maças: cabeça + Cabo de Madeira. Lança, alabarda, glaive, foice, tridente e lança de cavalaria: ponta + Haste Longa.",
+                "Tools, axes, hammers and maces: head + Wooden Handle. Pike, halberd, glaive, scythe, trident and lance: head + Long Shaft.");
+        t("parts.3", "Espadas e lâmina dupla: lâmina + guarda + Empunhadura de Couro. Adaga, estilete, cutelo, chakram e garras: lâmina + Empunhadura.",
+                "Swords and double blade: blade + guard + Leather Grip. Dagger, stiletto, cleaver, chakram and claws: blade + Grip.");
+
         t("anvil.title", "Bigorna e Qualidade", "Anvil and Quality");
         t("anvil.1", "Reaqueça a Peça Bruta nas brasas até ficar vermelha. Ponha na bigorna e clique com o martelo:", "Reheat the Rough Piece on the embers until it glows red. Put it on the anvil and click with the hammer:");
         t("anvil.2", "Clique ou Espaço no amarelo. Perfeito +8 · bom +3 · erro −5 de pureza e uma trinca. Na 3ª trinca a peça quebra (sobra metade do metal em pepitas).",

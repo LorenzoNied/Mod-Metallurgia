@@ -1,8 +1,7 @@
 {
   "extras": [
     {
-      "count": 3,
-      "ingredient": "minecraft:stick"
+      "ingredient": "metallurgia:long_shaft"
     }
   ],
   "main_shape": "metallurgia:trident_head",

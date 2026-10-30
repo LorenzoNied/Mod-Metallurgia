@@ -35,6 +35,9 @@ public final class ModMechanicTexts {
         // ---- slag ----
         k("item.metallurgia.skimmer", "Escumadeira", "Skimmer");
         k("item.metallurgia.slag", "Escória", "Slag");
+        k("item.metallurgia.wooden_handle", "Cabo de Madeira", "Wooden Handle");
+        k("item.metallurgia.long_shaft", "Haste Longa", "Long Shaft");
+        k("item.metallurgia.leather_grip", "Empunhadura de Couro", "Leather Grip");
         k("block.metallurgia.slag_bricks", "Tijolos de Escória", "Slag Bricks");
         k("gui.metallurgia.furnace.slag", "Escória: %s%% (peça sai com -%s de pureza; use a Escumadeira)", "Slag: %s%% (pieces lose %s purity; use the Skimmer)");
         k("metallurgia.skimmer.took", "Escória retirada! Sobrou %s%%", "Slag removed! %s%% left");

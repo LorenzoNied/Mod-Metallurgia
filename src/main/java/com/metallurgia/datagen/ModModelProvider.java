@@ -308,6 +308,9 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.itemModelOutput.accept(ModItems.MANNEQUIN.get(), ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(id("item/mannequin"),
                 TextureMapping.layer0(new Material(Identifier.withDefaultNamespace("item/armor_stand"))), itemModels.modelOutput)));
         itemModels.generateFlatItem(ModItems.SLAG.get(), ModelTemplates.FLAT_ITEM);
+        for (Item item : List.of(ModItems.WOODEN_HANDLE.get(), ModItems.LONG_SHAFT.get(), ModItems.LEATHER_GRIP.get())) {
+            itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+        }
         ModItems.CRUSHED.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
         for (Item item : List.of(ModItems.COKE.get(), ModItems.BRASANIUM_DUST.get())) {
             itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);

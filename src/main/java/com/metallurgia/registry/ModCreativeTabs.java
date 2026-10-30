@@ -114,6 +114,9 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.SMITH_HAMMER);
                 output.accept(ModItems.DRAWPLATE);
                 output.accept(ModItems.TONGS);
+                output.accept(ModItems.WOODEN_HANDLE);
+                output.accept(ModItems.LONG_SHAFT);
+                output.accept(ModItems.LEATHER_GRIP);
                 forged(parameters.holders(), ForgedKind.Category.TOOL, output);
             })
             .build());

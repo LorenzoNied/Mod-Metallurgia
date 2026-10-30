@@ -4,7 +4,7 @@
       "shape": "metallurgia:guard"
     },
     {
-      "ingredient": "minecraft:leather"
+      "ingredient": "metallurgia:leather_grip"
     }
   ],
   "main_shape": "metallurgia:katana_blade",

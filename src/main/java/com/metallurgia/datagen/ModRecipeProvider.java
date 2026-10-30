@@ -105,6 +105,25 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("P P")
                 .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
                 .save(output);
+        // Weapon parts that are not cast: wooden handle, long shaft and the leather grip around a handle.
+        shaped(RecipeCategory.MISC, ModItems.WOODEN_HANDLE.get(), 2)
+                .define('S', Items.STICK)
+                .define('P', ItemTags.PLANKS)
+                .pattern("SPS")
+                .unlockedBy("has_stick", has(Items.STICK))
+                .save(output);
+        shaped(RecipeCategory.MISC, ModItems.LONG_SHAFT.get())
+                .define('S', Items.STICK)
+                .pattern("  S")
+                .pattern(" S ")
+                .pattern("S  ")
+                .unlockedBy("has_stick", has(Items.STICK))
+                .save(output);
+        shapeless(RecipeCategory.MISC, ModItems.LEATHER_GRIP.get())
+                .requires(ModItems.WOODEN_HANDLE.get())
+                .requires(Items.LEATHER)
+                .unlockedBy("has_wooden_handle", has(ModItems.WOODEN_HANDLE.get()))
+                .save(output);
         shapeless(RecipeCategory.MISC, ModItems.GUIDE_BOOK.get())
                 .requires(Items.BOOK)
                 .requires(Items.CLAY_BALL)

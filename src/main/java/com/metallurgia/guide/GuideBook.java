@@ -65,7 +65,7 @@ public final class GuideBook {
             java.util.Map.entry("arrows", new Unlock(3, null)), java.util.Map.entry("skills", new Unlock(4, null)),
             // The forging steps open as the player gets there: molds after the first metal melts, recipes after the first cast piece.
             java.util.Map.entry("molds", new Unlock(FLAG_ONLY, "flag:melted")), java.util.Map.entry("casting", new Unlock(FLAG_ONLY, "flag:melted")),
-            java.util.Map.entry("assembly", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("tools", new Unlock(FLAG_ONLY, "flag:cast")),
+            java.util.Map.entry("parts", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("assembly", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("tools", new Unlock(FLAG_ONLY, "flag:cast")),
             java.util.Map.entry("weapons", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("armor", new Unlock(FLAG_ONLY, "flag:cast")),
             java.util.Map.entry("gear", new Unlock(FLAG_ONLY, "flag:cast")),
             java.util.Map.entry("alloys", new Unlock(5, null)), java.util.Map.entry("archery", new Unlock(5, null)),
@@ -155,6 +155,8 @@ public final class GuideBook {
                     text("anvil.1"), animation("anim_anvil", 3, 51, 67), recipe("forging_anvil"), recipe("smith_hammer"),
                     text("anvil.2"), text("anvil.5"), text("anvil.3"), text("anvil.4"), note("anvil", 4), note("anvil.streak", 12)),
             chapter("tempering", () -> new ItemStack(Items.WATER_BUCKET), text("tempering.1"), animation("anim_tempering", 4, 49, 46), text("tempering.2"), note("tempering", 12)),
+            chapter("parts", () -> ModItems.LEATHER_GRIP.toStack(),
+                    text("parts.1"), recipe("wooden_handle"), recipe("long_shaft"), recipe("leather_grip"), text("parts.2"), text("parts.3")),
             chapter("assembly", () -> ModItems.SMITHING_BENCH.toStack(),
                     text("assembly.1"), text("assembly.2"), animation("anim_bench", 4, 64, 73), recipe("smithing_bench"),
                     text("assembly.3"), note("assembly", 6)),

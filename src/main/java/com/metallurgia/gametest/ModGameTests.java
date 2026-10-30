@@ -648,7 +648,7 @@ public class ModGameTests {
         ItemStack inAir = CastPieces.cooled(CastPieces.hot(Metal.COPPER, shape, new Heat(level.getGameTime(), 1085)));
         helper.assertTrue(inAir.get(ModDataComponents.PURITY.get()) == FurnaceConfig.START_PURITY.get() - CastPieces.AIR_COOLING_LOSS, "Cooling in the air stresses the metal");
         helper.assertTrue(Reheat.canReheat(rough), "A rough piece goes back to the fire");
-        helper.assertTrue(AssemblyRecipe.find(List.of(rough, new ItemStack(Items.LEATHER)), level.registryAccess()) == null, "A rough blade cannot be assembled");
+        helper.assertTrue(AssemblyRecipe.find(List.of(rough, new ItemStack(ModItems.LEATHER_GRIP.get())), level.registryAccess()) == null, "A rough blade cannot be assembled");
 
         BlockPos pos = new BlockPos(0, 0, 0);
         helper.setBlock(pos, ModBlocks.FORGING_ANVIL.get().defaultBlockState());
@@ -671,7 +671,7 @@ public class ModGameTests {
         helper.runAfterDelay(after, () -> {
             ItemStack forged = CastPieces.cooled(anvil.piece());
             helper.assertTrue(CastPieces.isForged(forged), "It stays forged when it cools");
-            ItemStack dagger = AssemblyRecipe.find(List.of(forged, new ItemStack(Items.LEATHER)), helper.getLevel().registryAccess());
+            ItemStack dagger = AssemblyRecipe.find(List.of(forged, new ItemStack(ModItems.LEATHER_GRIP.get())), helper.getLevel().registryAccess());
             helper.assertTrue(dagger != null && dagger.is(ModItems.FORGED.get(ForgedKind.DAGGER).get()), "A forged dagger blade makes a dagger");
             ItemStack another = CastPieces.hot(Metal.COPPER, shape, new Heat(helper.getLevel().getGameTime(), 1085));
             CastPieces.copyForging(rough, another);
@@ -692,19 +692,20 @@ public class ModGameTests {
         var registries = helper.getLevel().registryAccess();
         // Iron pickaxe head, Common quality (purity 30), not quenched = vanilla iron pickaxe: 250 uses, 3 attack.
         ItemStack head = part(Metal.IRON, "pickaxe_head", 30, false, 1);
-        ItemStack pickaxe = AssemblyRecipe.find(List.of(head, new ItemStack(Items.STICK)), registries);
-        helper.assertTrue(pickaxe != null && pickaxe.is(ModItems.FORGED.get(ForgedKind.PICKAXE).get()), "Pickaxe head + stick should make a forged pickaxe");
+        ItemStack pickaxe = AssemblyRecipe.find(List.of(head, new ItemStack(ModItems.WOODEN_HANDLE.get())), registries);
+        helper.assertTrue(pickaxe != null && pickaxe.is(ModItems.FORGED.get(ForgedKind.PICKAXE).get()), "Pickaxe head + wooden handle should make a forged pickaxe");
+        helper.assertTrue(AssemblyRecipe.find(List.of(head, new ItemStack(Items.STICK)), registries) == null, "A bare stick is no longer a handle");
         helper.assertTrue(pickaxe.getMaxDamage() == 250, "Common iron pickaxe should have 250 uses, got " + pickaxe.getMaxDamage());
         helper.assertTrue(attack(pickaxe) == 3.0, "Common iron pickaxe attack modifier should be 3, got " + attack(pickaxe));
         helper.assertTrue(pickaxe.get(net.minecraft.core.component.DataComponents.TOOL) != null, "Pickaxe should be a mining tool");
 
         // Excellent (purity 80) and quenched: 250 x 1.35 x 1.10 = 371 uses.
-        ItemStack fine = AssemblyRecipe.find(List.of(part(Metal.IRON, "pickaxe_head", 80, true, 1), new ItemStack(Items.STICK)), registries);
+        ItemStack fine = AssemblyRecipe.find(List.of(part(Metal.IRON, "pickaxe_head", 80, true, 1), new ItemStack(ModItems.WOODEN_HANDLE.get())), registries);
         helper.assertTrue(fine != null && fine.getMaxDamage() == 371, "Excellent quenched pickaxe should have 371 uses, got " + (fine == null ? "none" : fine.getMaxDamage()));
 
         // Iron longsword, Common: (3 + 2) x 1.15 = 5.75 attack.
         ItemStack sword = AssemblyRecipe.find(List.of(part(Metal.IRON, "longsword_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1),
-                new ItemStack(Items.LEATHER)), registries);
+                new ItemStack(ModItems.LEATHER_GRIP.get())), registries);
         helper.assertTrue(sword != null && Math.abs(attack(sword) - 5.75) < 0.001, "Common iron longsword attack should be 5.75, got " + (sword == null ? "none" : attack(sword)));
 
         // Iron chestplate: 4 plates + 4 nuggets + 2 leather -> 6 armor.
@@ -835,8 +836,8 @@ public class ModGameTests {
         strawBlade.set(ModDataComponents.TEMPER.get(), com.metallurgia.forging.Temper.STRAW);
         ItemStack blueBlade = part(Metal.IRON, "longsword_blade", 30, true, 1);
         blueBlade.set(ModDataComponents.TEMPER_START.get(), 0L); // never locked -> blue
-        ItemStack straw = AssemblyRecipe.find(List.of(strawBlade, part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(Items.LEATHER)), registries);
-        ItemStack blue = AssemblyRecipe.find(List.of(blueBlade, part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(Items.LEATHER)), registries);
+        ItemStack straw = AssemblyRecipe.find(List.of(strawBlade, part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(ModItems.LEATHER_GRIP.get())), registries);
+        ItemStack blue = AssemblyRecipe.find(List.of(blueBlade, part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(ModItems.LEATHER_GRIP.get())), registries);
         helper.assertTrue(straw != null && blue != null, "Both swords should assemble");
         helper.assertTrue(attack(straw) > attack(blue) && straw.getMaxDamage() < blue.getMaxDamage(), "Straw: more damage, less durability than blue");
         helper.assertTrue(blue.get(ModDataComponents.TEMPER.get()) == com.metallurgia.forging.Temper.BLUE, "An unlocked piece ends blue");
@@ -871,7 +872,7 @@ public class ModGameTests {
         helper.assertTrue(com.metallurgia.forging.SmithSkill.level(player) == 2, "Enough experience: level 2");
         helper.assertTrue(com.metallurgia.forging.SmithSkill.levelOf(1_000_000) == com.metallurgia.forging.SmithSkill.MAX_LEVEL, "The level stops at 50");
         var registries = helper.getLevel().registryAccess();
-        List<ItemStack> grid = List.of(part(Metal.IRON, "longsword_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(Items.LEATHER));
+        List<ItemStack> grid = List.of(part(Metal.IRON, "longsword_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(ModItems.LEATHER_GRIP.get()));
         ItemStack novice = AssemblyRecipe.find(grid, registries, 1);
         ItemStack master = AssemblyRecipe.find(grid, registries, 41);
         helper.assertTrue(attack(master) > attack(novice) && master.getMaxDamage() > novice.getMaxDamage(), "A skilled smith makes a better sword");
@@ -1008,7 +1009,7 @@ public class ModGameTests {
     @GameTest(maxTicks = 100)
     public void cleaverBleeds(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
-        ItemStack cleaver = AssemblyRecipe.find(List.of(part(Metal.IRON, "cleaver_blade", 30, false, 1), new ItemStack(Items.LEATHER)), registries);
+        ItemStack cleaver = AssemblyRecipe.find(List.of(part(Metal.IRON, "cleaver_blade", 30, false, 1), new ItemStack(ModItems.LEATHER_GRIP.get())), registries);
         helper.assertTrue(cleaver != null && cleaver.is(ModItems.FORGED.get(ForgedKind.CLEAVER).get()), "Cleaver blade + leather = cleaver");
         var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
         com.metallurgia.forging.Bleeding.apply(zombie, 3);
@@ -1202,7 +1203,7 @@ public class ModGameTests {
         helper.setBlock(pos, ModBlocks.SMITHING_BENCH.get().defaultBlockState());
         var bench = helper.getBlockEntity(pos, com.metallurgia.forging.SmithingBenchBlockEntity.class);
         var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
-        ItemStack leather = new ItemStack(Items.LEATHER, 5);
+        ItemStack leather = new ItemStack(ModItems.LEATHER_GRIP.get(), 5);
         helper.assertTrue(bench.addPart(part(Metal.IRON, "longsword_blade", 30, false, 1)) && bench.addPart(part(Metal.COPPER, "guard", 10, false, 1)) && bench.addPart(leather),
                 "Parts go on the bench");
         helper.assertTrue(leather.getCount() == 4, "Only one leather is taken from the stack");
@@ -1229,17 +1230,17 @@ public class ModGameTests {
     @GameTest
     public void fantasyWeapons(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
-        ItemStack scythe = AssemblyRecipe.find(List.of(part(Metal.IRON, "scythe_blade", 30, false, 1), new ItemStack(Items.STICK, 2)), registries);
+        ItemStack scythe = AssemblyRecipe.find(List.of(part(Metal.IRON, "scythe_blade", 30, false, 1), new ItemStack(ModItems.LONG_SHAFT.get())), registries);
         helper.assertTrue(scythe != null && scythe.is(ModItems.FORGED.get(ForgedKind.SCYTHE).get()), "Scythe blade + 2 sticks = scythe");
-        ItemStack trident = AssemblyRecipe.find(List.of(part(Metal.IRON, "trident_head", 30, false, 1), new ItemStack(Items.STICK, 3)), registries);
+        ItemStack trident = AssemblyRecipe.find(List.of(part(Metal.IRON, "trident_head", 30, false, 1), new ItemStack(ModItems.LONG_SHAFT.get())), registries);
         helper.assertTrue(trident != null && trident.getItem() instanceof com.metallurgia.forging.ForgedTridentItem, "Trident head + 3 sticks = forged trident");
         var loyalty = registries.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOYALTY);
         helper.assertTrue(net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(loyalty, trident) == 1, "The forged trident comes with Loyalty I");
-        ItemStack chakram = AssemblyRecipe.find(List.of(part(Metal.IRON, "chakram", 30, false, 1), new ItemStack(Items.LEATHER)), registries);
+        ItemStack chakram = AssemblyRecipe.find(List.of(part(Metal.IRON, "chakram", 30, false, 1), new ItemStack(ModItems.LEATHER_GRIP.get())), registries);
         helper.assertTrue(chakram != null && chakram.getItem() instanceof com.metallurgia.forging.ChakramItem, "Chakram + leather = chakram");
-        ItemStack claws = AssemblyRecipe.find(List.of(part(Metal.IRON, "claw_blades", 30, false, 2), new ItemStack(Items.LEATHER, 2)), registries);
-        ItemStack lance = AssemblyRecipe.find(List.of(part(Metal.IRON, "lance_head", 30, false, 1), new ItemStack(Items.STICK, 3), part(Metal.COPPER, "guard", 10, false, 1)), registries);
-        ItemStack doubleBlade = AssemblyRecipe.find(List.of(part(Metal.IRON, "double_blade", 30, false, 1), new ItemStack(Items.LEATHER), new ItemStack(Items.STICK)), registries);
+        ItemStack claws = AssemblyRecipe.find(List.of(part(Metal.IRON, "claw_blades", 30, false, 2), new ItemStack(ModItems.LEATHER_GRIP.get(), 2)), registries);
+        ItemStack lance = AssemblyRecipe.find(List.of(part(Metal.IRON, "lance_head", 30, false, 1), new ItemStack(ModItems.LONG_SHAFT.get()), part(Metal.COPPER, "guard", 10, false, 1)), registries);
+        ItemStack doubleBlade = AssemblyRecipe.find(List.of(part(Metal.IRON, "double_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(ModItems.LEATHER_GRIP.get())), registries);
         helper.assertTrue(claws != null && lance != null && doubleBlade != null, "Claws, lance and double blade assemble");
         helper.assertTrue(attack(lance) > attack(claws), "The lance hits harder than the claws (which are faster)");
         helper.succeed();

@@ -1,8 +1,7 @@
 {
   "extras": [
     {
-      "count": 2,
-      "ingredient": "minecraft:stick"
+      "ingredient": "metallurgia:wooden_handle"
     }
   ],
   "main_shape": "metallurgia:warhammer_head",

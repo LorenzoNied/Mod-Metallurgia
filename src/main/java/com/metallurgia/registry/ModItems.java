@@ -106,6 +106,10 @@ public final class ModItems {
     // One hot piece per stack: each has its own heat.
     public static final DeferredItem<HotPieceItem> HOT_PIECE = ITEMS.registerItem("hot_piece", HotPieceItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<CastPieceItem> CAST_PIECE = ITEMS.registerItem("cast_piece", CastPieceItem::new, p -> p.stacksTo(16));
+    // Parts that are not cast: the grips and hafts that go with blades and heads on the bench.
+    public static final DeferredItem<Item> WOODEN_HANDLE = ITEMS.registerSimpleItem("wooden_handle");
+    public static final DeferredItem<Item> LONG_SHAFT = ITEMS.registerSimpleItem("long_shaft");
+    public static final DeferredItem<Item> LEATHER_GRIP = ITEMS.registerSimpleItem("leather_grip");
 
     // Refractory brick: for refractory crucibles.
     public static final DeferredItem<Item> REFRACTORY_BRICK = ITEMS.registerSimpleItem("refractory_brick");

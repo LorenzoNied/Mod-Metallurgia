@@ -1,10 +1,10 @@
 {
   "extras": [
     {
-      "ingredient": "minecraft:leather"
+      "shape": "metallurgia:guard"
     },
     {
-      "ingredient": "minecraft:stick"
+      "ingredient": "metallurgia:leather_grip"
     }
   ],
   "main_shape": "metallurgia:double_blade",

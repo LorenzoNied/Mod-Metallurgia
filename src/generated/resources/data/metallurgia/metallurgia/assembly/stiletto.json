@@ -1,7 +1,7 @@
 {
   "extras": [
     {
-      "ingredient": "minecraft:leather"
+      "ingredient": "metallurgia:leather_grip"
     }
   ],
   "main_shape": "metallurgia:stiletto_blade",
