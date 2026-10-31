@@ -1,12 +1,760 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "metallurgia:item/forged/claws",
-    "tints": [
+    "type": "minecraft:select",
+    "cases": [
       {
-        "type": "minecraft:custom_model_data",
-        "default": 10526880
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tin/claws"
+        },
+        "when": "tin"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/lead/claws"
+        },
+        "when": "lead"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/zinc/claws"
+        },
+        "when": "zinc"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/silver/claws"
+        },
+        "when": "silver"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/nickel/claws"
+        },
+        "when": "nickel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/cobalt/claws"
+        },
+        "when": "cobalt"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/titanium/claws"
+        },
+        "when": "titanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/platinum/claws"
+        },
+        "when": "platinum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/brasanium/claws"
+        },
+        "when": "brasanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/umbralium/claws"
+        },
+        "when": "umbralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tungsten/claws"
+        },
+        "when": "tungsten"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/astralium/claws"
+        },
+        "when": "astralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/chromium/claws"
+        },
+        "when": "chromium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/bismuth/claws"
+        },
+        "when": "bismuth"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/orichalcum/claws"
+        },
+        "when": "orichalcum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/mithril/claws"
+        },
+        "when": "mithril"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/adamantite/claws"
+        },
+        "when": "adamantite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/luminium/claws"
+        },
+        "when": "luminium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ignite/claws"
+        },
+        "when": "ignite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/glacite/claws"
+        },
+        "when": "glacite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/umbrite/claws"
+        },
+        "when": "umbrite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/solarite/claws"
+        },
+        "when": "solarite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/fulgurite/claws"
+        },
+        "when": "fulgurite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/abyssite/claws"
+        },
+        "when": "abyssite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/resolvite/claws"
+        },
+        "when": "resolvite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/couragite/claws"
+        },
+        "when": "couragite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/furorite/claws"
+        },
+        "when": "furorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/esperite/claws"
+        },
+        "when": "esperite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/gold/claws"
+        },
+        "when": "gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/copper/claws"
+        },
+        "when": "copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/iron/claws"
+        },
+        "when": "iron"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/bronze/claws"
+        },
+        "when": "bronze"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/brass/claws"
+        },
+        "when": "brass"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/electrum/claws"
+        },
+        "when": "electrum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/steel/claws"
+        },
+        "when": "steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/nickel_steel/claws"
+        },
+        "when": "nickel_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tungsten_carbide/claws"
+        },
+        "when": "tungsten_carbide"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/aurorite/claws"
+        },
+        "when": "aurorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/stainless_steel/claws"
+        },
+        "when": "stainless_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/damascus_steel/claws"
+        },
+        "when": "damascus_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/vaporite/claws"
+        },
+        "when": "vaporite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/eclipsite/claws"
+        },
+        "when": "eclipsite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tempestite/claws"
+        },
+        "when": "tempestite"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/claws_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/claws_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/claws_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/claws_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/astral_crystal/claws"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "astral_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/claws_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/claws_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/claws_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/claws_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/animic_crystal/claws"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "animic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/claws_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/claws_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/claws_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/claws_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/prismatic_crystal/claws"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "prismatic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ascendite/claws"
+        },
+        "when": "ascendite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/valorite/claws"
+        },
+        "when": "valorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/cataclysmite/claws"
+        },
+        "when": "cataclysmite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/infernite/claws"
+        },
+        "when": "infernite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/jade/claws"
+        },
+        "when": "jade"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ruby/claws"
+        },
+        "when": "ruby"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/sapphire/claws"
+        },
+        "when": "sapphire"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/topaz/claws"
+        },
+        "when": "topaz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/emerald/claws"
+        },
+        "when": "emerald"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/amethyst/claws"
+        },
+        "when": "amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/quartz/claws"
+        },
+        "when": "quartz"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/claws_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/claws_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/claws_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/claws_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ethereal_crystal/claws"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "ethereal_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/claws_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/claws_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/claws_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/claws_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/blood_crystal/claws"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "blood_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/claws_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/claws_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/claws_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/claws_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/void_crystal/claws"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "void_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/claws_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/claws_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/claws_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/claws_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solar_crystal/claws"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "solar_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/claws_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/claws_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/claws_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/claws_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacial_crystal/claws"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "glacial_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/claws_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/claws_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/claws_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/claws_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/spirit_crystal/claws"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "spirit_crystal"
       }
-    ]
+    ],
+    "component": "metallurgia:cast_metal",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "metallurgia:item/weapons/iron/claws"
+    },
+    "property": "minecraft:component"
   }
 }

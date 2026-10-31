@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "metallurgia:item/accessory_armor_cape_silver",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": 2242651
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

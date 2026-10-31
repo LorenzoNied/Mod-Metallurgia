@@ -23,12 +23,16 @@ public class MechanicsClient implements ClientModInitializer {
             GuideToasts.show(context.client(), payload); // a new material, recipe or step in the Smith's Manual
         });
         AccessoryParticles.register();
+        ArmorParticleVisuals.register();
         EntityRendererRegistry.register(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);
         EntityRendererRegistry.register(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
         EntityRendererRegistry.register(ModEntities.HEAVY_THROWN.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         ForgeClient.register(); // the forge: hearths with their embers, crucibles, the grill
         // Accessories: their effects are drawn around every player.
         net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+            if (renderer instanceof net.minecraft.client.renderer.entity.ArmorStandRenderer stand) {
+                helper.register(new StandAccessoryLayer(stand));
+            }
             if (renderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> avatar) {
                 helper.register(new AccessoryLayer((net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) avatar));
             }

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/crossbow",
-  "textures": {
-    "layer0": "metallurgia:item/forged_crossbow_arrow"
-  }
-}

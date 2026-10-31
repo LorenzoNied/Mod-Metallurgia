@@ -1,0 +1,1 @@
+{"sources":[{"type":"minecraft:filter","pattern":{"namespace":"metallurgia","path":"item/weapons/.+_[ns]$"}}]}

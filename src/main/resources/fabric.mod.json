@@ -21,10 +21,13 @@
       "com.metallurgia.datagen.ModDataGenerators"
     ],
     "fabric-gametest": [
-      "com.metallurgia.gametest.ModGameTests"
+      "com.metallurgia.gametest.ModGameTests",
+      "com.metallurgia.gametest.SamuraiGameTests",
+      "com.metallurgia.gametest.GuardianGameTests"
     ],
     "fabric-client-gametest": [
-      "com.metallurgia.gametest.ModClientGameTests"
+      "com.metallurgia.gametest.ModClientGameTests",
+      "com.metallurgia.gametest.WeaponGalleryClientTest"
     ]
   },
   "mixins": [

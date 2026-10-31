@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "metallurgia:item/accessory_armor_cape_style_spectral",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": 6968974
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

@@ -51,6 +51,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     public void buildRecipes() {
+        armorAdornmentRecipes();
         for (Metal metal : Metal.oreMetals()) {
             String m = metal.id();
             Item nugget = ModItems.NUGGETS.get(metal).get();
@@ -94,6 +95,21 @@ public class ModRecipeProvider extends RecipeProvider {
     // ---- the Metalworking Table: every block and tool of the mod is made in its 4x4 grid ----
 
     /** The only mod recipes in the vanilla crafting table: the Metalworking Table itself and the manual. */
+    /** Cosmetic recipes remain reproducible when runDatagen refreshes generated resources. */
+    private void armorAdornmentRecipes() {
+        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) if (effect.isArmorAdornment()) {
+            Metal metal = effect.armorMetal;
+            Item material = switch(metal){case IRON->Items.IRON_INGOT;case GOLD->Items.GOLD_INGOT;case COPPER->Items.COPPER_INGOT;default->metal.isGem()?com.metallurgia.gem.Gems.rough(metal):ModItems.INGOTS.get(metal).get();};
+            shaped(RecipeCategory.MISC, ModItems.ACCESSORIES.get(effect).get())
+                    .define('M', material).define('A', effect.extra)
+                    .define('G', switch(effect.cosmeticSlotIndex()){case 2->Items.STRING;case 3->Items.WOOL.white();case 4->Items.FEATHER;default->Items.GOLD_NUGGET;})
+                    .define('C', Items.AMETHYST_SHARD)
+                    .pattern("GMG").pattern("ACA").pattern("GMG")
+                    .unlockedBy("has_material", has(material)).save(output);
+            if(effect.isDyeableCosmetic())dyedItem(ModItems.ACCESSORIES.get(effect).get(),"dyed_cosmetics");
+        }
+    }
+
     private void vanillaTableRecipes() {
         shaped(RecipeCategory.DECORATIONS, ModItems.METALWORKING_TABLE.get())
                 .define('C', Items.COPPER_INGOT)

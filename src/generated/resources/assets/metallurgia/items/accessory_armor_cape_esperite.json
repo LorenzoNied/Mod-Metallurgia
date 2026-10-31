@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "metallurgia:item/accessory_armor_cape_esperite",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": 1588021
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

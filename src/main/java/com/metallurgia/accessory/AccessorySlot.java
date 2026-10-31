@@ -12,7 +12,7 @@ public class AccessorySlot extends Slot {
 
     @Override
     public boolean mayPlace(ItemStack stack) {
-        return stack.getItem() instanceof AccessoryItem;
+        return Accessories.accepts(getContainerSlot(),stack);
     }
 
     @Override

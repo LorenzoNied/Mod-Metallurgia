@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "metallurgia:item/accessory_armor_hair_style_roman_mohawk",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": 11882307
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

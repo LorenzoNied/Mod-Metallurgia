@@ -1,0 +1,14 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:totem_of_undying"
+    },
+    {
+      "count": 4,
+      "ingredient": "minecraft:glow_berries"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "metal": "esperite",
+  "result": "metallurgia:accessory_guardian_esperite"
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_accessory_armor_hair_style_ascending_mane": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:accessory_armor_hair_style_ascending_mane"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:accessory_armor_hair_style_ascending_mane_dyed"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_accessory_armor_hair_style_ascending_mane"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:accessory_armor_hair_style_ascending_mane_dyed"
+    ]
+  }
+}

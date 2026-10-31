@@ -26,6 +26,7 @@ public class ModItemTagsProvider extends FabricTagsProvider<Item> {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        for(var effect:com.metallurgia.accessory.AccessoryEffect.values())if(effect.isDyeableCosmetic())builder(ItemTags.CAULDRON_CAN_REMOVE_DYE).add(ModItems.ACCESSORIES.get(effect).key());
         for (ForgedKind kind : ForgedKind.values()) {
             TagKey<Item> tag = switch (kind) {
                 case PICKAXE, HAMMER -> ItemTags.PICKAXES;

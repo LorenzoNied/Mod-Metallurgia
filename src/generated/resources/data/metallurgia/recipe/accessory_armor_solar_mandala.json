@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:sunflower",
+    "C": "minecraft:amethyst_shard",
+    "G": "minecraft:gold_nugget",
+    "M": "metallurgia:solar_crystal"
+  },
+  "pattern": [
+    "GMG",
+    "ACA",
+    "GMG"
+  ],
+  "result": {
+    "id": "metallurgia:accessory_armor_solar_mandala"
+  }
+}

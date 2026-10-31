@@ -161,29 +161,8 @@ public final class LegendaryPowers {
      * (called every few ticks). Not shown while invisible from sneaking in shadow armor.
      */
     public static void auraTick(Player player) {
-        if (!(player.level() instanceof ServerLevel level) || player.isInvisible()) return;
-        Metal metal = fullSet(player);
-        if (metal == null) return;
-        ParticleOptions particle = auraParticle(metal);
-        var random = player.getRandom();
-        for (int i = 0; i < 3; i++) {
-            double angle = random.nextDouble() * Math.PI * 2, radius = 0.6 + random.nextDouble() * 0.3;
-            double x = player.getX() + Math.cos(angle) * radius, z = player.getZ() + Math.sin(angle) * radius;
-            double y = player.getY() + random.nextDouble() * player.getBbHeight();
-            level.sendParticles(particle, x, y, z, 1, 0, 0.02, 0, 0.01);
-        }
-        // A second, rarer particle for some metals (embers, sparks...).
-        ParticleOptions extra = switch (metal) {
-            case IGNITE, VAPORITE -> ParticleTypes.LAVA;
-            case FULGURITE, TEMPESTITE -> ParticleTypes.ELECTRIC_SPARK;
-            case SOLARITE, ECLIPSITE -> ParticleTypes.END_ROD;
-            case ESPERITE -> ParticleTypes.HEART;
-            case FURORITE -> ParticleTypes.ANGRY_VILLAGER;
-            default -> null;
-        };
-        if (extra != null && random.nextFloat() < 0.15F) {
-            level.sendParticles(extra, player.getX(), player.getY(1.1), player.getZ(), 1, 0.3, 0.2, 0.3, 0.0);
-        }
+        // Ambient armor visuals are emitted locally by ArmorParticleVisuals.
+        // This compatibility hook no longer sends the old generic particle shower.
     }
 
     /** The legendary metal of a complete 4-piece armor set, or null. */

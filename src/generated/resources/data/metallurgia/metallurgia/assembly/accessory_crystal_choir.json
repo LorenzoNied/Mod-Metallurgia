@@ -1,0 +1,9 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:amethyst_cluster"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "result": "metallurgia:accessory_crystal_choir"
+}

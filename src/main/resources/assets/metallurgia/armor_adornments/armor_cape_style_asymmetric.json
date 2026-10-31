@@ -1,0 +1,1613 @@
+{
+  "format_version": 6,
+  "id": "armor_cape_style_asymmetric",
+  "source_metal": "iron",
+  "cubes": [
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_fixed_neck_yoke_0",
+      "from": [
+        -3.8,
+        -0.05,
+        2.95
+      ],
+      "to": [
+        3.8,
+        1.25,
+        4.15
+      ],
+      "origin": [
+        0.0,
+        0.6,
+        3.55
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "cloth",
+      "uv": [
+        58,
+        12
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "finish": "cape",
+      "uv_faces": [
+        [
+          60,
+          12
+        ],
+        [
+          68,
+          12
+        ],
+        [
+          58,
+          14
+        ],
+        [
+          60,
+          14
+        ],
+        [
+          68,
+          14
+        ],
+        [
+          70,
+          14
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_shoulder_clasp_1",
+      "from": [
+        -4.3,
+        -0.25,
+        3.15
+      ],
+      "to": [
+        -2.7,
+        1.25,
+        4.15
+      ],
+      "origin": [
+        -3.5,
+        0.5,
+        3.65
+      ],
+      "rotation": [
+        0,
+        0,
+        -16
+      ],
+      "material": "trim",
+      "uv": [
+        2,
+        16
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          3,
+          16
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          3,
+          17
+        ],
+        [
+          5,
+          17
+        ],
+        [
+          6,
+          17
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_fixed_bridge_2",
+      "from": [
+        -4.2,
+        0.723531,
+        3.75
+      ],
+      "to": [
+        -3.1,
+        2.476469,
+        4.55
+      ],
+      "origin": [
+        -3.65,
+        1.6,
+        4.15
+      ],
+      "rotation": [
+        17.074212172473537,
+        0,
+        10.61965527615513
+      ],
+      "material": "cloth",
+      "uv": [
+        12,
+        16
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          13,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          16,
+          17
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_shoulder_clasp_3",
+      "from": [
+        2.7,
+        -0.25,
+        3.15
+      ],
+      "to": [
+        4.3,
+        1.25,
+        4.15
+      ],
+      "origin": [
+        3.5,
+        0.5,
+        3.65
+      ],
+      "rotation": [
+        0,
+        0,
+        16
+      ],
+      "material": "trim",
+      "uv": [
+        2,
+        16
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          3,
+          16
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          3,
+          17
+        ],
+        [
+          5,
+          17
+        ],
+        [
+          6,
+          17
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_fixed_bridge_4",
+      "from": [
+        3.1,
+        0.723531,
+        3.75
+      ],
+      "to": [
+        4.2,
+        2.476469,
+        4.55
+      ],
+      "origin": [
+        3.65,
+        1.6,
+        4.15
+      ],
+      "rotation": [
+        17.074212172473537,
+        0,
+        -10.61965527615513
+      ],
+      "material": "cloth",
+      "uv": [
+        12,
+        16
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          13,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          16,
+          17
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_full_length_panel_5",
+      "from": [
+        -5.734,
+        1.128735,
+        4.475
+      ],
+      "to": [
+        2.566,
+        8.371265,
+        5.075
+      ],
+      "origin": [
+        -1.584,
+        4.75,
+        4.775
+      ],
+      "rotation": [
+        9.20040046907034,
+        0,
+        -0.0
+      ],
+      "material": "cloth",
+      "uv": [
+        86,
+        2
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "finish": "cape",
+      "cape_segment": 0,
+      "uv_faces": [
+        [
+          87,
+          2
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          86,
+          3
+        ],
+        [
+          87,
+          3
+        ],
+        [
+          96,
+          3
+        ],
+        [
+          97,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_embroidered_left_border_6",
+      "from": [
+        -5.689,
+        1.227412,
+        4.98
+      ],
+      "to": [
+        -5.139,
+        8.272588,
+        5.33
+      ],
+      "origin": [
+        -5.414,
+        4.75,
+        5.155
+      ],
+      "rotation": [
+        9.462322208025613,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        118,
+        2
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          119,
+          2
+        ],
+        [
+          120,
+          2
+        ],
+        [
+          118,
+          3
+        ],
+        [
+          119,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          121,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_embroidered_right_border_7",
+      "from": [
+        1.971,
+        1.227412,
+        4.98
+      ],
+      "to": [
+        2.521,
+        8.272588,
+        5.33
+      ],
+      "origin": [
+        2.246,
+        4.75,
+        5.155
+      ],
+      "rotation": [
+        9.462322208025613,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        118,
+        2
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          119,
+          2
+        ],
+        [
+          120,
+          2
+        ],
+        [
+          118,
+          3
+        ],
+        [
+          119,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          121,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_full_length_panel_8",
+      "from": [
+        -7.55,
+        8.018339,
+        5.7
+      ],
+      "to": [
+        2.63,
+        15.581661,
+        6.3
+      ],
+      "origin": [
+        -2.46,
+        11.8,
+        6.0
+      ],
+      "rotation": [
+        9.963804189907183,
+        0,
+        -0.0
+      ],
+      "material": "cloth",
+      "uv": [
+        30,
+        2
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "finish": "cape",
+      "cape_segment": 1,
+      "uv_faces": [
+        [
+          31,
+          2
+        ],
+        [
+          42,
+          2
+        ],
+        [
+          30,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_embroidered_left_border_9",
+      "from": [
+        -7.505,
+        8.11679,
+        6.205
+      ],
+      "to": [
+        -6.955,
+        15.48321,
+        6.555
+      ],
+      "origin": [
+        -7.23,
+        11.8,
+        6.38
+      ],
+      "rotation": [
+        10.234802763423216,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        118,
+        2
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          119,
+          2
+        ],
+        [
+          120,
+          2
+        ],
+        [
+          118,
+          3
+        ],
+        [
+          119,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          121,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_embroidered_right_border_10",
+      "from": [
+        2.035,
+        8.11679,
+        6.205
+      ],
+      "to": [
+        2.585,
+        15.48321,
+        6.555
+      ],
+      "origin": [
+        2.31,
+        11.8,
+        6.38
+      ],
+      "rotation": [
+        10.234802763423216,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        118,
+        2
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          119,
+          2
+        ],
+        [
+          120,
+          2
+        ],
+        [
+          118,
+          3
+        ],
+        [
+          119,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          121,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_full_length_panel_11",
+      "from": [
+        -7.7,
+        15.241201,
+        6.75
+      ],
+      "to": [
+        2.66,
+        20.058799,
+        7.35
+      ],
+      "origin": [
+        -2.52,
+        17.65,
+        7.05
+      ],
+      "rotation": [
+        9.659893078442336,
+        0,
+        -0.0
+      ],
+      "material": "cloth",
+      "uv": [
+        58,
+        2
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "finish": "cape",
+      "cape_segment": 2,
+      "uv_faces": [
+        [
+          59,
+          2
+        ],
+        [
+          70,
+          2
+        ],
+        [
+          58,
+          3
+        ],
+        [
+          59,
+          3
+        ],
+        [
+          70,
+          3
+        ],
+        [
+          71,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_embroidered_left_border_12",
+      "from": [
+        -7.655,
+        15.339721,
+        7.255
+      ],
+      "to": [
+        -7.105,
+        19.960279,
+        7.605
+      ],
+      "origin": [
+        -7.38,
+        17.65,
+        7.43
+      ],
+      "rotation": [
+        10.08059798754232,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        38,
+        15
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          39,
+          15
+        ],
+        [
+          40,
+          15
+        ],
+        [
+          38,
+          16
+        ],
+        [
+          39,
+          16
+        ],
+        [
+          40,
+          16
+        ],
+        [
+          41,
+          16
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_embroidered_right_border_13",
+      "from": [
+        2.065,
+        15.339721,
+        7.255
+      ],
+      "to": [
+        2.615,
+        19.960279,
+        7.605
+      ],
+      "origin": [
+        2.34,
+        17.65,
+        7.43
+      ],
+      "rotation": [
+        10.08059798754232,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        38,
+        15
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          39,
+          15
+        ],
+        [
+          40,
+          15
+        ],
+        [
+          38,
+          16
+        ],
+        [
+          39,
+          16
+        ],
+        [
+          40,
+          16
+        ],
+        [
+          41,
+          16
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_V_cut_two_points_14",
+      "from": [
+        -8.1,
+        19.53353,
+        7.85
+      ],
+      "to": [
+        2.1,
+        25.76647,
+        8.5
+      ],
+      "origin": [
+        -3.0,
+        22.65,
+        8.175
+      ],
+      "rotation": [
+        13.555571853140263,
+        -2.650594122399023,
+        10.85774641257994
+      ],
+      "material": "cloth",
+      "uv": [
+        2,
+        2
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "shape": "hair_taper",
+      "finish": "cape",
+      "uv_faces": [
+        [
+          3,
+          2
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          15,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_V_hem_embroidery_15",
+      "from": [
+        -5.698,
+        19.152431,
+        8.4
+      ],
+      "to": [
+        -5.198,
+        26.097569,
+        8.7
+      ],
+      "origin": [
+        -5.448,
+        22.625,
+        8.55
+      ],
+      "rotation": [
+        11.714882904766124,
+        0,
+        -33.1910782005755
+      ],
+      "material": "trim",
+      "uv": [
+        30,
+        15
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          31,
+          15
+        ],
+        [
+          32,
+          15
+        ],
+        [
+          30,
+          16
+        ],
+        [
+          31,
+          16
+        ],
+        [
+          32,
+          16
+        ],
+        [
+          33,
+          16
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_V_hem_embroidery_16",
+      "from": [
+        -0.802,
+        18.385628,
+        8.4
+      ],
+      "to": [
+        -0.302,
+        26.864372,
+        8.7
+      ],
+      "origin": [
+        -0.552,
+        22.625,
+        8.55
+      ],
+      "rotation": [
+        9.56104318269844,
+        0,
+        47.17449748809162
+      ],
+      "material": "trim",
+      "uv": [
+        110,
+        2
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          111,
+          2
+        ],
+        [
+          112,
+          2
+        ],
+        [
+          110,
+          3
+        ],
+        [
+          111,
+          3
+        ],
+        [
+          112,
+          3
+        ],
+        [
+          113,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_heraldic_escutcheon_17",
+      "from": [
+        -1.4,
+        5.4,
+        5.61
+      ],
+      "to": [
+        1.4,
+        8.8,
+        6.09
+      ],
+      "origin": [
+        0.0,
+        7.1,
+        5.85
+      ],
+      "rotation": [
+        10,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        118,
+        15
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          119,
+          15
+        ],
+        [
+          122,
+          15
+        ],
+        [
+          118,
+          16
+        ],
+        [
+          119,
+          16
+        ],
+        [
+          122,
+          16
+        ],
+        [
+          123,
+          16
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_heraldic_inlay_18",
+      "from": [
+        -0.9,
+        5.85,
+        5.965
+      ],
+      "to": [
+        0.9,
+        8.35,
+        6.315
+      ],
+      "origin": [
+        0.0,
+        7.1,
+        6.14
+      ],
+      "rotation": [
+        10,
+        0,
+        45
+      ],
+      "material": "metal",
+      "uv": [
+        46,
+        15
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          47,
+          15
+        ],
+        [
+          49,
+          15
+        ],
+        [
+          46,
+          16
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          49,
+          16
+        ],
+        [
+          50,
+          16
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_adaptive_link_-1_0_0",
+      "from": [
+        -3.925,
+        0.925,
+        3.5
+      ],
+      "to": [
+        -3.275,
+        1.475,
+        5.1
+      ],
+      "origin": [
+        -3.6,
+        1.2,
+        4.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        2,
+        23
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          7,
+          25
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_adaptive_link_-1_1_1",
+      "from": [
+        -3.925,
+        0.925,
+        3.5
+      ],
+      "to": [
+        -3.275,
+        1.475,
+        5.1
+      ],
+      "origin": [
+        -3.6,
+        1.2,
+        4.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        2,
+        23
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          7,
+          25
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_adaptive_link_-1_2_2",
+      "from": [
+        -3.925,
+        0.925,
+        3.5
+      ],
+      "to": [
+        -3.275,
+        1.475,
+        5.1
+      ],
+      "origin": [
+        -3.6,
+        1.2,
+        4.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        2,
+        23
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          7,
+          25
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_adaptive_link_-1_3_3",
+      "from": [
+        -3.925,
+        0.925,
+        3.5
+      ],
+      "to": [
+        -3.275,
+        1.475,
+        5.1
+      ],
+      "origin": [
+        -3.6,
+        1.2,
+        4.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        2,
+        23
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          7,
+          25
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_adaptive_link_1_0_4",
+      "from": [
+        3.275,
+        0.925,
+        3.5
+      ],
+      "to": [
+        3.925,
+        1.475,
+        5.1
+      ],
+      "origin": [
+        3.6,
+        1.2,
+        4.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        2,
+        23
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          7,
+          25
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_adaptive_link_1_1_5",
+      "from": [
+        3.275,
+        0.925,
+        3.5
+      ],
+      "to": [
+        3.925,
+        1.475,
+        5.1
+      ],
+      "origin": [
+        3.6,
+        1.2,
+        4.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        2,
+        23
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          7,
+          25
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_adaptive_link_1_2_6",
+      "from": [
+        3.275,
+        0.925,
+        3.5
+      ],
+      "to": [
+        3.925,
+        1.475,
+        5.1
+      ],
+      "origin": [
+        3.6,
+        1.2,
+        4.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        2,
+        23
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          7,
+          25
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_cape_adaptive_link_1_3_7",
+      "from": [
+        3.275,
+        0.925,
+        3.5
+      ],
+      "to": [
+        3.925,
+        1.475,
+        5.1
+      ],
+      "origin": [
+        3.6,
+        1.2,
+        4.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        2,
+        23
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          7,
+          25
+        ]
+      ]
+    }
+  ],
+  "variants": {},
+  "texture_size": [
+    128,
+    128
+  ],
+  "uv_scale": 1,
+  "uv_absolute": true,
+  "animation": {
+    "frames": 1,
+    "ticks_per_frame": 4
+  },
+  "texture": "metallurgia:textures/entity/cosmetics/armor_cape_style_asymmetric/base.png",
+  "emissive_texture_prefix": "metallurgia:textures/entity/cosmetics/armor_cape_style_asymmetric/",
+  "emissive_texture_size": [
+    32,
+    32
+  ],
+  "emissive_materials": [
+    "accent"
+  ],
+  "cosmetic_category": "cape",
+  "dye_materials": [
+    "cloth"
+  ],
+  "default_dye_color": 6190938,
+  "cosmetic": true,
+  "authorship": "Original Metallurgia pixel fantasy; 1 texel per model unit, detachable complete hair/cape.",
+  "custom_style": "asymmetric",
+  "cape_fit": true,
+  "cape_anchor_z": 4.0,
+  "cape_full_length": true
+}

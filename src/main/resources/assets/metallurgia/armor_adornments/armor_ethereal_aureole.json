@@ -1,0 +1,3210 @@
+{
+  "format_version": 5,
+  "id": "armor_ethereal_aureole",
+  "name": "Cristal Etéreo",
+  "style": "aether",
+  "effect": "aether",
+  "legendary": true,
+  "palette": {
+    "metal": "#D4E7EF",
+    "trim": "#F0E8CC",
+    "cloth": "#263D64",
+    "accent": "#91F4FF",
+    "ivory": "#F0E8D3",
+    "edge": "#19212D"
+  },
+  "texture_size": [
+    256,
+    384
+  ],
+  "uv_scale": 1,
+  "uv_absolute": true,
+  "animation": {
+    "frames": 16,
+    "ticks_per_frame": 3
+  },
+  "cubes": [
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_181",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        14.99999999999999
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_182",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        45.0
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_183",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        75.0
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_184",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        105.0
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_185",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        135.0
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_186",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        165.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_187",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -165.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_188",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -135.00000000000006
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_189",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -105.00000000000001
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_190",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -74.99999999999999
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_191",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -45.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_feather_aureole_192",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -15.000000000000014
+      ],
+      "material": "trim",
+      "uv": [
+        158,
+        108
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          159,
+          108
+        ],
+        [
+          160,
+          108
+        ],
+        [
+          158,
+          109
+        ],
+        [
+          159,
+          109
+        ],
+        [
+          160,
+          109
+        ],
+        [
+          161,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather0_193",
+      "from": [
+        1.267892,
+        3.345899,
+        12.084687
+      ],
+      "to": [
+        4.067892,
+        5.305088,
+        14.884687
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        13.633022225366386,
+        0,
+        104.03624346792648
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather1_194",
+      "from": [
+        1.575892,
+        5.042956,
+        12.392687
+      ],
+      "to": [
+        3.759892,
+        6.620306,
+        14.576687
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        13.633022225366524,
+        0,
+        104.03624346792647
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather2_195",
+      "from": [
+        2.037892,
+        6.400601,
+        12.854687
+      ],
+      "to": [
+        3.297892,
+        7.383982,
+        14.114687
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        13.633022225366544,
+        0,
+        104.03624346792645
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        97
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          168,
+          97
+        ],
+        [
+          170,
+          97
+        ],
+        [
+          166,
+          99
+        ],
+        [
+          168,
+          99
+        ],
+        [
+          170,
+          99
+        ],
+        [
+          172,
+          99
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather3_196",
+      "from": [
+        2.415892,
+        7.164276,
+        13.232687
+      ],
+      "to": [
+        2.919892,
+        7.63854,
+        13.736687
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        13.633022225366588,
+        0,
+        104.03624346792643
+      ],
+      "material": "ivory",
+      "uv": [
+        2,
+        145
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          3,
+          145
+        ],
+        [
+          4,
+          145
+        ],
+        [
+          2,
+          146
+        ],
+        [
+          3,
+          146
+        ],
+        [
+          4,
+          146
+        ],
+        [
+          5,
+          146
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather0_197",
+      "from": [
+        0.868959,
+        3.479817,
+        12.254653
+      ],
+      "to": [
+        3.668959,
+        5.594991,
+        15.054653
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        12.585674291670847,
+        0,
+        124.40379613636544
+      ],
+      "material": "ivory",
+      "uv": [
+        86,
+        94
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          89,
+          94
+        ],
+        [
+          92,
+          94
+        ],
+        [
+          86,
+          97
+        ],
+        [
+          89,
+          97
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          95,
+          97
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather1_198",
+      "from": [
+        1.176959,
+        5.315528,
+        12.562653
+      ],
+      "to": [
+        3.360959,
+        7.017667,
+        14.746653
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        12.585674291670964,
+        0,
+        124.40379613636549
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather2_199",
+      "from": [
+        1.638959,
+        6.784096,
+        13.024653
+      ],
+      "to": [
+        2.898959,
+        7.843737,
+        14.284653
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        12.58567429167099,
+        0,
+        124.40379613636549
+      ],
+      "material": "ivory",
+      "uv": [
+        226,
+        79
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          228,
+          79
+        ],
+        [
+          230,
+          79
+        ],
+        [
+          226,
+          81
+        ],
+        [
+          228,
+          81
+        ],
+        [
+          230,
+          81
+        ],
+        [
+          232,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather3_200",
+      "from": [
+        2.016959,
+        7.610166,
+        13.402653
+      ],
+      "to": [
+        2.520959,
+        8.119094,
+        13.906653
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        12.585674291671046,
+        0,
+        124.40379613636544
+      ],
+      "material": "ivory",
+      "uv": [
+        2,
+        145
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          3,
+          145
+        ],
+        [
+          4,
+          145
+        ],
+        [
+          2,
+          146
+        ],
+        [
+          3,
+          146
+        ],
+        [
+          4,
+          146
+        ],
+        [
+          5,
+          146
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather0_201",
+      "from": [
+        0.234097,
+        3.620553,
+        12.363502
+      ],
+      "to": [
+        3.034097,
+        5.859277,
+        15.163502
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.864580173841032,
+        0,
+        143.5431548148923
+      ],
+      "material": "ivory",
+      "uv": [
+        86,
+        94
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          89,
+          94
+        ],
+        [
+          92,
+          94
+        ],
+        [
+          86,
+          97
+        ],
+        [
+          89,
+          97
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          95,
+          97
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather1_202",
+      "from": [
+        0.542097,
+        5.566086,
+        12.671502
+      ],
+      "to": [
+        2.726097,
+        7.367065,
+        14.855502
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.864580173841151,
+        0,
+        143.54315481489232
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather2_203",
+      "from": [
+        1.004097,
+        7.122512,
+        13.133502
+      ],
+      "to": [
+        2.264097,
+        8.242555,
+        14.393502
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.864580173841187,
+        0,
+        143.54315481489232
+      ],
+      "material": "ivory",
+      "uv": [
+        226,
+        79
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          228,
+          79
+        ],
+        [
+          230,
+          79
+        ],
+        [
+          226,
+          81
+        ],
+        [
+          228,
+          81
+        ],
+        [
+          230,
+          81
+        ],
+        [
+          232,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather3_204",
+      "from": [
+        1.382097,
+        7.998001,
+        13.511502
+      ],
+      "to": [
+        1.886097,
+        8.534385,
+        14.015502
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.864580173841208,
+        0,
+        143.54315481489238
+      ],
+      "material": "ivory",
+      "uv": [
+        2,
+        145
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          3,
+          145
+        ],
+        [
+          4,
+          145
+        ],
+        [
+          2,
+          146
+        ],
+        [
+          3,
+          146
+        ],
+        [
+          4,
+          146
+        ],
+        [
+          5,
+          146
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather0_205",
+      "from": [
+        -0.547651,
+        3.723798,
+        12.42357
+      ],
+      "to": [
+        2.252349,
+        6.041326,
+        15.22357
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.446565843039942,
+        0,
+        161.9440887095902
+      ],
+      "material": "ivory",
+      "uv": [
+        86,
+        94
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          89,
+          94
+        ],
+        [
+          92,
+          94
+        ],
+        [
+          86,
+          97
+        ],
+        [
+          89,
+          97
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          95,
+          97
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather1_206",
+      "from": [
+        -0.239651,
+        5.739379,
+        12.73157
+      ],
+      "to": [
+        1.944349,
+        7.603401,
+        14.91557
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.446565843040057,
+        0,
+        161.94408870959018
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather2_207",
+      "from": [
+        0.222349,
+        7.351843,
+        13.19357
+      ],
+      "to": [
+        1.482349,
+        8.510413,
+        14.45357
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.446565843040062,
+        0,
+        161.94408870959023
+      ],
+      "material": "ivory",
+      "uv": [
+        226,
+        79
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          228,
+          79
+        ],
+        [
+          230,
+          79
+        ],
+        [
+          226,
+          81
+        ],
+        [
+          228,
+          81
+        ],
+        [
+          230,
+          81
+        ],
+        [
+          232,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather3_208",
+      "from": [
+        0.600349,
+        8.258854,
+        13.57157
+      ],
+      "to": [
+        1.104349,
+        8.81275,
+        14.07557
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.44656584304012,
+        0,
+        161.94408870959023
+      ],
+      "material": "ivory",
+      "uv": [
+        2,
+        145
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          3,
+          145
+        ],
+        [
+          4,
+          145
+        ],
+        [
+          2,
+          146
+        ],
+        [
+          3,
+          146
+        ],
+        [
+          4,
+          146
+        ],
+        [
+          5,
+          146
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather0_209",
+      "from": [
+        -1.4,
+        3.761387,
+        12.442723
+      ],
+      "to": [
+        1.4,
+        6.105946,
+        15.242723
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.309932474020197,
+        0,
+        180.0
+      ],
+      "material": "ivory",
+      "uv": [
+        86,
+        94
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          89,
+          94
+        ],
+        [
+          92,
+          94
+        ],
+        [
+          86,
+          97
+        ],
+        [
+          89,
+          97
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          95,
+          97
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather1_210",
+      "from": [
+        -1.092,
+        5.800995,
+        12.750723
+      ],
+      "to": [
+        1.092,
+        7.686642,
+        14.934723
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.3099324740203,
+        0,
+        180.0
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather2_211",
+      "from": [
+        -0.63,
+        7.432681,
+        13.212723
+      ],
+      "to": [
+        0.63,
+        8.604466,
+        14.472723
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.309932474020355,
+        0,
+        180.0
+      ],
+      "material": "ivory",
+      "uv": [
+        226,
+        79
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          228,
+          79
+        ],
+        [
+          230,
+          79
+        ],
+        [
+          226,
+          81
+        ],
+        [
+          228,
+          81
+        ],
+        [
+          230,
+          81
+        ],
+        [
+          232,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather3_212",
+      "from": [
+        -0.252,
+        8.350505,
+        13.590723
+      ],
+      "to": [
+        0.252,
+        8.910407,
+        14.094723
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.30993247402037,
+        0,
+        180.0
+      ],
+      "material": "ivory",
+      "uv": [
+        2,
+        145
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          3,
+          145
+        ],
+        [
+          4,
+          145
+        ],
+        [
+          2,
+          146
+        ],
+        [
+          3,
+          146
+        ],
+        [
+          4,
+          146
+        ],
+        [
+          5,
+          146
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather0_213",
+      "from": [
+        -2.252349,
+        3.723798,
+        12.42357
+      ],
+      "to": [
+        0.547651,
+        6.041326,
+        15.22357
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.446565843039942,
+        0,
+        -161.9440887095902
+      ],
+      "material": "ivory",
+      "uv": [
+        86,
+        94
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          89,
+          94
+        ],
+        [
+          92,
+          94
+        ],
+        [
+          86,
+          97
+        ],
+        [
+          89,
+          97
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          95,
+          97
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather1_214",
+      "from": [
+        -1.944349,
+        5.739379,
+        12.73157
+      ],
+      "to": [
+        0.239651,
+        7.603401,
+        14.91557
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.446565843040059,
+        0,
+        -161.9440887095902
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather2_215",
+      "from": [
+        -1.482349,
+        7.351843,
+        13.19357
+      ],
+      "to": [
+        -0.222349,
+        8.510413,
+        14.45357
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.446565843040062,
+        0,
+        -161.94408870959023
+      ],
+      "material": "ivory",
+      "uv": [
+        226,
+        79
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          228,
+          79
+        ],
+        [
+          230,
+          79
+        ],
+        [
+          226,
+          81
+        ],
+        [
+          228,
+          81
+        ],
+        [
+          230,
+          81
+        ],
+        [
+          232,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather3_216",
+      "from": [
+        -1.104349,
+        8.258854,
+        13.57157
+      ],
+      "to": [
+        -0.600349,
+        8.81275,
+        14.07557
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.44656584304012,
+        0,
+        -161.94408870959023
+      ],
+      "material": "ivory",
+      "uv": [
+        2,
+        145
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          3,
+          145
+        ],
+        [
+          4,
+          145
+        ],
+        [
+          2,
+          146
+        ],
+        [
+          3,
+          146
+        ],
+        [
+          4,
+          146
+        ],
+        [
+          5,
+          146
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather0_217",
+      "from": [
+        -3.034097,
+        3.620553,
+        12.363502
+      ],
+      "to": [
+        -0.234097,
+        5.859277,
+        15.163502
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.864580173841032,
+        0,
+        -143.5431548148923
+      ],
+      "material": "ivory",
+      "uv": [
+        86,
+        94
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          89,
+          94
+        ],
+        [
+          92,
+          94
+        ],
+        [
+          86,
+          97
+        ],
+        [
+          89,
+          97
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          95,
+          97
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather1_218",
+      "from": [
+        -2.726097,
+        5.566086,
+        12.671502
+      ],
+      "to": [
+        -0.542097,
+        7.367065,
+        14.855502
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.864580173841142,
+        0,
+        -143.54315481489226
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather2_219",
+      "from": [
+        -2.264097,
+        7.122512,
+        13.133502
+      ],
+      "to": [
+        -1.004097,
+        8.242555,
+        14.393502
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.864580173841187,
+        0,
+        -143.54315481489232
+      ],
+      "material": "ivory",
+      "uv": [
+        226,
+        79
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          228,
+          79
+        ],
+        [
+          230,
+          79
+        ],
+        [
+          226,
+          81
+        ],
+        [
+          228,
+          81
+        ],
+        [
+          230,
+          81
+        ],
+        [
+          232,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather3_220",
+      "from": [
+        -1.886097,
+        7.998001,
+        13.511502
+      ],
+      "to": [
+        -1.382097,
+        8.534385,
+        14.015502
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        11.864580173841208,
+        0,
+        -143.54315481489238
+      ],
+      "material": "ivory",
+      "uv": [
+        2,
+        145
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          3,
+          145
+        ],
+        [
+          4,
+          145
+        ],
+        [
+          2,
+          146
+        ],
+        [
+          3,
+          146
+        ],
+        [
+          4,
+          146
+        ],
+        [
+          5,
+          146
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather0_221",
+      "from": [
+        -3.668959,
+        3.479817,
+        12.254653
+      ],
+      "to": [
+        -0.868959,
+        5.594991,
+        15.054653
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        12.58567429167085,
+        0,
+        -124.40379613636551
+      ],
+      "material": "ivory",
+      "uv": [
+        86,
+        94
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          89,
+          94
+        ],
+        [
+          92,
+          94
+        ],
+        [
+          86,
+          97
+        ],
+        [
+          89,
+          97
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          95,
+          97
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather1_222",
+      "from": [
+        -3.360959,
+        5.315528,
+        12.562653
+      ],
+      "to": [
+        -1.176959,
+        7.017667,
+        14.746653
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        12.585674291670976,
+        0,
+        -124.40379613636551
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather2_223",
+      "from": [
+        -2.898959,
+        6.784096,
+        13.024653
+      ],
+      "to": [
+        -1.638959,
+        7.843737,
+        14.284653
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        12.585674291671006,
+        0,
+        -124.40379613636556
+      ],
+      "material": "ivory",
+      "uv": [
+        226,
+        79
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          228,
+          79
+        ],
+        [
+          230,
+          79
+        ],
+        [
+          226,
+          81
+        ],
+        [
+          228,
+          81
+        ],
+        [
+          230,
+          81
+        ],
+        [
+          232,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather3_224",
+      "from": [
+        -2.520959,
+        7.610166,
+        13.402653
+      ],
+      "to": [
+        -2.016959,
+        8.119094,
+        13.906653
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        12.585674291671046,
+        0,
+        -124.40379613636544
+      ],
+      "material": "ivory",
+      "uv": [
+        2,
+        145
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          3,
+          145
+        ],
+        [
+          4,
+          145
+        ],
+        [
+          2,
+          146
+        ],
+        [
+          3,
+          146
+        ],
+        [
+          4,
+          146
+        ],
+        [
+          5,
+          146
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather0_225",
+      "from": [
+        -4.067892,
+        3.345899,
+        12.084687
+      ],
+      "to": [
+        -1.267892,
+        5.305088,
+        14.884687
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        13.633022225366386,
+        0,
+        -104.03624346792648
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather1_226",
+      "from": [
+        -3.759892,
+        5.042956,
+        12.392687
+      ],
+      "to": [
+        -1.575892,
+        6.620306,
+        14.576687
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        13.633022225366522,
+        0,
+        -104.0362434679265
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        78
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          169,
+          78
+        ],
+        [
+          172,
+          78
+        ],
+        [
+          166,
+          81
+        ],
+        [
+          169,
+          81
+        ],
+        [
+          172,
+          81
+        ],
+        [
+          175,
+          81
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather2_227",
+      "from": [
+        -3.297892,
+        6.400601,
+        12.854687
+      ],
+      "to": [
+        -2.037892,
+        7.383982,
+        14.114687
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        13.633022225366544,
+        0,
+        -104.03624346792645
+      ],
+      "material": "ivory",
+      "uv": [
+        166,
+        97
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          168,
+          97
+        ],
+        [
+          170,
+          97
+        ],
+        [
+          166,
+          99
+        ],
+        [
+          168,
+          99
+        ],
+        [
+          170,
+          99
+        ],
+        [
+          172,
+          99
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_aureole_swept_feather3_228",
+      "from": [
+        -2.919892,
+        7.164276,
+        13.232687
+      ],
+      "to": [
+        -2.415892,
+        7.63854,
+        13.736687
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        13.633022225366588,
+        0,
+        -104.03624346792643
+      ],
+      "material": "ivory",
+      "uv": [
+        2,
+        145
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          3,
+          145
+        ],
+        [
+          4,
+          145
+        ],
+        [
+          2,
+          146
+        ],
+        [
+          3,
+          146
+        ],
+        [
+          4,
+          146
+        ],
+        [
+          5,
+          146
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_seraph_floating_star_229",
+      "from": [
+        -1.5,
+        -8.5,
+        15.5
+      ],
+      "to": [
+        1.5,
+        -5.5,
+        16.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "accent",
+      "uv": [
+        190,
+        87
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          191,
+          87
+        ],
+        [
+          194,
+          87
+        ],
+        [
+          190,
+          88
+        ],
+        [
+          191,
+          88
+        ],
+        [
+          194,
+          88
+        ],
+        [
+          195,
+          88
+        ]
+      ],
+      "emissive_uv": [
+        10,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          11,
+          2
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          15,
+          3
+        ]
+      ]
+    }
+  ],
+  "variants": {},
+  "visual_tier": 5,
+  "authorship": {
+    "geometry": "original procedural construction for Metallurgia",
+    "texture": "original limited palette pixel art, 1 texel per model unit",
+    "reference": "Detail construction studied in user supplied mods; original geometry, original pixel textures, no third party meshes or UVs"
+  },
+  "emissive_texture_size": [
+    64,
+    64
+  ],
+  "emissive_materials": [
+    "accent"
+  ],
+  "source_metal": "ethereal_crystal",
+  "cosmetic": true
+}

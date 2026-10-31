@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:prismarine_shard",
+    "C": "minecraft:amethyst_shard",
+    "G": "minecraft:gold_nugget",
+    "M": "metallurgia:jade"
+  },
+  "pattern": [
+    "GMG",
+    "ACA",
+    "GMG"
+  ],
+  "result": {
+    "id": "metallurgia:accessory_armor_jade_dragon"
+  }
+}

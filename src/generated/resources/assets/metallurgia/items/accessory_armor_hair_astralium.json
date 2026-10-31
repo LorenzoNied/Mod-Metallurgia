@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "metallurgia:item/accessory_armor_hair_astralium",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": 3942222
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

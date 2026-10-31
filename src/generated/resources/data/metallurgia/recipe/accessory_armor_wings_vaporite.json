@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:phantom_membrane",
+    "C": "minecraft:amethyst_shard",
+    "G": "minecraft:feather",
+    "M": "metallurgia:vaporite_ingot"
+  },
+  "pattern": [
+    "GMG",
+    "ACA",
+    "GMG"
+  ],
+  "result": {
+    "id": "metallurgia:accessory_armor_wings_vaporite"
+  }
+}

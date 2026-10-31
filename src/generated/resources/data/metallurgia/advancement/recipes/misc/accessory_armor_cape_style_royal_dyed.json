@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_accessory_armor_cape_style_royal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:accessory_armor_cape_style_royal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:accessory_armor_cape_style_royal_dyed"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_accessory_armor_cape_style_royal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:accessory_armor_cape_style_royal_dyed"
+    ]
+  }
+}

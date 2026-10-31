@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "metallurgia:item/accessory_armor_hair_spirit_crystal",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": 15392971
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

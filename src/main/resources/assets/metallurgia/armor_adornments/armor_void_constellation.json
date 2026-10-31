@@ -1,0 +1,2144 @@
+{
+  "format_version": 5,
+  "id": "armor_void_constellation",
+  "name": "Cristal do Vazio",
+  "style": "void",
+  "effect": "void",
+  "legendary": true,
+  "palette": {
+    "metal": "#272135",
+    "trim": "#8975AB",
+    "cloth": "#281D3C",
+    "accent": "#B66AFF",
+    "ivory": "#F0E8D3",
+    "edge": "#19212D"
+  },
+  "texture_size": [
+    256,
+    640
+  ],
+  "uv_scale": 1,
+  "uv_absolute": true,
+  "animation": {
+    "frames": 16,
+    "ticks_per_frame": 3
+  },
+  "cubes": [
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_163",
+      "from": [
+        13.922479,
+        -8.568487,
+        15.35
+      ],
+      "to": [
+        15.222479,
+        -2.687535,
+        16.65
+      ],
+      "origin": [
+        12.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -149.03624346792648
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 0.0
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_164",
+      "from": [
+        13.922479,
+        -11.312465,
+        15.35
+      ],
+      "to": [
+        15.222479,
+        -5.431513,
+        16.65
+      ],
+      "origin": [
+        12.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -30.96375653207352
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 0.0
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_165",
+      "from": [
+        8.777521,
+        -8.568487,
+        15.35
+      ],
+      "to": [
+        10.077521,
+        -2.687535,
+        16.65
+      ],
+      "origin": [
+        12.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -30.96375653207352
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 0.0
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_166",
+      "from": [
+        8.777521,
+        -11.312465,
+        15.35
+      ],
+      "to": [
+        10.077521,
+        -5.431513,
+        16.65
+      ],
+      "origin": [
+        12.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -149.03624346792648
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 0.0
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard0_167",
+      "from": [
+        11.0,
+        -9.025,
+        15.0
+      ],
+      "to": [
+        13.0,
+        -7.175,
+        17.0
+      ],
+      "origin": [
+        12.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        14,
+        161
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 0.0
+      },
+      "uv_faces": [
+        [
+          16,
+          161
+        ],
+        [
+          18,
+          161
+        ],
+        [
+          14,
+          163
+        ],
+        [
+          16,
+          163
+        ],
+        [
+          18,
+          163
+        ],
+        [
+          20,
+          163
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard1_168",
+      "from": [
+        11.22,
+        -7.425,
+        15.22
+      ],
+      "to": [
+        12.78,
+        -5.935,
+        16.78
+      ],
+      "origin": [
+        12.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        14,
+        161
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 0.0
+      },
+      "uv_faces": [
+        [
+          16,
+          161
+        ],
+        [
+          18,
+          161
+        ],
+        [
+          14,
+          163
+        ],
+        [
+          16,
+          163
+        ],
+        [
+          18,
+          163
+        ],
+        [
+          20,
+          163
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard2_169",
+      "from": [
+        11.55,
+        -6.145,
+        15.55
+      ],
+      "to": [
+        12.45,
+        -5.215,
+        16.45
+      ],
+      "origin": [
+        12.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        216,
+        116
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 0.0
+      },
+      "uv_faces": [
+        [
+          217,
+          116
+        ],
+        [
+          218,
+          116
+        ],
+        [
+          216,
+          117
+        ],
+        [
+          217,
+          117
+        ],
+        [
+          218,
+          117
+        ],
+        [
+          219,
+          117
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard3_170",
+      "from": [
+        11.82,
+        -5.425,
+        15.82
+      ],
+      "to": [
+        12.18,
+        -4.975,
+        16.18
+      ],
+      "origin": [
+        12.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        216,
+        116
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 0.0
+      },
+      "uv_faces": [
+        [
+          217,
+          116
+        ],
+        [
+          218,
+          116
+        ],
+        [
+          216,
+          117
+        ],
+        [
+          217,
+          117
+        ],
+        [
+          218,
+          117
+        ],
+        [
+          219,
+          117
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_171",
+      "from": [
+        -4.077521,
+        1.823818,
+        15.35
+      ],
+      "to": [
+        -2.777521,
+        7.704769,
+        16.65
+      ],
+      "origin": [
+        -6.0,
+        3.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -149.03624346792648
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 2.0943951023931953
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_172",
+      "from": [
+        -4.077521,
+        -0.92016,
+        15.35
+      ],
+      "to": [
+        -2.777521,
+        4.960792,
+        16.65
+      ],
+      "origin": [
+        -6.0,
+        3.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -30.96375653207352
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 2.0943951023931953
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_173",
+      "from": [
+        -9.222479,
+        1.823818,
+        15.35
+      ],
+      "to": [
+        -7.922479,
+        7.704769,
+        16.65
+      ],
+      "origin": [
+        -6.0,
+        3.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -30.963756532073518
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 2.0943951023931953
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_174",
+      "from": [
+        -9.222479,
+        -0.92016,
+        15.35
+      ],
+      "to": [
+        -7.922479,
+        4.960792,
+        16.65
+      ],
+      "origin": [
+        -6.0,
+        3.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -149.03624346792648
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 2.0943951023931953
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard0_175",
+      "from": [
+        -7.0,
+        1.367305,
+        15.0
+      ],
+      "to": [
+        -5.0,
+        3.217305,
+        17.0
+      ],
+      "origin": [
+        -6.0,
+        3.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        14,
+        161
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 2.0943951023931953
+      },
+      "uv_faces": [
+        [
+          16,
+          161
+        ],
+        [
+          18,
+          161
+        ],
+        [
+          14,
+          163
+        ],
+        [
+          16,
+          163
+        ],
+        [
+          18,
+          163
+        ],
+        [
+          20,
+          163
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard1_176",
+      "from": [
+        -6.78,
+        2.967305,
+        15.22
+      ],
+      "to": [
+        -5.22,
+        4.457305,
+        16.78
+      ],
+      "origin": [
+        -6.0,
+        3.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        14,
+        161
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 2.0943951023931953
+      },
+      "uv_faces": [
+        [
+          16,
+          161
+        ],
+        [
+          18,
+          161
+        ],
+        [
+          14,
+          163
+        ],
+        [
+          16,
+          163
+        ],
+        [
+          18,
+          163
+        ],
+        [
+          20,
+          163
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard2_177",
+      "from": [
+        -6.45,
+        4.247305,
+        15.55
+      ],
+      "to": [
+        -5.55,
+        5.177305,
+        16.45
+      ],
+      "origin": [
+        -6.0,
+        3.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        216,
+        116
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 2.0943951023931953
+      },
+      "uv_faces": [
+        [
+          217,
+          116
+        ],
+        [
+          218,
+          116
+        ],
+        [
+          216,
+          117
+        ],
+        [
+          217,
+          117
+        ],
+        [
+          218,
+          117
+        ],
+        [
+          219,
+          117
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard3_178",
+      "from": [
+        -6.18,
+        4.967305,
+        15.82
+      ],
+      "to": [
+        -5.82,
+        5.417305,
+        16.18
+      ],
+      "origin": [
+        -6.0,
+        3.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        216,
+        116
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 2.0943951023931953
+      },
+      "uv_faces": [
+        [
+          217,
+          116
+        ],
+        [
+          218,
+          116
+        ],
+        [
+          216,
+          117
+        ],
+        [
+          217,
+          117
+        ],
+        [
+          218,
+          117
+        ],
+        [
+          219,
+          117
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_179",
+      "from": [
+        -4.077521,
+        -18.960792,
+        15.35
+      ],
+      "to": [
+        -2.777521,
+        -13.07984,
+        16.65
+      ],
+      "origin": [
+        -6.0,
+        -17.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -149.03624346792648
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 4.1887902047863905
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_180",
+      "from": [
+        -4.077521,
+        -21.704769,
+        15.35
+      ],
+      "to": [
+        -2.777521,
+        -15.823818,
+        16.65
+      ],
+      "origin": [
+        -6.0,
+        -17.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -30.96375653207352
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 4.1887902047863905
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_181",
+      "from": [
+        -9.222479,
+        -18.960792,
+        15.35
+      ],
+      "to": [
+        -7.922479,
+        -13.07984,
+        16.65
+      ],
+      "origin": [
+        -6.0,
+        -17.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -30.96375653207352
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 4.1887902047863905
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_split_diamond_182",
+      "from": [
+        -9.222479,
+        -21.704769,
+        15.35
+      ],
+      "to": [
+        -7.922479,
+        -15.823818,
+        16.65
+      ],
+      "origin": [
+        -6.0,
+        -17.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -149.03624346792648
+      ],
+      "material": "metal",
+      "uv": [
+        66,
+        73
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 4.1887902047863905
+      },
+      "uv_faces": [
+        [
+          68,
+          73
+        ],
+        [
+          70,
+          73
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          68,
+          75
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard0_183",
+      "from": [
+        -7.0,
+        -19.417305,
+        15.0
+      ],
+      "to": [
+        -5.0,
+        -17.567305,
+        17.0
+      ],
+      "origin": [
+        -6.0,
+        -17.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        14,
+        161
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 4.1887902047863905
+      },
+      "uv_faces": [
+        [
+          16,
+          161
+        ],
+        [
+          18,
+          161
+        ],
+        [
+          14,
+          163
+        ],
+        [
+          16,
+          163
+        ],
+        [
+          18,
+          163
+        ],
+        [
+          20,
+          163
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard1_184",
+      "from": [
+        -6.78,
+        -17.817305,
+        15.22
+      ],
+      "to": [
+        -5.22,
+        -16.327305,
+        16.78
+      ],
+      "origin": [
+        -6.0,
+        -17.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        14,
+        161
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 4.1887902047863905
+      },
+      "uv_faces": [
+        [
+          16,
+          161
+        ],
+        [
+          18,
+          161
+        ],
+        [
+          14,
+          163
+        ],
+        [
+          16,
+          163
+        ],
+        [
+          18,
+          163
+        ],
+        [
+          20,
+          163
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard2_185",
+      "from": [
+        -6.45,
+        -16.537305,
+        15.55
+      ],
+      "to": [
+        -5.55,
+        -15.607305,
+        16.45
+      ],
+      "origin": [
+        -6.0,
+        -17.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        216,
+        116
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 4.1887902047863905
+      },
+      "uv_faces": [
+        [
+          217,
+          116
+        ],
+        [
+          218,
+          116
+        ],
+        [
+          216,
+          117
+        ],
+        [
+          217,
+          117
+        ],
+        [
+          218,
+          117
+        ],
+        [
+          219,
+          117
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_orbital_shard3_186",
+      "from": [
+        -6.18,
+        -15.817305,
+        15.82
+      ],
+      "to": [
+        -5.82,
+        -15.367305,
+        16.18
+      ],
+      "origin": [
+        -6.0,
+        -17.392305,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        216,
+        116
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "orbit",
+        "amplitude": 1,
+        "speed": 0.012,
+        "phase": 4.1887902047863905
+      },
+      "uv_faces": [
+        [
+          217,
+          116
+        ],
+        [
+          218,
+          116
+        ],
+        [
+          216,
+          117
+        ],
+        [
+          217,
+          117
+        ],
+        [
+          218,
+          117
+        ],
+        [
+          219,
+          117
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_broken_constellation_187",
+      "from": [
+        6.478203,
+        -11.025,
+        15.55
+      ],
+      "to": [
+        7.378203,
+        -2.975,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        29.999999999999996
+      ],
+      "material": "accent",
+      "uv": [
+        134,
+        96
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          135,
+          96
+        ],
+        [
+          136,
+          96
+        ],
+        [
+          134,
+          97
+        ],
+        [
+          135,
+          97
+        ],
+        [
+          136,
+          97
+        ],
+        [
+          137,
+          97
+        ]
+      ],
+      "emissive_uv": [
+        2,
+        41
+      ],
+      "emissive_uv_faces": [
+        [
+          3,
+          41
+        ],
+        [
+          4,
+          41
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          3,
+          42
+        ],
+        [
+          4,
+          42
+        ],
+        [
+          5,
+          42
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_broken_constellation_188",
+      "from": [
+        6.478203,
+        -11.025,
+        15.55
+      ],
+      "to": [
+        7.378203,
+        -2.975,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        134,
+        96
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          135,
+          96
+        ],
+        [
+          136,
+          96
+        ],
+        [
+          134,
+          97
+        ],
+        [
+          135,
+          97
+        ],
+        [
+          136,
+          97
+        ],
+        [
+          137,
+          97
+        ]
+      ],
+      "emissive_uv": [
+        2,
+        41
+      ],
+      "emissive_uv_faces": [
+        [
+          3,
+          41
+        ],
+        [
+          4,
+          41
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          3,
+          42
+        ],
+        [
+          4,
+          42
+        ],
+        [
+          5,
+          42
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_broken_constellation_189",
+      "from": [
+        6.478203,
+        -11.025,
+        15.55
+      ],
+      "to": [
+        7.378203,
+        -2.975,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        149.99999999999997
+      ],
+      "material": "accent",
+      "uv": [
+        134,
+        96
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          135,
+          96
+        ],
+        [
+          136,
+          96
+        ],
+        [
+          134,
+          97
+        ],
+        [
+          135,
+          97
+        ],
+        [
+          136,
+          97
+        ],
+        [
+          137,
+          97
+        ]
+      ],
+      "emissive_uv": [
+        2,
+        41
+      ],
+      "emissive_uv_faces": [
+        [
+          3,
+          41
+        ],
+        [
+          4,
+          41
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          3,
+          42
+        ],
+        [
+          4,
+          42
+        ],
+        [
+          5,
+          42
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_broken_constellation_190",
+      "from": [
+        6.478203,
+        -11.025,
+        15.55
+      ],
+      "to": [
+        7.378203,
+        -2.975,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -150.00000000000003
+      ],
+      "material": "accent",
+      "uv": [
+        134,
+        96
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          135,
+          96
+        ],
+        [
+          136,
+          96
+        ],
+        [
+          134,
+          97
+        ],
+        [
+          135,
+          97
+        ],
+        [
+          136,
+          97
+        ],
+        [
+          137,
+          97
+        ]
+      ],
+      "emissive_uv": [
+        2,
+        41
+      ],
+      "emissive_uv_faces": [
+        [
+          3,
+          41
+        ],
+        [
+          4,
+          41
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          3,
+          42
+        ],
+        [
+          4,
+          42
+        ],
+        [
+          5,
+          42
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_broken_constellation_191",
+      "from": [
+        6.478203,
+        -11.025,
+        15.55
+      ],
+      "to": [
+        7.378203,
+        -2.975,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.00000000000001
+      ],
+      "material": "accent",
+      "uv": [
+        134,
+        96
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          135,
+          96
+        ],
+        [
+          136,
+          96
+        ],
+        [
+          134,
+          97
+        ],
+        [
+          135,
+          97
+        ],
+        [
+          136,
+          97
+        ],
+        [
+          137,
+          97
+        ]
+      ],
+      "emissive_uv": [
+        2,
+        41
+      ],
+      "emissive_uv_faces": [
+        [
+          3,
+          41
+        ],
+        [
+          4,
+          41
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          3,
+          42
+        ],
+        [
+          4,
+          42
+        ],
+        [
+          5,
+          42
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_void_broken_constellation_192",
+      "from": [
+        6.478203,
+        -11.025,
+        15.55
+      ],
+      "to": [
+        7.378203,
+        -2.975,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -30.000000000000004
+      ],
+      "material": "accent",
+      "uv": [
+        134,
+        96
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          135,
+          96
+        ],
+        [
+          136,
+          96
+        ],
+        [
+          134,
+          97
+        ],
+        [
+          135,
+          97
+        ],
+        [
+          136,
+          97
+        ],
+        [
+          137,
+          97
+        ]
+      ],
+      "emissive_uv": [
+        2,
+        41
+      ],
+      "emissive_uv_faces": [
+        [
+          3,
+          41
+        ],
+        [
+          4,
+          41
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          3,
+          42
+        ],
+        [
+          4,
+          42
+        ],
+        [
+          5,
+          42
+        ]
+      ]
+    }
+  ],
+  "variants": {},
+  "visual_tier": 5,
+  "authorship": {
+    "geometry": "original procedural construction for Metallurgia",
+    "texture": "original limited palette pixel art, 1 texel per model unit",
+    "reference": "Detail construction studied in user supplied mods; original geometry, original pixel textures, no third party meshes or UVs"
+  },
+  "emissive_texture_size": [
+    64,
+    64
+  ],
+  "emissive_materials": [
+    "accent"
+  ],
+  "source_metal": "void_crystal",
+  "cosmetic": true
+}

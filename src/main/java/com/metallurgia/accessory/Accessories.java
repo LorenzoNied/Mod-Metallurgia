@@ -49,14 +49,16 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Accessories: 2 extra inventory slots (next to the off hand). An accessory only works while the
+ * Accessories: two power slots and four typed cosmetic slots. Powered accessories only work while the
  * player wears a full legendary armor set; its effect then shows around the player (drawn by
  * client.AccessoryLayer) in that metal's color, and does something small (this class).
  */
 public final class Accessories {
-    public static final int SLOTS = 2;
+    public static final int POWER_SLOTS = 2;
+    public static final int SLOTS = 6;
+    public static final int HAIR_SLOT = 2, CAPE_SLOT = 3, WINGS_SLOT = 4, ORNAMENT_SLOT = 5;
 
-    /** What is in the 2 slots: saved, kept on death and sent to every player (to draw the effects). */
+    /** What is in the six slots: saved, kept on death and sent to every player (to draw the effects). */
     public static final AttachmentType<List<ItemStack>> WORN = AttachmentRegistry.create(id("accessories"), builder -> builder
             .persistent(ItemStack.OPTIONAL_CODEC.listOf()).copyOnDeath().syncWith(ItemStack.OPTIONAL_LIST_STREAM_CODEC, AttachmentSyncPredicate.all()));
     /** Game time when the guardian angel can save the player again. */
@@ -74,6 +76,13 @@ public final class Accessories {
     }
 
     public static void register() {
+        // Fabric owns custom gliding on both sides, retaining vanilla jump input and flight physics.
+        net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents.CUSTOM.register((entity,tick)->{
+            if(!(entity instanceof Player player)||!canUseWingSlot(player))return false;
+            if(tick&&!player.level().isClientSide()&&player.getFallFlyingTicks()%10==0)
+                player.gameEvent(net.minecraft.world.level.gameevent.GameEvent.ELYTRA_GLIDE);
+            return true;
+        });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             long time = server.getTickCount();
             server.getPlayerList().getPlayers().forEach(player -> tick(player, time));
@@ -96,19 +105,32 @@ public final class Accessories {
         player.setAttached(WORN, List.copyOf(list));
     }
 
-    /** The accessory container of a player (the inventory menu's 2 extra slots). */
+    /** The accessory container of a player (the inventory menu's six extra slots). */
     public static AccessoryContainer container(Player player) {
         return ((AccessoryHolder) player).metallurgia$accessories();
     }
 
-    /** The effects working now: the accessories worn, if the player has a full legendary set. */
+    /** Cosmetic ornaments always display; powered accessories still require a full legendary set. */
     public static Set<AccessoryEffect> active(Player player) {
         Set<AccessoryEffect> effects = EnumSet.noneOf(AccessoryEffect.class);
-        if (LegendaryPowers.fullSet(player) == null) return effects;
+        boolean legendary = LegendaryPowers.fullSet(player) != null;
         for (int i = 0; i < SLOTS; i++) {
-            if (worn(player, i).getItem() instanceof AccessoryItem accessory) effects.add(accessory.effect());
+            if (worn(player, i).getItem() instanceof AccessoryItem accessory) {
+                var effect=accessory.effect();
+                if(i>=POWER_SLOTS && effect.cosmeticSlotIndex()!=i)continue;
+                if(i<POWER_SLOTS&&effect.isArmorAdornment()&&!worn(player,effect.cosmeticSlotIndex()).isEmpty())continue;
+                if(legendary || effect.isArmorAdornment())effects.add(effect);
+            }
         }
         return effects;
+    }
+
+    /** Any of the nineteen crafted pairs in the dedicated wing slot grants vanilla-style gliding. */
+    public static boolean canUseWingSlot(Player player){
+        var stack=worn(player,WINGS_SLOT);
+        return stack.getItem() instanceof AccessoryItem item&&item.effect().cosmeticSlotIndex()==WINGS_SLOT
+                &&!player.isSpectator()&&!player.onGround()&&!player.isPassenger()&&!player.getAbilities().flying
+                &&!player.hasEffect(MobEffects.LEVITATION)&&!player.isInLiquid();
     }
 
     /** The metal that colors the effects (the full legendary set), or null. */
@@ -118,7 +140,25 @@ public final class Accessories {
 
     // ---- every tick ----
 
+    /** Old saves kept cosmetics in slots 0/1; move only when their own destination is empty. */
+    public static void migrateLegacyCosmetics(Player player) {
+        for(int i=0;i<POWER_SLOTS;i++)if(worn(player,i).getItem() instanceof AccessoryItem item){
+            int destination=item.effect().cosmeticSlotIndex();
+            if(destination>=POWER_SLOTS&&worn(player,destination).isEmpty()){
+                ItemStack stack=worn(player,i);setWorn(player,i,ItemStack.EMPTY);setWorn(player,destination,stack);
+            }
+        }
+    }
+    public static boolean accepts(int slot,ItemStack stack){
+        if(!(stack.getItem() instanceof AccessoryItem item))return false;
+        return slot<POWER_SLOTS ? !item.effect().isArmorAdornment() : item.effect().cosmeticSlotIndex()==slot;
+    }
+    public static ItemStack stackFor(Player player,AccessoryEffect effect){
+        for(int i=0;i<SLOTS;i++)if(worn(player,i).getItem() instanceof AccessoryItem a&&a.effect()==effect)return worn(player,i);
+        return ItemStack.EMPTY;
+    }
     private static void tick(ServerPlayer player, long time) {
+        migrateLegacyCosmetics(player);
         Set<AccessoryEffect> effects = player.isSpectator() ? EnumSet.noneOf(AccessoryEffect.class) : active(player);
         AttributeInstance knockback = player.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
         if (knockback != null) {
@@ -141,6 +181,11 @@ public final class Accessories {
             }
         }
         if (time % 20 == 0) {
+            if (effects.contains(AccessoryEffect.ARCANE_BLADES)) effect(player, MobEffects.HASTE, 60, 0);
+            if (effects.contains(AccessoryEffect.DRAGON_SPIRIT)) effect(player, MobEffects.FIRE_RESISTANCE, 60, 0);
+            if (effects.contains(AccessoryEffect.VOID_RIFT)) effect(player, MobEffects.NIGHT_VISION, 240, 0);
+            if (effects.contains(AccessoryEffect.STORM_CROWN)) effect(player, MobEffects.SPEED, 60, 0);
+            if (effects.contains(AccessoryEffect.CELESTIAL_MANTLE) && !player.onGround() && !player.getAbilities().flying) effect(player, MobEffects.SLOW_FALLING, 40, 0);
             if (effects.contains(AccessoryEffect.GRIMOIRE)) effect(player, MobEffects.HASTE, 60, 0);
             if (effects.contains(AccessoryEffect.FLAME_CROWN)) effect(player, MobEffects.FIRE_RESISTANCE, 60, 0);
             if (effects.contains(AccessoryEffect.ELEMENTAL_STEPS)) effect(player, MobEffects.SPEED, 60, 0);
@@ -151,7 +196,7 @@ public final class Accessories {
             }
         }
         if (effects.contains(AccessoryEffect.MAGIC_CIRCLE) && time % 60 == 0) player.heal(1.0F);
-        if (effects.contains(AccessoryEffect.CRYSTALS) && time % 600 == 0) effect(player, MobEffects.ABSORPTION, 600, 0);
+        if ((effects.contains(AccessoryEffect.CRYSTALS) || effects.contains(AccessoryEffect.CRYSTAL_CHOIR)) && time % 600 == 0) effect(player, MobEffects.ABSORPTION, 600, 0);
         if (effects.contains(AccessoryEffect.ORBITING_SWORDS) && time % 40 == 0) {
             LivingEntity target = nearestEnemy(player, 2.5);
             if (target != null) {
@@ -224,7 +269,7 @@ public final class Accessories {
 
     /** The guardian angel: a deadly hit leaves the player at 5 hearts instead (once every 10 minutes). */
     private static boolean guardianAngel(ServerPlayer player) {
-        if (!active(player).contains(AccessoryEffect.GUARDIAN_ANGEL)) return false;
+        if (active(player).stream().noneMatch(AccessoryEffect::isGuardian)) return false;
         long now = player.level().getGameTime();
         if (now < player.getAttachedOrElse(ANGEL_READY, 0L)) return false;
         player.setAttached(ANGEL_READY, now + ANGEL_COOLDOWN);

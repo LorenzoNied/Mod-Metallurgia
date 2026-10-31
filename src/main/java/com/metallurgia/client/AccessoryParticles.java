@@ -49,8 +49,9 @@ public final class AccessoryParticles {
                     player.getZ() + Math.sin(angle) * 0.25, 0, 0.02, 0);
         }
         if (effects.contains(AccessoryEffect.LIGHT_PILLAR) && !moving && time % 3 == 0) {
-            level.addParticle(ParticleTypes.END_ROD, player.getX() + (random.nextDouble() - 0.5) * 0.6, player.getY() + random.nextDouble() * 2,
-                    player.getZ() + (random.nextDouble() - 0.5) * 0.6, 0, 0.08, 0);
+            double angle=time*.07+player.getId(),backX=Math.cos(angle)*1.13,backZ=Math.sin(angle)*1.13;
+            level.addParticle(ParticleTypes.END_ROD,player.getX()+backX+(random.nextDouble()-.5)*.12,player.getY()+random.nextDouble()*2,
+                    player.getZ()+backZ+(random.nextDouble()-.5)*.12,0,.08,0);
         }
     }
 

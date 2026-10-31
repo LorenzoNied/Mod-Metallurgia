@@ -74,6 +74,7 @@ public class ModClientGameTests implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext context) {
+        if (Boolean.getBoolean("metallurgia.weaponGallery")) return;
         // Portuguese, like the player.
         CompletableFuture<Void> reload = context.computeOnClient(mc -> {
             mc.options.languageCode = "pt_br";

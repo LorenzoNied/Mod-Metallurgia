@@ -8,6 +8,9 @@ import net.minecraft.world.inventory.Slot;
 
 @Mixin(AbstractContainerMenu.class)
 public interface AbstractContainerMenuAccessor {
+    @Invoker("moveItemStackTo")
+    boolean metallurgia$moveItemStackTo(net.minecraft.world.item.ItemStack stack,int start,int end,boolean reverse);
+
     @Invoker("addSlot")
     Slot metallurgia$addSlot(Slot slot);
 }

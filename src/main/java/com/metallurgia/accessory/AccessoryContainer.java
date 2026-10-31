@@ -11,10 +11,11 @@ import net.minecraft.world.item.ItemStack;
  */
 public class AccessoryContainer implements Container {
     private final Player player;
-    private final ItemStack[] local = {ItemStack.EMPTY, ItemStack.EMPTY};
+    private final ItemStack[] local = new ItemStack[Accessories.SLOTS];
 
     public AccessoryContainer(Player player) {
         this.player = player;
+        java.util.Arrays.fill(local,ItemStack.EMPTY);
     }
 
     private boolean server() {
@@ -66,7 +67,7 @@ public class AccessoryContainer implements Container {
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return stack.getItem() instanceof AccessoryItem;
+        return Accessories.accepts(slot,stack);
     }
 
     @Override

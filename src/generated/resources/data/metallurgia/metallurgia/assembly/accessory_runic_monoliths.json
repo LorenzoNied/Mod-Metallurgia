@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "count": 4,
+      "ingredient": "minecraft:chiseled_deepslate"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "result": "metallurgia:accessory_runic_monoliths"
+}

@@ -26,8 +26,8 @@ public abstract class CreativeModeInventoryScreenMixin {
         for (Slot slot : ((AbstractContainerScreen<?>) (Object) this).getMenu().slots) {
             int accessory = AccessoryScreens.creativeAccessoryIndex(slot);
             if (accessory >= 0) {
-                ((SlotAccessor) slot).metallurgia$setX(AccessoryScreens.CREATIVE_X);
-                ((SlotAccessor) slot).metallurgia$setY(AccessoryScreens.CREATIVE_Y + accessory * 27);
+                ((SlotAccessor) slot).metallurgia$setX(AccessoryScreens.creativeX(accessory));
+                ((SlotAccessor) slot).metallurgia$setY(AccessoryScreens.creativeY(accessory));
             }
         }
     }
@@ -36,7 +36,7 @@ public abstract class CreativeModeInventoryScreenMixin {
     private void metallurgia$drawAccessorySlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
         for (Slot slot : screen.getMenu().slots) {
-            if (AccessoryScreens.creativeAccessoryIndex(slot) >= 0 && slot.x == AccessoryScreens.CREATIVE_X) AccessoryScreens.drawSlot(graphics, screen, slot);
+            if (AccessoryScreens.creativeAccessoryIndex(slot) >= 0) AccessoryScreens.drawSlot(graphics, screen, slot);
         }
     }
 }

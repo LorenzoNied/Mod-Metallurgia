@@ -1,0 +1,14 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:totem_of_undying"
+    },
+    {
+      "count": 4,
+      "ingredient": "minecraft:heart_of_the_sea"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "metal": "tempestite",
+  "result": "metallurgia:accessory_guardian_tempestite"
+}

@@ -1,0 +1,14 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:totem_of_undying"
+    },
+    {
+      "count": 4,
+      "ingredient": "minecraft:magma_cream"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "metal": "ignite",
+  "result": "metallurgia:accessory_guardian_ignite"
+}

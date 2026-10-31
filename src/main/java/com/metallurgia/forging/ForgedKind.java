@@ -49,6 +49,10 @@ public enum ForgedKind {
 
     // ---- armor (phase 12) ----
     HELMET(EquipmentSlot.HEAD, "helmet", 0, 11),
+    // Three separately craftable head-slot appearances; each uses the existing helmet stats.
+    SAMURAI_HELMET(EquipmentSlot.HEAD, "samurai_helmet", 0, 11),
+    SAMURAI_MASK(EquipmentSlot.HEAD, "samurai_mask", 0, 11),
+    SAMURAI_HELMET_MASK(EquipmentSlot.HEAD, "samurai_helmet_mask", 0, 11),
     CHESTPLATE(EquipmentSlot.CHEST, "chestplate", 1, 16),
     LEGGINGS(EquipmentSlot.LEGS, "leggings", 2, 15),
     BOOTS(EquipmentSlot.FEET, "boots", 3, 13),
@@ -72,6 +76,10 @@ public enum ForgedKind {
     SCEPTER(Category.GEAR, "scepter");                // casts a beam of its element
 
     /** Fantasy pieces can only be made of legendary metals. */
+    public boolean isSamurai() {
+        return this == SAMURAI_HELMET || this == SAMURAI_MASK || this == SAMURAI_HELMET_MASK;
+    }
+
     public boolean isFantasy() {
         return this == WINGS || this == CROWN || this == HALO || this == HORNS || this == SCEPTER;
     }

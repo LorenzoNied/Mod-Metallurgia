@@ -50,9 +50,12 @@ public class MetallurgiaClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        com.metallurgia.client.WeaponMeshModel.register();
+        com.metallurgia.client.ForgedBowDraw.register();
         registerFluidModels();
         registerScreens();
         registerRenderers();
+        com.metallurgia.client.ForgedArmorRenderer.register();
         // When the server says "open the manual", open the book screen.
         ClientPlayNetworking.registerGlobalReceiver(OpenGuidePayload.TYPE,
                 (payload, context) -> context.client().execute(() -> Minecraft.getInstance().gui.setScreen(new GuideScreen(payload))));
@@ -143,3 +146,4 @@ public class MetallurgiaClient implements ClientModInitializer {
         }
     }
 }
+

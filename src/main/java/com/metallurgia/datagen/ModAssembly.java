@@ -71,6 +71,10 @@ public final class ModAssembly {
                 new AssemblyRecipe(ModRegistries.shapeKey("bow_limb"), 1, List.of(item(Items.STRING, 1), item(Items.TRIPWIRE_HOOK, 1), item(Items.STICK, 2)), ModItems.FORGED_CROSSBOW.get(), 1));
 
         add(context, ForgedKind.HELMET, "plate", 3, rivets(2), item(Items.LEATHER, 1));
+        // Distinct ingredient counts avoid an ambiguous match with the original helmet.
+        add(context, ForgedKind.SAMURAI_HELMET, "plate", 3, rivets(2), item(Items.LEATHER, 2));
+        add(context, ForgedKind.SAMURAI_MASK, "plate", 2, rivets(2), item(Items.LEATHER, 1), item(Items.BONE, 2));
+        add(context, ForgedKind.SAMURAI_HELMET_MASK, "plate", 4, rivets(4), item(Items.LEATHER, 2), item(Items.BONE, 2));
         add(context, ForgedKind.CHESTPLATE, "plate", 4, rivets(4), item(Items.LEATHER, 2));
         add(context, ForgedKind.LEGGINGS, "plate", 4, rivets(4), item(Items.LEATHER, 2));
         add(context, ForgedKind.BOOTS, "plate", 2, rivets(2), item(Items.LEATHER, 1));
@@ -99,8 +103,11 @@ public final class ModAssembly {
         add(context, ForgedKind.SCEPTER, "handle", 1, item(Items.GOLD_INGOT, 1), rivets(1));
         // Accessories: a cast accessory core (legendary metals only) + the item that gives the effect.
         for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
+            if(effect.isArmorAdornment())continue; // These cosmetic items use their own crafting-table recipes.
             context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, effect.itemId())),
-                    new AssemblyRecipe(ModRegistries.shapeKey("accessory_core"), 1, List.of(item(effect.extra, 1)), ModItems.ACCESSORIES.get(effect).get(), 1));
+                    effect.guardianMetal == null
+                            ? new AssemblyRecipe(ModRegistries.shapeKey("accessory_core"), 1, List.of(item(effect.extra, effect.extraCount())), ModItems.ACCESSORIES.get(effect).get(), 1)
+                            : new AssemblyRecipe(ModRegistries.shapeKey("accessory_core"), 1, List.of(item(Items.TOTEM_OF_UNDYING, 1), item(effect.extra, 4)), ModItems.ACCESSORIES.get(effect).get(), 1, java.util.Optional.of(effect.guardianMetal)));
         }
         // Chainmail: mail rings (drawplate) + leather lining.
         add(context, ForgedKind.MAIL_COIF, "rings", 10, item(Items.LEATHER, 1));

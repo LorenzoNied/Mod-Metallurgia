@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "metallurgia:item/accessory_armor_hair_style_spectral_mane",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": 11909086
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

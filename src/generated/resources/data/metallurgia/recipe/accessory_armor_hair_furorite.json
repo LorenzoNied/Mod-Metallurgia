@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:string",
+    "C": "minecraft:amethyst_shard",
+    "G": "minecraft:string",
+    "M": "metallurgia:furorite_ingot"
+  },
+  "pattern": [
+    "GMG",
+    "ACA",
+    "GMG"
+  ],
+  "result": {
+    "id": "metallurgia:accessory_armor_hair_furorite"
+  }
+}

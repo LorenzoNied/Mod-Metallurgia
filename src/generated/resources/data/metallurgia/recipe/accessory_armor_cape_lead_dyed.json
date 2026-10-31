@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "dyed_cosmetics",
+  "result": {
+    "id": "metallurgia:accessory_armor_cape_lead"
+  },
+  "target": "metallurgia:accessory_armor_cape_lead"
+}

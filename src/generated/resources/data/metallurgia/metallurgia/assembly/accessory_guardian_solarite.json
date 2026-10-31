@@ -1,0 +1,14 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:totem_of_undying"
+    },
+    {
+      "count": 4,
+      "ingredient": "minecraft:glowstone_dust"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "metal": "solarite",
+  "result": "metallurgia:accessory_guardian_solarite"
+}

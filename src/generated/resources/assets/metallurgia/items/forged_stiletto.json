@@ -5,46 +5,755 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/iron/stiletto"
+          "model": "metallurgia:item/weapons/tin/stiletto"
         },
-        "when": "iron"
+        "when": "tin"
       },
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/silver/stiletto"
+          "model": "metallurgia:item/weapons/lead/stiletto"
+        },
+        "when": "lead"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/zinc/stiletto"
+        },
+        "when": "zinc"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/silver/stiletto"
         },
         "when": "silver"
       },
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/brasanium/stiletto"
+          "model": "metallurgia:item/weapons/nickel/stiletto"
+        },
+        "when": "nickel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/cobalt/stiletto"
+        },
+        "when": "cobalt"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/titanium/stiletto"
+        },
+        "when": "titanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/platinum/stiletto"
+        },
+        "when": "platinum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/brasanium/stiletto"
         },
         "when": "brasanium"
       },
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/astralium/stiletto"
+          "model": "metallurgia:item/weapons/umbralium/stiletto"
+        },
+        "when": "umbralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tungsten/stiletto"
+        },
+        "when": "tungsten"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/astralium/stiletto"
         },
         "when": "astralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/chromium/stiletto"
+        },
+        "when": "chromium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/bismuth/stiletto"
+        },
+        "when": "bismuth"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/orichalcum/stiletto"
+        },
+        "when": "orichalcum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/mithril/stiletto"
+        },
+        "when": "mithril"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/adamantite/stiletto"
+        },
+        "when": "adamantite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/luminium/stiletto"
+        },
+        "when": "luminium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ignite/stiletto"
+        },
+        "when": "ignite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/glacite/stiletto"
+        },
+        "when": "glacite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/umbrite/stiletto"
+        },
+        "when": "umbrite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/solarite/stiletto"
+        },
+        "when": "solarite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/fulgurite/stiletto"
+        },
+        "when": "fulgurite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/abyssite/stiletto"
+        },
+        "when": "abyssite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/resolvite/stiletto"
+        },
+        "when": "resolvite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/couragite/stiletto"
+        },
+        "when": "couragite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/furorite/stiletto"
+        },
+        "when": "furorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/esperite/stiletto"
+        },
+        "when": "esperite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/gold/stiletto"
+        },
+        "when": "gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/copper/stiletto"
+        },
+        "when": "copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/iron/stiletto"
+        },
+        "when": "iron"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/bronze/stiletto"
+        },
+        "when": "bronze"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/brass/stiletto"
+        },
+        "when": "brass"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/electrum/stiletto"
+        },
+        "when": "electrum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/steel/stiletto"
+        },
+        "when": "steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/nickel_steel/stiletto"
+        },
+        "when": "nickel_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tungsten_carbide/stiletto"
+        },
+        "when": "tungsten_carbide"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/aurorite/stiletto"
+        },
+        "when": "aurorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/stainless_steel/stiletto"
+        },
+        "when": "stainless_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/damascus_steel/stiletto"
+        },
+        "when": "damascus_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/vaporite/stiletto"
+        },
+        "when": "vaporite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/eclipsite/stiletto"
+        },
+        "when": "eclipsite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tempestite/stiletto"
+        },
+        "when": "tempestite"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/stiletto_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/stiletto_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/stiletto_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/stiletto_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/astral_crystal/stiletto"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "astral_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/stiletto_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/stiletto_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/stiletto_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/stiletto_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/animic_crystal/stiletto"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "animic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/stiletto_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/stiletto_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/stiletto_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/stiletto_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/prismatic_crystal/stiletto"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "prismatic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ascendite/stiletto"
+        },
+        "when": "ascendite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/valorite/stiletto"
+        },
+        "when": "valorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/cataclysmite/stiletto"
+        },
+        "when": "cataclysmite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/infernite/stiletto"
+        },
+        "when": "infernite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/jade/stiletto"
+        },
+        "when": "jade"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ruby/stiletto"
+        },
+        "when": "ruby"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/sapphire/stiletto"
+        },
+        "when": "sapphire"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/topaz/stiletto"
+        },
+        "when": "topaz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/emerald/stiletto"
+        },
+        "when": "emerald"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/amethyst/stiletto"
+        },
+        "when": "amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/quartz/stiletto"
+        },
+        "when": "quartz"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/stiletto_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/stiletto_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/stiletto_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/stiletto_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ethereal_crystal/stiletto"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "ethereal_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/stiletto_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/stiletto_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/stiletto_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/stiletto_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/blood_crystal/stiletto"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "blood_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/stiletto_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/stiletto_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/stiletto_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/stiletto_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/void_crystal/stiletto"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "void_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/stiletto_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/stiletto_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/stiletto_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/stiletto_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solar_crystal/stiletto"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "solar_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/stiletto_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/stiletto_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/stiletto_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/stiletto_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacial_crystal/stiletto"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "glacial_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/stiletto_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/stiletto_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/stiletto_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/stiletto_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/spirit_crystal/stiletto"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "spirit_crystal"
       }
     ],
     "component": "metallurgia:cast_metal",
     "fallback": {
       "type": "minecraft:model",
-      "model": "metallurgia:item/forged3d/stiletto",
-      "tints": [
-        {
-          "type": "minecraft:constant",
-          "value": -1
-        },
-        {
-          "type": "minecraft:custom_model_data",
-          "default": 10526880
-        }
-      ]
+      "model": "metallurgia:item/weapons/iron/stiletto"
     },
     "property": "minecraft:component"
   }

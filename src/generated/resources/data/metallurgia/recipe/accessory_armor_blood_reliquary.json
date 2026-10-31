@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:nether_wart",
+    "C": "minecraft:amethyst_shard",
+    "G": "minecraft:gold_nugget",
+    "M": "metallurgia:blood_crystal"
+  },
+  "pattern": [
+    "GMG",
+    "ACA",
+    "GMG"
+  ],
+  "result": {
+    "id": "metallurgia:accessory_armor_blood_reliquary"
+  }
+}

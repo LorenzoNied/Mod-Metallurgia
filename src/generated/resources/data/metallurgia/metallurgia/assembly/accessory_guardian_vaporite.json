@@ -1,0 +1,14 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:totem_of_undying"
+    },
+    {
+      "count": 4,
+      "ingredient": "minecraft:ghast_tear"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "metal": "vaporite",
+  "result": "metallurgia:accessory_guardian_vaporite"
+}

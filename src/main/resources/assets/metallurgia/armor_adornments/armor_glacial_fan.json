@@ -1,0 +1,2942 @@
+{
+  "format_version": 5,
+  "id": "armor_glacial_fan",
+  "name": "Cristal Glacial",
+  "style": "frost",
+  "effect": "frost",
+  "legendary": true,
+  "palette": {
+    "metal": "#A6C8E4",
+    "trim": "#ECF9FF",
+    "cloth": "#294A83",
+    "accent": "#73DCFF",
+    "ivory": "#F0E8D3",
+    "edge": "#19212D"
+  },
+  "texture_size": [
+    256,
+    384
+  ],
+  "uv_scale": 1,
+  "uv_absolute": true,
+  "animation": {
+    "frames": 16,
+    "ticks_per_frame": 3
+  },
+  "cubes": [
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_royal_fan_220",
+      "from": [
+        4.287441,
+        -4.681181,
+        14.076164
+      ],
+      "to": [
+        5.687441,
+        6.095369,
+        15.476164
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        5.349259619402177,
+        0,
+        120.10940222174398
+      ],
+      "material": "ivory",
+      "uv": [
+        138,
+        77
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          140,
+          77
+        ],
+        [
+          142,
+          77
+        ],
+        [
+          138,
+          79
+        ],
+        [
+          140,
+          79
+        ],
+        [
+          142,
+          79
+        ],
+        [
+          144,
+          79
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism0_221",
+      "from": [
+        4.131747,
+        0.495535,
+        14.75
+      ],
+      "to": [
+        6.631747,
+        4.017953,
+        17.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        123.06038583929644
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        204,
+        84
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          207,
+          84
+        ],
+        [
+          210,
+          84
+        ],
+        [
+          204,
+          87
+        ],
+        [
+          207,
+          87
+        ],
+        [
+          210,
+          87
+        ],
+        [
+          213,
+          87
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism1_222",
+      "from": [
+        4.406747,
+        3.582129,
+        15.025
+      ],
+      "to": [
+        6.356747,
+        6.410064,
+        16.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        123.06038583929643
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        166,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          168,
+          118
+        ],
+        [
+          170,
+          118
+        ],
+        [
+          166,
+          120
+        ],
+        [
+          168,
+          120
+        ],
+        [
+          170,
+          120
+        ],
+        [
+          172,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism2_223",
+      "from": [
+        4.819247,
+        6.051405,
+        15.4375
+      ],
+      "to": [
+        5.944247,
+        7.799032,
+        16.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        123.06038583929643
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        36,
+        103
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          38,
+          103
+        ],
+        [
+          40,
+          103
+        ],
+        [
+          36,
+          105
+        ],
+        [
+          38,
+          105
+        ],
+        [
+          40,
+          105
+        ],
+        [
+          42,
+          105
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism3_224",
+      "from": [
+        5.156747,
+        7.440372,
+        15.775
+      ],
+      "to": [
+        5.606747,
+        8.262021,
+        16.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        123.06038583929643
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          19,
+          126
+        ],
+        [
+          20,
+          126
+        ],
+        [
+          18,
+          127
+        ],
+        [
+          19,
+          127
+        ],
+        [
+          20,
+          127
+        ],
+        [
+          21,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_inlay_225",
+      "from": [
+        -4.869437,
+        0.902252,
+        15.3
+      ],
+      "to": [
+        -3.569437,
+        3.602252,
+        16.1
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        67.5
+      ],
+      "material": "accent",
+      "uv": [
+        30,
+        111
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          31,
+          111
+        ],
+        [
+          33,
+          111
+        ],
+        [
+          30,
+          112
+        ],
+        [
+          31,
+          112
+        ],
+        [
+          33,
+          112
+        ],
+        [
+          34,
+          112
+        ]
+      ],
+      "emissive_uv": [
+        22,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          23,
+          2
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          26,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_royal_fan_226",
+      "from": [
+        3.028186,
+        -6.246523,
+        14.232637
+      ],
+      "to": [
+        4.428186,
+        6.010033,
+        15.632637
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        4.699119464369831,
+        0,
+        144.46232220802563
+      ],
+      "material": "ivory",
+      "uv": [
+        26,
+        61
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          28,
+          61
+        ],
+        [
+          30,
+          61
+        ],
+        [
+          26,
+          63
+        ],
+        [
+          28,
+          63
+        ],
+        [
+          30,
+          63
+        ],
+        [
+          32,
+          63
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism0_227",
+      "from": [
+        2.844425,
+        -0.288319,
+        14.75
+      ],
+      "to": [
+        5.344425,
+        3.910476,
+        17.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        147.52880770915152
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        74
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          191,
+          74
+        ],
+        [
+          194,
+          74
+        ],
+        [
+          188,
+          77
+        ],
+        [
+          191,
+          77
+        ],
+        [
+          194,
+          77
+        ],
+        [
+          197,
+          77
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism1_228",
+      "from": [
+        3.119425,
+        3.399498,
+        15.025
+      ],
+      "to": [
+        5.069425,
+        6.768534,
+        16.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        147.52880770915152
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        222,
+        116
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          224,
+          116
+        ],
+        [
+          226,
+          116
+        ],
+        [
+          222,
+          118
+        ],
+        [
+          224,
+          118
+        ],
+        [
+          226,
+          118
+        ],
+        [
+          228,
+          118
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism2_229",
+      "from": [
+        3.531925,
+        6.349753,
+        15.4375
+      ],
+      "to": [
+        4.656925,
+        8.428052,
+        16.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        147.52880770915152
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        166,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          168,
+          118
+        ],
+        [
+          170,
+          118
+        ],
+        [
+          166,
+          120
+        ],
+        [
+          168,
+          120
+        ],
+        [
+          170,
+          120
+        ],
+        [
+          172,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism3_230",
+      "from": [
+        3.869425,
+        8.009271,
+        15.775
+      ],
+      "to": [
+        4.319425,
+        8.981225,
+        16.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        147.52880770915152
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          19,
+          126
+        ],
+        [
+          20,
+          126
+        ],
+        [
+          18,
+          127
+        ],
+        [
+          19,
+          127
+        ],
+        [
+          20,
+          127
+        ],
+        [
+          21,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_inlay_231",
+      "from": [
+        -9.614466,
+        -6.314466,
+        15.3
+      ],
+      "to": [
+        -8.314466,
+        -3.614466,
+        16.1
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45.0
+      ],
+      "material": "accent",
+      "uv": [
+        30,
+        111
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          31,
+          111
+        ],
+        [
+          33,
+          111
+        ],
+        [
+          30,
+          112
+        ],
+        [
+          31,
+          112
+        ],
+        [
+          33,
+          112
+        ],
+        [
+          34,
+          112
+        ]
+      ],
+      "emissive_uv": [
+        22,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          23,
+          2
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          26,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_royal_fan_232",
+      "from": [
+        1.242776,
+        -6.921529,
+        14.289585
+      ],
+      "to": [
+        2.642776,
+        6.654044,
+        15.689585
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        4.239976154197528,
+        0,
+        163.51826195054937
+      ],
+      "material": "ivory",
+      "uv": [
+        246,
+        75
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          248,
+          75
+        ],
+        [
+          250,
+          75
+        ],
+        [
+          246,
+          77
+        ],
+        [
+          248,
+          77
+        ],
+        [
+          250,
+          77
+        ],
+        [
+          252,
+          77
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism0_233",
+      "from": [
+        0.899072,
+        -0.164075,
+        14.75
+      ],
+      "to": [
+        3.399072,
+        4.615334,
+        17.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        165.23326126113517
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        74
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          191,
+          74
+        ],
+        [
+          194,
+          74
+        ],
+        [
+          188,
+          77
+        ],
+        [
+          191,
+          77
+        ],
+        [
+          194,
+          77
+        ],
+        [
+          197,
+          77
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism1_234",
+      "from": [
+        1.174072,
+        4.039844,
+        15.025
+      ],
+      "to": [
+        3.124072,
+        7.873371,
+        16.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        165.23326126113517
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        222,
+        116
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          224,
+          116
+        ],
+        [
+          226,
+          116
+        ],
+        [
+          222,
+          118
+        ],
+        [
+          224,
+          118
+        ],
+        [
+          226,
+          118
+        ],
+        [
+          228,
+          118
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism2_235",
+      "from": [
+        1.586572,
+        7.40298,
+        15.4375
+      ],
+      "to": [
+        2.711572,
+        9.765135,
+        16.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        165.23326126113517
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        166,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          168,
+          118
+        ],
+        [
+          170,
+          118
+        ],
+        [
+          166,
+          120
+        ],
+        [
+          168,
+          120
+        ],
+        [
+          170,
+          120
+        ],
+        [
+          172,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism3_236",
+      "from": [
+        1.924072,
+        9.294743,
+        15.775
+      ],
+      "to": [
+        2.374072,
+        10.395723,
+        16.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        165.23326126113514
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        124
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          151,
+          124
+        ],
+        [
+          152,
+          124
+        ],
+        [
+          150,
+          125
+        ],
+        [
+          151,
+          125
+        ],
+        [
+          152,
+          125
+        ],
+        [
+          153,
+          125
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_inlay_237",
+      "from": [
+        -7.575418,
+        -14.069437,
+        15.3
+      ],
+      "to": [
+        -6.275418,
+        -11.369437,
+        16.1
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        22.5
+      ],
+      "material": "accent",
+      "uv": [
+        30,
+        111
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          31,
+          111
+        ],
+        [
+          33,
+          111
+        ],
+        [
+          30,
+          112
+        ],
+        [
+          31,
+          112
+        ],
+        [
+          33,
+          112
+        ],
+        [
+          34,
+          112
+        ]
+      ],
+      "emissive_uv": [
+        22,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          23,
+          2
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          26,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_royal_fan_238",
+      "from": [
+        -0.7,
+        -7.096247,
+        14.302541
+      ],
+      "to": [
+        0.7,
+        6.989422,
+        15.702541
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        4.0856167799748775,
+        0,
+        -180.0
+      ],
+      "material": "ivory",
+      "uv": [
+        234,
+        75
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          236,
+          75
+        ],
+        [
+          238,
+          75
+        ],
+        [
+          234,
+          77
+        ],
+        [
+          236,
+          77
+        ],
+        [
+          238,
+          77
+        ],
+        [
+          240,
+          77
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism0_239",
+      "from": [
+        -1.25,
+        -0.025,
+        14.75
+      ],
+      "to": [
+        1.25,
+        4.975,
+        17.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        74
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          191,
+          74
+        ],
+        [
+          194,
+          74
+        ],
+        [
+          188,
+          77
+        ],
+        [
+          191,
+          77
+        ],
+        [
+          194,
+          77
+        ],
+        [
+          197,
+          77
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism1_240",
+      "from": [
+        -0.975,
+        4.375,
+        15.025
+      ],
+      "to": [
+        0.975,
+        8.385,
+        16.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        180,
+        107
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          182,
+          107
+        ],
+        [
+          184,
+          107
+        ],
+        [
+          180,
+          109
+        ],
+        [
+          182,
+          109
+        ],
+        [
+          184,
+          109
+        ],
+        [
+          186,
+          109
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism2_241",
+      "from": [
+        -0.5625,
+        7.895,
+        15.4375
+      ],
+      "to": [
+        0.5625,
+        10.365,
+        16.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        166,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          168,
+          118
+        ],
+        [
+          170,
+          118
+        ],
+        [
+          166,
+          120
+        ],
+        [
+          168,
+          120
+        ],
+        [
+          170,
+          120
+        ],
+        [
+          172,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism3_242",
+      "from": [
+        -0.225,
+        9.875,
+        15.775
+      ],
+      "to": [
+        0.225,
+        11.025,
+        16.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        124
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          151,
+          124
+        ],
+        [
+          152,
+          124
+        ],
+        [
+          150,
+          125
+        ],
+        [
+          151,
+          125
+        ],
+        [
+          152,
+          125
+        ],
+        [
+          153,
+          125
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_inlay_243",
+      "from": [
+        -0.65,
+        -17.35,
+        15.3
+      ],
+      "to": [
+        0.65,
+        -14.65,
+        16.1
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        30,
+        111
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          31,
+          111
+        ],
+        [
+          33,
+          111
+        ],
+        [
+          30,
+          112
+        ],
+        [
+          31,
+          112
+        ],
+        [
+          33,
+          112
+        ],
+        [
+          34,
+          112
+        ]
+      ],
+      "emissive_uv": [
+        22,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          23,
+          2
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          26,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_royal_fan_244",
+      "from": [
+        -2.642776,
+        -6.921529,
+        14.289585
+      ],
+      "to": [
+        -1.242776,
+        6.654044,
+        15.689585
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        4.239976154197528,
+        0,
+        -163.51826195054937
+      ],
+      "material": "ivory",
+      "uv": [
+        246,
+        75
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          248,
+          75
+        ],
+        [
+          250,
+          75
+        ],
+        [
+          246,
+          77
+        ],
+        [
+          248,
+          77
+        ],
+        [
+          250,
+          77
+        ],
+        [
+          252,
+          77
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism0_245",
+      "from": [
+        -3.399072,
+        -0.164075,
+        14.75
+      ],
+      "to": [
+        -0.899072,
+        4.615334,
+        17.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -165.23326126113517
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        74
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          191,
+          74
+        ],
+        [
+          194,
+          74
+        ],
+        [
+          188,
+          77
+        ],
+        [
+          191,
+          77
+        ],
+        [
+          194,
+          77
+        ],
+        [
+          197,
+          77
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism1_246",
+      "from": [
+        -3.124072,
+        4.039844,
+        15.025
+      ],
+      "to": [
+        -1.174072,
+        7.873371,
+        16.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -165.23326126113517
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        222,
+        116
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          224,
+          116
+        ],
+        [
+          226,
+          116
+        ],
+        [
+          222,
+          118
+        ],
+        [
+          224,
+          118
+        ],
+        [
+          226,
+          118
+        ],
+        [
+          228,
+          118
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism2_247",
+      "from": [
+        -2.711572,
+        7.40298,
+        15.4375
+      ],
+      "to": [
+        -1.586572,
+        9.765135,
+        16.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -165.23326126113517
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        166,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          168,
+          118
+        ],
+        [
+          170,
+          118
+        ],
+        [
+          166,
+          120
+        ],
+        [
+          168,
+          120
+        ],
+        [
+          170,
+          120
+        ],
+        [
+          172,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism3_248",
+      "from": [
+        -2.374072,
+        9.294743,
+        15.775
+      ],
+      "to": [
+        -1.924072,
+        10.395723,
+        16.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -165.23326126113514
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        124
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          151,
+          124
+        ],
+        [
+          152,
+          124
+        ],
+        [
+          150,
+          125
+        ],
+        [
+          151,
+          125
+        ],
+        [
+          152,
+          125
+        ],
+        [
+          153,
+          125
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_inlay_249",
+      "from": [
+        6.275418,
+        -14.069437,
+        15.3
+      ],
+      "to": [
+        7.575418,
+        -11.369437,
+        16.1
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -22.5
+      ],
+      "material": "accent",
+      "uv": [
+        30,
+        111
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          31,
+          111
+        ],
+        [
+          33,
+          111
+        ],
+        [
+          30,
+          112
+        ],
+        [
+          31,
+          112
+        ],
+        [
+          33,
+          112
+        ],
+        [
+          34,
+          112
+        ]
+      ],
+      "emissive_uv": [
+        22,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          23,
+          2
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          26,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_royal_fan_250",
+      "from": [
+        -4.428186,
+        -6.246523,
+        14.232637
+      ],
+      "to": [
+        -3.028186,
+        6.010033,
+        15.632637
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        4.699119464369831,
+        0,
+        -144.46232220802563
+      ],
+      "material": "ivory",
+      "uv": [
+        26,
+        61
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          28,
+          61
+        ],
+        [
+          30,
+          61
+        ],
+        [
+          26,
+          63
+        ],
+        [
+          28,
+          63
+        ],
+        [
+          30,
+          63
+        ],
+        [
+          32,
+          63
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism0_251",
+      "from": [
+        -5.344425,
+        -0.288319,
+        14.75
+      ],
+      "to": [
+        -2.844425,
+        3.910476,
+        17.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -147.52880770915152
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        74
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          191,
+          74
+        ],
+        [
+          194,
+          74
+        ],
+        [
+          188,
+          77
+        ],
+        [
+          191,
+          77
+        ],
+        [
+          194,
+          77
+        ],
+        [
+          197,
+          77
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism1_252",
+      "from": [
+        -5.069425,
+        3.399498,
+        15.025
+      ],
+      "to": [
+        -3.119425,
+        6.768534,
+        16.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -147.52880770915152
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        222,
+        116
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          224,
+          116
+        ],
+        [
+          226,
+          116
+        ],
+        [
+          222,
+          118
+        ],
+        [
+          224,
+          118
+        ],
+        [
+          226,
+          118
+        ],
+        [
+          228,
+          118
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism2_253",
+      "from": [
+        -4.656925,
+        6.349753,
+        15.4375
+      ],
+      "to": [
+        -3.531925,
+        8.428052,
+        16.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -147.52880770915152
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        166,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          168,
+          118
+        ],
+        [
+          170,
+          118
+        ],
+        [
+          166,
+          120
+        ],
+        [
+          168,
+          120
+        ],
+        [
+          170,
+          120
+        ],
+        [
+          172,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism3_254",
+      "from": [
+        -4.319425,
+        8.009271,
+        15.775
+      ],
+      "to": [
+        -3.869425,
+        8.981225,
+        16.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -147.52880770915152
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          19,
+          126
+        ],
+        [
+          20,
+          126
+        ],
+        [
+          18,
+          127
+        ],
+        [
+          19,
+          127
+        ],
+        [
+          20,
+          127
+        ],
+        [
+          21,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_inlay_255",
+      "from": [
+        8.314466,
+        -6.314466,
+        15.3
+      ],
+      "to": [
+        9.614466,
+        -3.614466,
+        16.1
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -45.0
+      ],
+      "material": "accent",
+      "uv": [
+        30,
+        111
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          31,
+          111
+        ],
+        [
+          33,
+          111
+        ],
+        [
+          30,
+          112
+        ],
+        [
+          31,
+          112
+        ],
+        [
+          33,
+          112
+        ],
+        [
+          34,
+          112
+        ]
+      ],
+      "emissive_uv": [
+        22,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          23,
+          2
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          26,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_royal_fan_256",
+      "from": [
+        -5.687441,
+        -4.681181,
+        14.076164
+      ],
+      "to": [
+        -4.287441,
+        6.095369,
+        15.476164
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        5.349259619402177,
+        0,
+        -120.10940222174398
+      ],
+      "material": "ivory",
+      "uv": [
+        138,
+        77
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          140,
+          77
+        ],
+        [
+          142,
+          77
+        ],
+        [
+          138,
+          79
+        ],
+        [
+          140,
+          79
+        ],
+        [
+          142,
+          79
+        ],
+        [
+          144,
+          79
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism0_257",
+      "from": [
+        -6.631747,
+        0.495535,
+        14.75
+      ],
+      "to": [
+        -4.131747,
+        4.017953,
+        17.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -123.06038583929644
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        204,
+        84
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          207,
+          84
+        ],
+        [
+          210,
+          84
+        ],
+        [
+          204,
+          87
+        ],
+        [
+          207,
+          87
+        ],
+        [
+          210,
+          87
+        ],
+        [
+          213,
+          87
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism1_258",
+      "from": [
+        -6.356747,
+        3.582129,
+        15.025
+      ],
+      "to": [
+        -4.406747,
+        6.410064,
+        16.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -123.06038583929643
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        166,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          168,
+          118
+        ],
+        [
+          170,
+          118
+        ],
+        [
+          166,
+          120
+        ],
+        [
+          168,
+          120
+        ],
+        [
+          170,
+          120
+        ],
+        [
+          172,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism2_259",
+      "from": [
+        -5.944247,
+        6.051405,
+        15.4375
+      ],
+      "to": [
+        -4.819247,
+        7.799032,
+        16.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -123.06038583929643
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        36,
+        103
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          38,
+          103
+        ],
+        [
+          40,
+          103
+        ],
+        [
+          36,
+          105
+        ],
+        [
+          38,
+          105
+        ],
+        [
+          40,
+          105
+        ],
+        [
+          42,
+          105
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_prism3_260",
+      "from": [
+        -5.606747,
+        7.440372,
+        15.775
+      ],
+      "to": [
+        -5.156747,
+        8.262021,
+        16.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -123.06038583929643
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          19,
+          126
+        ],
+        [
+          20,
+          126
+        ],
+        [
+          18,
+          127
+        ],
+        [
+          19,
+          127
+        ],
+        [
+          20,
+          127
+        ],
+        [
+          21,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_glacial_fan_inlay_261",
+      "from": [
+        3.569437,
+        0.902252,
+        15.3
+      ],
+      "to": [
+        4.869437,
+        3.602252,
+        16.1
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -67.5
+      ],
+      "material": "accent",
+      "uv": [
+        30,
+        111
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          31,
+          111
+        ],
+        [
+          33,
+          111
+        ],
+        [
+          30,
+          112
+        ],
+        [
+          31,
+          112
+        ],
+        [
+          33,
+          112
+        ],
+        [
+          34,
+          112
+        ]
+      ],
+      "emissive_uv": [
+        22,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          23,
+          2
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          26,
+          3
+        ]
+      ]
+    }
+  ],
+  "variants": {},
+  "visual_tier": 5,
+  "authorship": {
+    "geometry": "original procedural construction for Metallurgia",
+    "texture": "original limited palette pixel art, 1 texel per model unit",
+    "reference": "Detail construction studied in user supplied mods; original geometry, original pixel textures, no third party meshes or UVs"
+  },
+  "emissive_texture_size": [
+    64,
+    64
+  ],
+  "emissive_materials": [
+    "accent"
+  ],
+  "source_metal": "glacial_crystal",
+  "cosmetic": true
+}

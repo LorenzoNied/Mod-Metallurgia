@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "metallurgia:item/accessory_armor_hair_couragite",
+    "layer1": "metallurgia:item/accessory_armor_hair_couragite_hardware"
+  }
+}

@@ -50,6 +50,7 @@ public class Metallurgia implements ModInitializer {
         ModCreativeTabs.TABS.register();
         ModRegistries.register();
         ModDataMaps.register();
+        com.metallurgia.registry.ModArmorParticles.register();
         ModOreGeneration.register();
         GuideEvents.register();
         com.metallurgia.guide.GuideProgress.register(); // the manual grows: found materials, read chapters

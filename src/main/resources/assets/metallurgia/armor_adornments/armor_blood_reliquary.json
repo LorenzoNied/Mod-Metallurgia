@@ -1,0 +1,6454 @@
+{
+  "format_version": 5,
+  "id": "armor_blood_reliquary",
+  "name": "Cristal de Sangue",
+  "style": "demon",
+  "effect": "demon",
+  "legendary": true,
+  "palette": {
+    "metal": "#3B2632",
+    "trim": "#BE9F69",
+    "cloth": "#72142A",
+    "accent": "#FF304C",
+    "ivory": "#F0E8D3",
+    "edge": "#19212D"
+  },
+  "texture_size": [
+    256,
+    512
+  ],
+  "uv_scale": 1,
+  "uv_absolute": true,
+  "animation": {
+    "frames": 16,
+    "ticks_per_frame": 3
+  },
+  "cubes": [
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_256",
+      "from": [
+        10.953401,
+        -12.529336,
+        16.486601
+      ],
+      "to": [
+        13.253401,
+        -1.033812,
+        18.486601
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        5.012346376969023,
+        0,
+        127.87498365109822
+      ],
+      "material": "trim",
+      "uv": [
+        38,
+        100
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          40,
+          100
+        ],
+        [
+          43,
+          100
+        ],
+        [
+          38,
+          102
+        ],
+        [
+          40,
+          102
+        ],
+        [
+          43,
+          102
+        ],
+        [
+          45,
+          102
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_257",
+      "from": [
+        12.15537,
+        -9.656174,
+        17.13
+      ],
+      "to": [
+        14.15637,
+        1.79558,
+        18.87
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        164.74488129694222
+      ],
+      "material": "trim",
+      "uv": [
+        38,
+        100
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          40,
+          100
+        ],
+        [
+          43,
+          100
+        ],
+        [
+          38,
+          102
+        ],
+        [
+          40,
+          102
+        ],
+        [
+          43,
+          102
+        ],
+        [
+          45,
+          102
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_258",
+      "from": [
+        14.801476,
+        -9.261068,
+        17.26
+      ],
+      "to": [
+        16.503476,
+        1.969272,
+        18.74
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -153.434948822922
+      ],
+      "material": "trim",
+      "uv": [
+        52,
+        114
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          54,
+          114
+        ],
+        [
+          56,
+          114
+        ],
+        [
+          52,
+          116
+        ],
+        [
+          54,
+          116
+        ],
+        [
+          56,
+          116
+        ],
+        [
+          58,
+          116
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_259",
+      "from": [
+        16.691027,
+        -11.768416,
+        17.39
+      ],
+      "to": [
+        18.094027,
+        -5.393861,
+        18.61
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -108.43494882292202
+      ],
+      "material": "trim",
+      "uv": [
+        218,
+        105
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          220,
+          105
+        ],
+        [
+          222,
+          105
+        ],
+        [
+          218,
+          107
+        ],
+        [
+          220,
+          107
+        ],
+        [
+          222,
+          107
+        ],
+        [
+          224,
+          107
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_point0_260",
+      "from": [
+        16.840527,
+        -5.443861,
+        17.448
+      ],
+      "to": [
+        17.944527,
+        -4.682349,
+        18.552
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -108.43494882292212
+      ],
+      "material": "trim",
+      "uv": [
+        94,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          96,
+          126
+        ],
+        [
+          98,
+          126
+        ],
+        [
+          94,
+          128
+        ],
+        [
+          96,
+          128
+        ],
+        [
+          98,
+          128
+        ],
+        [
+          100,
+          128
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_point1_261",
+      "from": [
+        16.961967,
+        -4.811406,
+        17.56944
+      ],
+      "to": [
+        17.823087,
+        -4.192196,
+        18.43056
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -108.43494882292198
+      ],
+      "material": "trim",
+      "uv": [
+        164,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          165,
+          126
+        ],
+        [
+          166,
+          126
+        ],
+        [
+          164,
+          127
+        ],
+        [
+          165,
+          127
+        ],
+        [
+          166,
+          127
+        ],
+        [
+          167,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_point2_262",
+      "from": [
+        17.144127,
+        -4.305441,
+        17.7516
+      ],
+      "to": [
+        17.640927,
+        -3.907591,
+        18.2484
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -108.43494882292192
+      ],
+      "material": "trim",
+      "uv": [
+        164,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          165,
+          126
+        ],
+        [
+          166,
+          126
+        ],
+        [
+          164,
+          127
+        ],
+        [
+          165,
+          127
+        ],
+        [
+          166,
+          127
+        ],
+        [
+          167,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_point3_263",
+      "from": [
+        17.217527,
+        -4.020836,
+        17.825
+      ],
+      "to": [
+        17.567527,
+        -3.812722,
+        18.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -108.43494882292228
+      ],
+      "material": "trim",
+      "uv": [
+        164,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          165,
+          126
+        ],
+        [
+          166,
+          126
+        ],
+        [
+          164,
+          127
+        ],
+        [
+          165,
+          127
+        ],
+        [
+          166,
+          127
+        ],
+        [
+          167,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_264",
+      "from": [
+        10.763708,
+        -12.452204,
+        18.058409
+      ],
+      "to": [
+        11.863708,
+        -2.45233,
+        19.058409
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        5.768181186188222,
+        0,
+        135.0
+      ],
+      "material": "metal",
+      "uv": [
+        138,
+        99
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          139,
+          99
+        ],
+        [
+          141,
+          99
+        ],
+        [
+          138,
+          100
+        ],
+        [
+          139,
+          100
+        ],
+        [
+          141,
+          100
+        ],
+        [
+          142,
+          100
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_265",
+      "from": [
+        11.405746,
+        -9.207821,
+        18.565
+      ],
+      "to": [
+        12.362746,
+        1.149943,
+        19.435
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        165.96375653207352
+      ],
+      "material": "metal",
+      "uv": [
+        124,
+        46
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          46
+        ],
+        [
+          126,
+          46
+        ],
+        [
+          124,
+          47
+        ],
+        [
+          125,
+          47
+        ],
+        [
+          126,
+          47
+        ],
+        [
+          127,
+          47
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_266",
+      "from": [
+        13.810576,
+        -9.285649,
+        18.63
+      ],
+      "to": [
+        14.624576,
+        -0.056869,
+        19.37
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -150.64224645720873
+      ],
+      "material": "metal",
+      "uv": [
+        50,
+        132
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          51,
+          132
+        ],
+        [
+          52,
+          132
+        ],
+        [
+          50,
+          133
+        ],
+        [
+          51,
+          133
+        ],
+        [
+          52,
+          133
+        ],
+        [
+          53,
+          133
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_point0_267",
+      "from": [
+        13.953576,
+        -0.106869,
+        18.736
+      ],
+      "to": [
+        14.481576,
+        0.975744,
+        19.264
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -150.6422464572087
+      ],
+      "material": "metal",
+      "uv": [
+        148,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          149,
+          126
+        ],
+        [
+          150,
+          126
+        ],
+        [
+          148,
+          127
+        ],
+        [
+          149,
+          127
+        ],
+        [
+          150,
+          127
+        ],
+        [
+          151,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_point1_268",
+      "from": [
+        14.011656,
+        0.811009,
+        18.79408
+      ],
+      "to": [
+        14.423496,
+        1.687099,
+        19.20592
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -150.6422464572086
+      ],
+      "material": "metal",
+      "uv": [
+        180,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          181,
+          126
+        ],
+        [
+          182,
+          126
+        ],
+        [
+          180,
+          127
+        ],
+        [
+          181,
+          127
+        ],
+        [
+          182,
+          127
+        ],
+        [
+          183,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_point2_269",
+      "from": [
+        14.042576,
+        1.545311,
+        18.825
+      ],
+      "to": [
+        14.392576,
+        2.100144,
+        19.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -150.64224645720864
+      ],
+      "material": "metal",
+      "uv": [
+        180,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          181,
+          126
+        ],
+        [
+          182,
+          126
+        ],
+        [
+          180,
+          127
+        ],
+        [
+          181,
+          127
+        ],
+        [
+          182,
+          127
+        ],
+        [
+          183,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_point3_270",
+      "from": [
+        14.042576,
+        1.958356,
+        18.825
+      ],
+      "to": [
+        14.392576,
+        2.237826,
+        19.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -150.64224645720867
+      ],
+      "material": "metal",
+      "uv": [
+        180,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          181,
+          126
+        ],
+        [
+          182,
+          126
+        ],
+        [
+          180,
+          127
+        ],
+        [
+          181,
+          127
+        ],
+        [
+          182,
+          127
+        ],
+        [
+          183,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang0_271",
+      "from": [
+        2.711254,
+        -19.762461,
+        16.75
+      ],
+      "to": [
+        5.211254,
+        -17.79375,
+        19.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        137
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          21,
+          137
+        ],
+        [
+          24,
+          137
+        ],
+        [
+          18,
+          140
+        ],
+        [
+          21,
+          140
+        ],
+        [
+          24,
+          140
+        ],
+        [
+          27,
+          140
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang1_272",
+      "from": [
+        2.986254,
+        -18.05694,
+        17.025
+      ],
+      "to": [
+        4.936254,
+        -16.471972,
+        18.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        208,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          210,
+          118
+        ],
+        [
+          212,
+          118
+        ],
+        [
+          208,
+          120
+        ],
+        [
+          210,
+          120
+        ],
+        [
+          212,
+          120
+        ],
+        [
+          214,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang2_273",
+      "from": [
+        3.398754,
+        -16.692524,
+        17.4375
+      ],
+      "to": [
+        4.523754,
+        -15.704488,
+        18.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.2894068625004
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          152,
+          119
+        ],
+        [
+          154,
+          119
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          152,
+          121
+        ],
+        [
+          154,
+          121
+        ],
+        [
+          156,
+          121
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang3_274",
+      "from": [
+        3.736254,
+        -15.92504,
+        17.775
+      ],
+      "to": [
+        4.186254,
+        -15.44866,
+        18.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250039
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          189,
+          126
+        ],
+        [
+          190,
+          126
+        ],
+        [
+          188,
+          127
+        ],
+        [
+          189,
+          127
+        ],
+        [
+          190,
+          127
+        ],
+        [
+          191,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_ember_275",
+      "from": [
+        -13.871098,
+        -8.59484,
+        16.7
+      ],
+      "to": [
+        -12.771098,
+        -6.79484,
+        17.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -25
+      ],
+      "material": "accent",
+      "uv": [
+        174,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          175,
+          119
+        ],
+        [
+          177,
+          119
+        ],
+        [
+          174,
+          120
+        ],
+        [
+          175,
+          120
+        ],
+        [
+          177,
+          120
+        ],
+        [
+          178,
+          120
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        9
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          9
+        ],
+        [
+          45,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang0_276",
+      "from": [
+        6.229242,
+        -17.745481,
+        16.75
+      ],
+      "to": [
+        8.729242,
+        -15.776771,
+        19.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        137
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          21,
+          137
+        ],
+        [
+          24,
+          137
+        ],
+        [
+          18,
+          140
+        ],
+        [
+          21,
+          140
+        ],
+        [
+          24,
+          140
+        ],
+        [
+          27,
+          140
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang1_277",
+      "from": [
+        6.504242,
+        -16.039961,
+        17.025
+      ],
+      "to": [
+        8.454242,
+        -14.454992,
+        18.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        208,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          210,
+          118
+        ],
+        [
+          212,
+          118
+        ],
+        [
+          208,
+          120
+        ],
+        [
+          210,
+          120
+        ],
+        [
+          212,
+          120
+        ],
+        [
+          214,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang2_278",
+      "from": [
+        6.916742,
+        -14.675544,
+        17.4375
+      ],
+      "to": [
+        8.041742,
+        -13.687508,
+        18.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250044
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          152,
+          119
+        ],
+        [
+          154,
+          119
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          152,
+          121
+        ],
+        [
+          154,
+          121
+        ],
+        [
+          156,
+          121
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang3_279",
+      "from": [
+        7.254242,
+        -13.90806,
+        17.775
+      ],
+      "to": [
+        7.704242,
+        -13.43168,
+        18.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250033
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          189,
+          126
+        ],
+        [
+          190,
+          126
+        ],
+        [
+          188,
+          127
+        ],
+        [
+          189,
+          127
+        ],
+        [
+          190,
+          127
+        ],
+        [
+          191,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_ember_280",
+      "from": [
+        -12.78483,
+        -12.501817,
+        16.7
+      ],
+      "to": [
+        -11.68483,
+        -10.701817,
+        17.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -25
+      ],
+      "material": "accent",
+      "uv": [
+        174,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          175,
+          119
+        ],
+        [
+          177,
+          119
+        ],
+        [
+          174,
+          120
+        ],
+        [
+          175,
+          120
+        ],
+        [
+          177,
+          120
+        ],
+        [
+          178,
+          120
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        9
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          9
+        ],
+        [
+          45,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang0_281",
+      "from": [
+        9.74723,
+        -15.728502,
+        16.75
+      ],
+      "to": [
+        12.24723,
+        -13.759791,
+        19.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        137
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          21,
+          137
+        ],
+        [
+          24,
+          137
+        ],
+        [
+          18,
+          140
+        ],
+        [
+          21,
+          140
+        ],
+        [
+          24,
+          140
+        ],
+        [
+          27,
+          140
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang1_282",
+      "from": [
+        10.02223,
+        -14.022981,
+        17.025
+      ],
+      "to": [
+        11.97223,
+        -12.438013,
+        18.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250033
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        208,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          210,
+          118
+        ],
+        [
+          212,
+          118
+        ],
+        [
+          208,
+          120
+        ],
+        [
+          210,
+          120
+        ],
+        [
+          212,
+          120
+        ],
+        [
+          214,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang2_283",
+      "from": [
+        10.43473,
+        -12.658565,
+        17.4375
+      ],
+      "to": [
+        11.55973,
+        -11.670529,
+        18.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250044
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          152,
+          119
+        ],
+        [
+          154,
+          119
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          152,
+          121
+        ],
+        [
+          154,
+          121
+        ],
+        [
+          156,
+          121
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang3_284",
+      "from": [
+        10.77223,
+        -11.891081,
+        17.775
+      ],
+      "to": [
+        11.22223,
+        -11.414701,
+        18.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250033
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          189,
+          126
+        ],
+        [
+          190,
+          126
+        ],
+        [
+          188,
+          127
+        ],
+        [
+          189,
+          127
+        ],
+        [
+          190,
+          127
+        ],
+        [
+          191,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_ember_285",
+      "from": [
+        -11.698562,
+        -16.408794,
+        16.7
+      ],
+      "to": [
+        -10.598562,
+        -14.608794,
+        17.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -25
+      ],
+      "material": "accent",
+      "uv": [
+        174,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          175,
+          119
+        ],
+        [
+          177,
+          119
+        ],
+        [
+          174,
+          120
+        ],
+        [
+          175,
+          120
+        ],
+        [
+          177,
+          120
+        ],
+        [
+          178,
+          120
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        9
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          9
+        ],
+        [
+          45,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang0_286",
+      "from": [
+        12.4209,
+        -12.679579,
+        16.75
+      ],
+      "to": [
+        14.9209,
+        -10.710868,
+        19.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        137
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          21,
+          137
+        ],
+        [
+          24,
+          137
+        ],
+        [
+          18,
+          140
+        ],
+        [
+          21,
+          140
+        ],
+        [
+          24,
+          140
+        ],
+        [
+          27,
+          140
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang1_287",
+      "from": [
+        12.6959,
+        -10.974058,
+        17.025
+      ],
+      "to": [
+        14.6459,
+        -9.38909,
+        18.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        208,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          210,
+          118
+        ],
+        [
+          212,
+          118
+        ],
+        [
+          208,
+          120
+        ],
+        [
+          210,
+          120
+        ],
+        [
+          212,
+          120
+        ],
+        [
+          214,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang2_288",
+      "from": [
+        13.1084,
+        -9.609642,
+        17.4375
+      ],
+      "to": [
+        14.2334,
+        -8.621606,
+        18.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250044
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          152,
+          119
+        ],
+        [
+          154,
+          119
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          152,
+          121
+        ],
+        [
+          154,
+          121
+        ],
+        [
+          156,
+          121
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang3_289",
+      "from": [
+        13.4459,
+        -8.842158,
+        17.775
+      ],
+      "to": [
+        13.8959,
+        -8.365778,
+        18.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250033
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          189,
+          126
+        ],
+        [
+          190,
+          126
+        ],
+        [
+          188,
+          127
+        ],
+        [
+          189,
+          127
+        ],
+        [
+          190,
+          127
+        ],
+        [
+          191,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_ember_290",
+      "from": [
+        -9.403884,
+        -19.752279,
+        16.7
+      ],
+      "to": [
+        -8.303884,
+        -17.952279,
+        17.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -25
+      ],
+      "material": "accent",
+      "uv": [
+        174,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          175,
+          119
+        ],
+        [
+          177,
+          119
+        ],
+        [
+          174,
+          120
+        ],
+        [
+          175,
+          120
+        ],
+        [
+          177,
+          120
+        ],
+        [
+          178,
+          120
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        9
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          9
+        ],
+        [
+          45,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang0_291",
+      "from": [
+        15.094571,
+        -9.630656,
+        16.75
+      ],
+      "to": [
+        17.594571,
+        -7.661946,
+        19.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        137
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          21,
+          137
+        ],
+        [
+          24,
+          137
+        ],
+        [
+          18,
+          140
+        ],
+        [
+          21,
+          140
+        ],
+        [
+          24,
+          140
+        ],
+        [
+          27,
+          140
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang1_292",
+      "from": [
+        15.369571,
+        -7.925136,
+        17.025
+      ],
+      "to": [
+        17.319571,
+        -6.340167,
+        18.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.2894068625004
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        208,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          210,
+          118
+        ],
+        [
+          212,
+          118
+        ],
+        [
+          208,
+          120
+        ],
+        [
+          210,
+          120
+        ],
+        [
+          212,
+          120
+        ],
+        [
+          214,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang2_293",
+      "from": [
+        15.782071,
+        -6.560719,
+        17.4375
+      ],
+      "to": [
+        16.907071,
+        -5.572683,
+        18.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250044
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          152,
+          119
+        ],
+        [
+          154,
+          119
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          152,
+          121
+        ],
+        [
+          154,
+          121
+        ],
+        [
+          156,
+          121
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang3_294",
+      "from": [
+        16.119571,
+        -5.793235,
+        17.775
+      ],
+      "to": [
+        16.569571,
+        -5.316855,
+        18.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -129.28940686250033
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          189,
+          126
+        ],
+        [
+          190,
+          126
+        ],
+        [
+          188,
+          127
+        ],
+        [
+          189,
+          127
+        ],
+        [
+          190,
+          127
+        ],
+        [
+          191,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_ember_295",
+      "from": [
+        -7.109205,
+        -23.095765,
+        16.7
+      ],
+      "to": [
+        -6.009205,
+        -21.295765,
+        17.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -25
+      ],
+      "material": "accent",
+      "uv": [
+        174,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          175,
+          119
+        ],
+        [
+          177,
+          119
+        ],
+        [
+          174,
+          120
+        ],
+        [
+          175,
+          120
+        ],
+        [
+          177,
+          120
+        ],
+        [
+          178,
+          120
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        9
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          9
+        ],
+        [
+          45,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_hanging_chain_296",
+      "from": [
+        -9.325,
+        -2.025,
+        17.675
+      ],
+      "to": [
+        -8.675,
+        2.025,
+        18.325
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        106,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          126
+        ],
+        [
+          108,
+          126
+        ],
+        [
+          106,
+          127
+        ],
+        [
+          107,
+          127
+        ],
+        [
+          108,
+          127
+        ],
+        [
+          109,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_hanging_chain_297",
+      "from": [
+        -10.325,
+        -6.025,
+        17.675
+      ],
+      "to": [
+        -9.675,
+        -1.975,
+        18.325
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        106,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          126
+        ],
+        [
+          108,
+          126
+        ],
+        [
+          106,
+          127
+        ],
+        [
+          107,
+          127
+        ],
+        [
+          108,
+          127
+        ],
+        [
+          109,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_hanging_chain_298",
+      "from": [
+        -11.325,
+        -10.025,
+        17.675
+      ],
+      "to": [
+        -10.675,
+        -5.975,
+        18.325
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        106,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          126
+        ],
+        [
+          108,
+          126
+        ],
+        [
+          106,
+          127
+        ],
+        [
+          107,
+          127
+        ],
+        [
+          108,
+          127
+        ],
+        [
+          109,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_299",
+      "from": [
+        -13.253401,
+        -12.529336,
+        16.486601
+      ],
+      "to": [
+        -10.953401,
+        -1.033812,
+        18.486601
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        5.012346376969023,
+        0,
+        -127.87498365109822
+      ],
+      "material": "trim",
+      "uv": [
+        38,
+        100
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          40,
+          100
+        ],
+        [
+          43,
+          100
+        ],
+        [
+          38,
+          102
+        ],
+        [
+          40,
+          102
+        ],
+        [
+          43,
+          102
+        ],
+        [
+          45,
+          102
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_300",
+      "from": [
+        -14.15637,
+        -9.656174,
+        17.13
+      ],
+      "to": [
+        -12.15537,
+        1.79558,
+        18.87
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -164.74488129694222
+      ],
+      "material": "trim",
+      "uv": [
+        38,
+        100
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          40,
+          100
+        ],
+        [
+          43,
+          100
+        ],
+        [
+          38,
+          102
+        ],
+        [
+          40,
+          102
+        ],
+        [
+          43,
+          102
+        ],
+        [
+          45,
+          102
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_301",
+      "from": [
+        -16.503476,
+        -9.261068,
+        17.26
+      ],
+      "to": [
+        -14.801476,
+        1.969272,
+        18.74
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        153.434948822922
+      ],
+      "material": "trim",
+      "uv": [
+        52,
+        114
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          54,
+          114
+        ],
+        [
+          56,
+          114
+        ],
+        [
+          52,
+          116
+        ],
+        [
+          54,
+          116
+        ],
+        [
+          56,
+          116
+        ],
+        [
+          58,
+          116
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_302",
+      "from": [
+        -18.094027,
+        -11.768416,
+        17.39
+      ],
+      "to": [
+        -16.691027,
+        -5.393861,
+        18.61
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        108.43494882292202
+      ],
+      "material": "trim",
+      "uv": [
+        218,
+        105
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          220,
+          105
+        ],
+        [
+          222,
+          105
+        ],
+        [
+          218,
+          107
+        ],
+        [
+          220,
+          107
+        ],
+        [
+          222,
+          107
+        ],
+        [
+          224,
+          107
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_point0_303",
+      "from": [
+        -17.944527,
+        -5.443861,
+        17.448
+      ],
+      "to": [
+        -16.840527,
+        -4.682349,
+        18.552
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        108.43494882292212
+      ],
+      "material": "trim",
+      "uv": [
+        94,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          96,
+          126
+        ],
+        [
+          98,
+          126
+        ],
+        [
+          94,
+          128
+        ],
+        [
+          96,
+          128
+        ],
+        [
+          98,
+          128
+        ],
+        [
+          100,
+          128
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_point1_304",
+      "from": [
+        -17.823087,
+        -4.811406,
+        17.56944
+      ],
+      "to": [
+        -16.961967,
+        -4.192196,
+        18.43056
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        108.43494882292198
+      ],
+      "material": "trim",
+      "uv": [
+        164,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          165,
+          126
+        ],
+        [
+          166,
+          126
+        ],
+        [
+          164,
+          127
+        ],
+        [
+          165,
+          127
+        ],
+        [
+          166,
+          127
+        ],
+        [
+          167,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_point2_305",
+      "from": [
+        -17.640927,
+        -4.305441,
+        17.7516
+      ],
+      "to": [
+        -17.144127,
+        -3.907591,
+        18.2484
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        108.43494882292192
+      ],
+      "material": "trim",
+      "uv": [
+        164,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          165,
+          126
+        ],
+        [
+          166,
+          126
+        ],
+        [
+          164,
+          127
+        ],
+        [
+          165,
+          127
+        ],
+        [
+          166,
+          127
+        ],
+        [
+          167,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_reliquary_point3_306",
+      "from": [
+        -17.567527,
+        -4.020836,
+        17.825
+      ],
+      "to": [
+        -17.217527,
+        -3.812722,
+        18.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        108.43494882292228
+      ],
+      "material": "trim",
+      "uv": [
+        164,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          165,
+          126
+        ],
+        [
+          166,
+          126
+        ],
+        [
+          164,
+          127
+        ],
+        [
+          165,
+          127
+        ],
+        [
+          166,
+          127
+        ],
+        [
+          167,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_307",
+      "from": [
+        -11.863708,
+        -12.452204,
+        18.058409
+      ],
+      "to": [
+        -10.763708,
+        -2.45233,
+        19.058409
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        5.768181186188222,
+        0,
+        -135.0
+      ],
+      "material": "metal",
+      "uv": [
+        138,
+        99
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          139,
+          99
+        ],
+        [
+          141,
+          99
+        ],
+        [
+          138,
+          100
+        ],
+        [
+          139,
+          100
+        ],
+        [
+          141,
+          100
+        ],
+        [
+          142,
+          100
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_308",
+      "from": [
+        -12.362746,
+        -9.207821,
+        18.565
+      ],
+      "to": [
+        -11.405746,
+        1.149943,
+        19.435
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -165.96375653207352
+      ],
+      "material": "metal",
+      "uv": [
+        124,
+        46
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          46
+        ],
+        [
+          126,
+          46
+        ],
+        [
+          124,
+          47
+        ],
+        [
+          125,
+          47
+        ],
+        [
+          126,
+          47
+        ],
+        [
+          127,
+          47
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_309",
+      "from": [
+        -14.624576,
+        -9.285649,
+        18.63
+      ],
+      "to": [
+        -13.810576,
+        -0.056869,
+        19.37
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        150.64224645720873
+      ],
+      "material": "metal",
+      "uv": [
+        50,
+        132
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          51,
+          132
+        ],
+        [
+          52,
+          132
+        ],
+        [
+          50,
+          133
+        ],
+        [
+          51,
+          133
+        ],
+        [
+          52,
+          133
+        ],
+        [
+          53,
+          133
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_point0_310",
+      "from": [
+        -14.481576,
+        -0.106869,
+        18.736
+      ],
+      "to": [
+        -13.953576,
+        0.975744,
+        19.264
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        150.6422464572087
+      ],
+      "material": "metal",
+      "uv": [
+        148,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          149,
+          126
+        ],
+        [
+          150,
+          126
+        ],
+        [
+          148,
+          127
+        ],
+        [
+          149,
+          127
+        ],
+        [
+          150,
+          127
+        ],
+        [
+          151,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_point1_311",
+      "from": [
+        -14.423496,
+        0.811009,
+        18.79408
+      ],
+      "to": [
+        -14.011656,
+        1.687099,
+        19.20592
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        150.6422464572086
+      ],
+      "material": "metal",
+      "uv": [
+        180,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          181,
+          126
+        ],
+        [
+          182,
+          126
+        ],
+        [
+          180,
+          127
+        ],
+        [
+          181,
+          127
+        ],
+        [
+          182,
+          127
+        ],
+        [
+          183,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_point2_312",
+      "from": [
+        -14.392576,
+        1.545311,
+        18.825
+      ],
+      "to": [
+        -14.042576,
+        2.100144,
+        19.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        150.64224645720864
+      ],
+      "material": "metal",
+      "uv": [
+        180,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          181,
+          126
+        ],
+        [
+          182,
+          126
+        ],
+        [
+          180,
+          127
+        ],
+        [
+          181,
+          127
+        ],
+        [
+          182,
+          127
+        ],
+        [
+          183,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_crescent_dark_inlay_point3_313",
+      "from": [
+        -14.392576,
+        1.958356,
+        18.825
+      ],
+      "to": [
+        -14.042576,
+        2.237826,
+        19.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        150.64224645720867
+      ],
+      "material": "metal",
+      "uv": [
+        180,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          181,
+          126
+        ],
+        [
+          182,
+          126
+        ],
+        [
+          180,
+          127
+        ],
+        [
+          181,
+          127
+        ],
+        [
+          182,
+          127
+        ],
+        [
+          183,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang0_314",
+      "from": [
+        -5.211254,
+        -19.762461,
+        16.75
+      ],
+      "to": [
+        -2.711254,
+        -17.79375,
+        19.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        137
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          21,
+          137
+        ],
+        [
+          24,
+          137
+        ],
+        [
+          18,
+          140
+        ],
+        [
+          21,
+          140
+        ],
+        [
+          24,
+          140
+        ],
+        [
+          27,
+          140
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang1_315",
+      "from": [
+        -4.936254,
+        -18.05694,
+        17.025
+      ],
+      "to": [
+        -2.986254,
+        -16.471972,
+        18.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        208,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          210,
+          118
+        ],
+        [
+          212,
+          118
+        ],
+        [
+          208,
+          120
+        ],
+        [
+          210,
+          120
+        ],
+        [
+          212,
+          120
+        ],
+        [
+          214,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang2_316",
+      "from": [
+        -4.523754,
+        -16.692524,
+        17.4375
+      ],
+      "to": [
+        -3.398754,
+        -15.704488,
+        18.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.2894068625004
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          152,
+          119
+        ],
+        [
+          154,
+          119
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          152,
+          121
+        ],
+        [
+          154,
+          121
+        ],
+        [
+          156,
+          121
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang3_317",
+      "from": [
+        -4.186254,
+        -15.92504,
+        17.775
+      ],
+      "to": [
+        -3.736254,
+        -15.44866,
+        18.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250039
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          189,
+          126
+        ],
+        [
+          190,
+          126
+        ],
+        [
+          188,
+          127
+        ],
+        [
+          189,
+          127
+        ],
+        [
+          190,
+          127
+        ],
+        [
+          191,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_ember_318",
+      "from": [
+        12.771098,
+        -8.59484,
+        16.7
+      ],
+      "to": [
+        13.871098,
+        -6.79484,
+        17.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        25
+      ],
+      "material": "accent",
+      "uv": [
+        174,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          175,
+          119
+        ],
+        [
+          177,
+          119
+        ],
+        [
+          174,
+          120
+        ],
+        [
+          175,
+          120
+        ],
+        [
+          177,
+          120
+        ],
+        [
+          178,
+          120
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        9
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          9
+        ],
+        [
+          45,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang0_319",
+      "from": [
+        -8.729242,
+        -17.745481,
+        16.75
+      ],
+      "to": [
+        -6.229242,
+        -15.776771,
+        19.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        137
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          21,
+          137
+        ],
+        [
+          24,
+          137
+        ],
+        [
+          18,
+          140
+        ],
+        [
+          21,
+          140
+        ],
+        [
+          24,
+          140
+        ],
+        [
+          27,
+          140
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang1_320",
+      "from": [
+        -8.454242,
+        -16.039961,
+        17.025
+      ],
+      "to": [
+        -6.504242,
+        -14.454992,
+        18.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        208,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          210,
+          118
+        ],
+        [
+          212,
+          118
+        ],
+        [
+          208,
+          120
+        ],
+        [
+          210,
+          120
+        ],
+        [
+          212,
+          120
+        ],
+        [
+          214,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang2_321",
+      "from": [
+        -8.041742,
+        -14.675544,
+        17.4375
+      ],
+      "to": [
+        -6.916742,
+        -13.687508,
+        18.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250044
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          152,
+          119
+        ],
+        [
+          154,
+          119
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          152,
+          121
+        ],
+        [
+          154,
+          121
+        ],
+        [
+          156,
+          121
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang3_322",
+      "from": [
+        -7.704242,
+        -13.90806,
+        17.775
+      ],
+      "to": [
+        -7.254242,
+        -13.43168,
+        18.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250033
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          189,
+          126
+        ],
+        [
+          190,
+          126
+        ],
+        [
+          188,
+          127
+        ],
+        [
+          189,
+          127
+        ],
+        [
+          190,
+          127
+        ],
+        [
+          191,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_ember_323",
+      "from": [
+        11.68483,
+        -12.501817,
+        16.7
+      ],
+      "to": [
+        12.78483,
+        -10.701817,
+        17.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        25
+      ],
+      "material": "accent",
+      "uv": [
+        174,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          175,
+          119
+        ],
+        [
+          177,
+          119
+        ],
+        [
+          174,
+          120
+        ],
+        [
+          175,
+          120
+        ],
+        [
+          177,
+          120
+        ],
+        [
+          178,
+          120
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        9
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          9
+        ],
+        [
+          45,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang0_324",
+      "from": [
+        -12.24723,
+        -15.728502,
+        16.75
+      ],
+      "to": [
+        -9.74723,
+        -13.759791,
+        19.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        137
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          21,
+          137
+        ],
+        [
+          24,
+          137
+        ],
+        [
+          18,
+          140
+        ],
+        [
+          21,
+          140
+        ],
+        [
+          24,
+          140
+        ],
+        [
+          27,
+          140
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang1_325",
+      "from": [
+        -11.97223,
+        -14.022981,
+        17.025
+      ],
+      "to": [
+        -10.02223,
+        -12.438013,
+        18.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250033
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        208,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          210,
+          118
+        ],
+        [
+          212,
+          118
+        ],
+        [
+          208,
+          120
+        ],
+        [
+          210,
+          120
+        ],
+        [
+          212,
+          120
+        ],
+        [
+          214,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang2_326",
+      "from": [
+        -11.55973,
+        -12.658565,
+        17.4375
+      ],
+      "to": [
+        -10.43473,
+        -11.670529,
+        18.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250044
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          152,
+          119
+        ],
+        [
+          154,
+          119
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          152,
+          121
+        ],
+        [
+          154,
+          121
+        ],
+        [
+          156,
+          121
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang3_327",
+      "from": [
+        -11.22223,
+        -11.891081,
+        17.775
+      ],
+      "to": [
+        -10.77223,
+        -11.414701,
+        18.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250033
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          189,
+          126
+        ],
+        [
+          190,
+          126
+        ],
+        [
+          188,
+          127
+        ],
+        [
+          189,
+          127
+        ],
+        [
+          190,
+          127
+        ],
+        [
+          191,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_ember_328",
+      "from": [
+        10.598562,
+        -16.408794,
+        16.7
+      ],
+      "to": [
+        11.698562,
+        -14.608794,
+        17.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        25
+      ],
+      "material": "accent",
+      "uv": [
+        174,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          175,
+          119
+        ],
+        [
+          177,
+          119
+        ],
+        [
+          174,
+          120
+        ],
+        [
+          175,
+          120
+        ],
+        [
+          177,
+          120
+        ],
+        [
+          178,
+          120
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        9
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          9
+        ],
+        [
+          45,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang0_329",
+      "from": [
+        -14.9209,
+        -12.679579,
+        16.75
+      ],
+      "to": [
+        -12.4209,
+        -10.710868,
+        19.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        137
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          21,
+          137
+        ],
+        [
+          24,
+          137
+        ],
+        [
+          18,
+          140
+        ],
+        [
+          21,
+          140
+        ],
+        [
+          24,
+          140
+        ],
+        [
+          27,
+          140
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang1_330",
+      "from": [
+        -14.6459,
+        -10.974058,
+        17.025
+      ],
+      "to": [
+        -12.6959,
+        -9.38909,
+        18.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        208,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          210,
+          118
+        ],
+        [
+          212,
+          118
+        ],
+        [
+          208,
+          120
+        ],
+        [
+          210,
+          120
+        ],
+        [
+          212,
+          120
+        ],
+        [
+          214,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang2_331",
+      "from": [
+        -14.2334,
+        -9.609642,
+        17.4375
+      ],
+      "to": [
+        -13.1084,
+        -8.621606,
+        18.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250044
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          152,
+          119
+        ],
+        [
+          154,
+          119
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          152,
+          121
+        ],
+        [
+          154,
+          121
+        ],
+        [
+          156,
+          121
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang3_332",
+      "from": [
+        -13.8959,
+        -8.842158,
+        17.775
+      ],
+      "to": [
+        -13.4459,
+        -8.365778,
+        18.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250033
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          189,
+          126
+        ],
+        [
+          190,
+          126
+        ],
+        [
+          188,
+          127
+        ],
+        [
+          189,
+          127
+        ],
+        [
+          190,
+          127
+        ],
+        [
+          191,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_ember_333",
+      "from": [
+        8.303884,
+        -19.752279,
+        16.7
+      ],
+      "to": [
+        9.403884,
+        -17.952279,
+        17.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        25
+      ],
+      "material": "accent",
+      "uv": [
+        174,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          175,
+          119
+        ],
+        [
+          177,
+          119
+        ],
+        [
+          174,
+          120
+        ],
+        [
+          175,
+          120
+        ],
+        [
+          177,
+          120
+        ],
+        [
+          178,
+          120
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        9
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          9
+        ],
+        [
+          45,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang0_334",
+      "from": [
+        -17.594571,
+        -9.630656,
+        16.75
+      ],
+      "to": [
+        -15.094571,
+        -7.661946,
+        19.25
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250036
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        18,
+        137
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          21,
+          137
+        ],
+        [
+          24,
+          137
+        ],
+        [
+          18,
+          140
+        ],
+        [
+          21,
+          140
+        ],
+        [
+          24,
+          140
+        ],
+        [
+          27,
+          140
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang1_335",
+      "from": [
+        -17.319571,
+        -7.925136,
+        17.025
+      ],
+      "to": [
+        -15.369571,
+        -6.340167,
+        18.975
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.2894068625004
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        208,
+        118
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          210,
+          118
+        ],
+        [
+          212,
+          118
+        ],
+        [
+          208,
+          120
+        ],
+        [
+          210,
+          120
+        ],
+        [
+          212,
+          120
+        ],
+        [
+          214,
+          120
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang2_336",
+      "from": [
+        -16.907071,
+        -6.560719,
+        17.4375
+      ],
+      "to": [
+        -15.782071,
+        -5.572683,
+        18.5625
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250044
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        150,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          152,
+          119
+        ],
+        [
+          154,
+          119
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          152,
+          121
+        ],
+        [
+          154,
+          121
+        ],
+        [
+          156,
+          121
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_fang3_337",
+      "from": [
+        -16.569571,
+        -5.793235,
+        17.775
+      ],
+      "to": [
+        -16.119571,
+        -5.316855,
+        18.225
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        129.28940686250033
+      ],
+      "material": "crystal_glass",
+      "uv": [
+        188,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          189,
+          126
+        ],
+        [
+          190,
+          126
+        ],
+        [
+          188,
+          127
+        ],
+        [
+          189,
+          127
+        ],
+        [
+          190,
+          127
+        ],
+        [
+          191,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_reliquary_ember_338",
+      "from": [
+        6.009205,
+        -23.095765,
+        16.7
+      ],
+      "to": [
+        7.109205,
+        -21.295765,
+        17.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        25
+      ],
+      "material": "accent",
+      "uv": [
+        174,
+        119
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          175,
+          119
+        ],
+        [
+          177,
+          119
+        ],
+        [
+          174,
+          120
+        ],
+        [
+          175,
+          120
+        ],
+        [
+          177,
+          120
+        ],
+        [
+          178,
+          120
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        9
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          9
+        ],
+        [
+          45,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_hanging_chain_339",
+      "from": [
+        8.675,
+        -2.025,
+        17.675
+      ],
+      "to": [
+        9.325,
+        2.025,
+        18.325
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        106,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          126
+        ],
+        [
+          108,
+          126
+        ],
+        [
+          106,
+          127
+        ],
+        [
+          107,
+          127
+        ],
+        [
+          108,
+          127
+        ],
+        [
+          109,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_hanging_chain_340",
+      "from": [
+        9.675,
+        -6.025,
+        17.675
+      ],
+      "to": [
+        10.325,
+        -1.975,
+        18.325
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        106,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          126
+        ],
+        [
+          108,
+          126
+        ],
+        [
+          106,
+          127
+        ],
+        [
+          107,
+          127
+        ],
+        [
+          108,
+          127
+        ],
+        [
+          109,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_hanging_chain_341",
+      "from": [
+        10.675,
+        -10.025,
+        17.675
+      ],
+      "to": [
+        11.325,
+        -5.975,
+        18.325
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        106,
+        126
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "float",
+        "amplitude": 0.45,
+        "speed": 0.026,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          126
+        ],
+        [
+          108,
+          126
+        ],
+        [
+          106,
+          127
+        ],
+        [
+          107,
+          127
+        ],
+        [
+          108,
+          127
+        ],
+        [
+          109,
+          127
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_floating_sigil_342",
+      "from": [
+        -4.32132,
+        -11.32132,
+        18.5
+      ],
+      "to": [
+        0.07868,
+        -6.92132,
+        19.5
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "accent",
+      "uv": [
+        2,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          3,
+          123
+        ],
+        [
+          8,
+          123
+        ],
+        [
+          2,
+          124
+        ],
+        [
+          3,
+          124
+        ],
+        [
+          8,
+          124
+        ],
+        [
+          9,
+          124
+        ]
+      ],
+      "emissive_uv": [
+        2,
+        41
+      ],
+      "emissive_uv_faces": [
+        [
+          3,
+          41
+        ],
+        [
+          8,
+          41
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          3,
+          42
+        ],
+        [
+          8,
+          42
+        ],
+        [
+          9,
+          42
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_sigil_seal_343",
+      "from": [
+        0.514214,
+        -13.556854,
+        18.65
+      ],
+      "to": [
+        2.314214,
+        -11.756854,
+        19.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        94,
+        133
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          95,
+          133
+        ],
+        [
+          97,
+          133
+        ],
+        [
+          94,
+          134
+        ],
+        [
+          95,
+          134
+        ],
+        [
+          97,
+          134
+        ],
+        [
+          98,
+          134
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_sigil_seal_344",
+      "from": [
+        1.97868,
+        -10.02132,
+        18.65
+      ],
+      "to": [
+        3.77868,
+        -8.22132,
+        19.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        94,
+        133
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          95,
+          133
+        ],
+        [
+          97,
+          133
+        ],
+        [
+          94,
+          134
+        ],
+        [
+          95,
+          134
+        ],
+        [
+          97,
+          134
+        ],
+        [
+          98,
+          134
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_sigil_seal_345",
+      "from": [
+        0.514214,
+        -6.485786,
+        18.65
+      ],
+      "to": [
+        2.314214,
+        -4.685786,
+        19.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        94,
+        133
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          95,
+          133
+        ],
+        [
+          97,
+          133
+        ],
+        [
+          94,
+          134
+        ],
+        [
+          95,
+          134
+        ],
+        [
+          97,
+          134
+        ],
+        [
+          98,
+          134
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_sigil_seal_346",
+      "from": [
+        -3.02132,
+        -5.02132,
+        18.65
+      ],
+      "to": [
+        -1.22132,
+        -3.22132,
+        19.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        94,
+        133
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          95,
+          133
+        ],
+        [
+          97,
+          133
+        ],
+        [
+          94,
+          134
+        ],
+        [
+          95,
+          134
+        ],
+        [
+          97,
+          134
+        ],
+        [
+          98,
+          134
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_sigil_seal_347",
+      "from": [
+        -6.556854,
+        -6.485786,
+        18.65
+      ],
+      "to": [
+        -4.756854,
+        -4.685786,
+        19.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        94,
+        133
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          95,
+          133
+        ],
+        [
+          97,
+          133
+        ],
+        [
+          94,
+          134
+        ],
+        [
+          95,
+          134
+        ],
+        [
+          97,
+          134
+        ],
+        [
+          98,
+          134
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_sigil_seal_348",
+      "from": [
+        -8.02132,
+        -10.02132,
+        18.65
+      ],
+      "to": [
+        -6.22132,
+        -8.22132,
+        19.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        94,
+        133
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          95,
+          133
+        ],
+        [
+          97,
+          133
+        ],
+        [
+          94,
+          134
+        ],
+        [
+          95,
+          134
+        ],
+        [
+          97,
+          134
+        ],
+        [
+          98,
+          134
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_sigil_seal_349",
+      "from": [
+        -6.556854,
+        -13.556854,
+        18.65
+      ],
+      "to": [
+        -4.756854,
+        -11.756854,
+        19.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        94,
+        133
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          95,
+          133
+        ],
+        [
+          97,
+          133
+        ],
+        [
+          94,
+          134
+        ],
+        [
+          95,
+          134
+        ],
+        [
+          97,
+          134
+        ],
+        [
+          98,
+          134
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_blood_sigil_seal_350",
+      "from": [
+        -3.02132,
+        -15.02132,
+        18.65
+      ],
+      "to": [
+        -1.22132,
+        -13.22132,
+        19.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        94,
+        133
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          95,
+          133
+        ],
+        [
+          97,
+          133
+        ],
+        [
+          94,
+          134
+        ],
+        [
+          95,
+          134
+        ],
+        [
+          97,
+          134
+        ],
+        [
+          98,
+          134
+        ]
+      ]
+    }
+  ],
+  "variants": {},
+  "visual_tier": 5,
+  "authorship": {
+    "geometry": "original procedural construction for Metallurgia",
+    "texture": "original limited palette pixel art, 1 texel per model unit",
+    "reference": "Detail construction studied in user supplied mods; original geometry, original pixel textures, no third party meshes or UVs"
+  },
+  "emissive_texture_size": [
+    64,
+    96
+  ],
+  "emissive_materials": [
+    "accent"
+  ],
+  "source_metal": "blood_crystal",
+  "cosmetic": true
+}

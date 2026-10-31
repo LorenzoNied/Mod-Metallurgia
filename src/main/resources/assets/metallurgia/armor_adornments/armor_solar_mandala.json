@@ -1,0 +1,5012 @@
+{
+  "format_version": 5,
+  "id": "armor_solar_mandala",
+  "name": "Cristal Solar",
+  "style": "sun",
+  "effect": "sun",
+  "legendary": true,
+  "palette": {
+    "metal": "#DBA03F",
+    "trim": "#FFF1AB",
+    "cloth": "#F1E6D1",
+    "accent": "#FFCA3B",
+    "ivory": "#F0E8D3",
+    "edge": "#19212D"
+  },
+  "texture_size": [
+    256,
+    384
+  ],
+  "uv_scale": 1,
+  "uv_absolute": true,
+  "animation": {
+    "frames": 16,
+    "ticks_per_frame": 3
+  },
+  "cubes": [
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_189",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        14.99999999999999
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_190",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        45.0
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_191",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        75.0
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_192",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        105.0
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_193",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        135.0
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_194",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        165.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_195",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -165.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_196",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -135.00000000000006
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_197",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -105.00000000000001
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_198",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -74.99999999999999
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_199",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -45.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_imperial_mandala_200",
+      "from": [
+        10.175184,
+        -9.872009,
+        15.55
+      ],
+      "to": [
+        11.075184,
+        -4.127991,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -15.000000000000014
+      ],
+      "material": "trim",
+      "uv": [
+        128,
+        131
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          129,
+          131
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          128,
+          132
+        ],
+        [
+          129,
+          132
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          131,
+          132
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_201",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        14.999999999999993
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_202",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        44.99999999999999
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_203",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        75.0
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_204",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        105.0
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_205",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        135.0
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_206",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        165.00000000000003
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_207",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -165.00000000000003
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_208",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -135.00000000000006
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_209",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -105.00000000000001
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_210",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -75.0
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_211",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -45.000000000000014
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_inner_mandala_212",
+      "from": [
+        7.76037,
+        -9.224962,
+        15.55
+      ],
+      "to": [
+        8.66037,
+        -4.775038,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -15.00000000000003
+      ],
+      "material": "accent",
+      "uv": [
+        14,
+        122
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          15,
+          122
+        ],
+        [
+          16,
+          122
+        ],
+        [
+          14,
+          123
+        ],
+        [
+          15,
+          123
+        ],
+        [
+          16,
+          123
+        ],
+        [
+          17,
+          123
+        ]
+      ],
+      "emissive_uv": [
+        42,
+        2
+      ],
+      "emissive_uv_faces": [
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          3
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_213",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_214",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_215",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_216",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_217",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -59.999999999999986
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_218",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -59.999999999999986
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_219",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -59.99999999999996
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_220",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -59.99999999999999
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_221",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -30.000000000000018
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_222",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -29.999999999999996
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_223",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -30.00000000000005
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_224",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -30.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_225",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -3.5083546492674388e-15
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_226",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -3.5083546492674376e-15
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_227",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -3.5083546492674376e-15
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_228",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -3.5083546492674415e-15
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_229",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        29.999999999999993
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_230",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        29.999999999999996
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_231",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        29.999999999999996
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_232",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        30.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_233",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        59.999999999999986
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_234",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        59.999999999999986
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_235",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        59.99999999999996
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_236",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        59.99999999999999
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_237",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_238",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_239",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_240",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_241",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        120.00000000000001
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_242",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        119.99999999999994
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_243",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        119.99999999999997
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_244",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        119.99999999999991
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_245",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        149.99999999999997
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_246",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        149.99999999999994
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_247",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        149.99999999999997
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_248",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        150.0000000000001
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_249",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        180.0
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_250",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        180.0
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_251",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        180.0
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_252",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        180.0
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_253",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -150.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_254",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -150.00000000000006
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_255",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -149.99999999999997
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_256",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -150.0000000000001
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray0_257",
+      "from": [
+        -0.85,
+        3.975,
+        15.15
+      ],
+      "to": [
+        0.85,
+        5.825,
+        16.85
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -120.00000000000004
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray1_258",
+      "from": [
+        -0.663,
+        5.575,
+        15.337
+      ],
+      "to": [
+        0.663,
+        7.065,
+        16.663
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -120.00000000000004
+      ],
+      "material": "trim",
+      "uv": [
+        16,
+        106
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          18,
+          106
+        ],
+        [
+          20,
+          106
+        ],
+        [
+          16,
+          108
+        ],
+        [
+          18,
+          108
+        ],
+        [
+          20,
+          108
+        ],
+        [
+          22,
+          108
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray2_259",
+      "from": [
+        -0.3825,
+        6.855,
+        15.6175
+      ],
+      "to": [
+        0.3825,
+        7.785,
+        16.3825
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -120.00000000000004
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_solar_lance_ray3_260",
+      "from": [
+        -0.175,
+        7.575,
+        15.825
+      ],
+      "to": [
+        0.175,
+        8.025,
+        16.175
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -119.99999999999991
+      ],
+      "material": "trim",
+      "uv": [
+        116,
+        123
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          117,
+          123
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          119,
+          124
+        ]
+      ]
+    }
+  ],
+  "variants": {},
+  "visual_tier": 5,
+  "authorship": {
+    "geometry": "original procedural construction for Metallurgia",
+    "texture": "original limited palette pixel art, 1 texel per model unit",
+    "reference": "Detail construction studied in user supplied mods; original geometry, original pixel textures, no third party meshes or UVs"
+  },
+  "emissive_texture_size": [
+    64,
+    64
+  ],
+  "emissive_materials": [
+    "accent"
+  ],
+  "source_metal": "solar_crystal",
+  "cosmetic": true
+}

@@ -1,0 +1,14 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:totem_of_undying"
+    },
+    {
+      "count": 4,
+      "ingredient": "minecraft:iron_block"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "metal": "resolvite",
+  "result": "metallurgia:accessory_guardian_resolvite"
+}

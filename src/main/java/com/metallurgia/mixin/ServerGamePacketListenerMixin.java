@@ -35,7 +35,7 @@ public abstract class ServerGamePacketListenerMixin {
         ci.cancel();
         if (!player.hasInfiniteMaterials()) return;
         ItemStack stack = packet.itemStack();
-        if (!stack.isEmpty() && !(stack.getItem() instanceof AccessoryItem)) return;
+        if (!stack.isEmpty() && !slots.get(index).mayPlace(stack)) return;
         Slot slot = slots.get(index);
         slot.setByPlayer(stack.copyWithCount(Math.min(1, stack.getCount())));
         player.inventoryMenu.broadcastChanges();

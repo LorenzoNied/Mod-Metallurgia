@@ -152,9 +152,22 @@ public class ModModelProvider extends FabricModelProvider {
         // Forged arrow: shaft and feathers as they are (layer 0), the arrowhead in the metal color (layer 1).
         Identifier arrowModel = ModelTemplates.TWO_LAYERED_ITEM.create(id("item/forged_arrow"),
                 TextureMapping.layered(new Material(id("item/forged/arrow_shaft")), new Material(id("item/forged/arrow_head"))), itemModels.modelOutput);
-        itemModels.itemModelOutput.accept(ModItems.FORGED_ARROW.get(), ItemModelUtils.tintedModel(arrowModel, ItemModelUtils.constantTint(0xFFFFFF), metalTint));
+        itemModels.itemModelOutput.accept(ModItems.FORGED_ARROW.get(), ModWeaponModels.create("arrow"));
         for (ForgedKind kind : ForgedKind.values()) {
             Item item = ModItems.FORGED.get(kind).get();
+            if (kind.category == ForgedKind.Category.WEAPON || kind == ForgedKind.SHIELD || kind == ForgedKind.SCEPTER) {
+                itemModels.itemModelOutput.accept(item, ModWeaponModels.create(kind.id));
+                continue;
+            }
+            if (kind.category == ForgedKind.Category.ARMOR) {
+                List<SelectItemModel.SwitchCase<Metal>> appearances = new ArrayList<>();
+                for (Metal material : Metal.values()) if (material.hasFluid() || material.isGem())
+                    if (!kind.isFantasy() || material.isLegendary())
+                        appearances.add(ItemModelUtils.when(material, ItemModelUtils.plainModel(id("item/voxel_v4/" + material.id() + "/" + kind.id))));
+                itemModels.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()),
+                        ItemModelUtils.plainModel(id("item/voxel_v4/iron/" + (kind.isFantasy() ? "helmet" : kind.id))), appearances));
+                continue;
+            }
             Identifier model = id("item/forged/" + kind.id);
                         if (kind.flatModel()) {
                 ModelTemplates.FLAT_ITEM.create(model, TextureMapping.layer0(new Material(model)), itemModels.modelOutput);
@@ -298,7 +311,12 @@ public class ModModelProvider extends FabricModelProvider {
         ModForgeModels.register(blockModels, itemModels); // the forge: hearth, crucibles, grill, pulley, crank, tuyere
         gemModels(blockModels, itemModels);
         // Accessories: flat icons (textures/item/accessory_*.png).
-        ModItems.ACCESSORIES.values().forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
+        ModItems.ACCESSORIES.forEach((effect,entry) -> {
+            if(!effect.isDyeableCosmetic()){itemModels.generateFlatItem(entry.get(),ModelTemplates.FLAT_ITEM);return;}
+            var model=id("item/"+effect.itemId());
+            ModelTemplates.TWO_LAYERED_ITEM.create(model,TextureMapping.layered(new Material(model),new Material(id("item/"+effect.itemId()+"_hardware"))),itemModels.modelOutput);
+            itemModels.itemModelOutput.accept(entry.get(),ItemModelUtils.tintedModel(model,new net.minecraft.client.color.item.Dye(effect.defaultDyeColor()),ItemModelUtils.constantTint(0xFFFFFF)));
+        });
         // Tapestries: a cloth panel with the metal's emblem, hung on a rod of the metal block.
         TextureSlot cloth = TextureSlot.create("cloth"), rod = TextureSlot.create("rod");
         ModelTemplate tapestry = new ModelTemplate(Optional.of(id("block/display/tapestry")), Optional.empty(), cloth, rod);
@@ -310,9 +328,9 @@ public class ModModelProvider extends FabricModelProvider {
         });
         // Archery: the bench and the forged bow and crossbow (with their pulling pictures).
         ModelTemplates.BOW.create(ModItems.FORGED_BOW.get(), TextureMapping.layer0(ModItems.FORGED_BOW.get()), itemModels.modelOutput);
-        itemModels.generateBow(ModItems.FORGED_BOW.get());
+        itemModels.itemModelOutput.accept(ModItems.FORGED_BOW.get(), ModWeaponModels.create("bow"));
         ModelTemplates.CROSSBOW.create(ModItems.FORGED_CROSSBOW.get(), TextureMapping.layer0(new Material(id("item/forged_crossbow_standby"))), itemModels.modelOutput);
-        itemModels.generateCrossbow(ModItems.FORGED_CROSSBOW.get());
+        itemModels.itemModelOutput.accept(ModItems.FORGED_CROSSBOW.get(), ModWeaponModels.create("crossbow"));
         // Mannequin: the vanilla armor stand picture.
         itemModels.itemModelOutput.accept(ModItems.MANNEQUIN.get(), ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(id("item/mannequin"),
                 TextureMapping.layer0(new Material(Identifier.withDefaultNamespace("item/armor_stand"))), itemModels.modelOutput)));

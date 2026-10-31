@@ -1,12 +1,195 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "metallurgia:item/forged/crown",
-    "tints": [
+    "type": "minecraft:select",
+    "cases": [
       {
-        "type": "minecraft:custom_model_data",
-        "default": 10526880
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/ignite/crown"
+        },
+        "when": "ignite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/glacite/crown"
+        },
+        "when": "glacite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/umbrite/crown"
+        },
+        "when": "umbrite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/solarite/crown"
+        },
+        "when": "solarite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/fulgurite/crown"
+        },
+        "when": "fulgurite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/abyssite/crown"
+        },
+        "when": "abyssite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/resolvite/crown"
+        },
+        "when": "resolvite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/couragite/crown"
+        },
+        "when": "couragite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/furorite/crown"
+        },
+        "when": "furorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/esperite/crown"
+        },
+        "when": "esperite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/vaporite/crown"
+        },
+        "when": "vaporite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/eclipsite/crown"
+        },
+        "when": "eclipsite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/tempestite/crown"
+        },
+        "when": "tempestite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/astral_crystal/crown"
+        },
+        "when": "astral_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/animic_crystal/crown"
+        },
+        "when": "animic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/prismatic_crystal/crown"
+        },
+        "when": "prismatic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/ascendite/crown"
+        },
+        "when": "ascendite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/valorite/crown"
+        },
+        "when": "valorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/cataclysmite/crown"
+        },
+        "when": "cataclysmite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/infernite/crown"
+        },
+        "when": "infernite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/ethereal_crystal/crown"
+        },
+        "when": "ethereal_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/blood_crystal/crown"
+        },
+        "when": "blood_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/void_crystal/crown"
+        },
+        "when": "void_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/solar_crystal/crown"
+        },
+        "when": "solar_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/glacial_crystal/crown"
+        },
+        "when": "glacial_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/spirit_crystal/crown"
+        },
+        "when": "spirit_crystal"
       }
-    ]
+    ],
+    "component": "metallurgia:cast_metal",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "metallurgia:item/voxel_v4/iron/helmet"
+    },
+    "property": "minecraft:component"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:leather",
+    "C": "minecraft:amethyst_shard",
+    "G": "minecraft:white_wool",
+    "M": "metallurgia:eclipsite_ingot"
+  },
+  "pattern": [
+    "GMG",
+    "ACA",
+    "GMG"
+  ],
+  "result": {
+    "id": "metallurgia:accessory_armor_cape_eclipsite"
+  }
+}

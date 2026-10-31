@@ -1,12 +1,454 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "metallurgia:item/forged/chestplate",
-    "tints": [
+    "type": "minecraft:select",
+    "cases": [
       {
-        "type": "minecraft:custom_model_data",
-        "default": 10526880
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/tin/chestplate"
+        },
+        "when": "tin"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/lead/chestplate"
+        },
+        "when": "lead"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/zinc/chestplate"
+        },
+        "when": "zinc"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/silver/chestplate"
+        },
+        "when": "silver"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/nickel/chestplate"
+        },
+        "when": "nickel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/cobalt/chestplate"
+        },
+        "when": "cobalt"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/titanium/chestplate"
+        },
+        "when": "titanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/platinum/chestplate"
+        },
+        "when": "platinum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/brasanium/chestplate"
+        },
+        "when": "brasanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/umbralium/chestplate"
+        },
+        "when": "umbralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/tungsten/chestplate"
+        },
+        "when": "tungsten"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/astralium/chestplate"
+        },
+        "when": "astralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/chromium/chestplate"
+        },
+        "when": "chromium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/bismuth/chestplate"
+        },
+        "when": "bismuth"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/orichalcum/chestplate"
+        },
+        "when": "orichalcum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/mithril/chestplate"
+        },
+        "when": "mithril"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/adamantite/chestplate"
+        },
+        "when": "adamantite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/luminium/chestplate"
+        },
+        "when": "luminium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/ignite/chestplate"
+        },
+        "when": "ignite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/glacite/chestplate"
+        },
+        "when": "glacite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/umbrite/chestplate"
+        },
+        "when": "umbrite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/solarite/chestplate"
+        },
+        "when": "solarite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/fulgurite/chestplate"
+        },
+        "when": "fulgurite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/abyssite/chestplate"
+        },
+        "when": "abyssite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/resolvite/chestplate"
+        },
+        "when": "resolvite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/couragite/chestplate"
+        },
+        "when": "couragite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/furorite/chestplate"
+        },
+        "when": "furorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/esperite/chestplate"
+        },
+        "when": "esperite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/gold/chestplate"
+        },
+        "when": "gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/copper/chestplate"
+        },
+        "when": "copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/iron/chestplate"
+        },
+        "when": "iron"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/bronze/chestplate"
+        },
+        "when": "bronze"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/brass/chestplate"
+        },
+        "when": "brass"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/electrum/chestplate"
+        },
+        "when": "electrum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/steel/chestplate"
+        },
+        "when": "steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/nickel_steel/chestplate"
+        },
+        "when": "nickel_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/tungsten_carbide/chestplate"
+        },
+        "when": "tungsten_carbide"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/aurorite/chestplate"
+        },
+        "when": "aurorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/stainless_steel/chestplate"
+        },
+        "when": "stainless_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/damascus_steel/chestplate"
+        },
+        "when": "damascus_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/vaporite/chestplate"
+        },
+        "when": "vaporite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/eclipsite/chestplate"
+        },
+        "when": "eclipsite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/tempestite/chestplate"
+        },
+        "when": "tempestite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/astral_crystal/chestplate"
+        },
+        "when": "astral_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/animic_crystal/chestplate"
+        },
+        "when": "animic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/prismatic_crystal/chestplate"
+        },
+        "when": "prismatic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/ascendite/chestplate"
+        },
+        "when": "ascendite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/valorite/chestplate"
+        },
+        "when": "valorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/cataclysmite/chestplate"
+        },
+        "when": "cataclysmite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/infernite/chestplate"
+        },
+        "when": "infernite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/jade/chestplate"
+        },
+        "when": "jade"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/ruby/chestplate"
+        },
+        "when": "ruby"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/sapphire/chestplate"
+        },
+        "when": "sapphire"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/topaz/chestplate"
+        },
+        "when": "topaz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/emerald/chestplate"
+        },
+        "when": "emerald"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/amethyst/chestplate"
+        },
+        "when": "amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/quartz/chestplate"
+        },
+        "when": "quartz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/ethereal_crystal/chestplate"
+        },
+        "when": "ethereal_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/blood_crystal/chestplate"
+        },
+        "when": "blood_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/void_crystal/chestplate"
+        },
+        "when": "void_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/solar_crystal/chestplate"
+        },
+        "when": "solar_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/glacial_crystal/chestplate"
+        },
+        "when": "glacial_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/voxel_v4/spirit_crystal/chestplate"
+        },
+        "when": "spirit_crystal"
       }
-    ]
+    ],
+    "component": "metallurgia:cast_metal",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "metallurgia:item/voxel_v4/iron/chestplate"
+    },
+    "property": "minecraft:component"
   }
 }

@@ -14,7 +14,7 @@ public class AccessoryItem extends Item {
     private final AccessoryEffect effect;
 
     public AccessoryItem(Properties properties, AccessoryEffect effect) {
-        super(properties.stacksTo(1));
+        super(effect.isDyeableCosmetic()?properties.stacksTo(1).component(net.minecraft.core.component.DataComponents.DYED_COLOR,new net.minecraft.world.item.component.DyedItemColor(effect.defaultDyeColor())):properties.stacksTo(1));
         this.effect = effect;
     }
 
@@ -25,6 +25,7 @@ public class AccessoryItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
         builder.accept(Component.translatable("accessory.metallurgia." + effect.id + ".desc").withStyle(ChatFormatting.GRAY));
-        builder.accept(Component.translatable("accessory.metallurgia.needs_set").withStyle(ChatFormatting.DARK_PURPLE));
+        if(effect.isArmorAdornment())builder.accept(Component.translatable("accessory.metallurgia.slot."+switch(effect.cosmeticSlotIndex()){case 2->"hair";case 3->"cape";case 4->"wings";default->"ornament";}).withStyle(ChatFormatting.AQUA));
+        builder.accept(Component.translatable(effect.isArmorAdornment() ? "accessory.metallurgia.cosmetic" : "accessory.metallurgia.needs_set").withStyle(ChatFormatting.DARK_PURPLE));
     }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:feather",
+    "C": "minecraft:amethyst_shard",
+    "G": "minecraft:gold_nugget",
+    "M": "metallurgia:ethereal_crystal"
+  },
+  "pattern": [
+    "GMG",
+    "ACA",
+    "GMG"
+  ],
+  "result": {
+    "id": "metallurgia:accessory_armor_ethereal_aureole"
+  }
+}

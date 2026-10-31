@@ -5,46 +5,755 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/iron/halberd"
+          "model": "metallurgia:item/weapons/tin/halberd"
         },
-        "when": "iron"
+        "when": "tin"
       },
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/silver/halberd"
+          "model": "metallurgia:item/weapons/lead/halberd"
+        },
+        "when": "lead"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/zinc/halberd"
+        },
+        "when": "zinc"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/silver/halberd"
         },
         "when": "silver"
       },
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/brasanium/halberd"
+          "model": "metallurgia:item/weapons/nickel/halberd"
+        },
+        "when": "nickel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/cobalt/halberd"
+        },
+        "when": "cobalt"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/titanium/halberd"
+        },
+        "when": "titanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/platinum/halberd"
+        },
+        "when": "platinum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/brasanium/halberd"
         },
         "when": "brasanium"
       },
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/astralium/halberd"
+          "model": "metallurgia:item/weapons/umbralium/halberd"
+        },
+        "when": "umbralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tungsten/halberd"
+        },
+        "when": "tungsten"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/astralium/halberd"
         },
         "when": "astralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/chromium/halberd"
+        },
+        "when": "chromium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/bismuth/halberd"
+        },
+        "when": "bismuth"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/orichalcum/halberd"
+        },
+        "when": "orichalcum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/mithril/halberd"
+        },
+        "when": "mithril"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/adamantite/halberd"
+        },
+        "when": "adamantite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/luminium/halberd"
+        },
+        "when": "luminium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ignite/halberd"
+        },
+        "when": "ignite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/glacite/halberd"
+        },
+        "when": "glacite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/umbrite/halberd"
+        },
+        "when": "umbrite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/solarite/halberd"
+        },
+        "when": "solarite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/fulgurite/halberd"
+        },
+        "when": "fulgurite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/abyssite/halberd"
+        },
+        "when": "abyssite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/resolvite/halberd"
+        },
+        "when": "resolvite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/couragite/halberd"
+        },
+        "when": "couragite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/furorite/halberd"
+        },
+        "when": "furorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/esperite/halberd"
+        },
+        "when": "esperite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/gold/halberd"
+        },
+        "when": "gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/copper/halberd"
+        },
+        "when": "copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/iron/halberd"
+        },
+        "when": "iron"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/bronze/halberd"
+        },
+        "when": "bronze"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/brass/halberd"
+        },
+        "when": "brass"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/electrum/halberd"
+        },
+        "when": "electrum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/steel/halberd"
+        },
+        "when": "steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/nickel_steel/halberd"
+        },
+        "when": "nickel_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tungsten_carbide/halberd"
+        },
+        "when": "tungsten_carbide"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/aurorite/halberd"
+        },
+        "when": "aurorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/stainless_steel/halberd"
+        },
+        "when": "stainless_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/damascus_steel/halberd"
+        },
+        "when": "damascus_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/vaporite/halberd"
+        },
+        "when": "vaporite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/eclipsite/halberd"
+        },
+        "when": "eclipsite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tempestite/halberd"
+        },
+        "when": "tempestite"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/halberd_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/halberd_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/halberd_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/halberd_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/astral_crystal/halberd"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "astral_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/halberd_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/halberd_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/halberd_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/halberd_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/animic_crystal/halberd"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "animic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/halberd_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/halberd_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/halberd_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/halberd_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/prismatic_crystal/halberd"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "prismatic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ascendite/halberd"
+        },
+        "when": "ascendite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/valorite/halberd"
+        },
+        "when": "valorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/cataclysmite/halberd"
+        },
+        "when": "cataclysmite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/infernite/halberd"
+        },
+        "when": "infernite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/jade/halberd"
+        },
+        "when": "jade"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ruby/halberd"
+        },
+        "when": "ruby"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/sapphire/halberd"
+        },
+        "when": "sapphire"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/topaz/halberd"
+        },
+        "when": "topaz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/emerald/halberd"
+        },
+        "when": "emerald"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/amethyst/halberd"
+        },
+        "when": "amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/quartz/halberd"
+        },
+        "when": "quartz"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/halberd_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/halberd_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/halberd_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/halberd_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ethereal_crystal/halberd"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "ethereal_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/halberd_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/halberd_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/halberd_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/halberd_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/blood_crystal/halberd"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "blood_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/halberd_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/halberd_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/halberd_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/halberd_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/void_crystal/halberd"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "void_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/halberd_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/halberd_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/halberd_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/halberd_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solar_crystal/halberd"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "solar_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/halberd_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/halberd_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/halberd_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/halberd_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacial_crystal/halberd"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "glacial_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/halberd_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/halberd_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/halberd_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/halberd_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/spirit_crystal/halberd"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "spirit_crystal"
       }
     ],
     "component": "metallurgia:cast_metal",
     "fallback": {
       "type": "minecraft:model",
-      "model": "metallurgia:item/forged3d/halberd",
-      "tints": [
-        {
-          "type": "minecraft:constant",
-          "value": -1
-        },
-        {
-          "type": "minecraft:custom_model_data",
-          "default": 10526880
-        }
-      ]
+      "model": "metallurgia:item/weapons/iron/halberd"
     },
     "property": "minecraft:component"
   }

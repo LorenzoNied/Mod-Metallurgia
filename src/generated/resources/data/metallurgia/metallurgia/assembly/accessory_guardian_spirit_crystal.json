@@ -1,0 +1,14 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:totem_of_undying"
+    },
+    {
+      "count": 4,
+      "ingredient": "minecraft:soul_lantern"
+    }
+  ],
+  "main_shape": "metallurgia:accessory_core",
+  "metal": "spirit_crystal",
+  "result": "metallurgia:accessory_guardian_spirit_crystal"
+}

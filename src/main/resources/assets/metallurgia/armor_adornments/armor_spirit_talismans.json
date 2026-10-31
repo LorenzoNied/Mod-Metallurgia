@@ -1,0 +1,1479 @@
+{
+  "format_version": 5,
+  "id": "armor_spirit_talismans",
+  "name": "Cristal Espiritual",
+  "style": "spirit",
+  "effect": "spirit",
+  "legendary": true,
+  "palette": {
+    "metal": "#276F67",
+    "trim": "#EFE5C3",
+    "cloth": "#173B3F",
+    "accent": "#74FFE0",
+    "ivory": "#F0E8D3",
+    "edge": "#19212D"
+  },
+  "texture_size": [
+    256,
+    384
+  ],
+  "uv_scale": 1,
+  "uv_absolute": true,
+  "animation": {
+    "frames": 16,
+    "ticks_per_frame": 3
+  },
+  "cubes": [
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_wheel_175",
+      "from": [
+        10.48715,
+        -10.578695,
+        15.55
+      ],
+      "to": [
+        11.38715,
+        -3.421305,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        17.999999999999993
+      ],
+      "material": "trim",
+      "uv": [
+        124,
+        92
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          92
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          125,
+          93
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          127,
+          93
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_wheel_176",
+      "from": [
+        10.48715,
+        -10.578695,
+        15.55
+      ],
+      "to": [
+        11.38715,
+        -3.421305,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        54.00000000000001
+      ],
+      "material": "trim",
+      "uv": [
+        124,
+        92
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          92
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          125,
+          93
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          127,
+          93
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_wheel_177",
+      "from": [
+        10.48715,
+        -10.578695,
+        15.55
+      ],
+      "to": [
+        11.38715,
+        -3.421305,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        89.99999999999999
+      ],
+      "material": "trim",
+      "uv": [
+        124,
+        92
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          92
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          125,
+          93
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          127,
+          93
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_wheel_178",
+      "from": [
+        10.48715,
+        -10.578695,
+        15.55
+      ],
+      "to": [
+        11.38715,
+        -3.421305,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        126.0
+      ],
+      "material": "trim",
+      "uv": [
+        124,
+        92
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          92
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          125,
+          93
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          127,
+          93
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_wheel_179",
+      "from": [
+        10.48715,
+        -10.578695,
+        15.55
+      ],
+      "to": [
+        11.38715,
+        -3.421305,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        162.0
+      ],
+      "material": "trim",
+      "uv": [
+        124,
+        92
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          92
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          125,
+          93
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          127,
+          93
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_wheel_180",
+      "from": [
+        10.48715,
+        -10.578695,
+        15.55
+      ],
+      "to": [
+        11.38715,
+        -3.421305,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -162.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        124,
+        92
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          92
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          125,
+          93
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          127,
+          93
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_wheel_181",
+      "from": [
+        10.48715,
+        -10.578695,
+        15.55
+      ],
+      "to": [
+        11.38715,
+        -3.421305,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -126.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        124,
+        92
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          92
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          125,
+          93
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          127,
+          93
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_wheel_182",
+      "from": [
+        10.48715,
+        -10.578695,
+        15.55
+      ],
+      "to": [
+        11.38715,
+        -3.421305,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "trim",
+      "uv": [
+        124,
+        92
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          92
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          125,
+          93
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          127,
+          93
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_wheel_183",
+      "from": [
+        10.48715,
+        -10.578695,
+        15.55
+      ],
+      "to": [
+        11.38715,
+        -3.421305,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -54.00000000000003
+      ],
+      "material": "trim",
+      "uv": [
+        124,
+        92
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          92
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          125,
+          93
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          127,
+          93
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_wheel_184",
+      "from": [
+        10.48715,
+        -10.578695,
+        15.55
+      ],
+      "to": [
+        11.38715,
+        -3.421305,
+        16.45
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -18.00000000000001
+      ],
+      "material": "trim",
+      "uv": [
+        124,
+        92
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          125,
+          92
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          125,
+          93
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          127,
+          93
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_hanging_talisman_185",
+      "from": [
+        0.85,
+        -21.9,
+        15.65
+      ],
+      "to": [
+        3.15,
+        -16.1,
+        16.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        90.0
+      ],
+      "material": "ivory",
+      "uv": [
+        94,
+        101
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "finish": "etched",
+      "uv_faces": [
+        [
+          95,
+          101
+        ],
+        [
+          98,
+          101
+        ],
+        [
+          94,
+          102
+        ],
+        [
+          95,
+          102
+        ],
+        [
+          98,
+          102
+        ],
+        [
+          99,
+          102
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_rune_186",
+      "from": [
+        1.65,
+        -20.3,
+        15.15
+      ],
+      "to": [
+        2.35,
+        -17.7,
+        15.65
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        106,
+        52
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          52
+        ],
+        [
+          108,
+          52
+        ],
+        [
+          106,
+          53
+        ],
+        [
+          107,
+          53
+        ],
+        [
+          108,
+          53
+        ],
+        [
+          109,
+          53
+        ]
+      ],
+      "emissive_uv": [
+        10,
+        22
+      ],
+      "emissive_uv_faces": [
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          22
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          11,
+          23
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          23
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_hanging_talisman_187",
+      "from": [
+        -0.531966,
+        -23.802113,
+        15.65
+      ],
+      "to": [
+        1.768034,
+        -18.002113,
+        16.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        162.0
+      ],
+      "material": "ivory",
+      "uv": [
+        94,
+        101
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "finish": "etched",
+      "uv_faces": [
+        [
+          95,
+          101
+        ],
+        [
+          98,
+          101
+        ],
+        [
+          94,
+          102
+        ],
+        [
+          95,
+          102
+        ],
+        [
+          98,
+          102
+        ],
+        [
+          99,
+          102
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_rune_188",
+      "from": [
+        0.268034,
+        -22.202113,
+        15.15
+      ],
+      "to": [
+        0.968034,
+        -19.602113,
+        15.65
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        162.0
+      ],
+      "material": "accent",
+      "uv": [
+        106,
+        52
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          52
+        ],
+        [
+          108,
+          52
+        ],
+        [
+          106,
+          53
+        ],
+        [
+          107,
+          53
+        ],
+        [
+          108,
+          53
+        ],
+        [
+          109,
+          53
+        ]
+      ],
+      "emissive_uv": [
+        10,
+        22
+      ],
+      "emissive_uv_faces": [
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          22
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          11,
+          23
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          23
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_hanging_talisman_189",
+      "from": [
+        -2.768034,
+        -23.075571,
+        15.65
+      ],
+      "to": [
+        -0.468034,
+        -17.275571,
+        16.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        234.0
+      ],
+      "material": "ivory",
+      "uv": [
+        94,
+        101
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "finish": "etched",
+      "uv_faces": [
+        [
+          95,
+          101
+        ],
+        [
+          98,
+          101
+        ],
+        [
+          94,
+          102
+        ],
+        [
+          95,
+          102
+        ],
+        [
+          98,
+          102
+        ],
+        [
+          99,
+          102
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_rune_190",
+      "from": [
+        -1.968034,
+        -21.475571,
+        15.15
+      ],
+      "to": [
+        -1.268034,
+        -18.875571,
+        15.65
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        234.0
+      ],
+      "material": "accent",
+      "uv": [
+        106,
+        52
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          52
+        ],
+        [
+          108,
+          52
+        ],
+        [
+          106,
+          53
+        ],
+        [
+          107,
+          53
+        ],
+        [
+          108,
+          53
+        ],
+        [
+          109,
+          53
+        ]
+      ],
+      "emissive_uv": [
+        10,
+        22
+      ],
+      "emissive_uv_faces": [
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          22
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          11,
+          23
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          23
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_hanging_talisman_191",
+      "from": [
+        -2.768034,
+        -20.724429,
+        15.65
+      ],
+      "to": [
+        -0.468034,
+        -14.924429,
+        16.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        306.0
+      ],
+      "material": "ivory",
+      "uv": [
+        94,
+        101
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "finish": "etched",
+      "uv_faces": [
+        [
+          95,
+          101
+        ],
+        [
+          98,
+          101
+        ],
+        [
+          94,
+          102
+        ],
+        [
+          95,
+          102
+        ],
+        [
+          98,
+          102
+        ],
+        [
+          99,
+          102
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_rune_192",
+      "from": [
+        -1.968034,
+        -19.124429,
+        15.15
+      ],
+      "to": [
+        -1.268034,
+        -16.524429,
+        15.65
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        306.0
+      ],
+      "material": "accent",
+      "uv": [
+        106,
+        52
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          52
+        ],
+        [
+          108,
+          52
+        ],
+        [
+          106,
+          53
+        ],
+        [
+          107,
+          53
+        ],
+        [
+          108,
+          53
+        ],
+        [
+          109,
+          53
+        ]
+      ],
+      "emissive_uv": [
+        10,
+        22
+      ],
+      "emissive_uv_faces": [
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          22
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          11,
+          23
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          23
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_hanging_talisman_193",
+      "from": [
+        -0.531966,
+        -19.997887,
+        15.65
+      ],
+      "to": [
+        1.768034,
+        -14.197887,
+        16.35
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        378.0
+      ],
+      "material": "ivory",
+      "uv": [
+        94,
+        101
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "finish": "etched",
+      "uv_faces": [
+        [
+          95,
+          101
+        ],
+        [
+          98,
+          101
+        ],
+        [
+          94,
+          102
+        ],
+        [
+          95,
+          102
+        ],
+        [
+          98,
+          102
+        ],
+        [
+          99,
+          102
+        ]
+      ]
+    },
+    {
+      "slot": "chest",
+      "part": "body",
+      "name": "body_spirit_talisman_rune_194",
+      "from": [
+        0.268034,
+        -18.397887,
+        15.15
+      ],
+      "to": [
+        0.968034,
+        -15.797887,
+        15.65
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        16.0
+      ],
+      "rotation": [
+        0,
+        0,
+        378.0
+      ],
+      "material": "accent",
+      "uv": [
+        106,
+        52
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "motion": {
+        "axis": "wheel",
+        "amplitude": 0,
+        "speed": 0.0032,
+        "phase": 0
+      },
+      "uv_faces": [
+        [
+          107,
+          52
+        ],
+        [
+          108,
+          52
+        ],
+        [
+          106,
+          53
+        ],
+        [
+          107,
+          53
+        ],
+        [
+          108,
+          53
+        ],
+        [
+          109,
+          53
+        ]
+      ],
+      "emissive_uv": [
+        10,
+        22
+      ],
+      "emissive_uv_faces": [
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          22
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          11,
+          23
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          23
+        ]
+      ]
+    }
+  ],
+  "variants": {},
+  "visual_tier": 5,
+  "authorship": {
+    "geometry": "original procedural construction for Metallurgia",
+    "texture": "original limited palette pixel art, 1 texel per model unit",
+    "reference": "Detail construction studied in user supplied mods; original geometry, original pixel textures, no third party meshes or UVs"
+  },
+  "emissive_texture_size": [
+    64,
+    64
+  ],
+  "emissive_materials": [
+    "accent"
+  ],
+  "source_metal": "spirit_crystal",
+  "cosmetic": true
+}

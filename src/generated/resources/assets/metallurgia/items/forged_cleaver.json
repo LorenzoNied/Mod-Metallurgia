@@ -1,12 +1,760 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "metallurgia:item/forged/cleaver",
-    "tints": [
+    "type": "minecraft:select",
+    "cases": [
       {
-        "type": "minecraft:custom_model_data",
-        "default": 10526880
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tin/cleaver"
+        },
+        "when": "tin"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/lead/cleaver"
+        },
+        "when": "lead"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/zinc/cleaver"
+        },
+        "when": "zinc"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/silver/cleaver"
+        },
+        "when": "silver"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/nickel/cleaver"
+        },
+        "when": "nickel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/cobalt/cleaver"
+        },
+        "when": "cobalt"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/titanium/cleaver"
+        },
+        "when": "titanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/platinum/cleaver"
+        },
+        "when": "platinum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/brasanium/cleaver"
+        },
+        "when": "brasanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/umbralium/cleaver"
+        },
+        "when": "umbralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tungsten/cleaver"
+        },
+        "when": "tungsten"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/astralium/cleaver"
+        },
+        "when": "astralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/chromium/cleaver"
+        },
+        "when": "chromium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/bismuth/cleaver"
+        },
+        "when": "bismuth"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/orichalcum/cleaver"
+        },
+        "when": "orichalcum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/mithril/cleaver"
+        },
+        "when": "mithril"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/adamantite/cleaver"
+        },
+        "when": "adamantite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/luminium/cleaver"
+        },
+        "when": "luminium"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ignite/cleaver"
+        },
+        "when": "ignite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/glacite/cleaver"
+        },
+        "when": "glacite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/umbrite/cleaver"
+        },
+        "when": "umbrite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/solarite/cleaver"
+        },
+        "when": "solarite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/fulgurite/cleaver"
+        },
+        "when": "fulgurite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/abyssite/cleaver"
+        },
+        "when": "abyssite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/resolvite/cleaver"
+        },
+        "when": "resolvite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/couragite/cleaver"
+        },
+        "when": "couragite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/furorite/cleaver"
+        },
+        "when": "furorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/esperite/cleaver"
+        },
+        "when": "esperite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/gold/cleaver"
+        },
+        "when": "gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/copper/cleaver"
+        },
+        "when": "copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/iron/cleaver"
+        },
+        "when": "iron"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/bronze/cleaver"
+        },
+        "when": "bronze"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/brass/cleaver"
+        },
+        "when": "brass"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/electrum/cleaver"
+        },
+        "when": "electrum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/steel/cleaver"
+        },
+        "when": "steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/nickel_steel/cleaver"
+        },
+        "when": "nickel_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tungsten_carbide/cleaver"
+        },
+        "when": "tungsten_carbide"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/aurorite/cleaver"
+        },
+        "when": "aurorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/stainless_steel/cleaver"
+        },
+        "when": "stainless_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/damascus_steel/cleaver"
+        },
+        "when": "damascus_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/vaporite/cleaver"
+        },
+        "when": "vaporite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/eclipsite/cleaver"
+        },
+        "when": "eclipsite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/tempestite/cleaver"
+        },
+        "when": "tempestite"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/cleaver_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/cleaver_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/cleaver_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/astral_crystal/cleaver_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/astral_crystal/cleaver"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "astral_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/cleaver_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/cleaver_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/cleaver_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/animic_crystal/cleaver_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/animic_crystal/cleaver"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "animic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/cleaver_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/cleaver_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/cleaver_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/prismatic_crystal/cleaver_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/prismatic_crystal/cleaver"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "prismatic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ascendite/cleaver"
+        },
+        "when": "ascendite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/valorite/cleaver"
+        },
+        "when": "valorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/cataclysmite/cleaver"
+        },
+        "when": "cataclysmite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/infernite/cleaver"
+        },
+        "when": "infernite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/jade/cleaver"
+        },
+        "when": "jade"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/ruby/cleaver"
+        },
+        "when": "ruby"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/sapphire/cleaver"
+        },
+        "when": "sapphire"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/topaz/cleaver"
+        },
+        "when": "topaz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/emerald/cleaver"
+        },
+        "when": "emerald"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/amethyst/cleaver"
+        },
+        "when": "amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/weapons/quartz/cleaver"
+        },
+        "when": "quartz"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/cleaver_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/cleaver_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/cleaver_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/ethereal_crystal/cleaver_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ethereal_crystal/cleaver"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "ethereal_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/cleaver_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/cleaver_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/cleaver_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/blood_crystal/cleaver_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/blood_crystal/cleaver"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "blood_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/cleaver_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/cleaver_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/cleaver_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/void_crystal/cleaver_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/void_crystal/cleaver"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "void_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/cleaver_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/cleaver_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/cleaver_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/solar_crystal/cleaver_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solar_crystal/cleaver"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "solar_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/cleaver_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/cleaver_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/cleaver_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/glacial_crystal/cleaver_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacial_crystal/cleaver"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "glacial_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/cleaver_phase0"
+              },
+              "threshold": 0.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/cleaver_phase1"
+              },
+              "threshold": 4.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/cleaver_phase2"
+              },
+              "threshold": 8.0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spirit_crystal/cleaver_phase3"
+              },
+              "threshold": 12.0
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/spirit_crystal/cleaver"
+          },
+          "property": "metallurgia:visual_cycle"
+        },
+        "when": "spirit_crystal"
       }
-    ]
+    ],
+    "component": "metallurgia:cast_metal",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "metallurgia:item/weapons/iron/cleaver"
+    },
+    "property": "minecraft:component"
   }
 }
