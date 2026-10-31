@@ -3,13 +3,26 @@
   "key": {
     "A": "minecraft:prismarine_crystals",
     "C": "minecraft:amethyst_shard",
-    "G": "minecraft:gold_nugget",
-    "M": "metallurgia:glacial_crystal"
+    "K": {
+      "fabric:type": "fabric:components",
+      "base": "metallurgia:cast_piece",
+      "components": {
+        "metallurgia:mold_shape": "metallurgia:clasp"
+      }
+    },
+    "M": "metallurgia:glacial_crystal",
+    "R": {
+      "fabric:type": "fabric:components",
+      "base": "metallurgia:cast_piece",
+      "components": {
+        "metallurgia:mold_shape": "metallurgia:rings"
+      }
+    }
   },
   "pattern": [
-    "GMG",
+    "RMR",
     "ACA",
-    "GMG"
+    "RKR"
   ],
   "result": {
     "id": "metallurgia:accessory_armor_glacial_fan"

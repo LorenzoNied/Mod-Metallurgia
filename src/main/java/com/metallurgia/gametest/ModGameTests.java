@@ -1250,6 +1250,38 @@ public class ModGameTests {
     }
 
     /**
+     * Hair needs 2 mail rings and a cape a clasp (forged details of any metal) at the crafting table; adornment wings are
+     * made at the Armor Bench from plates of their metal.
+     */
+    @GameTest
+    public void cosmeticDetails(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var hair = com.metallurgia.accessory.AccessoryEffect.ARMOR_HAIR_COBALT;
+        ItemStack rings = part(Metal.COPPER, "rings", 30, false, 1);
+        ItemStack cobalt = new ItemStack(ModItems.INGOTS.get(Metal.COBALT).get());
+        List<ItemStack> grid = List.of(new ItemStack(Items.STRING), cobalt, new ItemStack(Items.STRING),
+                new ItemStack(hair.extra), new ItemStack(Items.AMETHYST_SHARD), new ItemStack(hair.extra),
+                rings, cobalt, rings);
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, grid);
+        var made = level.recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level);
+        helper.assertTrue(made.isPresent() && made.get().value().assemble(input).is(ModItems.ACCESSORIES.get(hair).get()), "Cobalt hair: string, cobalt and 2 copper rings");
+        List<ItemStack> noRings = new java.util.ArrayList<>(grid);
+        noRings.set(6, new ItemStack(Items.IRON_NUGGET));
+        noRings.set(8, new ItemStack(Items.IRON_NUGGET));
+        helper.assertFalse(level.recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING,
+                net.minecraft.world.item.crafting.CraftingInput.of(3, 3, noRings), level).isPresent(), "...not without the rings");
+        var wings = com.metallurgia.accessory.AccessoryEffect.ARMOR_WINGS_IGNITE;
+        ItemStack plates = part(Metal.IGNITE, "plate", 30, false, 2);
+        ItemStack made2 = AssemblyRecipe.find(List.of(plates, new ItemStack(wings.extra, 2), new ItemStack(Items.IRON_NUGGET, 4)), level.registryAccess());
+        helper.assertTrue(made2 != null && made2.is(ModItems.ACCESSORIES.get(wings).get()), "Ignite wings: 2 ignite plates, membranes and rivets");
+        var crystal = com.metallurgia.accessory.AccessoryEffect.ARMOR_WINGS_VOID_CRYSTAL;
+        ItemStack made3 = AssemblyRecipe.find(List.of(part(Metal.IGNITE, "plate", 30, false, 2), new ItemStack(crystal.extra, 2), new ItemStack(Items.IRON_NUGGET, 4),
+                new ItemStack(com.metallurgia.gem.Gems.rough(Metal.VOID_CRYSTAL), 2)), level.registryAccess());
+        helper.assertTrue(made3 != null && made3.is(ModItems.ACCESSORIES.get(crystal).get()), "Void crystal wings: legendary plates + 2 void crystals");
+        helper.succeed();
+    }
+
+    /**
      * Armor Bench: armor is put together there and not at the Weapon and Tool Bench (and swords the other way round);
      * the minigame works the same.
      */

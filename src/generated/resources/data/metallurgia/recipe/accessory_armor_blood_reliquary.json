@@ -3,13 +3,26 @@
   "key": {
     "A": "minecraft:nether_wart",
     "C": "minecraft:amethyst_shard",
-    "G": "minecraft:gold_nugget",
-    "M": "metallurgia:blood_crystal"
+    "K": {
+      "fabric:type": "fabric:components",
+      "base": "metallurgia:cast_piece",
+      "components": {
+        "metallurgia:mold_shape": "metallurgia:clasp"
+      }
+    },
+    "M": "metallurgia:blood_crystal",
+    "R": {
+      "fabric:type": "fabric:components",
+      "base": "metallurgia:cast_piece",
+      "components": {
+        "metallurgia:mold_shape": "metallurgia:rings"
+      }
+    }
   },
   "pattern": [
-    "GMG",
+    "RMR",
     "ACA",
-    "GMG"
+    "RKR"
   ],
   "result": {
     "id": "metallurgia:accessory_armor_blood_reliquary"

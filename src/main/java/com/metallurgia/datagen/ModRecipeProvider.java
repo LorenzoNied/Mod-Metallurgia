@@ -95,19 +95,36 @@ public class ModRecipeProvider extends RecipeProvider {
     // ---- the Metalworking Table: every block and tool of the mod is made in its 4x4 grid ----
 
     /** The only mod recipes in the vanilla crafting table: the Metalworking Table itself and the manual. */
-    /** Cosmetic recipes remain reproducible when runDatagen refreshes generated resources. */
+    /**
+     * Hair, capes and ornaments at the crafting table: the material, its item and an amethyst, with small forged details of
+     * any metal: hair = string + 2 mail rings (drawplate), cape = wool + a clasp (mold), ornament = 4 rings + a clasp.
+     * Wings are made at the Armor Bench instead (ModAssembly).
+     */
     private void armorAdornmentRecipes() {
+        Ingredient rings = forgedDetail("rings"), clasp = forgedDetail("clasp");
         for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) if (effect.isArmorAdornment()) {
+            int slot = effect.cosmeticSlotIndex();
+            if (slot == com.metallurgia.accessory.Accessories.WINGS_SLOT) continue;
             Metal metal = effect.armorMetal;
             Item material = switch(metal){case IRON->Items.IRON_INGOT;case GOLD->Items.GOLD_INGOT;case COPPER->Items.COPPER_INGOT;default->metal.isGem()?com.metallurgia.gem.Gems.rough(metal):ModItems.INGOTS.get(metal).get();};
-            shaped(RecipeCategory.MISC, ModItems.ACCESSORIES.get(effect).get())
-                    .define('M', material).define('A', effect.extra)
-                    .define('G', switch(effect.cosmeticSlotIndex()){case 2->Items.STRING;case 3->Items.WOOL.white();case 4->Items.FEATHER;default->Items.GOLD_NUGGET;})
-                    .define('C', Items.AMETHYST_SHARD)
-                    .pattern("GMG").pattern("ACA").pattern("GMG")
-                    .unlockedBy("has_material", has(material)).save(output);
+            var recipe = shaped(RecipeCategory.MISC, ModItems.ACCESSORIES.get(effect).get())
+                    .define('M', material).define('A', effect.extra).define('C', Items.AMETHYST_SHARD);
+            if (slot == com.metallurgia.accessory.Accessories.HAIR_SLOT) {
+                recipe.define('S', Items.STRING).define('R', rings).pattern("SMS").pattern("ACA").pattern("RMR");
+            } else if (slot == com.metallurgia.accessory.Accessories.CAPE_SLOT) {
+                recipe.define('W', Items.WOOL.white()).define('K', clasp).pattern("WMW").pattern("ACA").pattern("WKW");
+            } else {
+                recipe.define('R', rings).define('K', clasp).pattern("RMR").pattern("ACA").pattern("RKR");
+            }
+            recipe.unlockedBy("has_material", has(material)).save(output);
             if(effect.isDyeableCosmetic())dyedItem(ModItems.ACCESSORIES.get(effect).get(),"dyed_cosmetics");
         }
+    }
+
+    /** A small cast piece of this shape, of any metal. */
+    private static Ingredient forgedDetail(String shape) {
+        return net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients.components(Ingredient.of(ModItems.CAST_PIECE.get()),
+                builder -> builder.set(com.metallurgia.registry.ModDataComponents.MOLD_SHAPE.get(), ModRegistries.shapeKey(shape)));
     }
 
     private void vanillaTableRecipes() {

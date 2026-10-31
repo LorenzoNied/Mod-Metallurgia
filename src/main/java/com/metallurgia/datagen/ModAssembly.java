@@ -109,6 +109,17 @@ public final class ModAssembly {
                             ? new AssemblyRecipe(ModRegistries.shapeKey("accessory_core"), 1, List.of(item(effect.extra, effect.extraCount())), ModItems.ACCESSORIES.get(effect).get(), 1)
                             : new AssemblyRecipe(ModRegistries.shapeKey("accessory_core"), 1, List.of(item(Items.TOTEM_OF_UNDYING, 1), item(effect.extra, 4)), ModItems.ACCESSORIES.get(effect).get(), 1, java.util.Optional.of(effect.guardianMetal)));
         }
+        // Adornment wings, at the Armor Bench: 2 plates of their metal, the membranes and 4 rivets. Crystals cannot be cast
+        // alone, so crystal wings take plates of any legendary metal and 2 of the rough crystal.
+        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
+            if (effect.cosmeticSlotIndex() != com.metallurgia.accessory.Accessories.WINGS_SLOT) continue;
+            Metal metal = effect.armorMetal;
+            List<Extra> extras = new ArrayList<>(List.of(item(effect.extra, 2), rivets(4)));
+            if (metal.isGem()) extras.add(item(com.metallurgia.gem.Gems.rough(metal), 2));
+            context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, effect.itemId())),
+                    new AssemblyRecipe(ModRegistries.shapeKey("plate"), 2, extras, ModItems.ACCESSORIES.get(effect).get(), 1,
+                            metal.isGem() ? Optional.empty() : Optional.of(metal)));
+        }
         // Chainmail: mail rings (drawplate) + leather lining.
         add(context, ForgedKind.MAIL_COIF, "rings", 10, item(Items.LEATHER, 1));
         add(context, ForgedKind.MAIL_SHIRT, "rings", 16, item(Items.LEATHER, 2));

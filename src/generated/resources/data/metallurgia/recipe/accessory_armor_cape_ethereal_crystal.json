@@ -3,13 +3,20 @@
   "key": {
     "A": "minecraft:leather",
     "C": "minecraft:amethyst_shard",
-    "G": "minecraft:white_wool",
-    "M": "metallurgia:ethereal_crystal"
+    "K": {
+      "fabric:type": "fabric:components",
+      "base": "metallurgia:cast_piece",
+      "components": {
+        "metallurgia:mold_shape": "metallurgia:clasp"
+      }
+    },
+    "M": "metallurgia:ethereal_crystal",
+    "W": "minecraft:white_wool"
   },
   "pattern": [
-    "GMG",
+    "WMW",
     "ACA",
-    "GMG"
+    "WKW"
   ],
   "result": {
     "id": "metallurgia:accessory_armor_cape_ethereal_crystal"

@@ -447,6 +447,19 @@
       {
         "model": {
           "type": "minecraft:model",
+          "model": "metallurgia:item/mold/clasp",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -2501433
+            }
+          ]
+        },
+        "when": "metallurgia:clasp"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
           "model": "metallurgia:item/mold/wire",
           "tints": [
             {

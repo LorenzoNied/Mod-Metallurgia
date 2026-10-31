@@ -3,13 +3,20 @@
   "key": {
     "A": "minecraft:copper_ingot",
     "C": "minecraft:amethyst_shard",
-    "G": "minecraft:string",
-    "M": "minecraft:iron_ingot"
+    "M": "minecraft:iron_ingot",
+    "R": {
+      "fabric:type": "fabric:components",
+      "base": "metallurgia:cast_piece",
+      "components": {
+        "metallurgia:mold_shape": "metallurgia:rings"
+      }
+    },
+    "S": "minecraft:string"
   },
   "pattern": [
-    "GMG",
+    "SMS",
     "ACA",
-    "GMG"
+    "RMR"
   ],
   "result": {
     "id": "metallurgia:accessory_armor_hair_style_roman_mohawk"

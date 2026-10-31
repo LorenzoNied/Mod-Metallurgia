@@ -54,6 +54,7 @@ public final class ModMoldShapes {
             // Heavy throwing weapons.
             new Entry("anchor_head", 4, 540, "Anchor", "Âncora"),
             new Entry("accessory_core", 2, 180, "Accessory Core", "Núcleo de Acessório"),
+            new Entry("clasp", 1, 45, "Clasp", "Fecho"), // capes and ornaments
             // Drawn at the drawplate (not molds): 1 ingot = 4 wires, 1 wire = 2 rings.
             new Entry("wire", 1, 22, "Wire", "Arame"),
             new Entry("rings", 1, 11, "Mail Rings", "Anéis de Malha"),
