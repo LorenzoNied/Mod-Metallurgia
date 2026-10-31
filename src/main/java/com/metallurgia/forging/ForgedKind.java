@@ -40,12 +40,8 @@ public enum ForgedKind {
     // ---- fantasy weapons ----
     SCYTHE("scythe", 1.30F, -0.30F, 1.0F, true, Special.REAP),           // wide sweep, steals a little life
     FORGED_TRIDENT("trident", 1.20F, -0.15F, 0.5F, false, Special.NONE), // thrown and comes back (ForgedTridentItem)
-    CHAKRAM("chakram", 0.70F, 0.20F, 0F, false, Special.THROWABLE),      // thrown disc that comes back (ChakramItem)
-    CLAWS("claws", 0.60F, 0.70F, 0F, false, Special.DUAL),               // very fast; one in each hand hits harder
     LANCE("lance", 1.20F, -0.35F, 2.0F, true, Special.CHARGE),           // much stronger on horseback
     DOUBLE_BLADE("double_blade", 1.10F, 0.10F, 0.5F, true, Special.DOUBLE), // two blades: sometimes hits twice
-    // ---- heavy throwing weapons (any metal; you are a little slower holding them, see HeavyThrowItem) ----
-    ANCHOR("anchor", 1.45F, -0.45F, 0F, true, Special.HEAVY),                 // thrown: shockwave; sneak pulls it back by the chain
 
     // ---- armor (phase 12) ----
     HELMET(EquipmentSlot.HEAD, "helmet", 0, 11),
@@ -92,13 +88,12 @@ public enum ForgedKind {
     public enum Category { TOOL, WEAPON, ARMOR, GEAR }
 
         public enum Special { NONE, CRITICAL, ARMOR_PIERCING, WIDE_SWEEP, BACKSTAB, OFFHAND, THROWABLE, DISMOUNT, STUN, SHIELD_BREAKER,
-        REAP, CLEAVE, DUAL, CHARGE, DOUBLE, HEAVY }
+        REAP, CLEAVE, CHARGE, DOUBLE }
 
     /** Fantasy weapons have flat pictures (no 3D model yet). */
     public boolean flatModel() {
         return category == Category.ARMOR || category == Category.GEAR
-                || this == SCYTHE || this == FORGED_TRIDENT || this == CHAKRAM || this == CLAWS || this == LANCE || this == DOUBLE_BLADE
-                || this == ANCHOR || this == CLEAVER;
+                || this == SCYTHE || this == FORGED_TRIDENT || this == LANCE || this == DOUBLE_BLADE || this == CLEAVER;
     }
 
     public final Category category;

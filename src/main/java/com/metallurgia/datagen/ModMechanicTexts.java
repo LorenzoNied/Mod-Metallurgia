@@ -187,9 +187,9 @@ public final class ModMechanicTexts {
                 {"dagger", "Passo Sombrio", "Shadow Step"}, {"stiletto", "Passo Sombrio", "Shadow Step"}, {"cleaver", "Golpe do Açougueiro", "Butcher's Chop"},
                 {"pike", "Investida", "Charge"}, {"lance", "Investida", "Charge"}, {"halberd", "Varredura Crescente", "Crescent Sweep"},
                 {"glaive", "Varredura Crescente", "Crescent Sweep"}, {"flanged_mace", "Terremoto", "Earthquake"}, {"warhammer", "Terremoto", "Earthquake"},
-                {"anchor", "Terremoto", "Earthquake"}, {"war_axe", "Giro Berserker", "Berserk Spin"}, {"double_blade", "Redemoinho", "Whirlwind"},
-                {"scythe", "Círculo Ceifador", "Reaping Circle"}, {"trident", "Chamado da Tempestade", "Call of the Storm"}, {"chakram", "Ricochete", "Ricochet"},
-                {"claws", "Frenesi", "Frenzy"}, {"shield", "Investida com Escudo", "Shield Bash"}};
+                {"war_axe", "Giro Berserker", "Berserk Spin"}, {"double_blade", "Redemoinho", "Whirlwind"},
+                {"scythe", "Círculo Ceifador", "Reaping Circle"}, {"trident", "Chamado da Tempestade", "Call of the Storm"},
+                {"shield", "Investida com Escudo", "Shield Bash"}};
         for (String[] s : skills) k("skill.metallurgia." + s[0], s[1], s[2]);
         for (var element : com.metallurgia.skill.Element.values()) k("element.metallurgia." + element.id, element.portuguese, element.english);
         k("tooltip.metallurgia.skill", "Segure o clique esquerdo: %s · %s", "Hold left-click: %s · %s");
@@ -214,8 +214,8 @@ public final class ModMechanicTexts {
         g("skills.title", "Habilidades", "Skills");
         g("skills.1", "Toda arma forjada tem uma habilidade: segure o clique esquerdo por 1 segundo e solte (a barrinha embaixo da mira mostra a carga). Segurando 2,5 segundos sai a versão carregada (mais forte). Depois a arma descansa alguns segundos (aparece na barra). O metal dá o elemento: Fogo queima, Gelo congela, Raio chama raios, Luz atira laser, Sombra abre buraco negro, Água empurra, Vento joga para cima, Terra treme, Vida cura, Sangue rouba vida, Arcano dá dano mágico, Vontade dá escudo.",
                 "Every forged weapon has a skill: hold left-click for 1 second and let go (the bar under the crosshair shows the charge). Held for 2.5 seconds it is the charged version (stronger). Then the weapon rests a few seconds (shown on the hotbar). The metal gives the element: Fire burns, Ice freezes, Lightning calls bolts, Light shoots lasers, Shadow opens a black hole, Water pushes, Wind throws up, Earth shakes, Life heals, Blood steals life, Arcane deals magic damage, Will gives a shield.");
-        g("skills.2", "Katana: avanço; segurando, Iaijutsu (corte em linha). Espada Longa: giro. Montante: onda de lâmina. Rapieira: estocada tripla. Adagas: Passo Sombrio. Maças, martelos e âncora: terremoto. Machados, mangual e lâmina dupla: giro. Foice: rouba vida. Lanças: investida. Tridente: tempestade. Chakram: ricochete. Garras: frenesi. Escudo: investida.",
-                "Katana: dash; holding, Iaijutsu (a cut in a line). Longsword: spin. Greatsword: blade wave. Rapier: triple thrust. Daggers: Shadow Step. Maces, hammers and anchor: earthquake. Axes, flail and double blade: spin. Scythe: steals life. Spears: charge. Trident: storm. Chakram: ricochet. Claws: frenzy. Shield: bash.");
+        g("skills.2", "Katana: avanço; segurando, Iaijutsu (corte em linha). Espada Longa: giro. Montante: onda de lâmina. Rapieira: estocada tripla. Adagas: Passo Sombrio. Maças e martelos: terremoto. Machados, mangual e lâmina dupla: giro. Foice: rouba vida. Lanças: investida. Tridente: tempestade. Escudo: investida.",
+                "Katana: dash; holding, Iaijutsu (a cut in a line). Longsword: spin. Greatsword: blade wave. Rapier: triple thrust. Daggers: Shadow Step. Maces and hammers: earthquake. Axes, flail and double blade: spin. Scythe: steals life. Spears: charge. Trident: storm. Shield: bash.");
         g("skills.3", "Arco: puxe por 3 segundos e um círculo mágico se forma; solte para o tiro do elemento (bola de fogo, raio, laser, estilhaços de gelo, mísseis arcanos...).",
                 "Bow: draw for 3 seconds and a magic circle forms; let go for the element's shot (fireball, lightning, laser, ice shards, arcane missiles...).");
         g("skills.4", "Metais mágicos e cristais têm um poder exclusivo a mais: Ignita = meteoro, Glaciar = prisão de gelo, Umbrita = buraco negro, Solarita = pilar solar, Fulgurita = raio em cadeia, Abissita = maremoto, Vontadita = vontade inquebrável, Coragita = grito de guerra, Furorita = fúria, Esperita = pulso de esperança, Vaporita = vapor, Eclipsita = eclipse, Tempestita = tempestade, Etéreo = fase etérea, Sangue = nova de sangue, Vazio = fenda, Solar = explosão solar, Glacial = nevasca, Espiritual = lobos espirituais.",
@@ -313,14 +313,6 @@ public final class ModMechanicTexts {
         // ---- fantasy weapons ----
         k("guide.metallurgia.special.scythe", "Corte largo; rouba um pouco de vida", "Wide cut; steals a little life");
         k("guide.metallurgia.special.trident", "Arremessa e volta (segure e solte)", "Throw it and it comes back (hold and let go)");
-        k("guide.metallurgia.special.chakram", "Disco arremessável que volta", "Thrown disc that comes back");
-        k("guide.metallurgia.special.anchor", "Arremesso pesado: onda de choque; agache para puxar pela corrente", "Heavy throw: shockwave; sneak to pull it back by the chain");
-        g("heavy.title", "Armas Pesadas", "Heavy Weapons");
-        g("heavy.1", "Âncora: segure o clique direito para tomar impulso e solte para arremessar. É pesada: você fica 10% mais lento segurando uma. Metais lendários e pedras somam seus poderes a cada golpe.",
-                "Anchor: hold right-click to wind up and let go to throw. It is heavy: you are 10% slower holding one. Legendary metals and gems add their powers to every hit.");
-        g("heavy.2", "Ela cai com uma onda de choque (3 blocos) e fica presa na corrente; agache para puxá-la de volta, arrastando quem estiver perto.",
-                "It lands with a shockwave (3 blocks) and holds on its chain; sneak to pull it back, dragging whoever is next to it.");
-        k("guide.metallurgia.special.claws", "Muito rápidas; uma em cada mão bate mais", "Very fast; one in each hand hits harder");
         k("guide.metallurgia.special.lance", "Muito mais forte a cavalo", "Much stronger on horseback");
         k("guide.metallurgia.special.double_blade", "Duas lâminas: às vezes acerta duas vezes", "Two blades: sometimes hits twice");
 

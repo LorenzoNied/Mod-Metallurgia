@@ -1038,29 +1038,6 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Heavy weapons: an anchor head + 2 chains = anchor; thrown on a zombie it hurts it and stays on its chain; holding it slows you. */
-    @GameTest(maxTicks = 200)
-    public void heavyWeapons(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        ItemStack anchor = AssemblyRecipe.find(List.of(part(Metal.IRON, "anchor_head", 30, false, 1), new ItemStack(Items.IRON_CHAIN, 2)), registries);
-        helper.assertTrue(anchor != null && anchor.getItem() instanceof com.metallurgia.forging.HeavyThrowItem, "Anchor head + 2 chains = anchor");
-        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
-        var player = helper.makeMockServerPlayerInLevel(); // in the level, so the anchor finds its thrower
-        net.minecraft.world.phys.Vec3 stand = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 1, 4)));
-        player.teleportTo(stand.x, stand.y, stand.z);
-        var thrown = new com.metallurgia.forging.HeavyThrownEntity(helper.getLevel(), player, anchor);
-        net.minecraft.world.phys.Vec3 above = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 4, 1)));
-        thrown.setPos(above.x, above.y, above.z);
-        thrown.setDeltaMovement(0, -1, 0);
-        helper.getLevel().addFreshEntity(thrown);
-        helper.runAfterDelay(20, () -> {
-            helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "The anchor hurt the zombie");
-            helper.assertTrue(thrown.isAlive() && thrown.anchored(), "The anchor holds on its chain");
-            helper.getLevel().getServer().getPlayerList().remove(player);
-            helper.succeed();
-        });
-    }
-
     /** The cleaver: its blade and leather make one; its cut makes the target bleed (1 damage a second). */
     @GameTest(maxTicks = 100)
     public void cleaverBleeds(GameTestHelper helper) {
@@ -1371,7 +1348,7 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Fantasy weapons: scythe, trident (with Loyalty), chakram, claws, lance and double blade are all assembled from their cast heads. */
+    /** Fantasy weapons: scythe, trident (with Loyalty), lance and double blade are all assembled from their cast heads. */
     @GameTest
     public void fantasyWeapons(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
@@ -1381,13 +1358,10 @@ public class ModGameTests {
         helper.assertTrue(trident != null && trident.getItem() instanceof com.metallurgia.forging.ForgedTridentItem, "Trident head + 3 sticks = forged trident");
         var loyalty = registries.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOYALTY);
         helper.assertTrue(net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(loyalty, trident) == 1, "The forged trident comes with Loyalty I");
-        ItemStack chakram = AssemblyRecipe.find(List.of(part(Metal.IRON, "chakram", 30, false, 1), new ItemStack(ModItems.LEATHER_GRIP.get())), registries);
-        helper.assertTrue(chakram != null && chakram.getItem() instanceof com.metallurgia.forging.ChakramItem, "Chakram + leather = chakram");
-        ItemStack claws = AssemblyRecipe.find(List.of(part(Metal.IRON, "claw_blades", 30, false, 2), new ItemStack(ModItems.LEATHER_GRIP.get(), 2)), registries);
         ItemStack lance = AssemblyRecipe.find(List.of(part(Metal.IRON, "lance_head", 30, false, 1), new ItemStack(ModItems.LONG_SHAFT.get()), part(Metal.COPPER, "guard", 10, false, 1)), registries);
         ItemStack doubleBlade = AssemblyRecipe.find(List.of(part(Metal.IRON, "double_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(ModItems.LEATHER_GRIP.get())), registries);
-        helper.assertTrue(claws != null && lance != null && doubleBlade != null, "Claws, lance and double blade assemble");
-        helper.assertTrue(attack(lance) > attack(claws), "The lance hits harder than the claws (which are faster)");
+        helper.assertTrue(lance != null && doubleBlade != null, "Lance and double blade assemble");
+        helper.assertTrue(attack(lance) > attack(doubleBlade), "The lance hits harder than the double blade (which is faster)");
         helper.succeed();
     }
 

@@ -35,11 +35,11 @@ public final class Fusions {
     private static final Map<Metal, Fusion> FUSIONS = new EnumMap<>(Metal.class);
 
     static {
-        crystal(Metal.ASTRAL_CRYSTAL, Metal.ETHEREAL_CRYSTAL, Metal.VOID_CRYSTAL, ForgedKind.GLAIVE, ForgedKind.KATANA, ForgedKind.CHAKRAM);
-        crystal(Metal.ANIMIC_CRYSTAL, Metal.BLOOD_CRYSTAL, Metal.SPIRIT_CRYSTAL, ForgedKind.CLAWS, ForgedKind.DOUBLE_BLADE, ForgedKind.FORGED_TRIDENT);
+        crystal(Metal.ASTRAL_CRYSTAL, Metal.ETHEREAL_CRYSTAL, Metal.VOID_CRYSTAL, ForgedKind.GLAIVE, ForgedKind.KATANA);
+        crystal(Metal.ANIMIC_CRYSTAL, Metal.BLOOD_CRYSTAL, Metal.SPIRIT_CRYSTAL, ForgedKind.DOUBLE_BLADE, ForgedKind.FORGED_TRIDENT);
         crystal(Metal.PRISMATIC_CRYSTAL, Metal.SOLAR_CRYSTAL, Metal.GLACIAL_CRYSTAL, ForgedKind.CLEAVER, ForgedKind.LANCE, ForgedKind.DAGGER);
         mineral(Metal.ASCENDITE, Metal.RESOLVITE, Metal.ESPERITE, ForgedKind.PIKE, ForgedKind.WARHAMMER, ForgedKind.RAPIER);
-        mineral(Metal.VALORITE, Metal.COURAGITE, Metal.FURORITE, ForgedKind.HALBERD, ForgedKind.ANCHOR, ForgedKind.SCYTHE);
+        mineral(Metal.VALORITE, Metal.COURAGITE, Metal.FURORITE, ForgedKind.HALBERD, ForgedKind.SCYTHE);
         mineral(Metal.CATACLYSMITE, Metal.VAPORITE, Metal.TEMPESTITE, ForgedKind.GREATSWORD, ForgedKind.LONGSWORD, ForgedKind.STILETTO);
         mineral(Metal.INFERNITE, Metal.ECLIPSITE, Metal.IGNITE, ForgedKind.FLANGED_MACE, ForgedKind.WAR_AXE, ForgedKind.DAGGER);
     }

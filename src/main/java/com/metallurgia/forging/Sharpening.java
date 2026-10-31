@@ -32,15 +32,15 @@ public final class Sharpening {
     public static final int HITS = 40;
     /** Below this the stone did not bite: no edge at all. */
     public static final int MIN_EDGE = 10;
-    /** Blades, points and cutting tools; maces, warhammers, anchors, picks and shovels have no edge. */
+    /** Blades, points and cutting tools; maces, warhammers, picks and shovels have no edge. */
     private static final Set<ForgedKind> KINDS = EnumSet.of(ForgedKind.AXE, ForgedKind.HOE,
             ForgedKind.LONGSWORD, ForgedKind.KATANA, ForgedKind.RAPIER, ForgedKind.GREATSWORD, ForgedKind.DAGGER, ForgedKind.STILETTO,
             ForgedKind.PIKE, ForgedKind.HALBERD, ForgedKind.GLAIVE, ForgedKind.WAR_AXE, ForgedKind.CLEAVER, ForgedKind.SCYTHE,
-            ForgedKind.FORGED_TRIDENT, ForgedKind.CHAKRAM, ForgedKind.CLAWS, ForgedKind.LANCE, ForgedKind.DOUBLE_BLADE);
+            ForgedKind.FORGED_TRIDENT, ForgedKind.LANCE, ForgedKind.DOUBLE_BLADE);
     /** The loose parts that carry those edges. */
     private static final Set<String> SHAPES = Set.of("axe_head", "hoe_head", "longsword_blade", "katana_blade", "rapier_blade",
             "greatsword_blade", "dagger_blade", "stiletto_blade", "spear_head", "halberd_head", "glaive_blade", "war_axe_head",
-            "cleaver_blade", "scythe_blade", "trident_head", "chakram", "claw_blades", "lance_head", "double_blade");
+            "cleaver_blade", "scythe_blade", "trident_head", "lance_head", "double_blade");
 
     public static void register() {
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {

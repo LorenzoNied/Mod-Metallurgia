@@ -73,7 +73,7 @@ public final class GuideBook {
             java.util.Map.entry("chainmail", new Unlock(6, null)),
             java.util.Map.entry("sharpening", new Unlock(7, null)), java.util.Map.entry("mark", new Unlock(8, null)),
             java.util.Map.entry("orders", new Unlock(8, null)), java.util.Map.entry("tempering", new Unlock(10, null)),
-            java.util.Map.entry("gems", new Unlock(10, "flag:gem")), java.util.Map.entry("heavy", new Unlock(12, null)),
+            java.util.Map.entry("gems", new Unlock(10, "flag:gem")),
             java.util.Map.entry("damascus", new Unlock(20, null)), java.util.Map.entry("runes", new Unlock(20, null)),
             java.util.Map.entry("legendary", new Unlock(30, "flag:legendary")), java.util.Map.entry("fusions", new Unlock(40, "flag:legendary")), java.util.Map.entry("accessories", new Unlock(30, "flag:legendary")));
 
@@ -176,7 +176,6 @@ public final class GuideBook {
             chapter("mark", () -> new ItemStack(Items.NAME_TAG), text("mark.1"), animation("anim_masterwork", 3, 49, 53), text("mark.2")),
             chapter("combat", () -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack(), text("combat.1"), text("combat.2"), note("combat", 5)),
             chapter("skills", () -> ModItems.FORGED.get(ForgedKind.KATANA).toStack(), text("skills.1"), text("skills.2"), text("skills.3"), text("skills.5"), text("skills.6")),
-            chapter("heavy", () -> ModItems.FORGED.get(ForgedKind.ANCHOR).toStack(), text("heavy.1")),
             chapter("arrows", () -> ModItems.FORGED_ARROW.toStack(), text("arrows.1"), animation("anim_arrows", 3, 105, 71)),
             chapter("archery", () -> ModItems.FORGED_BOW.toStack(), text("archery.1"), animation("anim_archery", 3, 64, 68), recipe("archery_bench"), text("archery.2")),
             chapter("chainmail", () -> ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).toStack(), text("chainmail.1"), animation("anim_chainmail", 3, 72, 66), recipe("drawplate"),

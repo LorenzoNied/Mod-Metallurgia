@@ -138,10 +138,6 @@ public final class ModItems {
         for (ForgedKind kind : ForgedKind.values()) {
                         if (kind == ForgedKind.FORGED_TRIDENT) {
                 FORGED.put(kind, ITEMS.registerItem(kind.itemId(), com.metallurgia.forging.ForgedTridentItem::new, p -> p.stacksTo(1)));
-            } else if (kind.special == ForgedKind.Special.HEAVY) {
-                FORGED.put(kind, ITEMS.registerItem(kind.itemId(), p -> new com.metallurgia.forging.HeavyThrowItem(p, kind), p -> p.stacksTo(1)));
-            } else if (kind == ForgedKind.CHAKRAM) {
-                FORGED.put(kind, ITEMS.registerItem(kind.itemId(), com.metallurgia.forging.ChakramItem::new, p -> p.stacksTo(1)));
             } else {
                 FORGED.put(kind, ITEMS.registerItem(kind.itemId(), p -> new ForgedItem(p, kind), p -> p.stacksTo(1)));
             }

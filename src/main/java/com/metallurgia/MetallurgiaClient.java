@@ -20,7 +20,6 @@ import com.metallurgia.registry.ModMenus;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -68,7 +67,6 @@ public class MetallurgiaClient implements ClientModInitializer {
     private static void registerRenderers() {
         BlockEntityRendererRegistry.register(ModBlockEntities.CASTING_MOLD.get(), context -> new CastingMoldRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.FORGING_ANVIL.get(), ForgingAnvilRenderer::new);
-        EntityRendererRegistry.register(ModEntities.THROWN_CHAKRAM.get(), ThrownItemRenderer::new);
     }
 
     /** Hot pieces show their current temperature (calculated from the world clock). */

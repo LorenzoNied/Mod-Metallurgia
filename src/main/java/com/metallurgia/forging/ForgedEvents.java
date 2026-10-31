@@ -39,7 +39,6 @@ public final class ForgedEvents {
         // Damage changes are applied by LivingEntityMixin, which calls modifyDamage.
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
             updateTwoHanded(player);
-            updateHeavy(player);
                         if (server.getTickCount() % 20 == 0) metalEffects(player);
             if (server.getTickCount() % 4 == 0) LegendaryPowers.auraTick(player); // full legendary armor: particles
         }));
@@ -90,9 +89,6 @@ public final class ForgedEvents {
                 case CLEAVE -> { // cleaver: bites through some armor, and the cut bleeds
                     amount *= 1 + Math.min(0.2F, target.getArmorValue() / 50F);
                     Bleeding.apply(target, 3);
-                }
-                case DUAL -> { // claws: one in each hand
-                    if (kindOf(attacker.getOffhandItem()) == ForgedKind.CLAWS) amount += 2.0F;
                 }
                 case CHARGE -> { // lance on horseback, faster = harder
                     if (attacker.getVehicle() != null) amount *= 1.0F + (float) Math.min(1.0, attacker.getVehicle().getDeltaMovement().horizontalDistance() * 4);
@@ -174,17 +170,6 @@ public final class ForgedEvents {
     }
 
     /** Two-handed weapons attack 50% slower while the off hand holds something. */
-    private static final Identifier HEAVY = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "heavy_weapon");
-
-    /** Holding a heavy throwing weapon (anchor, thunder hammer, throwing axe) makes you 10% slower. */
-    private static void updateHeavy(Player player) {
-        boolean heavy = kindOf(player.getMainHandItem()) instanceof ForgedKind kind && kind.special == ForgedKind.Special.HEAVY;
-        AttributeInstance speed = player.getAttribute(Attributes.MOVEMENT_SPEED);
-        if (speed == null) return;
-        if (heavy && !speed.hasModifier(HEAVY)) speed.addTransientModifier(new AttributeModifier(HEAVY, -0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        else if (!heavy && speed.hasModifier(HEAVY)) speed.removeModifier(HEAVY);
-    }
-
     private static void updateTwoHanded(Player player) {
         ForgedKind kind = kindOf(player.getMainHandItem());
         boolean penalty = kind != null && kind.twoHanded && !player.getOffhandItem().isEmpty();

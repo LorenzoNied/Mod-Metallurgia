@@ -32,8 +32,8 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
     }
     private static final com.google.gson.JsonObject BOUNDS=galleryBounds();
     private static final List<String> LABELS = List.of("Espada longa", "Katana", "Rapieira", "Espada grande", "Adaga", "Estilete",
-            "Pique", "Alabarda", "Glaive", "Maça flangeada", "Martelo de guerra", "Machado de guerra", "Cutelo", "Foice", "Tridente", "Chakram",
-            "Garras", "Lança de cavalaria", "Lâmina dupla", "Âncora", "Escudo", "Arco", "Besta", "Flechas", "Cetro");
+            "Pique", "Alabarda", "Glaive", "Maça flangeada", "Martelo de guerra", "Machado de guerra", "Cutelo", "Foice", "Tridente",
+            "Lança de cavalaria", "Lâmina dupla", "Escudo", "Arco", "Besta", "Flechas", "Cetro");
     private static String quote(String text) { return JSON.toJson(text); }
     private static void command(MinecraftServer server, String text) {
         var source = server.createCommandSourceStack().withSuppressedOutput().withCallback((success, result) -> {

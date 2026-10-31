@@ -356,32 +356,6 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/mold/chakram",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -2501433
-            }
-          ]
-        },
-        "when": "metallurgia:chakram"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/mold/claw_blades",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -2501433
-            }
-          ]
-        },
-        "when": "metallurgia:claw_blades"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
           "model": "metallurgia:item/mold/lance_head",
           "tints": [
             {
@@ -417,19 +391,6 @@
           ]
         },
         "when": "metallurgia:bow_limb"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/mold/anchor_head",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -2501433
-            }
-          ]
-        },
-        "when": "metallurgia:anchor_head"
       },
       {
         "model": {

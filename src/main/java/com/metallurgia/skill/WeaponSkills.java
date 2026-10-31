@@ -70,12 +70,11 @@ public final class WeaponSkills {
     /** Seconds of cooldown of each kind's skill. */
     public static int cooldownSeconds(ForgedKind kind) {
         return switch (kind) {
-            case KATANA, RAPIER, DAGGER, STILETTO, CLAWS -> 6;
+            case KATANA, RAPIER, DAGGER, STILETTO -> 6;
             case SHIELD -> 5;
-            case CHAKRAM -> 7;
             case LONGSWORD, GLAIVE, HALBERD, SCYTHE, DOUBLE_BLADE, CLEAVER -> 8;
             case GREATSWORD, PIKE, LANCE, WAR_AXE, FLANGED_MACE -> 10;
-            case WARHAMMER, ANCHOR, FORGED_TRIDENT -> 12;
+            case WARHAMMER, FORGED_TRIDENT -> 12;
             default -> 8;
         };
     }
@@ -163,7 +162,7 @@ public final class WeaponSkills {
                 sound(level, player, SoundEvents.PLAYER_ATTACK_SWEEP, 0.6F);
                 yield player.position().add(flat.scale(3));
             }
-            case FLANGED_MACE, WARHAMMER, ANCHOR -> quake(level, player, player.position(), charged ? 6 : 4, element, power * 1.4F); // Earthquake
+            case FLANGED_MACE, WARHAMMER -> quake(level, player, player.position(), charged ? 6 : 4, element, power * 1.4F); // Earthquake
             case WAR_AXE, DOUBLE_BLADE -> { // Berserk Spin (the double blade's whirlwind pulls them in)
                 int spins = charged ? 6 : 4;
                 for (int i = 0; i < spins; i++) schedule(level, i * 8, () -> {
@@ -184,30 +183,6 @@ public final class WeaponSkills {
                 ElementEffects.lightning(level, hit.getLocation(), player);
                 ElementEffects.burst(level, player, hit.getLocation(), 3.5, element == Element.NONE ? Element.WATER : element, power * 1.3F);
                 yield hit.getLocation();
-            }
-            case CHAKRAM -> { // Ricochet: bounces between 3 enemies
-                List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(12),
-                        e -> e != player && e.isAlive() && e instanceof net.minecraft.world.entity.monster.Enemy);
-                targets.sort(Comparator.comparingDouble(e -> e.distanceToSqr(player)));
-                if (targets.isEmpty()) yield null;
-                Vec3 from = player.getEyePosition();
-                for (int i = 0; i < Math.min(3, targets.size()); i++) {
-                    LivingEntity e = targets.get(i);
-                    Vec3 to = e.position().add(0, e.getBbHeight() / 2, 0);
-                    beamBetween(level, from, to, element.color);
-                    ElementEffects.hit(player, e, element, power);
-                    from = to;
-                }
-                yield targets.getFirst().position();
-            }
-            case CLAWS -> { // Frenzy: five fast hits
-                LivingEntity target = inFront(level, player, 4);
-                if (target == null) yield null;
-                for (int i = 0; i < 5; i++) schedule(level, i * 3, () -> {
-                    ElementEffects.hit(player, target, element, power * 0.35F);
-                    target.setInvulnerableTime(0);
-                });
-                yield target.position();
             }
             case SHIELD -> dash(level, player, flat, 4, element, power * 0.6F); // Shield Bash
             case SCEPTER -> null; // the scepter has its own beam (right-click)
@@ -285,13 +260,6 @@ public final class WeaponSkills {
             e.push(in.x, in.y * 0.5 + 0.05, in.z);
             e.needsSync = true;
         }
-    }
-
-    private static void beamBetween(ServerLevel level, Vec3 from, Vec3 to, int color) {
-        Vec3 d = to.subtract(from);
-        float yaw = (float) (Math.toDegrees(Math.atan2(-d.x, d.z)));
-        float pitch = (float) (-Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())));
-        SkillEffectEntity.spawn(level, Shape.BEAM, from, yaw, pitch, 0.4F, (float) d.length(), color, 8);
     }
 
     /** The creature closest to the middle of your view within range, or null. */

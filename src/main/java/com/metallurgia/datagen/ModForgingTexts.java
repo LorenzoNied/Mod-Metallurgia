@@ -49,9 +49,6 @@ public final class ModForgingTexts {
                         Map.entry(ForgedKind.SCEPTER, new String[]{"Cetro de %s", "%s Scepter", "Cetro Forjado", "Forged Scepter"}),
             Map.entry(ForgedKind.SCYTHE, new String[]{"Foice de %s", "%s Scythe", "Foice", "Scythe"}),
             Map.entry(ForgedKind.FORGED_TRIDENT, new String[]{"Tridente de %s", "%s Trident", "Tridente Forjado", "Forged Trident"}),
-            Map.entry(ForgedKind.CHAKRAM, new String[]{"Chakram de %s", "%s Chakram", "Chakram", "Chakram"}),
-            Map.entry(ForgedKind.ANCHOR, new String[]{"Âncora de %s", "%s Anchor", "Âncora", "Anchor"}),
-            Map.entry(ForgedKind.CLAWS, new String[]{"Garras de %s", "%s Claws", "Garras", "Claws"}),
             Map.entry(ForgedKind.LANCE, new String[]{"Lança de Cavaleiro de %s", "%s Lance", "Lança de Cavaleiro", "Lance"}),
             Map.entry(ForgedKind.DOUBLE_BLADE, new String[]{"Lâmina Dupla de %s", "%s Double Blade", "Lâmina Dupla", "Double Blade"})
     );
@@ -63,7 +60,6 @@ public final class ModForgingTexts {
             add.accept(key, pt ? n[2] : n[3]);
             add.accept(key + ".named", pt ? n[0] : n[1]);
         }
-        add.accept("entity.metallurgia.thrown_chakram", "Chakram");
         add.accept("item.metallurgia.smith_hammer", pt ? "Martelo de Ferreiro" : "Smith's Hammer");
         add.accept("block.metallurgia.forging_anvil", pt ? "Bigorna de Forja" : "Forging Anvil");
         add.accept("block.metallurgia.smithing_bench", pt ? "Bancada de Armas e Ferramentas" : "Weapon and Tool Bench");

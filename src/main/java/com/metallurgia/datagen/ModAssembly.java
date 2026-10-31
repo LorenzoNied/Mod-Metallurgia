@@ -56,12 +56,8 @@ public final class ModAssembly {
         // Fantasy weapons.
         add(context, ForgedKind.SCYTHE, "scythe_blade", 1, shaft);
         add(context, ForgedKind.FORGED_TRIDENT, "trident_head", 1, shaft);
-        add(context, ForgedKind.CHAKRAM, "chakram", 1, grip);
-        add(context, ForgedKind.CLAWS, "claw_blades", 2, item(ModItems.LEATHER_GRIP.get(), 2));
         add(context, ForgedKind.LANCE, "lance_head", 1, shaft, guard);
         add(context, ForgedKind.DOUBLE_BLADE, "double_blade", 1, guard, grip);
-        // Heavy throwing weapons (any metal).
-        add(context, ForgedKind.ANCHOR, "anchor_head", 1, item(Items.IRON_CHAIN, 2));
         // Archery Bench: bows (2 limbs + string or metal wire + leather grip) and crossbows.
         context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "forged_bow")),
                 new AssemblyRecipe(ModRegistries.shapeKey("bow_limb"), 2, List.of(item(Items.STRING, 1), item(Items.LEATHER, 1)), ModItems.FORGED_BOW.get(), 1));

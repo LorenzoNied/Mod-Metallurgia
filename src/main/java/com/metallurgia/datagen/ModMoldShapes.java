@@ -46,13 +46,9 @@ public final class ModMoldShapes {
             // Fantasy weapons.
             new Entry("scythe_blade", 3, 270, "Scythe Blade", "Lâmina de Foice"),
             new Entry("trident_head", 3, 270, "Trident Head", "Ponta de Tridente"),
-            new Entry("chakram", 2, 180, "Chakram", "Chakram"),
-            new Entry("claw_blades", 2, 90, "Claw Blades", "Lâminas de Garra"),
             new Entry("lance_head", 3, 270, "Lance Head", "Ponta de Lança"),
             new Entry("double_blade", 3, 360, "Double Blade", "Lâmina Dupla"),
             new Entry("bow_limb", 2, 90, "Bow Limb", "Braço de Arco"),
-            // Heavy throwing weapons.
-            new Entry("anchor_head", 4, 540, "Anchor", "Âncora"),
             new Entry("accessory_core", 2, 180, "Accessory Core", "Núcleo de Acessório"),
             new Entry("clasp", 1, 45, "Clasp", "Fecho"), // capes and ornaments
             // Drawn at the drawplate (not molds): 1 ingot = 4 wires, 1 wire = 2 rings.

@@ -1,9 +1,0 @@
-{
-  "extras": [
-    {
-      "ingredient": "metallurgia:leather_grip"
-    }
-  ],
-  "main_shape": "metallurgia:chakram",
-  "result": "metallurgia:forged_chakram"
-}

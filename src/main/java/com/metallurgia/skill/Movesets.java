@@ -63,8 +63,8 @@ public final class Movesets {
     /** How hard a hit shakes the screen. */
     private static Weight weight(ForgedKind kind) {
         return switch (kind) {
-            case GREATSWORD, WARHAMMER, ANCHOR, FLANGED_MACE, WAR_AXE, CLEAVER -> Weight.HEAVY;
-            case KATANA, RAPIER, DAGGER, STILETTO, CLAWS, CHAKRAM -> Weight.LIGHT;
+            case GREATSWORD, WARHAMMER, FLANGED_MACE, WAR_AXE, CLEAVER -> Weight.HEAVY;
+            case KATANA, RAPIER, DAGGER, STILETTO -> Weight.LIGHT;
             default -> Weight.MEDIUM;
         };
     }
@@ -73,7 +73,7 @@ public final class Movesets {
     private static Trail trail(ForgedKind kind) {
         return switch (kind) {
             case RAPIER, PIKE, LANCE, FORGED_TRIDENT -> Trail.THRUST;
-            case WARHAMMER, ANCHOR, FLANGED_MACE -> Trail.SLAM;
+            case WARHAMMER, FLANGED_MACE -> Trail.SLAM;
             case DOUBLE_BLADE -> Trail.RING;
             case SHIELD -> Trail.NONE;
             default -> Trail.SLASH;
