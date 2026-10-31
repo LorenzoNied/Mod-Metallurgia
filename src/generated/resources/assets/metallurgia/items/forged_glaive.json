@@ -5,756 +5,779 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tin/glaive"
-        },
-        "when": "tin"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/lead/glaive"
-        },
-        "when": "lead"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/zinc/glaive"
-        },
-        "when": "zinc"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/silver/glaive"
-        },
-        "when": "silver"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/nickel/glaive"
-        },
-        "when": "nickel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/cobalt/glaive"
-        },
-        "when": "cobalt"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/titanium/glaive"
-        },
-        "when": "titanium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/platinum/glaive"
-        },
-        "when": "platinum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/brasanium/glaive"
-        },
-        "when": "brasanium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/umbralium/glaive"
-        },
-        "when": "umbralium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tungsten/glaive"
-        },
-        "when": "tungsten"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/astralium/glaive"
-        },
-        "when": "astralium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/chromium/glaive"
-        },
-        "when": "chromium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/bismuth/glaive"
-        },
-        "when": "bismuth"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/orichalcum/glaive"
-        },
-        "when": "orichalcum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/mithril/glaive"
-        },
-        "when": "mithril"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/adamantite/glaive"
-        },
-        "when": "adamantite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/luminium/glaive"
-        },
-        "when": "luminium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ignite/glaive"
-        },
-        "when": "ignite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/glacite/glaive"
-        },
-        "when": "glacite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/umbrite/glaive"
-        },
-        "when": "umbrite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/solarite/glaive"
-        },
-        "when": "solarite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/fulgurite/glaive"
-        },
-        "when": "fulgurite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/abyssite/glaive"
-        },
-        "when": "abyssite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/resolvite/glaive"
-        },
-        "when": "resolvite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/couragite/glaive"
-        },
-        "when": "couragite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/furorite/glaive"
-        },
-        "when": "furorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/esperite/glaive"
-        },
-        "when": "esperite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/gold/glaive"
-        },
-        "when": "gold"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/copper/glaive"
-        },
-        "when": "copper"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/iron/glaive"
-        },
-        "when": "iron"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/bronze/glaive"
-        },
-        "when": "bronze"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/brass/glaive"
-        },
-        "when": "brass"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/electrum/glaive"
-        },
-        "when": "electrum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/steel/glaive"
-        },
-        "when": "steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/nickel_steel/glaive"
-        },
-        "when": "nickel_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tungsten_carbide/glaive"
-        },
-        "when": "tungsten_carbide"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/aurorite/glaive"
-        },
-        "when": "aurorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/stainless_steel/glaive"
-        },
-        "when": "stainless_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/damascus_steel/glaive"
-        },
-        "when": "damascus_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/vaporite/glaive"
-        },
-        "when": "vaporite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/eclipsite/glaive"
-        },
-        "when": "eclipsite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tempestite/glaive"
-        },
-        "when": "tempestite"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
+          "model": "metallurgia:item/forged/glaive_icon",
+          "tints": [
             {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/glaive_phase0"
-              },
-              "threshold": 0.0
+              "type": "minecraft:constant",
+              "value": -1
             },
             {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/glaive_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/glaive_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/glaive_phase3"
-              },
-              "threshold": 12.0
+              "type": "minecraft:custom_model_data",
+              "default": 10526880
             }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/astral_crystal/glaive"
-          },
-          "property": "metallurgia:visual_cycle"
+          ]
         },
-        "when": "astral_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/glaive_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/glaive_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/glaive_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/glaive_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/animic_crystal/glaive"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "animic_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/glaive_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/glaive_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/glaive_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/glaive_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/prismatic_crystal/glaive"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "prismatic_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ascendite/glaive"
-        },
-        "when": "ascendite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/valorite/glaive"
-        },
-        "when": "valorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/cataclysmite/glaive"
-        },
-        "when": "cataclysmite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/infernite/glaive"
-        },
-        "when": "infernite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/jade/glaive"
-        },
-        "when": "jade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ruby/glaive"
-        },
-        "when": "ruby"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/sapphire/glaive"
-        },
-        "when": "sapphire"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/topaz/glaive"
-        },
-        "when": "topaz"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/emerald/glaive"
-        },
-        "when": "emerald"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/amethyst/glaive"
-        },
-        "when": "amethyst"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/quartz/glaive"
-        },
-        "when": "quartz"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/glaive_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/glaive_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/glaive_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/glaive_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/ethereal_crystal/glaive"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "ethereal_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/glaive_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/glaive_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/glaive_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/glaive_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/blood_crystal/glaive"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "blood_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/glaive_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/glaive_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/glaive_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/glaive_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/void_crystal/glaive"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "void_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/glaive_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/glaive_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/glaive_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/glaive_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/solar_crystal/glaive"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "solar_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/glaive_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/glaive_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/glaive_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/glaive_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/glacial_crystal/glaive"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "glacial_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/glaive_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/glaive_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/glaive_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/glaive_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/spirit_crystal/glaive"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "spirit_crystal"
+        "when": "gui"
       }
     ],
-    "component": "metallurgia:cast_metal",
     "fallback": {
-      "type": "minecraft:model",
-      "model": "metallurgia:item/weapons/iron/glaive"
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tin/glaive"
+          },
+          "when": "tin"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lead/glaive"
+          },
+          "when": "lead"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/zinc/glaive"
+          },
+          "when": "zinc"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/silver/glaive"
+          },
+          "when": "silver"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel/glaive"
+          },
+          "when": "nickel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cobalt/glaive"
+          },
+          "when": "cobalt"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/titanium/glaive"
+          },
+          "when": "titanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/platinum/glaive"
+          },
+          "when": "platinum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brasanium/glaive"
+          },
+          "when": "brasanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbralium/glaive"
+          },
+          "when": "umbralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten/glaive"
+          },
+          "when": "tungsten"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/astralium/glaive"
+          },
+          "when": "astralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chromium/glaive"
+          },
+          "when": "chromium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bismuth/glaive"
+          },
+          "when": "bismuth"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/orichalcum/glaive"
+          },
+          "when": "orichalcum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/mithril/glaive"
+          },
+          "when": "mithril"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/adamantite/glaive"
+          },
+          "when": "adamantite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/luminium/glaive"
+          },
+          "when": "luminium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ignite/glaive"
+          },
+          "when": "ignite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacite/glaive"
+          },
+          "when": "glacite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbrite/glaive"
+          },
+          "when": "umbrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solarite/glaive"
+          },
+          "when": "solarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/fulgurite/glaive"
+          },
+          "when": "fulgurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/abyssite/glaive"
+          },
+          "when": "abyssite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/resolvite/glaive"
+          },
+          "when": "resolvite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/couragite/glaive"
+          },
+          "when": "couragite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/furorite/glaive"
+          },
+          "when": "furorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/esperite/glaive"
+          },
+          "when": "esperite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gold/glaive"
+          },
+          "when": "gold"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/copper/glaive"
+          },
+          "when": "copper"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/glaive"
+          },
+          "when": "iron"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bronze/glaive"
+          },
+          "when": "bronze"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brass/glaive"
+          },
+          "when": "brass"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/electrum/glaive"
+          },
+          "when": "electrum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/steel/glaive"
+          },
+          "when": "steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel_steel/glaive"
+          },
+          "when": "nickel_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten_carbide/glaive"
+          },
+          "when": "tungsten_carbide"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/aurorite/glaive"
+          },
+          "when": "aurorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stainless_steel/glaive"
+          },
+          "when": "stainless_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/damascus_steel/glaive"
+          },
+          "when": "damascus_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/vaporite/glaive"
+          },
+          "when": "vaporite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/eclipsite/glaive"
+          },
+          "when": "eclipsite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tempestite/glaive"
+          },
+          "when": "tempestite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/glaive_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/glaive_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/glaive_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/glaive_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/astral_crystal/glaive"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "astral_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/glaive_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/glaive_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/glaive_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/glaive_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/animic_crystal/glaive"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "animic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/glaive_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/glaive_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/glaive_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/glaive_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/prismatic_crystal/glaive"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "prismatic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ascendite/glaive"
+          },
+          "when": "ascendite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/valorite/glaive"
+          },
+          "when": "valorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cataclysmite/glaive"
+          },
+          "when": "cataclysmite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/infernite/glaive"
+          },
+          "when": "infernite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/jade/glaive"
+          },
+          "when": "jade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ruby/glaive"
+          },
+          "when": "ruby"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/sapphire/glaive"
+          },
+          "when": "sapphire"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/topaz/glaive"
+          },
+          "when": "topaz"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/emerald/glaive"
+          },
+          "when": "emerald"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/amethyst/glaive"
+          },
+          "when": "amethyst"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/quartz/glaive"
+          },
+          "when": "quartz"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/glaive_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/glaive_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/glaive_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/glaive_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/ethereal_crystal/glaive"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "ethereal_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/glaive_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/glaive_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/glaive_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/glaive_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/blood_crystal/glaive"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "blood_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/glaive_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/glaive_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/glaive_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/glaive_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/void_crystal/glaive"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "void_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/glaive_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/glaive_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/glaive_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/glaive_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/solar_crystal/glaive"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "solar_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/glaive_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/glaive_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/glaive_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/glaive_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/glacial_crystal/glaive"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "glacial_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/glaive_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/glaive_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/glaive_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/glaive_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/spirit_crystal/glaive"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "spirit_crystal"
+        }
+      ],
+      "component": "metallurgia:cast_metal",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/weapons/iron/glaive"
+      },
+      "property": "minecraft:component"
     },
-    "property": "minecraft:component"
+    "property": "minecraft:display_context"
   }
 }

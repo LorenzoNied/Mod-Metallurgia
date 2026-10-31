@@ -151,7 +151,9 @@ public class ModModelProvider extends FabricModelProvider {
         for (ForgedKind kind : ForgedKind.values()) {
             Item item = ModItems.FORGED.get(kind).get();
             if (kind.category == ForgedKind.Category.WEAPON || kind == ForgedKind.SHIELD || kind == ForgedKind.SCEPTER) {
-                itemModels.itemModelOutput.accept(item, ModWeaponModels.create(kind.id));
+                ItemModel.Unbaked model = ModWeaponModels.create(kind.id);
+                itemModels.itemModelOutput.accept(item, kind.category == ForgedKind.Category.WEAPON
+                        ? ModWeaponModels.flatInGui(kind.id, model, itemModels, metalTint) : model);
                 continue;
             }
             if (kind.category == ForgedKind.Category.ARMOR) {

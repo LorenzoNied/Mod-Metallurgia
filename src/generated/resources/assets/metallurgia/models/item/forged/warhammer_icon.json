@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "metallurgia:item/forged/warhammer_handle",
+    "layer1": "metallurgia:item/forged/warhammer_head"
+  }
+}

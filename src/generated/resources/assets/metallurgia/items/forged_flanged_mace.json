@@ -5,756 +5,779 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tin/flanged_mace"
-        },
-        "when": "tin"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/lead/flanged_mace"
-        },
-        "when": "lead"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/zinc/flanged_mace"
-        },
-        "when": "zinc"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/silver/flanged_mace"
-        },
-        "when": "silver"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/nickel/flanged_mace"
-        },
-        "when": "nickel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/cobalt/flanged_mace"
-        },
-        "when": "cobalt"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/titanium/flanged_mace"
-        },
-        "when": "titanium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/platinum/flanged_mace"
-        },
-        "when": "platinum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/brasanium/flanged_mace"
-        },
-        "when": "brasanium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/umbralium/flanged_mace"
-        },
-        "when": "umbralium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tungsten/flanged_mace"
-        },
-        "when": "tungsten"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/astralium/flanged_mace"
-        },
-        "when": "astralium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/chromium/flanged_mace"
-        },
-        "when": "chromium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/bismuth/flanged_mace"
-        },
-        "when": "bismuth"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/orichalcum/flanged_mace"
-        },
-        "when": "orichalcum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/mithril/flanged_mace"
-        },
-        "when": "mithril"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/adamantite/flanged_mace"
-        },
-        "when": "adamantite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/luminium/flanged_mace"
-        },
-        "when": "luminium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ignite/flanged_mace"
-        },
-        "when": "ignite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/glacite/flanged_mace"
-        },
-        "when": "glacite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/umbrite/flanged_mace"
-        },
-        "when": "umbrite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/solarite/flanged_mace"
-        },
-        "when": "solarite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/fulgurite/flanged_mace"
-        },
-        "when": "fulgurite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/abyssite/flanged_mace"
-        },
-        "when": "abyssite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/resolvite/flanged_mace"
-        },
-        "when": "resolvite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/couragite/flanged_mace"
-        },
-        "when": "couragite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/furorite/flanged_mace"
-        },
-        "when": "furorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/esperite/flanged_mace"
-        },
-        "when": "esperite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/gold/flanged_mace"
-        },
-        "when": "gold"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/copper/flanged_mace"
-        },
-        "when": "copper"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/iron/flanged_mace"
-        },
-        "when": "iron"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/bronze/flanged_mace"
-        },
-        "when": "bronze"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/brass/flanged_mace"
-        },
-        "when": "brass"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/electrum/flanged_mace"
-        },
-        "when": "electrum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/steel/flanged_mace"
-        },
-        "when": "steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/nickel_steel/flanged_mace"
-        },
-        "when": "nickel_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tungsten_carbide/flanged_mace"
-        },
-        "when": "tungsten_carbide"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/aurorite/flanged_mace"
-        },
-        "when": "aurorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/stainless_steel/flanged_mace"
-        },
-        "when": "stainless_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/damascus_steel/flanged_mace"
-        },
-        "when": "damascus_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/vaporite/flanged_mace"
-        },
-        "when": "vaporite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/eclipsite/flanged_mace"
-        },
-        "when": "eclipsite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tempestite/flanged_mace"
-        },
-        "when": "tempestite"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
+          "model": "metallurgia:item/forged/flanged_mace_icon",
+          "tints": [
             {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/flanged_mace_phase0"
-              },
-              "threshold": 0.0
+              "type": "minecraft:constant",
+              "value": -1
             },
             {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/flanged_mace_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/flanged_mace_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/flanged_mace_phase3"
-              },
-              "threshold": 12.0
+              "type": "minecraft:custom_model_data",
+              "default": 10526880
             }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/astral_crystal/flanged_mace"
-          },
-          "property": "metallurgia:visual_cycle"
+          ]
         },
-        "when": "astral_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/flanged_mace_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/flanged_mace_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/flanged_mace_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/flanged_mace_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/animic_crystal/flanged_mace"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "animic_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/flanged_mace_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/flanged_mace_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/flanged_mace_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/flanged_mace_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/prismatic_crystal/flanged_mace"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "prismatic_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ascendite/flanged_mace"
-        },
-        "when": "ascendite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/valorite/flanged_mace"
-        },
-        "when": "valorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/cataclysmite/flanged_mace"
-        },
-        "when": "cataclysmite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/infernite/flanged_mace"
-        },
-        "when": "infernite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/jade/flanged_mace"
-        },
-        "when": "jade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ruby/flanged_mace"
-        },
-        "when": "ruby"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/sapphire/flanged_mace"
-        },
-        "when": "sapphire"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/topaz/flanged_mace"
-        },
-        "when": "topaz"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/emerald/flanged_mace"
-        },
-        "when": "emerald"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/amethyst/flanged_mace"
-        },
-        "when": "amethyst"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/quartz/flanged_mace"
-        },
-        "when": "quartz"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/flanged_mace_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/flanged_mace_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/flanged_mace_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/flanged_mace_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/ethereal_crystal/flanged_mace"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "ethereal_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/flanged_mace_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/flanged_mace_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/flanged_mace_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/flanged_mace_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/blood_crystal/flanged_mace"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "blood_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/flanged_mace_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/flanged_mace_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/flanged_mace_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/flanged_mace_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/void_crystal/flanged_mace"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "void_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/flanged_mace_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/flanged_mace_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/flanged_mace_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/flanged_mace_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/solar_crystal/flanged_mace"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "solar_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/flanged_mace_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/flanged_mace_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/flanged_mace_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/flanged_mace_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/glacial_crystal/flanged_mace"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "glacial_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/flanged_mace_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/flanged_mace_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/flanged_mace_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/flanged_mace_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/spirit_crystal/flanged_mace"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "spirit_crystal"
+        "when": "gui"
       }
     ],
-    "component": "metallurgia:cast_metal",
     "fallback": {
-      "type": "minecraft:model",
-      "model": "metallurgia:item/weapons/iron/flanged_mace"
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tin/flanged_mace"
+          },
+          "when": "tin"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lead/flanged_mace"
+          },
+          "when": "lead"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/zinc/flanged_mace"
+          },
+          "when": "zinc"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/silver/flanged_mace"
+          },
+          "when": "silver"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel/flanged_mace"
+          },
+          "when": "nickel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cobalt/flanged_mace"
+          },
+          "when": "cobalt"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/titanium/flanged_mace"
+          },
+          "when": "titanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/platinum/flanged_mace"
+          },
+          "when": "platinum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brasanium/flanged_mace"
+          },
+          "when": "brasanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbralium/flanged_mace"
+          },
+          "when": "umbralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten/flanged_mace"
+          },
+          "when": "tungsten"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/astralium/flanged_mace"
+          },
+          "when": "astralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chromium/flanged_mace"
+          },
+          "when": "chromium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bismuth/flanged_mace"
+          },
+          "when": "bismuth"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/orichalcum/flanged_mace"
+          },
+          "when": "orichalcum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/mithril/flanged_mace"
+          },
+          "when": "mithril"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/adamantite/flanged_mace"
+          },
+          "when": "adamantite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/luminium/flanged_mace"
+          },
+          "when": "luminium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ignite/flanged_mace"
+          },
+          "when": "ignite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacite/flanged_mace"
+          },
+          "when": "glacite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbrite/flanged_mace"
+          },
+          "when": "umbrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solarite/flanged_mace"
+          },
+          "when": "solarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/fulgurite/flanged_mace"
+          },
+          "when": "fulgurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/abyssite/flanged_mace"
+          },
+          "when": "abyssite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/resolvite/flanged_mace"
+          },
+          "when": "resolvite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/couragite/flanged_mace"
+          },
+          "when": "couragite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/furorite/flanged_mace"
+          },
+          "when": "furorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/esperite/flanged_mace"
+          },
+          "when": "esperite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gold/flanged_mace"
+          },
+          "when": "gold"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/copper/flanged_mace"
+          },
+          "when": "copper"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/flanged_mace"
+          },
+          "when": "iron"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bronze/flanged_mace"
+          },
+          "when": "bronze"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brass/flanged_mace"
+          },
+          "when": "brass"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/electrum/flanged_mace"
+          },
+          "when": "electrum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/steel/flanged_mace"
+          },
+          "when": "steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel_steel/flanged_mace"
+          },
+          "when": "nickel_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten_carbide/flanged_mace"
+          },
+          "when": "tungsten_carbide"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/aurorite/flanged_mace"
+          },
+          "when": "aurorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stainless_steel/flanged_mace"
+          },
+          "when": "stainless_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/damascus_steel/flanged_mace"
+          },
+          "when": "damascus_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/vaporite/flanged_mace"
+          },
+          "when": "vaporite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/eclipsite/flanged_mace"
+          },
+          "when": "eclipsite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tempestite/flanged_mace"
+          },
+          "when": "tempestite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/flanged_mace_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/flanged_mace_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/flanged_mace_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/flanged_mace_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/astral_crystal/flanged_mace"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "astral_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/flanged_mace_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/flanged_mace_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/flanged_mace_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/flanged_mace_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/animic_crystal/flanged_mace"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "animic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/flanged_mace_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/flanged_mace_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/flanged_mace_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/flanged_mace_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/prismatic_crystal/flanged_mace"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "prismatic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ascendite/flanged_mace"
+          },
+          "when": "ascendite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/valorite/flanged_mace"
+          },
+          "when": "valorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cataclysmite/flanged_mace"
+          },
+          "when": "cataclysmite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/infernite/flanged_mace"
+          },
+          "when": "infernite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/jade/flanged_mace"
+          },
+          "when": "jade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ruby/flanged_mace"
+          },
+          "when": "ruby"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/sapphire/flanged_mace"
+          },
+          "when": "sapphire"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/topaz/flanged_mace"
+          },
+          "when": "topaz"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/emerald/flanged_mace"
+          },
+          "when": "emerald"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/amethyst/flanged_mace"
+          },
+          "when": "amethyst"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/quartz/flanged_mace"
+          },
+          "when": "quartz"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/flanged_mace_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/flanged_mace_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/flanged_mace_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/flanged_mace_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/ethereal_crystal/flanged_mace"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "ethereal_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/flanged_mace_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/flanged_mace_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/flanged_mace_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/flanged_mace_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/blood_crystal/flanged_mace"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "blood_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/flanged_mace_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/flanged_mace_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/flanged_mace_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/flanged_mace_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/void_crystal/flanged_mace"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "void_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/flanged_mace_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/flanged_mace_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/flanged_mace_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/flanged_mace_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/solar_crystal/flanged_mace"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "solar_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/flanged_mace_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/flanged_mace_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/flanged_mace_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/flanged_mace_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/glacial_crystal/flanged_mace"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "glacial_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/flanged_mace_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/flanged_mace_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/flanged_mace_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/flanged_mace_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/spirit_crystal/flanged_mace"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "spirit_crystal"
+        }
+      ],
+      "component": "metallurgia:cast_metal",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/weapons/iron/flanged_mace"
+      },
+      "property": "minecraft:component"
     },
-    "property": "minecraft:component"
+    "property": "minecraft:display_context"
   }
 }

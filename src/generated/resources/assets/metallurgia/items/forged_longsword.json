@@ -5,756 +5,779 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tin/longsword"
-        },
-        "when": "tin"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/lead/longsword"
-        },
-        "when": "lead"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/zinc/longsword"
-        },
-        "when": "zinc"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/silver/longsword"
-        },
-        "when": "silver"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/nickel/longsword"
-        },
-        "when": "nickel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/cobalt/longsword"
-        },
-        "when": "cobalt"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/titanium/longsword"
-        },
-        "when": "titanium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/platinum/longsword"
-        },
-        "when": "platinum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/brasanium/longsword"
-        },
-        "when": "brasanium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/umbralium/longsword"
-        },
-        "when": "umbralium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tungsten/longsword"
-        },
-        "when": "tungsten"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/astralium/longsword"
-        },
-        "when": "astralium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/chromium/longsword"
-        },
-        "when": "chromium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/bismuth/longsword"
-        },
-        "when": "bismuth"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/orichalcum/longsword"
-        },
-        "when": "orichalcum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/mithril/longsword"
-        },
-        "when": "mithril"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/adamantite/longsword"
-        },
-        "when": "adamantite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/luminium/longsword"
-        },
-        "when": "luminium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ignite/longsword"
-        },
-        "when": "ignite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/glacite/longsword"
-        },
-        "when": "glacite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/umbrite/longsword"
-        },
-        "when": "umbrite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/solarite/longsword"
-        },
-        "when": "solarite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/fulgurite/longsword"
-        },
-        "when": "fulgurite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/abyssite/longsword"
-        },
-        "when": "abyssite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/resolvite/longsword"
-        },
-        "when": "resolvite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/couragite/longsword"
-        },
-        "when": "couragite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/furorite/longsword"
-        },
-        "when": "furorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/esperite/longsword"
-        },
-        "when": "esperite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/gold/longsword"
-        },
-        "when": "gold"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/copper/longsword"
-        },
-        "when": "copper"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/iron/longsword"
-        },
-        "when": "iron"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/bronze/longsword"
-        },
-        "when": "bronze"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/brass/longsword"
-        },
-        "when": "brass"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/electrum/longsword"
-        },
-        "when": "electrum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/steel/longsword"
-        },
-        "when": "steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/nickel_steel/longsword"
-        },
-        "when": "nickel_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tungsten_carbide/longsword"
-        },
-        "when": "tungsten_carbide"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/aurorite/longsword"
-        },
-        "when": "aurorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/stainless_steel/longsword"
-        },
-        "when": "stainless_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/damascus_steel/longsword"
-        },
-        "when": "damascus_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/vaporite/longsword"
-        },
-        "when": "vaporite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/eclipsite/longsword"
-        },
-        "when": "eclipsite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tempestite/longsword"
-        },
-        "when": "tempestite"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
+          "model": "metallurgia:item/forged/longsword_icon",
+          "tints": [
             {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/longsword_phase0"
-              },
-              "threshold": 0.0
+              "type": "minecraft:constant",
+              "value": -1
             },
             {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/longsword_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/longsword_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/longsword_phase3"
-              },
-              "threshold": 12.0
+              "type": "minecraft:custom_model_data",
+              "default": 10526880
             }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/astral_crystal/longsword"
-          },
-          "property": "metallurgia:visual_cycle"
+          ]
         },
-        "when": "astral_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/longsword_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/longsword_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/longsword_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/longsword_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/animic_crystal/longsword"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "animic_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/longsword_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/longsword_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/longsword_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/longsword_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/prismatic_crystal/longsword"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "prismatic_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ascendite/longsword"
-        },
-        "when": "ascendite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/valorite/longsword"
-        },
-        "when": "valorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/cataclysmite/longsword"
-        },
-        "when": "cataclysmite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/infernite/longsword"
-        },
-        "when": "infernite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/jade/longsword"
-        },
-        "when": "jade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ruby/longsword"
-        },
-        "when": "ruby"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/sapphire/longsword"
-        },
-        "when": "sapphire"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/topaz/longsword"
-        },
-        "when": "topaz"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/emerald/longsword"
-        },
-        "when": "emerald"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/amethyst/longsword"
-        },
-        "when": "amethyst"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/quartz/longsword"
-        },
-        "when": "quartz"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/longsword_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/longsword_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/longsword_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/longsword_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/ethereal_crystal/longsword"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "ethereal_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/longsword_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/longsword_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/longsword_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/longsword_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/blood_crystal/longsword"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "blood_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/longsword_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/longsword_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/longsword_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/longsword_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/void_crystal/longsword"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "void_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/longsword_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/longsword_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/longsword_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/longsword_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/solar_crystal/longsword"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "solar_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/longsword_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/longsword_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/longsword_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/longsword_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/glacial_crystal/longsword"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "glacial_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/longsword_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/longsword_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/longsword_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/longsword_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/spirit_crystal/longsword"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "spirit_crystal"
+        "when": "gui"
       }
     ],
-    "component": "metallurgia:cast_metal",
     "fallback": {
-      "type": "minecraft:model",
-      "model": "metallurgia:item/weapons/iron/longsword"
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tin/longsword"
+          },
+          "when": "tin"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lead/longsword"
+          },
+          "when": "lead"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/zinc/longsword"
+          },
+          "when": "zinc"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/silver/longsword"
+          },
+          "when": "silver"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel/longsword"
+          },
+          "when": "nickel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cobalt/longsword"
+          },
+          "when": "cobalt"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/titanium/longsword"
+          },
+          "when": "titanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/platinum/longsword"
+          },
+          "when": "platinum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brasanium/longsword"
+          },
+          "when": "brasanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbralium/longsword"
+          },
+          "when": "umbralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten/longsword"
+          },
+          "when": "tungsten"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/astralium/longsword"
+          },
+          "when": "astralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chromium/longsword"
+          },
+          "when": "chromium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bismuth/longsword"
+          },
+          "when": "bismuth"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/orichalcum/longsword"
+          },
+          "when": "orichalcum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/mithril/longsword"
+          },
+          "when": "mithril"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/adamantite/longsword"
+          },
+          "when": "adamantite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/luminium/longsword"
+          },
+          "when": "luminium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ignite/longsword"
+          },
+          "when": "ignite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacite/longsword"
+          },
+          "when": "glacite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbrite/longsword"
+          },
+          "when": "umbrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solarite/longsword"
+          },
+          "when": "solarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/fulgurite/longsword"
+          },
+          "when": "fulgurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/abyssite/longsword"
+          },
+          "when": "abyssite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/resolvite/longsword"
+          },
+          "when": "resolvite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/couragite/longsword"
+          },
+          "when": "couragite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/furorite/longsword"
+          },
+          "when": "furorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/esperite/longsword"
+          },
+          "when": "esperite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gold/longsword"
+          },
+          "when": "gold"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/copper/longsword"
+          },
+          "when": "copper"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/longsword"
+          },
+          "when": "iron"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bronze/longsword"
+          },
+          "when": "bronze"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brass/longsword"
+          },
+          "when": "brass"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/electrum/longsword"
+          },
+          "when": "electrum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/steel/longsword"
+          },
+          "when": "steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel_steel/longsword"
+          },
+          "when": "nickel_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten_carbide/longsword"
+          },
+          "when": "tungsten_carbide"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/aurorite/longsword"
+          },
+          "when": "aurorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stainless_steel/longsword"
+          },
+          "when": "stainless_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/damascus_steel/longsword"
+          },
+          "when": "damascus_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/vaporite/longsword"
+          },
+          "when": "vaporite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/eclipsite/longsword"
+          },
+          "when": "eclipsite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tempestite/longsword"
+          },
+          "when": "tempestite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/longsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/longsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/longsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/longsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/astral_crystal/longsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "astral_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/longsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/longsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/longsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/longsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/animic_crystal/longsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "animic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/longsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/longsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/longsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/longsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/prismatic_crystal/longsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "prismatic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ascendite/longsword"
+          },
+          "when": "ascendite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/valorite/longsword"
+          },
+          "when": "valorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cataclysmite/longsword"
+          },
+          "when": "cataclysmite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/infernite/longsword"
+          },
+          "when": "infernite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/jade/longsword"
+          },
+          "when": "jade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ruby/longsword"
+          },
+          "when": "ruby"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/sapphire/longsword"
+          },
+          "when": "sapphire"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/topaz/longsword"
+          },
+          "when": "topaz"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/emerald/longsword"
+          },
+          "when": "emerald"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/amethyst/longsword"
+          },
+          "when": "amethyst"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/quartz/longsword"
+          },
+          "when": "quartz"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/longsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/longsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/longsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/longsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/ethereal_crystal/longsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "ethereal_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/longsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/longsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/longsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/longsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/blood_crystal/longsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "blood_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/longsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/longsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/longsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/longsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/void_crystal/longsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "void_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/longsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/longsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/longsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/longsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/solar_crystal/longsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "solar_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/longsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/longsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/longsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/longsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/glacial_crystal/longsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "glacial_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/longsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/longsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/longsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/longsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/spirit_crystal/longsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "spirit_crystal"
+        }
+      ],
+      "component": "metallurgia:cast_metal",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/weapons/iron/longsword"
+      },
+      "property": "minecraft:component"
     },
-    "property": "minecraft:component"
+    "property": "minecraft:display_context"
   }
 }
