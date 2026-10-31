@@ -14,7 +14,6 @@ import com.metallurgia.forge.HeatColor;
 import com.metallurgia.metal.Metal;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -22,12 +21,9 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemModelResolver;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -38,7 +34,8 @@ import org.jspecify.annotations.Nullable;
  * one, a spout on the medium, a spout and two lugs for the tongs on the large; the refractory ones with
  * an iron band and rivets. The walls glow in the color of their heat (the lip brightest) and blacken with
  * soot as the crucible is used; inside, the pieces before they melt, then the metal: bubbling and
- * glowing while molten, dull once it set again; and its cracks. Used for a crucible on the ground and
+ * glowing while molten, dull once it set again; and its cracks. The ore and pieces inside are drawn as 3D chunks
+ * of the mineral, piled in layers that rise with the amount, always inside the walls and below the rim. Used for a crucible on the ground and
  * by the hearth, slab and grill renderers. The item models (models/item/crucible_*.json) have the same shapes.
  */
 public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity, CrucibleRenderer.State> {
@@ -47,7 +44,12 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
     private static final Identifier IRON = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/forge_iron.png");
     private static final Identifier METAL = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/molten_metal_still.png");
     private static final int METAL_FRAMES = 32, METAL_FRAME_TICKS = 3;
-    private static final int MAX_DRAWN = 12;
+    /** Stand-in look for a piece without its own picture: tuff, tinted in the color of its metal. */
+    private static final Identifier ROCK = Identifier.withDefaultNamespace("textures/block/tuff.png");
+    /** Gap (pixels) kept between the chunks and the inside of the walls, so nothing ever pokes through. */
+    private static final float WALL_GAP = 0.15F;
+    /** Each item's own picture (textures/item/<id>.png), or ROCK when it has none; looked up once. */
+    private static final Map<net.minecraft.world.item.Item, Identifier> PICTURES = new java.util.HashMap<>();
     private static final float P = ForgeDraw.P;
 
     /**
@@ -93,7 +95,13 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         int cracks;
         float soot;
         long time;
-        final List<ItemStackRenderState> solids = new ArrayList<>();
+        /** The minerals inside, bottom (first put in) to top, and how full of them the crucible is (0..1). */
+        final List<Mineral> minerals = new ArrayList<>();
+        float solidFill;
+    }
+
+    /** One mineral in the crucible: its picture, its tint (white = its own colors) and how much of it there is (mB). */
+    record Mineral(Identifier texture, int color, int amount) {
     }
 
     public static class State extends BlockEntityRenderState {
@@ -126,10 +134,11 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         pose.popPose();
     }
 
-    /** Copies what to draw from a crucible item. */
+    /** Copies what to draw from a crucible item. (The resolver is not needed any more: the minerals are drawn as chunks.) */
     public static void extract(@Nullable Level level, ItemStack crucible, ItemModelResolver resolver, View view) {
         view.present = !crucible.isEmpty() && level != null;
-        view.solids.clear();
+        view.minerals.clear();
+        view.solidFill = 0;
         if (!view.present) return;
         CrucibleContents c = Crucibles.contents(crucible);
         view.size = Crucibles.size(crucible);
@@ -148,13 +157,22 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         }
         view.molten = metal != null && view.temperature >= meltingPoint;
         view.cracks = c.cracks();
-        int seed = 0;
+        int solidAmount = 0;
         for (CrucibleContents.Solid solid : c.solids()) {
-            if (view.solids.size() >= MAX_DRAWN) break;
-            ItemStackRenderState item = new ItemStackRenderState();
-            resolver.updateForTopItem(item, solid.stack(), ItemDisplayContext.FIXED, level, null, seed++);
-            view.solids.add(item);
+            Identifier picture = picture(solid.stack());
+            view.minerals.add(new Mineral(picture, picture == ROCK ? solid.metal().color() : 0xFFFFFF, Math.max(1, solid.amount())));
+            solidAmount += solid.amount();
         }
+        view.solidFill = Math.min(1F, solidAmount / (float) view.size.capacity);
+    }
+
+    /** The item's own picture if it has one (raw ores, gems, ingots...), else the tinted rock. */
+    private static Identifier picture(ItemStack stack) {
+        return PICTURES.computeIfAbsent(stack.getItem(), item -> {
+            Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+            Identifier png = Identifier.fromNamespaceAndPath(id.getNamespace(), "textures/item/" + id.getPath() + ".png");
+            return net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(png).isPresent() ? png : ROCK;
+        });
     }
 
     /** The clay and iron band boxes of each size, built once. */
@@ -238,20 +256,8 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
                 for (float[] box : clay) wallBox(p, b, box, h, 0.06F, 0xC0FFFFFF, light);
             });
         }
-        // The pieces inside, lying in a small pile.
-        float inner = shape.innerHalf(1.5F) * 2 * P;
-        float scale = Math.min(0.5F, inner * 0.55F);
-        for (int i = 0; i < view.solids.size(); i++) {
-            pose.pushPose();
-            int layer = i / 4, spot = i % 4;
-            float dx = (spot % 2 == 0 ? -1 : 1) * inner * 0.2F, dz = (spot < 2 ? -1 : 1) * inner * 0.2F;
-            pose.translate(dx, P + scale * 0.1F + layer * scale * 0.18F, dz);
-            pose.rotateDegrees(Axis.YP, i * 47);
-            pose.rotateDegrees(Axis.XP, 90);
-            pose.scale(scale, scale, scale);
-            view.solids.get(i).submit(pose, collector, wallLight, OverlayTexture.NO_OVERLAY, 0);
-            pose.popPose();
-        }
+        // The ore and pieces inside: 3D chunks of the mineral, filling the crucible layer by layer.
+        drawMinerals(view, shape, pose, collector, wallLight);
         // The metal: bubbling and glowing while molten (its texture moves), dull once it set again.
         if (view.fill > 0) {
             float surfacePx = 1 + (shape.rim[0] - 1) * view.fill;
@@ -275,6 +281,65 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
                 }
             });
         }
+    }
+
+    /**
+     * The minerals as chunks on a grid (2x2 in the small crucible, 3x3 in the others), layer on layer from the floor;
+     * the more there is, the higher the pile, up to just below the rim. Each chunk is a little smaller than its cell
+     * and stays WALL_GAP inside the walls at every height it spans, so it can never stick out of the crucible.
+     */
+    private static void drawMinerals(View view, Shape shape, PoseStack pose, SubmitNodeCollector collector, int light) {
+        if (view.minerals.isEmpty() || view.solidFill <= 0) return;
+        int cells = view.size == CrucibleSize.SMALL ? 2 : 3;
+        float floor = 1, ceiling = shape.rim[0] - 0.5F;
+        float cellPx = (shape.innerHalf(floor) - WALL_GAP) * 2 / cells;
+        float rowPx = cellPx * 0.8F; // the chunks settle a little into the layer below
+        int rows = Math.max(1, (int) Math.floor((ceiling - floor - cellPx) / rowPx) + 1);
+        int perRow = cells * cells, total = Math.max(1, Math.round(rows * perRow * view.solidFill));
+        int amount = 0;
+        for (Mineral mineral : view.minerals) amount += mineral.amount();
+        // Which mineral each chunk is: the first ones put in lie at the bottom.
+        int[] owner = new int[total];
+        int at = 0, sum = 0;
+        for (int m = 0; m < view.minerals.size(); m++) {
+            sum += view.minerals.get(m).amount();
+            int until = m == view.minerals.size() - 1 ? total : Math.round(total * sum / (float) amount);
+            while (at < until && at < total) owner[at++] = m;
+        }
+        for (int m = 0; m < view.minerals.size(); m++) {
+            final int index = m;
+            Mineral mineral = view.minerals.get(m);
+            int color = ForgeDraw.shade(mineral.color(), 1F);
+            collector.submitCustomGeometry(pose, RenderTypes.entityCutout(mineral.texture()), (p, b) -> {
+                for (int k = 0; k < total; k++) {
+                    if (owner[k] != index) continue;
+                    int row = k / perRow, cell = k % perRow;
+                    float size = cellPx * (0.8F + 0.15F * hash(k, 1));
+                    float y0 = floor + row * rowPx + hash(k, 3) * 0.2F * cellPx;
+                    float y1 = Math.min(ceiling, y0 + size);
+                    // Inside the walls at the narrowest point the chunk spans.
+                    float half = Math.min(shape.innerHalf(y0), shape.innerHalf(y1)) - WALL_GAP;
+                    float width = half * 2 / cells, side = Math.min(size, width * 0.95F);
+                    float cx = -half + width * (cell % cells + 0.5F) + (hash(k, 5) - 0.5F) * (width - side);
+                    float cz = -half + width * (cell / cells + 0.5F) + (hash(k, 7) - 0.5F) * (width - side);
+                    float x0 = Math.max(-half, cx - side / 2), x1 = Math.min(half, cx + side / 2);
+                    float z0 = Math.max(-half, cz - side / 2), z1 = Math.min(half, cz + side / 2);
+                    if (y1 <= y0 || x1 <= x0 || z1 <= z0) continue;
+                    chunk(p, b, x0 * P, y0 * P, z0 * P, x1 * P, y1 * P, z1 * P, color, light);
+                }
+            });
+        }
+    }
+
+    /** A chunk of mineral: a cube showing the middle of the item's picture on every side (where it is solid). */
+    private static void chunk(PoseStack.Pose p, VertexConsumer b, float x0, float y0, float z0, float x1, float y1, float z1, int color, int light) {
+        float u0 = 0.3F, u1 = 0.7F;
+        ForgeDraw.quad(p, b, x0, y0, z1, x0, y0, z0, x1, y0, z0, x1, y0, z1, u0, u0, u1, u1, color, light, 0, -1, 0);
+        ForgeDraw.quad(p, b, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0, u0, u0, u1, u1, color, light, 0, 1, 0);
+        ForgeDraw.quad(p, b, x1, y1, z0, x1, y0, z0, x0, y0, z0, x0, y1, z0, u0, u0, u1, u1, color, light, 0, 0, -1);
+        ForgeDraw.quad(p, b, x0, y1, z1, x0, y0, z1, x1, y0, z1, x1, y1, z1, u0, u0, u1, u1, color, light, 0, 0, 1);
+        ForgeDraw.quad(p, b, x0, y1, z0, x0, y0, z0, x0, y0, z1, x0, y1, z1, u0, u0, u1, u1, color, light, -1, 0, 0);
+        ForgeDraw.quad(p, b, x1, y1, z1, x1, y0, z1, x1, y0, z0, x1, y1, z0, u0, u0, u1, u1, color, light, 1, 0, 0);
     }
 
     private static float hash(long a, int b) {

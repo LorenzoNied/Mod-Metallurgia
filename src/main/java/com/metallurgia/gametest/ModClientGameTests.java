@@ -140,7 +140,11 @@ public class ModClientGameTests implements FabricClientGameTest {
                     for (int k = 0; k < 2; k++) {
                         BlockPos at = row.offset(i * 2, 0, k * 2);
                         level.setBlockAndUpdate(at.below(), Blocks.STONE_BRICKS.defaultBlockState());
-                        var stack = crucible(level, sizes[i], k == 1, List.of(), i == 2 && k == 1 ? Metal.GOLD : null, i == 2 && k == 1 ? 900 : 0, i == 2 && k == 1 ? 1400 : 20, 0);
+                        // The front ones hold ore (tin below, iron on top), more in the bigger ones: the pile rises inside.
+                        var ore = k == 1 ? List.<net.minecraft.world.item.ItemStack>of() : java.util.stream.Stream.concat(
+                                java.util.Collections.nCopies(1 + i * 3, new net.minecraft.world.item.ItemStack(ModItems.RAW.get(Metal.TIN).get())).stream(),
+                                java.util.Collections.nCopies(1 + i * 3, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON)).stream()).toList();
+                        var stack = crucible(level, sizes[i], k == 1, ore, i == 2 && k == 1 ? Metal.GOLD : null, i == 2 && k == 1 ? 900 : 0, i == 2 && k == 1 ? 1400 : 20, 0);
                         if (k == 0 && i > 0) stack.set(ModDataComponents.CRUCIBLE_SOOT.get(), i * 50);
                         com.metallurgia.forge.CrucibleItem.place(level, at, stack);
                     }
@@ -165,6 +169,13 @@ public class ModClientGameTests implements FabricClientGameTest {
             look(world, forge, -2.6, 0.6, -1.8, 144, 30);
             context.waitTicks(20);
             context.takeScreenshot("metallurgia_crucibles");
+            // Close, from above: the ore piled inside the medium and the large crucible of the row.
+            look(world, forge, -4.5, 0.1, -4.7, 180, 62);
+            context.waitTicks(10);
+            context.takeScreenshot("metallurgia_crucible_ore_medium");
+            look(world, forge, -2.5, 0.4, -4.5, 180, 62);
+            context.waitTicks(10);
+            context.takeScreenshot("metallurgia_crucible_ore_large");
             look(world, forge, 4.5, 2.3, 3.2, 180, -22);
             context.waitTicks(20);
             context.takeScreenshot("metallurgia_forge_pulley");
