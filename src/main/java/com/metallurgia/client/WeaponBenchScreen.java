@@ -16,16 +16,21 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The assembly minigame of the Weapon and Tool Bench, in two steps:
+ * The assembly minigame of the Weapon and Tool Bench and of the Armor Bench, in two steps:
  * 1. Fitting: the parts lie loose on the bench; drag each one onto its outline (the blade top right, the
  *    grip bottom left, like the weapon itself). The closer it is dropped to the outline, the better the fit.
- * 2. Pins: a marker sweeps over a bar; click (or Space) on the yellow to drive each of the {@link #PINS} pins.
- * The score (half fit, half pins) goes to the server, which makes the item: a good job adds purity, a sloppy
+ * 2. Weapons and tools, pins: a marker sweeps over a bar; click (or Space) on the yellow to drive each of the {@link #PINS} pins.
+ *    Armor, rivets: the piece's silhouette, where {@link #RIVETS} rivets light up one at a time; click each before it goes out
+ *    (quick = perfect). Chainmail has {@link #RINGS} rings instead, lit along a snake so each links to the one before.
+ * The score (half fit, half pins or rivets) goes to the server, which makes the item: a good job adds purity, a sloppy
  * one leaves the parts loose.
  */
 public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> {
     private static final int W = 200, H = 160, ICON = 24, SNAP = 20, PERFECT_DROP = 3;
     private static final int PINS = 3, BAR_X = 20, BAR_Y = 124, BAR_W = 160, BAR_H = 12;
+    private static final int RIVETS = 6, RINGS = 8, RIVET_GAP = 6, HIT = 7;
+    /** The armor's silhouette: the finished piece drawn this big, centered here (window coordinates). */
+    private static final int SIL_SCALE = 6, SIL_X = W / 2, SIL_Y = 70;
 
     /** One part on the screen: where it is (top left, relative to the window) and where it belongs. */
     private static final class Piece {
@@ -52,6 +57,11 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     private boolean sent;
     private String lastResult = "";
     private int lastColor = 0xFFFFFFFF;
+    // Armor Bench: where the rivets are (window coordinates), how each went, which one is lit and for how long.
+    private final List<int[]> rivets = new ArrayList<>();
+    private final List<Float> riveted = new ArrayList<>();
+    private int lit = -1, litTicks, gap = RIVET_GAP;
+    private int preview = -1;
 
     public WeaponBenchScreen(WeaponBenchMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, W, H);
@@ -81,6 +91,84 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
         return pieces.isEmpty() || pieces.stream().anyMatch(p -> !p.locked);
     }
 
+    /** Previews and tests: the parts already fitted, this many rivets driven and the next one lit. */
+    public void previewRivets(int done) {
+        preview = done;
+    }
+
+    // ---- the rivets (Armor Bench) ----
+
+    private boolean armor() {
+        return menu.station() == com.metallurgia.forging.BenchStation.ARMOR;
+    }
+
+    private boolean mail() {
+        return menu.result().getItem() instanceof com.metallurgia.forging.ForgedItem forged && forged.kind().isMail();
+    }
+
+    /** How long a rivet stays lit: harder metals go out sooner. */
+    private int litWindow() {
+        return Math.max(12, 30 - 4 * (menu.difficulty() - 1));
+    }
+
+    /** Rivets around the edge of the silhouette; rings in two rows over it, in a snake (each next to the one before). */
+    private void placeRivets() {
+        RandomSource random = RandomSource.create();
+        if (mail()) {
+            for (int i = 0; i < RINGS; i++) {
+                int row = i / 4, col = row == 0 ? i % 4 : 3 - i % 4;
+                rivets.add(new int[]{SIL_X - 33 + col * 22, SIL_Y - 14 + row * 24});
+            }
+            return;
+        }
+        float start = random.nextFloat() * 6.28F;
+        for (int i = 0; i < RIVETS; i++) {
+            float angle = start + i * 6.2832F / RIVETS;
+            // On the piece itself (an armor icon fills the middle of its square, a little wider than tall).
+            rivets.add(new int[]{SIL_X + Math.round((float) Math.cos(angle) * 30) + random.nextInt(5) - 2,
+                    SIL_Y - 2 + Math.round((float) Math.sin(angle) * 18) + random.nextInt(5) - 2});
+        }
+    }
+
+    private int rivetCount() {
+        return mail() ? RINGS : RIVETS;
+    }
+
+    private void tickRivets() {
+        if (sent || fitting() || !armor()) return;
+        if (rivets.isEmpty()) placeRivets();
+        if (lit < 0) {
+            if (--gap <= 0 && riveted.size() < rivetCount()) {
+                lit = riveted.size();
+                litTicks = 0;
+            }
+            return;
+        }
+        if (++litTicks > litWindow()) rivetDone(0F); // it went out
+    }
+
+    private void rivetDone(float score) {
+        riveted.add(score);
+        lit = -1;
+        gap = RIVET_GAP;
+        int quality = score == 1F ? 2 : score > 0 ? 1 : 0;
+        lastResult = Component.translatable(quality == 0 ? "gui.metallurgia.bench.rivet.0" : "gui.metallurgia.bench.pin." + quality).getString();
+        lastColor = quality == 2 ? 0xFFFFE040 : quality == 1 ? 0xFF60E060 : 0xFFE05050;
+        if (quality > 0) {
+            minecraft.level.playLocalSound(minecraft.player.blockPosition(), mail() ? net.minecraft.sounds.SoundEvents.CHAIN_PLACE : net.minecraft.sounds.SoundEvents.ANVIL_USE,
+                    net.minecraft.sounds.SoundSource.BLOCKS, 0.4F, quality == 2 ? 1.6F : 1.1F, false);
+        }
+        if (riveted.size() >= rivetCount()) finish();
+    }
+
+    /** A click on the lit rivet: quick (first half of its time) = perfect. */
+    private void clickRivet(float mx, float my) {
+        if (lit < 0 || sent) return;
+        int[] rivet = rivets.get(lit);
+        if (Math.abs(mx - rivet[0]) > HIT || Math.abs(my - rivet[1]) > HIT) return;
+        rivetDone(litTicks <= litWindow() / 2 ? 1F : 0.6F);
+    }
+
     // ---- the pins (same rules as the anvil's marker: harder metals sweep faster, smaller zone) ----
 
     private float goodWidth() {
@@ -99,7 +187,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     }
 
     private void drivePin() {
-        if (cooldown > 0 || fitting() || sent) return;
+        if (cooldown > 0 || fitting() || sent || armor()) return;
         cooldown = 5;
         float distance = Math.abs(marker(0) - 0.5F);
         float pin = distance <= perfectWidth() / 2 ? 1F : distance <= goodWidth() / 2 ? 0.6F : 0F;
@@ -112,12 +200,13 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
         if (pins.size() >= PINS) finish();
     }
 
-    /** Half the score is the fit, half the pins. */
+    /** Half the score is the fit, half the pins (or rivets). */
     private void finish() {
         float fit = 0, pin = 0;
         for (Piece piece : pieces) fit += piece.fit;
-        for (float p : pins) pin += p;
-        int score = Math.round(100 * (0.5F * fit / pieces.size() + 0.5F * pin / PINS));
+        List<Float> driven = armor() ? riveted : pins;
+        for (float p : driven) pin += p;
+        int score = Math.round(100 * (0.5F * fit / pieces.size() + 0.5F * pin / (armor() ? rivetCount() : PINS)));
         sent = true;
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, score);
     }
@@ -127,7 +216,8 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (!fitting()) {
-            drivePin();
+            if (armor()) clickRivet((float) event.x() - leftPos, (float) event.y() - topPos);
+            else drivePin();
             return true;
         }
         float mx = (float) event.x() - leftPos, my = (float) event.y() - topPos;
@@ -187,7 +277,20 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     protected void containerTick() {
         super.containerTick();
         layOut();
+        if (preview >= 0 && !pieces.isEmpty()) {
+            for (Piece piece : pieces) {
+                piece.locked = true;
+                piece.fit = 1F;
+                piece.x = piece.tx;
+                piece.y = piece.ty;
+            }
+            placeRivets();
+            for (int i = 0; i < preview; i++) riveted.add(i % 3 == 2 ? 0.6F : 1F);
+            lit = preview;
+            preview = -1;
+        }
         if (cooldown > 0) cooldown--;
+        tickRivets();
     }
 
     // ---- drawing ----
@@ -202,6 +305,10 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
         graphics.outline(x, y, W, H, 0xFF2E1F12);
         graphics.fill(x + 4, y + 104, x + W - 4, y + H - 4, 0x40000000); // where the loose parts lie
 
+        if (!fitting() && armor()) {
+            extractRivets(graphics, x, y);
+            return;
+        }
         // Outlines: a dark shadow of each part where it belongs.
         for (Piece piece : pieces) {
             int tx = x + piece.tx, ty = y + piece.ty;
@@ -236,6 +343,58 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
         for (Piece piece : pieces) fit += piece.fit;
         graphics.text(font, Component.translatable("gui.metallurgia.bench.fit_score", Math.round(100 * fit / pieces.size())), bx, by - 14, 0xFFE0D0B0, false);
         if (!lastResult.isEmpty()) graphics.text(font, lastResult, bx + BAR_W - font.width(lastResult), by - 14, lastColor, false);
+    }
+
+    /** The Armor Bench's second step: the piece's silhouette and its rivets (or rings). */
+    private void extractRivets(GuiGraphicsExtractor graphics, int x, int y) {
+        boolean mail = mail();
+        String title = mail ? "gui.metallurgia.bench.rings" : "gui.metallurgia.bench.rivets";
+        graphics.text(font, Component.translatable(title, Math.min(rivetCount(), riveted.size() + 1), rivetCount()), x + 8, y + 6, 0xFFFFE8C0, false);
+        // The silhouette: the finished piece, big and dark, on a leather pad.
+        int half = 8 * SIL_SCALE;
+        graphics.fill(x + SIL_X - half - 6, y + SIL_Y - half - 6, x + SIL_X + half + 6, y + SIL_Y + half + 6, 0xFF4A3220);
+        if (!menu.result().isEmpty()) {
+            graphics.pose().pushMatrix();
+            graphics.pose().translate(x + SIL_X - half, y + SIL_Y - half);
+            graphics.pose().scale(SIL_SCALE, SIL_SCALE);
+            graphics.item(menu.result(), 0, 0);
+            graphics.pose().popMatrix();
+            graphics.fill(x + SIL_X - half - 6, y + SIL_Y - half - 6, x + SIL_X + half + 6, y + SIL_Y + half + 6, 0x704A3220);
+        }
+        if (rivets.isEmpty()) return;
+        // Chainmail: the rings already linked are joined to the one before (they follow a snake, so always side by side).
+        if (mail) {
+            for (int i = 1; i < riveted.size(); i++) {
+                if (riveted.get(i) == 0F || riveted.get(i - 1) == 0F) continue;
+                int[] a = rivets.get(i - 1), b = rivets.get(i);
+                graphics.fill(x + Math.min(a[0], b[0]) - 1, y + Math.min(a[1], b[1]) - 1, x + Math.max(a[0], b[0]) + 1, y + Math.max(a[1], b[1]) + 1, 0xFFC8C8C8);
+            }
+        }
+        for (int i = 0; i < rivets.size(); i++) {
+            int rx = x + rivets.get(i)[0], ry = y + rivets.get(i)[1];
+            int color;
+            if (i < riveted.size()) color = riveted.get(i) == 1F ? 0xFFFFD040 : riveted.get(i) > 0 ? 0xFFB0B0B0 : 0xFFB03030;
+            else if (i == lit) color = (litTicks / 3) % 2 == 0 ? 0xFFFFF4A0 : 0xFFFFB040;
+            else color = 0xFF2A1A10;
+            int r = i == lit ? 5 : 3;
+            if (mail) {
+                // A ring: a hollow square.
+                graphics.outline(rx - r - 1, ry - r - 1, 2 * r + 2, 2 * r + 2, color);
+                graphics.outline(rx - r, ry - r, 2 * r, 2 * r, color);
+            } else {
+                graphics.fill(rx - r, ry - r, rx + r, ry + r, color);
+                graphics.outline(rx - r - 1, ry - r - 1, 2 * r + 2, 2 * r + 2, 0xFF1A100A);
+            }
+            if (i == lit) {
+                // How long it stays lit: a shrinking bar under it.
+                int left = Math.round(14 * (1 - litTicks / (float) litWindow()));
+                graphics.fill(rx - 7, ry + r + 3, rx - 7 + left, ry + r + 5, 0xFFFFE8C0);
+            }
+        }
+        float fit = 0;
+        for (Piece piece : pieces) fit += piece.fit;
+        graphics.text(font, Component.translatable("gui.metallurgia.bench.fit_score", Math.round(100 * fit / pieces.size())), x + 8, y + H - 14, 0xFFE0D0B0, false);
+        if (!lastResult.isEmpty()) graphics.text(font, lastResult, x + W - 8 - font.width(lastResult), y + H - 14, lastColor, false);
     }
 
     /** An item icon at 1.5x, so the parts are easy to grab. */

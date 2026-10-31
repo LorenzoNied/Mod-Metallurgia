@@ -139,11 +139,11 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         return result;
     }
 
-    /** The recipe the grid matches (at the Archery Bench or not), or null. */
-    public static @Nullable AssemblyRecipe findRecipe(List<ItemStack> grid, HolderLookup.Provider registries, boolean archery) {
+    /** The recipe the grid matches at this bench (null: any bench but the Archery Bench), or null. */
+    public static @Nullable AssemblyRecipe findRecipe(List<ItemStack> grid, HolderLookup.Provider registries, @Nullable BenchStation station) {
         for (var holder : registries.lookupOrThrow(ModRegistries.ASSEMBLY).listElements().toList()) {
             AssemblyRecipe recipe = holder.value();
-            if (recipe.archery() == archery && recipe.assemble(grid, registries, 1) != null) return recipe;
+            if (recipe.madeAt(station) && recipe.assemble(grid, registries, 1) != null) return recipe;
         }
         return null;
     }
@@ -158,21 +158,31 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         return find(grid, registries, 1);
     }
 
-        /** Bows and crossbows are made at the Archery Bench; everything else at the Smithing Bench. */
-    public boolean archery() {
-        return result instanceof ForgedBowItem || result instanceof ForgedCrossbowItem;
+    /** The bench that puts this recipe together. */
+    public BenchStation station() {
+        return BenchStation.of(result);
+    }
+
+    /** Made at this bench (null: any bench but the Archery Bench, for tests and the book). */
+    private boolean madeAt(@Nullable BenchStation station) {
+        return station == null ? station() != BenchStation.ARCHERY : station() == station;
     }
 
     public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries, int skillLevel) {
-        return find(grid, registries, skillLevel, false);
+        return find(grid, registries, skillLevel, null);
     }
 
-    /** archery: true at the Archery Bench (bows only), false at the Smithing Bench (no bows). */
+    /** archery: true = the Archery Bench only, false = any other bench. */
     public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries, int skillLevel, boolean archery) {
+        return find(grid, registries, skillLevel, archery ? BenchStation.ARCHERY : null);
+    }
+
+    /** Only the recipes of this bench (null: any bench but the Archery Bench). */
+    public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries, int skillLevel, @Nullable BenchStation station) {
         var recipes = registries.lookupOrThrow(ModRegistries.ASSEMBLY);
         List<AssemblyRecipe> all = new ArrayList<>(recipes.listElements().map(h -> h.value()).toList());
         for (AssemblyRecipe recipe : all) {
-                        if (recipe.archery() != archery) continue;
+            if (!recipe.madeAt(station)) continue;
             ItemStack result = recipe.assemble(grid, registries, skillLevel);
             if (result != null) return result;
         }

@@ -66,6 +66,12 @@ public final class ModForgingTexts {
         add.accept("block.metallurgia.smithing_bench", pt ? "Bancada de Armas e Ferramentas" : "Weapon and Tool Bench");
         add.accept("container.metallurgia.forging", pt ? "Martelando" : "Hammering");
         add.accept("container.metallurgia.smithing_bench", pt ? "Bancada de Armas e Ferramentas" : "Weapon and Tool Bench");
+        add.accept("block.metallurgia.armor_bench", pt ? "Bancada de Armadura" : "Armor Bench");
+        add.accept("container.metallurgia.armor_bench", pt ? "Bancada de Armadura" : "Armor Bench");
+        add.accept("metallurgia.bench.other_station", pt ? "Essas peças se montam na %s." : "These parts are put together at the %s.");
+        add.accept("gui.metallurgia.bench.rivets", pt ? "Rebite os pontos que acendem! (%s/%s)" : "Rivet the points that light up! (%s/%s)");
+        add.accept("gui.metallurgia.bench.rings", pt ? "Ligue os anéis que acendem! (%s/%s)" : "Link the rings that light up! (%s/%s)");
+        add.accept("gui.metallurgia.bench.rivet.0", pt ? "Apagou!" : "Too late!");
         add.accept("gui.metallurgia.bench.fit", pt ? "Arraste cada parte até o seu contorno" : "Drag each part onto its outline");
         add.accept("gui.metallurgia.bench.pins", pt ? "Crave os pinos no amarelo! (%s/%s)" : "Drive the pins on the yellow! (%s/%s)");
         add.accept("gui.metallurgia.bench.fit_score", pt ? "Encaixe: %s%%" : "Fit: %s%%");

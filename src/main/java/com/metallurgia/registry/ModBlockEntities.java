@@ -33,7 +33,7 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("casting_mold", () -> FabricBlockEntityTypeBuilder.create(CastingMoldBlockEntity::new, ModBlocks.CASTING_MOLD.get()).build());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forging.SmithingBenchBlockEntity>> SMITHING_BENCH =
-            BLOCK_ENTITIES.register("smithing_bench", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forging.SmithingBenchBlockEntity::new, ModBlocks.SMITHING_BENCH.get(), ModBlocks.ARCHERY_BENCH.get()).build());
+            BLOCK_ENTITIES.register("smithing_bench", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forging.SmithingBenchBlockEntity::new, ModBlocks.SMITHING_BENCH.get(), ModBlocks.ARMOR_BENCH.get(), ModBlocks.ARCHERY_BENCH.get()).build());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ForgingAnvilBlockEntity>> FORGING_ANVIL =
             BLOCK_ENTITIES.register("forging_anvil", () -> FabricBlockEntityTypeBuilder.create(ForgingAnvilBlockEntity::new, ModBlocks.FORGING_ANVIL.get()).build());

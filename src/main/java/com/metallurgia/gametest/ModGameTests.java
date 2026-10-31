@@ -1250,6 +1250,35 @@ public class ModGameTests {
     }
 
     /**
+     * Armor Bench: armor is put together there and not at the Weapon and Tool Bench (and swords the other way round);
+     * the minigame works the same.
+     */
+    @GameTest(maxTicks = 200)
+    public void armorBench(GameTestHelper helper) {
+        BlockPos weaponsPos = new BlockPos(1, 1, 1), armorPos = new BlockPos(1, 1, 3);
+        helper.setBlock(weaponsPos, ModBlocks.SMITHING_BENCH.get().defaultBlockState());
+        helper.setBlock(armorPos, ModBlocks.ARMOR_BENCH.get().defaultBlockState());
+        var weapons = helper.getBlockEntity(weaponsPos, com.metallurgia.forging.SmithingBenchBlockEntity.class);
+        var armor = helper.getBlockEntity(armorPos, com.metallurgia.forging.SmithingBenchBlockEntity.class);
+        helper.assertTrue(armor.station() == com.metallurgia.forging.BenchStation.ARMOR, "The Armor Bench makes armor");
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        for (var bench : List.of(weapons, armor)) {
+            ItemStack plates = part(Metal.IRON, "plate", 30, false, 3), rivets = new ItemStack(Items.IRON_NUGGET, 2);
+            for (int i = 0; i < 3; i++) bench.addPart(plates);
+            for (int i = 0; i < 2; i++) bench.addPart(rivets);
+            bench.addPart(new ItemStack(Items.LEATHER));
+        }
+        helper.assertTrue(weapons.result(player) == null && weapons.otherStation() == com.metallurgia.forging.BenchStation.ARMOR,
+                "No helmet at the Weapon Bench: it points to the Armor Bench");
+        helper.assertTrue(armor.result(player) != null && armor.result(player).is(ModItems.FORGED.get(ForgedKind.HELMET).get()), "The Armor Bench makes the helmet");
+        helper.assertTrue(armor.assemble(helper.getLevel(), player, 100), "The minigame finishes the helmet");
+        armor.addPart(part(Metal.IRON, "dagger_blade", 30, false, 1));
+        armor.addPart(new ItemStack(ModItems.LEATHER_GRIP.get()));
+        helper.assertTrue(armor.result(player) == null && armor.otherStation() == com.metallurgia.forging.BenchStation.WEAPONS, "...and no dagger there");
+        helper.succeed();
+    }
+
+    /**
      * Weapon and Tool Bench: blade, guard and grip go on one by one; a perfect minigame (score 100) makes the longsword
      * with +8 purity; a sloppy one (score 20) leaves the parts loose (-10% durability). The bench is two blocks wide.
      */

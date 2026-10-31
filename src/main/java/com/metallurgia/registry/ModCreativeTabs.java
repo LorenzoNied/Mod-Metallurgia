@@ -66,6 +66,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.METALWORKING_TABLE);
                 output.accept(ModItems.SHAPING_TABLE);
                 output.accept(ModItems.SMITHING_BENCH);
+                output.accept(ModItems.ARMOR_BENCH);
                 output.accept(ModItems.FORGING_ANVIL);
                 // The forge: hearth, crucibles, grill on its pulley and crank, tuyere and bellows.
                 output.accept(ModItems.FORGE_HEARTH);

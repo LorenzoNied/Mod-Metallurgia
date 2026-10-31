@@ -265,6 +265,14 @@ public class ModClientGameTests implements FabricClientGameTest {
                 BlockState bench = ModBlocks.SMITHING_BENCH.get().defaultBlockState().setValue(com.metallurgia.forging.WeaponBenchBlock.FACING, Direction.SOUTH);
                 level.setBlockAndUpdate(base.offset(-7, 0, 2), bench);
                 level.setBlockAndUpdate(base.offset(-6, 0, 2), bench.setValue(com.metallurgia.forging.WeaponBenchBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+                // The Armor Bench beside it, with a chestplate's plates on it.
+                BlockState armorBench = ModBlocks.ARMOR_BENCH.get().defaultBlockState().setValue(com.metallurgia.forging.WeaponBenchBlock.FACING, Direction.SOUTH);
+                level.setBlockAndUpdate(base.offset(-10, 0, 2), armorBench);
+                level.setBlockAndUpdate(base.offset(-9, 0, 2), armorBench.setValue(com.metallurgia.forging.WeaponBenchBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+                if (level.getBlockEntity(base.offset(-10, 0, 2)) instanceof com.metallurgia.forging.SmithingBenchBlockEntity armorParts) {
+                    armorParts.addPart(com.metallurgia.casting.CastPieces.cold(Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey("plate")));
+                    armorParts.addPart(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER));
+                }
                 return base;
             });
             look(world, benches, 0.5, 1.6, 7.5, 180, 22);
@@ -273,6 +281,9 @@ public class ModClientGameTests implements FabricClientGameTest {
             look(world, benches, -3.5, 1.2, 4.6, 200, 30);
             context.waitTicks(10);
             context.takeScreenshot("metallurgia_benches_close");
+            look(world, benches, -8.5, 1.4, 5.2, 200, 28);
+            context.waitTicks(10);
+            context.takeScreenshot("metallurgia_armor_bench");
             // The assembly minigame of the Weapon and Tool Bench, with a longsword's parts lying loose.
             context.setScreen(() -> {
                 var mc = net.minecraft.client.Minecraft.getInstance();
@@ -286,6 +297,22 @@ public class ModClientGameTests implements FabricClientGameTest {
             });
             context.waitTicks(5);
             context.takeScreenshot("metallurgia_weapon_bench_minigame");
+            // The Armor Bench's rivets on a chestplate, and the rings of a mail shirt (the plates already fitted).
+            for (var kind : List.of(com.metallurgia.forging.ForgedKind.CHESTPLATE, com.metallurgia.forging.ForgedKind.MAIL_SHIRT)) {
+                context.setScreen(() -> {
+                    var mc = net.minecraft.client.Minecraft.getInstance();
+                    var menu = new com.metallurgia.forging.WeaponBenchMenu(0, mc.player.getInventory());
+                    menu.getSlot(0).set(com.metallurgia.casting.CastPieces.cold(Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey(kind == com.metallurgia.forging.ForgedKind.CHESTPLATE ? "plate" : "rings")));
+                    menu.getSlot(1).set(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER));
+                    menu.getSlot(com.metallurgia.forging.SmithingBenchBlockEntity.MAX_PARTS).set(ModItems.FORGED.get(kind).toStack());
+                    menu.setData(com.metallurgia.forging.WeaponBenchMenu.DATA_STATION, com.metallurgia.forging.BenchStation.ARMOR.ordinal());
+                    var screen = new com.metallurgia.client.WeaponBenchScreen(menu, mc.player.getInventory(), net.minecraft.network.chat.Component.translatable("container.metallurgia.armor_bench"));
+                    screen.previewRivets(3);
+                    return screen;
+                });
+                context.waitTicks(8);
+                context.takeScreenshot("metallurgia_armor_bench_" + (kind == com.metallurgia.forging.ForgedKind.CHESTPLATE ? "rivets" : "rings"));
+            }
             context.setScreen(() -> null);
             look(world, forge, 0.5, 0, 8.5, 180, 0);
 

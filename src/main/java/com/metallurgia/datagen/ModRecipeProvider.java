@@ -173,6 +173,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .key('B', Items.IRON_BLOCK).key('I', Items.IRON_INGOT).save("forging_anvil");
         metalworking(ModItems.SMITHING_BENCH.get(), 1).row("ILLI").row("PPPP").row("P  P")
                 .key('I', Items.IRON_INGOT).key('L', Items.LEATHER).key('P', tag(ItemTags.PLANKS)).save("smithing_bench");
+        metalworking(ModItems.ARMOR_BENCH.get(), 1).row("IAAI").row("PPPP").row("P  P")
+                .key('I', Items.IRON_INGOT).key('A', Items.ARMOR_STAND).key('P', tag(ItemTags.PLANKS)).save("armor_bench");
     }
 
     private Metalworking metalworking(ItemLike result, int count) {

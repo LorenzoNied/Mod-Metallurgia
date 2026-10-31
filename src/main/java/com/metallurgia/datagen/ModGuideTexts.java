@@ -113,6 +113,13 @@ public final class ModGuideTexts {
         t("anvil.4", "Martelo de metal melhor = zona maior e marcador lento. Perfeitos seguidos: +1% por golpe (até +15%).",
                 "Better metal hammer = wider zone, slower marker. Perfects in a row: +1% each (up to +15%).");
 
+        t("armor_bench.title", "Bancada de Armadura", "Armor Bench");
+        t("armor_bench.1", "Armaduras, cota de malha, coroas, auréolas, chifres, asas, armadura e ferraduras de cavalo e acessórios se montam aqui, não na Bancada de Armas. Também ocupa 2 blocos: ponha as partes em cima e clique com o martelo.",
+                "Armor, chainmail, crowns, halos, horns, wings, horse armor, horseshoes and accessories are put together here, not at the Weapon Bench. It is two blocks wide too: lay the parts on it and click with the hammer.");
+        t("armor_bench.2", "Primeiro encaixe as placas no contorno. Depois os rebites acendem um de cada vez na silhueta da peça: clique em cada um antes de apagar (rápido = perfeito). Na cota de malha são anéis, que vão se ligando.",
+                "First fit the plates on their outline. Then the rivets light up one at a time on the piece's silhouette: click each one before it goes out (quick = perfect). On chainmail they are rings, which link up as you go.");
+        t("armor_bench.3", "Metais mais duros apagam os rebites mais rápido. Montagem perfeita = +8 de pureza; malfeita = rebites frouxos (até -10% de durabilidade).",
+                "Harder metals put the rivets out faster. A perfect job = +8 purity; a sloppy one = loose rivets (down to -10% durability).");
         t("assembly.title", "Bancada de Armas e Ferramentas", "Weapon and Tool Bench");
         t("assembly.1", "A bancada ocupa 2 blocos. Clique nela com cada parte forjada (lâmina, guarda, empunhadura, cabo, haste...) para pôr em cima; mão vazia tira a última.",
                 "The bench is 2 blocks wide. Click it with each forged part (blade, guard, grip, handle, shaft...) to lay it on top; an empty hand takes the last one back.");

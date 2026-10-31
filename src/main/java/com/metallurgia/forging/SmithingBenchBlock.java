@@ -25,20 +25,29 @@ import org.jspecify.annotations.Nullable;
  * - Right-click with an empty hand: takes the last part back; sneaking: takes them all.
  */
 public class SmithingBenchBlock extends BaseEntityBlock {
-    private final boolean archery;
+    private final BenchStation station;
 
     public SmithingBenchBlock(Properties properties) {
-        this(properties, false);
+        this(properties, BenchStation.WEAPONS);
     }
 
-    /** archery = the Archery Bench (bows and crossbows), else the Smithing Bench. */
+    /** archery = the Archery Bench (bows and crossbows), else the Weapon and Tool Bench. */
     public SmithingBenchBlock(Properties properties, boolean archery) {
+        this(properties, archery ? BenchStation.ARCHERY : BenchStation.WEAPONS);
+    }
+
+    public SmithingBenchBlock(Properties properties, BenchStation station) {
         super(properties);
-        this.archery = archery;
+        this.station = station;
     }
 
     public boolean archery() {
-        return archery;
+        return station == BenchStation.ARCHERY;
+    }
+
+    /** Which recipes this bench puts together. */
+    public BenchStation station() {
+        return station;
     }
 
     @Override
@@ -67,7 +76,10 @@ public class SmithingBenchBlock extends BaseEntityBlock {
                 if (bench.addPart(player.isCreative() ? stack.copy() : stack)) {
                     level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 1.2F);
                     ItemStack preview = bench.result(player);
+                    BenchStation other = preview == null ? bench.otherStation() : null;
                     if (preview != null) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.ready", preview.getHoverName()));
+                    else if (other != null) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.other_station",
+                            net.minecraft.network.chat.Component.translatable(other.blockKey())).withStyle(net.minecraft.ChatFormatting.YELLOW));
                     else if (rough) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.rough")
                             .withStyle(net.minecraft.ChatFormatting.YELLOW));
                 }

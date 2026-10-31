@@ -34,7 +34,7 @@ import org.jspecify.annotations.Nullable;
  * The parts on a bench. Parts are laid on it one by one (right-click). On the Archery Bench, when they
  * make an assembly recipe, a spark pulses every {@link #BEAT} ticks and the smith hammers {@link #RIVETS}
  * rivets: a strike on the spark is perfect (+2 purity), off the beat the rivet is loose (-5% durability).
- * On the Weapon and Tool Bench the parts are put together in a minigame instead ({@link #assemble}).
+ * On the Weapon and Tool Bench and the Armor Bench the parts are put together in a minigame instead ({@link #assemble}).
  * Then the finished item pops out with the smith's mark and experience.
  */
 public class SmithingBenchBlockEntity extends BlockEntity {
@@ -90,12 +90,21 @@ public class SmithingBenchBlockEntity extends BlockEntity {
     /** What the parts make (with the smith's skill), or null. */
     public @Nullable ItemStack result(Player smith) {
         if (level == null || parts.isEmpty()) return null;
-        return AssemblyRecipe.find(parts, level.registryAccess(), SmithSkill.level(smith), archery());
+        return AssemblyRecipe.find(parts, level.registryAccess(), SmithSkill.level(smith), station());
     }
 
-    /** True on the Archery Bench: only bows and crossbows are made there. */
-    public boolean archery() {
-        return getBlockState().getBlock() instanceof SmithingBenchBlock bench && bench.archery();
+    /** Which recipes this bench makes (bows at the Archery Bench, armor at the Armor Bench...). */
+    public BenchStation station() {
+        return getBlockState().getBlock() instanceof SmithingBenchBlock bench ? bench.station() : BenchStation.WEAPONS;
+    }
+
+    /** When the parts make something, but at another bench: that bench (to tell the smith). */
+    public @Nullable BenchStation otherStation() {
+        if (level == null || parts.isEmpty()) return null;
+        for (BenchStation other : BenchStation.values()) {
+            if (other != station() && AssemblyRecipe.find(parts, level.registryAccess(), 1, other) != null) return other;
+        }
+        return null;
     }
 
     /** Ticks until the next spark, 0 = on the beat now. */
@@ -149,7 +158,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
             }
             boosted.add(copy);
         }
-        ItemStack item = AssemblyRecipe.find(boosted, level.registryAccess(), SmithSkill.level(smith), archery());
+        ItemStack item = AssemblyRecipe.find(boosted, level.registryAccess(), SmithSkill.level(smith), station());
         if (item == null) return false;
         if (loose > 0 && item.has(net.minecraft.core.component.DataComponents.MAX_DAMAGE)) item.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,
                 Math.max(1, Math.round(item.getMaxDamage() * (1 - 0.05F * loose))));
@@ -179,7 +188,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         if (bench.parts.isEmpty() || !(level instanceof ServerLevel server)) return;
         if (level.getGameTime() % 20 == 0 && bench.beatStart < 0) {
             // Start the rhythm as soon as the parts match a recipe (any smith: the skill only changes stats).
-                        if (AssemblyRecipe.find(bench.parts, level.registryAccess(), 1, bench.archery()) != null) bench.beatStart = level.getGameTime();
+            if (AssemblyRecipe.find(bench.parts, level.registryAccess(), 1, bench.station()) != null) bench.beatStart = level.getGameTime();
         }
         if (bench.beatStart >= 0 && (level.getGameTime() - bench.beatStart) % BEAT == 0) {
             server.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 6, 0.15, 0.05, 0.15, 0.02);

@@ -157,6 +157,11 @@ public final class ModBlocks {
     }
 
     // Archery Bench: the interactive bench for bows and crossbows.
+    /** The Armor Bench: the Weapon Bench's table with a wooden torso, for armor, chainmail, horse gear and accessories. */
+    public static final DeferredBlock<com.metallurgia.forging.WeaponBenchBlock> ARMOR_BENCH = BLOCKS.registerBlock("armor_bench",
+            p -> new com.metallurgia.forging.WeaponBenchBlock(p, com.metallurgia.forging.BenchStation.ARMOR),
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
+
     public static final DeferredBlock<com.metallurgia.forging.SmithingBenchBlock> ARCHERY_BENCH = BLOCKS.registerBlock("archery_bench",
             p -> new com.metallurgia.forging.SmithingBenchBlock(p, true), () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
 

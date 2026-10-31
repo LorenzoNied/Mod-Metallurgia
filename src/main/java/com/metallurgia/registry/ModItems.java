@@ -130,6 +130,7 @@ public final class ModItems {
     // ---- assembly (phase 10), weapons (phase 11), armor (phase 12) ----
 
     public static final DeferredItem<BlockItem> SMITHING_BENCH = ITEMS.registerSimpleBlockItem(ModBlocks.SMITHING_BENCH);
+    public static final DeferredItem<BlockItem> ARMOR_BENCH = ITEMS.registerSimpleBlockItem(ModBlocks.ARMOR_BENCH);
     public static final DeferredItem<BlockItem> METALWORKING_TABLE = ITEMS.registerSimpleBlockItem(ModBlocks.METALWORKING_TABLE);
     public static final Map<ForgedKind, DeferredItem<? extends ForgedItem>> FORGED = new EnumMap<>(ForgedKind.class);
 

@@ -23,7 +23,8 @@ public final class ModBenchModels {
     private ModBenchModels() {}
 
     public static void register(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        weaponBench(blockModels, itemModels);
+        twoBlockBench(blockModels, itemModels, ModBlocks.SMITHING_BENCH.get(), "weapon_bench");
+        twoBlockBench(blockModels, itemModels, ModBlocks.ARMOR_BENCH.get(), "armor_bench");
         bench(blockModels, itemModels, ModBlocks.ARCHERY_BENCH.get(), "archery_bench");
         bench(blockModels, itemModels, ModBlocks.METALWORKING_TABLE.get(), "metalworking_table");
         bench(blockModels, itemModels, ModBlocks.SHAPING_TABLE.get(), "shaping_table");
@@ -31,11 +32,10 @@ public final class ModBenchModels {
         bench(blockModels, itemModels, ModBlocks.DRAWPLATE.get(), "drawplate");
     }
 
-    /** The Weapon and Tool Bench: two halves made facing north (the HEAD half to the west), turned by facing; the item shows both. */
-    private static void weaponBench(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        Block block = ModBlocks.SMITHING_BENCH.get();
-        Identifier foot = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/weapon_bench_foot");
-        Identifier head = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/weapon_bench_head");
+    /** The two-block benches (weapons, armor): two halves made facing north (the HEAD half to the west), turned by facing; the item shows both. */
+    private static void twoBlockBench(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String name) {
+        Identifier foot = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/" + name + "_foot");
+        Identifier head = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/" + name + "_head");
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(WeaponBenchBlock.FACING, WeaponBenchBlock.PART)
                 .generate((facing, part) -> {
                     MultiVariant variant = BlockModelGenerators.plainVariant(part == BedPart.HEAD ? head : foot);
@@ -46,7 +46,7 @@ public final class ModBenchModels {
                         default -> variant;
                     };
                 })));
-        itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/weapon_bench_item")));
+        itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/" + name + "_item")));
     }
 
     private static void bench(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String name) {

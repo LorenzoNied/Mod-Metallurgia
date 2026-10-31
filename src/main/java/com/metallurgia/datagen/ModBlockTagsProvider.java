@@ -86,7 +86,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRUSHER.key(), ModBlocks.SLAG_BRICKS.key(), ModBlocks.DRAWPLATE.key(),
                 ModBlocks.FORGE_HEARTH.key(), ModBlocks.FORGE_GRILL.key(), ModBlocks.FORGE_PULLEY.key(), ModBlocks.TUYERE.key(),
                 ModBlocks.SMALL_CRUCIBLE.key(), ModBlocks.MEDIUM_CRUCIBLE.key(), ModBlocks.LARGE_CRUCIBLE.key());
-        builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key(), ModBlocks.SMITHING_BENCH.key(), ModBlocks.FORGE_CRANK.key());
+        builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key(), ModBlocks.SMITHING_BENCH.key(), ModBlocks.ARMOR_BENCH.key(), ModBlocks.FORGE_CRANK.key());
         builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.ARCHERY_BENCH.key());
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FORGING_ANVIL.key(), ModBlocks.METALWORKING_TABLE.key());
         // Decorative metalwork: pickaxe; gates also join the fence gate tag (fences connect to them).

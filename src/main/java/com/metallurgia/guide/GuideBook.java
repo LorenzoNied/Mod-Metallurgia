@@ -65,7 +65,7 @@ public final class GuideBook {
             java.util.Map.entry("arrows", new Unlock(3, null)), java.util.Map.entry("skills", new Unlock(4, null)),
             // The forging steps open as the player gets there: molds after the first metal melts, recipes after the first cast piece.
             java.util.Map.entry("molds", new Unlock(FLAG_ONLY, "flag:melted")), java.util.Map.entry("casting", new Unlock(FLAG_ONLY, "flag:melted")),
-            java.util.Map.entry("parts", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("assembly", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("tools", new Unlock(FLAG_ONLY, "flag:cast")),
+            java.util.Map.entry("parts", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("assembly", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("armor_bench", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("tools", new Unlock(FLAG_ONLY, "flag:cast")),
             java.util.Map.entry("weapons", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("armor", new Unlock(FLAG_ONLY, "flag:cast")),
             java.util.Map.entry("gear", new Unlock(FLAG_ONLY, "flag:cast")),
             java.util.Map.entry("alloys", new Unlock(5, null)), java.util.Map.entry("archery", new Unlock(5, null)),
@@ -160,6 +160,8 @@ public final class GuideBook {
             chapter("assembly", () -> ModItems.SMITHING_BENCH.toStack(),
                     text("assembly.1"), text("assembly.2"), animation("anim_bench", 4, 64, 73), recipe("smithing_bench"),
                     text("assembly.3"), note("assembly", 6)),
+            chapter("armor_bench", () -> ModItems.ARMOR_BENCH.toStack(),
+                    text("armor_bench.1"), recipe("armor_bench"), text("armor_bench.2"), text("armor_bench.3")),
             chapter("tools", () -> ModItems.FORGED.get(ForgedKind.PICKAXE).toStack(),
                     text("recipes.1"), new Recipes(GuideRecipes.kinds(GuideRecipes.Family.TOOLS))),
             chapter("weapons", () -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack(),

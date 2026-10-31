@@ -20,17 +20,20 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The assembly minigame of the Weapon and Tool Bench. The parts on the bench are shown to the client
+ * The assembly minigame of the Weapon and Tool Bench and of the Armor Bench. The parts on the bench are shown to the client
  * through hidden slots, the main part (blade, head...) first. The client plays the minigame (fitting
  * every part on its outline, then driving the pins on time) and sends its score 0-100 as a menu
  * button; the server makes the item with it (see {@link SmithingBenchBlockEntity#assemble}).
  */
 public class WeaponBenchMenu extends AbstractContainerMenu {
     public static final int DATA_DIFFICULTY = 0; // metal tier of the main part: faster pins
-    public static final int DATA_COUNT = 1;
+    public static final int DATA_STATION = 1;    // BenchStation ordinal: the Armor Bench rivets instead of pins
+    public static final int DATA_COUNT = 2;
+    /** The hidden slot after the parts: the item they make (the armor's silhouette). */
+    private static final int RESULT = SmithingBenchBlockEntity.MAX_PARTS;
 
     private final @Nullable SmithingBenchBlockEntity bench;
-    private final SimpleContainer shown = new SimpleContainer(SmithingBenchBlockEntity.MAX_PARTS);
+    private final SimpleContainer shown = new SimpleContainer(SmithingBenchBlockEntity.MAX_PARTS + 1);
     private final ContainerData data;
 
     // Client side
@@ -47,8 +50,10 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
         super(ModMenus.SMITHING_BENCH.get(), containerId);
         this.bench = bench;
         ServerLevel level = (ServerLevel) bench.getLevel();
-        List<ItemStack> parts = ordered(bench.parts(), level);
+        List<ItemStack> parts = ordered(bench.parts(), level, bench.station());
         for (int i = 0; i < parts.size(); i++) shown.setItem(i, parts.get(i).copy());
+        ItemStack result = bench.result(inventory.player);
+        if (result != null) shown.setItem(RESULT, result);
         int tier = 1;
         var metal = parts.isEmpty() ? null : parts.getFirst().get(ModDataComponents.CAST_METAL.get());
         if (metal != null) {
@@ -56,13 +61,14 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
         }
         this.data = new SimpleContainerData(DATA_COUNT);
         data.set(DATA_DIFFICULTY, tier);
+        data.set(DATA_STATION, bench.station().ordinal());
         addSlots();
         addDataSlots(data);
     }
 
     /** Main parts first, then the other cast parts (guard...), then the rest (grip, handle, shaft...). */
-    private static List<ItemStack> ordered(List<ItemStack> parts, ServerLevel level) {
-        AssemblyRecipe recipe = AssemblyRecipe.findRecipe(parts, level.registryAccess(), false);
+    private static List<ItemStack> ordered(List<ItemStack> parts, ServerLevel level, BenchStation station) {
+        AssemblyRecipe recipe = AssemblyRecipe.findRecipe(parts, level.registryAccess(), station);
         List<ItemStack> main = new ArrayList<>(), cast = new ArrayList<>(), rest = new ArrayList<>();
         for (ItemStack part : parts) {
             if (recipe != null && recipe.isMainPart(part)) main.add(part);
@@ -99,10 +105,20 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
     /** The parts in fitting order (client side: as the server sent them). */
     public List<ItemStack> parts() {
         List<ItemStack> parts = new ArrayList<>();
-        for (int i = 0; i < shown.getContainerSize(); i++) {
+        for (int i = 0; i < RESULT; i++) {
             if (!shown.getItem(i).isEmpty()) parts.add(shown.getItem(i));
         }
         return parts;
+    }
+
+    /** What the parts make (client side: for the armor's silhouette). */
+    public ItemStack result() {
+        return shown.getItem(RESULT);
+    }
+
+    public BenchStation station() {
+        int i = data.get(DATA_STATION);
+        return i >= 0 && i < BenchStation.values().length ? BenchStation.values()[i] : BenchStation.WEAPONS;
     }
 
     public int difficulty() {

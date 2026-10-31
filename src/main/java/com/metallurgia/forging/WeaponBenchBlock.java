@@ -36,7 +36,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The Weapon and Tool Bench: a table two blocks wide. The FOOT half (where it was placed) keeps the
+ * The Weapon and Tool Bench, and the Armor Bench (same table, its own recipes and minigame): two blocks wide. The FOOT half (where it was placed) keeps the
  * parts; the HEAD half, to the smith's right, only passes clicks on to it.
  * - Right-click with a part (blade, guard, grip, handle...): lays it on the bench.
  * - Right-click with the smith's hammer once the parts make something: opens the assembly minigame
@@ -49,7 +49,11 @@ public class WeaponBenchBlock extends SmithingBenchBlock {
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
 
     public WeaponBenchBlock(Properties properties) {
-        super(properties, false);
+        this(properties, BenchStation.WEAPONS);
+    }
+
+    public WeaponBenchBlock(Properties properties, BenchStation station) {
+        super(properties, station);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, BedPart.FOOT));
     }
 
@@ -145,7 +149,7 @@ public class WeaponBenchBlock extends SmithingBenchBlock {
                     player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))).withStyle(ChatFormatting.RED));
                 } else {
                     player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new WeaponBenchMenu(id, inventory, bench),
-                            Component.translatable("container.metallurgia.smithing_bench")));
+                            Component.translatable(station() == BenchStation.ARMOR ? "container.metallurgia.armor_bench" : "container.metallurgia.smithing_bench")));
                 }
             }
             return InteractionResult.SUCCESS;
