@@ -101,10 +101,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
     /** When the parts make something, but at another bench: that bench (to tell the smith). */
     public @Nullable BenchStation otherStation() {
         if (level == null || parts.isEmpty()) return null;
-        for (BenchStation other : BenchStation.values()) {
-            if (other != station() && AssemblyRecipe.find(parts, level.registryAccess(), 1, other) != null) return other;
-        }
-        return null;
+        return AssemblyRecipe.otherStation(parts, level.registryAccess(), station());
     }
 
     /** Ticks until the next spark, 0 = on the beat now. */

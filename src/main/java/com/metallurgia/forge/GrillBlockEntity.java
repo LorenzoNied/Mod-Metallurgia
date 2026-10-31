@@ -218,9 +218,9 @@ public class GrillBlockEntity extends BlockEntity {
     }
 
     /** How far above its block the grill is drawn at this time (game time + partial tick), easing into place. */
-    public float slideOffset(float time) {
+    public float slideOffset(long gameTime, float partialTicks) {
         if (slideStart == Long.MIN_VALUE) return 0;
-        float t = (time - slideStart) / SLIDE_TICKS;
+        float t = ((gameTime - slideStart) + partialTicks) / SLIDE_TICKS; // long difference first: game time is too big for a float
         if (t <= 0) return slideFrom;
         if (t >= 1) return 0;
         return slideFrom * (1 - t * t * (3 - 2 * t));

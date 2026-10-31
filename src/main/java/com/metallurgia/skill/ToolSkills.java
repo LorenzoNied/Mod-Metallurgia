@@ -65,7 +65,8 @@ public final class ToolSkills {
             if (!(tool.getItem() instanceof ForgedItem forged) || forged.kind().category != ForgedKind.Category.TOOL) return true;
             List<BlockPos> blocks = targets(server, serverPlayer, pos, state, tool, forged.kind());
             Element element = Element.of(tool.get(ModDataComponents.CAST_METAL.get()));
-            int fortune = forged.kind() == ForgedKind.PICKAXE ? fortuneBonus(level(server, tool)) : 0;
+            // Fortune only takes over the break where it changes the drops (ores): ice, glass... break as in vanilla.
+            int fortune = forged.kind() == ForgedKind.PICKAXE && state.is(ConventionalBlockTags.ORES) ? fortuneBonus(level(server, tool)) : 0;
             if (blocks.size() <= 1 && fortune == 0 && element != Element.FIRE && element != Element.SHADOW && element != Element.LIFE) return true;
             ItemStack dropTool = withFortune(server, tool, fortune);
             breaking = true;

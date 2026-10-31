@@ -124,6 +124,7 @@ public final class ForgeInteractions {
     /** Could this go into a crucible? (the client cannot check the melting recipes; the server checks again) */
     public static boolean mightMelt(ItemStack stack) {
         if (stack.isEmpty() || stack.getItem() instanceof BlockItem || Crucibles.isCrucible(stack)) return false;
+        if (stack.getItem() instanceof com.metallurgia.accessory.AccessoryItem) return false; // keeps its core's metal, but does not melt
         if (stack.has(ModDataComponents.CAST_METAL.get())) return true;
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         return path.startsWith("raw_") || path.startsWith("crushed_") || path.endsWith("_ingot") || path.equals("coal_dust")

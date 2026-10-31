@@ -94,6 +94,7 @@ public final class Accessories {
         });
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> !(entity instanceof ServerPlayer player) || !guardianAngel(player));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> removeLight(handler.player));
+        net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> AccessoryAttributes.update(newPlayer));
     }
 
     // ---- what is worn ----

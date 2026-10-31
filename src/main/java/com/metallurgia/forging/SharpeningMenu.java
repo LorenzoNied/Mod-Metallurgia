@@ -100,7 +100,8 @@ public class SharpeningMenu extends AbstractContainerMenu {
         if (hand == null || !(player instanceof ServerPlayer serverPlayer)) return true;
         boolean overheated = buttonId >= OVERHEATED;
         ItemStack blade = player.getItemInHand(hand);
-        if (Sharpening.canSharpen(blade) && blade.is(shown.getItem(0).getItem())) {
+        // The very blade the minigame was set up for (its metal set the difficulty), not another of the same kind.
+        if (Sharpening.canSharpen(blade) && ItemStack.isSameItemSameComponents(blade, shown.getItem(0))) {
             // A stack of loose blades: only one is sharpened.
             ItemStack target = blade;
             if (blade.getCount() > 1) target = blade.split(1);

@@ -1396,13 +1396,13 @@ public class ModGameTests {
     public void archery(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         List<ItemStack> parts = List.of(part(Metal.ASTRALIUM, "bow_limb", 30, false, 2), new ItemStack(Items.STRING), new ItemStack(Items.LEATHER));
-        helper.assertTrue(AssemblyRecipe.find(parts, registries, 1, false) == null, "The Smithing Bench does not make bows");
-        ItemStack bow = AssemblyRecipe.find(parts, registries, 1, true);
+        helper.assertTrue(AssemblyRecipe.find(parts, registries, 1, com.metallurgia.forging.BenchStation.WEAPONS) == null, "The Weapon Bench does not make bows");
+        ItemStack bow = AssemblyRecipe.find(parts, registries, 1, com.metallurgia.forging.BenchStation.ARCHERY);
         helper.assertTrue(bow != null && bow.is(ModItems.FORGED_BOW.get()) && bow.get(ModDataComponents.CAST_METAL.get()) == Metal.ASTRALIUM, "The Archery Bench makes an astralium bow");
-        ItemStack ironBow = AssemblyRecipe.find(List.of(part(Metal.IRON, "bow_limb", 30, false, 2), new ItemStack(Items.STRING), new ItemStack(Items.LEATHER)), registries, 1, true);
+        ItemStack ironBow = AssemblyRecipe.find(List.of(part(Metal.IRON, "bow_limb", 30, false, 2), new ItemStack(Items.STRING), new ItemStack(Items.LEATHER)), registries, 1, com.metallurgia.forging.BenchStation.ARCHERY);
         helper.assertTrue(com.metallurgia.forging.ForgedBows.power(bow, helper.getLevel()) > com.metallurgia.forging.ForgedBows.power(ironBow, helper.getLevel())
                 && com.metallurgia.forging.ForgedBows.drawSpeed(bow, helper.getLevel()) > com.metallurgia.forging.ForgedBows.drawSpeed(ironBow, helper.getLevel()), "Astralium bow: more power, faster draw");
-        ItemStack crossbow = AssemblyRecipe.find(List.of(part(Metal.IRON, "bow_limb", 30, false, 1), new ItemStack(Items.STRING), new ItemStack(Items.TRIPWIRE_HOOK), new ItemStack(Items.STICK, 2)), registries, 1, true);
+        ItemStack crossbow = AssemblyRecipe.find(List.of(part(Metal.IRON, "bow_limb", 30, false, 1), new ItemStack(Items.STRING), new ItemStack(Items.TRIPWIRE_HOOK), new ItemStack(Items.STICK, 2)), registries, 1, com.metallurgia.forging.BenchStation.ARCHERY);
         helper.assertTrue(crossbow != null && crossbow.is(ModItems.FORGED_CROSSBOW.get()), "1 limb + string + hook + 2 sticks = crossbow");
         helper.succeed();
     }

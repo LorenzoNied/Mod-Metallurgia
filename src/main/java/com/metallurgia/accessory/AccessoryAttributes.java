@@ -79,7 +79,8 @@ public final class AccessoryAttributes {
             }
             if (wanted == null) continue;
             AttributeInstance instance = player.getAttribute(wanted.attribute());
-            if (instance != null && instance.getModifier(id) == null) instance.addTransientModifier(new AttributeModifier(id, wanted.amount(), wanted.operation()));
+            // Permanent: saved with the player, so a bonus heart is still there when the saved health loads on login.
+            if (instance != null && instance.getModifier(id) == null) instance.addPermanentModifier(new AttributeModifier(id, wanted.amount(), wanted.operation()));
         }
     }
 }

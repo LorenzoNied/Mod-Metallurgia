@@ -180,9 +180,13 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         return find(grid, registries, skillLevel, null);
     }
 
-    /** archery: true = the Archery Bench only, false = any other bench. */
-    public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries, int skillLevel, boolean archery) {
-        return find(grid, registries, skillLevel, archery ? BenchStation.ARCHERY : null);
+    /** The bench, other than this one, whose recipe the grid matches (one pass over the recipes), or null. */
+    public static @Nullable BenchStation otherStation(List<ItemStack> grid, HolderLookup.Provider registries, BenchStation except) {
+        for (var holder : registries.lookupOrThrow(ModRegistries.ASSEMBLY).listElements().toList()) {
+            AssemblyRecipe recipe = holder.value();
+            if (recipe.station() != except && recipe.assemble(grid, registries, 1) != null) return recipe.station();
+        }
+        return null;
     }
 
     /** Only the recipes of this bench (null: any bench but the Archery Bench). */

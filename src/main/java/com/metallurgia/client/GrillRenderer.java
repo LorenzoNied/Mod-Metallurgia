@@ -8,8 +8,12 @@ import com.metallurgia.forge.GrillBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import net.minecraft.client.Minecraft;
+
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.block.MovingBlockRenderState;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -21,6 +25,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -45,8 +50,15 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
         int pulleyHeight;
         /** How far above its block it is drawn while it slides. */
         float offset;
-        @Nullable MovingBlockRenderState grate;
+        /** The grill's block model (kept, not rebuilt each frame); null when there is no client level. */
+        final MovingBlockRenderState grate = new MovingBlockRenderState();
+        boolean hasGrate;
+        /** The model's parts for the crack overlay while it is being mined (the world skips invisible blocks). */
+        final List<BlockStateModelPart> breaking = new ArrayList<>();
+        boolean breakingCutout;
     }
+
+    private final RandomSource random = RandomSource.create();
 
     private final ItemModelResolver resolver;
 
@@ -84,17 +96,25 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
         state.alongZ = grill.getBlockState().getValue(GrillBlock.AXIS) == Direction.Axis.Z;
         BlockPos pulley = grill.pulley();
         state.pulleyHeight = pulley == null ? 0 : pulley.getY() - grill.getBlockPos().getY();
-        state.offset = grill.getLevel() == null ? 0 : grill.slideOffset(grill.getLevel().getGameTime() + partialTicks);
-        state.grate = null;
+        state.offset = grill.getLevel() == null ? 0 : grill.slideOffset(grill.getLevel().getGameTime(), partialTicks);
+        state.hasGrate = grill.getLevel() instanceof ClientLevel;
         if (grill.getLevel() instanceof ClientLevel level) {
-            MovingBlockRenderState grate = new MovingBlockRenderState();
-            grate.randomSeedPos = grill.getBlockPos();
-            grate.blockPos = grill.getBlockPos();
-            grate.blockState = grill.getBlockState();
-            grate.biome = level.getBiome(grill.getBlockPos());
+            MovingBlockRenderState grate = state.grate;
+            if (!grill.getBlockPos().equals(grate.blockPos) || grill.getBlockState() != grate.blockState) {
+                grate.randomSeedPos = grill.getBlockPos();
+                grate.blockPos = grill.getBlockPos();
+                grate.blockState = grill.getBlockState();
+                grate.biome = level.getBiome(grill.getBlockPos());
+            }
             grate.cardinalLighting = level.cardinalLighting();
             grate.lightEngine = level.getLightEngine();
-            state.grate = grate;
+        }
+        state.breaking.clear();
+        if (state.breakProgress != null) {
+            BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(grill.getBlockState());
+            random.setSeed(grill.getBlockState().getSeed(grill.getBlockPos()));
+            model.collectParts(random, state.breaking);
+            state.breakingCutout = model.hasMaterialFlag(1);
         }
     }
 
@@ -102,7 +122,10 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         pose.pushPose();
         pose.translate(0, state.offset, 0);
-        if (state.grate != null) collector.submitMovingBlock(pose, state.grate, 0);
+        if (state.hasGrate) collector.submitMovingBlock(pose, state.grate, 0);
+        if (state.breakProgress != null && !state.breaking.isEmpty()) {
+            collector.submitBreakingBlockModel(pose, List.copyOf(state.breaking), state.breakProgress.progress(), state.breakingCutout);
+        }
         pose.pushPose();
         // A grill along Z is one along X turned a quarter round its middle.
         if (state.alongZ) {

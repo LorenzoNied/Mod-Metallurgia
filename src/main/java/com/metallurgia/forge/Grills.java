@@ -62,7 +62,7 @@ public final class Grills {
             return "metallurgia.grill.blocked";
         }
         if (!(level.getBlockEntity(grill) instanceof GrillBlockEntity old)) return "metallurgia.grill.none";
-        float drawnAt = old.slideOffset(level.getGameTime()); // a turn while it still slides goes on from where it is
+        float drawnAt = old.slideOffset(level.getGameTime(), 0); // a turn while it still slides goes on from where it is
         GrillBlockEntity.Contents contents = old.take();
         BlockState state = level.getBlockState(grill);
         level.setBlockAndUpdate(target, state);
