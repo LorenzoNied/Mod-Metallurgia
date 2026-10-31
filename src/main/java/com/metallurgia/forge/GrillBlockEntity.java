@@ -12,6 +12,8 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -46,6 +48,11 @@ public class GrillBlockEntity extends BlockEntity {
     private @Nullable BlockPos pulley;
     private float heat;
     private int lastLook = Integer.MIN_VALUE;
+    /** Ticks a move along the chain takes on screen: the block jumps at once, its picture slides. */
+    public static final int SLIDE_TICKS = 10;
+    /** Where the grill was drawn when it last moved, in blocks above its block (negative: below), and when (game time). */
+    private float slideFrom;
+    private long slideStart = Long.MIN_VALUE;
 
     public GrillBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FORGE_GRILL.get(), pos, state);
@@ -59,6 +66,13 @@ public class GrillBlockEntity extends BlockEntity {
             return;
         }
         grill.heat = ForgeHeat.grill(level, pos);
+        // While it slides the chain rattles over the pulley; it stops with a jolt.
+        long sliding = level.getGameTime() - grill.slideStart;
+        if (sliding >= 0 && sliding < SLIDE_TICKS && sliding % 3 == 0) {
+            level.playSound(null, pos, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.7F, grill.slideFrom > 0 ? 0.8F : 1.2F);
+        } else if (sliding == SLIDE_TICKS) {
+            level.playSound(null, pos, SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.6F, grill.slideFrom > 0 ? 0.7F : 1.1F);
+        }
         for (int i = grill.crucibles.size() - 1; i >= 0; i--) {
             if (Crucibles.tick(server, pos, grill.crucibles.get(i), grill.heat)) grill.crucibles.remove(i);
         }
@@ -203,6 +217,22 @@ public class GrillBlockEntity extends BlockEntity {
         changed();
     }
 
+    /** How far above its block the grill is drawn at this time (game time + partial tick), easing into place. */
+    public float slideOffset(float time) {
+        if (slideStart == Long.MIN_VALUE) return 0;
+        float t = (time - slideStart) / SLIDE_TICKS;
+        if (t <= 0) return slideFrom;
+        if (t >= 1) return 0;
+        return slideFrom * (1 - t * t * (3 - 2 * t));
+    }
+
+    /** It just moved here from the block above (down) or below: its picture starts where it was drawn and slides in. */
+    public void slideIn(boolean down, float wasDrawnAt, long now) {
+        slideFrom = wasDrawnAt + (down ? 1 : -1);
+        slideStart = now;
+        changed();
+    }
+
     public record Contents(List<ItemStack> crucibles, List<ItemStack> pieces, float heat, @Nullable BlockPos pulley) {}
 
     private void changed() {
@@ -231,6 +261,8 @@ public class GrillBlockEntity extends BlockEntity {
         pieces.addAll(input.read("pieces", ItemStack.CODEC.listOf()).orElse(List.of()));
         pulley = input.read("pulley", BlockPos.CODEC).orElse(null);
         heat = input.getFloatOr("heat", 0F);
+        slideFrom = input.getFloatOr("slide_from", 0F);
+        slideStart = input.getLongOr("slide_start", Long.MIN_VALUE);
     }
 
     @Override
@@ -240,6 +272,8 @@ public class GrillBlockEntity extends BlockEntity {
         output.store("pieces", ItemStack.CODEC.listOf(), List.copyOf(pieces));
         if (pulley != null) output.store("pulley", BlockPos.CODEC, pulley);
         output.putFloat("heat", heat);
+        output.putFloat("slide_from", slideFrom);
+        output.putLong("slide_start", slideStart);
     }
 
     @Override

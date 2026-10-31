@@ -15,7 +15,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * The grill hangs from a pulley (up to 8 blocks below it). Its chain is not made of blocks: it is drawn,
  * so the space between pulley and grill stays free. The crank linked to the pulley moves it: down one
- * block per turn (until it rests just over the embers), up when sneaking (until it is right under the
+ * block per turn (on screen it slides there smoothly) (until it rests just over the embers), up when sneaking (until it is right under the
  * pulley). Moving it carries what is on it. A lowered grill covers the bed, so it cannot come down onto a
  * bed whose middle holds a crucible.
  */
@@ -62,13 +62,16 @@ public final class Grills {
             return "metallurgia.grill.blocked";
         }
         if (!(level.getBlockEntity(grill) instanceof GrillBlockEntity old)) return "metallurgia.grill.none";
+        float drawnAt = old.slideOffset(level.getGameTime()); // a turn while it still slides goes on from where it is
         GrillBlockEntity.Contents contents = old.take();
         BlockState state = level.getBlockState(grill);
         level.setBlockAndUpdate(target, state);
         level.setBlockAndUpdate(grill, Blocks.AIR.defaultBlockState());
-        if (level.getBlockEntity(target) instanceof GrillBlockEntity moved) moved.put(contents);
+        if (level.getBlockEntity(target) instanceof GrillBlockEntity moved) {
+            moved.put(contents);
+            moved.slideIn(down, drawnAt, level.getGameTime()); // the chain rattles until it stops (GrillBlockEntity)
+        }
         level.playSound(null, pulley, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 1.0F, down ? 0.8F : 1.2F);
-        level.playSound(null, target, SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.5F, down ? 0.7F : 1.1F);
         return null;
     }
 }

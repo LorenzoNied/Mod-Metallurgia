@@ -8,7 +8,9 @@ import com.metallurgia.forge.GrillBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.MovingBlockRenderState;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -26,7 +28,8 @@ import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Draws what is on the grill (a crucible in each of three corners, the pieces in the fourth) and its chain: from
+ * Draws the grill itself (its block model, which the world does not draw, so it can slide along the chain when it moves),
+ * what is on the grill (a crucible in each of three corners, the pieces in the fourth) and its chain: from
  * the pulley straight down to a ring above the grill, and from the ring to the grill's four corners.
  */
 public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, GrillRenderer.State> {
@@ -40,6 +43,9 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
         boolean alongZ;
         /** How far above the grill the pulley is, in blocks (0: no pulley). */
         int pulleyHeight;
+        /** How far above its block it is drawn while it slides. */
+        float offset;
+        @Nullable MovingBlockRenderState grate;
     }
 
     private final ItemModelResolver resolver;
@@ -78,10 +84,25 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
         state.alongZ = grill.getBlockState().getValue(GrillBlock.AXIS) == Direction.Axis.Z;
         BlockPos pulley = grill.pulley();
         state.pulleyHeight = pulley == null ? 0 : pulley.getY() - grill.getBlockPos().getY();
+        state.offset = grill.getLevel() == null ? 0 : grill.slideOffset(grill.getLevel().getGameTime() + partialTicks);
+        state.grate = null;
+        if (grill.getLevel() instanceof ClientLevel level) {
+            MovingBlockRenderState grate = new MovingBlockRenderState();
+            grate.randomSeedPos = grill.getBlockPos();
+            grate.blockPos = grill.getBlockPos();
+            grate.blockState = grill.getBlockState();
+            grate.biome = level.getBiome(grill.getBlockPos());
+            grate.cardinalLighting = level.cardinalLighting();
+            grate.lightEngine = level.getLightEngine();
+            state.grate = grate;
+        }
     }
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+        pose.pushPose();
+        pose.translate(0, state.offset, 0);
+        if (state.grate != null) collector.submitMovingBlock(pose, state.grate, 0);
         pose.pushPose();
         // A grill along Z is one along X turned a quarter round its middle.
         if (state.alongZ) {
@@ -105,15 +126,16 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
             pose.popPose();
         }
         pose.popPose();
-        // The chain: pulley down to the ring, ring out to the corners.
+        pose.popPose();
+        // The chain: pulley down to the ring, ring out to the corners (the pulley stays, the rest slides with the grill).
         if (state.pulleyHeight > 0) {
             Vector3f top = new Vector3f(0.5F, state.pulleyHeight + 7 / 16F, 0.5F);
-            Vector3f ring = new Vector3f(0.5F, TOP + RING, 0.5F);
+            Vector3f ring = new Vector3f(0.5F, TOP + RING + state.offset, 0.5F);
             ChainDraw.chain(pose, collector, top, ring, 0, state.lightCoords);
             float corner = (GrillBlockEntity.HALF - 1) / 16F;
             for (int sx = -1; sx <= 1; sx += 2) {
                 for (int sz = -1; sz <= 1; sz += 2) {
-                    ChainDraw.chain(pose, collector, ring, new Vector3f(0.5F + sx * corner, TOP, 0.5F + sz * corner), 0, state.lightCoords);
+                    ChainDraw.chain(pose, collector, ring, new Vector3f(0.5F + sx * corner, TOP + state.offset, 0.5F + sz * corner), 0, state.lightCoords);
                 }
             }
         }
