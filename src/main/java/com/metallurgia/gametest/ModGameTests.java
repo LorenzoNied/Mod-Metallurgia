@@ -1342,6 +1342,34 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /**
+     * 3D weapon meshes (models/item/weapons): faces become plain numbers, a triangle repeats its last corner, flat faces drop,
+     * identical variant files share one mesh and a broken face names its index.
+     */
+    @GameTest
+    public void weaponMeshFaces(GameTestHelper helper) {
+        String json = "[{\"vertices\":[[0,0,0],[16,0,0],[16,16,0],[0,16,0]],\"uv\":[[0,0],[16,0],[16,16],[0,16]],\"texture\":\"atlas\"},"
+                + "{\"vertices\":[[0,0,8],[8,0,8],[0,8,8]],\"uv\":[[0,0],[8,0]],\"texture\":\"glass\",\"light_emission\":15},"
+                + "{\"vertices\":[[0,0,0],[4,0,0],[8,0,0],[12,0,0]],\"uv\":[[0,0],[1,0],[2,0],[3,0]],\"texture\":\"atlas\"}]";
+        var mesh = com.metallurgia.client.WeaponMesh.read(com.google.gson.JsonParser.parseString(json).getAsJsonArray());
+        helper.assertTrue(mesh.size() == 2, "The flat face (all corners on one line) is dropped: " + mesh.size());
+        float[] d = mesh.data();
+        helper.assertTrue(d[3] == 1 && d[14] == 1, "Corners and UVs go from pixels to blocks (/16)");
+        int t = com.metallurgia.client.WeaponMesh.FLOATS_PER_FACE;
+        helper.assertTrue(d[t + 9] == d[t + 6] && d[t + 11] == d[t + 8] && d[t + 18] == d[t + 16], "A triangle repeats its last corner and UV");
+        helper.assertTrue(mesh.texture(1).equals("glass") && mesh.light(1) == 15 && mesh.light(0) == 0, "Texture and glow are kept per face");
+        var again = com.metallurgia.client.WeaponMesh.read(com.google.gson.JsonParser.parseString(json).getAsJsonArray());
+        helper.assertTrue(again == mesh, "The same faces in another file share one mesh");
+        String error = "";
+        try {
+            com.metallurgia.client.WeaponMesh.read(com.google.gson.JsonParser.parseString("[{\"vertices\":[],\"uv\":[],\"texture\":\"atlas\"}]").getAsJsonArray());
+        } catch (com.google.gson.JsonParseException e) {
+            error = e.getMessage();
+        }
+        helper.assertTrue(error.startsWith("mesh_faces[0]"), "A broken face names its index: " + error);
+        helper.succeed();
+    }
+
     /** Fantasy weapons: scythe, trident (with Loyalty), lance and double blade are all assembled from their cast heads. */
     @GameTest
     public void fantasyWeapons(GameTestHelper helper) {
