@@ -1225,7 +1225,7 @@ public class ModGameTests {
         helper.assertTrue(com.metallurgia.accessory.Accessories.active(player).contains(halo), "With full ignite armor the halo works");
         float hurt = com.metallurgia.accessory.Accessories.modifyDamage(player, helper.getLevel().damageSources().magic(), 10F);
         helper.assertTrue(Math.abs(hurt - 9F) < 0.01F, "The rune halo takes 10% off");
-        helper.assertTrue(player.inventoryMenu.slots.stream().filter(s -> s instanceof com.metallurgia.accessory.AccessorySlot).count() == 6, "The inventory has 2 power and 4 cosmetic slots");
+        helper.assertTrue(player.inventoryMenu.slots.stream().filter(s -> s instanceof com.metallurgia.accessory.AccessorySlot).count() == 8, "The inventory has 4 power and 4 cosmetic slots");
         helper.succeed();
     }
 

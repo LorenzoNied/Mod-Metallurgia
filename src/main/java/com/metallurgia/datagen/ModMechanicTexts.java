@@ -277,11 +277,27 @@ public final class ModMechanicTexts {
             g("accessories.effect." + effect.id, effect.portuguese + ": " + effect.portugueseDescription + ". Peça extra: " + extraName(effect, true) + ".",
                     effect.english + ": " + effect.englishDescription + ". Extra part: " + extraName(effect, false) + ".");
         }
-        k("accessory.metallurgia.needs_set", "Só funciona com a armadura lendária completa", "Works only with a full legendary armor set");
+        k("accessory.metallurgia.needs_set", "O efeito só funciona com a armadura lendária completa", "The effect works only with a full legendary armor set");
+        k("accessory.metallurgia.attribute", "Sempre (%s): %s", "Always (%s): %s");
+        k("accessory.metallurgia.attribute.fire", "queima 50% menos", "burns 50% shorter");
+        k("accessory.metallurgia.attribute.ice", "+1 de resistência da armadura", "+1 armor toughness");
+        k("accessory.metallurgia.attribute.lightning", "+5% de velocidade de ataque", "+5% attack speed");
+        k("accessory.metallurgia.attribute.light", "+1 de sorte", "+1 luck");
+        k("accessory.metallurgia.attribute.shadow", "anda mais rápido agachado", "faster while sneaking");
+        k("accessory.metallurgia.attribute.water", "fôlego maior embaixo d'água", "longer breath underwater");
+        k("accessory.metallurgia.attribute.wind", "+5% de velocidade", "+5% speed");
+        k("accessory.metallurgia.attribute.earth", "+10% de resistência a empurrão", "+10% knockback resistance");
+        k("accessory.metallurgia.attribute.life", "+1 coração", "+1 heart");
+        k("accessory.metallurgia.attribute.blood", "+1 de dano", "+1 damage");
+        k("accessory.metallurgia.attribute.arcane", "+0,5 de alcance", "+0.5 reach");
+        k("accessory.metallurgia.attribute.will", "+2 de armadura", "+2 armor");
+        k("accessory.metallurgia.attribute.none", "+1 de armadura", "+1 armor");
         k("accessory.metallurgia.guardian_angel.saved", "Seu anjo guardião te salvou!", "Your guardian angel saved you!");
         g("accessories.title", "Acessórios", "Accessories");
-        g("accessories.1", "O inventário tem 2 slots de acessório de poder, acima da mão secundária, e 4 de visual (cabelo, capa, asas e enfeite, veja o próximo capítulo). Um acessório de poder só funciona com a armadura lendária completa (4 peças do mesmo metal lendário), e o efeito aparece em volta de você na cor desse metal. Os acessórios não caem quando você morre.",
-                "The inventory has 2 power accessory slots, above the off hand, and 4 looks slots (hair, cape, wings and ornament, see the next chapter). A power accessory works only with a full legendary armor set (4 pieces of the same legendary metal), and its effect shows around you in that metal's color. Accessories stay with you when you die.");
+        g("accessories.1", "O inventário tem 4 slots de acessório de poder (em cima da mão secundária e acima da fabricação) e 4 de visual (cabelo, capa, asas e enfeite, veja o próximo capítulo). Um acessório de poder só funciona com a armadura lendária completa (4 peças do mesmo metal lendário), e o efeito aparece em volta de você na cor desse metal. Os acessórios não caem quando você morre.",
+                "The inventory has 4 power accessory slots (above the off hand and above crafting) and 4 looks slots (hair, cape, wings and ornament, see the next chapter). A power accessory works only with a full legendary armor set (4 pieces of the same legendary metal), and its effect shows around you in that metal's color. Accessories stay with you when you die.");
+        g("accessories.3", "Mesmo sem a armadura completa, todo acessório dá sempre um bônus pequeno pelo elemento do metal do núcleo: Fogo queima menos, Gelo +1 de resistência, Raio +5% de ataque, Luz +1 de sorte, Sombra mais rápido agachado, Água mais fôlego, Vento +5% de velocidade, Terra resiste a empurrão, Vida +1 coração, Sangue +1 de dano, Arcano +0,5 de alcance, Vontade +2 de armadura.",
+                "Even without the full set, every accessory always gives a small bonus from its core metal's element: Fire burns shorter, Ice +1 toughness, Lightning +5% attack speed, Light +1 luck, Shadow faster sneaking, Water longer breath, Wind +5% speed, Earth resists knockback, Life +1 heart, Blood +1 damage, Arcane +0.5 reach, Will +2 armor.");
         g("accessories.2", "Funda um Núcleo de Acessório (molde novo) de metal lendário. Na Bancada de Armadura, coloque o núcleo e a peça extra do efeito e clique com o martelo: encaixe e rebites.",
                 "Cast an Accessory Core (new mold) of a legendary metal. At the Armor Bench, lay the core and the effect's extra part and click with the hammer: fit them and drive the rivets.");
         g("archery.title", "Arcos e Bestas", "Bows and Crossbows");

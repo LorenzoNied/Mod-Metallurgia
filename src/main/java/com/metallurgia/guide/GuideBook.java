@@ -192,7 +192,7 @@ public final class GuideBook {
             chapter("fusions", () -> ModItems.INGOTS.get(Metal.CATACLYSMITE).toStack(),
                     text("fusions.1"), text("fusions.2"), text("fusions.3"), text("fusions.4"), text("fusions.5"), text("fusions.6")),
             chapter("accessories", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ORBITING_SWORDS).toStack(),
-                    text("accessories.1"), text("accessories.2"), new AccessoryRecipes()),
+                    text("accessories.1"), text("accessories.2"), text("accessories.3"), new AccessoryRecipes()),
             chapter("cosmetics", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ARMOR_CAPE_GOLD).toStack(),
                     text("cosmetics.1"), text("cosmetics.2"), recipe("accessory_armor_hair_cobalt"), recipe("accessory_armor_cape_gold"),
                     recipe("accessory_armor_jade_dragon"), text("cosmetics.3"), text("cosmetics.4")),

@@ -54,9 +54,14 @@ import org.jspecify.annotations.Nullable;
  * client.AccessoryLayer) in that metal's color, and does something small (this class).
  */
 public final class Accessories {
+    /** Power slots: 0 and 1, then 6 and 7 (added later, after the looks slots, so old saves keep their places). */
     public static final int POWER_SLOTS = 2;
-    public static final int SLOTS = 6;
+    public static final int SLOTS = 8;
     public static final int HAIR_SLOT = 2, CAPE_SLOT = 3, WINGS_SLOT = 4, ORNAMENT_SLOT = 5;
+
+    public static boolean isPowerSlot(int slot) {
+        return slot < POWER_SLOTS || slot > ORNAMENT_SLOT;
+    }
 
     /** What is in the six slots: saved, kept on death and sent to every player (to draw the effects). */
     public static final AttachmentType<List<ItemStack>> WORN = AttachmentRegistry.create(id("accessories"), builder -> builder
@@ -117,8 +122,8 @@ public final class Accessories {
         for (int i = 0; i < SLOTS; i++) {
             if (worn(player, i).getItem() instanceof AccessoryItem accessory) {
                 var effect=accessory.effect();
-                if(i>=POWER_SLOTS && effect.cosmeticSlotIndex()!=i)continue;
-                if(i<POWER_SLOTS&&effect.isArmorAdornment()&&!worn(player,effect.cosmeticSlotIndex()).isEmpty())continue;
+                if(!isPowerSlot(i) && effect.cosmeticSlotIndex()!=i)continue;
+                if(isPowerSlot(i)&&effect.isArmorAdornment()&&!worn(player,effect.cosmeticSlotIndex()).isEmpty())continue;
                 if(legendary || effect.isArmorAdornment())effects.add(effect);
             }
         }
@@ -142,16 +147,16 @@ public final class Accessories {
 
     /** Old saves kept cosmetics in slots 0/1; move only when their own destination is empty. */
     public static void migrateLegacyCosmetics(Player player) {
-        for(int i=0;i<POWER_SLOTS;i++)if(worn(player,i).getItem() instanceof AccessoryItem item){
+        for(int i=0;i<SLOTS;i++)if(isPowerSlot(i)&&worn(player,i).getItem() instanceof AccessoryItem item){
             int destination=item.effect().cosmeticSlotIndex();
-            if(destination>=POWER_SLOTS&&worn(player,destination).isEmpty()){
+            if(destination>=0&&!isPowerSlot(destination)&&worn(player,destination).isEmpty()){
                 ItemStack stack=worn(player,i);setWorn(player,i,ItemStack.EMPTY);setWorn(player,destination,stack);
             }
         }
     }
     public static boolean accepts(int slot,ItemStack stack){
         if(!(stack.getItem() instanceof AccessoryItem item))return false;
-        return slot<POWER_SLOTS ? !item.effect().isArmorAdornment() : item.effect().cosmeticSlotIndex()==slot;
+        return isPowerSlot(slot) ? !item.effect().isArmorAdornment() : item.effect().cosmeticSlotIndex()==slot;
     }
     public static ItemStack stackFor(Player player,AccessoryEffect effect){
         for(int i=0;i<SLOTS;i++)if(worn(player,i).getItem() instanceof AccessoryItem a&&a.effect()==effect)return worn(player,i);
@@ -159,6 +164,7 @@ public final class Accessories {
     }
     private static void tick(ServerPlayer player, long time) {
         migrateLegacyCosmetics(player);
+        if (time % 10 == 0) AccessoryAttributes.update(player); // every accessory's small bonus, full set or not
         Set<AccessoryEffect> effects = player.isSpectator() ? EnumSet.noneOf(AccessoryEffect.class) : active(player);
         AttributeInstance knockback = player.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
         if (knockback != null) {

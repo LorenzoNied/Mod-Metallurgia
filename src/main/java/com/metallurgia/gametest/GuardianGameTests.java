@@ -63,6 +63,21 @@ public class GuardianGameTests {
  }
 
 
+ /** 4 power slots (0, 1, 6, 7); an accessory's core metal always gives its small bonus, a Life core +1 heart. */
+ @GameTest public void accessoryBonusesInFourPowerSlots(GameTestHelper h){
+  var p=h.makeMockServerPlayerInLevel();
+  h.assertTrue(Accessories.SLOTS==8&&Accessories.isPowerSlot(0)&&Accessories.isPowerSlot(1)&&Accessories.isPowerSlot(6)&&Accessories.isPowerSlot(7)&&!Accessories.isPowerSlot(2),"Power slots 0, 1, 6, 7");
+  var made=AssemblyRecipe.find(List.of(core(Metal.ESPERITE),new ItemStack(AccessoryEffect.MAGIC_CIRCLE.extra,AccessoryEffect.MAGIC_CIRCLE.extraCount())),h.getLevel().registryAccess());
+  h.assertTrue(made!=null&&made.get(ModDataComponents.CAST_METAL.get())==Metal.ESPERITE,"The accessory keeps its core's metal");
+  h.assertTrue(Accessories.accepts(7,made)&&!Accessories.accepts(2,made),"It goes in a power slot, not a looks slot");
+  float before=p.getMaxHealth();
+  Accessories.setWorn(p,7,made);AccessoryAttributes.update(p);
+  h.assertTrue(p.getMaxHealth()==before+2,"Esperite (Life) in slot 7: +1 heart, got "+p.getMaxHealth());
+  Accessories.setWorn(p,7,ItemStack.EMPTY);AccessoryAttributes.update(p);
+  h.assertTrue(p.getMaxHealth()==before,"Taken off: the heart goes");
+  h.getLevel().getServer().getPlayerList().remove(p);
+  h.succeed();
+ }
  @GameTest public void cosmeticRecipesUseExactCraftingGrid(GameTestHelper h){
   // Ornaments: 4 mail rings and a clasp (any metal) around the material, its item and an amethyst. Wings: Armor Bench.
   var manager=h.getLevel().getServer().getRecipeManager();var reg=h.getLevel().registryAccess();int ornaments=0,wings=0;
@@ -109,7 +124,7 @@ public class GuardianGameTests {
 
  @GameTest public void sixTypedSlotsMoveAndMigrateWithoutLosingItems(GameTestHelper h){
   var p=h.makeMockServerPlayerInLevel();var menu=p.inventoryMenu;
-  h.assertTrue(Accessories.SLOTS==6&&menu.slots.size()==52,"Two power slots plus four typed cosmetics");
+  h.assertTrue(Accessories.SLOTS==8&&menu.slots.size()==54,"Four power slots plus four typed cosmetics");
   for(var e:AccessoryEffect.values())for(int slot=0;slot<6;slot++){
    boolean expected=e.isArmorAdornment()?slot==e.cosmeticSlotIndex():slot<2;
    h.assertTrue(menu.slots.get(46+slot).mayPlace(new ItemStack(ModItems.ACCESSORIES.get(e).get()))==expected,"Slot category: "+e.id+"/"+slot);

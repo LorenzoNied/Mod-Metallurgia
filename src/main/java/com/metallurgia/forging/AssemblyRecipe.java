@@ -141,6 +141,8 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
             ForgedBows.apply(result, metal, puritySum / mainCount, registries);
         } else if (this.result instanceof ForgedArrowItem) {
             ForgedArrowItem.setMetal(result, metal); // arrows only keep their metal
+        } else if (this.result instanceof com.metallurgia.accessory.AccessoryItem item && !item.effect().isArmorAdornment()) {
+            result.set(ModDataComponents.CAST_METAL.get(), metal); // the core's metal gives the accessory its small bonus
         }
         return result;
     }
