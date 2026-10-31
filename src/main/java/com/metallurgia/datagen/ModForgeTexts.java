@@ -81,8 +81,8 @@ public final class ModForgeTexts {
         g("forge.title", "A Forja", "The Forge");
         g("forge.1", "O Chão da Forja é onde o fogo queima. Clique com combustível para empilhar até 8 peças (agachado: o monte todo).",
                 "The Forge Hearth is where the fire burns. Click with fuel to pile up to 8 pieces (sneaking: the whole stack).");
-        g("forge.2", "Acenda com isqueiro ou carga de fogo: o fogo passa para os chãos encostados. Queima uma peça por vez e fica cinza (tire com a pá). Água apaga. Pisar na brasa queima.",
-                "Light it with flint and steel or a fire charge: the fire spreads to the hearths it touches. It burns one piece at a time and leaves ash (clear it with a shovel). Water puts it out. Stepping on the embers burns.");
+        g("forge.2", "Acenda com isqueiro ou carga de fogo: o fogo passa para os chãos encostados. Queima uma peça por vez e fica cinza (tire com a pá). Água apaga. Ficar em cima da forja quente queima, mesmo agachado: a partir de 300 °C, 1 de dano por segundo, até 4; acima de 1.000 °C pega fogo.",
+                "Light it with flint and steel or a fire charge: the fire spreads to the hearths it touches. It burns one piece at a time and leaves ash (clear it with a shovel). Water puts it out. Standing on a hot forge burns, even sneaking: from 300 °C, 1 damage a second, up to 4; above 1,000 °C you catch fire.");
         g("forge.3", "Combustível: madeira 1.100° · carvão e carvão vegetal 1.600° · coque 2.100° · vara de blaze 3.000° · pó de brasânio 3.600°. Quanto mais quente, mais rápido esquenta.",
                 "Fuel: wood 1,100° · coal and charcoal 1,600° · coke 2,100° · blaze rod 3,000° · brasanium dust 3,600°. The hotter, the faster it heats.");
         g("forge.4", "Sozinho ele é a Forja 1x1: o cadinho pequeno vai em cima da brasa e chega a 75% do calor (no máximo 2.400 °C).",
@@ -120,8 +120,8 @@ public final class ModForgeTexts {
         g("forges.grill", "Forja 3x3: a Grelha", "3x3 Forge: the Grill");
         g("forges.grill.text", "No teto, a Roldana (até 8 blocos acima do leito). Clique na roldana com a Grelha: ela fica pendurada logo abaixo, presa na corrente. A Manivela pode ficar baixa, numa parede: clique nela com uma corrente de ferro e depois na roldana (até 8 blocos). Cada volta desce a grelha um bloco (agachado: sobe).",
                 "On the ceiling, the Pulley (up to 8 blocks over the bed). Click the pulley with the Grill: it hangs right under it, on its chain. The Crank can stay low, on a wall: click it with an iron chain, then the pulley (up to 8 blocks). Each turn lowers the grill a block (sneaking: raises it).");
-        g("forges.grill.heat", "Bem em cima da brasa a grelha tem 110% do calor; cada bloco mais alto, 25% a menos (até 4.000 °C). Cabem 3 cadinhos médios (ou só 2 grandes), um em cada canto, e 3 peças no quarto canto. Abaixada, a grelha cobre o leito: tire o cadinho do meio antes de descê-la.",
-                "Right over the embers the grill gets 110% of the heat; each block higher, 25% less (up to 4,000 °C). It holds 3 medium crucibles (or only 2 large), one in each corner, and 3 pieces in the fourth corner. Lowered, the grill covers the bed: take the crucible out of the middle before lowering it.");
+        g("forges.grill.heat", "Só esquenta perto da brasa: logo em cima, 110% do calor; um bloco acima, 40%; mais alto, nada (até 4.000 °C). Cabem 3 cadinhos médios (ou só 2 grandes), um em cada canto, e 3 peças no quarto canto. Abaixada, a grelha cobre o leito: tire o cadinho do meio antes de descê-la.",
+                "It only heats close to the embers: right over them, 110% of the heat; one block higher, 40%; higher, nothing (up to 4,000 °C). It holds 3 medium crucibles (or only 2 large), one in each corner, and 3 pieces in the fourth corner. Lowered, the grill covers the bed: take the crucible out of the middle before lowering it.");
         g("material.crucible_ceramic", "de cerâmica", "ceramic");
         g("material.crucible_refractory", "refratário", "refractory");
     }

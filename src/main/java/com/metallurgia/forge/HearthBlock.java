@@ -217,14 +217,30 @@ public class HearthBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    /** Walking on burning embers hurts, like magma (sneaking does not). */
+    /**
+     * Standing on a hot forge hurts, once a second, sneaking or not: from 300 °C 1 damage, one more every 600 °C
+     * (4 at most); above 1000 °C it also sets you on fire.
+     */
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if (level instanceof ServerLevel server && state.getValue(HEAT) >= 1 && entity instanceof LivingEntity living
-                && !entity.isSteppingCarefully() && !entity.fireImmune()) {
-            living.hurtServer(server, level.damageSources().hotFloor(), 1.0F);
+        if (level instanceof ServerLevel server && entity instanceof LivingEntity living && !entity.fireImmune() && entity.tickCount % 20 == 0
+                && level.getBlockEntity(pos) instanceof HearthBlockEntity hearth) {
+            float temperature = hearth.temperature();
+            float damage = contactDamage(temperature);
+            if (damage > 0) {
+                living.hurtServer(server, level.damageSources().hotFloor(), damage);
+                if (temperature > FIRE_TEMPERATURE) living.igniteForSeconds(3);
+            }
         }
         super.stepOn(level, pos, state, entity);
+    }
+
+    public static final float HURT_TEMPERATURE = 300F, FIRE_TEMPERATURE = 1000F;
+
+    /** Damage a second for standing on a forge this hot. */
+    public static float contactDamage(float temperature) {
+        if (temperature < HURT_TEMPERATURE) return 0F;
+        return Math.min(4F, 1F + (int) ((temperature - HURT_TEMPERATURE) / 600F));
     }
 
     /** The color of the sparks at each heat step (see {@link HeatColor#step}). */

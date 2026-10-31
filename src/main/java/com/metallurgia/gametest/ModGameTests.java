@@ -422,8 +422,10 @@ public class ModGameTests {
         grill.slot(0).setCrucible(ItemStack.EMPTY);
         for (int i = 0; i < 3; i++) helper.assertTrue(grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.MEDIUM).toStack()), "Medium crucible " + (i + 1) + " fits");
         helper.assertFalse(grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack()), "Three is the most");
-        float high = ForgeHeat.grill(level, helper.absolutePos(center.above(4))); // 4 blocks up: 25%
-        helper.assertTrue(Math.abs(high - (20 + (1100 - 20) * 0.25F)) < 2, "4 blocks up: a quarter of the heat, got " + high);
+        float high = ForgeHeat.grill(level, helper.absolutePos(center.above(4))); // 4 blocks up: too far from the embers
+        helper.assertTrue(Math.abs(high - 20) < 2, "4 blocks up: no heat, got " + high);
+        helper.assertTrue(com.metallurgia.forge.HearthBlock.contactDamage(250) == 0 && com.metallurgia.forge.HearthBlock.contactDamage(300) == 1
+                && com.metallurgia.forge.HearthBlock.contactDamage(1000) == 2 && com.metallurgia.forge.HearthBlock.contactDamage(3000) == 4, "Standing on the forge: 1 to 4 damage");
         for (int i = 0; i < 3; i++) helper.assertTrue(Grills.move(level, pulleyAbs, true) == null, "The crank lowers it, turn " + (i + 1));
         helper.assertBlockPresent(ModBlocks.FORGE_GRILL.get(), center.above(1));
         helper.assertBlockPresent(Blocks.AIR, center.above(2));
@@ -432,6 +434,7 @@ public class ModGameTests {
         helper.assertTrue(helper.getBlockEntity(center.above(1), GrillBlockEntity.class).crucibles().size() == 3, "The crucibles moved with the grill");
         helper.assertTrue(Grills.move(level, pulleyAbs, false) == null, "Sneaking raises it");
         helper.assertBlockPresent(ModBlocks.FORGE_GRILL.get(), center.above(2));
+        helper.assertTrue(Math.abs(ForgeHeat.grill(level, helper.absolutePos(center.above(2))) - (20 + (1100 - 20) * 0.4F)) < 2, "One block higher: 40%");
         // A crucible in the middle of the bed: the grill cannot come down onto it.
         middle.setCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
         helper.assertTrue("metallurgia.grill.crucible_below".equals(Grills.move(level, pulleyAbs, true)), "A crucible below stops it");

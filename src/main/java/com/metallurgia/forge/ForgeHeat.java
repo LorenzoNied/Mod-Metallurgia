@@ -7,13 +7,13 @@ import net.minecraft.world.level.Level;
 
 /**
  * The heat the 3x3 forge gives through its grill:
- * - the grill over the middle of a 3x3 bed: the bed's heat x1.1, less the higher it hangs (25% less per
- *   block above the first; 5 blocks up it gives nothing), at most 4000 °C.
+ * - the grill over the middle of a 3x3 bed: the bed's heat x1.1 right over the embers, 40% of that one block
+ *   higher, nothing above that; at most 4000 °C.
  * A forge that is not complete gives the ambient temperature.
  */
 public final class ForgeHeat {
     public static final int GRILL_MAX = 4000, GRILL_RANGE = 5;
-    public static final float GRILL_SHARE = 1.1F, GRILL_LOSS_PER_BLOCK = 0.25F;
+    public static final float GRILL_SHARE = 1.1F, GRILL_SECOND_BLOCK = 0.4F;
 
     private ForgeHeat() {}
 
@@ -32,7 +32,7 @@ public final class ForgeHeat {
         int d = grillHeight(level, grill);
         if (d == 0) return FurnaceConfig.AMBIENT_TEMPERATURE.get();
         float bed = ((HearthBlockEntity) level.getBlockEntity(grill.below(d))).temperature();
-        float share = Math.max(0F, 1F - GRILL_LOSS_PER_BLOCK * (d - 1));
+        float share = d == 1 ? 1F : d == 2 ? GRILL_SECOND_BLOCK : 0F;
         float ambient = FurnaceConfig.AMBIENT_TEMPERATURE.get();
         return Math.min(GRILL_MAX, ambient + (bed * GRILL_SHARE - ambient) * share);
     }
