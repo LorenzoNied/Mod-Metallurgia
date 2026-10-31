@@ -1124,6 +1124,20 @@ public class ModGameTests {
         for (int x = 1; x <= 5; x++) for (int y = 1; y <= 5; y++) if (helper.getBlockState(new BlockPos(x, y, 3)).isAir()) broken++;
         helper.getLevel().getServer().getPlayerList().remove(player);
         helper.assertTrue(broken == 9, "A steel pickaxe breaks 3x3, broke " + broken);
+        // Level 5 (adamantite): 3x3 two blocks deep, +1 Fortune; legendary: +2 Fortune.
+        ItemStack adamantite = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
+        ForgedStats.apply(adamantite, ForgedKind.PICKAXE, Metal.ADAMANTITE, 30, false, registries);
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.level(helper.getLevel(), adamantite) == 5 && com.metallurgia.skill.ToolSkills.fortuneBonus(5) == 1
+                && com.metallurgia.skill.ToolSkills.fortuneBonus(6) == 2 && com.metallurgia.skill.ToolSkills.level(helper.getLevel(), ignite) == 6, "Levels and Fortune");
+        for (int x = 1; x <= 5; x++) for (int y = 1; y <= 5; y++) for (int z = 3; z <= 4; z++) helper.setBlock(new BlockPos(x, y, z), Blocks.STONE.defaultBlockState());
+        var digger = helper.makeMockServerPlayerInLevel();
+        digger.snapTo(eye.x, eye.y - 1.62 + 1.0, eye.z, helper.getTestRotation().rotate(net.minecraft.core.Direction.SOUTH).toYRot(), 0);
+        digger.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, adamantite);
+        digger.gameMode.destroyBlock(helper.absolutePos(new BlockPos(3, 3, 3)));
+        int deep = 0;
+        for (int x = 1; x <= 5; x++) for (int y = 1; y <= 5; y++) for (int z = 3; z <= 4; z++) if (helper.getBlockState(new BlockPos(x, y, z)).isAir()) deep++;
+        helper.getLevel().getServer().getPlayerList().remove(digger);
+        helper.assertTrue(deep == 18, "An adamantite pickaxe breaks 3x3, two deep: broke " + deep);
         helper.succeed();
     }
 
