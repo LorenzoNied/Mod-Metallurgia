@@ -686,6 +686,59 @@ public class ModGameTests {
         });
     }
 
+    /**
+     * Fusions: two crystals and dragon's breath at almost 4000 °C make Astral Crystal with half the metal; without the
+     * catalyst nothing happens. A fusion makes only its armor and its 3 weapons, and carries the powers of both materials.
+     */
+    @GameTest
+    public void fusions(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var registries = level.registryAccess();
+        ItemStack crucible = ModItems.REFRACTORY_CRUCIBLES.get(CrucibleSize.LARGE).toStack();
+        helper.assertTrue(Crucibles.insert(level, crucible, new ItemStack(ModItems.GEMS.get(Metal.ETHEREAL_CRYSTAL).get())) == Crucibles.Insert.OK,
+                "A crystal of a fusion goes into the crucible");
+        helper.assertTrue(Crucibles.insert(level, crucible, new ItemStack(Items.EMERALD)) == Crucibles.Insert.NOT_MELTABLE, "Other gems still do not");
+        var molten = List.of(new CrucibleContents.Liquid(Metal.ETHEREAL_CRYSTAL, 180), new CrucibleContents.Liquid(Metal.VOID_CRYSTAL, 180));
+        // Without the catalyst: the two crystals stay apart.
+        crucible.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(), molten, 3990, level.getGameTime(), 0, 0, 0, 0));
+        Crucibles.tick(level, helper.absolutePos(BlockPos.ZERO), crucible, 3990);
+        helper.assertTrue(Crucibles.contents(crucible).liquid().size() == 2, "No fusion without its catalyst");
+        // With dragon's breath in the crucible: Astral Crystal, half of what went in.
+        helper.assertTrue(Crucibles.insert(level, crucible, new ItemStack(Items.DRAGON_BREATH)) == Crucibles.Insert.OK, "The catalyst goes in");
+        crucible.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(), molten, 3990, level.getGameTime(), 0, 0, 0, 0));
+        Crucibles.tick(level, helper.absolutePos(BlockPos.ZERO), crucible, 3990);
+        var liquid = Crucibles.contents(crucible).liquid();
+        helper.assertTrue(liquid.size() == 1 && liquid.getFirst().metal() == Metal.ASTRAL_CRYSTAL && liquid.getFirst().amount() == 180,
+                "Ethereal + void crystal + dragon's breath = 180 mB of Astral Crystal, got " + liquid);
+        helper.assertTrue(crucible.getOrDefault(ModDataComponents.CRUCIBLE_CATALYSTS.get(), Map.of()).isEmpty(), "The catalyst is used up");
+        // Only the armor and the 3 drawn weapons.
+        ItemStack grip = new ItemStack(ModItems.LEATHER_GRIP.get());
+        helper.assertTrue(AssemblyRecipe.find(List.of(part(Metal.ASTRAL_CRYSTAL, "katana_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1), grip), registries) != null,
+                "Astral Crystal makes a katana (one of its 3 weapons)");
+        helper.assertTrue(AssemblyRecipe.find(List.of(part(Metal.ASTRAL_CRYSTAL, "longsword_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1), grip), registries) == null,
+                "...but not a longsword");
+        helper.assertTrue(AssemblyRecipe.find(List.of(part(Metal.ASTRAL_CRYSTAL, "pickaxe_head", 30, false, 1), new ItemStack(ModItems.WOODEN_HANDLE.get())), registries) == null,
+                "...nor tools");
+        helper.assertTrue(AssemblyRecipe.find(List.of(part(Metal.ASTRAL_CRYSTAL, "plate", 30, false, 3), new ItemStack(Items.IRON_NUGGET, 2), new ItemStack(Items.LEATHER)), registries) != null,
+                "...and its armor");
+        // Stronger than the best legendary metal, and a full Infernite set has ignite's powers.
+        ItemStack best = ModItems.FORGED.get(ForgedKind.WAR_AXE).toStack();
+        ForgedStats.apply(best, ForgedKind.WAR_AXE, Metal.FURORITE, 30, false, registries);
+        ItemStack infernal = ModItems.FORGED.get(ForgedKind.WAR_AXE).toStack();
+        ForgedStats.apply(infernal, ForgedKind.WAR_AXE, Metal.INFERNITE, 30, false, registries);
+        helper.assertTrue(attack(infernal) > attack(best) * 1.25, "A fusion hits about 30% harder than the best legendary metal");
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        for (ForgedKind kind : com.metallurgia.forging.Fusions.ARMOR) {
+            ItemStack piece = ModItems.FORGED.get(kind).toStack();
+            ForgedStats.apply(piece, kind, Metal.INFERNITE, 30, false, registries);
+            player.setItemSlot(kind.slot, piece);
+        }
+        helper.assertTrue(com.metallurgia.forging.LegendaryPowers.pieces(player, Metal.IGNITE) == 4, "Infernite pieces count as ignite pieces");
+        com.metallurgia.forging.LegendaryPowers.armorTick(player);
+        helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE), "Full Infernite armor: ignite's fire resistance");
+        helper.succeed();
+    }
+
     /** Assembling forged items applies metal stats, quality and quenching exactly as designed. */
     @GameTest
     public void assemblyStats(GameTestHelper helper) {

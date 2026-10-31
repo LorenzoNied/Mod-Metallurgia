@@ -39,6 +39,13 @@
     "metallurgia:damascus_steel_gate",
     "metallurgia:vaporite_gate",
     "metallurgia:eclipsite_gate",
-    "metallurgia:tempestite_gate"
+    "metallurgia:tempestite_gate",
+    "metallurgia:astral_crystal_gate",
+    "metallurgia:animic_crystal_gate",
+    "metallurgia:prismatic_crystal_gate",
+    "metallurgia:ascendite_gate",
+    "metallurgia:valorite_gate",
+    "metallurgia:cataclysmite_gate",
+    "metallurgia:infernite_gate"
   ]
 }

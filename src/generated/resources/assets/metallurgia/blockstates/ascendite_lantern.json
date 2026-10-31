@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/decor/ascendite_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/decor/ascendite_lantern_hanging"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 60,
+      "metal": "blood_crystal",
+      "min_percent": 40
+    },
+    {
+      "max_percent": 60,
+      "metal": "spirit_crystal",
+      "min_percent": 40
+    }
+  ],
+  "result": "animic_crystal"
+}

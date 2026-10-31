@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:valorite_nugget"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_valorite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:valorite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_valorite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:valorite_nugget"
+    ]
+  }
+}

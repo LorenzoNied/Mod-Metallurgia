@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:torch"
+    }
+  ],
+  "main_shape": "metallurgia:lantern_frame",
+  "metal": "animic_crystal",
+  "result": "metallurgia:animic_crystal_lantern"
+}

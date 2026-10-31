@@ -28,11 +28,12 @@ public final class Signatures {
 
     /** Name key of a material's exclusive power ("signature.metallurgia.ignite"), or null if it has none. */
     public static @Nullable String key(@Nullable Metal metal) {
-        return metal != null && metal.isLegendary() ? "signature.metallurgia." + metal.id() : null;
+        return metal != null && metal.isLegendary() ? "signature.metallurgia." + com.metallurgia.forging.Fusions.primary(metal).id() : null;
     }
 
-    public static void trigger(ServerLevel level, LivingEntity user, Vec3 at, @Nullable Metal metal, float power) {
-        if (metal == null || !metal.isLegendary()) return;
+    public static void trigger(ServerLevel level, LivingEntity user, Vec3 at, @Nullable Metal material, float power) {
+        if (material == null || !material.isLegendary()) return;
+        Metal metal = com.metallurgia.forging.Fusions.primary(material); // a fusion uses the signature of its first material
         Element element = Element.of(metal);
         switch (metal) {
             case IGNITE -> { // Meteor: a fireball falls from the sky

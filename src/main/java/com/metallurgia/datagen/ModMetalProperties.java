@@ -61,14 +61,19 @@ public final class ModMetalProperties {
             Map.entry(Metal.VAPORITE, new MetalProperties(3600, 5)),
             Map.entry(Metal.ECLIPSITE, new MetalProperties(3700, 5)),
             Map.entry(Metal.TEMPESTITE, new MetalProperties(3650, 5)),
-            // gems and crystals never melt (they are cut on the Lapidary Table)
+            // Fusions: almost at the limit of a refractory crucible (4000 °C), only reached on the grill over a very hot bed.
+            Map.entry(Metal.ASTRAL_CRYSTAL, new MetalProperties(3980, 5)), Map.entry(Metal.ANIMIC_CRYSTAL, new MetalProperties(3980, 5)),
+            Map.entry(Metal.PRISMATIC_CRYSTAL, new MetalProperties(3980, 5)), Map.entry(Metal.ASCENDITE, new MetalProperties(3990, 5)),
+            Map.entry(Metal.VALORITE, new MetalProperties(3970, 5)), Map.entry(Metal.CATACLYSMITE, new MetalProperties(3980, 5)),
+            Map.entry(Metal.INFERNITE, new MetalProperties(3960, 5)),
+            // gems never melt (they are cut on the Lapidary Table); the six crystals melt at 3950 °C, but only for a fusion
             Map.entry(Metal.JADE, new MetalProperties(9999, 5)), Map.entry(Metal.RUBY, new MetalProperties(9999, 5)),
             Map.entry(Metal.SAPPHIRE, new MetalProperties(9999, 5)), Map.entry(Metal.TOPAZ, new MetalProperties(9999, 5)),
             Map.entry(Metal.EMERALD, new MetalProperties(9999, 5)), Map.entry(Metal.AMETHYST, new MetalProperties(9999, 5)),
-            Map.entry(Metal.QUARTZ, new MetalProperties(9999, 5)), Map.entry(Metal.ETHEREAL_CRYSTAL, new MetalProperties(9999, 5)),
-            Map.entry(Metal.BLOOD_CRYSTAL, new MetalProperties(9999, 5)), Map.entry(Metal.VOID_CRYSTAL, new MetalProperties(9999, 5)),
-            Map.entry(Metal.SOLAR_CRYSTAL, new MetalProperties(9999, 5)), Map.entry(Metal.GLACIAL_CRYSTAL, new MetalProperties(9999, 5)),
-            Map.entry(Metal.SPIRIT_CRYSTAL, new MetalProperties(9999, 5)),
+            Map.entry(Metal.QUARTZ, new MetalProperties(9999, 5)), Map.entry(Metal.ETHEREAL_CRYSTAL, new MetalProperties(3950, 5)),
+            Map.entry(Metal.BLOOD_CRYSTAL, new MetalProperties(3950, 5)), Map.entry(Metal.VOID_CRYSTAL, new MetalProperties(3950, 5)),
+            Map.entry(Metal.SOLAR_CRYSTAL, new MetalProperties(3950, 5)), Map.entry(Metal.GLACIAL_CRYSTAL, new MetalProperties(3950, 5)),
+            Map.entry(Metal.SPIRIT_CRYSTAL, new MetalProperties(3950, 5)),
             // additive: "melts" at any temperature as soon as it enters the furnace
             Map.entry(Metal.CARBON, new MetalProperties(0, 1))
     );

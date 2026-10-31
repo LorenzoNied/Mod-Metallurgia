@@ -1,0 +1,10 @@
+{
+  "extras": [
+    {
+      "ingredient": "minecraft:torch"
+    }
+  ],
+  "main_shape": "metallurgia:lantern_frame",
+  "metal": "cataclysmite",
+  "result": "metallurgia:cataclysmite_lantern"
+}

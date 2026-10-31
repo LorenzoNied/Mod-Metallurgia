@@ -75,7 +75,7 @@ public final class GuideBook {
             java.util.Map.entry("orders", new Unlock(8, null)), java.util.Map.entry("tempering", new Unlock(10, null)),
             java.util.Map.entry("gems", new Unlock(10, "flag:gem")), java.util.Map.entry("heavy", new Unlock(12, null)),
             java.util.Map.entry("damascus", new Unlock(20, null)), java.util.Map.entry("runes", new Unlock(20, null)),
-            java.util.Map.entry("legendary", new Unlock(30, "flag:legendary")), java.util.Map.entry("accessories", new Unlock(30, "flag:legendary")));
+            java.util.Map.entry("legendary", new Unlock(30, "flag:legendary")), java.util.Map.entry("fusions", new Unlock(40, "flag:legendary")), java.util.Map.entry("accessories", new Unlock(30, "flag:legendary")));
 
     /** Whether a chapter is open for a player with this smith level and these discoveries. */
     public static boolean unlocked(String chapter, int level, List<String> discovered, boolean creative) {
@@ -187,6 +187,8 @@ public final class GuideBook {
             chapter("legendary", () -> ModItems.INGOTS.get(Metal.SOLARITE).toStack(),
                     text("legendary.1"), animation("anim_legendary", 4, 94, 79), text("legendary.2"), note("legendary", 28),
                     new Recipes(GuideRecipes.kinds(GuideRecipes.Family.FANTASY))),
+            chapter("fusions", () -> ModItems.INGOTS.get(Metal.CATACLYSMITE).toStack(),
+                    text("fusions.1"), text("fusions.2"), text("fusions.3"), text("fusions.4"), text("fusions.5"), text("fusions.6")),
             chapter("accessories", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ORBITING_SWORDS).toStack(),
                     text("accessories.1"), text("accessories.2"), new AccessoryRecipes()),
             chapter("decor", () -> com.metallurgia.registry.ModDecor.ITEMS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(Metal.COBALT).toStack(),

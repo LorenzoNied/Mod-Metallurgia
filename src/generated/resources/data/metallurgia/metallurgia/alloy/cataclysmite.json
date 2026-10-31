@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 60,
+      "metal": "vaporite",
+      "min_percent": 40
+    },
+    {
+      "max_percent": 60,
+      "metal": "tempestite",
+      "min_percent": 40
+    }
+  ],
+  "result": "cataclysmite"
+}

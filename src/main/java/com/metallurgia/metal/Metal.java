@@ -75,6 +75,14 @@ public enum Metal {
     VAPORITE(Kind.ALLOY, "vaporite", "Vaporite", "Vaporita", 0xE07AE0),      // fire + ice
     ECLIPSITE(Kind.ALLOY, "eclipsite", "Eclipsite", "Eclipsita", 0x6A4A20),  // shadow + light
     TEMPESTITE(Kind.ALLOY, "tempestite", "Tempestite", "Tempestita", 0x5A7AE0), // lightning + water
+    // Fusions (see forging/Fusions): the strongest materials, two legendary ones melted together at almost 4000 °C.
+    ASTRAL_CRYSTAL(Kind.ALLOY, "astral_crystal", "Astral Crystal", "Cristal Astral", 0x8C7CE8),          // ethereal + void crystal
+    ANIMIC_CRYSTAL(Kind.ALLOY, "animic_crystal", "Animic Crystal", "Cristal Anímico", 0xB0306A),         // blood + spirit crystal
+    PRISMATIC_CRYSTAL(Kind.ALLOY, "prismatic_crystal", "Prismatic Crystal", "Cristal Prismático", 0xF4E6B0), // solar + glacial crystal
+    ASCENDITE(Kind.ALLOY, "ascendite", "Ascendite", "Ascendita", 0xE6FFF4),                             // willpower + hope
+    VALORITE(Kind.ALLOY, "valorite", "Valorite", "Valorita", 0xD8582A),                                  // courage + fury
+    CATACLYSMITE(Kind.ALLOY, "cataclysmite", "Cataclysmite", "Cataclismita", 0x8E62E8),                 // vaporite + tempestite
+    INFERNITE(Kind.ALLOY, "infernite", "Infernite", "Infernita", 0x5A1E3A),                              // eclipsite + ignite
 
     // ---- gems and crystals: never melt; cut on the Lapidary Table into plates and blades (then assembled like metal pieces) ----
     JADE(Kind.GEM, "jade", "Jade", "Jade", 0x3FAF6A, MiningTier.STONE, OreBase.STONE, OreBase.DEEPSLATE),             // jungles
@@ -181,6 +189,7 @@ public enum Metal {
         return switch (this) {
             case IGNITE, GLACITE, UMBRITE, SOLARITE, FULGURITE, ABYSSITE, RESOLVITE, COURAGITE, FURORITE, ESPERITE,
                  VAPORITE, ECLIPSITE, TEMPESTITE,
+                 ASTRAL_CRYSTAL, ANIMIC_CRYSTAL, PRISMATIC_CRYSTAL, ASCENDITE, VALORITE, CATACLYSMITE, INFERNITE,
                  ETHEREAL_CRYSTAL, BLOOD_CRYSTAL, VOID_CRYSTAL, SOLAR_CRYSTAL, GLACIAL_CRYSTAL, SPIRIT_CRYSTAL -> true;
             default -> false;
         };

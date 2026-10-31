@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_animic_crystal_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:animic_crystal_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:animic_crystal_nugget"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_animic_crystal_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:animic_crystal_nugget"
+    ]
+  }
+}

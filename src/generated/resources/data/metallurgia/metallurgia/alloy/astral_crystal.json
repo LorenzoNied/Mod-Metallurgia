@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 60,
+      "metal": "ethereal_crystal",
+      "min_percent": 40
+    },
+    {
+      "max_percent": 60,
+      "metal": "void_crystal",
+      "min_percent": 40
+    }
+  ],
+  "result": "astral_crystal"
+}

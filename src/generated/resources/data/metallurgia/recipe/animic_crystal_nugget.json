@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "metallurgia:animic_crystal_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallurgia:animic_crystal_nugget"
+  }
+}

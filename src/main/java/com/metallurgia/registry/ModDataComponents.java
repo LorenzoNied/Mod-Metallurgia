@@ -131,6 +131,12 @@ public final class ModDataComponents {
                     .persistent(com.metallurgia.forge.CrucibleContents.CODEC)
                     .networkSynchronized(com.metallurgia.forge.CrucibleContents.STREAM_CODEC));
 
+    /** Fusion catalysts lying in a crucible (item id -> how many): used up when a fusion forms (see forging/Fusions). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.Map<String, Integer>>> CRUCIBLE_CATALYSTS =
+            COMPONENTS.registerComponentType("crucible_catalysts", builder -> builder
+                    .persistent(Codec.unboundedMap(Codec.STRING, Codec.INT))
+                    .networkSynchronized(ByteBufCodecs.map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT)));
+
     /** How sooty a crucible is, 0-100: it darkens a little for every while it spends in the fire (see {@link com.metallurgia.forge.Crucibles#tick}). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CRUCIBLE_SOOT =
             COMPONENTS.registerComponentType("crucible_soot", builder -> builder

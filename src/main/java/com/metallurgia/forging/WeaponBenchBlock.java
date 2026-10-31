@@ -142,7 +142,7 @@ public class WeaponBenchBlock extends SmithingBenchBlock {
                 if (preview == null) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.bench.not_ready").withStyle(ChatFormatting.RED));
                 } else if (!SmithSkill.canWork(player, preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
-                    player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.LEGENDARY_LEVEL).withStyle(ChatFormatting.RED));
+                    player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))).withStyle(ChatFormatting.RED));
                 } else {
                     player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new WeaponBenchMenu(id, inventory, bench),
                             Component.translatable("container.metallurgia.smithing_bench")));

@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "metallurgia:item/ascendite_ingot",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -1638412
+      }
+    ]
+  }
+}

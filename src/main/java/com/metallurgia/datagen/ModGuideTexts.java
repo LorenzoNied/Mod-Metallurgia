@@ -88,6 +88,20 @@ public final class ModGuideTexts {
         t("parts.3", "Espadas e lâmina dupla: lâmina + guarda + Empunhadura de Couro. Adaga, estilete, cutelo, chakram e garras: lâmina + Empunhadura.",
                 "Swords and double blade: blade + guard + Leather Grip. Dagger, stiletto, cleaver, chakram and claws: blade + Grip.");
 
+        t("fusions.title", "Fusões", "Fusions");
+        t("fusions.1", "Os materiais mais fortes: dois lendários derretidos juntos, metade e metade, a quase 4.000 °C. Só a grelha logo acima de uma forja de 9 blocos muito quente chega lá, e só em cadinho refratário.",
+                "The strongest materials: two legendary ones melted together, half and half, at almost 4,000 °C. Only the grill right above a very hot 9-block forge gets there, and only in a refractory crucible.");
+        t("fusions.2", "Ponha o catalisador no cadinho: Sopro do Dragão para os cristais, Estrela do Nether para os minerais (um por fusão). Rende metade do metal que entrou. Só ferreiro de nível 40 trabalha fusões.",
+                "Put the catalyst in the crucible: Dragon's Breath for crystals, a Nether Star for minerals (one per fusion). It gives half of the metal that went in. Only a level 40 smith works fusions.");
+        t("fusions.3", "Cristais (derretem a 3.950 °C, mas sozinhos não se despejam): Etéreo + Vazio = Cristal Astral · Sangue + Espiritual = Cristal Anímico · Solar + Glacial = Cristal Prismático.",
+                "Crystals (they melt at 3,950 °C, but cannot be poured alone): Ethereal + Void = Astral Crystal · Blood + Spirit = Animic Crystal · Solar + Glacial = Prismatic Crystal.");
+        t("fusions.4", "Minerais: Vontadita + Esperita = Ascendita · Coragita + Furorita = Valorita · Vaporita + Tempestita = Cataclismita · Eclipsita + Ignita = Infernita.",
+                "Minerals: Resolvite + Esperite = Ascendite · Couragite + Furorite = Valorite · Vaporite + Tempestite = Cataclysmite · Eclipsite + Ignite = Infernite.");
+        t("fusions.5", "Cada fusão faz a armadura completa e só 3 armas. Astral: glaive, katana, chakram · Anímico: garras, lâmina dupla, tridente · Prismático: cutelo, lança de cavalaria, adaga · Ascendita: lança, martelo de guerra, rapieira · Valorita: alabarda, âncora, foice · Cataclismita: montante, espada longa, estilete · Infernita: maça flangeada, machado de guerra, adaga.",
+                "Each fusion makes the full armor and only 3 weapons. Astral: glaive, katana, chakram · Animic: claws, double blade, trident · Prismatic: cleaver, lance, dagger · Ascendite: pike, warhammer, rapier · Valorite: halberd, anchor, scythe · Cataclysmite: greatsword, longsword, stiletto · Infernite: flanged mace, war axe, dagger.");
+        t("fusions.6", "Tudo de uma fusão tem os poderes dos dois materiais: os golpes e os efeitos do conjunto completo. Cerca de 30% mais forte que o melhor lendário.",
+                "Everything made of a fusion has the powers of both materials: their hits and their full-set effects. About 30% stronger than the best legendary metal.");
+
         t("anvil.title", "Bigorna e Qualidade", "Anvil and Quality");
         t("anvil.1", "Reaqueça a Peça Bruta nas brasas até ficar vermelha. Ponha na bigorna e clique com o martelo:", "Reheat the Rough Piece on the embers until it glows red. Put it on the anvil and click with the hammer:");
         t("anvil.2", "Clique ou Espaço no amarelo. Perfeito +8 · bom +3 · erro −5 de pureza e uma trinca. Na 3ª trinca a peça quebra (sobra metade do metal em pepitas).",

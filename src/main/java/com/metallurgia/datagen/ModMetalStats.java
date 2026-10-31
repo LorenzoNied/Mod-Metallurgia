@@ -76,6 +76,14 @@ public final class ModMetalStats {
         add(context, Metal.VAPORITE, 2600, 10.5F, 6.5F, 22, L6, 3, 8, 7, 3, 3.5F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.ECLIPSITE, 2600, 11.0F, 6.5F, 24, L6, 3, 8, 7, 3, 3.5F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.TEMPESTITE, 2500, 11.5F, 6.5F, 22, L6, 3, 8, 7, 3, 3.5F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
+        // Fusions: about 30% above the best legendary metals (damage counted with the base 3 of every weapon).
+        add(context, Metal.ASTRAL_CRYSTAL, 3600, 13.0F, 9.5F, 32, L6, 5, 12, 9, 5, 5.2F, 0.15F, 72, 0.05F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.ANIMIC_CRYSTAL, 3700, 13.0F, 10.0F, 30, L6, 5, 12, 9, 5, 5.2F, 0.15F, 72, 0.03F, 0.1F, 0, 1.5F, 0.08F, 0F);
+        add(context, Metal.PRISMATIC_CRYSTAL, 3600, 13.0F, 9.5F, 32, L6, 5, 12, 9, 5, 5.2F, 0.2F, 74, 0.03F, 0F, 6, 1F, 0F, 0F);
+        add(context, Metal.ASCENDITE, 3800, 13.5F, 9.5F, 34, L6, 5, 12, 10, 5, 5.5F, 0.2F, 76, 0.02F, 0.1F, 0, 1.5F, 0F, 0F);
+        add(context, Metal.VALORITE, 3700, 14.0F, 10.5F, 28, L6, 5, 12, 9, 5, 5.2F, 0.25F, 72, 0.03F, 0F, 0, 1F, 0.05F, 0.2F);
+        add(context, Metal.CATACLYSMITE, 3600, 14.5F, 10.0F, 30, L6, 5, 12, 9, 5, 5.0F, 0.15F, 70, 0.04F, 0F, 0, 1F, 0F, 0.1F);
+        add(context, Metal.INFERNITE, 3600, 13.5F, 10.5F, 30, L6, 5, 12, 9, 5, 5.2F, 0.15F, 70, 0.02F, 0F, 6, 1F, 0F, 0F);
         // Gems: lighter than metal (a little speed), sharp but more brittle. Fantasy crystals: like the legendary metals.
         add(context, Metal.JADE, 400, 6.5F, 2.5F, 18, L2, 2, 6, 5, 2, 0.5F, 0F, 18, 0.01F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.RUBY, 700, 7.5F, 3.5F, 16, L3, 3, 7, 5, 2, 1.0F, 0F, 24, 0.01F, 0F, 0, 1F, 0F, 0F);

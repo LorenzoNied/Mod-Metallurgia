@@ -66,7 +66,7 @@ public class ForgingAnvilBlock extends BaseEntityBlock {
                 if (anvil.piece().isEmpty()) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.anvil.empty").withStyle(ChatFormatting.RED));
                                 } else if (!SmithSkill.canWork(player, anvil.piece().get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
-                    player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.LEGENDARY_LEVEL).withStyle(ChatFormatting.RED));
+                    player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(anvil.piece().get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))).withStyle(ChatFormatting.RED));
                 } else if (anvil.needsQuench()) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.anvil.needs_quench").withStyle(ChatFormatting.RED));
                 } else if (!anvil.canStrike(serverLevel)) {

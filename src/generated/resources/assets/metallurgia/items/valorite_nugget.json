@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "metallurgia:item/valorite_nugget",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -2598870
+      }
+    ]
+  }
+}

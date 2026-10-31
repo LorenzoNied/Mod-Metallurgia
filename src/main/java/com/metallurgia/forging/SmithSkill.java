@@ -77,7 +77,12 @@ public final class SmithSkill {
     public static final int LEGENDARY_LEVEL = 30;
 
     public static boolean canWork(Player player, com.metallurgia.metal.Metal metal) {
-        return metal == null || !metal.isLegendary() || player.isCreative() || level(player) >= LEGENDARY_LEVEL;
+        return metal == null || !metal.isLegendary() || player.isCreative() || level(player) >= requiredLevel(metal);
+    }
+
+    /** Smith level a metal needs: legendary metals 30, fusions 40. */
+    public static int requiredLevel(com.metallurgia.metal.Metal metal) {
+        return Fusions.isFusion(metal) ? Fusions.SMITH_LEVEL : LEGENDARY_LEVEL;
     }
 
     /** Extra stat multiplier for items this smith forges (+0.5% per level above 1). */

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "metallurgia:infernite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallurgia:infernite_ingot"
+  }
+}

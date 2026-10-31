@@ -115,6 +115,8 @@ public final class Crucibles {
         if (stack.isEmpty() || stack.getItem() instanceof BlockItem || isCrucible(stack)) return null;
         Melt component = componentMelting(stack, level.registryAccess());
         if (component != null) return component;
+        Metal crystal = com.metallurgia.forging.Fusions.crystalOf(stack);
+        if (crystal != null) return new Melt(crystal, 90); // the six crystals: only for a fusion
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         boolean allowed = path.startsWith("raw_") || path.startsWith("crushed_") || path.endsWith("_ingot") || stack.is(ModItems.COAL_DUST.get())
                 || stack.isDamageableItem(); // vanilla tools and armor: recycling
@@ -148,6 +150,13 @@ public final class Crucibles {
 
     /** Puts one piece of the stack in (the stack shrinks). */
     public static Insert insert(ServerLevel level, ItemStack crucible, ItemStack material) {
+        if (com.metallurgia.forging.Fusions.isCatalyst(material)) { // a fusion catalyst lies in the crucible, it does not melt
+            java.util.Map<String, Integer> catalysts = new java.util.HashMap<>(crucible.getOrDefault(ModDataComponents.CRUCIBLE_CATALYSTS.get(), java.util.Map.of()));
+            catalysts.merge(BuiltInRegistries.ITEM.getKey(material.getItem()).toString(), 1, Integer::sum);
+            crucible.set(ModDataComponents.CRUCIBLE_CATALYSTS.get(), catalysts);
+            material.shrink(1);
+            return Insert.OK;
+        }
         Melt melt = meltOf(material, level);
         if (melt == null) return Insert.NOT_MELTABLE;
         CrucibleContents c = contents(crucible);
@@ -224,7 +233,7 @@ public final class Crucibles {
                 }
             }
         }
-        if (solids.isEmpty()) mixAlloys(level, liquid, temperature); // the alloy forms once everything has melted
+        if (solids.isEmpty()) mixAlloys(level, pos, crucible, liquid, temperature); // the alloy forms once everything has melted
 
         // Molten metal bubbles now and then.
         if (!liquid.isEmpty() && level.getRandom().nextInt(30) == 0 && temperature >= meltingPoint(level.registryAccess(), liquid.keySet().iterator().next())) {
@@ -260,12 +269,26 @@ public final class Crucibles {
         return (int) Math.max(10, Math.min(20 * 60 * 5, ticks));
     }
 
-    /** Metals in the right proportion turn into their alloy (when it is hot enough for the alloy). */
-    private static void mixAlloys(ServerLevel level, Map<Metal, Integer> liquid, float temperature) {
+    /**
+     * Metals in the right proportion turn into their alloy (when it is hot enough for the alloy). A fusion also needs
+     * its catalyst in the crucible (used up) and gives half of the metal that went in.
+     */
+    private static void mixAlloys(ServerLevel level, BlockPos pos, ItemStack crucible, Map<Metal, Integer> liquid, float temperature) {
         for (var holder : level.registryAccess().lookupOrThrow(ModRegistries.ALLOY).listElements().toList()) {
             Alloy alloy = holder.value();
             int total = alloy.ingredientTotal(liquid);
             if (total <= 0 || !alloy.inProportion(liquid) || temperature < meltingPoint(level.registryAccess(), alloy.result())) continue;
+            var fusion = com.metallurgia.forging.Fusions.of(alloy.result());
+            if (fusion != null) {
+                String catalyst = BuiltInRegistries.ITEM.getKey(fusion.catalyst()).toString();
+                java.util.Map<String, Integer> catalysts = new java.util.HashMap<>(crucible.getOrDefault(ModDataComponents.CRUCIBLE_CATALYSTS.get(), java.util.Map.of()));
+                if (catalysts.getOrDefault(catalyst, 0) <= 0) continue;
+                if (catalysts.merge(catalyst, -1, Integer::sum) <= 0) catalysts.remove(catalyst);
+                crucible.set(ModDataComponents.CRUCIBLE_CATALYSTS.get(), catalysts);
+                total /= 2;
+                level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 30, 0.2, 0.3, 0.2, 0.05);
+                level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1.0F, 0.7F);
+            }
             alloy.ingredients().forEach(ingredient -> liquid.remove(ingredient.metal()));
             liquid.merge(alloy.result(), total, Integer::sum);
         }
@@ -330,6 +353,7 @@ public final class Crucibles {
         Metal metal = pourMetal(crucible);
         if (metal == null) return "empty";
         if (!isMolten(level, crucible)) return "solid";
+        if (metal.isGem()) return "crystal_alone";
         if (!mold.accepts(metal)) return "mold_busy";
         if (meltingPoint(level.registryAccess(), metal) > 2000 && !mold.isRefractory()) return "needs_refractory";
         CrucibleContents c = contents(crucible);

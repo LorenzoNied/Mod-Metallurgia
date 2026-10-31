@@ -1,5 +1,7 @@
 package com.metallurgia.gem;
 
+import java.util.List;
+
 import com.metallurgia.forging.LegendaryPowers;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
@@ -34,11 +36,18 @@ public final class GemPowers {
         return metal != null && metal.isGem() && LegendaryPowers.pieces(entity, metal) >= 4 ? metal : null;
     }
 
+    /** The gems whose set powers the entity has: its gem set, or the crystals of a full fusion set (forging/Fusions). */
+    public static List<Metal> fullSets(LivingEntity entity) {
+        Metal gem = fullSet(entity);
+        if (gem != null) return List.of(gem);
+        Metal chest = entity.getItemBySlot(EquipmentSlot.CHEST).get(ModDataComponents.CAST_METAL.get());
+        if (!com.metallurgia.forging.Fusions.isFusion(chest) || LegendaryPowers.pieces(entity, chest) < 4) return List.of();
+        return com.metallurgia.forging.Fusions.powers(chest).stream().filter(Metal::isGem).toList();
+    }
+
     /** Full-set effects, refreshed every second. */
     public static void armorTick(Player player) {
-        Metal gem = fullSet(player);
-        if (gem == null) return;
-        switch (gem) {
+        for (Metal gem : fullSets(player)) switch (gem) {
             case JADE -> effect(player, MobEffects.REGENERATION, 0);
             case RUBY -> effect(player, MobEffects.STRENGTH, 0);
             case SAPPHIRE -> {
@@ -94,13 +103,12 @@ public final class GemPowers {
     /** A hit taken with a full gem set: blood heals the wearer when hitting (in onHit), void blinks away, glacial freezes the attacker. */
     public static float onHurt(LivingEntity target, DamageSource source, float amount) {
         if (source.getDirectEntity() instanceof LivingEntity attacker) {
-            Metal attackerSet = fullSet(attacker);
-            if (attackerSet == Metal.BLOOD_CRYSTAL) attacker.heal(amount * 0.15F);
+            if (fullSets(attacker).contains(Metal.BLOOD_CRYSTAL)) attacker.heal(amount * 0.15F);
         }
-        Metal gem = fullSet(target);
-        if (gem == null || !(source.getDirectEntity() instanceof LivingEntity attacker) || source.is(DamageTypeTags.IS_PROJECTILE)) return amount;
-        if (gem == Metal.GLACIAL_CRYSTAL) attacker.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
-        if (gem == Metal.VOID_CRYSTAL && target.getRandom().nextFloat() < 0.25F && target.level() instanceof ServerLevel level) {
+        List<Metal> gems = fullSets(target);
+        if (gems.isEmpty() || !(source.getDirectEntity() instanceof LivingEntity attacker) || source.is(DamageTypeTags.IS_PROJECTILE)) return amount;
+        if (gems.contains(Metal.GLACIAL_CRYSTAL)) attacker.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
+        if (gems.contains(Metal.VOID_CRYSTAL) && target.getRandom().nextFloat() < 0.25F && target.level() instanceof ServerLevel level) {
             // Blinks 3 blocks away from the attacker.
             Vec3 away = target.position().subtract(attacker.position()).multiply(1, 0, 1).normalize().scale(3);
             target.teleportTo(target.getX() + away.x, target.getY(), target.getZ() + away.z);

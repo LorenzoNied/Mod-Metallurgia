@@ -85,6 +85,20 @@
     "metallurgia:molten_eclipsite",
     "metallurgia:flowing_molten_eclipsite",
     "metallurgia:molten_tempestite",
-    "metallurgia:flowing_molten_tempestite"
+    "metallurgia:flowing_molten_tempestite",
+    "metallurgia:molten_astral_crystal",
+    "metallurgia:flowing_molten_astral_crystal",
+    "metallurgia:molten_animic_crystal",
+    "metallurgia:flowing_molten_animic_crystal",
+    "metallurgia:molten_prismatic_crystal",
+    "metallurgia:flowing_molten_prismatic_crystal",
+    "metallurgia:molten_ascendite",
+    "metallurgia:flowing_molten_ascendite",
+    "metallurgia:molten_valorite",
+    "metallurgia:flowing_molten_valorite",
+    "metallurgia:molten_cataclysmite",
+    "metallurgia:flowing_molten_cataclysmite",
+    "metallurgia:molten_infernite",
+    "metallurgia:flowing_molten_infernite"
   ]
 }

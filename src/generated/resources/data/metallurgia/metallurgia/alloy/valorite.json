@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 60,
+      "metal": "couragite",
+      "min_percent": 40
+    },
+    {
+      "max_percent": 60,
+      "metal": "furorite",
+      "min_percent": 40
+    }
+  ],
+  "result": "valorite"
+}

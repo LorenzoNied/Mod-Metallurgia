@@ -874,6 +874,7 @@ public class GuideScreen extends Screen {
     private List<ItemStack> forgedIn(ForgedKind kind, List<Metal> metals) {
         List<ItemStack> stacks = new ArrayList<>();
         for (Metal metal : metals) {
+            if (!com.metallurgia.forging.Fusions.allows(metal, kind)) continue; // fusions: their armor and 3 weapons
             ItemStack stack = ModItems.FORGED.get(kind).toStack();
             ForgedStats.apply(stack, kind, metal, 30, false, minecraft.level.registryAccess());
             stacks.add(stack);

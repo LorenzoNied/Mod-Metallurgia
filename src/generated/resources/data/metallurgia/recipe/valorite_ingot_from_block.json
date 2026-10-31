@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "metallurgia:valorite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallurgia:valorite_ingot"
+  }
+}

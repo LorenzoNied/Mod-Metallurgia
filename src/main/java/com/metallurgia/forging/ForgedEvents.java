@@ -130,6 +130,9 @@ public final class ForgedEvents {
             Runes.onHit(weapon, target);
             Metal legendary = weapon.get(ModDataComponents.CAST_METAL.get());
             if (legendary != null && legendary.isLegendary()) amount = LegendaryPowers.onHit(attacker, target, legendary, amount);
+            for (Metal power : Fusions.powers(legendary)) { // a fusion hits with the powers of both of its materials
+                amount = power.isGem() ? com.metallurgia.gem.GemPowers.onHit(attacker, target, power, amount) : LegendaryPowers.onHit(attacker, target, power, amount);
+            }
             Metal gem = com.metallurgia.gem.GemPowers.gemOf(weapon);
             if (gem != null) amount = com.metallurgia.gem.GemPowers.onHit(attacker, target, gem, amount); // gem weapons
         }

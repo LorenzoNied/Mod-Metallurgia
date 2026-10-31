@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "max_percent": 60,
+      "metal": "solar_crystal",
+      "min_percent": 40
+    },
+    {
+      "max_percent": 60,
+      "metal": "glacial_crystal",
+      "min_percent": 40
+    }
+  ],
+  "result": "prismatic_crystal"
+}

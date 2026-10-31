@@ -249,12 +249,12 @@ public final class LegendaryPowers {
         };
     }
 
-    /** How many armor pieces of this metal the entity wears. */
+    /** How many armor pieces of this metal the entity wears (fusion pieces count for both of their materials). */
     public static int pieces(LivingEntity entity, Metal metal) {
         int count = 0;
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             ItemStack armor = entity.getItemBySlot(slot);
-            if (armor.getItem() instanceof ForgedItem && armor.get(ModDataComponents.CAST_METAL.get()) == metal) count++;
+            if (armor.getItem() instanceof ForgedItem && Fusions.carries(armor.get(ModDataComponents.CAST_METAL.get()), metal)) count++;
         }
         return count;
     }

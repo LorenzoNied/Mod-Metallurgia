@@ -49,7 +49,14 @@
         "metallurgia:damascus_steel_nugget",
         "metallurgia:vaporite_nugget",
         "metallurgia:eclipsite_nugget",
-        "metallurgia:tempestite_nugget"
+        "metallurgia:tempestite_nugget",
+        "metallurgia:astral_crystal_nugget",
+        "metallurgia:animic_crystal_nugget",
+        "metallurgia:prismatic_crystal_nugget",
+        "metallurgia:ascendite_nugget",
+        "metallurgia:valorite_nugget",
+        "metallurgia:cataclysmite_nugget",
+        "metallurgia:infernite_nugget"
       ]
     }
   ],

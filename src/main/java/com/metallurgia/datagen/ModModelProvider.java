@@ -98,6 +98,15 @@ public class ModModelProvider extends FabricModelProvider {
 
         for (Metal metal : Metal.alloys()) {
             blockModels.createTrivialCube(ModBlocks.STORAGE_BLOCKS.get(metal).get());
+            if (com.metallurgia.forging.Fusions.isFusion(metal)) {
+                // Fusions have no pictures yet: the iron ingot and nugget, painted in the fusion's color.
+                for (var item : List.of(Map.entry(ModItems.INGOTS.get(metal).get(), "iron_ingot"), Map.entry(ModItems.NUGGETS.get(metal).get(), "iron_nugget"))) {
+                    Identifier model = ModelTemplates.FLAT_ITEM.create(item.getKey(),
+                            TextureMapping.layer0(new Material(Identifier.withDefaultNamespace("item/" + item.getValue()))), itemModels.modelOutput);
+                    itemModels.itemModelOutput.accept(item.getKey(), ItemModelUtils.tintedModel(model, ItemModelUtils.constantTint(metal.color())));
+                }
+                continue;
+            }
             itemModels.generateFlatItem(ModItems.NUGGETS.get(metal).get(), ModelTemplates.FLAT_ITEM);
             itemModels.generateFlatItem(ModItems.INGOTS.get(metal).get(), ModelTemplates.FLAT_ITEM);
         }

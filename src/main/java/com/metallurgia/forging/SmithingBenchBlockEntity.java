@@ -110,7 +110,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         ItemStack preview = result(smith);
         if (preview == null) return Component.translatable("metallurgia.bench.not_ready").withStyle(ChatFormatting.RED);
         Metal metal = preview.get(ModDataComponents.CAST_METAL.get());
-        if (!SmithSkill.canWork(smith, metal)) return Component.translatable("metallurgia.skill.too_low", SmithSkill.LEGENDARY_LEVEL).withStyle(ChatFormatting.RED);
+        if (!SmithSkill.canWork(smith, metal)) return Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(metal)).withStyle(ChatFormatting.RED);
         if (beatStart < 0) beatStart = level.getGameTime();
         boolean perfect = onBeat(level.getGameTime());
         rivets++;

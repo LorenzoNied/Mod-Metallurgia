@@ -27,7 +27,15 @@ public final class ModAlloys {
             // Legendary alloys: two elements, half and half.
             new Alloy(Metal.VAPORITE, List.of(new Ingredient(Metal.IGNITE, 40, 60), new Ingredient(Metal.GLACITE, 40, 60))),
             new Alloy(Metal.ECLIPSITE, List.of(new Ingredient(Metal.UMBRITE, 40, 60), new Ingredient(Metal.SOLARITE, 40, 60))),
-            new Alloy(Metal.TEMPESTITE, List.of(new Ingredient(Metal.FULGURITE, 40, 60), new Ingredient(Metal.ABYSSITE, 40, 60)))
+            new Alloy(Metal.TEMPESTITE, List.of(new Ingredient(Metal.FULGURITE, 40, 60), new Ingredient(Metal.ABYSSITE, 40, 60))),
+            // Fusions (forging/Fusions): half and half, with their catalyst in the crucible; they give half of what went in.
+            new Alloy(Metal.ASTRAL_CRYSTAL, List.of(new Ingredient(Metal.ETHEREAL_CRYSTAL, 40, 60), new Ingredient(Metal.VOID_CRYSTAL, 40, 60))),
+            new Alloy(Metal.ANIMIC_CRYSTAL, List.of(new Ingredient(Metal.BLOOD_CRYSTAL, 40, 60), new Ingredient(Metal.SPIRIT_CRYSTAL, 40, 60))),
+            new Alloy(Metal.PRISMATIC_CRYSTAL, List.of(new Ingredient(Metal.SOLAR_CRYSTAL, 40, 60), new Ingredient(Metal.GLACIAL_CRYSTAL, 40, 60))),
+            new Alloy(Metal.ASCENDITE, List.of(new Ingredient(Metal.RESOLVITE, 40, 60), new Ingredient(Metal.ESPERITE, 40, 60))),
+            new Alloy(Metal.VALORITE, List.of(new Ingredient(Metal.COURAGITE, 40, 60), new Ingredient(Metal.FURORITE, 40, 60))),
+            new Alloy(Metal.CATACLYSMITE, List.of(new Ingredient(Metal.VAPORITE, 40, 60), new Ingredient(Metal.TEMPESTITE, 40, 60))),
+            new Alloy(Metal.INFERNITE, List.of(new Ingredient(Metal.ECLIPSITE, 40, 60), new Ingredient(Metal.IGNITE, 40, 60)))
     );
 
     public static void bootstrap(BootstrapContext<Alloy> context) {

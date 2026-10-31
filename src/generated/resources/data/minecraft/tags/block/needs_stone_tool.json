@@ -29,6 +29,13 @@
     "metallurgia:damascus_steel_block",
     "metallurgia:vaporite_block",
     "metallurgia:eclipsite_block",
-    "metallurgia:tempestite_block"
+    "metallurgia:tempestite_block",
+    "metallurgia:astral_crystal_block",
+    "metallurgia:animic_crystal_block",
+    "metallurgia:prismatic_crystal_block",
+    "metallurgia:ascendite_block",
+    "metallurgia:valorite_block",
+    "metallurgia:cataclysmite_block",
+    "metallurgia:infernite_block"
   ]
 }

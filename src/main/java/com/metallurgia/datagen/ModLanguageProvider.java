@@ -153,6 +153,7 @@ public class ModLanguageProvider extends LanguageProvider {
             add(f + "solid", "O metal esfriou e endureceu: esquente o cadinho de novo.");
             add(f + "mold_busy", "O molde já tem outro metal ou uma peça dentro.");
             add(f + "needs_refractory", "Esse metal passa de 2.000 °C: use um molde refratário.");
+            add(f + "crystal_alone", "Cristal derretido sozinho não se despeja: funda com o seu par e o catalisador.");
         } else {
             addBlock(ModBlocks.CASTING_MOLD, "Mold");
             addItem(ModItems.TONGS, "Tongs");
@@ -165,6 +166,7 @@ public class ModLanguageProvider extends LanguageProvider {
             add(f + "solid", "The metal cooled down and set: heat the crucible again.");
             add(f + "mold_busy", "The mold already holds another metal or a piece.");
             add(f + "needs_refractory", "This metal is above 2,000 °C: use a refractory mold.");
+            add(f + "crystal_alone", "A molten crystal alone cannot be poured: fuse it with its pair and the catalyst.");
         }
     }
 

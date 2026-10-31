@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_astral_crystal_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:astral_crystal_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:astral_crystal_nugget"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_astral_crystal_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:astral_crystal_nugget"
+    ]
+  }
+}
