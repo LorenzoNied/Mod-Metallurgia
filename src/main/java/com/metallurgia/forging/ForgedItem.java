@@ -6,7 +6,6 @@ import com.metallurgia.registry.ModDataComponents;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -42,6 +41,7 @@ public class ForgedItem extends Item {
     }
 
     @Override
+    @SuppressWarnings("deprecation") // still the hook the game calls for item tooltips
     public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display,
                                 java.util.function.Consumer<Component> builder, net.minecraft.world.item.TooltipFlag flag) {
         if (kind == ForgedKind.TONGS) com.metallurgia.casting.TongsItem.held(stack, builder);

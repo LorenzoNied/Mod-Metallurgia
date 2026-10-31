@@ -6,7 +6,6 @@ import com.metallurgia.furnace.MeltingRecipe;
 import com.metallurgia.mold.MoldFiringRecipe;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import com.metallurgia.platform.DeferredHolder;

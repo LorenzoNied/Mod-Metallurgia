@@ -3,23 +3,15 @@ package com.metallurgia.client;
 import java.util.Set;
 import com.metallurgia.accessory.Accessories;
 import com.metallurgia.accessory.AccessoryEffect;
-import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.metal.Metal;
-import com.metallurgia.registry.ModDataComponents;
-import com.metallurgia.registry.ModItems;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
 
 /** Approved voxel accessory appearances. Existing accessory powers, timings and slots are unchanged. */
 public class AccessoryLayer extends RenderLayer<AvatarRenderState,PlayerModel> {

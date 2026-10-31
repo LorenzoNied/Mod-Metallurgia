@@ -6,7 +6,7 @@ import com.metallurgia.registry.ModEntities;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -15,8 +15,8 @@ import net.minecraft.network.chat.Component;
 public class MechanicsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        EntityRendererRegistry.register(ModEntities.FORGED_ARROW.get(), ForgedArrowRenderer::new);
-        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(com.metallurgia.registry.ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
+        EntityRenderers.register(ModEntities.FORGED_ARROW.get(), ForgedArrowRenderer::new);
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.metallurgia.registry.ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
         DisplayHud.register();
         // Smith's Manual: a toast when a material gets its page.
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(com.metallurgia.guide.GuideProgress.ToastPayload.TYPE, (payload, context) -> {
@@ -24,8 +24,8 @@ public class MechanicsClient implements ClientModInitializer {
         });
         AccessoryParticles.register();
         ArmorParticleVisuals.register();
-        EntityRendererRegistry.register(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);
-        EntityRendererRegistry.register(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
+        EntityRenderers.register(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);
+        EntityRenderers.register(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
         ForgeClient.register(); // the forge: hearths with their embers, crucibles, the grill
         // Accessories: their effects are drawn around every player.
         net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
@@ -33,10 +33,12 @@ public class MechanicsClient implements ClientModInitializer {
                 helper.register(new StandAccessoryLayer(stand));
             }
             if (renderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> avatar) {
-                helper.register(new AccessoryLayer((net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) avatar));
+                @SuppressWarnings("unchecked") // every avatar renderer draws an AvatarRenderState with a PlayerModel
+                var parent = (net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) avatar;
+                helper.register(new AccessoryLayer(parent));
             }
         });
-        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(com.metallurgia.registry.ModBlockEntities.SMITHING_BENCH.get(), SmithingBenchRenderer::new);
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.metallurgia.registry.ModBlockEntities.SMITHING_BENCH.get(), SmithingBenchRenderer::new);
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             // Temper: changing color (with a hint to lock it), or the locked color and what it does.
             Long start = stack.get(ModDataComponents.TEMPER_START.get());

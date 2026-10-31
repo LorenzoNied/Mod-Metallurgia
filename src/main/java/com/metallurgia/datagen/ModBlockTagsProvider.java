@@ -2,12 +2,10 @@ package com.metallurgia.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
-import com.metallurgia.Metallurgia;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlocks;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
@@ -83,12 +81,12 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
             builder(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STORAGE_BLOCKS.get(metal).key());
         }
         builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SHAPING_TABLE.key());
-        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRUSHER.key(), ModBlocks.SLAG_BRICKS.key(), ModBlocks.DRAWPLATE.key(),
-                ModBlocks.FORGE_HEARTH.key(), ModBlocks.FORGE_GRILL.key(), ModBlocks.FORGE_PULLEY.key(), ModBlocks.TUYERE.key(),
-                ModBlocks.SMALL_CRUCIBLE.key(), ModBlocks.MEDIUM_CRUCIBLE.key(), ModBlocks.LARGE_CRUCIBLE.key());
-        builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key(), ModBlocks.SMITHING_BENCH.key(), ModBlocks.ARMOR_BENCH.key(), ModBlocks.FORGE_CRANK.key());
+        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRUSHER.key()).add(ModBlocks.SLAG_BRICKS.key()).add(ModBlocks.DRAWPLATE.key())
+                .add(ModBlocks.FORGE_HEARTH.key()).add(ModBlocks.FORGE_GRILL.key()).add(ModBlocks.FORGE_PULLEY.key()).add(ModBlocks.TUYERE.key())
+                .add(ModBlocks.SMALL_CRUCIBLE.key()).add(ModBlocks.MEDIUM_CRUCIBLE.key()).add(ModBlocks.LARGE_CRUCIBLE.key());
+        builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.key()).add(ModBlocks.SMITHING_BENCH.key()).add(ModBlocks.ARMOR_BENCH.key()).add(ModBlocks.FORGE_CRANK.key());
         builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.ARCHERY_BENCH.key());
-        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FORGING_ANVIL.key(), ModBlocks.METALWORKING_TABLE.key());
+        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FORGING_ANVIL.key()).add(ModBlocks.METALWORKING_TABLE.key());
         // Decorative metalwork: pickaxe; gates also join the fence gate tag (fences connect to them).
         com.metallurgia.registry.ModDecor.BLOCKS.forEach((kind, map) -> map.values().forEach(block -> {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.key());

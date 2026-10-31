@@ -115,7 +115,7 @@ public abstract class MoltenMetalFluid extends FlowingFluid {
     // Water may flow into thin molten metal (where the interaction then makes stone/cobblestone).
     @Override
     protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid other, Direction direction) {
-        return state.getHeight(level, pos) >= 0.44444445F && other.is(FluidTags.WATER);
+        return state.getHeight(level, pos) >= 0.44444445F && other.defaultFluidState().is(FluidTags.WATER);
     }
 
     // Flowing down onto water: the water becomes stone and the metal is lost.
@@ -200,6 +200,7 @@ public abstract class MoltenMetalFluid extends FlowingFluid {
         return false;
     }
 
+    @SuppressWarnings("deprecation") // the same loaded-chunk check vanilla lava makes (LavaFluid.isFlammable)
     private static boolean isFlammable(LevelReader level, BlockPos pos, Direction face) {
         if (level.isInsideBuildHeight(pos.getY()) && !level.hasChunkAt(pos)) {
             return false;

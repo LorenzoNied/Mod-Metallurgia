@@ -1,6 +1,5 @@
 package com.metallurgia.datagen;
 
-
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModItems;
@@ -10,8 +9,6 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.level.block.Block;
-import com.metallurgia.platform.DeferredHolder;
 
 /**
  * Generates the loot tables (what drops when a block is broken).

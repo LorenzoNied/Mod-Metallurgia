@@ -57,7 +57,6 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
                          String material, float[] origin, float[] rotation, int u, int v, Motion motion, float inflate, boolean mirror, boolean uvFloor, float uvDensity, float[][] uvFaces, boolean tapered, boolean taperMin,int[] glowUv,float[][] glowFaces,int wingSide,int wingSegment) { }
     private record Design(List<Plate> plates, Map<String, List<Plate>> variants,
                           int width, int height, float uvScale, int frames, int ticksPerFrame, boolean uvAbsolute,int glowWidth,int glowHeight,boolean compactGlow,String texture,String framePrefix,String cosmeticCategory,java.util.Set<String> dyeMaterials,Map<Integer,float[][]> wingJoints,String sourceMetal) { }
-    private record MovingPart(ModelPart part, Motion motion) { }
     private final EquipmentLayerRenderer equipment;
     private final Map<Metal, Design> designs = new EnumMap<>(Metal.class);
     private final Map<Metal, Identifier[]> frames = new EnumMap<>(Metal.class);

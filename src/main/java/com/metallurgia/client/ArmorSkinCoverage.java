@@ -58,9 +58,6 @@ public final class ArmorSkinCoverage {
                 ||oni.kind()==com.metallurgia.forging.ForgedKind.SAMURAI_HELMET_MASK))masks[0].clear();
         if(COMBINATIONS.size()>256)COMBINATIONS.clear();COMBINATIONS.put(key,masks);return masks;
     }
-    public static int coveredCells(AvatarRenderState state,String part) {
-        int p=Arrays.asList(PARTS).indexOf(part);return p<0?0:coverage(state)[p].cardinality();
-    }
     private static boolean openSamurai(AvatarRenderState state){return state.headEquipment.getItem() instanceof ForgedItem item
             &&(item.kind()==com.metallurgia.forging.ForgedKind.SAMURAI_HELMET||item.kind()==com.metallurgia.forging.ForgedKind.SAMURAI_MASK||item.kind()==com.metallurgia.forging.ForgedKind.SAMURAI_HELMET_MASK);}
     private static SkinMesh remember(ModelPart part){

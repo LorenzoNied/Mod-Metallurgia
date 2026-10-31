@@ -1,14 +1,11 @@
 package com.metallurgia.datagen;
 
-import com.metallurgia.Metallurgia;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.metal.Metal;
-import com.metallurgia.metal.OreBase;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
 
-import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import java.util.concurrent.CompletableFuture;
 

@@ -10,7 +10,6 @@ import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.forging.ForgedKind;
-import com.metallurgia.furnace.BellowsBlock;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
 import com.metallurgia.mold.MoldShape;
@@ -33,18 +32,14 @@ import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
-import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.core.Direction;
-import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.ItemDisplayContext;
 
 /**

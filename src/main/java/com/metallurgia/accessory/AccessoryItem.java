@@ -23,6 +23,7 @@ public class AccessoryItem extends Item {
     }
 
     @Override
+    @SuppressWarnings("deprecation") // still the hook the game calls for item tooltips
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
         builder.accept(Component.translatable("accessory.metallurgia." + effect.id + ".desc").withStyle(ChatFormatting.GRAY));
         Component bonus = AccessoryAttributes.describe(stack);

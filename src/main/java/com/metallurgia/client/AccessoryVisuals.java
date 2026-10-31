@@ -1,11 +1,5 @@
 package com.metallurgia.client;
 
-
-
-import java.util.Set;
-
-import com.metallurgia.accessory.Accessories;
-
 import com.metallurgia.accessory.AccessoryEffect;
 
 import com.metallurgia.forging.ForgedKind;
@@ -22,29 +16,17 @@ import com.mojang.math.Axis;
 
 import net.minecraft.client.Minecraft;
 
-import net.minecraft.client.model.player.PlayerModel;
-
 import net.minecraft.client.renderer.SubmitNodeCollector;
 
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
-
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-
-import net.minecraft.world.entity.LivingEntity;
 
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
-import net.minecraft.world.entity.player.Player;
-
 import net.minecraft.world.item.ItemDisplayContext;
 
 import net.minecraft.world.item.ItemStack;
-
-
 
 /** Shared client-only appearance; preview mannequins do not gain accessory powers. */
 

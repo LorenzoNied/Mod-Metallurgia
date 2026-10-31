@@ -139,10 +139,6 @@ public class CastingMoldBlockEntity extends BlockEntity {
     }
 
     /**
-     * Removes the finished piece (hot or cold) and wears the mold by one use.
-     * Returns the piece, or EMPTY if there is none. If the mold breaks, the block is removed.
-     */
-    /**
      * The crucible ran out of this metal while an ingot or block mold was filling: the mold closes with
      * what it has (it then gives ingots and nuggets), so the crucible can be emptied to the last drop.
      * Leftovers under 10 mB are lost. Returns true if it closed.
@@ -157,6 +153,10 @@ public class CastingMoldBlockEntity extends BlockEntity {
         return true;
     }
 
+    /**
+     * Removes the finished piece (hot or cold) and wears the mold by one use.
+     * Returns the piece, or EMPTY if there is none. If the mold breaks, the block is removed.
+     */
     public ItemStack takePiece(ServerLevel level) {
         if ((phase != Phase.HOT && phase != Phase.COLD) || metal == null || shape() == null) {
             return ItemStack.EMPTY;

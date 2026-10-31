@@ -2,8 +2,6 @@ package com.metallurgia.client;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModArmorParticles;
 import com.metallurgia.registry.ModDataComponents;
-import com.metallurgia.accessory.AccessoryItem;
-import com.metallurgia.accessory.Accessories;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.minecraft.client.multiplayer.ClientLevel;

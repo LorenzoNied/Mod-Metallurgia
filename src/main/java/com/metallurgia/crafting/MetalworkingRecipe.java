@@ -123,7 +123,7 @@ public record MetalworkingRecipe(List<String> pattern, Map<String, Ingredient> k
     @Override
     public List<RecipeDisplay> display() {
         SlotDisplay out = new SlotDisplay.ItemStackSlotDisplay(result);
-        SlotDisplay station = new SlotDisplay.ItemSlotDisplay(ModItems.METALWORKING_TABLE.get().builtInRegistryHolder());
+        SlotDisplay station = new SlotDisplay.ItemSlotDisplay(ModItems.METALWORKING_TABLE.get());
         if (!shaped()) {
             return List.of(new ShapelessCraftingRecipeDisplay(ingredients.stream().map(Ingredient::display).toList(), out, station));
         }

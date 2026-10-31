@@ -10,7 +10,7 @@ import com.metallurgia.combat.api.Moveset;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.HitResult;
@@ -27,7 +27,7 @@ public class CombatClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        EntityRendererRegistry.register(MetallurgiaCombat.TRAIL, TrailRenderer::new);
+        EntityRenderers.register(MetallurgiaCombat.TRAIL, TrailRenderer::new);
         CombatHud.register();
         ClientPlayNetworking.registerGlobalReceiver(Feedback.TYPE, (payload, context) -> {
             if (payload.kind() == Feedback.HEAVY_HIT) shake(1.8F, 8);

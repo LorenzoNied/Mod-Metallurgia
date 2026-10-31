@@ -9,8 +9,6 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.ArmorStandRenderState;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.decoration.ArmorStand;
 /** Purely visual accessory display: put an accessory in a mannequin's off hand. */
 public final class StandAccessoryLayer extends RenderLayer<ArmorStandRenderState,ArmorStandArmorModel> {
  private final AccessoryVisuals visuals=new AccessoryVisuals();

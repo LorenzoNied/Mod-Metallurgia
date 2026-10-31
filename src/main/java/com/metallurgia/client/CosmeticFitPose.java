@@ -33,10 +33,6 @@ final class CosmeticFitPose {
  private static final Matrix4f BODY_INVERSE=new Matrix4f(),TRANSFORM=new Matrix4f();
  private static final Quaternionf ROTATION=new Quaternionf();
  private static final Vector3f POINT=new Vector3f();
- static final float DRAPE_ANGLE=.14F;
- private static final float DRAPE_SIN=(float)Math.sin(DRAPE_ANGLE),DRAPE_COS=(float)Math.cos(DRAPE_ANGLE);
- private static final Vector3f[] CORNERS=new Vector3f[8];
- static{for(int i=0;i<8;i++)CORNERS[i]=new Vector3f();}
  private static float[] createFront(){float[] a=new float[26];Arrays.fill(a,-2);return a;}
  static void ensureLoaded(ResourceManager resources){if(!initialized)reload(resources);}
  static void reload(ResourceManager resources){
@@ -79,19 +75,6 @@ final class CosmeticFitPose {
    result=Math.max(result,POINT.z);
   }return result;
  }
- private static float drapeProjection(Box box,ModelPart part){
-  matrix(TRANSFORM,part);BODY_INVERSE.mul(TRANSFORM,TRANSFORM);float result=-Float.MAX_VALUE,minX=Float.MAX_VALUE,maxX=-Float.MAX_VALUE;
-  for(int i=0;i<8;i++){
-   var p=CORNERS[i].set((i&1)==0?box.min()[0]:box.max()[0],(i&2)==0?box.min()[1]:box.max()[1],(i&4)==0?box.min()[2]:box.max()[2]);TRANSFORM.transformPosition(p);
-   minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);if(p.y>=1)result=Math.max(result,p.z*DRAPE_COS-p.y*DRAPE_SIN);
-  }
-  if(minX>6.6F||maxX< -6.6F)return -Float.MAX_VALUE;
-  // Clip the envelope at the shoulder attachment: upper helmet ornaments cannot push the entire hem backwards.
-  for(int i=0;i<8;i++)for(int axis=0;axis<3;axis++){
-   int j=i^(1<<axis);if(j<=i)continue;var a=CORNERS[i];var b=CORNERS[j];
-   if((a.y<1)==(b.y<1))continue;float t=(1-a.y)/(b.y-a.y),z=a.z+(b.z-a.z)*t;result=Math.max(result,z*DRAPE_COS-DRAPE_SIN);
-  }return result;
- }
  private static final Box SKIN_BODY=new Box(new float[]{-4,0,-2},new float[]{4,12,2});
  private static final Box SKIN_RIGHT_ARM=new Box(new float[]{-3,-2,-2},new float[]{1,10,2});
  private static final Box SKIN_LEFT_ARM=new Box(new float[]{-1,-2,-2},new float[]{3,10,2});
@@ -111,14 +94,6 @@ final class CosmeticFitPose {
    var p=profile(equipped(state,slot));if(p==null)continue;var parts=p.slots().get(slot.getName());if(parts==null)continue;
    for(var entry:parts.entrySet()){if(entry.getKey().startsWith("banner_")&&hairEquipped(state))continue;result=Math.max(result,transformedBack(entry.getValue(),bone(model,waist,entry.getKey())));}
   }if(BACK_CACHE.size()>=512)BACK_CACHE.clear();BACK_CACHE.put(signature,result);return result;
- }
- private static float drape(HumanoidModel<?> model,ModelPart waist,HumanoidRenderState state){
-  long signature=key(model,waist,state)^0x5D4A9C25L;float cached=BACK_CACHE.getOrDefault(signature,Float.NaN);if(Float.isFinite(cached))return cached;
-  matrix(BODY_INVERSE,model.body).invert();float result=drapeProjection(SKIN_BODY,model.body);
-  result=Math.max(result,drapeProjection(SKIN_RIGHT_ARM,model.rightArm));result=Math.max(result,drapeProjection(SKIN_LEFT_ARM,model.leftArm));result=Math.max(result,drapeProjection(SKIN_LEG,model.rightLeg));result=Math.max(result,drapeProjection(SKIN_LEG,model.leftLeg));
-  boolean hideBanner=hairEquipped(state);
-  for(var slot:EQUIPMENT){var p=profile(equipped(state,slot));if(p==null)continue;var parts=p.slots().get(slot.getName());if(parts==null)continue;for(var entry:parts.entrySet()){if(entry.getKey().startsWith("covered_")||entry.getKey().startsWith("banner_"))continue;result=Math.max(result,drapeProjection(entry.getValue(),bone(model,waist,entry.getKey())));}}
-  if(BACK_CACHE.size()>=512)BACK_CACHE.clear();BACK_CACHE.put(signature,result);return result;
  }
  static boolean hairEquipped(HumanoidRenderState state){return cosmeticEquipped(state,Accessories.HAIR_SLOT);}
  static boolean wingEquipped(HumanoidRenderState state){return cosmeticEquipped(state,Accessories.WINGS_SLOT);}

@@ -21,14 +21,11 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
 
 /** Client-only models for the approved fantasy accessory appearances. No gameplay or hitboxes. */
 public final class FantasyEffectModels {
     private record Motion(String axis,float amplitude,float speed,float phase) { }
     private record Box(String name,float[] from,float[] to,float[] origin,float[] rotation,int u,int v,float density,boolean floor,int pass,float opacity,Motion motion,float[][] uvFaces,boolean tapered,boolean taperMin) { }
-    private record Moving(ModelPart part,Motion motion) { }
     private record Pass(EffectModel model,Identifier texture,int pass,float opacity) { }
     private final Map<String,List<Pass>> cache=new HashMap<>();
 

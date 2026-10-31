@@ -94,7 +94,6 @@ public class ModRecipeProvider extends RecipeProvider {
 
     // ---- the Metalworking Table: every block and tool of the mod is made in its 4x4 grid ----
 
-    /** The only mod recipes in the vanilla crafting table: the Metalworking Table itself and the manual. */
     /**
      * Hair, capes and ornaments at the crafting table: the material, its item and an amethyst, with small forged details of
      * any metal: hair = string + 2 mail rings (drawplate), cape = wool + a clasp (mold), ornament = 4 rings + a clasp.
@@ -127,6 +126,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 builder -> builder.set(com.metallurgia.registry.ModDataComponents.MOLD_SHAPE.get(), ModRegistries.shapeKey(shape)));
     }
 
+    /** The only mod recipes in the vanilla crafting table: the Metalworking Table itself and the manual. */
     private void vanillaTableRecipes() {
         shaped(RecipeCategory.DECORATIONS, ModItems.METALWORKING_TABLE.get())
                 .define('C', Items.COPPER_INGOT)

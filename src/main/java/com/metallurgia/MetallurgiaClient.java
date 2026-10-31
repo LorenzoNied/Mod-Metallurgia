@@ -13,7 +13,6 @@ import com.metallurgia.forging.Quality;
 import com.metallurgia.guide.OpenGuidePayload;
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModDataComponents;
-import com.metallurgia.registry.ModEntities;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModMenus;
 
@@ -31,8 +30,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.world.item.ItemStack;
@@ -65,8 +63,8 @@ public class MetallurgiaClient implements ClientModInitializer {
     }
 
     private static void registerRenderers() {
-        BlockEntityRendererRegistry.register(ModBlockEntities.CASTING_MOLD.get(), context -> new CastingMoldRenderer());
-        BlockEntityRendererRegistry.register(ModBlockEntities.FORGING_ANVIL.get(), ForgingAnvilRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.CASTING_MOLD.get(), context -> new CastingMoldRenderer());
+        BlockEntityRenderers.register(ModBlockEntities.FORGING_ANVIL.get(), ForgingAnvilRenderer::new);
     }
 
     /** Hot pieces show their current temperature (calculated from the world clock). */

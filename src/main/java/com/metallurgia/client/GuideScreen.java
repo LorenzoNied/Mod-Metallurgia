@@ -18,7 +18,6 @@ import com.metallurgia.datagen.ModAlloys;
 import com.metallurgia.furnace.Alloy;
 import com.metallurgia.guide.GuideBook;
 import com.metallurgia.guide.GuideProgress;
-import com.metallurgia.skill.Signatures;
 import com.metallurgia.guide.OpenGuidePayload;
 import com.metallurgia.registry.ModItems;
 import com.mojang.blaze3d.platform.InputConstants;

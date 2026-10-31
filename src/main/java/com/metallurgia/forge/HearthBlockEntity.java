@@ -111,21 +111,22 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         float rate = (float) perSecond / 20F;
         temperature += Math.max(-rate, Math.min(rate, target - temperature));
 
-        if (!crucible.isEmpty() && Crucibles.tick(level, worldPosition, crucible, isBedCenter() ? bedHeat() : singleHeat())) {
+        float heat = isBedCenter() ? bedHeat() : singleHeat(); // what the crucible and the pieces get
+        if (!crucible.isEmpty() && Crucibles.tick(level, worldPosition, crucible, heat)) {
             crucible = ItemStack.EMPTY;
         }
         ItemStack[] hot = new ItemStack[1];
         for (int i = 0; i < pieces.size(); i++) {
-            reheat[i] = Reheat.tick(level, worldPosition, pieces.get(i), isBedCenter() ? bedHeat() : singleHeat(), reheat[i], hot);
+            reheat[i] = Reheat.tick(level, worldPosition, pieces.get(i), heat, reheat[i], hot);
             if (hot[0] != null) {
                 pieces.set(i, hot[0]);
                 lastLook = Integer.MIN_VALUE;
             }
         }
 
-        int heat = HeatColor.step(temperature);
-        if (state.getValue(HearthBlock.LIT) != lit || state.getValue(HearthBlock.HEAT) != heat) {
-            level.setBlock(worldPosition, state.setValue(HearthBlock.LIT, lit).setValue(HearthBlock.HEAT, heat), 3);
+        int step = HeatColor.step(temperature);
+        if (state.getValue(HearthBlock.LIT) != lit || state.getValue(HearthBlock.HEAT) != step) {
+            level.setBlock(worldPosition, state.setValue(HearthBlock.LIT, lit).setValue(HearthBlock.HEAT, step), 3);
         }
         setChanged();
         int look = fuel.size() * 7 + (burning.isEmpty() ? 0 : 3) + ash * 101 + Math.round(HeatColor.strength(temperature) * 16) * 1009

@@ -80,6 +80,7 @@ public class TongsItem extends Item {
     }
 
     @Override
+    @SuppressWarnings("deprecation") // still the hook the game calls for item tooltips
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
         held(stack, builder);
     }

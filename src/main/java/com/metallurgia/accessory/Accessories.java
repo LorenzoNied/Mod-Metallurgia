@@ -93,6 +93,7 @@ public final class Accessories {
             server.getPlayerList().getPlayers().forEach(player -> tick(player, time));
         });
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> !(entity instanceof ServerPlayer player) || !guardianAngel(player));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> migrateLegacyCosmetics(handler.player)); // once, when an old save loads
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> removeLight(handler.player));
         net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> AccessoryAttributes.update(newPlayer));
     }
@@ -144,9 +145,7 @@ public final class Accessories {
         return LegendaryPowers.fullSet(player);
     }
 
-    // ---- every tick ----
-
-    /** Old saves kept cosmetics in slots 0/1; move only when their own destination is empty. */
+    /** Old saves kept cosmetics in slots 0/1 (run when the player joins); move only when their own destination is empty. */
     public static void migrateLegacyCosmetics(Player player) {
         for(int i=0;i<SLOTS;i++)if(isPowerSlot(i)&&worn(player,i).getItem() instanceof AccessoryItem item){
             int destination=item.effect().cosmeticSlotIndex();
@@ -163,14 +162,17 @@ public final class Accessories {
         for(int i=0;i<SLOTS;i++)if(worn(player,i).getItem() instanceof AccessoryItem a&&a.effect()==effect)return worn(player,i);
         return ItemStack.EMPTY;
     }
+    // ---- every tick ----
+
     private static void tick(ServerPlayer player, long time) {
-        migrateLegacyCosmetics(player);
         if (time % 10 == 0) AccessoryAttributes.update(player); // every accessory's small bonus, full set or not
         Set<AccessoryEffect> effects = player.isSpectator() ? EnumSet.noneOf(AccessoryEffect.class) : active(player);
         AttributeInstance knockback = player.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
         if (knockback != null) {
-            if (effects.contains(AccessoryEffect.GRAVITY_STONES)) knockback.addOrUpdateTransientModifier(new AttributeModifier(NO_KNOCKBACK, 1.0, AttributeModifier.Operation.ADD_VALUE));
-            else knockback.removeModifier(NO_KNOCKBACK);
+            // Added once, not every tick: a new modifier each tick would resend the player's attributes every tick.
+            boolean stones = effects.contains(AccessoryEffect.GRAVITY_STONES);
+            if (stones && !knockback.hasModifier(NO_KNOCKBACK)) knockback.addTransientModifier(new AttributeModifier(NO_KNOCKBACK, 1.0, AttributeModifier.Operation.ADD_VALUE));
+            else if (!stones && knockback.hasModifier(NO_KNOCKBACK)) knockback.removeModifier(NO_KNOCKBACK);
         }
         if (effects.contains(AccessoryEffect.SPIRIT_LANTERN)) updateLight(player);
         else removeLight(player);

@@ -1,6 +1,5 @@
 package com.metallurgia.forging;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -191,9 +190,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
 
     /** Only the recipes of this bench (null: any bench but the Archery Bench). */
     public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries, int skillLevel, @Nullable BenchStation station) {
-        var recipes = registries.lookupOrThrow(ModRegistries.ASSEMBLY);
-        List<AssemblyRecipe> all = new ArrayList<>(recipes.listElements().map(h -> h.value()).toList());
-        for (AssemblyRecipe recipe : all) {
+        for (AssemblyRecipe recipe : registries.lookupOrThrow(ModRegistries.ASSEMBLY).listElements().map(h -> h.value()).toList()) {
             if (!recipe.madeAt(station)) continue;
             ItemStack result = recipe.assemble(grid, registries, skillLevel);
             if (result != null) return result;

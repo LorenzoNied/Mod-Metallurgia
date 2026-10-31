@@ -68,6 +68,7 @@ public class CrucibleItem extends Item {
     }
 
     @Override
+    @SuppressWarnings("deprecation") // still the hook the game calls for item tooltips
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
         CrucibleContents c = Crucibles.contents(stack);
         builder.accept(Component.translatable("tooltip.metallurgia.crucible.capacity", c.total(), size.capacity,

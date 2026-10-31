@@ -3,7 +3,6 @@ import java.util.List;
 import com.metallurgia.casting.CastPieces;
 import com.metallurgia.forging.AssemblyRecipe;
 import com.metallurgia.forging.ForgedKind;
-import com.metallurgia.forging.ForgedStats;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModItems;

@@ -2,19 +2,16 @@ package com.metallurgia.datagen;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 import com.google.gson.JsonObject;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.furnace.FurnaceFuel;
-import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModItems;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -25,8 +22,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 
 /**
  * Writes the forge fuel data map read by {@link com.metallurgia.registry.ModDataMaps}:

@@ -167,7 +167,7 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
         if (pressing && !sent) {
             boolean good = Math.abs(angle - bandCenter(partialTick)) <= bandHalf();
             for (int s = 0; s < 6; s++) {
-                int sx = cx + WHEEL_R - 4 - (int) ((ticks * 7 + s * 13) % 18), sy = cy + 2 + (int) ((ticks * 5 + s * 11) % 14);
+                int sx = cx + WHEEL_R - 4 - (ticks * 7 + s * 13) % 18, sy = cy + 2 + (ticks * 5 + s * 11) % 14;
                 graphics.fill(sx, sy, sx + 2, sy + 1, good ? 0xFFFFE070 : 0xFFFF7040);
             }
         }

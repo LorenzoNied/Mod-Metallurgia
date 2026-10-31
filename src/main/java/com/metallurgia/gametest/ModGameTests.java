@@ -2,7 +2,6 @@ package com.metallurgia.gametest;
 
 import java.util.List;
 import java.util.Map;
-import java.util.function.Consumer;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.forging.ForgedStats;
@@ -43,12 +42,8 @@ import com.metallurgia.registry.ModRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.gametest.framework.TestData;
-import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -61,8 +56,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
-import com.metallurgia.platform.DeferredHolder;
-import com.metallurgia.platform.DeferredRegister;
 
 /**
  * Automated tests that run inside a real game server (./gradlew runGametest,
@@ -71,6 +64,7 @@ import com.metallurgia.platform.DeferredRegister;
  * Each @GameTest method is one test (Fabric GameTest API, "entrypoints.fabric-gametest").
  * They run in an empty structure; most finish in one tick.
  */
+@SuppressWarnings("removal") // makeMockServerPlayerInLevel: no replacement yet that puts the mock player in the level
 public class ModGameTests {
     /** Every one of the 22 metals (alloys included) has its JSON loaded with sane values. */
     @GameTest
@@ -1311,7 +1305,7 @@ public class ModGameTests {
     @GameTest(maxTicks = 200)
     public void interactiveBench(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 1, 1);
-        var block = (com.metallurgia.forging.WeaponBenchBlock) ModBlocks.SMITHING_BENCH.get();
+        var block = ModBlocks.SMITHING_BENCH.get();
         var state = block.defaultBlockState();
         BlockPos headPos = pos.relative(com.metallurgia.forging.WeaponBenchBlock.toHead(state));
         helper.setBlock(pos, state);

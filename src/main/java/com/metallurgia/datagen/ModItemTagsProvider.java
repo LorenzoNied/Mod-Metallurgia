@@ -2,12 +2,10 @@ package com.metallurgia.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
-import com.metallurgia.Metallurgia;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.registry.ModItems;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -46,6 +44,6 @@ public class ModItemTagsProvider extends FabricTagsProvider<Item> {
         builder(ItemTags.ARROWS).add(ModItems.FORGED_ARROW.key()); // bows and crossbows shoot them
         builder(ItemTags.BOW_ENCHANTABLE).add(ModItems.FORGED_BOW.key());
         builder(ItemTags.CROSSBOW_ENCHANTABLE).add(ModItems.FORGED_CROSSBOW.key());
-        builder(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FORGED_BOW.key(), ModItems.FORGED_CROSSBOW.key());
+        builder(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FORGED_BOW.key()).add(ModItems.FORGED_CROSSBOW.key());
     }
 }
