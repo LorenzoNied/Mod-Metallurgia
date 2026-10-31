@@ -1196,11 +1196,20 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Interactive bench: blade, guard and leather go on one by one; 3 rivets struck on the beat make the longsword with +6 purity. */
+    /**
+     * Weapon and Tool Bench: blade, guard and grip go on one by one; a perfect minigame (score 100) makes the longsword
+     * with +8 purity; a sloppy one (score 20) leaves the parts loose (-10% durability). The bench is two blocks wide.
+     */
     @GameTest(maxTicks = 200)
     public void interactiveBench(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 1, 1);
-        helper.setBlock(pos, ModBlocks.SMITHING_BENCH.get().defaultBlockState());
+        var block = (com.metallurgia.forging.WeaponBenchBlock) ModBlocks.SMITHING_BENCH.get();
+        var state = block.defaultBlockState();
+        BlockPos headPos = pos.relative(com.metallurgia.forging.WeaponBenchBlock.toHead(state));
+        helper.setBlock(pos, state);
+        helper.setBlock(headPos, state.setValue(com.metallurgia.forging.WeaponBenchBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+        helper.assertTrue(com.metallurgia.forging.WeaponBenchBlock.main(helper.getBlockState(headPos), helper.absolutePos(headPos)).equals(helper.absolutePos(pos)),
+                "The right half points to the half that keeps the parts");
         var bench = helper.getBlockEntity(pos, com.metallurgia.forging.SmithingBenchBlockEntity.class);
         var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         ItemStack leather = new ItemStack(ModItems.LEATHER_GRIP.get(), 5);
@@ -1208,22 +1217,27 @@ public class ModGameTests {
                 "Parts go on the bench");
         helper.assertTrue(leather.getCount() == 4, "Only one leather is taken from the stack");
         helper.assertTrue(bench.result(player) != null && bench.result(player).is(ModItems.FORGED.get(ForgedKind.LONGSWORD).get()), "The parts make a longsword");
-        // Strike exactly on the beat three times (the rhythm starts at the first strike).
-        helper.runAfterDelay(1, () -> bench.strike(helper.getLevel(), player));
-        helper.runAfterDelay(1 + com.metallurgia.forging.SmithingBenchBlockEntity.BEAT, () -> bench.strike(helper.getLevel(), player));
-        helper.runAfterDelay(1 + 2 * com.metallurgia.forging.SmithingBenchBlockEntity.BEAT, () -> {
-            bench.strike(helper.getLevel(), player);
-            helper.assertTrue(bench.parts().isEmpty(), "After 3 rivets the bench is empty");
-            boolean found = false;
-            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-                ItemStack s = player.getInventory().getItem(i);
-                if (s.is(ModItems.FORGED.get(ForgedKind.LONGSWORD).get())) {
-                    found = s.getOrDefault(ModDataComponents.PURITY.get(), 0) == 36;
-                }
-            }
-            helper.assertTrue(found, "The player gets the longsword with 30 + 6 purity");
-            helper.succeed();
-        });
+        helper.assertTrue(bench.assemble(helper.getLevel(), player, 100), "A perfect minigame makes the item");
+        helper.assertTrue(bench.parts().isEmpty(), "The bench is empty afterwards");
+        ItemStack fine = ItemStack.EMPTY;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (player.getInventory().getItem(i).is(ModItems.FORGED.get(ForgedKind.LONGSWORD).get())) fine = player.getInventory().removeItemNoUpdate(i);
+        }
+        helper.assertTrue(fine.getOrDefault(ModDataComponents.PURITY.get(), 0) == 30 + com.metallurgia.forging.SmithingBenchBlockEntity.MAX_FIT_PURITY,
+                "The player gets the longsword with 30 + 8 purity, got " + fine.getOrDefault(ModDataComponents.PURITY.get(), 0));
+        // The same parts, put together badly.
+        bench.addPart(part(Metal.IRON, "longsword_blade", 30, false, 1));
+        bench.addPart(part(Metal.COPPER, "guard", 10, false, 1));
+        bench.addPart(leather);
+        helper.assertTrue(bench.assemble(helper.getLevel(), player, 20), "A sloppy minigame still makes the item");
+        ItemStack sloppy = ItemStack.EMPTY;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (player.getInventory().getItem(i).is(ModItems.FORGED.get(ForgedKind.LONGSWORD).get())) sloppy = player.getInventory().getItem(i);
+        }
+        helper.assertTrue(sloppy.getMaxDamage() < fine.getMaxDamage(),
+                "Loose parts: less durability (" + sloppy.getMaxDamage() + " vs " + fine.getMaxDamage() + ")");
+        helper.assertTrue(sloppy.getOrDefault(ModDataComponents.PURITY.get(), 0) < fine.getOrDefault(ModDataComponents.PURITY.get(), 0), "...and less purity");
+        helper.succeed();
     }
 
     /** Fantasy weapons: scythe, trident (with Loyalty), chakram, claws, lance and double blade are all assembled from their cast heads. */

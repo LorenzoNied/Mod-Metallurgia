@@ -8,6 +8,13 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "metallurgia:smithing_bench",
+            "state": {
+              "part": "foot"
+            }
+          },
           "name": "metallurgia:smithing_bench"
         }
       ],

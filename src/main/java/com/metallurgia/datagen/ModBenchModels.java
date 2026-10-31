@@ -5,7 +5,11 @@ import com.metallurgia.registry.ModBlocks;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import com.metallurgia.forging.WeaponBenchBlock;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
@@ -19,12 +23,30 @@ public final class ModBenchModels {
     private ModBenchModels() {}
 
     public static void register(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        bench(blockModels, itemModels, ModBlocks.SMITHING_BENCH.get(), "smithing_bench");
+        weaponBench(blockModels, itemModels);
         bench(blockModels, itemModels, ModBlocks.ARCHERY_BENCH.get(), "archery_bench");
         bench(blockModels, itemModels, ModBlocks.METALWORKING_TABLE.get(), "metalworking_table");
         bench(blockModels, itemModels, ModBlocks.SHAPING_TABLE.get(), "shaping_table");
         bench(blockModels, itemModels, ModBlocks.CRUSHER.get(), "crusher");
         bench(blockModels, itemModels, ModBlocks.DRAWPLATE.get(), "drawplate");
+    }
+
+    /** The Weapon and Tool Bench: two halves made facing north (the HEAD half to the west), turned by facing; the item shows both. */
+    private static void weaponBench(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        Block block = ModBlocks.SMITHING_BENCH.get();
+        Identifier foot = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/weapon_bench_foot");
+        Identifier head = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/weapon_bench_head");
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(WeaponBenchBlock.FACING, WeaponBenchBlock.PART)
+                .generate((facing, part) -> {
+                    MultiVariant variant = BlockModelGenerators.plainVariant(part == BedPart.HEAD ? head : foot);
+                    return switch (facing) {
+                        case EAST -> variant.with(BlockModelGenerators.Y_ROT_90);
+                        case SOUTH -> variant.with(BlockModelGenerators.Y_ROT_180);
+                        case WEST -> variant.with(BlockModelGenerators.Y_ROT_270);
+                        default -> variant;
+                    };
+                })));
+        itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/weapon_bench_item")));
     }
 
     private static void bench(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String name) {

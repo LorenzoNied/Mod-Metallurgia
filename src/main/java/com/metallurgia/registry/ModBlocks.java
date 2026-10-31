@@ -7,7 +7,6 @@ import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlock;
 import com.metallurgia.crafting.MetalworkingTableBlock;
 import com.metallurgia.forging.ForgingAnvilBlock;
-import com.metallurgia.forging.SmithingBenchBlock;
 import com.metallurgia.furnace.BellowsBlock;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
@@ -124,7 +123,8 @@ public final class ModBlocks {
 
     // ---- assembly (phase 10) ----
 
-    public static final DeferredBlock<SmithingBenchBlock> SMITHING_BENCH = BLOCKS.registerBlock("smithing_bench", SmithingBenchBlock::new,
+    // The Weapon and Tool Bench (two blocks wide; it kept the old smithing bench id).
+    public static final DeferredBlock<com.metallurgia.forging.WeaponBenchBlock> SMITHING_BENCH = BLOCKS.registerBlock("smithing_bench", com.metallurgia.forging.WeaponBenchBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
 
     // ---- bellows (phase 6) ----

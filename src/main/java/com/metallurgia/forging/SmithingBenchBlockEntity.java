@@ -31,13 +31,16 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The interactive smithing bench. Parts are laid on it one by one (right-click); when they make an
- * assembly recipe, a spark pulses every {@link #BEAT} ticks and the smith hammers {@link #RIVETS}
+ * The parts on a bench. Parts are laid on it one by one (right-click). On the Archery Bench, when they
+ * make an assembly recipe, a spark pulses every {@link #BEAT} ticks and the smith hammers {@link #RIVETS}
  * rivets: a strike on the spark is perfect (+2 purity), off the beat the rivet is loose (-5% durability).
- * After the last rivet the finished item pops out with the smith's mark and experience.
+ * On the Weapon and Tool Bench the parts are put together in a minigame instead ({@link #assemble}).
+ * Then the finished item pops out with the smith's mark and experience.
  */
 public class SmithingBenchBlockEntity extends BlockEntity {
     public static final int MAX_PARTS = 9, RIVETS = 3, BEAT = 16, WINDOW = 4;
+    /** Purity a perfect assembly minigame adds to the parts (Weapon and Tool Bench). */
+    public static final int MAX_FIT_PURITY = 8;
 
     private final List<ItemStack> parts = new ArrayList<>();
     private int rivets;          // rivets struck so far
@@ -123,8 +126,21 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         return message;
     }
 
+    /**
+     * The Weapon and Tool Bench minigame is over: score 0-100 (how well the parts were fitted and the pins driven).
+     * A good job adds up to +{@link #MAX_FIT_PURITY} purity; a sloppy one leaves the parts loose (-5% durability each).
+     * Returns false if the parts no longer make anything.
+     */
+    public boolean assemble(ServerLevel level, Player smith, int score) {
+        if (result(smith) == null) return false;
+        score = Math.max(0, Math.min(100, score));
+        bonusPurity = Math.round(score * MAX_FIT_PURITY / 100F);
+        loose = score < 30 ? 2 : score < 55 ? 1 : 0;
+        return finish(level, smith);
+    }
+
     /** All rivets in: the item is made (purity from the parts plus perfect rivets, durability minus loose ones). */
-    private void finish(ServerLevel level, Player smith) {
+    private boolean finish(ServerLevel level, Player smith) {
         List<ItemStack> boosted = new ArrayList<>();
         for (ItemStack part : parts) {
             ItemStack copy = part.copy();
@@ -133,9 +149,9 @@ public class SmithingBenchBlockEntity extends BlockEntity {
             }
             boosted.add(copy);
         }
-                ItemStack item = AssemblyRecipe.find(boosted, level.registryAccess(), SmithSkill.level(smith), archery());
-        if (item == null) return;
-        if (loose > 0 && item.isDamageableItem()) item.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,
+        ItemStack item = AssemblyRecipe.find(boosted, level.registryAccess(), SmithSkill.level(smith), archery());
+        if (item == null) return false;
+        if (loose > 0 && item.has(net.minecraft.core.component.DataComponents.MAX_DAMAGE)) item.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,
                 Math.max(1, Math.round(item.getMaxDamage() * (1 - 0.05F * loose))));
         MakersMark.apply(item, smith);
                 if (item.has(ModDataComponents.CAST_METAL.get()) && item.has(ModDataComponents.PURITY.get())) {
@@ -147,6 +163,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         smith.getInventory().placeItemBackInInventory(item, Prediction.SERVER_ONLY);
         level.playSound(null, worldPosition, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.1);
+        return true;
     }
 
     private void restart() {

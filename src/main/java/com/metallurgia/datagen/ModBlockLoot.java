@@ -50,7 +50,7 @@ public class ModBlockLoot extends FabricBlockLootSubProvider {
         // A showcase: either half broken by the player drops it (the other half just goes).
         com.metallurgia.registry.ModSpecimens.LARGE.values().forEach(block -> dropSelf(block.get()));
         dropSelf(ModBlocks.FORGING_ANVIL.get());
-        dropSelf(ModBlocks.SMITHING_BENCH.get());
+        add(ModBlocks.SMITHING_BENCH.get(), block -> createSinglePropConditionTable(block, com.metallurgia.forging.WeaponBenchBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.FOOT)); // two halves, one bench
         dropSelf(ModBlocks.METALWORKING_TABLE.get());
         // The forge (crucibles have no loot table: their block entity drops the crucible with what is inside).
         for (var block : java.util.List.of(ModBlocks.BELLOWS, ModBlocks.FORGE_HEARTH, ModBlocks.FORGE_GRILL,

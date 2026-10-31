@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:block/bench/smithing_bench"
+    "model": "metallurgia:block/bench/weapon_bench_item"
   }
 }

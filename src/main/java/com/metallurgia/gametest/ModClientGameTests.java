@@ -249,7 +249,11 @@ public class ModClientGameTests implements FabricClientGameTest {
                     level.setBlockAndUpdate(p, p.getY() == base.getY() - 1 ? Blocks.SPRUCE_PLANKS.defaultBlockState() : Blocks.AIR.defaultBlockState());
                 }
                 var row = List.of(ModBlocks.SMITHING_BENCH, ModBlocks.ARCHERY_BENCH, ModBlocks.METALWORKING_TABLE, ModBlocks.SHAPING_TABLE, ModBlocks.CRUSHER, ModBlocks.DRAWPLATE, ModBlocks.LAPIDARY_TABLE);
-                for (int i = 0; i < row.size(); i++) level.setBlockAndUpdate(base.offset(-6 + i * 2, 0, 2), row.get(i).get().defaultBlockState());
+                for (int i = 1; i < row.size(); i++) level.setBlockAndUpdate(base.offset(-6 + i * 2, 0, 2), row.get(i).get().defaultBlockState());
+                // The Weapon and Tool Bench is two blocks wide: its front to the camera, the right half to the east.
+                BlockState bench = ModBlocks.SMITHING_BENCH.get().defaultBlockState().setValue(com.metallurgia.forging.WeaponBenchBlock.FACING, Direction.SOUTH);
+                level.setBlockAndUpdate(base.offset(-7, 0, 2), bench);
+                level.setBlockAndUpdate(base.offset(-6, 0, 2), bench.setValue(com.metallurgia.forging.WeaponBenchBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
                 return base;
             });
             look(world, benches, 0.5, 1.6, 7.5, 180, 22);
@@ -258,6 +262,20 @@ public class ModClientGameTests implements FabricClientGameTest {
             look(world, benches, -3.5, 1.2, 4.6, 200, 30);
             context.waitTicks(10);
             context.takeScreenshot("metallurgia_benches_close");
+            // The assembly minigame of the Weapon and Tool Bench, with a longsword's parts lying loose.
+            context.setScreen(() -> {
+                var mc = net.minecraft.client.Minecraft.getInstance();
+                var menu = new com.metallurgia.forging.WeaponBenchMenu(0, mc.player.getInventory());
+                var blade = com.metallurgia.casting.CastPieces.cold(Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey("longsword_blade"));
+                var guard = com.metallurgia.casting.CastPieces.cold(Metal.COPPER, com.metallurgia.registry.ModRegistries.shapeKey("guard"));
+                menu.getSlot(0).set(blade);
+                menu.getSlot(1).set(guard);
+                menu.getSlot(2).set(ModItems.LEATHER_GRIP.toStack());
+                return new com.metallurgia.client.WeaponBenchScreen(menu, mc.player.getInventory(), net.minecraft.network.chat.Component.translatable("container.metallurgia.smithing_bench"));
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("metallurgia_weapon_bench_minigame");
+            context.setScreen(() -> null);
             look(world, forge, 0.5, 0, 8.5, 180, 0);
 
             // The display blocks in a row, each with an iron sword (to check the items sit right).

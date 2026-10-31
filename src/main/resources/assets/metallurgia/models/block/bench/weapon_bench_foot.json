@@ -1,0 +1,333 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "top": "metallurgia:block/bench_top",
+  "beam": "metallurgia:block/bench_wood",
+  "iron": "metallurgia:block/forge_iron",
+  "leather": "metallurgia:block/forge_leather",
+  "handle": "metallurgia:block/forge_wood",
+  "particle": "#top"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    13,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#top"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#top"
+    },
+    "south": {
+     "texture": "#top"
+    },
+    "west": {
+     "texture": "#top"
+    },
+    "east": {
+     "texture": "#top"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10.5,
+    1
+   ],
+   "to": [
+    16,
+    13,
+    2.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#beam"
+    },
+    "up": {
+     "texture": "#beam"
+    },
+    "north": {
+     "texture": "#beam"
+    },
+    "south": {
+     "texture": "#beam"
+    },
+    "west": {
+     "texture": "#beam"
+    },
+    "east": {
+     "texture": "#beam"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10.5,
+    13.5
+   ],
+   "to": [
+    16,
+    13,
+    15
+   ],
+   "faces": {
+    "down": {
+     "texture": "#beam"
+    },
+    "up": {
+     "texture": "#beam"
+    },
+    "north": {
+     "texture": "#beam"
+    },
+    "south": {
+     "texture": "#beam"
+    },
+    "west": {
+     "texture": "#beam"
+    },
+    "east": {
+     "texture": "#beam"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    3,
+    2.5
+   ],
+   "to": [
+    16,
+    4.5,
+    13.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#beam"
+    },
+    "up": {
+     "texture": "#beam"
+    },
+    "north": {
+     "texture": "#beam"
+    },
+    "south": {
+     "texture": "#beam"
+    },
+    "west": {
+     "texture": "#beam"
+    },
+    "east": {
+     "texture": "#beam"
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    13,
+    3.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#beam"
+    },
+    "up": {
+     "texture": "#beam"
+    },
+    "north": {
+     "texture": "#beam"
+    },
+    "south": {
+     "texture": "#beam"
+    },
+    "west": {
+     "texture": "#beam"
+    },
+    "east": {
+     "texture": "#beam"
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    0,
+    12.5
+   ],
+   "to": [
+    15,
+    13,
+    15
+   ],
+   "faces": {
+    "down": {
+     "texture": "#beam"
+    },
+    "up": {
+     "texture": "#beam"
+    },
+    "north": {
+     "texture": "#beam"
+    },
+    "south": {
+     "texture": "#beam"
+    },
+    "west": {
+     "texture": "#beam"
+    },
+    "east": {
+     "texture": "#beam"
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    3,
+    3.5
+   ],
+   "to": [
+    15,
+    4.5,
+    12.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#beam"
+    },
+    "up": {
+     "texture": "#beam"
+    },
+    "north": {
+     "texture": "#beam"
+    },
+    "south": {
+     "texture": "#beam"
+    },
+    "west": {
+     "texture": "#beam"
+    },
+    "east": {
+     "texture": "#beam"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    16,
+    11.5
+   ],
+   "to": [
+    14.5,
+    17.5,
+    14
+   ],
+   "faces": {
+    "down": {
+     "texture": "#leather"
+    },
+    "up": {
+     "texture": "#leather"
+    },
+    "north": {
+     "texture": "#leather"
+    },
+    "south": {
+     "texture": "#leather"
+    },
+    "west": {
+     "texture": "#leather"
+    },
+    "east": {
+     "texture": "#leather"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    16,
+    12.5
+   ],
+   "to": [
+    5,
+    18.5,
+    14.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#handle"
+    },
+    "up": {
+     "texture": "#handle"
+    },
+    "north": {
+     "texture": "#handle"
+    },
+    "south": {
+     "texture": "#handle"
+    },
+    "west": {
+     "texture": "#handle"
+    },
+    "east": {
+     "texture": "#handle"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    16.75,
+    13
+   ],
+   "to": [
+    10,
+    17.75,
+    14
+   ],
+   "faces": {
+    "down": {
+     "texture": "#handle"
+    },
+    "up": {
+     "texture": "#handle"
+    },
+    "north": {
+     "texture": "#handle"
+    },
+    "south": {
+     "texture": "#handle"
+    },
+    "west": {
+     "texture": "#handle"
+    },
+    "east": {
+     "texture": "#handle"
+    }
+   }
+  }
+ ]
+}

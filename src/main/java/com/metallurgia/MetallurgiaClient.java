@@ -7,7 +7,7 @@ import com.metallurgia.client.ForgingAnvilRenderer;
 import com.metallurgia.client.ForgingScreen;
 import com.metallurgia.client.GuideScreen;
 import com.metallurgia.client.ShapingTableScreen;
-import com.metallurgia.client.SmithingBenchScreen;
+import com.metallurgia.client.WeaponBenchScreen;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.forging.Quality;
 import com.metallurgia.guide.OpenGuidePayload;
@@ -127,7 +127,7 @@ public class MetallurgiaClient implements ClientModInitializer {
     private static void registerScreens() {
         MenuScreens.register(ModMenus.SHAPING_TABLE.get(), ShapingTableScreen::new);
         MenuScreens.register(ModMenus.FORGING.get(), ForgingScreen::new);
-        MenuScreens.register(ModMenus.SMITHING_BENCH.get(), SmithingBenchScreen::new);
+        MenuScreens.register(ModMenus.SMITHING_BENCH.get(), WeaponBenchScreen::new);
         MenuScreens.register(ModMenus.METALWORKING.get(), MetalworkingScreen::new);
     }
 

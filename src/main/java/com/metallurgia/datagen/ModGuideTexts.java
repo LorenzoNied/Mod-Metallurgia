@@ -99,11 +99,12 @@ public final class ModGuideTexts {
         t("anvil.4", "Martelo de metal melhor = zona maior e marcador lento. Perfeitos seguidos: +1% por golpe (até +15%).",
                 "Better metal hammer = wider zone, slower marker. Perfects in a row: +1% each (up to +15%).");
 
-        t("assembly.title", "Têmpera e Montagem", "Quenching and Assembly");
-        t("assembly.1", "Peça quente no caldeirão com água = +10% de durabilidade.", "Hot piece in a water cauldron = +10% durability.");
-                t("assembly.2", "Na Bancada de Ferreiro: clique com cada peça (lâmina, guarda, couro, gravetos...) para pôr em cima dela. Quando formar o item, sai uma faísca no ritmo: bata 3 rebites com o martelo, um a cada faísca. No tempo = +2 de pureza; fora = rebite frouxo (-5% de durabilidade). Mão vazia tira a última peça.",
-                "On the Smithing Bench: click with each part (blade, guard, leather, sticks...) to lay it on top. When they make the item, a spark pulses: strike 3 rivets with the hammer, one per spark. On time = +2 purity; off time = loose rivet (-5% durability). An empty hand takes the last part back.");
-        t("assembly.3", "O metal da peça principal decide os números; a qualidade multiplica.", "The main part's metal sets the numbers; quality multiplies them.");
+        t("assembly.title", "Bancada de Armas e Ferramentas", "Weapon and Tool Bench");
+        t("assembly.1", "A bancada ocupa 2 blocos. Clique nela com cada parte forjada (lâmina, guarda, empunhadura, cabo, haste...) para pôr em cima; mão vazia tira a última.",
+                "The bench is 2 blocks wide. Click it with each forged part (blade, guard, grip, handle, shaft...) to lay it on top; an empty hand takes the last one back.");
+        t("assembly.2", "Quando as partes formam o item, clique com o martelo: arraste cada parte até o seu contorno (quanto mais perto, melhor) e crave 3 pinos no amarelo. Montagem perfeita = +8 de pureza; malfeita = partes frouxas (até -10% de durabilidade).",
+                "When the parts make the item, click with the hammer: drag each part onto its outline (the closer, the better) and drive 3 pins on the yellow. A perfect job = +8 purity; a sloppy one = loose parts (up to -10% durability).");
+        t("assembly.3", "O metal da peça principal decide os números; a qualidade multiplica. Peça forjada endurecida na água = +10% de durabilidade.", "The main part's metal sets the numbers; quality multiplies them. A forged piece hardened in water = +10% durability.");
 
         t("weapons.title", "Armas", "Weapons");
         t("weapons.1", "Cada arma tem uma habilidade. Armas de duas mãos ficam lentas com algo na outra mão.",

@@ -1,0 +1,134 @@
+package com.metallurgia.forging;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModMenus;
+import com.metallurgia.registry.ModRegistries;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * The assembly minigame of the Weapon and Tool Bench. The parts on the bench are shown to the client
+ * through hidden slots, the main part (blade, head...) first. The client plays the minigame (fitting
+ * every part on its outline, then driving the pins on time) and sends its score 0-100 as a menu
+ * button; the server makes the item with it (see {@link SmithingBenchBlockEntity#assemble}).
+ */
+public class WeaponBenchMenu extends AbstractContainerMenu {
+    public static final int DATA_DIFFICULTY = 0; // metal tier of the main part: faster pins
+    public static final int DATA_COUNT = 1;
+
+    private final @Nullable SmithingBenchBlockEntity bench;
+    private final SimpleContainer shown = new SimpleContainer(SmithingBenchBlockEntity.MAX_PARTS);
+    private final ContainerData data;
+
+    // Client side
+    public WeaponBenchMenu(int containerId, Inventory inventory) {
+        super(ModMenus.SMITHING_BENCH.get(), containerId);
+        this.bench = null;
+        this.data = new SimpleContainerData(DATA_COUNT);
+        addSlots();
+        addDataSlots(data);
+    }
+
+    // Server side
+    public WeaponBenchMenu(int containerId, Inventory inventory, SmithingBenchBlockEntity bench) {
+        super(ModMenus.SMITHING_BENCH.get(), containerId);
+        this.bench = bench;
+        ServerLevel level = (ServerLevel) bench.getLevel();
+        List<ItemStack> parts = ordered(bench.parts(), level);
+        for (int i = 0; i < parts.size(); i++) shown.setItem(i, parts.get(i).copy());
+        int tier = 1;
+        var metal = parts.isEmpty() ? null : parts.getFirst().get(ModDataComponents.CAST_METAL.get());
+        if (metal != null) {
+            tier = level.registryAccess().lookupOrThrow(ModRegistries.METAL).get(ModRegistries.key(metal)).map(h -> h.value().tier()).orElse(1);
+        }
+        this.data = new SimpleContainerData(DATA_COUNT);
+        data.set(DATA_DIFFICULTY, tier);
+        addSlots();
+        addDataSlots(data);
+    }
+
+    /** Main parts first, then the other cast parts (guard...), then the rest (grip, handle, shaft...). */
+    private static List<ItemStack> ordered(List<ItemStack> parts, ServerLevel level) {
+        AssemblyRecipe recipe = AssemblyRecipe.findRecipe(parts, level.registryAccess(), false);
+        List<ItemStack> main = new ArrayList<>(), cast = new ArrayList<>(), rest = new ArrayList<>();
+        for (ItemStack part : parts) {
+            if (recipe != null && recipe.isMainPart(part)) main.add(part);
+            else if (part.has(ModDataComponents.CAST_METAL.get())) cast.add(part);
+            else rest.add(part);
+        }
+        main.addAll(cast);
+        main.addAll(rest);
+        return main;
+    }
+
+    // The slots are only there to send the parts to the client: never drawn, never clicked.
+    private void addSlots() {
+        for (int i = 0; i < shown.getContainerSize(); i++) {
+            addSlot(new Slot(shown, i, -1000, -1000) {
+                @Override
+                public boolean mayPickup(Player player) {
+                    return false;
+                }
+
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return false;
+                }
+
+                @Override
+                public boolean isActive() {
+                    return false;
+                }
+            });
+        }
+    }
+
+    /** The parts in fitting order (client side: as the server sent them). */
+    public List<ItemStack> parts() {
+        List<ItemStack> parts = new ArrayList<>();
+        for (int i = 0; i < shown.getContainerSize(); i++) {
+            if (!shown.getItem(i).isEmpty()) parts.add(shown.getItem(i));
+        }
+        return parts;
+    }
+
+    public int difficulty() {
+        return Math.max(1, Math.min(5, data.get(DATA_DIFFICULTY)));
+    }
+
+    /** The finished minigame: button = score 0-100. */
+    @Override
+    public boolean clickMenuButton(Player player, int buttonId) {
+        if (buttonId < 0 || buttonId > 100) return false;
+        if (bench == null || !(player.level() instanceof ServerLevel level)) return true;
+        ItemStack hammer = player.getMainHandItem();
+        if (!SmithHammerItem.isHammer(hammer)) return false;
+        if (bench.assemble(level, player, buttonId)) hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
+        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) serverPlayer.closeContainer();
+        return true;
+    }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int slotIndex) {
+        return ItemStack.EMPTY;
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return bench == null || (!bench.isRemoved() && !bench.parts().isEmpty()
+                && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(bench.getBlockPos())) < 64);
+    }
+}

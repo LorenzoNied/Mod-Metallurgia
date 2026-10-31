@@ -3,7 +3,7 @@ package com.metallurgia.registry;
 import com.metallurgia.crafting.MetalworkingMenu;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.forging.ForgingMenu;
-import com.metallurgia.forging.SmithingBenchMenu;
+import com.metallurgia.forging.WeaponBenchMenu;
 import com.metallurgia.mold.ShapingTableMenu;
 
 import net.minecraft.core.registries.Registries;
@@ -22,8 +22,8 @@ public final class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<ForgingMenu>> FORGING =
             MENUS.register("forging", () -> new MenuType<>(ForgingMenu::new, FeatureFlags.VANILLA_SET));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<SmithingBenchMenu>> SMITHING_BENCH =
-            MENUS.register("smithing_bench", () -> new MenuType<>(SmithingBenchMenu::new, FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<MenuType<?>, MenuType<WeaponBenchMenu>> SMITHING_BENCH =
+            MENUS.register("smithing_bench", () -> new MenuType<>(WeaponBenchMenu::new, FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<MetalworkingMenu>> METALWORKING =
             MENUS.register("metalworking", () -> new MenuType<>(MetalworkingMenu::new, FeatureFlags.VANILLA_SET));

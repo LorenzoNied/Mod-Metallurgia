@@ -63,9 +63,15 @@ public final class ModForgingTexts {
         add.accept("entity.metallurgia.thrown_chakram", "Chakram");
         add.accept("item.metallurgia.smith_hammer", pt ? "Martelo de Ferreiro" : "Smith's Hammer");
         add.accept("block.metallurgia.forging_anvil", pt ? "Bigorna de Forja" : "Forging Anvil");
-        add.accept("block.metallurgia.smithing_bench", pt ? "Bancada de Ferreiro" : "Smithing Bench");
+        add.accept("block.metallurgia.smithing_bench", pt ? "Bancada de Armas e Ferramentas" : "Weapon and Tool Bench");
         add.accept("container.metallurgia.forging", pt ? "Martelando" : "Hammering");
-        add.accept("container.metallurgia.smithing_bench", pt ? "Bancada de Ferreiro" : "Smithing Bench");
+        add.accept("container.metallurgia.smithing_bench", pt ? "Bancada de Armas e Ferramentas" : "Weapon and Tool Bench");
+        add.accept("gui.metallurgia.bench.fit", pt ? "Arraste cada parte até o seu contorno" : "Drag each part onto its outline");
+        add.accept("gui.metallurgia.bench.pins", pt ? "Crave os pinos no amarelo! (%s/%s)" : "Drive the pins on the yellow! (%s/%s)");
+        add.accept("gui.metallurgia.bench.fit_score", pt ? "Encaixe: %s%%" : "Fit: %s%%");
+        add.accept("gui.metallurgia.bench.pin.0", pt ? "Torto!" : "Crooked!");
+        add.accept("gui.metallurgia.bench.pin.1", pt ? "Firme" : "Firm");
+        add.accept("gui.metallurgia.bench.pin.2", pt ? "Perfeito!" : "Perfect!");
 
         add.accept("quality.metallurgia.rustic", pt ? "Rústica" : "Rustic");
         add.accept("quality.metallurgia.common", pt ? "Comum" : "Common");

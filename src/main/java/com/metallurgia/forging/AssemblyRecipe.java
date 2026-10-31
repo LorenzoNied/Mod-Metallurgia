@@ -137,6 +137,20 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         return result;
     }
 
+    /** The recipe the grid matches (at the Archery Bench or not), or null. */
+    public static @Nullable AssemblyRecipe findRecipe(List<ItemStack> grid, HolderLookup.Provider registries, boolean archery) {
+        for (var holder : registries.lookupOrThrow(ModRegistries.ASSEMBLY).listElements().toList()) {
+            AssemblyRecipe recipe = holder.value();
+            if (recipe.archery() == archery && recipe.assemble(grid, registries, 1) != null) return recipe;
+        }
+        return null;
+    }
+
+    /** A main part of this recipe: the blade, the head... */
+    public boolean isMainPart(ItemStack stack) {
+        return isMain(stack);
+    }
+
     /** Finds the recipe the grid matches, among all assembly recipes. */
     public static @Nullable ItemStack find(List<ItemStack> grid, HolderLookup.Provider registries) {
         return find(grid, registries, 1);

@@ -307,7 +307,7 @@ public final class ModMechanicTexts {
         k("guide.metallurgia.special.double_blade", "Duas lâminas: às vezes acerta duas vezes", "Two blades: sometimes hits twice");
 
         // ---- interactive smithing bench ----
-        k("metallurgia.bench.ready", "Pronto para rebitar: %s. Bata com o martelo na faísca!", "Ready to rivet: %s. Strike with the hammer on the spark!");
+        k("metallurgia.bench.ready", "Pronto para montar: %s. Clique com o martelo!", "Ready to assemble: %s. Click with the hammer!");
         k("metallurgia.bench.not_ready", "Essas peças ainda não formam nada.", "These parts do not make anything yet.");
         k("metallurgia.bench.rivet_perfect", "Rebite %s/%s: perfeito!", "Rivet %s/%s: perfect!");
         k("metallurgia.bench.rivet_loose", "Rebite %s/%s: frouxo...", "Rivet %s/%s: loose...");
