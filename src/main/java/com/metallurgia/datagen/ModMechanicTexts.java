@@ -57,8 +57,8 @@ public final class ModMechanicTexts {
         k("item.metallurgia.forged_arrow.named", "Flecha de %s", "%s Arrow");
         k("entity.metallurgia.forged_arrow", "Flecha Forjada", "Forged Arrow");
         g("arrows.title", "Flechas Forjadas", "Forged Arrows");
-        g("arrows.1", "Funda uma Ponta de Flecha (molde novo, 20 mB). Na Bancada de Ferreiro: 1 ponta + 1 graveto + 1 pena = 4 flechas. Arco e besta atiram elas.",
-                "Cast an Arrowhead (new mold, 20 mB). On the Smithing Bench: 1 head + 1 stick + 1 feather = 4 arrows. Bows and crossbows shoot them.");
+        g("arrows.1", "Funda uma Ponta de Flecha (molde novo, 20 mB). Na Bancada de Armas e Ferramentas: 1 ponta + 1 graveto + 1 pena = 4 flechas. Arco e besta atiram elas.",
+                "Cast an Arrowhead (new mold, 20 mB). On the Weapon and Tool Bench: 1 head + 1 stick + 1 feather = 4 arrows. Bows and crossbows shoot them.");
         g("arrows.2", "Metal mais forte = mais dano. Brasânio põe fogo · prata machuca mais os mortos-vivos · umbrálio cura você · lumínio faz o alvo brilhar · mithril cai menos (vai mais longe).",
                 "Stronger metal = more damage. Brasanium sets fire · silver hurts undead more · umbralium heals you · luminium makes the target glow · mithril falls less (goes farther).");
         steps("anim_arrows",
@@ -75,8 +75,8 @@ public final class ModMechanicTexts {
         g("chainmail.title", "Cota de Malha", "Chainmail");
         g("chainmail.1", "Clique na Fieira com um lingote: 4 arames. Clique com um arame: 2 anéis de malha. Funciona com qualquer metal.",
                 "Click the Drawplate with an ingot: 4 wires. Click it with a wire: 2 mail rings. Works with any metal.");
-        g("chainmail.2", "Na Bancada de Ferreiro, anéis + couro fazem a cota de malha. Protege 65% da armadura de placas, mas cada peça dá +2% de velocidade.",
-                "On the Smithing Bench, rings + leather make chainmail. It protects 65% of plate armor, but each piece gives +2% speed.");
+        g("chainmail.2", "Na Bancada de Armadura, anéis + couro fazem a cota de malha (no minigame, os anéis vão se ligando um no outro). Protege 65% da armadura de placas, mas cada peça dá +2% de velocidade.",
+                "On the Armor Bench, rings + leather make chainmail (in the minigame, the rings link up one by one). It protects 65% of plate armor, but each piece gives +2% speed.");
         steps("anim_chainmail",
                 "1. Lingote na Fieira", "1. Ingot on the Drawplate",
                 "2. Sai arame", "2. Out comes wire",
@@ -124,8 +124,8 @@ public final class ModMechanicTexts {
                 {"Os anões juram que foi roubada de suas forjas.", "The dwarves swear it was stolen from their forges."}};
         for (int i = 0; i < stories.length; i++) k("legend.metallurgia.story." + i, stories[i][0], stories[i][1]);
         g("mark.title", "Marca do Ferreiro", "Smith's Mark");
-        g("mark.1", "Tudo que você monta na Bancada de Ferreiro leva o seu nome: «Forjada por você».",
-                "Everything you assemble on the Smithing Bench carries your name: «Forged by you».");
+        g("mark.1", "Tudo que você monta nas bancadas (Armas, Armadura, Arqueiro) leva o seu nome: «Forjada por você».",
+                "Everything you assemble at the benches (Weapons, Armor, Archery) carries your name: «Forged by you».");
         g("mark.2", "Obras-primas (pureza alta) ganham um nome lendário em dourado, como «Espada Longa do Inverno Antigo», e uma frase de história.",
                 "Masterworks (high purity) get a legendary golden name, like «Longsword of the Ancient Winter», and a line of story.");
         steps("anim_masterwork",
@@ -166,8 +166,8 @@ public final class ModMechanicTexts {
         g("decor.title", "Forja Decorativa", "Decorative Metalwork");
         g("decor.1", "Moldes novos: Grade, Elo de Corrente, Armação de Lanterna e Portão. Funda no metal que quiser.",
                 "New molds: Bars, Chain Link, Lantern Frame and Gate. Cast them in any metal you like.");
-        g("decor.2", "Na Bancada de Ferreiro: 1 grade = 8 Grades · 1 elo = 2 Correntes · 1 armação + 1 tocha = 1 Lanterna · 1 portão + 2 gravetos = 1 Portão. Cada bloco fica com a cor do metal.",
-                "On the Smithing Bench: 1 bars piece = 8 Bars · 1 link = 2 Chains · 1 frame + 1 torch = 1 Lantern · 1 gate piece + 2 sticks = 1 Gate. Each block has its metal's color.");
+        g("decor.2", "Na Bancada de Armas e Ferramentas: 1 grade = 8 Grades · 1 elo = 2 Correntes · 1 armação + 1 tocha = 1 Lanterna · 1 portão + 2 gravetos = 1 Portão. Cada bloco fica com a cor do metal.",
+                "On the Weapon and Tool Bench: 1 bars piece = 8 Bars · 1 link = 2 Chains · 1 frame + 1 torch = 1 Lantern · 1 gate piece + 2 sticks = 1 Gate. Each block has its metal's color.");
         steps("anim_decor",
                 "Grades", "Bars",
                 "Correntes", "Chains",
@@ -237,8 +237,8 @@ public final class ModMechanicTexts {
         g("gems.title", "Pedras e Cristais", "Gems and Crystals");
         g("gems.1", "Pedras não derretem no cadinho: são lapidadas. Coloque pedras brutas na Mesa de Lapidação (um tipo por vez), escolha o corte com agachado + clique e bata com o Cinzel no brilho: 5 golpes fazem a peça. Golpe no brilho = corte limpo (mais qualidade); fora dele a pedra lasca.",
                 "Gems do not melt in a crucible: they are cut. Put rough gems on the Lapidary Table (one kind at a time), pick the cut with sneak + click and strike with the Chisel on the sparkle: 5 strikes make the piece. A strike on the sparkle = a clean cut (better quality); off it the stone chips.");
-        g("gems.2", "Cortes: placa (2 pedras), guarda, lâminas de espada, adaga, ponta de flecha e núcleo de acessório. Monte as peças na Bancada de Ferreiro como as de metal: placas + rebites + couro = armadura; lâmina + guarda + couro = espada.",
-                "Cuts: plate (2 gems), guard, sword blades, dagger, arrowhead and accessory core. Assemble them on the Smithing Bench like metal pieces: plates + rivets + leather = armor; blade + guard + leather = sword.");
+        g("gems.2", "Cortes: placa (2 pedras), guarda, lâminas de espada, adaga, ponta de flecha e núcleo de acessório. Monte as peças como as de metal: placas + rebites + couro = armadura (Bancada de Armadura); lâmina + guarda + empunhadura = espada (Bancada de Armas).",
+                "Cuts: plate (2 gems), guard, sword blades, dagger, arrowhead and accessory core. Assemble them like metal pieces: plates + rivets + leather = armor (Armor Bench); blade + guard + grip = sword (Weapon Bench).");
         g("gems.3", "Onde achar: Jade nas selvas, Rubi nos desertos e badlands, Safira nos oceanos e praias, Topázio nas savanas e colinas. Esmeralda, Ametista e Quartzo são os do Minecraft. Cristais mágicos: Sangue (floresta carmesim), Solar (deltas de basalto), Espiritual (vale das almas), Etéreo e do Vazio (ilhas do End), Glacial (picos gelados, bem fundo).",
                 "Where to find them: Jade in jungles, Ruby in deserts and badlands, Sapphire in oceans and beaches, Topaz in savannas and hills. Emerald, Amethyst and Quartz are Minecraft's. Magic crystals: Blood (crimson forest), Solar (basalt deltas), Spirit (soul sand valley), Ethereal and Void (End islands), Glacial (frozen peaks, deep down).");
         g("gems.4", "Armadura completa: Jade regenera, Rubi dá força, Safira respira na água e nada rápido, Topázio dá velocidade, Esmeralda dá Herói da Vila, Ametista dá visão noturna, Quartzo dá pressa. Etéreo: pulo alto e plana; Sangue: rouba vida; Vazio: 25% de chance de escapar teleportando; Solar: imune a fogo; Glacial: congela quem bate; Espiritual: resistência.",
@@ -278,13 +278,13 @@ public final class ModMechanicTexts {
         k("accessory.metallurgia.needs_set", "Só funciona com a armadura lendária completa", "Works only with a full legendary armor set");
         k("accessory.metallurgia.guardian_angel.saved", "Seu anjo guardião te salvou!", "Your guardian angel saved you!");
         g("accessories.title", "Acessórios", "Accessories");
-        g("accessories.1", "O inventário tem 2 slots de acessório, acima da mão secundária. Um acessório só funciona com a armadura lendária completa (4 peças do mesmo metal lendário), e o efeito aparece em volta de você na cor desse metal. Os acessórios não caem quando você morre.",
-                "The inventory has 2 accessory slots, above the off hand. An accessory works only with a full legendary armor set (4 pieces of the same legendary metal), and its effect shows around you in that metal's color. Accessories stay with you when you die.");
-        g("accessories.2", "Funda um Núcleo de Acessório (molde novo) de metal lendário. Na Bancada de Ferreiro, coloque o núcleo e a peça extra do efeito e bata os rebites.",
-                "Cast an Accessory Core (new mold) of a legendary metal. On the Smithing Bench, lay the core and the effect's extra part and strike the rivets.");
+        g("accessories.1", "O inventário tem 2 slots de acessório de poder, acima da mão secundária, e 4 de visual (cabelo, capa, asas e enfeite, veja o próximo capítulo). Um acessório de poder só funciona com a armadura lendária completa (4 peças do mesmo metal lendário), e o efeito aparece em volta de você na cor desse metal. Os acessórios não caem quando você morre.",
+                "The inventory has 2 power accessory slots, above the off hand, and 4 looks slots (hair, cape, wings and ornament, see the next chapter). A power accessory works only with a full legendary armor set (4 pieces of the same legendary metal), and its effect shows around you in that metal's color. Accessories stay with you when you die.");
+        g("accessories.2", "Funda um Núcleo de Acessório (molde novo) de metal lendário. Na Bancada de Armadura, coloque o núcleo e a peça extra do efeito e clique com o martelo: encaixe e rebites.",
+                "Cast an Accessory Core (new mold) of a legendary metal. At the Armor Bench, lay the core and the effect's extra part and click with the hammer: fit them and drive the rivets.");
         g("archery.title", "Arcos e Bestas", "Bows and Crossbows");
-        g("archery.1", "Funda 2 Braços de Arco (molde novo). Na Bancada de Arqueiro, coloque as peças e bata os rebites na faísca, como na Bancada de Ferreiro.",
-                "Cast 2 Bow Limbs (new mold). On the Archery Bench, lay the parts and strike the rivets on the spark, like on the Smithing Bench.");
+        g("archery.1", "Funda 2 Braços de Arco (molde novo). Na Bancada de Arqueiro, coloque as peças e bata os rebites com o martelo quando sair a faísca.",
+                "Cast 2 Bow Limbs (new mold). On the Archery Bench, lay the parts and strike the rivets with the hammer when the spark shows.");
         g("archery.2", "Arco: 2 braços + linha (ou 1 arame da Fieira) + couro. Besta: 1 braço + linha + gancho + 2 gravetos. Cada nível do metal: +8% de dano na flecha e +6% de velocidade para puxar.",
                 "Bow: 2 limbs + string (or 1 wire from the Drawplate) + leather. Crossbow: 1 limb + string + tripwire hook + 2 sticks. Each metal level: +8% arrow damage and +6% faster draw.");
         steps("anim_archery",

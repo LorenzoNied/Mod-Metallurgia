@@ -416,6 +416,7 @@ public class GuideScreen extends Screen {
             var holder = ModItems.ACCESSORIES.get(effect);
             if (holder == null) continue;
             net.minecraft.world.item.Item result = holder.get();
+            if (effect.isArmorAdornment()) continue; // the looks have their own chapter
             AssemblyRecipe recipe = com.metallurgia.guide.GuideRecipes.recipe(registries, result);
             if (recipe == null) continue;
             layout.y += 2;

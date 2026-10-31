@@ -65,7 +65,7 @@ public final class GuideBook {
             java.util.Map.entry("arrows", new Unlock(3, null)), java.util.Map.entry("skills", new Unlock(4, null)),
             // The forging steps open as the player gets there: molds after the first metal melts, recipes after the first cast piece.
             java.util.Map.entry("molds", new Unlock(FLAG_ONLY, "flag:melted")), java.util.Map.entry("casting", new Unlock(FLAG_ONLY, "flag:melted")),
-            java.util.Map.entry("parts", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("assembly", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("armor_bench", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("tools", new Unlock(FLAG_ONLY, "flag:cast")),
+            java.util.Map.entry("parts", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("assembly", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("armor_bench", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("cosmetics", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("tools", new Unlock(FLAG_ONLY, "flag:cast")),
             java.util.Map.entry("weapons", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("armor", new Unlock(FLAG_ONLY, "flag:cast")),
             java.util.Map.entry("gear", new Unlock(FLAG_ONLY, "flag:cast")),
             java.util.Map.entry("alloys", new Unlock(5, null)), java.util.Map.entry("archery", new Unlock(5, null)),
@@ -193,6 +193,9 @@ public final class GuideBook {
                     text("fusions.1"), text("fusions.2"), text("fusions.3"), text("fusions.4"), text("fusions.5"), text("fusions.6")),
             chapter("accessories", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ORBITING_SWORDS).toStack(),
                     text("accessories.1"), text("accessories.2"), new AccessoryRecipes()),
+            chapter("cosmetics", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ARMOR_CAPE_GOLD).toStack(),
+                    text("cosmetics.1"), text("cosmetics.2"), recipe("accessory_armor_hair_cobalt"), recipe("accessory_armor_cape_gold"),
+                    recipe("accessory_armor_jade_dragon"), text("cosmetics.3"), text("cosmetics.4")),
             chapter("decor", () -> com.metallurgia.registry.ModDecor.ITEMS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(Metal.COBALT).toStack(),
                                         text("decor.1"), animation("anim_decor", 4, 61, 63), text("decor.2"), text("decor.3"), recipe("cobalt_tapestry"),
                     text("decor.specimens"), recipe("amethyst_specimen"), recipe("amethyst_showcase")),
