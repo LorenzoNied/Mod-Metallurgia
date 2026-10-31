@@ -94,7 +94,10 @@ public final class Accessories {
         });
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> !(entity instanceof ServerPlayer player) || !guardianAngel(player));
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> migrateLegacyCosmetics(handler.player)); // once, when an old save loads
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> removeLight(handler.player));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            removeLight(handler.player);
+            LAST_POSITION.remove(handler.player.getUUID());
+        });
         net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> AccessoryAttributes.update(newPlayer));
     }
 
@@ -231,7 +234,7 @@ public final class Accessories {
     }
 
     private static void effect(Player player, Holder<MobEffect> effect, int ticks, int amplifier) {
-        player.addEffect(new MobEffectInstance(effect, ticks, amplifier, true, false, true));
+        com.metallurgia.skill.PassiveEffects.keep(player, effect, ticks, amplifier);
     }
 
     private static @Nullable LivingEntity nearestEnemy(Player player, double range) {

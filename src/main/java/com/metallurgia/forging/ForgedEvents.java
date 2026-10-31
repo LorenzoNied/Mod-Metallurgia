@@ -160,10 +160,10 @@ public final class ForgedEvents {
                 orichalcum += slot == EquipmentSlot.HEAD ? 2 : 1;
             }
         }
-        if (orichalcum >= 2) player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 60, 0, true, false, true));
+        if (orichalcum >= 2) com.metallurgia.skill.PassiveEffects.keep(player, MobEffects.WATER_BREATHING, 60, 0);
         for (ItemStack held : new ItemStack[]{player.getMainHandItem(), player.getOffhandItem()}) {
             if (held.getItem() instanceof ForgedItem && held.get(ModDataComponents.CAST_METAL.get()) == Metal.LUMINIUM) {
-                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, true));
+                com.metallurgia.skill.PassiveEffects.keep(player, MobEffects.NIGHT_VISION, 260, 0);
                 break;
             }
         }

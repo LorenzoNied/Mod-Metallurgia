@@ -46,6 +46,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -1339,6 +1341,26 @@ public class ModGameTests {
         helper.assertTrue(sloppy.getMaxDamage() < fine.getMaxDamage(),
                 "Loose parts: less durability (" + sloppy.getMaxDamage() + " vs " + fine.getMaxDamage() + ")");
         helper.assertTrue(sloppy.getOrDefault(ModDataComponents.PURITY.get(), 0) < fine.getOrDefault(ModDataComponents.PURITY.get(), 0), "...and less purity");
+        helper.succeed();
+    }
+
+    /**
+     * Effects kept on by armor, gems, accessories and tools are only given again when running out (not every second),
+     * and night vision never drops under 200 ticks, where the screen blinks.
+     */
+    @GameTest
+    public void passiveEffectsRenewOnlyWhenRunningOut(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        com.metallurgia.skill.PassiveEffects.keep(player, MobEffects.SPEED, 60, 0);
+        var first = player.getEffect(MobEffects.SPEED);
+        com.metallurgia.skill.PassiveEffects.keep(player, MobEffects.SPEED, 60, 0);
+        helper.assertTrue(first != null && player.getEffect(MobEffects.SPEED) == first, "Speed with time left is not given again");
+        player.forceAddEffect(new MobEffectInstance(MobEffects.SPEED, 20, 0, true, false, true), null);
+        com.metallurgia.skill.PassiveEffects.keep(player, MobEffects.SPEED, 60, 0);
+        helper.assertTrue(player.getEffect(MobEffects.SPEED).getDuration() == 60, "Speed running out (20 ticks) is renewed");
+        player.forceAddEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 210, 0, true, false, true), null);
+        com.metallurgia.skill.PassiveEffects.keep(player, MobEffects.NIGHT_VISION, 260, 0);
+        helper.assertTrue(player.getEffect(MobEffects.NIGHT_VISION).getDuration() == 260, "Night vision is renewed before 200 ticks");
         helper.succeed();
     }
 

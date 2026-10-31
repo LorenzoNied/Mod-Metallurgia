@@ -239,7 +239,7 @@ public final class LegendaryPowers {
     }
 
     private static void effect(Player player, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect, int amplifier) {
-        player.addEffect(new MobEffectInstance(effect, 260, amplifier, true, false, true));
+        com.metallurgia.skill.PassiveEffects.keep(player, effect, 260, amplifier);
     }
 
     private static void lightning(ServerLevel level, BlockPos pos) {

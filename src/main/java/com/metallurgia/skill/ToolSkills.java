@@ -23,7 +23,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -258,9 +257,9 @@ public final class ToolSkills {
         if (kind != ForgedKind.PICKAXE && kind != ForgedKind.AXE && kind != ForgedKind.SHOVEL) return;
         ServerLevel level = player.level();
         int toolLevel = level(level, tool);
-        if (toolLevel >= 4) player.addEffect(new MobEffectInstance(MobEffects.HASTE, 50, toolLevel >= 5 ? 1 : 0, true, false, true));
+        if (toolLevel >= 4) PassiveEffects.keep(player, MobEffects.HASTE, 50, toolLevel >= 5 ? 1 : 0);
         if (kind == ForgedKind.PICKAXE && toolLevel >= 6 && player.getY() < level.getSeaLevel() && !level.canSeeSky(player.blockPosition())) {
-            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false, true));
+            PassiveEffects.keep(player, MobEffects.NIGHT_VISION, 300, 0);
         }
     }
 

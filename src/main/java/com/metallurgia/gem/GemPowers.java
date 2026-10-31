@@ -74,7 +74,7 @@ public final class GemPowers {
     }
 
     private static void effect(Player player, Holder<MobEffect> effect, int amplifier) {
-        player.addEffect(new MobEffectInstance(effect, effect == MobEffects.NIGHT_VISION ? 260 : 60, amplifier, true, false, true));
+        com.metallurgia.skill.PassiveEffects.keep(player, effect, effect == MobEffects.NIGHT_VISION ? 260 : 60, amplifier);
     }
 
     /** A hit with a gem weapon. */
