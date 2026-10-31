@@ -71,10 +71,11 @@ public final class WeaponSkills {
     public static int cooldownSeconds(ForgedKind kind) {
         return switch (kind) {
             case KATANA, RAPIER, DAGGER, STILETTO, CLAWS -> 6;
-            case CHAKRAM, SHIELD -> 5;
+            case SHIELD -> 5;
+            case CHAKRAM -> 7;
             case LONGSWORD, GLAIVE, HALBERD, SCYTHE, DOUBLE_BLADE, CLEAVER -> 8;
-            case GREATSWORD, PIKE, LANCE, WAR_AXE -> 10;
-            case FLANGED_MACE, WARHAMMER, ANCHOR, FORGED_TRIDENT -> 12;
+            case GREATSWORD, PIKE, LANCE, WAR_AXE, FLANGED_MACE -> 10;
+            case WARHAMMER, ANCHOR, FORGED_TRIDENT -> 12;
             default -> 8;
         };
     }
@@ -116,11 +117,11 @@ public final class WeaponSkills {
         Vec3 flat = new Vec3(look.x, 0, look.z).normalize();
         return switch (kind) {
             case LONGSWORD -> { // Spinning Slash: 360 degrees around you
-                ElementEffects.burst(level, player, player.position(), charged ? 4.5 : 3.0, element, power);
+                ElementEffects.burst(level, player, player.position(), charged ? 4.5 : 3.0, element, power * 1.3F);
                 sound(level, player, SoundEvents.PLAYER_ATTACK_SWEEP, 0.8F);
                 yield player.position();
             }
-            case KATANA -> charged ? line(level, player, 10, element, power * 1.6F) : dash(level, player, flat, 7, element, power * 0.8F); // Iaijutsu / Dash
+            case KATANA -> charged ? line(level, player, 10, element, power * 1.6F) : dash(level, player, flat, 7, element, power); // Iaijutsu / Dash
             case RAPIER -> { // Lightning Thrust: forward and three quick stabs
                 LivingEntity target = inFront(level, player, 5);
                 dash(level, player, flat, 4, element, 0);
@@ -150,7 +151,8 @@ public final class WeaponSkills {
                 sound(level, player, SoundEvents.PLAYER_ATTACK_CRIT, 0.7F);
                 yield target.position();
             }
-            case PIKE, LANCE -> dash(level, player, flat, charged ? 12 : 8, element, power); // Charge: run through them
+            // Charge: run through them. On horseback the mount carries you: the lance strikes along the line instead of moving you.
+            case PIKE, LANCE -> player.isPassenger() ? line(level, player, charged ? 12 : 8, element, power) : dash(level, player, flat, charged ? 12 : 8, element, power);
             case HALBERD, GLAIVE -> { // Crescent Sweep: a wide arc in front that knocks down riders
                 for (LivingEntity e : cone(level, player, 4.5, 0.3)) {
                     ElementEffects.hit(player, e, element, power);
@@ -161,7 +163,7 @@ public final class WeaponSkills {
                 sound(level, player, SoundEvents.PLAYER_ATTACK_SWEEP, 0.6F);
                 yield player.position().add(flat.scale(3));
             }
-            case FLANGED_MACE, WARHAMMER, ANCHOR -> quake(level, player, player.position(), charged ? 6 : 4, element, power); // Earthquake
+            case FLANGED_MACE, WARHAMMER, ANCHOR -> quake(level, player, player.position(), charged ? 6 : 4, element, power * 1.4F); // Earthquake
             case WAR_AXE, DOUBLE_BLADE -> { // Berserk Spin (the double blade's whirlwind pulls them in)
                 int spins = charged ? 6 : 4;
                 for (int i = 0; i < spins; i++) schedule(level, i * 8, () -> {
@@ -180,7 +182,7 @@ public final class WeaponSkills {
                 var hit = level.clip(new net.minecraft.world.level.ClipContext(player.getEyePosition(), player.getEyePosition().add(look.scale(24)),
                         net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, player));
                 ElementEffects.lightning(level, hit.getLocation(), player);
-                ElementEffects.burst(level, player, hit.getLocation(), 3.5, element == Element.NONE ? Element.WATER : element, power);
+                ElementEffects.burst(level, player, hit.getLocation(), 3.5, element == Element.NONE ? Element.WATER : element, power * 1.3F);
                 yield hit.getLocation();
             }
             case CHAKRAM -> { // Ricochet: bounces between 3 enemies
@@ -202,7 +204,7 @@ public final class WeaponSkills {
                 LivingEntity target = inFront(level, player, 4);
                 if (target == null) yield null;
                 for (int i = 0; i < 5; i++) schedule(level, i * 3, () -> {
-                    ElementEffects.hit(player, target, element, power * 0.45F);
+                    ElementEffects.hit(player, target, element, power * 0.35F);
                     target.setInvulnerableTime(0);
                 });
                 yield target.position();

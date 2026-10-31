@@ -1,9 +1,9 @@
 {
   "armor": [
-    3,
-    8,
-    6,
-    3
+    4,
+    9,
+    7,
+    4
   ],
   "armor_durability": 46,
   "attack_bonus": 6.5,
@@ -14,5 +14,5 @@
   "lifesteal": 0.05,
   "mining_speed": 11.0,
   "movement_speed": 0.02,
-  "toughness": 3.5
+  "toughness": 4.0
 }

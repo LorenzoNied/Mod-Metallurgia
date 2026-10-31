@@ -6,8 +6,8 @@
     3
   ],
   "armor_durability": 50,
-  "attack_bonus": 6.5,
-  "durability": 2600,
+  "attack_bonus": 6.0,
+  "durability": 2100,
   "enchantability": 22,
   "incorrect_blocks": "#metallurgia:incorrect_for_tier_6",
   "knockback_resistance": 0.1,
