@@ -38,3 +38,7 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
+
+### Art work files and Python caches (not part of the mod) ###
+work/
+__pycache__/
