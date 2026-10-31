@@ -25,6 +25,9 @@ public final class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<WeaponBenchMenu>> SMITHING_BENCH =
             MENUS.register("smithing_bench", () -> new MenuType<>(WeaponBenchMenu::new, FeatureFlags.VANILLA_SET));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<com.metallurgia.forging.SharpeningMenu>> SHARPENING =
+            MENUS.register("sharpening", () -> new MenuType<>(com.metallurgia.forging.SharpeningMenu::new, FeatureFlags.VANILLA_SET));
+
     public static final DeferredHolder<MenuType<?>, MenuType<MetalworkingMenu>> METALWORKING =
             MENUS.register("metalworking", () -> new MenuType<>(MetalworkingMenu::new, FeatureFlags.VANILLA_SET));
 

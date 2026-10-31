@@ -412,12 +412,25 @@ public final class ModMechanicTexts {
 
         // ---- b) sharpening ----
         k("metallurgia.sharpen.done", "Afiada! +%s de dano nos próximos %s golpes", "Sharpened! +%s damage for the next %s hits");
+        k("metallurgia.sharpen.piece", "Lâmina afiada: fio de %s%%. Ele passa para a arma montada.", "Blade sharpened: a %s%% edge. It passes on to the weapon.");
+        k("metallurgia.sharpen.dull", "A pedra não pegou: sem fio.", "The stone did not bite: no edge.");
+        k("metallurgia.sharpen.burnt", "Esquentou demais e não pegou fio: perdeu a têmpera.", "It got too hot and took no edge: the temper is lost.");
+        k("metallurgia.sharpen.overheated", "Esquentou demais: perdeu a têmpera.", "It got too hot: the temper is lost.");
+        k("container.metallurgia.sharpening", "Rebolo", "Grindstone");
+        k("gui.metallurgia.sharpen.help", "Segure o clique: ângulo no verde", "Hold the click: angle in the green");
+        k("gui.metallurgia.sharpen.angle", "Ângulo", "Angle");
+        k("gui.metallurgia.sharpen.edge", "Fio %s%%", "Edge %s%%");
+        k("gui.metallurgia.sharpen.heat", "Calor", "Heat");
+        k("gui.metallurgia.sharpen.overheated", "Superaqueceu! Solte para esfriar", "Overheated! Let go to cool it");
         k("tooltip.metallurgia.sharpness", "Afiada: +%s de dano (%s golpes)", "Sharp: +%s damage (%s hits)");
+        k("tooltip.metallurgia.edge", "Fio: %s%% (passa para a arma)", "Edge: %s%% (passes on to the weapon)");
         g("sharpening.title", "Afiar", "Sharpening");
-        g("sharpening.1", "Agachado, clique com o botão direito num Rebolo (o vanilla) segurando uma arma forjada ou um machado.",
-                "Sneak and right-click a Grindstone (the vanilla one) holding a forged weapon or an axe.");
-        g("sharpening.2", "O fio dá +2 de dano por 40 golpes (80 no Aço Damasco) e gasta 3 de durabilidade. Depois é só afiar de novo.",
-                "The edge gives +2 damage for 40 hits (80 for Damascus steel) and costs 3 durability. Then sharpen it again.");
+        g("sharpening.1", "Agachado, clique num Rebolo (o vanilla) segurando uma lâmina: espadas, adagas, lanças, machados, enxada, foice... Maças, martelos, picaretas e pás não têm fio. Dá para afiar a lâmina solta (forjada) antes de montar: o fio passa para a arma.",
+                "Sneak and click a Grindstone (the vanilla one) holding a blade: swords, daggers, spears, axes, hoe, scythe... Maces, hammers, pickaxes and shovels have no edge. A loose (forged) blade can be sharpened before assembly: the edge passes on to the weapon.");
+        g("sharpening.2", "Segure o clique para encostar no rebolo e mova o mouse para cima e para baixo: o ângulo da lâmina tem que ficar na faixa verde, que vai se mexendo. Ângulo errado gasta o fio. Metais mais duros têm faixa mais estreita.",
+                "Hold the click to press it on the wheel and move the mouse up and down: the blade's angle must stay in the green band, which wanders. A wrong angle grinds the edge away. Harder metals have a narrower band.");
+        g("sharpening.3", "Pressionar esquenta o aço: solte antes de a barra de calor encher, ou a peça perde a têmpera (o item pronto perde também 10% de durabilidade). Fio de 100% = +3 de dano por 40 golpes (80 no Aço Damasco); gasta 3 de durabilidade.",
+                "Pressing heats the steel: let go before the heat bar fills, or the piece loses its temper (a finished item also loses 10% durability). A 100% edge = +3 damage for 40 hits (80 for Damascus steel); it costs 3 durability.");
 
         // ---- c) Damascus steel ----
         k("metallurgia.anvil.fold", "Dobra %s/%s: aço e níquel em camadas", "Fold %s/%s: steel and nickel in layers");
@@ -495,8 +508,8 @@ public final class ModMechanicTexts {
                 "3. Durabilidade de volta!", "3. Durability restored!");
         steps("anim_sharpening",
                 "1. Agachado, clique no rebolo", "1. Sneak and click the grindstone",
-                "2. Faíscas: afiando o fio", "2. Sparks: sharpening the edge",
-                "3. Afiada: +2 de dano por 40 golpes", "3. Sharp: +2 damage for 40 hits");
+                "2. Ângulo no verde, sem esquentar", "2. Angle in the green, not too hot",
+                "3. Afiada: até +3 de dano por 40 golpes", "3. Sharp: up to +3 damage for 40 hits");
         steps("anim_damascus",
                 "1. Aço quente + lingote de níquel", "1. Hot steel + nickel ingot",
                 "2. Clique: as camadas se juntam", "2. Click: the layers join",

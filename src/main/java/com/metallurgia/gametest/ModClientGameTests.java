@@ -297,6 +297,17 @@ public class ModClientGameTests implements FabricClientGameTest {
             });
             context.waitTicks(5);
             context.takeScreenshot("metallurgia_weapon_bench_minigame");
+            // The sharpening minigame: a katana on the wheel, half sharpened, a little off the green and getting hot.
+            context.setScreen(() -> {
+                var mc = net.minecraft.client.Minecraft.getInstance();
+                var menu = new com.metallurgia.forging.SharpeningMenu(0, mc.player.getInventory());
+                menu.getSlot(0).set(ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.KATANA).toStack());
+                var screen = new com.metallurgia.client.SharpeningScreen(menu, mc.player.getInventory(), net.minecraft.network.chat.Component.translatable("container.metallurgia.sharpening"));
+                screen.preview(55F, 72F, 2F);
+                return screen;
+            });
+            context.waitTicks(3);
+            context.takeScreenshot("metallurgia_sharpening_minigame");
             // The Armor Bench's rivets on a chestplate, and the rings of a mail shirt (the plates already fitted).
             for (var kind : List.of(com.metallurgia.forging.ForgedKind.CHESTPLATE, com.metallurgia.forging.ForgedKind.MAIL_SHIRT)) {
                 context.setScreen(() -> {

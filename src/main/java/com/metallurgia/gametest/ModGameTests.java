@@ -1393,6 +1393,36 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /**
+     * The sharpening minigame's result: a perfect edge = +3 damage; a loose blade keeps its edge and passes it on to the
+     * weapon; overheating takes the temper away; maces have no edge.
+     */
+    @GameTest
+    public void sharpeningMinigame(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        ItemStack katana = ModItems.FORGED.get(ForgedKind.KATANA).toStack();
+        ForgedStats.apply(katana, ForgedKind.KATANA, Metal.IRON, 30, false, registries);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, katana);
+        Sharpening.apply(katana, 100, false, player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        helper.assertTrue(Sharpening.bonus(katana) == 3.0F && katana.getOrDefault(ModDataComponents.SHARPNESS.get(), 0) == 40, "A perfect edge: +3 for 40 hits");
+        Sharpening.apply(katana, 50, false, player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        helper.assertTrue(Sharpening.bonus(katana) == 1.5F, "A half edge: +1.5, got " + Sharpening.bonus(katana));
+        ItemStack mace = ModItems.FORGED.get(ForgedKind.FLANGED_MACE).toStack();
+        helper.assertFalse(Sharpening.canSharpen(mace), "Maces have no edge");
+        // A loose blade, tempered straw, sharpened too hot: it loses the temper but keeps the edge for the dagger.
+        ItemStack blade = part(Metal.IRON, "dagger_blade", 30, false, 1);
+        blade.set(ModDataComponents.TEMPER.get(), com.metallurgia.forging.Temper.STRAW);
+        helper.assertTrue(Sharpening.sharpenablePiece(blade), "A forged loose blade can be sharpened");
+        Sharpening.apply(blade, 80, true, player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        helper.assertTrue(!blade.has(ModDataComponents.TEMPER.get()) && blade.getOrDefault(ModDataComponents.EDGE.get(), 0) == 80, "Too hot: no temper, edge 80");
+        ItemStack dagger = AssemblyRecipe.find(List.of(blade, new ItemStack(ModItems.LEATHER_GRIP.get())), registries);
+        helper.assertTrue(dagger != null && dagger.getOrDefault(ModDataComponents.EDGE.get(), 0) == 80 && dagger.getOrDefault(ModDataComponents.SHARPNESS.get(), 0) == 40,
+                "The dagger comes out with the blade's edge");
+        helper.assertTrue(Sharpening.useEdge(dagger) == 2.4F, "An 80% edge hits for +2.4");
+        helper.succeed();
+    }
+
     /** Folding hot steel with nickel 3 times makes Damascus steel; its sharpened edge lasts twice as long. */
     @GameTest
     public void damascusAndSharpening(GameTestHelper helper) {

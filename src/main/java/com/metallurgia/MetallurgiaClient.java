@@ -104,7 +104,9 @@ public class MetallurgiaClient implements ClientModInitializer {
         // Sharpened edge, folds on the way to Damascus steel, and the engraved rune.
         Integer sharp = stack.get(ModDataComponents.SHARPNESS.get());
         if (sharp != null && sharp > 0) {
-            lines.add(Component.translatable("tooltip.metallurgia.sharpness", Math.round(com.metallurgia.forging.Sharpening.BONUS), sharp).withStyle(ChatFormatting.WHITE));
+            lines.add(Component.translatable("tooltip.metallurgia.sharpness", String.format("%.1f", com.metallurgia.forging.Sharpening.bonus(stack)), sharp).withStyle(ChatFormatting.WHITE));
+        } else if (stack.has(ModDataComponents.EDGE.get())) {
+            lines.add(Component.translatable("tooltip.metallurgia.edge", stack.get(ModDataComponents.EDGE.get())).withStyle(ChatFormatting.WHITE)); // a loose blade
         }
         Integer folds = stack.get(ModDataComponents.FOLDS.get());
         if (folds != null && folds > 0) {
@@ -128,6 +130,7 @@ public class MetallurgiaClient implements ClientModInitializer {
         MenuScreens.register(ModMenus.SHAPING_TABLE.get(), ShapingTableScreen::new);
         MenuScreens.register(ModMenus.FORGING.get(), ForgingScreen::new);
         MenuScreens.register(ModMenus.SMITHING_BENCH.get(), WeaponBenchScreen::new);
+        MenuScreens.register(ModMenus.SHARPENING.get(), com.metallurgia.client.SharpeningScreen::new);
         MenuScreens.register(ModMenus.METALWORKING.get(), MetalworkingScreen::new);
     }
 

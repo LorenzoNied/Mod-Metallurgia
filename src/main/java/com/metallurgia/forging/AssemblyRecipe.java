@@ -92,6 +92,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         int streakSum = 0;
         boolean allQuenched = true;
         Temper temper = null; // the temper of the first main part (unlocked = it went all the way to blue)
+        Integer edge = null;  // a loose blade sharpened at the grindstone passes its edge on
         int[] extraFound = new int[extras.size()];
         for (ItemStack stack : grid) {
             if (stack.isEmpty()) continue;
@@ -103,6 +104,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
                 puritySum += stack.getOrDefault(ModDataComponents.PURITY.get(), 0) * stack.getCount();
                 streakSum += stack.getOrDefault(ModDataComponents.BEST_STREAK.get(), 0) * stack.getCount();
                 allQuenched &= Boolean.TRUE.equals(stack.get(ModDataComponents.QUENCHED.get()));
+                if (edge == null) edge = stack.get(ModDataComponents.EDGE.get());
                 if (temper == null) {
                     if (stack.has(ModDataComponents.TEMPER.get())) temper = stack.get(ModDataComponents.TEMPER.get());
                     else if (stack.has(ModDataComponents.TEMPER_START.get())) temper = Temper.BLUE;
@@ -131,6 +133,10 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         ItemStack result = new ItemStack(this.result, count);
         if (this.result instanceof ForgedItem forged) {
             ForgedStats.apply(result, forged.kind(), metal, puritySum / mainCount, allQuenched, streakSum / mainCount, temper, skillLevel, registries);
+            if (edge != null && Sharpening.sharpenable(result)) {
+                result.set(ModDataComponents.EDGE.get(), edge);
+                result.set(ModDataComponents.SHARPNESS.get(), Sharpening.hits(result));
+            }
                 } else if (this.result instanceof ForgedBowItem || this.result instanceof ForgedCrossbowItem) {
             ForgedBows.apply(result, metal, puritySum / mainCount, registries);
         } else if (this.result instanceof ForgedArrowItem) {

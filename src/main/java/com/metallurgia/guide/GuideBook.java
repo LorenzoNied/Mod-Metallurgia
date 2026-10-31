@@ -170,7 +170,7 @@ public final class GuideBook {
                     text("armor.1"), new Recipes(GuideRecipes.kinds(GuideRecipes.Family.ARMOR, GuideRecipes.Family.MAIL))),
             chapter("gear", () -> ModItems.FORGED.get(ForgedKind.SHIELD).toStack(),
                     text("shields.1"), text("horses.1"), text("horses.2"), new Recipes(GuideRecipes.kinds(GuideRecipes.Family.GEAR))),
-            chapter("sharpening", () -> new ItemStack(Items.GRINDSTONE), text("sharpening.1"), animation("anim_sharpening", 3, 59, 53), text("sharpening.2")),
+            chapter("sharpening", () -> new ItemStack(Items.GRINDSTONE), text("sharpening.1"), animation("anim_sharpening", 3, 59, 53), text("sharpening.2"), text("sharpening.3")),
             chapter("repair", () -> ModItems.NUGGETS.get(Metal.STEEL).toStack(), text("repair.1"), animation("anim_repair", 3, 57, 61), text("repair.2")),
             chapter("skill", () -> ModItems.SMITH_HAMMER.toStack(), text("skill.1"), animation("anim_skill", 3, 63, 63), text("skill.2")),
             chapter("mark", () -> new ItemStack(Items.NAME_TAG), text("mark.1"), animation("anim_masterwork", 3, 49, 53), text("mark.2")),

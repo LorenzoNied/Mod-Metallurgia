@@ -89,7 +89,13 @@ public final class ModDataComponents {
                     .persistent(Codec.intRange(0, 100))
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
 
-    /** Hits left with a sharpened edge (grindstone): +2 damage on each hit until it runs out. */
+    /** How good a sharpened edge is, 0-100 (the grindstone minigame): up to +3 damage. Loose blades keep it for the weapon. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> EDGE =
+            COMPONENTS.registerComponentType("edge", builder -> builder
+                    .persistent(Codec.intRange(0, 100))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Hits left with a sharpened edge (grindstone): the edge's damage on each hit until it runs out. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SHARPNESS =
             COMPONENTS.registerComponentType("sharpness", builder -> builder
                     .persistent(Codec.intRange(0, 1000))
