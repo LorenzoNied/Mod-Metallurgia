@@ -1408,25 +1408,77 @@ public class ModGameTests {
         var result = com.metallurgia.skill.ToolSkills.activate(level, player, net.minecraft.world.InteractionHand.MAIN_HAND);
         helper.assertTrue(result == net.minecraft.world.InteractionResult.SUCCESS && com.metallurgia.skill.ToolSkills.isActive(level, pickaxe),
                 "Right-click turns the skill on");
-        helper.assertTrue(player.getCooldowns().isOnCooldown(pickaxe), "The pickaxe waits its cooldown");
-        double efficiency = pickaxe.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS)
-                .compute(net.minecraft.world.entity.ai.attributes.Attributes.MINING_EFFICIENCY, 0, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        helper.assertTrue(!com.metallurgia.skill.ToolSkills.ready(level, pickaxe) && !player.getCooldowns().isOnCooldown(pickaxe),
+                "The skill rests on the tool, not as an item cooldown (that would block useOn)");
+        com.metallurgia.skill.ToolSkills.updateEfficiency(player);
+        double efficiency = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MINING_EFFICIENCY);
         helper.assertTrue(efficiency == 101, "Efficiency 10 = +101 mining efficiency: " + efficiency);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        com.metallurgia.skill.ToolSkills.updateEfficiency(player);
+        helper.assertTrue(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MINING_EFFICIENCY) == 0,
+                "Out of the main hand, no Efficiency");
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, pickaxe);
         helper.assertTrue(com.metallurgia.skill.ToolSkills.activeFortune(toolLevel) == 4, "Fortune IV at level 6");
         helper.assertTrue(com.metallurgia.skill.ToolSkills.activate(level, player, net.minecraft.world.InteractionHand.MAIN_HAND)
                 == net.minecraft.world.InteractionResult.PASS, "Already on: it does not start again");
         pickaxe.set(ModDataComponents.TOOL_SKILL_UNTIL.get(), level.getGameTime()); // the 20 seconds are over
         com.metallurgia.skill.ToolSkills.expire(level, player, pickaxe);
-        double after = pickaxe.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS)
-                .compute(net.minecraft.world.entity.ai.attributes.Attributes.MINING_EFFICIENCY, 0, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
-        helper.assertTrue(!pickaxe.has(ModDataComponents.TOOL_SKILL_UNTIL.get()) && after == 0
-                && !pickaxe.has(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE), "Time up: the glint and the Efficiency go");
+        com.metallurgia.skill.ToolSkills.updateEfficiency(player);
+        helper.assertTrue(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MINING_EFFICIENCY) == 0
+                && !pickaxe.has(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE)
+                && !com.metallurgia.skill.ToolSkills.ready(level, pickaxe), "Time up: the glint and the Efficiency go, the rest begins");
+        pickaxe.set(ModDataComponents.TOOL_SKILL_UNTIL.get(), level.getGameTime() - com.metallurgia.skill.ToolSkills.WAIT_SECONDS * 20L);
+        com.metallurgia.skill.ToolSkills.expire(level, player, pickaxe);
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.ready(level, pickaxe) && !pickaxe.has(ModDataComponents.TOOL_SKILL_UNTIL.get()),
+                "After the 60 second rest it is ready again");
+        ItemStack offhand = pickaxe.copy();
+        player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, offhand);
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.activate(level, player, net.minecraft.world.InteractionHand.OFF_HAND)
+                == net.minecraft.world.InteractionResult.PASS && !com.metallurgia.skill.ToolSkills.isActive(level, offhand), "Not from the off hand");
         // The table of the other levels and tools.
         helper.assertTrue(com.metallurgia.skill.ToolSkills.activeEfficiency(1) == 3 && com.metallurgia.skill.ToolSkills.activeEfficiency(3) == 5
                 && com.metallurgia.skill.ToolSkills.activeEfficiency(5) == 9, "Efficiency 3 / 5 / 9 at levels 1 / 3 / 5");
         helper.assertTrue(com.metallurgia.skill.ToolSkills.activeTreeFactor(6) == 3 && com.metallurgia.skill.ToolSkills.activeShovelRadius(5) == 2
                 && com.metallurgia.skill.ToolSkills.activeHoeRadius(6) == 4 && com.metallurgia.skill.ToolSkills.activeExtraCrops(6) == 3,
                 "Level 6: trees 3x, shovel 5x5 (from level 5), hoe 9x9 with +3 crops");
+        helper.succeed();
+    }
+
+    /**
+     * While a tool's skill is on, the axe still strips logs (no item cooldown blocking useOn), and an active level 3
+     * hoe harvests and replants 5x5 instead of 3x3.
+     */
+    @GameTest
+    public void toolSkillKeepsUseAndHoeArea(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = helper.makeMockServerPlayerInLevel();
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        ItemStack axe = ModItems.FORGED.get(ForgedKind.AXE).toStack();
+        ForgedStats.apply(axe, ForgedKind.AXE, Metal.STEEL, 30, false, level.registryAccess());
+        player.setItemInHand(hand, axe);
+        com.metallurgia.skill.ToolSkills.activate(level, player, hand);
+        BlockPos log = helper.absolutePos(new BlockPos(6, 2, 6));
+        level.setBlockAndUpdate(log, Blocks.OAK_LOG.defaultBlockState());
+        player.gameMode.useItemOn(player, level, axe, hand,
+                new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(log), net.minecraft.core.Direction.UP, log, false));
+        helper.assertTrue(level.getBlockState(log).is(Blocks.STRIPPED_OAK_LOG), "The axe still strips while its skill is on");
+        ItemStack hoe = ModItems.FORGED.get(ForgedKind.HOE).toStack();
+        ForgedStats.apply(hoe, ForgedKind.HOE, Metal.STEEL, 30, false, level.registryAccess());
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.level(level, hoe) == 3, "A steel hoe is level 3");
+        player.setItemInHand(hand, hoe);
+        com.metallurgia.skill.ToolSkills.activate(level, player, hand);
+        var ripe = ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getStateForAge(7);
+        for (int x = 1; x <= 5; x++) for (int z = 1; z <= 5; z++) {
+            level.setBlockAndUpdate(helper.absolutePos(new BlockPos(x, 1, z)), Blocks.FARMLAND.defaultBlockState());
+            level.setBlockAndUpdate(helper.absolutePos(new BlockPos(x, 2, z)), ripe);
+        }
+        player.gameMode.destroyBlock(helper.absolutePos(new BlockPos(3, 2, 3)));
+        int replanted = 0;
+        for (int x = 1; x <= 5; x++) for (int z = 1; z <= 5; z++) {
+            var state = level.getBlockState(helper.absolutePos(new BlockPos(x, 2, z)));
+            if (state.is(Blocks.WHEAT) && ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getAge(state) == 0) replanted++;
+        }
+        helper.assertTrue(replanted == 25, "The active level 3 hoe harvests and replants the whole 5x5: " + replanted);
         helper.succeed();
     }
 

@@ -59,6 +59,9 @@ public class ForgedArrowEntity extends AbstractArrow {
 
     /** Set on a will arrow once it has split (and on the arrows it split into), so it does not split again. */
     boolean split;
+    /** The metal's element and strength, worked out once by {@link ArrowPowers} (null: not yet). */
+    com.metallurgia.skill.@Nullable Element powerElement;
+    int powerStrength;
 
     /** Whether the arrow is stuck in a block (for {@link ArrowPowers}). */
     boolean stuck() {

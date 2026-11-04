@@ -34,12 +34,11 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -109,8 +108,10 @@ public final class ToolSkills {
         });
         // Haste while a level 4+ pickaxe, axe or shovel is held; a level 6 pickaxe sees in the dark underground.
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            if (server.getTickCount() % 20 != 0) return;
-            for (ServerPlayer player : server.getPlayerList().getPlayers()) heldEffects(player);
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                updateEfficiency(player); // every tick: it goes as soon as the tool leaves the main hand
+                if (server.getTickCount() % 20 == 0) heldEffects(player);
+            }
         });
     }
 
@@ -159,26 +160,35 @@ public final class ToolSkills {
         return until != null && level.getGameTime() < until;
     }
 
+    /** Whether the skill can be turned on: never used, or its 20 seconds and the 60 second rest are over. */
+    public static boolean ready(Level level, ItemStack tool) {
+        Long until = tool.get(ModDataComponents.TOOL_SKILL_UNTIL.get());
+        return until == null || level.getGameTime() >= until + WAIT_SECONDS * 20L;
+    }
+
     /**
-     * Right-click with a forged pickaxe, axe, shovel or hoe: its skill for 20 seconds. The cooldown on the hotbar
-     * covers the 20 seconds and the 60 second wait after. Efficiency is an attribute of the tool itself, so it only
-     * counts while the tool is in the main hand.
+     * Right-click with a forged pickaxe, axe, shovel or hoe in the main hand: its skill for 20 seconds, then a 60
+     * second rest. The rest is kept on the tool, not as an item cooldown: the game blocks useOn on an item that is
+     * cooling down, and the axe, the shovel and the hoe must still strip, make paths and till.
      */
     public static InteractionResult activate(Level level, Player player, InteractionHand hand) {
         ItemStack tool = player.getItemInHand(hand);
-        if (!(tool.getItem() instanceof ForgedItem forged) || !hasActiveSkill(forged.kind()) || isActive(level, tool)) return InteractionResult.PASS;
+        // Main hand only: the Efficiency counts for the tool you mine with.
+        if (hand != InteractionHand.MAIN_HAND || !(tool.getItem() instanceof ForgedItem forged) || !hasActiveSkill(forged.kind())) return InteractionResult.PASS;
+        if (!ready(level, tool)) {
+            Long until = tool.get(ModDataComponents.TOOL_SKILL_UNTIL.get());
+            if (level instanceof ServerLevel && until != null && !isActive(level, tool)) {
+                long left = (until + WAIT_SECONDS * 20L - level.getGameTime() + 19) / 20;
+                player.sendOverlayMessage(Component.translatable("metallurgia.tool_skill.wait", left));
+            }
+            return InteractionResult.PASS;
+        }
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
         ForgedKind kind = forged.kind();
         int toolLevel = Math.max(1, level(server, tool));
         tool.set(ModDataComponents.TOOL_SKILL_UNTIL.get(), server.getGameTime() + ACTIVE_SECONDS * 20L);
         tool.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         int efficiency = activeEfficiency(toolLevel);
-        if (kind != ForgedKind.HOE) {
-            ItemAttributeModifiers modifiers = tool.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
-            tool.set(DataComponents.ATTRIBUTE_MODIFIERS, modifiers.withModifierAdded(Attributes.MINING_EFFICIENCY, // what Efficiency N adds
-                    new AttributeModifier(ACTIVE_EFFICIENCY, efficiency * efficiency + 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND));
-        }
-        player.getCooldowns().addCooldown(tool, (ACTIVE_SECONDS + WAIT_SECONDS) * 20);
         Element element = Element.of(tool.get(ModDataComponents.CAST_METAL.get()));
         server.sendParticles(element == Element.NONE ? ParticleTypes.ENCHANT : ElementEffects.particle(element),
                 player.getX(), player.getY(1), player.getZ(), 30, 0.5, 0.6, 0.5, 0.05);
@@ -205,16 +215,38 @@ public final class ToolSkills {
         return side + "x" + side;
     }
 
-    /** Ends the active skill when its time is up (ForgedItem.inventoryTick): the glint and the Efficiency go. */
+    /**
+     * Efficiency of the active skill: a modifier on the player while the active tool is in the main hand. Not on the
+     * tool itself, where anything that rewrites its attributes (repairing, sharpening) would wipe it.
+     */
+    public static void updateEfficiency(ServerPlayer player) {
+        AttributeInstance attribute = player.getAttribute(Attributes.MINING_EFFICIENCY);
+        if (attribute == null) return;
+        ItemStack tool = player.getMainHandItem();
+        int efficiency = tool.getItem() instanceof ForgedItem forged && forged.kind() != ForgedKind.HOE && hasActiveSkill(forged.kind())
+                && isActive(player.level(), tool) ? activeEfficiency(Math.max(1, level(player.level(), tool))) : 0;
+        double value = efficiency == 0 ? 0 : efficiency * efficiency + 1; // what Efficiency N adds
+        AttributeModifier current = attribute.getModifier(ACTIVE_EFFICIENCY);
+        if (current == null ? value == 0 : current.amount() == value) return;
+        attribute.removeModifier(ACTIVE_EFFICIENCY);
+        if (value > 0) attribute.addTransientModifier(new AttributeModifier(ACTIVE_EFFICIENCY, value, AttributeModifier.Operation.ADD_VALUE));
+    }
+
+    /**
+     * Every tick for a tool in an inventory (ForgedItem.inventoryTick): when the 20 seconds are up the glint goes, and
+     * after the rest the skill is ready again.
+     */
     public static void expire(ServerLevel level, net.minecraft.world.entity.Entity owner, ItemStack tool) {
         Long until = tool.get(ModDataComponents.TOOL_SKILL_UNTIL.get());
         if (until == null || level.getGameTime() < until) return;
-        tool.remove(ModDataComponents.TOOL_SKILL_UNTIL.get());
-        tool.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
-        ItemAttributeModifiers modifiers = tool.get(DataComponents.ATTRIBUTE_MODIFIERS);
-        if (modifiers != null) tool.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(modifiers.modifiers().stream()
-                .filter(entry -> !entry.matches(Attributes.MINING_EFFICIENCY, ACTIVE_EFFICIENCY)).toList()));
-        if (owner instanceof Player player) player.sendOverlayMessage(Component.translatable("metallurgia.tool_skill.off"));
+        if (tool.has(DataComponents.ENCHANTMENT_GLINT_OVERRIDE)) {
+            tool.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+            if (owner instanceof Player player) player.sendOverlayMessage(Component.translatable("metallurgia.tool_skill.off"));
+        }
+        if (level.getGameTime() >= until + WAIT_SECONDS * 20L) {
+            tool.remove(ModDataComponents.TOOL_SKILL_UNTIL.get());
+            if (owner instanceof Player player) player.sendOverlayMessage(Component.translatable("metallurgia.tool_skill.ready"));
+        }
     }
 
     /** The tool's level: its metal's mining level (1-6), 6 for legendary metals, 0 if it has no metal. */
@@ -369,8 +401,11 @@ public final class ToolSkills {
         }
         boolean crop = kind == ForgedKind.HOE && ripe(state);
         if (crop) {
-            if (!drops.isEmpty() && level.getRandom().nextFloat() < extraCropChance(level(level, tool))) drops.add(drops.getFirst().copyWithCount(1));
-            if (!drops.isEmpty() && isActive(level, tool)) drops.add(drops.getFirst().copyWithCount(activeExtraCrops(level(level, tool))));
+            // The extra crops copy the crop, not its seed (wheat drops wheat and seeds; a carrot is its own seed).
+            ItemStack harvest = drops.stream().filter(drop -> !drop.is(state.getBlock().asItem())).findFirst()
+                    .orElse(drops.isEmpty() ? ItemStack.EMPTY : drops.getFirst());
+            if (!harvest.isEmpty() && level.getRandom().nextFloat() < extraCropChance(level(level, tool))) drops.add(harvest.copyWithCount(1));
+            if (!harvest.isEmpty() && isActive(level, tool)) drops.add(harvest.copyWithCount(activeExtraCrops(level(level, tool))));
             // Replant: one seed from the drops goes back in the ground.
             ItemStack seed = new ItemStack(state.getBlock().asItem());
             for (ItemStack drop : drops) {

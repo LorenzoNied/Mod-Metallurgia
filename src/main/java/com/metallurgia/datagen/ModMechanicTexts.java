@@ -235,6 +235,8 @@ public final class ModMechanicTexts {
         k("metallurgia.tool_skill.shovel", "Habilidade ativa por 20 s: Eficiência %s, área %s", "Skill on for 20 s: Efficiency %s, %s area");
         k("metallurgia.tool_skill.hoe", "Habilidade ativa por 20 s: +%s colheitas, área %s", "Skill on for 20 s: +%s crops, %s area");
         k("metallurgia.tool_skill.off", "A habilidade da ferramenta acabou.", "The tool's skill has ended.");
+        k("metallurgia.tool_skill.ready", "A habilidade da ferramenta está pronta de novo.", "The tool's skill is ready again.");
+        k("metallurgia.tool_skill.wait", "A habilidade volta em %s s.", "The skill is back in %s s.");
 
         // ---- gems ----
         k("block.metallurgia.lapidary_table", "Mesa de Lapidação", "Lapidary Table");
