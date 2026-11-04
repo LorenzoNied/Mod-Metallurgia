@@ -176,7 +176,7 @@ public final class GuideBook {
             chapter("mark", () -> new ItemStack(Items.NAME_TAG), text("mark.1"), animation("anim_masterwork", 3, 49, 53), text("mark.2")),
             chapter("combat", () -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack(), text("combat.1"), text("combat.2"), note("combat", 5)),
             chapter("skills", () -> ModItems.FORGED.get(ForgedKind.KATANA).toStack(), text("skills.1"), text("skills.2"), text("skills.3"), text("skills.5"), text("skills.6"), text("skills.7")),
-            chapter("arrows", () -> ModItems.FORGED_ARROW.toStack(), text("arrows.1"), animation("anim_arrows", 3, 105, 71)),
+            chapter("arrows", () -> ModItems.FORGED_ARROW.toStack(), text("arrows.1"), animation("anim_arrows", 3, 105, 71), text("arrows.2"), text("arrows.3")),
             chapter("archery", () -> ModItems.FORGED_BOW.toStack(), text("archery.1"), animation("anim_archery", 3, 64, 68), recipe("archery_bench"), text("archery.2")),
             chapter("chainmail", () -> ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).toStack(), text("chainmail.1"), animation("anim_chainmail", 3, 72, 66), recipe("drawplate"),
                     text("chainmail.2")),

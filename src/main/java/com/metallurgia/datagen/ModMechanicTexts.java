@@ -59,8 +59,10 @@ public final class ModMechanicTexts {
         g("arrows.title", "Flechas Forjadas", "Forged Arrows");
         g("arrows.1", "Funda uma Ponta de Flecha (molde novo, 20 mB). Na Bancada de Armas e Ferramentas: 1 ponta + 1 graveto + 1 pena = 4 flechas. Arco e besta atiram elas.",
                 "Cast an Arrowhead (new mold, 20 mB). On the Weapon and Tool Bench: 1 head + 1 stick + 1 feather = 4 arrows. Bows and crossbows shoot them.");
-        g("arrows.2", "Metal mais forte = mais dano. Brasânio põe fogo · prata machuca mais os mortos-vivos · umbrálio cura você · lumínio faz o alvo brilhar · mithril cai menos (vai mais longe).",
-                "Stronger metal = more damage. Brasanium sets fire · silver hurts undead more · umbralium heals you · luminium makes the target glow · mithril falls less (goes farther).");
+        g("arrows.2", "Cada elemento dá um poder, mais forte quanto mais forte o metal (nível 1 a 6, fusões 7). Fogo explode e quebra blocos · Raio chama um raio · Gelo congela (do nível 5, tudo em volta) · Luz cega e queima mortos-vivos · Sombra dá Murchar e cura você · Água puxa o alvo até você.",
+                "Each element gives a power, stronger the stronger the metal (level 1 to 6, fusions 7). Fire explodes and breaks blocks · Lightning calls down lightning · Ice freezes (from level 5, everything around) · Light blinds and burns undead · Shadow withers and heals you · Water pulls the target to you.");
+        g("arrows.3", "Vento joga tudo em volta longe · Terra derruba e deixa lento · Vida cura você e os jogadores perto · Sangue faz sangrar · Arcano persegue o alvo · Vontade se divide em 3 flechas (5 do nível 5). Sem elemento, atravessa 1 a 3 criaturas. Cuidado: explosão, raio e vento pegam você também.",
+                "Wind throws everything around away · Earth knocks down and slows · Life heals you and the players near you · Blood makes the target bleed · Arcane seeks the target · Will splits into 3 arrows (5 from level 5). With no element it goes through 1 to 3 creatures. Careful: explosions, lightning and gusts hit you too.");
         steps("anim_arrows",
                 "1. Ponta + graveto + pena", "1. Head + stick + feather",
                 "2. 4 Flechas Forjadas", "2. 4 Forged Arrows",

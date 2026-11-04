@@ -54,6 +54,32 @@ public class ForgedArrowEntity extends AbstractArrow {
             forgedDamage = 2.0 + stats.attackBonus() * 0.4;
             setBaseDamage(forgedDamage);
         }
+        ArrowPowers.onShot(this);
+    }
+
+    /** Set on a will arrow once it has split (and on the arrows it split into), so it does not split again. */
+    boolean split;
+
+    /** Whether the arrow is stuck in a block (for {@link ArrowPowers}). */
+    boolean stuck() {
+        return isInGround();
+    }
+
+    /** One of the arrows this one is made of (for the copies a will arrow splits into). */
+    ItemStack arrowItem() {
+        return getPickupItemStackOrigin().copyWithCount(1);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        ArrowPowers.tick(this);
+    }
+
+    @Override
+    protected void onHitBlock(net.minecraft.world.phys.BlockHitResult hit) {
+        super.onHitBlock(hit);
+        ArrowPowers.onHitBlock(this, hit.getLocation());
     }
 
     private @Nullable MetalStats stats() {
@@ -70,6 +96,7 @@ public class ForgedArrowEntity extends AbstractArrow {
     @Override
     protected void doPostHurtEffects(LivingEntity target) {
         super.doPostHurtEffects(target);
+        ArrowPowers.onHitEntity(this, target); // the power of the metal's element
         MetalStats stats = stats();
         if (stats == null) return;
         if (stats.fireSeconds() > 0) target.igniteForSeconds(stats.fireSeconds());

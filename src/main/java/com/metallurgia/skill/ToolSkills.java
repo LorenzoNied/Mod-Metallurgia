@@ -220,7 +220,11 @@ public final class ToolSkills {
     /** The tool's level: its metal's mining level (1-6), 6 for legendary metals, 0 if it has no metal. */
     public static int level(ServerLevel level, ItemStack tool) {
         Metal metal = tool.get(ModDataComponents.CAST_METAL.get());
-        if (metal == null) return 0;
+        return metal == null ? 0 : metalLevel(level, metal);
+    }
+
+    /** A metal's level: its mining level (1-6), 6 for legendary metals, 0 if it has no stats. */
+    public static int metalLevel(ServerLevel level, Metal metal) {
         if (metal.isLegendary()) return 6;
         MetalStats stats = ForgedStats.stats(level.registryAccess(), metal);
         if (stats == null) return 0;

@@ -1430,6 +1430,50 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /**
+     * Arrow powers by element: fusions are strength 7 and legendary metals 6; no element pierces, fire explodes and
+     * breaks blocks, lightning strikes (sure at strength 6), ice freezes, will splits into 5 at strength 6.
+     */
+    @GameTest
+    public void arrowPowers(GameTestHelper helper) {
+        var level = helper.getLevel();
+        helper.assertTrue(com.metallurgia.forging.ArrowPowers.strength(level, Metal.INFERNITE) == 7
+                && com.metallurgia.forging.ArrowPowers.strength(level, Metal.IGNITE) == 6, "Fusions 7, legendary metals 6");
+        var steel = arrow(level, Metal.STEEL, helper.absolutePos(new BlockPos(1, 9, 1)));
+        helper.assertTrue(steel.getPierceLevel() >= 1, "A steel arrow (no element) goes through creatures: " + steel.getPierceLevel());
+        // Fire, high in the air: the explosion breaks the dirt there.
+        BlockPos dirt = helper.absolutePos(new BlockPos(1, 9, 1));
+        level.setBlockAndUpdate(dirt, Blocks.DIRT.defaultBlockState());
+        var fire = arrow(level, Metal.IGNITE, dirt);
+        com.metallurgia.forging.ArrowPowers.onHitBlock(fire, net.minecraft.world.phys.Vec3.atCenterOf(dirt));
+        helper.assertTrue(level.getBlockState(dirt).isAir() && fire.isRemoved(), "The fire arrow explodes, breaking the block");
+        var bolt = arrow(level, Metal.FULGURITE, dirt);
+        com.metallurgia.forging.ArrowPowers.onHitBlock(bolt, net.minecraft.world.phys.Vec3.atCenterOf(dirt));
+        helper.assertTrue(!level.getEntitiesOfClass(net.minecraft.world.entity.LightningBolt.class, new net.minecraft.world.phys.AABB(dirt).inflate(2)).isEmpty(),
+                "A strength 6 lightning arrow always calls lightning");
+        var zombie = helper.spawn(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(1, 2, 1));
+        com.metallurgia.forging.ArrowPowers.onHitEntity(arrow(level, Metal.GLACITE, zombie.blockPosition()), zombie);
+        helper.assertTrue(zombie.getTicksFrozen() > 0 && zombie.hasEffect(MobEffects.SLOWNESS), "The ice arrow freezes and slows");
+        // Will: one arrow leaving the bow becomes five.
+        var player = helper.makeMockServerPlayerInLevel();
+        BlockPos sky = helper.absolutePos(new BlockPos(1, 14, 1));
+        var will = arrow(level, Metal.RESOLVITE, sky);
+        will.setOwner(player);
+        will.setDeltaMovement(1.5, 0, 0);
+        level.addFreshEntity(will);
+        com.metallurgia.forging.ArrowPowers.tick(will);
+        var fan = level.getEntitiesOfClass(com.metallurgia.forging.ForgedArrowEntity.class, new net.minecraft.world.phys.AABB(sky).inflate(3));
+        helper.assertTrue(fan.size() == 5, "The will arrow splits into 5: " + fan.size());
+        fan.forEach(net.minecraft.world.entity.Entity::discard);
+        helper.succeed();
+    }
+
+    private static com.metallurgia.forging.ForgedArrowEntity arrow(net.minecraft.server.level.ServerLevel level, Metal metal, BlockPos at) {
+        ItemStack item = new ItemStack(ModItems.FORGED_ARROW.get());
+        com.metallurgia.forging.ForgedArrowItem.setMetal(item, metal);
+        return new com.metallurgia.forging.ForgedArrowEntity(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, item, null);
+    }
+
     /** Fantasy weapons: scythe, trident (with Loyalty), lance and double blade are all assembled from their cast heads. */
     @GameTest
     public void fantasyWeapons(GameTestHelper helper) {
