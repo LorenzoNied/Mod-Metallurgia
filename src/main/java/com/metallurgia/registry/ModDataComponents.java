@@ -155,5 +155,11 @@ public final class ModDataComponents {
                     .persistent(net.minecraft.world.item.ItemStack.CODEC)
                     .networkSynchronized(net.minecraft.world.item.ItemStack.STREAM_CODEC));
 
+    /** Until which game tick a forged tool's active skill (right-click) lasts (see {@link com.metallurgia.skill.ToolSkills#activate}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> TOOL_SKILL_UNTIL =
+            COMPONENTS.registerComponentType("tool_skill_until", builder -> builder
+                    .persistent(Codec.LONG)
+                    .networkSynchronized(ByteBufCodecs.VAR_LONG));
+
     private ModDataComponents() {}
 }

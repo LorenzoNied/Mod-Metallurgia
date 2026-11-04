@@ -1392,6 +1392,44 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /**
+     * Tools' active skill (right-click): a level 6 pickaxe gets Efficiency 10 (+101 mining efficiency, only in the main
+     * hand) and Fortune IV for 20 seconds, with the cooldown on the hotbar; when the time is up it all goes away.
+     */
+    @GameTest
+    public void toolActiveSkill(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = helper.makeMockServerPlayerInLevel();
+        ItemStack pickaxe = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
+        ForgedStats.apply(pickaxe, ForgedKind.PICKAXE, Metal.SOLARITE, 30, false, level.registryAccess());
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, pickaxe);
+        int toolLevel = com.metallurgia.skill.ToolSkills.level(level, pickaxe);
+        helper.assertTrue(toolLevel == 6, "A legendary pickaxe is level 6: " + toolLevel);
+        var result = com.metallurgia.skill.ToolSkills.activate(level, player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        helper.assertTrue(result == net.minecraft.world.InteractionResult.SUCCESS && com.metallurgia.skill.ToolSkills.isActive(level, pickaxe),
+                "Right-click turns the skill on");
+        helper.assertTrue(player.getCooldowns().isOnCooldown(pickaxe), "The pickaxe waits its cooldown");
+        double efficiency = pickaxe.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS)
+                .compute(net.minecraft.world.entity.ai.attributes.Attributes.MINING_EFFICIENCY, 0, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        helper.assertTrue(efficiency == 101, "Efficiency 10 = +101 mining efficiency: " + efficiency);
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.activeFortune(toolLevel) == 4, "Fortune IV at level 6");
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.activate(level, player, net.minecraft.world.InteractionHand.MAIN_HAND)
+                == net.minecraft.world.InteractionResult.PASS, "Already on: it does not start again");
+        pickaxe.set(ModDataComponents.TOOL_SKILL_UNTIL.get(), level.getGameTime()); // the 20 seconds are over
+        com.metallurgia.skill.ToolSkills.expire(level, player, pickaxe);
+        double after = pickaxe.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS)
+                .compute(net.minecraft.world.entity.ai.attributes.Attributes.MINING_EFFICIENCY, 0, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        helper.assertTrue(!pickaxe.has(ModDataComponents.TOOL_SKILL_UNTIL.get()) && after == 0
+                && !pickaxe.has(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE), "Time up: the glint and the Efficiency go");
+        // The table of the other levels and tools.
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.activeEfficiency(1) == 3 && com.metallurgia.skill.ToolSkills.activeEfficiency(3) == 5
+                && com.metallurgia.skill.ToolSkills.activeEfficiency(5) == 9, "Efficiency 3 / 5 / 9 at levels 1 / 3 / 5");
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.activeTreeFactor(6) == 3 && com.metallurgia.skill.ToolSkills.activeShovelRadius(5) == 2
+                && com.metallurgia.skill.ToolSkills.activeHoeRadius(6) == 4 && com.metallurgia.skill.ToolSkills.activeExtraCrops(6) == 3,
+                "Level 6: trees 3x, shovel 5x5 (from level 5), hoe 9x9 with +3 crops");
+        helper.succeed();
+    }
+
     /** Fantasy weapons: scythe, trident (with Loyalty), lance and double blade are all assembled from their cast heads. */
     @GameTest
     public void fantasyWeapons(GameTestHelper helper) {

@@ -225,6 +225,15 @@ public final class ModMechanicTexts {
         g("skills.6", "Pá: a mesma área da picareta. Enxada: colhe em volta (3x3; 5x5 nas lendárias) e replanta, com 10/20/30% de chance de colheita extra nos níveis 4/5/6. Elemento: Fogo derrete o que minera, Sombra pega o minério inteiro, Vida dá colheita extra, Terra minera 30% mais rápido.",
                 "Shovel: the same area as the pickaxe. Hoe: harvests around (3x3; 5x5 for legendary) and replants, with a 10/20/30% chance of an extra crop at levels 4/5/6. Element: Fire smelts what it mines, Shadow takes the whole ore, Life gives extra crops, Earth mines 30% faster.");
 
+        g("skills.7", "Botão direito com a ferramenta (no ar, ou num bloco onde ela não faz nada) liga a habilidade por 20 s; depois ela descansa 60 s. Picareta: Eficiência 3 a 10 e, do nível 3 em diante, Fortuna I a IV. Machado: Eficiência e árvores 2x maiores (3x no nível 6). Pá: Eficiência e área 3x3 (5x5 do nível 5). Enxada: +1 a +3 colheitas por planta e área de 3x3 até 9x9.",
+                "Right-click with the tool (in the air, or on a block it does nothing to) turns its skill on for 20 s; then it rests 60 s. Pickaxe: Efficiency 3 to 10 and, from level 3, Fortune I to IV. Axe: Efficiency and trees 2x bigger (3x at level 6). Shovel: Efficiency and a 3x3 area (5x5 from level 5). Hoe: +1 to +3 crops per plant and an area from 3x3 up to 9x9.");
+        k("metallurgia.tool_skill.plain", "Habilidade ativa por 20 s: Eficiência %s", "Skill on for 20 s: Efficiency %s");
+        k("metallurgia.tool_skill.pickaxe", "Habilidade ativa por 20 s: Eficiência %s, Fortuna %s", "Skill on for 20 s: Efficiency %s, Fortune %s");
+        k("metallurgia.tool_skill.axe", "Habilidade ativa por 20 s: Eficiência %s, árvores %sx maiores", "Skill on for 20 s: Efficiency %s, trees %sx bigger");
+        k("metallurgia.tool_skill.shovel", "Habilidade ativa por 20 s: Eficiência %s, área %s", "Skill on for 20 s: Efficiency %s, %s area");
+        k("metallurgia.tool_skill.hoe", "Habilidade ativa por 20 s: +%s colheitas, área %s", "Skill on for 20 s: +%s crops, %s area");
+        k("metallurgia.tool_skill.off", "A habilidade da ferramenta acabou.", "The tool's skill has ended.");
+
         // ---- gems ----
         k("block.metallurgia.lapidary_table", "Mesa de Lapidação", "Lapidary Table");
         k("item.metallurgia.chisel", "Cinzel", "Chisel");

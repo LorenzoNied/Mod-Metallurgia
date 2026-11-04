@@ -30,7 +30,17 @@ public class ForgedItem extends Item {
     public net.minecraft.world.InteractionResult use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player,
                                                      net.minecraft.world.InteractionHand hand) {
         if (kind == ForgedKind.SCEPTER) return LegendaryPowers.castScepter(level, player, hand, player.getItemInHand(hand));
+        // Pickaxe, axe, shovel and hoe: their active skill (stripping, paths and tilling come first, from useOn).
+        if (com.metallurgia.skill.ToolSkills.hasActiveSkill(kind)) return com.metallurgia.skill.ToolSkills.activate(level, player, hand);
         return super.use(level, player, hand);
+    }
+
+    /** A forged tool's active skill ends when its time is up. */
+    @Override
+    public void inventoryTick(ItemStack stack, net.minecraft.server.level.ServerLevel level, net.minecraft.world.entity.Entity owner,
+                              net.minecraft.world.entity.@org.jspecify.annotations.Nullable EquipmentSlot slot) {
+        super.inventoryTick(stack, level, owner, slot);
+        if (com.metallurgia.skill.ToolSkills.hasActiveSkill(kind)) com.metallurgia.skill.ToolSkills.expire(level, owner, stack);
     }
 
     /** Forged tongs holding a crucible set it down on the ground, like the basic tongs. */

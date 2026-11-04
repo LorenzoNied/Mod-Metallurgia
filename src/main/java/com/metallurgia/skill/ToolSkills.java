@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.metallurgia.Metallurgia;
 import com.metallurgia.forging.ForgedItem;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.forging.ForgedStats;
@@ -18,19 +19,32 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -51,6 +65,16 @@ import net.minecraft.world.phys.HitResult;
  *                                              underground
  * </pre>
  * The tool's element adds: fire smelts what it digs, shadow takes ores whole (like Silk Touch), life gives an extra crop.
+ * <p>
+ * Active skill (right-click with a pickaxe, axe, shovel or hoe): 20 seconds, then a 60 second wait.
+ * <pre>
+ *  level  pickaxe                    axe                     shovel                  hoe
+ *   1-2   Efficiency 3               Efficiency 3            Efficiency 3            +1 crop, 3x3
+ *   3     Efficiency 5, Fortune I    Efficiency 5, tree 2x   Efficiency 5, 3x3       +1 crop, 5x5
+ *   4     Efficiency 7, Fortune II   Efficiency 7, tree 2x   Efficiency 7, 3x3       +2 crops, 5x5
+ *   5     Efficiency 9, Fortune III  Efficiency 9, tree 2x   Efficiency 9, 5x5       +2 crops, 7x7
+ *   6     Efficiency 10, Fortune IV  Efficiency 10, tree 3x  Efficiency 10, 5x5      +3 crops, 9x9
+ * </pre>
  */
 public final class ToolSkills {
     private static boolean breaking; // our own extra breaks do not start more skills
@@ -65,8 +89,12 @@ public final class ToolSkills {
             List<BlockPos> blocks = targets(server, serverPlayer, pos, state, tool, forged.kind());
             Element element = Element.of(tool.get(ModDataComponents.CAST_METAL.get()));
             // Fortune only takes over the break where it changes the drops (ores): ice, glass... break as in vanilla.
-            int fortune = forged.kind() == ForgedKind.PICKAXE && state.is(ConventionalBlockTags.ORES) ? fortuneBonus(level(server, tool)) : 0;
-            if (blocks.size() <= 1 && fortune == 0 && element != Element.FIRE && element != Element.SHADOW && element != Element.LIFE) return true;
+            int toolLevel = level(server, tool);
+            boolean active = isActive(server, tool);
+            int fortune = forged.kind() == ForgedKind.PICKAXE && state.is(ConventionalBlockTags.ORES)
+                    ? Math.max(fortuneBonus(toolLevel), active ? activeFortune(toolLevel) : 0) : 0;
+            boolean extraCrops = active && forged.kind() == ForgedKind.HOE && ripe(state);
+            if (blocks.size() <= 1 && fortune == 0 && !extraCrops && element != Element.FIRE && element != Element.SHADOW && element != Element.LIFE) return true;
             ItemStack dropTool = withFortune(server, tool, fortune);
             breaking = true;
             try {
@@ -84,6 +112,109 @@ public final class ToolSkills {
             if (server.getTickCount() % 20 != 0) return;
             for (ServerPlayer player : server.getPlayerList().getPlayers()) heldEffects(player);
         });
+    }
+
+    // ---- the active skill (right-click) ----
+
+    public static final int ACTIVE_SECONDS = 20, WAIT_SECONDS = 60;
+    private static final Identifier ACTIVE_EFFICIENCY = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "tool_skill_efficiency");
+
+    /** The tools with an active skill (not the smith's hammer nor the tongs). */
+    public static boolean hasActiveSkill(ForgedKind kind) {
+        return kind == ForgedKind.PICKAXE || kind == ForgedKind.AXE || kind == ForgedKind.SHOVEL || kind == ForgedKind.HOE;
+    }
+
+    /** Efficiency level of an active pickaxe, axe or shovel: 3 at level 1-2, then 5, 7, 9 and 10 at level 6. */
+    public static int activeEfficiency(int toolLevel) {
+        return toolLevel >= 6 ? 10 : toolLevel <= 2 ? 3 : toolLevel * 2 - 1;
+    }
+
+    /** Fortune of an active pickaxe: I at level 3 up to IV at level 6. */
+    public static int activeFortune(int toolLevel) {
+        return Math.max(0, toolLevel - 2);
+    }
+
+    /** How many times bigger a tree an active axe fells: 2 from level 3, 3 at level 6. */
+    public static int activeTreeFactor(int toolLevel) {
+        return toolLevel >= 6 ? 3 : toolLevel >= 3 ? 2 : 1;
+    }
+
+    /** Dig radius of an active shovel: 1 (3x3) at level 3-4, 2 (5x5) from level 5. */
+    public static int activeShovelRadius(int toolLevel) {
+        return toolLevel >= 5 ? 2 : toolLevel >= 3 ? 1 : 0;
+    }
+
+    /** Crops an active hoe always adds to each harvest: 1 up to level 3, 2 at level 4-5, 3 at level 6. */
+    public static int activeExtraCrops(int toolLevel) {
+        return toolLevel >= 6 ? 3 : toolLevel >= 4 ? 2 : 1;
+    }
+
+    /** Harvest radius of an active hoe: 1 (3x3) at level 1-2, 2 (5x5) at 3-4, 3 (7x7) at 5, 4 (9x9) at 6. */
+    public static int activeHoeRadius(int toolLevel) {
+        return toolLevel >= 6 ? 4 : toolLevel == 5 ? 3 : toolLevel >= 3 ? 2 : 1;
+    }
+
+    public static boolean isActive(Level level, ItemStack tool) {
+        Long until = tool.get(ModDataComponents.TOOL_SKILL_UNTIL.get());
+        return until != null && level.getGameTime() < until;
+    }
+
+    /**
+     * Right-click with a forged pickaxe, axe, shovel or hoe: its skill for 20 seconds. The cooldown on the hotbar
+     * covers the 20 seconds and the 60 second wait after. Efficiency is an attribute of the tool itself, so it only
+     * counts while the tool is in the main hand.
+     */
+    public static InteractionResult activate(Level level, Player player, InteractionHand hand) {
+        ItemStack tool = player.getItemInHand(hand);
+        if (!(tool.getItem() instanceof ForgedItem forged) || !hasActiveSkill(forged.kind()) || isActive(level, tool)) return InteractionResult.PASS;
+        if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
+        ForgedKind kind = forged.kind();
+        int toolLevel = Math.max(1, level(server, tool));
+        tool.set(ModDataComponents.TOOL_SKILL_UNTIL.get(), server.getGameTime() + ACTIVE_SECONDS * 20L);
+        tool.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        int efficiency = activeEfficiency(toolLevel);
+        if (kind != ForgedKind.HOE) {
+            ItemAttributeModifiers modifiers = tool.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+            tool.set(DataComponents.ATTRIBUTE_MODIFIERS, modifiers.withModifierAdded(Attributes.MINING_EFFICIENCY, // what Efficiency N adds
+                    new AttributeModifier(ACTIVE_EFFICIENCY, efficiency * efficiency + 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND));
+        }
+        player.getCooldowns().addCooldown(tool, (ACTIVE_SECONDS + WAIT_SECONDS) * 20);
+        Element element = Element.of(tool.get(ModDataComponents.CAST_METAL.get()));
+        server.sendParticles(element == Element.NONE ? ParticleTypes.ENCHANT : ElementEffects.particle(element),
+                player.getX(), player.getY(1), player.getZ(), 30, 0.5, 0.6, 0.5, 0.05);
+        server.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.6F, 1.5F);
+        Component message = switch (kind) {
+            case PICKAXE -> activeFortune(toolLevel) > 0
+                    ? Component.translatable("metallurgia.tool_skill.pickaxe", efficiency, activeFortune(toolLevel))
+                    : Component.translatable("metallurgia.tool_skill.plain", efficiency);
+            case AXE -> activeTreeFactor(toolLevel) > 1
+                    ? Component.translatable("metallurgia.tool_skill.axe", efficiency, activeTreeFactor(toolLevel))
+                    : Component.translatable("metallurgia.tool_skill.plain", efficiency);
+            case SHOVEL -> activeShovelRadius(toolLevel) > 0
+                    ? Component.translatable("metallurgia.tool_skill.shovel", efficiency, side(activeShovelRadius(toolLevel)))
+                    : Component.translatable("metallurgia.tool_skill.plain", efficiency);
+            default -> Component.translatable("metallurgia.tool_skill.hoe", activeExtraCrops(toolLevel), side(activeHoeRadius(toolLevel)));
+        };
+        player.sendOverlayMessage(message);
+        return InteractionResult.SUCCESS;
+    }
+
+    /** "3x3" for radius 1. */
+    private static String side(int radius) {
+        int side = radius * 2 + 1;
+        return side + "x" + side;
+    }
+
+    /** Ends the active skill when its time is up (ForgedItem.inventoryTick): the glint and the Efficiency go. */
+    public static void expire(ServerLevel level, net.minecraft.world.entity.Entity owner, ItemStack tool) {
+        Long until = tool.get(ModDataComponents.TOOL_SKILL_UNTIL.get());
+        if (until == null || level.getGameTime() < until) return;
+        tool.remove(ModDataComponents.TOOL_SKILL_UNTIL.get());
+        tool.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+        ItemAttributeModifiers modifiers = tool.get(DataComponents.ATTRIBUTE_MODIFIERS);
+        if (modifiers != null) tool.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(modifiers.modifiers().stream()
+                .filter(entry -> !entry.matches(Attributes.MINING_EFFICIENCY, ACTIVE_EFFICIENCY)).toList()));
+        if (owner instanceof Player player) player.sendOverlayMessage(Component.translatable("metallurgia.tool_skill.off"));
     }
 
     /** The tool's level: its metal's mining level (1-6), 6 for legendary metals, 0 if it has no metal. */
@@ -134,20 +265,23 @@ public final class ToolSkills {
         if (player.isShiftKeyDown()) return out;
         int toolLevel = level(level, tool);
         int radius = radius(level, tool);
+        boolean active = isActive(level, tool);
         switch (kind) {
             case PICKAXE -> {
                 if (radius > 0 && state.is(ConventionalBlockTags.ORES)) return connected(level, pos, s -> s.is(state.getBlock()), maxVein(toolLevel));
                 if (radius > 0) out.addAll(area(level, player, pos, radius, depth(toolLevel), s -> tool.isCorrectToolForDrops(s) && s.is(BlockTags.MINEABLE_WITH_PICKAXE)));
             }
             case SHOVEL -> {
-                if (radius > 0) out.addAll(area(level, player, pos, radius, depth(toolLevel), s -> s.is(BlockTags.MINEABLE_WITH_SHOVEL)));
+                int r = active ? Math.max(radius, activeShovelRadius(toolLevel)) : radius;
+                if (r > 0) out.addAll(area(level, player, pos, r, depth(toolLevel), s -> s.is(BlockTags.MINEABLE_WITH_SHOVEL)));
             }
             case AXE -> {
-                if (radius > 0 && state.is(BlockTags.LOGS)) return connected(level, pos, s -> s.is(BlockTags.LOGS), maxTree(toolLevel));
+                int factor = active ? activeTreeFactor(toolLevel) : 1;
+                if (radius > 0 && state.is(BlockTags.LOGS)) return connected(level, pos, s -> s.is(BlockTags.LOGS), maxTree(toolLevel) * factor);
             }
             case HOE -> {
                 if (ripe(state)) {
-                    int r = Math.max(1, radius);
+                    int r = active ? Math.max(Math.max(1, radius), activeHoeRadius(toolLevel)) : Math.max(1, radius);
                     for (BlockPos p : BlockPos.betweenClosed(pos.offset(-r, 0, -r), pos.offset(r, 0, r))) {
                         if (!p.equals(pos) && ripe(level.getBlockState(p))) out.add(p.immutable());
                     }
@@ -232,6 +366,7 @@ public final class ToolSkills {
         boolean crop = kind == ForgedKind.HOE && ripe(state);
         if (crop) {
             if (!drops.isEmpty() && level.getRandom().nextFloat() < extraCropChance(level(level, tool))) drops.add(drops.getFirst().copyWithCount(1));
+            if (!drops.isEmpty() && isActive(level, tool)) drops.add(drops.getFirst().copyWithCount(activeExtraCrops(level(level, tool))));
             // Replant: one seed from the drops goes back in the ground.
             ItemStack seed = new ItemStack(state.getBlock().asItem());
             for (ItemStack drop : drops) {
