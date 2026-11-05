@@ -157,10 +157,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.LEATHER)
                 .unlockedBy("has_wooden_handle", has(ModItems.WOODEN_HANDLE.get()))
                 .save(output);
+        // The hammer comes back (1 point more worn): SmithHammerItem.getCraftingRemainder.
         shapeless(RecipeCategory.MISC, ModItems.GUIDE_BOOK.get())
                 .requires(Items.BOOK)
-                .requires(Items.CLAY_BALL)
-                .unlockedBy("has_clay_ball", has(Items.CLAY_BALL))
+                .requires(ModItems.SMITH_HAMMER.get())
+                .unlockedBy("has_smith_hammer", has(ModItems.SMITH_HAMMER.get()))
                 .save(output);
     }
 

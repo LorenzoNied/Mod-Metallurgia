@@ -10,7 +10,7 @@
   "durability": 3600,
   "enchantability": 32,
   "fire_seconds": 6,
-  "incorrect_blocks": "#metallurgia:incorrect_for_tier_6",
+  "incorrect_blocks": "#metallurgia:incorrect_for_tier_7",
   "knockback_resistance": 0.2,
   "mining_speed": 13.0,
   "movement_speed": 0.03,

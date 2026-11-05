@@ -12,7 +12,6 @@ import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
 import com.metallurgia.mold.ShapingTableBlock;
 
-import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -42,9 +41,9 @@ public final class ModBlocks {
         for (Metal metal : Metal.oreMetals()) {
             Map<OreBase, DeferredBlock<DropExperienceBlock>> ores = new EnumMap<>(OreBase.class);
             for (OreBase base : metal.oreBases()) {
-                // Like vanilla iron ore: no experience when mined.
+                // Experience and hardness grow with the pickaxe level the ore needs (level 1: no experience, like vanilla iron ore).
                 ores.put(base, BLOCKS.registerBlock(base.oreId(metal),
-                        p -> new DropExperienceBlock(ConstantInt.of(0), p), base::properties));
+                        p -> new DropExperienceBlock(metal.tier().oreExperience(), p), () -> base.properties(metal.tier())));
             }
             ORES.put(metal, ores);
 
@@ -60,7 +59,7 @@ public final class ModBlocks {
         for (Metal gem : Metal.gemOres()) {
             Map<OreBase, DeferredBlock<DropExperienceBlock>> ores = new EnumMap<>(OreBase.class);
             for (OreBase base : gem.oreBases()) {
-                ores.put(base, BLOCKS.registerBlock(base.oreId(gem), p -> new DropExperienceBlock(net.minecraft.util.valueproviders.UniformInt.of(3, 7), p), base::properties));
+                ores.put(base, BLOCKS.registerBlock(base.oreId(gem), p -> new DropExperienceBlock(net.minecraft.util.valueproviders.UniformInt.of(3, 7), p), () -> base.properties(gem.tier())));
             }
             ORES.put(gem, ores);
         }

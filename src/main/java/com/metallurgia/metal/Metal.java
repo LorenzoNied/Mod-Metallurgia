@@ -93,12 +93,12 @@ public enum Metal {
     AMETHYST(Kind.GEM, "amethyst", "Amethyst", "Ametista", 0x9A5CC6, null),   // vanilla amethyst shards
     QUARTZ(Kind.GEM, "quartz", "Quartz", "Quartzo", 0xEAE4DA, null),          // vanilla Nether quartz
     // Fantasy crystals (legendary: magic armor and swords, accessories).
-    ETHEREAL_CRYSTAL(Kind.GEM, "ethereal_crystal", "Ethereal Crystal", "Cristal Etéreo", 0xCFF6FF, MiningTier.ASTRAL, OreBase.END_STONE),
-    BLOOD_CRYSTAL(Kind.GEM, "blood_crystal", "Blood Crystal", "Cristal de Sangue", 0x9A0A1E, MiningTier.ASTRAL, OreBase.NETHERRACK),
-    VOID_CRYSTAL(Kind.GEM, "void_crystal", "Void Crystal", "Cristal do Vazio", 0x3A1A5A, MiningTier.ASTRAL, OreBase.END_STONE),
-    SOLAR_CRYSTAL(Kind.GEM, "solar_crystal", "Solar Crystal", "Cristal Solar", 0xFFC84A, MiningTier.ASTRAL, OreBase.NETHERRACK),
-    GLACIAL_CRYSTAL(Kind.GEM, "glacial_crystal", "Glacial Crystal", "Cristal Glacial", 0xA8E8FF, MiningTier.ASTRAL, OreBase.DEEPSLATE),
-    SPIRIT_CRYSTAL(Kind.GEM, "spirit_crystal", "Spirit Crystal", "Cristal Espiritual", 0x7FE0D0, MiningTier.ASTRAL, OreBase.NETHERRACK),
+    ETHEREAL_CRYSTAL(Kind.GEM, "ethereal_crystal", "Ethereal Crystal", "Cristal Etéreo", 0xCFF6FF, MiningTier.LEGENDARY, OreBase.END_STONE),
+    BLOOD_CRYSTAL(Kind.GEM, "blood_crystal", "Blood Crystal", "Cristal de Sangue", 0x9A0A1E, MiningTier.LEGENDARY, OreBase.NETHERRACK),
+    VOID_CRYSTAL(Kind.GEM, "void_crystal", "Void Crystal", "Cristal do Vazio", 0x3A1A5A, MiningTier.LEGENDARY, OreBase.END_STONE),
+    SOLAR_CRYSTAL(Kind.GEM, "solar_crystal", "Solar Crystal", "Cristal Solar", 0xFFC84A, MiningTier.LEGENDARY, OreBase.NETHERRACK),
+    GLACIAL_CRYSTAL(Kind.GEM, "glacial_crystal", "Glacial Crystal", "Cristal Glacial", 0xA8E8FF, MiningTier.LEGENDARY, OreBase.DEEPSLATE),
+    SPIRIT_CRYSTAL(Kind.GEM, "spirit_crystal", "Spirit Crystal", "Cristal Espiritual", 0x7FE0D0, MiningTier.LEGENDARY, OreBase.NETHERRACK),
 
     // ---- additives: go into the furnace tank to make alloys, but have no fluid or items of their own ----
     CARBON(Kind.ADDITIVE, "carbon", "Carbon", "Carbono", 0x2B2B2B);

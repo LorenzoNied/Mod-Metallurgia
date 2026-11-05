@@ -119,8 +119,10 @@ public final class GuideBook {
 
     public static final List<Chapter> CHAPTERS = List.of(
             chapter("intro", () -> ModItems.GUIDE_BOOK.toStack(),
-                    text("intro.1"), text("intro.2"), text("intro.3"), recipe("metalworking_table")),
+                    text("intro.1"), text("intro.2"), text("intro.3"), recipe("metalworking_table"), text("intro.book"), recipe("guide_book")),
             chapter("progress", () -> new ItemStack(Items.WRITABLE_BOOK), text("progress.1"), new Progress()),
+            chapter("ores", () -> new ItemStack(com.metallurgia.registry.ModBlocks.ORES.get(Metal.COBALT).get(com.metallurgia.metal.OreBase.DEEPSLATE).get()),
+                    text("ores.1"), text("ores.2"), text("ores.3"), text("ores.4"), text("ores.5")),
             // The pages of the materials found come right after this one.
             chapter("materials", () -> new ItemStack(Items.RAW_IRON), text("materials.1"), text("materials.2")),
             chapter("crushing", () -> ModItems.CRUSHER.toStack(), text("crushing.1"), animation("anim_crushing", 4, 98, 77), recipe("crusher"), text("crushing.2")),

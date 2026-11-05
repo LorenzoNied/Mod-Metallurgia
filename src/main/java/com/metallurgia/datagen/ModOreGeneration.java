@@ -29,6 +29,7 @@ import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.HeightMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
@@ -46,14 +47,25 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 public final class ModOreGeneration {
     /**
      * @param metal      the metal
-     * @param veins      veins per chunk
+     * @param veins      veins per chunk (0: see onceEvery)
+     * @param onceEvery  for the rarest ores: 1 vein on average every this many chunks (0: use veins)
      * @param veinSize   max blocks per vein
      * @param minY       lowest Y (inclusive)
      * @param maxY       highest Y (inclusive)
      * @param biomes     which biomes get the ore
      */
-    private record OreSpec(Metal metal, int veins, int veinSize, int minY, int maxY,
+    private record OreSpec(Metal metal, int veins, int onceEvery, int veinSize, int minY, int maxY,
                            Function<HolderGetter<Biome>, HolderSet<Biome>> biomes) {}
+
+    /** Several veins in every chunk. */
+    private static OreSpec ore(Metal metal, int veins, int veinSize, int minY, int maxY, Function<HolderGetter<Biome>, HolderSet<Biome>> biomes) {
+        return new OreSpec(metal, veins, 0, veinSize, minY, maxY, biomes);
+    }
+
+    /** One vein every few chunks, on average. */
+    private static OreSpec rare(Metal metal, int onceEvery, int veinSize, int minY, int maxY, Function<HolderGetter<Biome>, HolderSet<Biome>> biomes) {
+        return new OreSpec(metal, 0, onceEvery, veinSize, minY, maxY, biomes);
+    }
 
     private static final Function<HolderGetter<Biome>, HolderSet<Biome>> OVERWORLD = b -> b.getOrThrow(BiomeTags.IS_OVERWORLD);
     private static final Function<HolderGetter<Biome>, HolderSet<Biome>> NETHER = b -> b.getOrThrow(BiomeTags.IS_NETHER);
@@ -63,48 +75,53 @@ public final class ModOreGeneration {
             b.getOrThrow(Biomes.END_HIGHLANDS), b.getOrThrow(Biomes.END_MIDLANDS),
             b.getOrThrow(Biomes.SMALL_END_ISLANDS), b.getOrThrow(Biomes.END_BARRENS));
 
+    // The stronger the ore (the pickaxe level it needs), the rarer and smaller its veins. For comparison, vanilla iron is 10 veins of 9, diamond 7 of 4.
     private static final List<OreSpec> SPECS = List.of(
-            new OreSpec(Metal.TIN, 10, 9, 0, 96, OVERWORLD),
-            new OreSpec(Metal.ZINC, 8, 8, 0, 80, OVERWORLD),
-            new OreSpec(Metal.LEAD, 6, 8, -32, 48, OVERWORLD),
-            new OreSpec(Metal.SILVER, 4, 7, -48, 32, OVERWORLD),
-            new OreSpec(Metal.NICKEL, 5, 7, -48, 16, OVERWORLD),
-            new OreSpec(Metal.COBALT, 2, 5, -64, -16, OVERWORLD),
-            new OreSpec(Metal.TITANIUM, 2, 4, -64, -32, OVERWORLD),
-            new OreSpec(Metal.PLATINUM, 1, 4, -64, -40, OVERWORLD),
-            new OreSpec(Metal.TUNGSTEN, 1, 3, -64, -48, OVERWORLD),
-            new OreSpec(Metal.BRASANIUM, 3, 4, 10, 40, NETHER),
-            new OreSpec(Metal.UMBRALIUM, 3, 4, -64, -20, DEEP_DARK),
-            new OreSpec(Metal.ASTRALIUM, 2, 3, 0, 96, OUTER_END),
-            // Ores of other biomes (the biome itself is chosen in registry/ModOreGeneration).
-            new OreSpec(Metal.CHROMIUM, 8, 7, 0, 96, OVERWORLD),      // Badlands
-            new OreSpec(Metal.BISMUTH, 8, 8, 20, 72, OVERWORLD),      // swamps
-            new OreSpec(Metal.ORICHALCUM, 5, 5, -32, 40, OVERWORLD),  // deep ocean
-            new OreSpec(Metal.MITHRIL, 6, 4, 96, 256, OVERWORLD),     // snowy peaks, high up
-            new OreSpec(Metal.ADAMANTITE, 2, 3, -64, -24, OVERWORLD), // dark forest, deep
-            new OreSpec(Metal.LUMINIUM, 6, 6, -48, 40, OVERWORLD)     // lush caves
-            // Legendary ores (Nether and End only; the biome is chosen in registry/ModOreGeneration). Rare: 1 small vein per chunk.
-            ,new OreSpec(Metal.IGNITE, 1, 3, 10, 100, NETHER)
-            ,new OreSpec(Metal.GLACITE, 1, 3, 10, 100, NETHER)
-            ,new OreSpec(Metal.COURAGITE, 1, 2, 10, 100, NETHER)
-            ,new OreSpec(Metal.FURORITE, 1, 2, 10, 100, NETHER)
-            ,new OreSpec(Metal.UMBRITE, 1, 3, 0, 80, OUTER_END)
-            ,new OreSpec(Metal.SOLARITE, 1, 3, 40, 120, OUTER_END)
-            ,new OreSpec(Metal.FULGURITE, 1, 3, 50, 120, OUTER_END)
-            ,new OreSpec(Metal.ABYSSITE, 1, 3, 0, 50, OUTER_END)
-            ,new OreSpec(Metal.ESPERITE, 1, 2, 0, 100, OUTER_END)
-            ,new OreSpec(Metal.RESOLVITE, 1, 2, 0, 80, b -> HolderSet.direct(b.getOrThrow(Biomes.THE_END)))
-            // Gems (biomes in registry/ModOreGeneration) and the rare fantasy crystals.
-            ,new OreSpec(Metal.JADE, 6, 5, -16, 96, OVERWORLD)
-            ,new OreSpec(Metal.RUBY, 5, 4, -32, 80, OVERWORLD)
-            ,new OreSpec(Metal.SAPPHIRE, 5, 4, -32, 64, OVERWORLD)
-            ,new OreSpec(Metal.TOPAZ, 5, 4, -16, 96, OVERWORLD)
-            ,new OreSpec(Metal.BLOOD_CRYSTAL, 1, 3, 10, 100, NETHER)
-            ,new OreSpec(Metal.SOLAR_CRYSTAL, 1, 3, 10, 100, NETHER)
-            ,new OreSpec(Metal.SPIRIT_CRYSTAL, 1, 3, 10, 100, NETHER)
-            ,new OreSpec(Metal.ETHEREAL_CRYSTAL, 1, 3, 40, 120, OUTER_END)
-            ,new OreSpec(Metal.VOID_CRYSTAL, 1, 3, 0, 60, OUTER_END)
-            ,new OreSpec(Metal.GLACIAL_CRYSTAL, 1, 3, -64, -16, OVERWORLD)
+            // Level 1.
+            ore(Metal.TIN, 12, 10, 0, 96, OVERWORLD),
+            ore(Metal.ZINC, 10, 9, 0, 80, OVERWORLD),
+            ore(Metal.LEAD, 8, 9, -32, 48, OVERWORLD),
+            ore(Metal.BISMUTH, 10, 9, 20, 72, OVERWORLD),      // swamps (the biome itself is chosen in registry/ModOreGeneration)
+            ore(Metal.JADE, 5, 5, -16, 96, OVERWORLD),         // jungles
+            // Level 2.
+            ore(Metal.NICKEL, 6, 8, -48, 16, OVERWORLD),
+            ore(Metal.SILVER, 5, 8, -48, 32, OVERWORLD),
+            ore(Metal.CHROMIUM, 6, 8, 0, 96, OVERWORLD),       // badlands
+            ore(Metal.RUBY, 4, 5, -32, 80, OVERWORLD),         // deserts and badlands
+            ore(Metal.SAPPHIRE, 4, 5, -32, 64, OVERWORLD),     // oceans and beaches
+            ore(Metal.TOPAZ, 4, 5, -16, 96, OVERWORLD),        // savannas and windswept hills
+            // Level 3.
+            ore(Metal.COBALT, 3, 5, -64, -16, OVERWORLD),
+            ore(Metal.PLATINUM, 2, 5, -64, -40, OVERWORLD),
+            ore(Metal.TITANIUM, 2, 4, -64, -32, OVERWORLD),
+            ore(Metal.ORICHALCUM, 3, 5, -32, 40, OVERWORLD),   // deep ocean
+            ore(Metal.MITHRIL, 3, 4, 96, 256, OVERWORLD),      // snowy peaks, high up
+            ore(Metal.LUMINIUM, 3, 5, -48, 40, OVERWORLD),     // lush caves
+            // Level 4.
+            ore(Metal.BRASANIUM, 2, 4, 10, 40, NETHER),
+            ore(Metal.UMBRALIUM, 2, 4, -64, -20, DEEP_DARK),
+            ore(Metal.ADAMANTITE, 2, 3, -64, -24, OVERWORLD),  // dark forest, deep
+            ore(Metal.TUNGSTEN, 1, 4, -64, -48, OVERWORLD),
+            // Level 5.
+            ore(Metal.ASTRALIUM, 1, 3, 0, 96, OUTER_END),
+            // Level 6: legendary ores (Nether and End only), 1 vein every 2 chunks of their biome.
+            rare(Metal.IGNITE, 2, 3, 10, 100, NETHER),
+            rare(Metal.GLACITE, 2, 3, 10, 100, NETHER),
+            rare(Metal.COURAGITE, 2, 2, 10, 100, NETHER),
+            rare(Metal.FURORITE, 2, 2, 10, 100, NETHER),
+            rare(Metal.UMBRITE, 2, 3, 0, 80, OUTER_END),
+            rare(Metal.SOLARITE, 2, 3, 40, 120, OUTER_END),
+            rare(Metal.FULGURITE, 2, 3, 50, 120, OUTER_END),
+            rare(Metal.ABYSSITE, 2, 3, 0, 50, OUTER_END),
+            rare(Metal.ESPERITE, 2, 2, 0, 100, OUTER_END),
+            rare(Metal.RESOLVITE, 2, 2, 0, 80, b -> HolderSet.direct(b.getOrThrow(Biomes.THE_END))),
+            // Level 7: the fantasy crystals, 1 small vein every 3 chunks.
+            rare(Metal.BLOOD_CRYSTAL, 3, 2, 10, 100, NETHER),
+            rare(Metal.SOLAR_CRYSTAL, 3, 2, 10, 100, NETHER),
+            rare(Metal.SPIRIT_CRYSTAL, 3, 2, 10, 100, NETHER),
+            rare(Metal.ETHEREAL_CRYSTAL, 3, 2, 40, 120, OUTER_END),
+            rare(Metal.VOID_CRYSTAL, 3, 2, 0, 60, OUTER_END),
+            rare(Metal.GLACIAL_CRYSTAL, 3, 2, -64, -16, OVERWORLD)
     );
 
     public static void features(BootstrapContext<Feature> context) {
@@ -134,7 +151,7 @@ public final class ModOreGeneration {
         HolderGetter<Feature> features = context.lookup(Registries.FEATURE);
         for (OreSpec spec : SPECS) {
             context.register(placedKey(spec.metal()), new PlacedFeature(features.getOrThrow(featureKey(spec.metal())), List.of(
-                    CountPlacement.of(spec.veins()),
+                    spec.onceEvery() > 0 ? RarityFilter.onAverageOnceEvery(spec.onceEvery()) : CountPlacement.of(spec.veins()),
                     InSquarePlacement.spread(),
                     HeightRangePlacement.uniform(VerticalAnchor.absolute(spec.minY()), VerticalAnchor.absolute(spec.maxY())),
                     BiomeFilter.biome())));

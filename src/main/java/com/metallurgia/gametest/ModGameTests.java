@@ -96,6 +96,44 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /**
+     * Ore balance: stronger ores are harder and, from level 5, blast-proof; the fantasy crystals need a legendary (level 7) pickaxe;
+     * level 1 ores drop 1 to 3 raw pieces, the others 1; the hammer comes back worn from the manual's recipe.
+     */
+    @GameTest
+    public void oreBalance(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var registries = level.registryAccess();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
+        BlockState tin = ModBlocks.ORES.get(Metal.TIN).get(com.metallurgia.metal.OreBase.STONE).get().defaultBlockState();
+        BlockState cobalt = ModBlocks.ORES.get(Metal.COBALT).get(com.metallurgia.metal.OreBase.DEEPSLATE).get().defaultBlockState();
+        BlockState ignite = ModBlocks.ORES.get(Metal.IGNITE).get(com.metallurgia.metal.OreBase.NETHERRACK).get().defaultBlockState();
+        BlockState crystal = ModBlocks.ORES.get(Metal.VOID_CRYSTAL).get(com.metallurgia.metal.OreBase.END_STONE).get().defaultBlockState();
+        float tinHard = tin.getDestroySpeed(level, pos), cobaltHard = cobalt.getDestroySpeed(level, pos);
+        float igniteHard = ignite.getDestroySpeed(level, pos), crystalHard = crystal.getDestroySpeed(level, pos);
+        helper.assertTrue(tinHard == 3.0F && tinHard < cobaltHard && cobaltHard < igniteHard && igniteHard < crystalHard,
+                "Stronger ores are harder: " + tinHard + " " + cobaltHard + " " + igniteHard + " " + crystalHard);
+        helper.assertTrue(ignite.getBlock().getExplosionResistance() >= 1200 && tin.getBlock().getExplosionResistance() < 10,
+                "Legendary ores resist explosions, tin does not");
+        helper.assertFalse(pickaxe(MiningTier.ASTRAL, registries).isCorrectToolForDrops(crystal), "An astralium pickaxe should not mine the fantasy crystals");
+        helper.assertTrue(pickaxe(MiningTier.LEGENDARY, registries).isCorrectToolForDrops(crystal), "An ignite pickaxe should mine the fantasy crystals");
+        helper.assertTrue(pickaxe(MiningTier.ASTRAL, registries).isCorrectToolForDrops(ignite), "An astralium pickaxe should mine the legendary ores");
+        helper.assertFalse(new ItemStack(Items.NETHERITE_PICKAXE).isCorrectToolForDrops(crystal), "Netherite should not mine the fantasy crystals");
+        // Drops: tin 1-3 (sometimes more than 1), cobalt always 1.
+        ItemStack tinPick = pickaxe(MiningTier.STONE, registries), steelPick = pickaxe(MiningTier.STEEL, registries);
+        int most = 0;
+        for (int i = 0; i < 40; i++) {
+            int tinCount = Block.getDrops(tin, level, pos, null, null, tinPick).stream().mapToInt(ItemStack::getCount).sum();
+            int cobaltCount = Block.getDrops(cobalt, level, pos, null, null, steelPick).stream().mapToInt(ItemStack::getCount).sum();
+            helper.assertTrue(tinCount >= 1 && tinCount <= 3 && cobaltCount == 1, "Tin drops 1-3, cobalt 1: " + tinCount + " " + cobaltCount);
+            most = Math.max(most, tinCount);
+        }
+        helper.assertTrue(most > 1, "Tin sometimes drops more than 1 raw piece");
+        var back = ModItems.SMITH_HAMMER.get().getCraftingRemainder(ModItems.SMITH_HAMMER.toStack());
+        helper.assertTrue(back != null && back.create().getDamageValue() == 1, "The hammer comes back from the manual's recipe, 1 point worn");
+        helper.succeed();
+    }
+
     /** The example of the progression: cobalt needs steel, adamantite needs cobalt, astralium needs adamantite (or netherite). */
     @GameTest
     public void pickaxeProgression(GameTestHelper helper) {
@@ -114,7 +152,7 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Breaking an ore with the right pickaxe (no enchantments) drops exactly 1 raw ore. */
+    /** Breaking an ore with the right pickaxe (no enchantments) drops 1 raw ore (1 to 3 for level 1 ores). */
     @GameTest
     public void oresDropRaw(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(BlockPos.ZERO);
@@ -123,8 +161,9 @@ public class ModGameTests {
             ItemStack tool = pickaxe(metal.tier(), helper.getLevel().registryAccess());
             for (var ore : ModBlocks.ORES.get(metal).values()) {
                 List<ItemStack> drops = Block.getDrops(ore.get().defaultBlockState(), helper.getLevel(), pos, null, null, tool);
-                helper.assertTrue(drops.size() == 1 && drops.getFirst().is(raw) && drops.getFirst().getCount() == 1,
-                        ore.getId() + " dropped " + drops + " instead of 1 " + raw);
+                int most = metal.tier().level() == 1 ? 3 : 1;
+                helper.assertTrue(drops.size() == 1 && drops.getFirst().is(raw) && drops.getFirst().getCount() >= 1 && drops.getFirst().getCount() <= most,
+                        ore.getId() + " dropped " + drops + " instead of 1 to " + most + " " + raw);
             }
         }
         helper.succeed();
@@ -1730,6 +1769,7 @@ public class ModGameTests {
             case COBALT -> Metal.COBALT;
             case ADAMANTITE -> Metal.ADAMANTITE;
             case ASTRAL -> Metal.ASTRALIUM;
+            case LEGENDARY -> Metal.IGNITE;
         };
         ItemStack stack = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
         ForgedStats.apply(stack, ForgedKind.PICKAXE, metal, 30, false, registries);

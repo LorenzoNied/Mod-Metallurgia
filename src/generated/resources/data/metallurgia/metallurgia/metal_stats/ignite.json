@@ -9,7 +9,7 @@
   "attack_bonus": 6.0,
   "durability": 2400,
   "enchantability": 20,
-  "incorrect_blocks": "#metallurgia:incorrect_for_tier_6",
+  "incorrect_blocks": "#metallurgia:incorrect_for_tier_7",
   "knockback_resistance": 0.1,
   "mining_speed": 10.0,
   "toughness": 4.0

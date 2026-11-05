@@ -3,6 +3,7 @@
     "#metallurgia:needs_tier_3",
     "#metallurgia:needs_tier_4",
     "#metallurgia:needs_tier_5",
-    "#metallurgia:needs_tier_6"
+    "#metallurgia:needs_tier_6",
+    "#metallurgia:needs_tier_7"
   ]
 }

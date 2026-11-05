@@ -1,6 +1,7 @@
 {
   "values": [
     "#minecraft:incorrect_for_netherite_tool",
-    "#metallurgia:needs_tier_6"
+    "#metallurgia:needs_tier_6",
+    "#metallurgia:needs_tier_7"
   ]
 }

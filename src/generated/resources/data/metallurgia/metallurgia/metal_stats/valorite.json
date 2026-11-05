@@ -9,7 +9,7 @@
   "attack_bonus": 10.5,
   "durability": 3700,
   "enchantability": 28,
-  "incorrect_blocks": "#metallurgia:incorrect_for_tier_6",
+  "incorrect_blocks": "#metallurgia:incorrect_for_tier_7",
   "knockback_bonus": 0.2,
   "knockback_resistance": 0.25,
   "lifesteal": 0.05,

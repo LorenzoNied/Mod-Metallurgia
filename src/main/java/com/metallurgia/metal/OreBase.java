@@ -7,8 +7,8 @@ import net.minecraft.world.level.material.MapColor;
 
 /**
  * The rock an ore block is embedded in. It defines the block id prefix
- * (e.g. "deepslate_" + "tin_ore") and the block's hardness and sound,
- * copied from the matching vanilla ores.
+ * (e.g. "deepslate_" + "tin_ore") and the block's sound; the hardness grows with the pickaxe level
+ * the ore needs ({@link MiningTier#oreHardness}), deepslate and end stone a bit harder.
  */
 public enum OreBase {
     STONE(""),
@@ -26,15 +26,18 @@ public enum OreBase {
         return prefix + metal.id() + "_ore";
     }
 
-    public BlockBehaviour.Properties properties() {
+    public BlockBehaviour.Properties properties(MiningTier tier) {
+        float hardness = tier.oreHardness(this == DEEPSLATE || this == END_STONE);
+        float blast = tier.blastProof() ? 1200.0F : this == END_STONE ? 9.0F : 3.0F;
         BlockBehaviour.Properties p = BlockBehaviour.Properties.of()
                 .instrument(NoteBlockInstrument.BASEDRUM)
-                .requiresCorrectToolForDrops();
+                .requiresCorrectToolForDrops()
+                .strength(hardness, blast);
         return switch (this) {
-            case STONE -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F);
-            case DEEPSLATE -> p.mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F).sound(SoundType.DEEPSLATE);
-            case NETHERRACK -> p.mapColor(MapColor.NETHER).strength(3.0F, 3.0F).sound(SoundType.NETHER_ORE);
-            case END_STONE -> p.mapColor(MapColor.SAND).strength(4.5F, 9.0F);
+            case STONE -> p.mapColor(MapColor.STONE);
+            case DEEPSLATE -> p.mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE);
+            case NETHERRACK -> p.mapColor(MapColor.NETHER).sound(SoundType.NETHER_ORE);
+            case END_STONE -> p.mapColor(MapColor.SAND);
         };
     }
 }

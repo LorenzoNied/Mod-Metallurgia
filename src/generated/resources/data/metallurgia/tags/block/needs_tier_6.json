@@ -29,12 +29,6 @@
     "metallurgia:furorite_block",
     "metallurgia:end_esperite_ore",
     "metallurgia:raw_esperite_block",
-    "metallurgia:esperite_block",
-    "metallurgia:end_ethereal_crystal_ore",
-    "metallurgia:nether_blood_crystal_ore",
-    "metallurgia:end_void_crystal_ore",
-    "metallurgia:nether_solar_crystal_ore",
-    "metallurgia:deepslate_glacial_crystal_ore",
-    "metallurgia:nether_spirit_crystal_ore"
+    "metallurgia:esperite_block"
   ]
 }

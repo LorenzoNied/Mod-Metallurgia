@@ -27,6 +27,7 @@ public final class ModMetalStats {
     private static final TagKey<Block> L4 = MiningTier.COBALT.incorrect();
     private static final TagKey<Block> L5 = MiningTier.ADAMANTITE.incorrect();
     private static final TagKey<Block> L6 = MiningTier.ASTRAL.incorrect();
+    private static final TagKey<Block> L7 = MiningTier.LEGENDARY.incorrect(); // legendary metals, crystals and fusions: mine the fantasy crystals
 
     public static void bootstrap(BootstrapContext<MetalStats> context) {
         //   metal                durab speed atk  ench tier       armor h c l b    tough kb    armorDur speed   undead fire undeadX steal kbBonus
@@ -63,27 +64,27 @@ public final class ModMetalStats {
         // Damascus steel (steel folded with nickel on the anvil): a sharpened edge lasts twice as long.
         add(context, Metal.DAMASCUS_STEEL, 1100, 8.0F, 4.0F, 14, L3, 3, 7, 6, 3, 1.5F, 0F, 32, 0F, 0F, 0, 1F, 0F, 0F);
         // Legendary metals: the strongest (their powers are in ForgedEvents / LegendaryPowers).
-        add(context, Metal.IGNITE, 2400, 10.0F, 6.0F, 20, L6, 4, 9, 7, 4, 4.0F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.GLACITE, 2400, 10.0F, 6.0F, 20, L6, 4, 9, 7, 4, 4.0F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.UMBRITE, 2300, 10.5F, 6.0F, 22, L6, 4, 9, 7, 4, 4.0F, 0.1F, 46, 0.01F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.SOLARITE, 2300, 10.5F, 6.0F, 22, L6, 4, 9, 7, 4, 4.0F, 0.1F, 46, 0F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.FULGURITE, 2200, 11.0F, 6.0F, 20, L6, 4, 9, 7, 4, 4.0F, 0.1F, 45, 0.02F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.ABYSSITE, 2500, 10.0F, 6.0F, 20, L6, 4, 9, 7, 4, 4.0F, 0.15F, 50, 0F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.RESOLVITE, 2800, 10.5F, 6.5F, 24, L6, 4, 9, 7, 4, 4.0F, 0.15F, 55, 0F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.COURAGITE, 2600, 10.5F, 6.5F, 22, L6, 4, 9, 7, 4, 4.0F, 0.2F, 52, 0F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.FURORITE, 2400, 11.0F, 7.0F, 18, L6, 4, 9, 7, 4, 4.0F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.ESPERITE, 2800, 10.5F, 6.0F, 26, L6, 4, 9, 7, 4, 4.0F, 0.1F, 55, 0F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.VAPORITE, 2600, 10.5F, 6.5F, 22, L6, 4, 9, 7, 4, 4.0F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.ECLIPSITE, 2600, 11.0F, 6.5F, 24, L6, 4, 9, 7, 4, 4.0F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.TEMPESTITE, 2500, 11.5F, 6.5F, 22, L6, 4, 9, 7, 4, 4.0F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.IGNITE, 2400, 10.0F, 6.0F, 20, L7, 4, 9, 7, 4, 4.0F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.GLACITE, 2400, 10.0F, 6.0F, 20, L7, 4, 9, 7, 4, 4.0F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.UMBRITE, 2300, 10.5F, 6.0F, 22, L7, 4, 9, 7, 4, 4.0F, 0.1F, 46, 0.01F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.SOLARITE, 2300, 10.5F, 6.0F, 22, L7, 4, 9, 7, 4, 4.0F, 0.1F, 46, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.FULGURITE, 2200, 11.0F, 6.0F, 20, L7, 4, 9, 7, 4, 4.0F, 0.1F, 45, 0.02F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.ABYSSITE, 2500, 10.0F, 6.0F, 20, L7, 4, 9, 7, 4, 4.0F, 0.15F, 50, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.RESOLVITE, 2800, 10.5F, 6.5F, 24, L7, 4, 9, 7, 4, 4.0F, 0.15F, 55, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.COURAGITE, 2600, 10.5F, 6.5F, 22, L7, 4, 9, 7, 4, 4.0F, 0.2F, 52, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.FURORITE, 2400, 11.0F, 7.0F, 18, L7, 4, 9, 7, 4, 4.0F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.ESPERITE, 2800, 10.5F, 6.0F, 26, L7, 4, 9, 7, 4, 4.0F, 0.1F, 55, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.VAPORITE, 2600, 10.5F, 6.5F, 22, L7, 4, 9, 7, 4, 4.0F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.ECLIPSITE, 2600, 11.0F, 6.5F, 24, L7, 4, 9, 7, 4, 4.0F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.TEMPESTITE, 2500, 11.5F, 6.5F, 22, L7, 4, 9, 7, 4, 4.0F, 0.1F, 50, 0F, 0F, 0, 1F, 0F, 0F);
         // Fusions: about 30% above the best legendary metals (damage counted with the base 3 of every weapon).
-        add(context, Metal.ASTRAL_CRYSTAL, 3600, 13.0F, 9.5F, 32, L6, 5, 12, 9, 5, 5.2F, 0.15F, 72, 0.05F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.ANIMIC_CRYSTAL, 3700, 13.0F, 10.0F, 30, L6, 5, 12, 9, 5, 5.2F, 0.15F, 72, 0.03F, 0.1F, 0, 1.5F, 0.08F, 0F);
-        add(context, Metal.PRISMATIC_CRYSTAL, 3600, 13.0F, 9.5F, 32, L6, 5, 12, 9, 5, 5.2F, 0.2F, 74, 0.03F, 0F, 6, 1F, 0F, 0F);
-        add(context, Metal.ASCENDITE, 3800, 13.5F, 9.5F, 34, L6, 5, 12, 10, 5, 5.5F, 0.2F, 76, 0.02F, 0.1F, 0, 1.5F, 0F, 0F);
-        add(context, Metal.VALORITE, 3700, 14.0F, 10.5F, 28, L6, 5, 12, 9, 5, 5.2F, 0.25F, 72, 0.03F, 0F, 0, 1F, 0.05F, 0.2F);
-        add(context, Metal.CATACLYSMITE, 3600, 14.5F, 10.0F, 30, L6, 5, 12, 9, 5, 5.0F, 0.15F, 70, 0.04F, 0F, 0, 1F, 0F, 0.1F);
-        add(context, Metal.INFERNITE, 3600, 13.5F, 10.5F, 30, L6, 5, 12, 9, 5, 5.2F, 0.15F, 70, 0.02F, 0F, 6, 1F, 0F, 0F);
+        add(context, Metal.ASTRAL_CRYSTAL, 3600, 13.0F, 9.5F, 32, L7, 5, 12, 9, 5, 5.2F, 0.15F, 72, 0.05F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.ANIMIC_CRYSTAL, 3700, 13.0F, 10.0F, 30, L7, 5, 12, 9, 5, 5.2F, 0.15F, 72, 0.03F, 0.1F, 0, 1.5F, 0.08F, 0F);
+        add(context, Metal.PRISMATIC_CRYSTAL, 3600, 13.0F, 9.5F, 32, L7, 5, 12, 9, 5, 5.2F, 0.2F, 74, 0.03F, 0F, 6, 1F, 0F, 0F);
+        add(context, Metal.ASCENDITE, 3800, 13.5F, 9.5F, 34, L7, 5, 12, 10, 5, 5.5F, 0.2F, 76, 0.02F, 0.1F, 0, 1.5F, 0F, 0F);
+        add(context, Metal.VALORITE, 3700, 14.0F, 10.5F, 28, L7, 5, 12, 9, 5, 5.2F, 0.25F, 72, 0.03F, 0F, 0, 1F, 0.05F, 0.2F);
+        add(context, Metal.CATACLYSMITE, 3600, 14.5F, 10.0F, 30, L7, 5, 12, 9, 5, 5.0F, 0.15F, 70, 0.04F, 0F, 0, 1F, 0F, 0.1F);
+        add(context, Metal.INFERNITE, 3600, 13.5F, 10.5F, 30, L7, 5, 12, 9, 5, 5.2F, 0.15F, 70, 0.02F, 0F, 6, 1F, 0F, 0F);
         // Gems: lighter than metal (a little speed), sharp but more brittle. Fantasy crystals: like the legendary metals.
         add(context, Metal.JADE, 400, 6.5F, 2.5F, 18, L2, 2, 6, 5, 2, 0.5F, 0F, 18, 0.01F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.RUBY, 700, 7.5F, 3.5F, 16, L3, 3, 7, 5, 2, 1.0F, 0F, 24, 0.01F, 0F, 0, 1F, 0F, 0F);
@@ -92,12 +93,12 @@ public final class ModMetalStats {
         add(context, Metal.EMERALD, 900, 8.0F, 3.5F, 24, L4, 3, 7, 6, 3, 1.5F, 0F, 28, 0.01F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.AMETHYST, 350, 7.0F, 2.5F, 22, L2, 2, 5, 4, 2, 0.5F, 0F, 16, 0.02F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.QUARTZ, 300, 7.0F, 3.0F, 14, L2, 2, 5, 4, 1, 0F, 0F, 14, 0.02F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.ETHEREAL_CRYSTAL, 2200, 10.5F, 6.0F, 26, L6, 4, 9, 7, 4, 4.0F, 0.05F, 46, 0.03F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.BLOOD_CRYSTAL, 2300, 11.0F, 6.5F, 20, L6, 4, 9, 7, 4, 4.0F, 0.1F, 46, 0.02F, 0F, 0, 1F, 0.05F, 0F);
-        add(context, Metal.VOID_CRYSTAL, 2300, 10.5F, 6.5F, 22, L6, 4, 9, 7, 4, 4.0F, 0.1F, 48, 0.02F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.SOLAR_CRYSTAL, 2300, 10.5F, 6.0F, 24, L6, 4, 9, 7, 4, 4.0F, 0.1F, 46, 0.02F, 0F, 4, 1F, 0F, 0F);
-        add(context, Metal.GLACIAL_CRYSTAL, 2400, 10.0F, 6.0F, 22, L6, 4, 9, 7, 4, 4.0F, 0.15F, 50, 0.02F, 0F, 0, 1F, 0F, 0F);
-        add(context, Metal.SPIRIT_CRYSTAL, 2400, 10.5F, 6.0F, 26, L6, 4, 9, 7, 4, 4.0F, 0.1F, 52, 0.02F, 0.1F, 0, 1.5F, 0F, 0F);
+        add(context, Metal.ETHEREAL_CRYSTAL, 2200, 10.5F, 6.0F, 26, L7, 4, 9, 7, 4, 4.0F, 0.05F, 46, 0.03F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.BLOOD_CRYSTAL, 2300, 11.0F, 6.5F, 20, L7, 4, 9, 7, 4, 4.0F, 0.1F, 46, 0.02F, 0F, 0, 1F, 0.05F, 0F);
+        add(context, Metal.VOID_CRYSTAL, 2300, 10.5F, 6.5F, 22, L7, 4, 9, 7, 4, 4.0F, 0.1F, 48, 0.02F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.SOLAR_CRYSTAL, 2300, 10.5F, 6.0F, 24, L7, 4, 9, 7, 4, 4.0F, 0.1F, 46, 0.02F, 0F, 4, 1F, 0F, 0F);
+        add(context, Metal.GLACIAL_CRYSTAL, 2400, 10.0F, 6.0F, 22, L7, 4, 9, 7, 4, 4.0F, 0.15F, 50, 0.02F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.SPIRIT_CRYSTAL, 2400, 10.5F, 6.0F, 26, L7, 4, 9, 7, 4, 4.0F, 0.1F, 52, 0.02F, 0.1F, 0, 1.5F, 0F, 0F);
     }
 
     private static void add(BootstrapContext<MetalStats> context, Metal metal, int durability, float speed, float attack, int enchant,

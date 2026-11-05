@@ -20,6 +20,14 @@ public class SmithHammerItem extends Item {
         super(properties);
     }
 
+    /** Used in a crafting recipe (book + hammer = Smith's Manual), the hammer comes back 1 point more worn. */
+    @Override
+    public net.minecraft.world.item.@org.jspecify.annotations.Nullable ItemStackTemplate getCraftingRemainder(ItemStack stack) {
+        ItemStack used = stack.copyWithCount(1);
+        used.setDamageValue(used.getDamageValue() + 1);
+        return used.getDamageValue() >= used.getMaxDamage() ? null : net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(used);
+    }
+
     /** What a hammer gives in the minigame. zone: +x of the zone width; speed: marker speed factor; extraPurity: on perfect. */
     public record Bonus(float zone, float speed, int extraPurity) {
         public static final Bonus NONE = new Bonus(0F, 1F, 0);

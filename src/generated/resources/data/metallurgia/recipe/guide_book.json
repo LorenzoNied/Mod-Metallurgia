@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "minecraft:book",
-    "minecraft:clay_ball"
+    "metallurgia:smith_hammer"
   ],
   "result": {
     "id": "metallurgia:guide_book"
