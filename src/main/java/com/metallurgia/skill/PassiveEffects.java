@@ -14,9 +14,13 @@ import net.minecraft.world.entity.LivingEntity;
 public final class PassiveEffects {
     private PassiveEffects() {}
 
-    /** Gives the effect (ambient, no particles, with icon), unless our own copy still has time left. */
+    /**
+     * Gives the effect (ambient, no particles, with icon), unless our own copy still has time left or a stronger one is on
+     * (two sources of one effect, e.g. Strength III of a valorite set and Strength I of its couragite, would swap every second).
+     */
     public static void keep(LivingEntity entity, Holder<MobEffect> effect, int ticks, int amplifier) {
         MobEffectInstance current = entity.getEffect(effect);
+        if (current != null && current.getAmplifier() > amplifier) return;
         // More than one check (20 ticks) of margin; night vision stays above 200 ticks, where its screen starts to blink.
         int renewBelow = effect == MobEffects.NIGHT_VISION ? 220 : 25;
         if (current != null && current.isAmbient() && current.getAmplifier() == amplifier && current.getDuration() > renewBelow) return;

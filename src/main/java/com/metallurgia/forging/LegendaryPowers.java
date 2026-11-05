@@ -104,12 +104,13 @@ public final class LegendaryPowers {
         return amount;
     }
 
-    /** Esperite armor: a hit that would kill you leaves you at one heart instead, once a minute. */
+    /** Esperite armor: a hit that would kill you leaves you at one heart instead, once a minute (ascendite: every 30 s). */
     public static float onHurt(LivingEntity target, float amount) {
         if (pieces(target, Metal.ESPERITE) < 4 || target.getHealth() - amount > 2) return amount;
         long now = target.level().getGameTime();
         Long last = LAST_HOPE.get(target.getUUID());
-        if (last != null && now - last < 1200) return amount;
+        int wait = FusionArmor.fullSet(target) == Metal.ASCENDITE ? 600 : 1200; // ascendite: every 30 s
+        if (last != null && now - last < wait) return amount;
         LAST_HOPE.put(target.getUUID(), now);
         target.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
         if (target.level() instanceof ServerLevel level) {
@@ -154,6 +155,7 @@ public final class LegendaryPowers {
             if (forged.kind() == ForgedKind.HALO) effect(player, MobEffects.REGENERATION, 0);
             if (forged.kind() == ForgedKind.HORNS) effect(player, MobEffects.STRENGTH, 0);
         }
+        FusionArmor.tick(player); // fusions: extra hearts and their own full-set powers
     }
 
     /**

@@ -777,6 +777,45 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /**
+     * Fusion armor: +2 hearts per piece (also mixed), the full set's common effects and its own power: valorite Strength III
+     * (over couragite's Strength I), astral takes no fall damage, infernite sets its attacker on fire.
+     */
+    @GameTest
+    public void fusionArmorPowers(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var player = helper.makeMockServerPlayerInLevel();
+        java.util.function.BiConsumer<ForgedKind, Metal> wear = (kind, metal) -> {
+            ItemStack piece = ModItems.FORGED.get(kind).toStack();
+            ForgedStats.apply(piece, kind, metal, 30, false, registries);
+            player.setItemSlot(kind.slot, piece);
+        };
+        var armor = com.metallurgia.forging.Fusions.ARMOR;
+        for (int i = 0; i < 4; i++) wear.accept(armor.get(i), i < 2 ? Metal.INFERNITE : Metal.VALORITE);
+        com.metallurgia.forging.LegendaryPowers.armorTick(player);
+        helper.assertTrue(player.getMaxHealth() == 36 && com.metallurgia.forging.FusionArmor.fullSet(player) == null,
+                "4 mixed fusion pieces: +8 hearts, but no full set: " + player.getMaxHealth());
+        helper.assertFalse(player.hasEffect(MobEffects.REGENERATION), "Mixed pieces give no full-set effects");
+        for (ForgedKind kind : armor) wear.accept(kind, Metal.VALORITE);
+        com.metallurgia.forging.LegendaryPowers.armorTick(player);
+        com.metallurgia.forging.LegendaryPowers.armorTick(player);
+        var strength = player.getEffect(MobEffects.STRENGTH);
+        helper.assertTrue(strength != null && strength.getAmplifier() == 2, "Full valorite: Strength III (not swapped for couragite's I): " + strength);
+        helper.assertTrue(player.hasEffect(MobEffects.REGENERATION) && player.hasEffect(MobEffects.RESISTANCE) && player.hasEffect(MobEffects.HASTE),
+                "Full valorite: regeneration, resistance and haste");
+        for (ForgedKind kind : armor) wear.accept(kind, Metal.ASTRAL_CRYSTAL);
+        var level = helper.getLevel();
+        helper.assertTrue(com.metallurgia.forging.FusionArmor.onHurt(player, level.damageSources().fall(), 10F) == 0, "Full astral crystal: no fall damage");
+        for (ForgedKind kind : armor) wear.accept(kind, Metal.INFERNITE);
+        var zombie = helper.spawn(net.minecraft.world.entity.EntityTypes.HUSK, new BlockPos(1, 2, 1));
+        com.metallurgia.forging.FusionArmor.onHurt(player, level.damageSources().mobAttack(zombie), 4F);
+        helper.assertTrue(zombie.isOnFire(), "Full infernite: whoever hits you catches fire");
+        for (ForgedKind kind : armor) player.setItemSlot(kind.slot, ItemStack.EMPTY);
+        com.metallurgia.forging.LegendaryPowers.armorTick(player);
+        helper.assertTrue(player.getMaxHealth() == 20, "No fusion armor: back to 10 hearts");
+        helper.succeed();
+    }
+
     /** Assembling forged items applies metal stats, quality and quenching exactly as designed. */
     @GameTest
     public void assemblyStats(GameTestHelper helper) {
