@@ -119,7 +119,7 @@ public class GuardianGameTests {
   wear(p,AccessoryEffect.ARMOR_JADE_DRAGON);Accessories.setWorn(p,1,new ItemStack(ModItems.ACCESSORIES.get(AccessoryEffect.ARMOR_WINGS_SOLAR_CRYSTAL).get()));
   h.assertTrue(Accessories.active(p).size()==2,"Two independent slots");Accessories.setWorn(p,0,ItemStack.EMPTY);
   h.assertTrue(Accessories.active(p).size()==1&&!Accessories.active(p).contains(AccessoryEffect.ARMOR_JADE_DRAGON),"Unequip removes cosmetic");
-  h.assertTrue(cosmetics==76&&old==49,"76 cosmetics plus 49 original powers");h.succeed();
+  h.assertTrue(cosmetics==83&&old==49,"83 cosmetics (with the 7 fusion capes) plus 49 original powers");h.succeed();
  }
 
  @GameTest public void sixTypedSlotsMoveAndMigrateWithoutLosingItems(GameTestHelper h){
@@ -161,7 +161,7 @@ public class GuardianGameTests {
     h.assertTrue(output.is(target.getItem())&&output.get(net.minecraft.core.component.DataComponents.DYED_COLOR).rgb()==expected.rgb(),"Vanilla color blend preserved");h.assertTrue(output.getCustomName().equals(target.getCustomName()),"Dyeing preserves original components");dyed++;
    }
   }
-  h.assertTrue(crafted==50&&dyed==800,"Fifty styles and 800 dye outcomes");h.succeed();
+  h.assertTrue(crafted==57&&dyed==912,"Fifty-seven styles (with the 7 fusion capes) and 912 dye outcomes");h.succeed();
  }
  @GameTest public void dedicatedWingsUseVanillaGlidingWithoutAChestItem(GameTestHelper h){
   var p=h.makeMockServerPlayerInLevel();int pairs=0;

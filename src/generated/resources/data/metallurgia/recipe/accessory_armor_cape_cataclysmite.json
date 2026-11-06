@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:leather",
+    "C": "minecraft:amethyst_shard",
+    "K": {
+      "fabric:type": "fabric:components",
+      "base": "metallurgia:cast_piece",
+      "components": {
+        "metallurgia:mold_shape": "metallurgia:clasp"
+      }
+    },
+    "M": "metallurgia:cataclysmite_ingot",
+    "W": "minecraft:white_wool"
+  },
+  "pattern": [
+    "WMW",
+    "ACA",
+    "WKW"
+  ],
+  "result": {
+    "id": "metallurgia:accessory_armor_cape_cataclysmite"
+  }
+}

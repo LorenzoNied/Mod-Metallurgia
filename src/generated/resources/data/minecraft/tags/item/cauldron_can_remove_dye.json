@@ -49,6 +49,13 @@
     "metallurgia:accessory_armor_cape_style_samurai",
     "metallurgia:accessory_armor_cape_style_spectral",
     "metallurgia:accessory_armor_cape_style_asymmetric",
-    "metallurgia:accessory_armor_cape_style_mage"
+    "metallurgia:accessory_armor_cape_style_mage",
+    "metallurgia:accessory_armor_cape_astral_crystal",
+    "metallurgia:accessory_armor_cape_animic_crystal",
+    "metallurgia:accessory_armor_cape_prismatic_crystal",
+    "metallurgia:accessory_armor_cape_ascendite",
+    "metallurgia:accessory_armor_cape_valorite",
+    "metallurgia:accessory_armor_cape_cataclysmite",
+    "metallurgia:accessory_armor_cape_infernite"
   ]
 }

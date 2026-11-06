@@ -153,7 +153,15 @@ public enum AccessoryEffect {
     ARMOR_CAPE_STYLE_SAMURAI("armor_cape_style_samurai", Items.DYE.red(), "Capa Samurai Dividida", "Split Samurai Cape", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.IRON, true),
     ARMOR_CAPE_STYLE_SPECTRAL("armor_cape_style_spectral", Items.PHANTOM_MEMBRANE, "Capa Espectral", "Spectral Cape", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.IRON, true),
     ARMOR_CAPE_STYLE_ASYMMETRIC("armor_cape_style_asymmetric", Items.STRING, "Capa de um Ombro", "One Shoulder Cape", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.IRON, true),
-    ARMOR_CAPE_STYLE_MAGE("armor_cape_style_mage", Items.BOOK, "Manto de Mago", "High Collar Mage Mantle", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.IRON, true);
+    ARMOR_CAPE_STYLE_MAGE("armor_cape_style_mage", Items.BOOK, "Manto de Mago", "High Collar Mage Mantle", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.IRON, true),
+    // Capes of the 7 fusions (crystals and magic minerals).
+    ARMOR_CAPE_ASTRAL_CRYSTAL("armor_cape_astral_crystal", Items.LEATHER, "Capa de Cristal Astral", "Astral Crystal Cape", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.ASTRAL_CRYSTAL, true),
+    ARMOR_CAPE_ANIMIC_CRYSTAL("armor_cape_animic_crystal", Items.LEATHER, "Capa de Cristal Anímico", "Animic Crystal Cape", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.ANIMIC_CRYSTAL, true),
+    ARMOR_CAPE_PRISMATIC_CRYSTAL("armor_cape_prismatic_crystal", Items.LEATHER, "Capa de Cristal Prismático", "Prismatic Crystal Cape", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.PRISMATIC_CRYSTAL, true),
+    ARMOR_CAPE_ASCENDITE("armor_cape_ascendite", Items.LEATHER, "Capa de Ascendita", "Ascendite Cape", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.ASCENDITE, true),
+    ARMOR_CAPE_VALORITE("armor_cape_valorite", Items.LEATHER, "Capa de Valorita", "Valorite Cape", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.VALORITE, true),
+    ARMOR_CAPE_CATACLYSMITE("armor_cape_cataclysmite", Items.LEATHER, "Capa de Cataclismita", "Cataclysmite Cape", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.CATACLYSMITE, true),
+    ARMOR_CAPE_INFERNITE("armor_cape_infernite", Items.LEATHER, "Capa de Infernita", "Infernite Cape", "Cosmético tingível; equipe no slot de capa", "Dyeable cosmetic; equip in the cape slot", com.metallurgia.metal.Metal.INFERNITE, true);
 
     public final String id;
     public final Item extra;
@@ -236,6 +244,13 @@ public enum AccessoryEffect {
         case ARMOR_CAPE_STYLE_SPECTRAL -> 0x6A568E;
         case ARMOR_CAPE_STYLE_ASYMMETRIC -> 0x5E775A;
         case ARMOR_CAPE_STYLE_MAGE -> 0x65518E;
+        case ARMOR_CAPE_ASTRAL_CRYSTAL -> 0x2B2F6B;
+        case ARMOR_CAPE_ANIMIC_CRYSTAL -> 0x5A1A2E;
+        case ARMOR_CAPE_PRISMATIC_CRYSTAL -> 0x3E6F8F;
+        case ARMOR_CAPE_ASCENDITE -> 0x40466E;
+        case ARMOR_CAPE_VALORITE -> 0x6B1A22;
+        case ARMOR_CAPE_CATACLYSMITE -> 0x2E3A57;
+        case ARMOR_CAPE_INFERNITE -> 0x3A1210;
         default -> 0xFFFFFF;
     };}
     public boolean isDyeableCosmetic(){return cosmeticSlotIndex()==Accessories.HAIR_SLOT||cosmeticSlotIndex()==Accessories.CAPE_SLOT;}
