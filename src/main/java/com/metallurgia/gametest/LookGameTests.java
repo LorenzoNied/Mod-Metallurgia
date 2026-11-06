@@ -24,7 +24,7 @@ public class LookGameTests {
    var made=AssemblyRecipe.find(parts,reg);
    h.assertTrue(made!=null&&made.is(ModItems.ACCESSORIES.get(e).get()),"Wings at the Armor Bench: "+e.id);wings++;
   }
-  h.assertTrue(wings==19,"All 19 wings checked: "+wings);
+  h.assertTrue(wings==26,"All 26 wings checked (with the 7 fusions): "+wings);
   h.succeed();
  }
  @GameTest public void looksShowWithoutArmorAndGiveNoEffects(GameTestHelper h){
@@ -37,7 +37,7 @@ public class LookGameTests {
   wear(p,AccessoryEffect.ARMOR_HAIR_JADE);Accessories.setWorn(p,Accessories.WINGS_SLOT,new ItemStack(ModItems.ACCESSORIES.get(AccessoryEffect.ARMOR_WINGS_SOLAR_CRYSTAL).get()));
   h.assertTrue(Accessories.active(p).size()==2,"Two independent slots");Accessories.setWorn(p,Accessories.HAIR_SLOT,ItemStack.EMPTY);
   h.assertTrue(Accessories.active(p).size()==1&&!Accessories.active(p).contains(AccessoryEffect.ARMOR_HAIR_JADE),"Taking it off removes the look");
-  h.assertTrue(looks==76,"76 looks (hair, capes and wings): "+looks);h.succeed();
+  h.assertTrue(looks==83,"83 looks (hair, capes and wings): "+looks);h.succeed();
  }
  @GameTest public void threeLookSlotsMoveAndCleanUpOldSaves(GameTestHelper h){
   var p=h.makeMockServerPlayerInLevel();var menu=p.inventoryMenu;
@@ -103,6 +103,6 @@ public class LookGameTests {
    p.getAbilities().flying=true;h.assertFalse(Accessories.canUseWingSlot(p),"Creative flying does not start gliding");p.getAbilities().flying=false;
    Accessories.setWorn(p,Accessories.WINGS_SLOT,ItemStack.EMPTY);h.assertFalse(Accessories.canUseWingSlot(p),"Removing wings removes eligibility");pairs++;
   }
-  h.assertTrue(pairs==19,"All nineteen crafted wing pairs tested");h.succeed();
+  h.assertTrue(pairs==26,"All 26 crafted wing pairs tested");h.succeed();
  }
 }
