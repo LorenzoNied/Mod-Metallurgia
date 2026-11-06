@@ -816,6 +816,23 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Every fusion also makes the scepter (a fusion handle + gold ingot + rivet) and the shield (3 fusion plates + handle + 2 rivets). */
+    @GameTest
+    public void fusionScepterAndShield(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        for (var fusion : com.metallurgia.forging.Fusions.all()) {
+            Metal metal = fusion.result();
+            ItemStack scepter = AssemblyRecipe.find(List.of(part(metal, "handle", 30, false, 1), new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.IRON_NUGGET)), registries);
+            helper.assertTrue(scepter != null && scepter.getItem() == ModItems.FORGED.get(ForgedKind.SCEPTER).get()
+                    && scepter.get(ModDataComponents.CAST_METAL.get()) == metal, "A " + metal.id() + " scepter");
+            ItemStack shield = AssemblyRecipe.find(List.of(part(metal, "plate", 30, false, 3), part(Metal.IRON, "handle", 30, false, 1), new ItemStack(Items.IRON_NUGGET, 2)), registries);
+            helper.assertTrue(shield != null && shield.getItem() == ModItems.FORGED.get(ForgedKind.SHIELD).get()
+                    && shield.get(ModDataComponents.CAST_METAL.get()) == metal, "A " + metal.id() + " shield");
+        }
+        helper.assertFalse(com.metallurgia.forging.Fusions.allows(Metal.INFERNITE, ForgedKind.PICKAXE), "Fusions still make no tools");
+        helper.succeed();
+    }
+
     /** Assembling forged items applies metal stats, quality and quenching exactly as designed. */
     @GameTest
     public void assemblyStats(GameTestHelper helper) {

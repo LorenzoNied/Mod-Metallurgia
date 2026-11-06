@@ -191,7 +191,7 @@ public final class GuideBook {
                     text("legendary.1"), animation("anim_legendary", 4, 94, 79), text("legendary.2"), note("legendary", 28),
                     new Recipes(GuideRecipes.kinds(GuideRecipes.Family.FANTASY))),
             chapter("fusions", () -> ModItems.INGOTS.get(Metal.CATACLYSMITE).toStack(),
-                    text("fusions.1"), text("fusions.2"), text("fusions.3"), text("fusions.4"), text("fusions.5"), text("fusions.6"), text("fusions.armor"), text("fusions.armor.2")),
+                    text("fusions.1"), text("fusions.2"), text("fusions.3"), text("fusions.4"), text("fusions.5"), text("fusions.6"), text("fusions.armor"), text("fusions.armor.2"), text("fusions.gear")),
             chapter("accessories", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ORBITING_SWORDS).toStack(),
                     text("accessories.1"), text("accessories.2"), text("accessories.3"), new AccessoryRecipes()),
             chapter("cosmetics", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ARMOR_CAPE_GOLD).toStack(),

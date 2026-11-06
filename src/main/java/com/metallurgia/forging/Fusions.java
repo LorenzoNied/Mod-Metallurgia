@@ -28,6 +28,8 @@ public final class Fusions {
     public static final int SMITH_LEVEL = 40;
     /** The armor every fusion makes. */
     public static final List<ForgedKind> ARMOR = List.of(ForgedKind.HELMET, ForgedKind.CHESTPLATE, ForgedKind.LEGGINGS, ForgedKind.BOOTS);
+    /** What every fusion also makes, besides its armor and weapons. */
+    public static final List<ForgedKind> GEAR = List.of(ForgedKind.SCEPTER, ForgedKind.SHIELD);
 
     /** A fusion: its two materials, the catalyst it needs and its 3 weapons. */
     public record Fusion(Metal result, Metal a, Metal b, Item catalyst, List<ForgedKind> weapons) {}
@@ -66,10 +68,10 @@ public final class Fusions {
         return of(metal) != null;
     }
 
-    /** What a fusion can be made into: its 4 armor pieces and its 3 weapons. Any other metal: anything. */
+    /** What a fusion can be made into: its 4 armor pieces, its weapons, the scepter and the shield. Any other metal: anything. */
     public static boolean allows(Metal metal, ForgedKind kind) {
         Fusion fusion = of(metal);
-        return fusion == null || ARMOR.contains(kind) || fusion.weapons().contains(kind);
+        return fusion == null || ARMOR.contains(kind) || GEAR.contains(kind) || fusion.weapons().contains(kind);
     }
 
     /** The materials whose powers a fusion has: both of its own, and theirs if they are fusions or legendary alloys too. */

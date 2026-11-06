@@ -202,14 +202,19 @@ public final class LegendaryPowers {
             EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, player, eye, end, new AABB(eye, end).inflate(1),
                     e -> e instanceof LivingEntity && e != player, 0.3F);
             Vec3 stop = hit != null ? hit.getLocation() : end;
-            ParticleOptions particle = particle(metal);
+            ParticleOptions particle = particle(Fusions.primary(metal)); // a fusion: the element of its first material
             for (double d = 0; d < eye.distanceTo(stop); d += 0.5) {
                 Vec3 p = eye.add(look.scale(d));
                 server.sendParticles(particle, p.x, p.y, p.z, 1, 0.02, 0.02, 0.02, 0);
             }
             if (hit != null && hit.getEntity() instanceof LivingEntity target) {
-                target.hurtServer(server, server.damageSources().indirectMagic(player, player), 8.0F);
-                onHit(player, target, metal, 8.0F);
+                float damage = Fusions.isFusion(metal) ? 11.0F : 8.0F; // fusions: about 30% stronger
+                target.hurtServer(server, server.damageSources().indirectMagic(player, player), damage);
+                onHit(player, target, metal, damage);
+                for (Metal power : Fusions.powers(metal)) { // a fusion hits with the powers of both of its materials
+                    if (power.isGem()) com.metallurgia.gem.GemPowers.onHit(player, target, power, damage);
+                    else onHit(player, target, power, damage);
+                }
             }
             server.playSound(null, player.blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 0.8F, 1.2F);
             scepter.hurtAndBreak(1, player, hand);
