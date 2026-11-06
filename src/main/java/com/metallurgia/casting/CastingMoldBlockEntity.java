@@ -86,22 +86,6 @@ public class CastingMoldBlockEntity extends BlockEntity {
         return mold.get(ModDataComponents.MOLD_SHAPE.get());
     }
 
-    /** Purity lost by the piece (dirty metal); 0 unless set before pouring. */
-    private int purityLoss;
-
-    public void setPurityLoss(int loss) {
-        purityLoss = loss;
-        setChanged();
-    }
-
-    /** The piece with the slag's purity loss applied. */
-    private ItemStack withLoss(ItemStack piece) {
-        if (purityLoss > 0 && !piece.isEmpty()) {
-            int purity = piece.getOrDefault(com.metallurgia.registry.ModDataComponents.PURITY.get(), 0);
-            piece.set(com.metallurgia.registry.ModDataComponents.PURITY.get(), Math.max(0, purity - purityLoss));
-        }
-        return piece;
-    }
 
     /** Can this metal be poured in now? (empty mold, or same metal still filling) */
     public boolean accepts(Metal incoming) {
@@ -173,7 +157,6 @@ public class CastingMoldBlockEntity extends BlockEntity {
         ItemStack piece = phase == Phase.HOT
                 ? CastPieces.hot(metal, shape(), new Heat(phaseStart, meltingPoint(level)))
                 : CastPieces.airCooled(metal, shape());
-        withLoss(piece);
         reset();
         mold.setDamageValue(mold.getDamageValue() + 1);
         if (mold.getDamageValue() >= mold.getMaxDamage()) {
@@ -195,7 +178,6 @@ public class CastingMoldBlockEntity extends BlockEntity {
 
     private void reset() {
         phase = Phase.EMPTY;
-        purityLoss = 0;
         metal = null;
         amount = 0;
         capacity = 0;
@@ -227,7 +209,6 @@ public class CastingMoldBlockEntity extends BlockEntity {
                 ItemStack piece = phase == Phase.HOT && metal != null && shape() != null
                         ? CastPieces.hot(metal, shape(), new Heat(phaseStart, meltingPoint(serverLevel)))
                         : metal != null && shape() != null ? CastPieces.airCooled(metal, shape()) : ItemStack.EMPTY;
-                withLoss(piece);
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, piece);
             }
             if (!mold.isEmpty()) {
@@ -264,7 +245,6 @@ public class CastingMoldBlockEntity extends BlockEntity {
         metal = input.read("metal", Metal.CODEC).orElse(null);
         amount = input.getIntOr("amount", 0);
         capacity = input.getIntOr("capacity", 0);
-        purityLoss = input.getIntOr("purity_loss", 0);
         partial = input.getBooleanOr("partial", false);
         phaseStart = input.read("phase_start", com.mojang.serialization.Codec.LONG).orElse(0L);
         lastPour = input.read("last_pour", com.mojang.serialization.Codec.LONG).orElse(-100L);
@@ -278,7 +258,6 @@ public class CastingMoldBlockEntity extends BlockEntity {
         if (metal != null) output.store("metal", Metal.CODEC, metal);
         output.putInt("amount", amount);
         output.putInt("capacity", capacity);
-        output.putInt("purity_loss", purityLoss);
         output.putBoolean("partial", partial);
         output.store("phase_start", com.mojang.serialization.Codec.LONG, phaseStart);
         output.store("last_pour", com.mojang.serialization.Codec.LONG, lastPour);

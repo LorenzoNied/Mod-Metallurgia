@@ -102,12 +102,9 @@ public final class GemPowers {
 
     /** A hit taken with a full gem set: blood heals the wearer when hitting (in onHit), void blinks away, glacial freezes the attacker. */
     public static float onHurt(LivingEntity target, DamageSource source, float amount) {
-        if (source.getDirectEntity() instanceof LivingEntity attacker) {
-            if (fullSets(attacker).contains(Metal.BLOOD_CRYSTAL)) attacker.heal(amount * 0.15F);
-        }
         List<Metal> gems = fullSets(target);
         if (gems.isEmpty() || !(source.getDirectEntity() instanceof LivingEntity attacker) || source.is(DamageTypeTags.IS_PROJECTILE)) return amount;
-        if (gems.contains(Metal.GLACIAL_CRYSTAL)) attacker.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
+        // Before the damage: void crystal dodges the hit.
         if (gems.contains(Metal.VOID_CRYSTAL) && target.getRandom().nextFloat() < 0.25F && target.level() instanceof ServerLevel level) {
             // Blinks 3 blocks away from the attacker.
             Vec3 away = target.position().subtract(attacker.position()).multiply(1, 0, 1).normalize().scale(3);
@@ -117,6 +114,15 @@ public final class GemPowers {
             return 0;
         }
         return amount;
+    }
+
+    /** After a hit really dealt damage (not blocked or ignored): blood crystal steals health, glacial crystal slows the attacker. */
+    public static void afterDamage(LivingEntity target, DamageSource source, float baseAmount, float amount, boolean blocked) {
+        if (blocked || amount <= 0 || !(source.getDirectEntity() instanceof LivingEntity attacker)) return;
+        if (fullSets(attacker).contains(Metal.BLOOD_CRYSTAL)) attacker.heal(amount * 0.15F);
+        if (!source.is(DamageTypeTags.IS_PROJECTILE) && fullSets(target).contains(Metal.GLACIAL_CRYSTAL)) {
+            attacker.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
+        }
     }
 
     /** True if this item is made of a gem (for onHit). */

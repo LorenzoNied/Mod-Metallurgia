@@ -819,6 +819,11 @@ public class ModGameTests {
         helper.assertFalse(zombie.isOnFire(), "A hit that deals no damage does not answer");
         com.metallurgia.forging.FusionArmor.afterDamage(player, level.damageSources().mobAttack(zombie), 4F, 4F, false);
         helper.assertTrue(zombie.isOnFire(), "Full infernite: whoever hits you catches fire");
+        for (ForgedKind kind : armor) wear.accept(kind, Metal.PRISMATIC_CRYSTAL); // carries the glacial crystal: slows attackers
+        com.metallurgia.gem.GemPowers.afterDamage(player, level.damageSources().mobAttack(zombie), 4F, 4F, true);
+        helper.assertFalse(zombie.hasEffect(MobEffects.SLOWNESS), "A blocked hit does not slow the attacker");
+        com.metallurgia.gem.GemPowers.afterDamage(player, level.damageSources().mobAttack(zombie), 4F, 4F, false);
+        helper.assertTrue(zombie.hasEffect(MobEffects.SLOWNESS), "Full prismatic crystal: a hit that hurts slows the attacker");
         for (ForgedKind kind : armor) player.setItemSlot(kind.slot, ItemStack.EMPTY);
         com.metallurgia.forging.LegendaryPowers.armorTick(player);
         helper.assertTrue(player.getMaxHealth() == 20 && player.getAttributeValue(fall) == 1, "No fusion armor: back to 10 hearts and normal falls");

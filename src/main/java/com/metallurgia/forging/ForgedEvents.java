@@ -38,6 +38,7 @@ public final class ForgedEvents {
         Bleeding.register();
         // Damage changes are applied by LivingEntityMixin, which calls modifyDamage.
         FusionArmor.register(); // fusion armor answering a hit, once the damage is taken
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register(com.metallurgia.gem.GemPowers::afterDamage);
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
             updateTwoHanded(player);
                         if (server.getTickCount() % 20 == 0) metalEffects(player);

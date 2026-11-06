@@ -1,8 +1,7 @@
 package com.metallurgia.forging;
 
-import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
+import java.util.WeakHashMap;
 
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
@@ -43,8 +42,9 @@ import net.minecraft.world.phys.Vec3;
  * survives a deadly hit once a minute. Halo: regeneration; horns: strength; scepter: an elemental beam.
  */
 public final class LegendaryPowers {
-    private static final Map<UUID, long[]> COMBOS = new HashMap<>();    // furorite: {last hit time, combo}
-    private static final Map<UUID, Long> LAST_HOPE = new HashMap<>();   // esperite armor: last time it saved you
+    // Weak keys: an entry goes away with its entity (logout, death, another world, whose game time is not this one's).
+    private static final Map<LivingEntity, long[]> COMBOS = new WeakHashMap<>(); // furorite: {last hit time, combo}
+    private static final Map<LivingEntity, Long> LAST_HOPE = new WeakHashMap<>(); // esperite armor: last time it saved you
 
     /** All the hit powers of a weapon's metal: its own if legendary, and both materials' for a fusion. Returns the changed damage. */
     public static float applyPowers(LivingEntity attacker, LivingEntity target, @org.jspecify.annotations.Nullable Metal metal, float amount) {
@@ -103,7 +103,7 @@ public final class LegendaryPowers {
             }
             case FURORITE -> {
                 long now = level.getGameTime();
-                long[] combo = COMBOS.computeIfAbsent(attacker.getUUID(), id -> new long[]{0, 0});
+                long[] combo = COMBOS.computeIfAbsent(attacker, entity -> new long[]{0, 0});
                 combo[1] = now - combo[0] <= 60 ? Math.min(5, combo[1] + 1) : 0;
                 combo[0] = now;
                 amount *= 1 + 0.08F * combo[1];
@@ -118,10 +118,10 @@ public final class LegendaryPowers {
     public static float onHurt(LivingEntity target, float amount) {
         if (pieces(target, Metal.ESPERITE) < 4 || target.getHealth() - amount > 2) return amount;
         long now = target.level().getGameTime();
-        Long last = LAST_HOPE.get(target.getUUID());
+        Long last = LAST_HOPE.get(target);
         int wait = FusionArmor.fullSet(target) == Metal.ASCENDITE ? 600 : 1200; // ascendite: every 30 s
         if (last != null && now - last < wait) return amount;
-        LAST_HOPE.put(target.getUUID(), now);
+        LAST_HOPE.put(target, now);
         target.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
         if (target.level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, target.getX(), target.getY(1.0), target.getZ(), 30, 0.4, 0.6, 0.4, 0.3);
