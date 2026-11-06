@@ -23,9 +23,8 @@ public final class GuideToasts {
         SystemToast.add(client.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION, Component.translatable("guide.metallurgia.toast.title"), text);
     }
 
-    /** "Longsword (Iron)" for "LONGSWORD:iron"; "Accessories" for "accessories". */
+    /** "Longsword (Iron)" for "LONGSWORD:iron". */
     private static Component recipeName(String id) {
-        if (id.equals("accessories")) return Component.translatable("guide.metallurgia.accessories.title");
         int colon = id.indexOf(':');
         try {
             Component item = Component.translatable(ModItems.FORGED.get(ForgedKind.valueOf(colon < 0 ? id : id.substring(0, colon))).get().getDescriptionId());

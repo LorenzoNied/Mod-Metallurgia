@@ -19,7 +19,7 @@ import org.jspecify.annotations.Nullable;
 public final class Gems {
     /** The pieces a gem can be cut into (mold shape ids), in the order the table cycles through them. */
     public static final List<String> CUTS = List.of("plate", "guard", "longsword_blade", "katana_blade", "rapier_blade",
-            "greatsword_blade", "dagger_blade", "stiletto_blade", "arrowhead", "accessory_core");
+            "greatsword_blade", "dagger_blade", "stiletto_blade", "arrowhead");
 
     private Gems() {}
 

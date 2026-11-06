@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.Set;
 
 import com.metallurgia.Metallurgia;
-import com.metallurgia.accessory.AccessoryItem;
 import com.metallurgia.casting.TongsItem;
 import com.metallurgia.forge.Crucibles;
 import com.metallurgia.forging.ForgedItem;
@@ -162,7 +161,6 @@ public final class GuideProgress {
                 add(known, found, GuideRecipes.made(forged.kind(), cast));
                 add(known, found, GuideRecipes.family(GuideRecipes.family(forged.kind()), cast));
             }
-            if (stack.getItem() instanceof AccessoryItem) add(known, found, GuideRecipes.family(GuideRecipes.Family.ACCESSORIES, null));
             // Molten metal: in a crucible, or in one held by tongs.
             ItemStack crucible = TongsItem.isTongs(stack) ? TongsItem.heldCrucible(stack) : stack;
             if (Crucibles.isCrucible(crucible) && Crucibles.contents(crucible).liquidAmount() > 0) add(known, found, "flag:melted");

@@ -22,12 +22,11 @@ public class MechanicsClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(com.metallurgia.guide.GuideProgress.ToastPayload.TYPE, (payload, context) -> {
             GuideToasts.show(context.client(), payload); // a new material, recipe or step in the Smith's Manual
         });
-        AccessoryParticles.register();
         ArmorParticleVisuals.register();
         EntityRenderers.register(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);
         EntityRenderers.register(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
         ForgeClient.register(); // the forge: hearths with their embers, crucibles, the grill
-        // Accessories: their effects are drawn around every player.
+        // The looks (hair, capes and wings) are drawn on every player and on armor stands.
         net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
             if (renderer instanceof net.minecraft.client.renderer.entity.ArmorStandRenderer stand) {
                 helper.register(new StandAccessoryLayer(stand));

@@ -1,0 +1,243 @@
+{
+  "texture": "metallurgia:textures/entity/accessory_voxel/materials.png",
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "cubes": [
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "footprint_root_footprint_0",
+      "from": [
+        -2.5,
+        -4.5,
+        -0.125
+      ],
+      "to": [
+        2.5,
+        2.5,
+        0.125
+      ],
+      "origin": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        38,
+        469
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          39,
+          469
+        ],
+        [
+          44,
+          469
+        ],
+        [
+          38,
+          470
+        ],
+        [
+          39,
+          470
+        ],
+        [
+          44,
+          470
+        ],
+        [
+          45,
+          470
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "footprint_root_footprint_heel_1",
+      "from": [
+        -2.0,
+        -6.0,
+        -0.125
+      ],
+      "to": [
+        2.0,
+        -4.0,
+        0.125
+      ],
+      "origin": [
+        0.0,
+        -5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        334,
+        296
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          335,
+          296
+        ],
+        [
+          339,
+          296
+        ],
+        [
+          334,
+          297
+        ],
+        [
+          335,
+          297
+        ],
+        [
+          339,
+          297
+        ],
+        [
+          340,
+          297
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "footprint_root_footprint_seal_rim_2",
+      "from": [
+        -0.8,
+        -0.8,
+        -0.55
+      ],
+      "to": [
+        0.8,
+        0.8,
+        0.15
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        404,
+        84
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          405,
+          84
+        ],
+        [
+          407,
+          84
+        ],
+        [
+          404,
+          85
+        ],
+        [
+          405,
+          85
+        ],
+        [
+          407,
+          85
+        ],
+        [
+          408,
+          85
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "footprint_root_footprint_seal_3",
+      "from": [
+        -0.5,
+        -0.5,
+        -0.7
+      ],
+      "to": [
+        0.5,
+        0.5,
+        0.3
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "accent",
+      "uv": [
+        862,
+        283
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "finish": "crystal",
+      "uv_faces": [
+        [
+          863,
+          283
+        ],
+        [
+          864,
+          283
+        ],
+        [
+          862,
+          284
+        ],
+        [
+          863,
+          284
+        ],
+        [
+          864,
+          284
+        ],
+        [
+          865,
+          284
+        ]
+      ]
+    }
+  ],
+  "concept": "04-anjo-guardiao-acessorios.png"
+}

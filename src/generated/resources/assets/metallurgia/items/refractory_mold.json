@@ -395,19 +395,6 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/mold/accessory_core",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": -1582923
-            }
-          ]
-        },
-        "when": "metallurgia:accessory_core"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
           "model": "metallurgia:item/mold/clasp",
           "tints": [
             {

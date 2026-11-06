@@ -1268,35 +1268,6 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Accessories: core of a legendary metal + extra part = accessory; it works only with a full legendary set, goes only in its slot, and the rune halo cuts damage. */
-    @GameTest
-    public void accessories(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        var halo = com.metallurgia.accessory.AccessoryEffect.RUNE_HALO;
-        ItemStack made = AssemblyRecipe.find(List.of(part(Metal.IGNITE, "accessory_core", 30, false, 1), new ItemStack(halo.extra)), registries);
-        helper.assertTrue(made != null && made.is(ModItems.ACCESSORIES.get(halo).get()), "Ignite core + glowstone dust = rune halo");
-        helper.assertTrue(AssemblyRecipe.find(List.of(part(Metal.IRON, "accessory_core", 30, false, 1), new ItemStack(halo.extra)), registries) == null, "An iron core makes nothing");
-        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
-        var container = com.metallurgia.accessory.Accessories.container(player);
-        helper.assertFalse(container.canPlaceItem(0, new ItemStack(Items.DIAMOND)), "Only accessories go in the slots");
-        container.setItem(0, made);
-        helper.assertTrue(com.metallurgia.accessory.Accessories.worn(player, 0).is(made.getItem()), "The accessory is worn");
-        helper.assertTrue(com.metallurgia.accessory.Accessories.active(player).isEmpty(), "Without a full legendary set it does nothing");
-        ForgedKind[] armor = {ForgedKind.HELMET, ForgedKind.CHESTPLATE, ForgedKind.LEGGINGS, ForgedKind.BOOTS};
-        net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
-                net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
-        for (int i = 0; i < 4; i++) {
-            ItemStack piece = ModItems.FORGED.get(armor[i]).toStack();
-            ForgedStats.apply(piece, armor[i], Metal.IGNITE, 30, false, registries);
-            player.setItemSlot(slots[i], piece);
-        }
-        helper.assertTrue(com.metallurgia.accessory.Accessories.active(player).contains(halo), "With full ignite armor the halo works");
-        float hurt = com.metallurgia.accessory.Accessories.modifyDamage(player, helper.getLevel().damageSources().magic(), 10F);
-        helper.assertTrue(Math.abs(hurt - 9F) < 0.01F, "The rune halo takes 10% off");
-        helper.assertTrue(player.inventoryMenu.slots.stream().filter(s -> s instanceof com.metallurgia.accessory.AccessorySlot).count() == 8, "The inventory has 4 power and 4 cosmetic slots");
-        helper.succeed();
-    }
-
     /** Block mold: a cold block piece is the metal block; a mold the crucible ran out on closes with what it has and gives ingots and nuggets. */
     @GameTest(maxTicks = 600)
     public void blockMoldAndLeftovers(GameTestHelper helper) { // waits for the metal to solidify

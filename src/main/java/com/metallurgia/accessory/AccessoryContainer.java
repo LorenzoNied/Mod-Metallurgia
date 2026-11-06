@@ -5,8 +5,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The 2 accessory slots of a player. On the server they read and write the synced attachment
- * (so other players see the effects and it is saved and kept on death); on the client the
+ * The look slots of a player (hair, cape and wings). On the server they read and write the synced attachment
+ * (so other players see the looks and they are saved and kept on death); on the client the
  * inventory screen fills a local copy.
  */
 public class AccessoryContainer implements Container {

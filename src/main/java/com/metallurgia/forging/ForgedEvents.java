@@ -52,7 +52,7 @@ public final class ForgedEvents {
         public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
         // Esperite armor may save the target from a deadly hit (after every other change).
         return LegendaryPowers.onHurt(target, FusionArmor.onHurt(target, source, com.metallurgia.gem.GemPowers.onHurt(target, source,
-                com.metallurgia.accessory.Accessories.modifyDamage(target, source, changeDamage(target, source, amount)))));
+                changeDamage(target, source, amount))));
     }
 
     private static float changeDamage(LivingEntity target, DamageSource source, float amount) {

@@ -55,7 +55,7 @@ public class Metallurgia implements ModInitializer {
         GuideEvents.register();
         com.metallurgia.guide.GuideProgress.register(); // the manual grows: found materials, read chapters
         ForgedEvents.register();
-        com.metallurgia.accessory.Accessories.register(); // 2 accessory slots: effects with a full legendary armor set
+        com.metallurgia.accessory.Accessories.register(); // the 3 look slots: hair, cape and wings (the wings glide)
         com.metallurgia.skill.ToolSkills.register(); // area mining, tree felling, harvest
         com.metallurgia.skill.WeaponSkills.register(); // weapon skills (hold the attack button)
         com.metallurgia.skill.Movesets.register(); // move sets of forged weapons (Metallurgia Combat)

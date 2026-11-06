@@ -1,0 +1,590 @@
+{
+  "texture": "metallurgia:textures/entity/accessory_voxel/materials.png",
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "cubes": [
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "crystal_root_crystal_core0_0",
+      "from": [
+        -2.4,
+        -8.025,
+        -2.4
+      ],
+      "to": [
+        2.4,
+        -0.775,
+        2.4
+      ],
+      "origin": [
+        0.0,
+        -4.4,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        296,
+        255
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          301,
+          255
+        ],
+        [
+          306,
+          255
+        ],
+        [
+          296,
+          260
+        ],
+        [
+          301,
+          260
+        ],
+        [
+          306,
+          260
+        ],
+        [
+          311,
+          260
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "crystal_root_crystal_core1_1",
+      "from": [
+        -1.872,
+        -1.625,
+        -1.872
+      ],
+      "to": [
+        1.872,
+        4.185,
+        1.872
+      ],
+      "origin": [
+        0.0,
+        1.28,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        38,
+        398
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          42,
+          398
+        ],
+        [
+          46,
+          398
+        ],
+        [
+          38,
+          402
+        ],
+        [
+          42,
+          402
+        ],
+        [
+          46,
+          402
+        ],
+        [
+          50,
+          402
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "crystal_root_crystal_core2_2",
+      "from": [
+        -1.08,
+        3.495,
+        -1.08
+      ],
+      "to": [
+        1.08,
+        7.065,
+        1.08
+      ],
+      "origin": [
+        0.0,
+        5.28,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        278,
+        431
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          281,
+          431
+        ],
+        [
+          284,
+          431
+        ],
+        [
+          278,
+          434
+        ],
+        [
+          281,
+          434
+        ],
+        [
+          284,
+          434
+        ],
+        [
+          287,
+          434
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "crystal_root_crystal_core3_3",
+      "from": [
+        -0.432,
+        6.375,
+        -0.432
+      ],
+      "to": [
+        0.432,
+        8.025,
+        0.432
+      ],
+      "origin": [
+        0.0,
+        7.2,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "crystal_root_crystal_bottom0_4",
+      "from": [
+        -1.95,
+        -4.525,
+        -1.95
+      ],
+      "to": [
+        1.95,
+        0.025,
+        1.95
+      ],
+      "origin": [
+        0.0,
+        -2.25,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        306,
+        400
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          310,
+          400
+        ],
+        [
+          314,
+          400
+        ],
+        [
+          306,
+          404
+        ],
+        [
+          310,
+          404
+        ],
+        [
+          314,
+          404
+        ],
+        [
+          318,
+          404
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "crystal_root_crystal_bottom1_5",
+      "from": [
+        -1.521,
+        -7.625,
+        -1.521
+      ],
+      "to": [
+        1.521,
+        -3.975,
+        1.521
+      ],
+      "origin": [
+        0.0,
+        -5.8,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        2,
+        424
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          6,
+          424
+        ],
+        [
+          10,
+          424
+        ],
+        [
+          2,
+          428
+        ],
+        [
+          6,
+          428
+        ],
+        [
+          10,
+          428
+        ],
+        [
+          14,
+          428
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "crystal_root_crystal_bottom2_6",
+      "from": [
+        -0.8775,
+        -9.425,
+        -0.8775
+      ],
+      "to": [
+        0.8775,
+        -7.175,
+        0.8775
+      ],
+      "origin": [
+        0.0,
+        -8.3,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        762,
+        159
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          764,
+          159
+        ],
+        [
+          766,
+          159
+        ],
+        [
+          762,
+          161
+        ],
+        [
+          764,
+          161
+        ],
+        [
+          766,
+          161
+        ],
+        [
+          768,
+          161
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "crystal_root_crystal_bottom3_7",
+      "from": [
+        -0.351,
+        -10.025,
+        -0.351
+      ],
+      "to": [
+        0.351,
+        -8.975,
+        0.351
+      ],
+      "origin": [
+        0.0,
+        -9.5,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "crystal_root_crystal_metal_cage_8",
+      "from": [
+        -2.275,
+        -4.025,
+        -2.775
+      ],
+      "to": [
+        -1.725,
+        4.025,
+        -2.225
+      ],
+      "origin": [
+        -2.0,
+        0.0,
+        -2.5
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        368,
+        143
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          369,
+          143
+        ],
+        [
+          370,
+          143
+        ],
+        [
+          368,
+          144
+        ],
+        [
+          369,
+          144
+        ],
+        [
+          370,
+          144
+        ],
+        [
+          371,
+          144
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "crystal_root_crystal_metal_cage_9",
+      "from": [
+        1.725,
+        -4.025,
+        -2.775
+      ],
+      "to": [
+        2.275,
+        4.025,
+        -2.225
+      ],
+      "origin": [
+        2.0,
+        0.0,
+        -2.5
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "trim",
+      "uv": [
+        368,
+        143
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          369,
+          143
+        ],
+        [
+          370,
+          143
+        ],
+        [
+          368,
+          144
+        ],
+        [
+          369,
+          144
+        ],
+        [
+          370,
+          144
+        ],
+        [
+          371,
+          144
+        ]
+      ]
+    }
+  ],
+  "concept": "04-anjo-guardiao-acessorios.png"
+}

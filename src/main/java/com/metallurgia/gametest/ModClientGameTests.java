@@ -444,22 +444,20 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
             context.waitTicks(40);
             context.takeScreenshot("metallurgia_ignite_aura");
-            // Accessories, two at a time (the 2 slots), seen from behind with the ignite armor on.
+            // The looks (hair, capes and wings), one at a time in its own slot, seen from behind with the ignite armor on.
             var effects = com.metallurgia.accessory.AccessoryEffect.values();
             world.getServer().runOnServer(server -> { // out on the open grass, facing away from the display blocks
                 var player = server.getPlayerList().getPlayers().getFirst();
                 player.teleportTo(server.overworld(), player.getX(), player.getY(), player.getZ() + 14, java.util.Set.of(), 0, 8, false);
             });
-            for (int e = 0; e < effects.length; e++) {
-                var first = effects[e];
-                var second = effects[e];
+            for (var look : effects) {
                 world.getServer().runOnServer(server -> {
                     var player = server.getPlayerList().getPlayers().getFirst();
-                    com.metallurgia.accessory.Accessories.setWorn(player, 0, com.metallurgia.registry.ModItems.ACCESSORIES.get(first).toStack());
-                    com.metallurgia.accessory.Accessories.setWorn(player, 1, com.metallurgia.registry.ModItems.ACCESSORIES.get(second).toStack());
+                    for (int slot : com.metallurgia.accessory.Accessories.LOOK_SLOTS) com.metallurgia.accessory.Accessories.setWorn(player, slot, net.minecraft.world.item.ItemStack.EMPTY);
+                    com.metallurgia.accessory.Accessories.setWorn(player, look.cosmeticSlotIndex(), com.metallurgia.registry.ModItems.ACCESSORIES.get(look).toStack());
                 });
                 context.waitTicks(25);
-                context.takeScreenshot("metallurgia_accessory_" + first.id);
+                context.takeScreenshot("metallurgia_accessory_" + look.id);
             }
             context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
             context.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
@@ -468,21 +466,21 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.setScreen(() -> null);
             context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
 
-            // Creative inventory: putting an accessory in its slot must reach the server (menu slot 46).
+            // Creative inventory: putting a look in its slot must reach the server (menu slot 46: the hair).
             world.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
-                com.metallurgia.accessory.Accessories.setWorn(player, 0, net.minecraft.world.item.ItemStack.EMPTY);
+                for (int slot : com.metallurgia.accessory.Accessories.LOOK_SLOTS) com.metallurgia.accessory.Accessories.setWorn(player, slot, net.minecraft.world.item.ItemStack.EMPTY);
                 player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
             });
             context.waitTicks(5);
-            var ring = com.metallurgia.registry.ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.MAGIC_CIRCLE).toStack();
+            var ring = com.metallurgia.registry.ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ARMOR_HAIR_JADE).toStack();
             context.runOnClient(mc -> mc.getConnection().send(new net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket(46, ring)));
             context.waitTicks(5);
             boolean saved = world.getServer().computeOnServer(server ->
-                    com.metallurgia.accessory.Accessories.worn(server.getPlayerList().getPlayers().getFirst(), 0).is(ring.getItem()));
-            if (!saved) throw new AssertionError("An accessory put in its slot in the creative inventory did not reach the server");
-            boolean seen = context.computeOnClient(mc -> com.metallurgia.accessory.Accessories.worn(mc.player, 0).is(ring.getItem()));
-            if (!seen) throw new AssertionError("The worn accessory was not synced back to the client");
+                    com.metallurgia.accessory.Accessories.worn(server.getPlayerList().getPlayers().getFirst(), com.metallurgia.accessory.Accessories.HAIR_SLOT).is(ring.getItem()));
+            if (!saved) throw new AssertionError("A look put in its slot in the creative inventory did not reach the server");
+            boolean seen = context.computeOnClient(mc -> com.metallurgia.accessory.Accessories.worn(mc.player, com.metallurgia.accessory.Accessories.HAIR_SLOT).is(ring.getItem()));
+            if (!seen) throw new AssertionError("The worn look was not synced back to the client");
 
             OpenGuidePayload payload = world.getServer().computeOnServer(server -> GuideBookItem.createPayload(server.overworld(), null));
             context.setScreen(() -> new GuideScreen(payload));

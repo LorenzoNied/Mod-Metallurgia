@@ -1,0 +1,10798 @@
+{
+  "texture": "metallurgia:textures/entity/accessory_voxel/materials.png",
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "cubes": [
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_arch_0",
+      "from": [
+        -7.2,
+        -9.209658,
+        -0.6
+      ],
+      "to": [
+        -5.8,
+        3.209658,
+        0.6
+      ],
+      "origin": [
+        -6.5,
+        -3.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        14.036243467926479
+      ],
+      "material": "trim",
+      "uv": [
+        402,
+        248
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          404,
+          248
+        ],
+        [
+          406,
+          248
+        ],
+        [
+          402,
+          250
+        ],
+        [
+          404,
+          250
+        ],
+        [
+          406,
+          250
+        ],
+        [
+          408,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_arch_1",
+      "from": [
+        -11.067925,
+        2.541966,
+        -0.486792
+      ],
+      "to": [
+        -9.932075,
+        17.458034,
+        0.486792
+      ],
+      "origin": [
+        -10.5,
+        10.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        19.65382405805331
+      ],
+      "material": "trim",
+      "uv": [
+        188,
+        95
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          189,
+          95
+        ],
+        [
+          191,
+          95
+        ],
+        [
+          188,
+          96
+        ],
+        [
+          189,
+          96
+        ],
+        [
+          191,
+          96
+        ],
+        [
+          192,
+          96
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_arch_2",
+      "from": [
+        -10.435849,
+        16.266796,
+        -0.373585
+      ],
+      "to": [
+        -9.564151,
+        29.733204,
+        0.373585
+      ],
+      "origin": [
+        -10.0,
+        23.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -26.56505117707799
+      ],
+      "material": "trim",
+      "uv": [
+        608,
+        55
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          609,
+          55
+        ],
+        [
+          610,
+          55
+        ],
+        [
+          608,
+          56
+        ],
+        [
+          609,
+          56
+        ],
+        [
+          610,
+          56
+        ],
+        [
+          611,
+          56
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_arch_3",
+      "from": [
+        -3.825,
+        26.943871,
+        -0.325
+      ],
+      "to": [
+        -3.175,
+        35.056129,
+        0.325
+      ],
+      "origin": [
+        -3.5,
+        31.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -60.25511870305778
+      ],
+      "material": "trim",
+      "uv": [
+        368,
+        143
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          369,
+          143
+        ],
+        [
+          370,
+          143
+        ],
+        [
+          368,
+          144
+        ],
+        [
+          369,
+          144
+        ],
+        [
+          370,
+          144
+        ],
+        [
+          371,
+          144
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_4",
+      "from": [
+        -7.7,
+        -8.85,
+        0.2
+      ],
+      "to": [
+        -4.3,
+        -5.15,
+        0.8
+      ],
+      "origin": [
+        -6.0,
+        -7.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_5",
+      "from": [
+        -8.0705,
+        8.961545,
+        -0.85
+      ],
+      "to": [
+        -6.3705,
+        12.638455,
+        0.85
+      ],
+      "origin": [
+        -7.2205,
+        10.8,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        6.983937460085289
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_6",
+      "from": [
+        -8.2314,
+        12.164236,
+        -0.663
+      ],
+      "to": [
+        -6.9054,
+        15.115764,
+        0.663
+      ],
+      "origin": [
+        -7.5684,
+        13.64,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        6.983937460085293
+      ],
+      "material": "ivory",
+      "uv": [
+        704,
+        254
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          706,
+          254
+        ],
+        [
+          708,
+          254
+        ],
+        [
+          704,
+          256
+        ],
+        [
+          706,
+          256
+        ],
+        [
+          708,
+          256
+        ],
+        [
+          710,
+          256
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_7",
+      "from": [
+        -8.1959,
+        14.728422,
+        -0.3825
+      ],
+      "to": [
+        -7.4309,
+        16.551578,
+        0.3825
+      ],
+      "origin": [
+        -7.8134,
+        15.64,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        6.983937460085299
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_8",
+      "from": [
+        -8.106,
+        16.17201,
+        -0.175
+      ],
+      "to": [
+        -7.756,
+        17.02799,
+        0.175
+      ],
+      "origin": [
+        -7.931,
+        16.6,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        6.983937460085275
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_9",
+      "from": [
+        -8.3,
+        -4.85,
+        0.2
+      ],
+      "to": [
+        -4.9,
+        -1.15,
+        0.8
+      ],
+      "origin": [
+        -6.6,
+        -3.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_10",
+      "from": [
+        -10.85555,
+        14.233364,
+        -0.85
+      ],
+      "to": [
+        -9.15555,
+        17.934863,
+        0.85
+      ],
+      "origin": [
+        -10.00555,
+        16.084113,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        9.634123130959411
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_11",
+      "from": [
+        -11.15064,
+        17.438514,
+        -0.663
+      ],
+      "to": [
+        -9.82464,
+        20.409713,
+        0.663
+      ],
+      "origin": [
+        -10.48764,
+        18.924113,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        9.63412313095944
+      ],
+      "material": "ivory",
+      "uv": [
+        704,
+        254
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          706,
+          254
+        ],
+        [
+          708,
+          254
+        ],
+        [
+          704,
+          256
+        ],
+        [
+          706,
+          256
+        ],
+        [
+          708,
+          256
+        ],
+        [
+          710,
+          256
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_12",
+      "from": [
+        -11.20964,
+        20.006525,
+        -0.3825
+      ],
+      "to": [
+        -10.44464,
+        21.841702,
+        0.3825
+      ],
+      "origin": [
+        -10.82714,
+        20.924113,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        9.634123130959361
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_13",
+      "from": [
+        -11.1651,
+        21.453391,
+        -0.175
+      ],
+      "to": [
+        -10.8151,
+        22.314836,
+        0.175
+      ],
+      "origin": [
+        -10.9901,
+        21.884113,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        9.634123130959408
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_14",
+      "from": [
+        -8.9,
+        -0.85,
+        0.2
+      ],
+      "to": [
+        -5.5,
+        2.85,
+        0.8
+      ],
+      "origin": [
+        -7.2,
+        1.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_15",
+      "from": [
+        -13.6406,
+        18.823877,
+        -0.85
+      ],
+      "to": [
+        -11.9406,
+        22.557663,
+        0.85
+      ],
+      "origin": [
+        -12.7906,
+        20.69077,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        12.243363638973305
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_16",
+      "from": [
+        -14.06988,
+        22.032256,
+        -0.663
+      ],
+      "to": [
+        -12.74388,
+        25.029284,
+        0.663
+      ],
+      "origin": [
+        -13.40688,
+        23.53077,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        12.243363638973292
+      ],
+      "material": "ivory",
+      "uv": [
+        704,
+        254
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          706,
+          254
+        ],
+        [
+          708,
+          254
+        ],
+        [
+          704,
+          256
+        ],
+        [
+          706,
+          256
+        ],
+        [
+          708,
+          256
+        ],
+        [
+          710,
+          256
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_17",
+      "from": [
+        -14.22338,
+        24.605289,
+        -0.3825
+      ],
+      "to": [
+        -13.45838,
+        26.456251,
+        0.3825
+      ],
+      "origin": [
+        -13.84088,
+        25.53077,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        12.243363638973294
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_18",
+      "from": [
+        -14.2242,
+        26.056461,
+        -0.175
+      ],
+      "to": [
+        -13.8742,
+        26.92508,
+        0.175
+      ],
+      "origin": [
+        -14.0492,
+        26.49077,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        12.243363638973326
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_19",
+      "from": [
+        -9.5,
+        3.15,
+        0.2
+      ],
+      "to": [
+        -6.1,
+        6.85,
+        0.8
+      ],
+      "origin": [
+        -7.8,
+        5.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_20",
+      "from": [
+        -16.42565,
+        22.142582,
+        -0.85
+      ],
+      "to": [
+        -14.72565,
+        25.916152,
+        0.85
+      ],
+      "origin": [
+        -15.57565,
+        24.029367,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        14.802067456595074
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_21",
+      "from": [
+        -16.98912,
+        25.354939,
+        -0.663
+      ],
+      "to": [
+        -15.66312,
+        28.383795,
+        0.663
+      ],
+      "origin": [
+        -16.32612,
+        26.869367,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        14.802067456595081
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_22",
+      "from": [
+        -17.23712,
+        27.934161,
+        -0.3825
+      ],
+      "to": [
+        -16.47212,
+        29.804573,
+        0.3825
+      ],
+      "origin": [
+        -16.85462,
+        28.869367,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        14.802067456594976
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_23",
+      "from": [
+        -17.2833,
+        29.390637,
+        -0.175
+      ],
+      "to": [
+        -16.9333,
+        30.268097,
+        0.175
+      ],
+      "origin": [
+        -17.1083,
+        29.829367,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        14.802067456595148
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_24",
+      "from": [
+        -10.1,
+        7.15,
+        0.2
+      ],
+      "to": [
+        -6.7,
+        10.85,
+        0.8
+      ],
+      "origin": [
+        -8.4,
+        9.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_25",
+      "from": [
+        -19.2107,
+        23.761568,
+        -0.85
+      ],
+      "to": [
+        -17.5107,
+        27.582183,
+        0.85
+      ],
+      "origin": [
+        -18.3607,
+        25.671875,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        17.301811495527012
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_26",
+      "from": [
+        -19.90836,
+        26.978629,
+        -0.663
+      ],
+      "to": [
+        -18.58236,
+        30.045121,
+        0.663
+      ],
+      "origin": [
+        -19.24536,
+        28.511875,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        17.30181149552701
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_27",
+      "from": [
+        -20.25086,
+        29.565169,
+        -0.3825
+      ],
+      "to": [
+        -19.48586,
+        31.458581,
+        0.3825
+      ],
+      "origin": [
+        -19.86836,
+        30.511875,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        17.301811495527033
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_28",
+      "from": [
+        -20.3424,
+        31.027918,
+        -0.175
+      ],
+      "to": [
+        -19.9924,
+        31.915832,
+        0.175
+      ],
+      "origin": [
+        -20.1674,
+        31.471875,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        17.301811495526927
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_29",
+      "from": [
+        -10.7,
+        11.15,
+        0.2
+      ],
+      "to": [
+        -7.3,
+        14.85,
+        0.8
+      ],
+      "origin": [
+        -9.0,
+        13.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_30",
+      "from": [
+        -21.99575,
+        23.470388,
+        -0.85
+      ],
+      "to": [
+        -20.29575,
+        27.345041,
+        0.85
+      ],
+      "origin": [
+        -21.14575,
+        25.407714,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        19.735448382037212
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_31",
+      "from": [
+        -22.8276,
+        26.692853,
+        -0.663
+      ],
+      "to": [
+        -21.5016,
+        29.802576,
+        0.663
+      ],
+      "origin": [
+        -22.1646,
+        28.247714,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        19.735448382037166
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_32",
+      "from": [
+        -23.2646,
+        29.287799,
+        -0.3825
+      ],
+      "to": [
+        -22.4996,
+        31.20763,
+        0.3825
+      ],
+      "origin": [
+        -22.8821,
+        30.247714,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        19.73544838203723
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_33",
+      "from": [
+        -23.4015,
+        30.757753,
+        -0.175
+      ],
+      "to": [
+        -23.0515,
+        31.657676,
+        0.175
+      ],
+      "origin": [
+        -23.2265,
+        31.207714,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        19.735448382037152
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_arch_34",
+      "from": [
+        5.8,
+        -9.209658,
+        -0.6
+      ],
+      "to": [
+        7.2,
+        3.209658,
+        0.6
+      ],
+      "origin": [
+        6.5,
+        -3.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -14.036243467926479
+      ],
+      "material": "trim",
+      "uv": [
+        402,
+        248
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          404,
+          248
+        ],
+        [
+          406,
+          248
+        ],
+        [
+          402,
+          250
+        ],
+        [
+          404,
+          250
+        ],
+        [
+          406,
+          250
+        ],
+        [
+          408,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_arch_35",
+      "from": [
+        9.932075,
+        2.541966,
+        -0.486792
+      ],
+      "to": [
+        11.067925,
+        17.458034,
+        0.486792
+      ],
+      "origin": [
+        10.5,
+        10.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -19.65382405805331
+      ],
+      "material": "trim",
+      "uv": [
+        188,
+        95
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          189,
+          95
+        ],
+        [
+          191,
+          95
+        ],
+        [
+          188,
+          96
+        ],
+        [
+          189,
+          96
+        ],
+        [
+          191,
+          96
+        ],
+        [
+          192,
+          96
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_arch_36",
+      "from": [
+        9.564151,
+        16.266796,
+        -0.373585
+      ],
+      "to": [
+        10.435849,
+        29.733204,
+        0.373585
+      ],
+      "origin": [
+        10.0,
+        23.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        26.56505117707799
+      ],
+      "material": "trim",
+      "uv": [
+        608,
+        55
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          609,
+          55
+        ],
+        [
+          610,
+          55
+        ],
+        [
+          608,
+          56
+        ],
+        [
+          609,
+          56
+        ],
+        [
+          610,
+          56
+        ],
+        [
+          611,
+          56
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_arch_37",
+      "from": [
+        3.175,
+        26.943871,
+        -0.325
+      ],
+      "to": [
+        3.825,
+        35.056129,
+        0.325
+      ],
+      "origin": [
+        3.5,
+        31.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        60.25511870305778
+      ],
+      "material": "trim",
+      "uv": [
+        368,
+        143
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          369,
+          143
+        ],
+        [
+          370,
+          143
+        ],
+        [
+          368,
+          144
+        ],
+        [
+          369,
+          144
+        ],
+        [
+          370,
+          144
+        ],
+        [
+          371,
+          144
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_38",
+      "from": [
+        4.3,
+        -8.85,
+        0.2
+      ],
+      "to": [
+        7.7,
+        -5.15,
+        0.8
+      ],
+      "origin": [
+        6.0,
+        -7.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        -16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_39",
+      "from": [
+        6.3705,
+        8.961545,
+        -0.85
+      ],
+      "to": [
+        8.0705,
+        12.638455,
+        0.85
+      ],
+      "origin": [
+        7.2205,
+        10.8,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -6.983937460085289
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_40",
+      "from": [
+        6.9054,
+        12.164236,
+        -0.663
+      ],
+      "to": [
+        8.2314,
+        15.115764,
+        0.663
+      ],
+      "origin": [
+        7.5684,
+        13.64,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -6.983937460085293
+      ],
+      "material": "ivory",
+      "uv": [
+        704,
+        254
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          706,
+          254
+        ],
+        [
+          708,
+          254
+        ],
+        [
+          704,
+          256
+        ],
+        [
+          706,
+          256
+        ],
+        [
+          708,
+          256
+        ],
+        [
+          710,
+          256
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_41",
+      "from": [
+        7.4309,
+        14.728422,
+        -0.3825
+      ],
+      "to": [
+        8.1959,
+        16.551578,
+        0.3825
+      ],
+      "origin": [
+        7.8134,
+        15.64,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -6.983937460085299
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_42",
+      "from": [
+        7.756,
+        16.17201,
+        -0.175
+      ],
+      "to": [
+        8.106,
+        17.02799,
+        0.175
+      ],
+      "origin": [
+        7.931,
+        16.6,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -6.983937460085275
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_43",
+      "from": [
+        4.9,
+        -4.85,
+        0.2
+      ],
+      "to": [
+        8.3,
+        -1.15,
+        0.8
+      ],
+      "origin": [
+        6.6,
+        -3.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        -16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_44",
+      "from": [
+        9.15555,
+        14.233364,
+        -0.85
+      ],
+      "to": [
+        10.85555,
+        17.934863,
+        0.85
+      ],
+      "origin": [
+        10.00555,
+        16.084113,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -9.634123130959411
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_45",
+      "from": [
+        9.82464,
+        17.438514,
+        -0.663
+      ],
+      "to": [
+        11.15064,
+        20.409713,
+        0.663
+      ],
+      "origin": [
+        10.48764,
+        18.924113,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -9.63412313095944
+      ],
+      "material": "ivory",
+      "uv": [
+        704,
+        254
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          706,
+          254
+        ],
+        [
+          708,
+          254
+        ],
+        [
+          704,
+          256
+        ],
+        [
+          706,
+          256
+        ],
+        [
+          708,
+          256
+        ],
+        [
+          710,
+          256
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_46",
+      "from": [
+        10.44464,
+        20.006525,
+        -0.3825
+      ],
+      "to": [
+        11.20964,
+        21.841702,
+        0.3825
+      ],
+      "origin": [
+        10.82714,
+        20.924113,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -9.634123130959361
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_47",
+      "from": [
+        10.8151,
+        21.453391,
+        -0.175
+      ],
+      "to": [
+        11.1651,
+        22.314836,
+        0.175
+      ],
+      "origin": [
+        10.9901,
+        21.884113,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -9.634123130959408
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_48",
+      "from": [
+        5.5,
+        -0.85,
+        0.2
+      ],
+      "to": [
+        8.9,
+        2.85,
+        0.8
+      ],
+      "origin": [
+        7.2,
+        1.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        -16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_49",
+      "from": [
+        11.9406,
+        18.823877,
+        -0.85
+      ],
+      "to": [
+        13.6406,
+        22.557663,
+        0.85
+      ],
+      "origin": [
+        12.7906,
+        20.69077,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -12.243363638973305
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_50",
+      "from": [
+        12.74388,
+        22.032256,
+        -0.663
+      ],
+      "to": [
+        14.06988,
+        25.029284,
+        0.663
+      ],
+      "origin": [
+        13.40688,
+        23.53077,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -12.243363638973292
+      ],
+      "material": "ivory",
+      "uv": [
+        704,
+        254
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          706,
+          254
+        ],
+        [
+          708,
+          254
+        ],
+        [
+          704,
+          256
+        ],
+        [
+          706,
+          256
+        ],
+        [
+          708,
+          256
+        ],
+        [
+          710,
+          256
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_51",
+      "from": [
+        13.45838,
+        24.605289,
+        -0.3825
+      ],
+      "to": [
+        14.22338,
+        26.456251,
+        0.3825
+      ],
+      "origin": [
+        13.84088,
+        25.53077,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -12.243363638973294
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_52",
+      "from": [
+        13.8742,
+        26.056461,
+        -0.175
+      ],
+      "to": [
+        14.2242,
+        26.92508,
+        0.175
+      ],
+      "origin": [
+        14.0492,
+        26.49077,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -12.243363638973326
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_53",
+      "from": [
+        6.1,
+        3.15,
+        0.2
+      ],
+      "to": [
+        9.5,
+        6.85,
+        0.8
+      ],
+      "origin": [
+        7.8,
+        5.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        -16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_54",
+      "from": [
+        14.72565,
+        22.142582,
+        -0.85
+      ],
+      "to": [
+        16.42565,
+        25.916152,
+        0.85
+      ],
+      "origin": [
+        15.57565,
+        24.029367,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -14.802067456595074
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_55",
+      "from": [
+        15.66312,
+        25.354939,
+        -0.663
+      ],
+      "to": [
+        16.98912,
+        28.383795,
+        0.663
+      ],
+      "origin": [
+        16.32612,
+        26.869367,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -14.802067456595081
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_56",
+      "from": [
+        16.47212,
+        27.934161,
+        -0.3825
+      ],
+      "to": [
+        17.23712,
+        29.804573,
+        0.3825
+      ],
+      "origin": [
+        16.85462,
+        28.869367,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -14.802067456594976
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_57",
+      "from": [
+        16.9333,
+        29.390637,
+        -0.175
+      ],
+      "to": [
+        17.2833,
+        30.268097,
+        0.175
+      ],
+      "origin": [
+        17.1083,
+        29.829367,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -14.802067456595148
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_58",
+      "from": [
+        6.7,
+        7.15,
+        0.2
+      ],
+      "to": [
+        10.1,
+        10.85,
+        0.8
+      ],
+      "origin": [
+        8.4,
+        9.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        -16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_59",
+      "from": [
+        17.5107,
+        23.761568,
+        -0.85
+      ],
+      "to": [
+        19.2107,
+        27.582183,
+        0.85
+      ],
+      "origin": [
+        18.3607,
+        25.671875,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -17.301811495527012
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_60",
+      "from": [
+        18.58236,
+        26.978629,
+        -0.663
+      ],
+      "to": [
+        19.90836,
+        30.045121,
+        0.663
+      ],
+      "origin": [
+        19.24536,
+        28.511875,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -17.30181149552701
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_61",
+      "from": [
+        19.48586,
+        29.565169,
+        -0.3825
+      ],
+      "to": [
+        20.25086,
+        31.458581,
+        0.3825
+      ],
+      "origin": [
+        19.86836,
+        30.511875,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -17.301811495527033
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_62",
+      "from": [
+        19.9924,
+        31.027918,
+        -0.175
+      ],
+      "to": [
+        20.3424,
+        31.915832,
+        0.175
+      ],
+      "origin": [
+        20.1674,
+        31.471875,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -17.301811495526927
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_celestial_stained_glass_63",
+      "from": [
+        7.3,
+        11.15,
+        0.2
+      ],
+      "to": [
+        10.7,
+        14.85,
+        0.8
+      ],
+      "origin": [
+        9.0,
+        13.0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        -16
+      ],
+      "material": "accent",
+      "uv": [
+        970,
+        302
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          971,
+          302
+        ],
+        [
+          975,
+          302
+        ],
+        [
+          970,
+          303
+        ],
+        [
+          971,
+          303
+        ],
+        [
+          975,
+          303
+        ],
+        [
+          976,
+          303
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire0_64",
+      "from": [
+        20.29575,
+        23.470388,
+        -0.85
+      ],
+      "to": [
+        21.99575,
+        27.345041,
+        0.85
+      ],
+      "origin": [
+        21.14575,
+        25.407714,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -19.735448382037212
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire1_65",
+      "from": [
+        21.5016,
+        26.692853,
+        -0.663
+      ],
+      "to": [
+        22.8276,
+        29.802576,
+        0.663
+      ],
+      "origin": [
+        22.1646,
+        28.247714,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -19.735448382037166
+      ],
+      "material": "ivory",
+      "uv": [
+        766,
+        239
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          768,
+          239
+        ],
+        [
+          770,
+          239
+        ],
+        [
+          766,
+          241
+        ],
+        [
+          768,
+          241
+        ],
+        [
+          770,
+          241
+        ],
+        [
+          772,
+          241
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire2_66",
+      "from": [
+        22.4996,
+        29.287799,
+        -0.3825
+      ],
+      "to": [
+        23.2646,
+        31.20763,
+        0.3825
+      ],
+      "origin": [
+        22.8821,
+        30.247714,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -19.73544838203723
+      ],
+      "material": "ivory",
+      "uv": [
+        418,
+        293
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          419,
+          293
+        ],
+        [
+          420,
+          293
+        ],
+        [
+          418,
+          294
+        ],
+        [
+          419,
+          294
+        ],
+        [
+          420,
+          294
+        ],
+        [
+          421,
+          294
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_radiant_spire3_67",
+      "from": [
+        23.0515,
+        30.757753,
+        -0.175
+      ],
+      "to": [
+        23.4015,
+        31.657676,
+        0.175
+      ],
+      "origin": [
+        23.2265,
+        31.207714,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -19.735448382037152
+      ],
+      "material": "ivory",
+      "uv": [
+        442,
+        91
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          443,
+          91
+        ],
+        [
+          444,
+          91
+        ],
+        [
+          442,
+          92
+        ],
+        [
+          443,
+          92
+        ],
+        [
+          444,
+          92
+        ],
+        [
+          445,
+          92
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_68",
+      "from": [
+        10.5,
+        15.5,
+        -0.5
+      ],
+      "to": [
+        11.5,
+        16.5,
+        0.5
+      ],
+      "origin": [
+        11.0,
+        16.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_69",
+      "from": [
+        10.5,
+        16.5,
+        -0.5
+      ],
+      "to": [
+        11.5,
+        17.5,
+        0.5
+      ],
+      "origin": [
+        11.0,
+        17.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_70",
+      "from": [
+        10.5,
+        17.5,
+        -0.5
+      ],
+      "to": [
+        11.5,
+        18.5,
+        0.5
+      ],
+      "origin": [
+        11.0,
+        18.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_71",
+      "from": [
+        10.5,
+        18.5,
+        -0.5
+      ],
+      "to": [
+        11.5,
+        19.5,
+        0.5
+      ],
+      "origin": [
+        11.0,
+        19.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_72",
+      "from": [
+        9.5,
+        19.5,
+        -0.5
+      ],
+      "to": [
+        10.5,
+        20.5,
+        0.5
+      ],
+      "origin": [
+        10.0,
+        20.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_73",
+      "from": [
+        9.5,
+        20.5,
+        -0.5
+      ],
+      "to": [
+        10.5,
+        21.5,
+        0.5
+      ],
+      "origin": [
+        10.0,
+        21.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_74",
+      "from": [
+        9.5,
+        21.5,
+        -0.5
+      ],
+      "to": [
+        10.5,
+        22.5,
+        0.5
+      ],
+      "origin": [
+        10.0,
+        22.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_75",
+      "from": [
+        8.5,
+        21.5,
+        -0.5
+      ],
+      "to": [
+        9.5,
+        22.5,
+        0.5
+      ],
+      "origin": [
+        9.0,
+        22.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_76",
+      "from": [
+        7.5,
+        22.5,
+        -0.5
+      ],
+      "to": [
+        8.5,
+        23.5,
+        0.5
+      ],
+      "origin": [
+        8.0,
+        23.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_77",
+      "from": [
+        7.5,
+        23.5,
+        -0.5
+      ],
+      "to": [
+        8.5,
+        24.5,
+        0.5
+      ],
+      "origin": [
+        8.0,
+        24.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_78",
+      "from": [
+        6.5,
+        23.5,
+        -0.5
+      ],
+      "to": [
+        7.5,
+        24.5,
+        0.5
+      ],
+      "origin": [
+        7.0,
+        24.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_79",
+      "from": [
+        5.5,
+        24.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        25.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        25.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_80",
+      "from": [
+        5.5,
+        25.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        26.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        26.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_81",
+      "from": [
+        4.5,
+        25.5,
+        -0.5
+      ],
+      "to": [
+        5.5,
+        26.5,
+        0.5
+      ],
+      "origin": [
+        5.0,
+        26.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_82",
+      "from": [
+        3.5,
+        25.5,
+        -0.5
+      ],
+      "to": [
+        4.5,
+        26.5,
+        0.5
+      ],
+      "origin": [
+        4.0,
+        26.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_83",
+      "from": [
+        2.5,
+        26.5,
+        -0.5
+      ],
+      "to": [
+        3.5,
+        27.5,
+        0.5
+      ],
+      "origin": [
+        3.0,
+        27.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_84",
+      "from": [
+        1.5,
+        26.5,
+        -0.5
+      ],
+      "to": [
+        2.5,
+        27.5,
+        0.5
+      ],
+      "origin": [
+        2.0,
+        27.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_85",
+      "from": [
+        0.5,
+        26.5,
+        -0.5
+      ],
+      "to": [
+        1.5,
+        27.5,
+        0.5
+      ],
+      "origin": [
+        1.0,
+        27.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_86",
+      "from": [
+        -0.5,
+        26.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        27.5,
+        0.5
+      ],
+      "origin": [
+        0.0,
+        27.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_87",
+      "from": [
+        -1.5,
+        26.5,
+        -0.5
+      ],
+      "to": [
+        -0.5,
+        27.5,
+        0.5
+      ],
+      "origin": [
+        -1.0,
+        27.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_88",
+      "from": [
+        -2.5,
+        26.5,
+        -0.5
+      ],
+      "to": [
+        -1.5,
+        27.5,
+        0.5
+      ],
+      "origin": [
+        -2.0,
+        27.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_89",
+      "from": [
+        -3.5,
+        26.5,
+        -0.5
+      ],
+      "to": [
+        -2.5,
+        27.5,
+        0.5
+      ],
+      "origin": [
+        -3.0,
+        27.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_90",
+      "from": [
+        -4.5,
+        25.5,
+        -0.5
+      ],
+      "to": [
+        -3.5,
+        26.5,
+        0.5
+      ],
+      "origin": [
+        -4.0,
+        26.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_91",
+      "from": [
+        -5.5,
+        25.5,
+        -0.5
+      ],
+      "to": [
+        -4.5,
+        26.5,
+        0.5
+      ],
+      "origin": [
+        -5.0,
+        26.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_92",
+      "from": [
+        -6.5,
+        24.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        25.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        25.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_93",
+      "from": [
+        -7.5,
+        23.5,
+        -0.5
+      ],
+      "to": [
+        -6.5,
+        24.5,
+        0.5
+      ],
+      "origin": [
+        -7.0,
+        24.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_94",
+      "from": [
+        -8.5,
+        23.5,
+        -0.5
+      ],
+      "to": [
+        -7.5,
+        24.5,
+        0.5
+      ],
+      "origin": [
+        -8.0,
+        24.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_95",
+      "from": [
+        -8.5,
+        22.5,
+        -0.5
+      ],
+      "to": [
+        -7.5,
+        23.5,
+        0.5
+      ],
+      "origin": [
+        -8.0,
+        23.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_96",
+      "from": [
+        -9.5,
+        21.5,
+        -0.5
+      ],
+      "to": [
+        -8.5,
+        22.5,
+        0.5
+      ],
+      "origin": [
+        -9.0,
+        22.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_97",
+      "from": [
+        -10.5,
+        21.5,
+        -0.5
+      ],
+      "to": [
+        -9.5,
+        22.5,
+        0.5
+      ],
+      "origin": [
+        -10.0,
+        22.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_98",
+      "from": [
+        -10.5,
+        20.5,
+        -0.5
+      ],
+      "to": [
+        -9.5,
+        21.5,
+        0.5
+      ],
+      "origin": [
+        -10.0,
+        21.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_99",
+      "from": [
+        -10.5,
+        19.5,
+        -0.5
+      ],
+      "to": [
+        -9.5,
+        20.5,
+        0.5
+      ],
+      "origin": [
+        -10.0,
+        20.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_100",
+      "from": [
+        -11.5,
+        18.5,
+        -0.5
+      ],
+      "to": [
+        -10.5,
+        19.5,
+        0.5
+      ],
+      "origin": [
+        -11.0,
+        19.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_101",
+      "from": [
+        -11.5,
+        17.5,
+        -0.5
+      ],
+      "to": [
+        -10.5,
+        18.5,
+        0.5
+      ],
+      "origin": [
+        -11.0,
+        18.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_102",
+      "from": [
+        -11.5,
+        16.5,
+        -0.5
+      ],
+      "to": [
+        -10.5,
+        17.5,
+        0.5
+      ],
+      "origin": [
+        -11.0,
+        17.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_103",
+      "from": [
+        -11.5,
+        15.5,
+        -0.5
+      ],
+      "to": [
+        -10.5,
+        16.5,
+        0.5
+      ],
+      "origin": [
+        -11.0,
+        16.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_104",
+      "from": [
+        -11.5,
+        14.5,
+        -0.5
+      ],
+      "to": [
+        -10.5,
+        15.5,
+        0.5
+      ],
+      "origin": [
+        -11.0,
+        15.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_105",
+      "from": [
+        -11.5,
+        13.5,
+        -0.5
+      ],
+      "to": [
+        -10.5,
+        14.5,
+        0.5
+      ],
+      "origin": [
+        -11.0,
+        14.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_106",
+      "from": [
+        -11.5,
+        12.5,
+        -0.5
+      ],
+      "to": [
+        -10.5,
+        13.5,
+        0.5
+      ],
+      "origin": [
+        -11.0,
+        13.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_107",
+      "from": [
+        -10.5,
+        11.5,
+        -0.5
+      ],
+      "to": [
+        -9.5,
+        12.5,
+        0.5
+      ],
+      "origin": [
+        -10.0,
+        12.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_108",
+      "from": [
+        -10.5,
+        10.5,
+        -0.5
+      ],
+      "to": [
+        -9.5,
+        11.5,
+        0.5
+      ],
+      "origin": [
+        -10.0,
+        11.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_109",
+      "from": [
+        -9.5,
+        9.5,
+        -0.5
+      ],
+      "to": [
+        -8.5,
+        10.5,
+        0.5
+      ],
+      "origin": [
+        -9.0,
+        10.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_110",
+      "from": [
+        -8.5,
+        8.5,
+        -0.5
+      ],
+      "to": [
+        -7.5,
+        9.5,
+        0.5
+      ],
+      "origin": [
+        -8.0,
+        9.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_111",
+      "from": [
+        -8.5,
+        7.5,
+        -0.5
+      ],
+      "to": [
+        -7.5,
+        8.5,
+        0.5
+      ],
+      "origin": [
+        -8.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_112",
+      "from": [
+        -7.5,
+        7.5,
+        -0.5
+      ],
+      "to": [
+        -6.5,
+        8.5,
+        0.5
+      ],
+      "origin": [
+        -7.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_113",
+      "from": [
+        -6.5,
+        6.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        7.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_114",
+      "from": [
+        -6.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_115",
+      "from": [
+        -5.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        -4.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        -5.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_116",
+      "from": [
+        -4.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        -3.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        -4.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_117",
+      "from": [
+        -3.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        -2.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        -3.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_118",
+      "from": [
+        -2.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        -1.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        -2.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_119",
+      "from": [
+        -1.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        -0.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        -1.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_120",
+      "from": [
+        -0.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_121",
+      "from": [
+        0.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        1.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        1.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_122",
+      "from": [
+        1.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        2.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        2.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_123",
+      "from": [
+        2.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        3.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        3.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_124",
+      "from": [
+        3.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        4.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        4.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_125",
+      "from": [
+        4.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        5.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        5.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_126",
+      "from": [
+        5.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_127",
+      "from": [
+        5.5,
+        6.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        7.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_128",
+      "from": [
+        6.5,
+        7.5,
+        -0.5
+      ],
+      "to": [
+        7.5,
+        8.5,
+        0.5
+      ],
+      "origin": [
+        7.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_129",
+      "from": [
+        7.5,
+        7.5,
+        -0.5
+      ],
+      "to": [
+        8.5,
+        8.5,
+        0.5
+      ],
+      "origin": [
+        8.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_130",
+      "from": [
+        7.5,
+        8.5,
+        -0.5
+      ],
+      "to": [
+        8.5,
+        9.5,
+        0.5
+      ],
+      "origin": [
+        8.0,
+        9.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_131",
+      "from": [
+        8.5,
+        9.5,
+        -0.5
+      ],
+      "to": [
+        9.5,
+        10.5,
+        0.5
+      ],
+      "origin": [
+        9.0,
+        10.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_132",
+      "from": [
+        9.5,
+        9.5,
+        -0.5
+      ],
+      "to": [
+        10.5,
+        10.5,
+        0.5
+      ],
+      "origin": [
+        10.0,
+        10.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_133",
+      "from": [
+        9.5,
+        10.5,
+        -0.5
+      ],
+      "to": [
+        10.5,
+        11.5,
+        0.5
+      ],
+      "origin": [
+        10.0,
+        11.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_134",
+      "from": [
+        9.5,
+        11.5,
+        -0.5
+      ],
+      "to": [
+        10.5,
+        12.5,
+        0.5
+      ],
+      "origin": [
+        10.0,
+        12.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_135",
+      "from": [
+        10.5,
+        12.5,
+        -0.5
+      ],
+      "to": [
+        11.5,
+        13.5,
+        0.5
+      ],
+      "origin": [
+        11.0,
+        13.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_136",
+      "from": [
+        10.5,
+        13.5,
+        -0.5
+      ],
+      "to": [
+        11.5,
+        14.5,
+        0.5
+      ],
+      "origin": [
+        11.0,
+        14.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_throne_mandala_137",
+      "from": [
+        10.5,
+        14.5,
+        -0.5
+      ],
+      "to": [
+        11.5,
+        15.5,
+        0.5
+      ],
+      "origin": [
+        11.0,
+        15.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_138",
+      "from": [
+        12.5,
+        14.575,
+        0.2
+      ],
+      "to": [
+        13.5,
+        16.025,
+        1.2
+      ],
+      "origin": [
+        13.0,
+        15.3,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_139",
+      "from": [
+        13.2,
+        15.275,
+        0.2
+      ],
+      "to": [
+        14.2,
+        16.725,
+        1.2
+      ],
+      "origin": [
+        13.7,
+        16.0,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_140",
+      "from": [
+        12.5,
+        15.975,
+        0.2
+      ],
+      "to": [
+        13.5,
+        17.425,
+        1.2
+      ],
+      "origin": [
+        13.0,
+        16.7,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_141",
+      "from": [
+        11.8,
+        15.975,
+        0.2
+      ],
+      "to": [
+        12.8,
+        16.725,
+        1.2
+      ],
+      "origin": [
+        12.3,
+        16.35,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_142",
+      "from": [
+        12.15,
+        15.625,
+        0.2
+      ],
+      "to": [
+        13.15,
+        16.375,
+        1.2
+      ],
+      "origin": [
+        12.65,
+        16.0,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_143",
+      "from": [
+        12.5,
+        15.975,
+        0.2
+      ],
+      "to": [
+        13.5,
+        17.425,
+        1.2
+      ],
+      "origin": [
+        13.0,
+        16.7,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_144",
+      "from": [
+        8.692388,
+        23.767388,
+        0.2
+      ],
+      "to": [
+        9.692388,
+        25.217388,
+        1.2
+      ],
+      "origin": [
+        9.192388,
+        24.492388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_145",
+      "from": [
+        9.392388,
+        24.467388,
+        0.2
+      ],
+      "to": [
+        10.392388,
+        25.917388,
+        1.2
+      ],
+      "origin": [
+        9.892388,
+        25.192388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_146",
+      "from": [
+        8.692388,
+        25.167388,
+        0.2
+      ],
+      "to": [
+        9.692388,
+        26.617388,
+        1.2
+      ],
+      "origin": [
+        9.192388,
+        25.892388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_147",
+      "from": [
+        7.992388,
+        25.167388,
+        0.2
+      ],
+      "to": [
+        8.992388,
+        25.917388,
+        1.2
+      ],
+      "origin": [
+        8.492388,
+        25.542388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_148",
+      "from": [
+        8.342388,
+        24.817388,
+        0.2
+      ],
+      "to": [
+        9.342388,
+        25.567388,
+        1.2
+      ],
+      "origin": [
+        8.842388,
+        25.192388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_149",
+      "from": [
+        8.692388,
+        25.167388,
+        0.2
+      ],
+      "to": [
+        9.692388,
+        26.617388,
+        1.2
+      ],
+      "origin": [
+        9.192388,
+        25.892388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_150",
+      "from": [
+        -0.5,
+        27.575,
+        0.2
+      ],
+      "to": [
+        0.5,
+        29.025,
+        1.2
+      ],
+      "origin": [
+        0.0,
+        28.3,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_151",
+      "from": [
+        0.2,
+        28.275,
+        0.2
+      ],
+      "to": [
+        1.2,
+        29.725,
+        1.2
+      ],
+      "origin": [
+        0.7,
+        29.0,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_152",
+      "from": [
+        -0.5,
+        28.975,
+        0.2
+      ],
+      "to": [
+        0.5,
+        30.425,
+        1.2
+      ],
+      "origin": [
+        0.0,
+        29.7,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_153",
+      "from": [
+        -1.2,
+        28.975,
+        0.2
+      ],
+      "to": [
+        -0.2,
+        29.725,
+        1.2
+      ],
+      "origin": [
+        -0.7,
+        29.35,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_154",
+      "from": [
+        -0.85,
+        28.625,
+        0.2
+      ],
+      "to": [
+        0.15,
+        29.375,
+        1.2
+      ],
+      "origin": [
+        -0.35,
+        29.0,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_155",
+      "from": [
+        -0.5,
+        28.975,
+        0.2
+      ],
+      "to": [
+        0.5,
+        30.425,
+        1.2
+      ],
+      "origin": [
+        0.0,
+        29.7,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_156",
+      "from": [
+        -9.692388,
+        23.767388,
+        0.2
+      ],
+      "to": [
+        -8.692388,
+        25.217388,
+        1.2
+      ],
+      "origin": [
+        -9.192388,
+        24.492388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_157",
+      "from": [
+        -8.992388,
+        24.467388,
+        0.2
+      ],
+      "to": [
+        -7.992388,
+        25.917388,
+        1.2
+      ],
+      "origin": [
+        -8.492388,
+        25.192388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_158",
+      "from": [
+        -9.692388,
+        25.167388,
+        0.2
+      ],
+      "to": [
+        -8.692388,
+        26.617388,
+        1.2
+      ],
+      "origin": [
+        -9.192388,
+        25.892388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_159",
+      "from": [
+        -10.392388,
+        25.167388,
+        0.2
+      ],
+      "to": [
+        -9.392388,
+        25.917388,
+        1.2
+      ],
+      "origin": [
+        -9.892388,
+        25.542388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_160",
+      "from": [
+        -10.042388,
+        24.817388,
+        0.2
+      ],
+      "to": [
+        -9.042388,
+        25.567388,
+        1.2
+      ],
+      "origin": [
+        -9.542388,
+        25.192388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_161",
+      "from": [
+        -9.692388,
+        25.167388,
+        0.2
+      ],
+      "to": [
+        -8.692388,
+        26.617388,
+        1.2
+      ],
+      "origin": [
+        -9.192388,
+        25.892388,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_162",
+      "from": [
+        -13.5,
+        14.575,
+        0.2
+      ],
+      "to": [
+        -12.5,
+        16.025,
+        1.2
+      ],
+      "origin": [
+        -13.0,
+        15.3,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_163",
+      "from": [
+        -12.8,
+        15.275,
+        0.2
+      ],
+      "to": [
+        -11.8,
+        16.725,
+        1.2
+      ],
+      "origin": [
+        -12.3,
+        16.0,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_164",
+      "from": [
+        -13.5,
+        15.975,
+        0.2
+      ],
+      "to": [
+        -12.5,
+        17.425,
+        1.2
+      ],
+      "origin": [
+        -13.0,
+        16.7,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_165",
+      "from": [
+        -14.2,
+        15.975,
+        0.2
+      ],
+      "to": [
+        -13.2,
+        16.725,
+        1.2
+      ],
+      "origin": [
+        -13.7,
+        16.35,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_166",
+      "from": [
+        -13.85,
+        15.625,
+        0.2
+      ],
+      "to": [
+        -12.85,
+        16.375,
+        1.2
+      ],
+      "origin": [
+        -13.35,
+        16.0,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_167",
+      "from": [
+        -13.5,
+        15.975,
+        0.2
+      ],
+      "to": [
+        -12.5,
+        17.425,
+        1.2
+      ],
+      "origin": [
+        -13.0,
+        16.7,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_168",
+      "from": [
+        -9.692388,
+        5.382612,
+        0.2
+      ],
+      "to": [
+        -8.692388,
+        6.832612,
+        1.2
+      ],
+      "origin": [
+        -9.192388,
+        6.107612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_169",
+      "from": [
+        -8.992388,
+        6.082612,
+        0.2
+      ],
+      "to": [
+        -7.992388,
+        7.532612,
+        1.2
+      ],
+      "origin": [
+        -8.492388,
+        6.807612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_170",
+      "from": [
+        -9.692388,
+        6.782612,
+        0.2
+      ],
+      "to": [
+        -8.692388,
+        8.232612,
+        1.2
+      ],
+      "origin": [
+        -9.192388,
+        7.507612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_171",
+      "from": [
+        -10.392388,
+        6.782612,
+        0.2
+      ],
+      "to": [
+        -9.392388,
+        7.532612,
+        1.2
+      ],
+      "origin": [
+        -9.892388,
+        7.157612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_172",
+      "from": [
+        -10.042388,
+        6.432612,
+        0.2
+      ],
+      "to": [
+        -9.042388,
+        7.182612,
+        1.2
+      ],
+      "origin": [
+        -9.542388,
+        6.807612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_173",
+      "from": [
+        -9.692388,
+        6.782612,
+        0.2
+      ],
+      "to": [
+        -8.692388,
+        8.232612,
+        1.2
+      ],
+      "origin": [
+        -9.192388,
+        7.507612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_174",
+      "from": [
+        -0.5,
+        1.575,
+        0.2
+      ],
+      "to": [
+        0.5,
+        3.025,
+        1.2
+      ],
+      "origin": [
+        -0.0,
+        2.3,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_175",
+      "from": [
+        0.2,
+        2.275,
+        0.2
+      ],
+      "to": [
+        1.2,
+        3.725,
+        1.2
+      ],
+      "origin": [
+        0.7,
+        3.0,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_176",
+      "from": [
+        -0.5,
+        2.975,
+        0.2
+      ],
+      "to": [
+        0.5,
+        4.425,
+        1.2
+      ],
+      "origin": [
+        -0.0,
+        3.7,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_177",
+      "from": [
+        -1.2,
+        2.975,
+        0.2
+      ],
+      "to": [
+        -0.2,
+        3.725,
+        1.2
+      ],
+      "origin": [
+        -0.7,
+        3.35,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_178",
+      "from": [
+        -0.85,
+        2.625,
+        0.2
+      ],
+      "to": [
+        0.15,
+        3.375,
+        1.2
+      ],
+      "origin": [
+        -0.35,
+        3.0,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_179",
+      "from": [
+        -0.5,
+        2.975,
+        0.2
+      ],
+      "to": [
+        0.5,
+        4.425,
+        1.2
+      ],
+      "origin": [
+        -0.0,
+        3.7,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_180",
+      "from": [
+        8.692388,
+        5.382612,
+        0.2
+      ],
+      "to": [
+        9.692388,
+        6.832612,
+        1.2
+      ],
+      "origin": [
+        9.192388,
+        6.107612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_181",
+      "from": [
+        9.392388,
+        6.082612,
+        0.2
+      ],
+      "to": [
+        10.392388,
+        7.532612,
+        1.2
+      ],
+      "origin": [
+        9.892388,
+        6.807612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_182",
+      "from": [
+        8.692388,
+        6.782612,
+        0.2
+      ],
+      "to": [
+        9.692388,
+        8.232612,
+        1.2
+      ],
+      "origin": [
+        9.192388,
+        7.507612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_183",
+      "from": [
+        7.992388,
+        6.782612,
+        0.2
+      ],
+      "to": [
+        8.992388,
+        7.532612,
+        1.2
+      ],
+      "origin": [
+        8.492388,
+        7.157612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_184",
+      "from": [
+        8.342388,
+        6.432612,
+        0.2
+      ],
+      "to": [
+        9.342388,
+        7.182612,
+        1.2
+      ],
+      "origin": [
+        8.842388,
+        6.807612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "celestial_throne_root_rune_185",
+      "from": [
+        8.692388,
+        6.782612,
+        0.2
+      ],
+      "to": [
+        9.692388,
+        8.232612,
+        1.2
+      ],
+      "origin": [
+        9.192388,
+        7.507612,
+        0.7
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    }
+  ],
+  "concept": "04-anjo-guardiao-acessorios.png"
+}

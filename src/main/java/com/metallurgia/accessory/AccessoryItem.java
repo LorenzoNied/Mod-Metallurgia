@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 
-/** An accessory: goes in one of the 4 power slots; its core's metal always gives a small bonus, its effect needs a full legendary armor set. */
+/** A look (hair, cape or wings): goes in its own inventory slot and always shows. */
 public class AccessoryItem extends Item {
     private final AccessoryEffect effect;
 
@@ -26,9 +26,11 @@ public class AccessoryItem extends Item {
     @SuppressWarnings("deprecation") // still the hook the game calls for item tooltips
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
         builder.accept(Component.translatable("accessory.metallurgia." + effect.id + ".desc").withStyle(ChatFormatting.GRAY));
-        Component bonus = AccessoryAttributes.describe(stack);
-        if (bonus != null) builder.accept(bonus.copy().withStyle(ChatFormatting.BLUE));
-        if(effect.isArmorAdornment())builder.accept(Component.translatable("accessory.metallurgia.slot."+switch(effect.cosmeticSlotIndex()){case 2->"hair";case 3->"cape";case 4->"wings";default->"ornament";}).withStyle(ChatFormatting.AQUA));
-        builder.accept(Component.translatable(effect.isArmorAdornment() ? "accessory.metallurgia.cosmetic" : "accessory.metallurgia.needs_set").withStyle(ChatFormatting.DARK_PURPLE));
+        builder.accept(Component.translatable("accessory.metallurgia.slot." + switch (effect.cosmeticSlotIndex()) {
+            case Accessories.HAIR_SLOT -> "hair";
+            case Accessories.CAPE_SLOT -> "cape";
+            default -> "wings";
+        }).withStyle(ChatFormatting.AQUA));
+        builder.accept(Component.translatable("accessory.metallurgia.cosmetic").withStyle(ChatFormatting.DARK_PURPLE));
     }
 }

@@ -13,18 +13,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.InventoryMenu;
 
 /**
- * The eight accessory slots, added after the off-hand slot (menu slots 46..53): power slots 0 and 1 above the off hand
- * (6 on top of them, 7 above the crafting result), the four looks slots in a square under the crafting result.
+ * The 3 look slots, added after the off-hand slot (menu slots 46..48), under the crafting result: hair and cape side by
+ * side, wings under the hair.
  */
 @Mixin(InventoryMenu.class)
 public abstract class InventoryMenuMixin {
-    private static final int ACCESSORY_X = 77, ACCESSORY_Y = 26;
-
     @Inject(method = "<init>", at = @At("TAIL"))
     private void metallurgia$addAccessorySlots(Inventory inventory, boolean active, Player owner, CallbackInfo ci) {
-        for (int i = 0; i < Accessories.SLOTS; i++) {
-            int x = i < Accessories.POWER_SLOTS ? ACCESSORY_X : i == 6 ? ACCESSORY_X : i == 7 ? 154 : 136 + (i - 2) % 2 * 18;
-            int y = i < Accessories.POWER_SLOTS ? ACCESSORY_Y + i * 18 : i >= 6 ? 8 : 46 + (i - 2) / 2 * 18;
+        for (int i : Accessories.LOOK_SLOTS) {
+            int x = 136 + (i - 2) % 2 * 18, y = 46 + (i - 2) / 2 * 18;
             ((AbstractContainerMenuAccessor) this).metallurgia$addSlot(new AccessorySlot(Accessories.container(owner), i, x, y));
         }
     }

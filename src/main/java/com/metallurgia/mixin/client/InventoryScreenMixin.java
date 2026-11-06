@@ -13,7 +13,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.inventory.Slot;
 
-/** Draws the frames of the 2 accessory slots on the survival inventory. */
+/** Draws the frames of the 3 look slots (hair, cape, wings) on the survival inventory. */
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin {
     @Inject(method = "extractBackground", at = @At("TAIL"))

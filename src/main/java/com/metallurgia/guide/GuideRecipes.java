@@ -23,12 +23,12 @@ import org.jspecify.annotations.Nullable;
  * The recipes appear while the player works, never all at once, and for one material at a time:
  * - taking a cast piece out of a mold ("cast:&lt;shape&gt;:&lt;metal&gt;") shows, in that metal, every recipe whose main part is that piece;
  * - making an item ("made:&lt;kind&gt;:&lt;metal&gt;") shows the whole family it belongs to in that metal (an iron longsword shows the other iron blades);
- * - fantasy pieces and accessories also need a legendary metal found.
+ * - fantasy pieces also need a legendary metal found.
  * The flags are found by {@link GuideProgress}; creative players know everything.
  */
 public final class GuideRecipes {
     /** Families of forged items: making one shows the others. */
-    public enum Family { TOOLS, BLADES, POLEARMS, HEAVY, ARMOR, MAIL, GEAR, FANTASY, ACCESSORIES }
+    public enum Family { TOOLS, BLADES, POLEARMS, HEAVY, ARMOR, MAIL, GEAR, FANTASY }
 
     private GuideRecipes() {}
 
@@ -79,9 +79,9 @@ public final class GuideRecipes {
         return "made:" + kind.id + ":" + metal.id();
     }
 
-    /** The flag of a family in one metal ("family:tools:iron"); for accessories, without a metal. */
-    public static String family(Family family, @Nullable Metal metal) {
-        return "family:" + family.name().toLowerCase(java.util.Locale.ROOT) + (metal == null ? "" : ":" + metal.id());
+    /** The flag of a family in one metal ("family:tools:iron"). */
+    public static String family(Family family, Metal metal) {
+        return "family:" + family.name().toLowerCase(java.util.Locale.ROOT) + ":" + metal.id();
     }
 
     /** The flag of a cast piece of this shape in this metal ("cast:katana_blade:iron"). */
@@ -111,19 +111,12 @@ public final class GuideRecipes {
         return metals;
     }
 
-    /** Whether the player knows how to make an accessory: an accessory core cast (or any accessory made), and a legendary metal found. */
-    public static boolean knowsAccessories(List<String> discovered, boolean creative) {
-        return creative || discovered.contains("flag:legendary")
-                && (discovered.stream().anyMatch(d -> d.startsWith("cast:accessory_core")) || discovered.contains(family(Family.ACCESSORIES, null)));
-    }
-
-    /** Everything the player knows now ("KIND:metal", and "accessories"), to tell which recipes are new. */
+    /** Everything the player knows now ("KIND:metal"), to tell which recipes are new. */
     public static Set<String> known(HolderLookup.Provider registries, List<String> discovered) {
         Set<String> known = new LinkedHashSet<>();
         for (ForgedKind kind : ForgedKind.values()) {
             for (Metal metal : knownMetals(registries, kind, discovered, false)) known.add(kind.name() + ":" + metal.id());
         }
-        if (knowsAccessories(discovered, false)) known.add("accessories");
         return known;
     }
 }

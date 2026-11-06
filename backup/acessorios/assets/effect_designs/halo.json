@@ -1,0 +1,7666 @@
+{
+  "texture": "metallurgia:textures/entity/accessory_voxel/materials.png",
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "cubes": [
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_0",
+      "from": [
+        5.5,
+        -0.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        0.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_1",
+      "from": [
+        5.5,
+        0.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        1.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        1.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_2",
+      "from": [
+        5.5,
+        1.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        2.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        2.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_3",
+      "from": [
+        4.5,
+        2.5,
+        -0.5
+      ],
+      "to": [
+        5.5,
+        3.5,
+        0.5
+      ],
+      "origin": [
+        5.0,
+        3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_4",
+      "from": [
+        4.5,
+        3.5,
+        -0.5
+      ],
+      "to": [
+        5.5,
+        4.5,
+        0.5
+      ],
+      "origin": [
+        5.0,
+        4.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_5",
+      "from": [
+        3.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        4.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        4.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_6",
+      "from": [
+        2.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        3.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        3.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_7",
+      "from": [
+        1.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        2.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        2.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_8",
+      "from": [
+        0.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        1.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        1.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_9",
+      "from": [
+        -0.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_10",
+      "from": [
+        -1.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        -0.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        -1.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_11",
+      "from": [
+        -2.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        -1.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        -2.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_12",
+      "from": [
+        -3.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        -2.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        -3.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_13",
+      "from": [
+        -4.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        -3.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        -4.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_14",
+      "from": [
+        -5.5,
+        3.5,
+        -0.5
+      ],
+      "to": [
+        -4.5,
+        4.5,
+        0.5
+      ],
+      "origin": [
+        -5.0,
+        4.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_15",
+      "from": [
+        -5.5,
+        2.5,
+        -0.5
+      ],
+      "to": [
+        -4.5,
+        3.5,
+        0.5
+      ],
+      "origin": [
+        -5.0,
+        3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_16",
+      "from": [
+        -6.5,
+        1.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        2.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        2.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_17",
+      "from": [
+        -6.5,
+        0.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        1.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        1.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_18",
+      "from": [
+        -6.5,
+        -0.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        0.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_19",
+      "from": [
+        -6.5,
+        -1.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        -0.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        -1.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_20",
+      "from": [
+        -6.5,
+        -2.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        -1.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        -2.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_21",
+      "from": [
+        -5.5,
+        -3.5,
+        -0.5
+      ],
+      "to": [
+        -4.5,
+        -2.5,
+        0.5
+      ],
+      "origin": [
+        -5.0,
+        -3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_22",
+      "from": [
+        -5.5,
+        -4.5,
+        -0.5
+      ],
+      "to": [
+        -4.5,
+        -3.5,
+        0.5
+      ],
+      "origin": [
+        -5.0,
+        -4.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_23",
+      "from": [
+        -4.5,
+        -5.5,
+        -0.5
+      ],
+      "to": [
+        -3.5,
+        -4.5,
+        0.5
+      ],
+      "origin": [
+        -4.0,
+        -5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_24",
+      "from": [
+        -3.5,
+        -5.5,
+        -0.5
+      ],
+      "to": [
+        -2.5,
+        -4.5,
+        0.5
+      ],
+      "origin": [
+        -3.0,
+        -5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_25",
+      "from": [
+        -2.5,
+        -6.5,
+        -0.5
+      ],
+      "to": [
+        -1.5,
+        -5.5,
+        0.5
+      ],
+      "origin": [
+        -2.0,
+        -6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_26",
+      "from": [
+        -1.5,
+        -6.5,
+        -0.5
+      ],
+      "to": [
+        -0.5,
+        -5.5,
+        0.5
+      ],
+      "origin": [
+        -1.0,
+        -6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_27",
+      "from": [
+        -0.5,
+        -6.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        -5.5,
+        0.5
+      ],
+      "origin": [
+        0.0,
+        -6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_28",
+      "from": [
+        0.5,
+        -6.5,
+        -0.5
+      ],
+      "to": [
+        1.5,
+        -5.5,
+        0.5
+      ],
+      "origin": [
+        1.0,
+        -6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_29",
+      "from": [
+        1.5,
+        -6.5,
+        -0.5
+      ],
+      "to": [
+        2.5,
+        -5.5,
+        0.5
+      ],
+      "origin": [
+        2.0,
+        -6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_30",
+      "from": [
+        2.5,
+        -5.5,
+        -0.5
+      ],
+      "to": [
+        3.5,
+        -4.5,
+        0.5
+      ],
+      "origin": [
+        3.0,
+        -5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_31",
+      "from": [
+        3.5,
+        -5.5,
+        -0.5
+      ],
+      "to": [
+        4.5,
+        -4.5,
+        0.5
+      ],
+      "origin": [
+        4.0,
+        -5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_32",
+      "from": [
+        4.5,
+        -4.5,
+        -0.5
+      ],
+      "to": [
+        5.5,
+        -3.5,
+        0.5
+      ],
+      "origin": [
+        5.0,
+        -4.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_33",
+      "from": [
+        4.5,
+        -3.5,
+        -0.5
+      ],
+      "to": [
+        5.5,
+        -2.5,
+        0.5
+      ],
+      "origin": [
+        5.0,
+        -3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_34",
+      "from": [
+        5.5,
+        -2.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        -1.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        -2.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_inner_35",
+      "from": [
+        5.5,
+        -1.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        -0.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        -1.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        372,
+        51
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          373,
+          51
+        ],
+        [
+          374,
+          51
+        ],
+        [
+          372,
+          52
+        ],
+        [
+          373,
+          52
+        ],
+        [
+          374,
+          52
+        ],
+        [
+          375,
+          52
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_36",
+      "from": [
+        7.5,
+        -0.5,
+        -0.5
+      ],
+      "to": [
+        8.5,
+        0.5,
+        0.5
+      ],
+      "origin": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_37",
+      "from": [
+        7.5,
+        0.5,
+        -0.5
+      ],
+      "to": [
+        8.5,
+        1.5,
+        0.5
+      ],
+      "origin": [
+        8.0,
+        1.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_38",
+      "from": [
+        7.5,
+        1.5,
+        -0.5
+      ],
+      "to": [
+        8.5,
+        2.5,
+        0.5
+      ],
+      "origin": [
+        8.0,
+        2.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_39",
+      "from": [
+        6.5,
+        2.5,
+        -0.5
+      ],
+      "to": [
+        7.5,
+        3.5,
+        0.5
+      ],
+      "origin": [
+        7.0,
+        3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_40",
+      "from": [
+        6.5,
+        3.5,
+        -0.5
+      ],
+      "to": [
+        7.5,
+        4.5,
+        0.5
+      ],
+      "origin": [
+        7.0,
+        4.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_41",
+      "from": [
+        5.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_42",
+      "from": [
+        5.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_43",
+      "from": [
+        4.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        5.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        5.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_44",
+      "from": [
+        3.5,
+        6.5,
+        -0.5
+      ],
+      "to": [
+        4.5,
+        7.5,
+        0.5
+      ],
+      "origin": [
+        4.0,
+        7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_45",
+      "from": [
+        2.5,
+        6.5,
+        -0.5
+      ],
+      "to": [
+        3.5,
+        7.5,
+        0.5
+      ],
+      "origin": [
+        3.0,
+        7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_46",
+      "from": [
+        1.5,
+        7.5,
+        -0.5
+      ],
+      "to": [
+        2.5,
+        8.5,
+        0.5
+      ],
+      "origin": [
+        2.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_47",
+      "from": [
+        0.5,
+        7.5,
+        -0.5
+      ],
+      "to": [
+        1.5,
+        8.5,
+        0.5
+      ],
+      "origin": [
+        1.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_48",
+      "from": [
+        -0.5,
+        7.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        8.5,
+        0.5
+      ],
+      "origin": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_49",
+      "from": [
+        -1.5,
+        7.5,
+        -0.5
+      ],
+      "to": [
+        -0.5,
+        8.5,
+        0.5
+      ],
+      "origin": [
+        -1.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_50",
+      "from": [
+        -2.5,
+        7.5,
+        -0.5
+      ],
+      "to": [
+        -1.5,
+        8.5,
+        0.5
+      ],
+      "origin": [
+        -2.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_51",
+      "from": [
+        -3.5,
+        6.5,
+        -0.5
+      ],
+      "to": [
+        -2.5,
+        7.5,
+        0.5
+      ],
+      "origin": [
+        -3.0,
+        7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_52",
+      "from": [
+        -4.5,
+        6.5,
+        -0.5
+      ],
+      "to": [
+        -3.5,
+        7.5,
+        0.5
+      ],
+      "origin": [
+        -4.0,
+        7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_53",
+      "from": [
+        -5.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        -4.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        -5.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_54",
+      "from": [
+        -6.5,
+        5.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        6.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_55",
+      "from": [
+        -6.5,
+        4.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        5.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_56",
+      "from": [
+        -7.5,
+        3.5,
+        -0.5
+      ],
+      "to": [
+        -6.5,
+        4.5,
+        0.5
+      ],
+      "origin": [
+        -7.0,
+        4.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_57",
+      "from": [
+        -7.5,
+        2.5,
+        -0.5
+      ],
+      "to": [
+        -6.5,
+        3.5,
+        0.5
+      ],
+      "origin": [
+        -7.0,
+        3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_58",
+      "from": [
+        -8.5,
+        1.5,
+        -0.5
+      ],
+      "to": [
+        -7.5,
+        2.5,
+        0.5
+      ],
+      "origin": [
+        -8.0,
+        2.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_59",
+      "from": [
+        -8.5,
+        0.5,
+        -0.5
+      ],
+      "to": [
+        -7.5,
+        1.5,
+        0.5
+      ],
+      "origin": [
+        -8.0,
+        1.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_60",
+      "from": [
+        -8.5,
+        -0.5,
+        -0.5
+      ],
+      "to": [
+        -7.5,
+        0.5,
+        0.5
+      ],
+      "origin": [
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_61",
+      "from": [
+        -8.5,
+        -1.5,
+        -0.5
+      ],
+      "to": [
+        -7.5,
+        -0.5,
+        0.5
+      ],
+      "origin": [
+        -8.0,
+        -1.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_62",
+      "from": [
+        -8.5,
+        -2.5,
+        -0.5
+      ],
+      "to": [
+        -7.5,
+        -1.5,
+        0.5
+      ],
+      "origin": [
+        -8.0,
+        -2.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_63",
+      "from": [
+        -7.5,
+        -3.5,
+        -0.5
+      ],
+      "to": [
+        -6.5,
+        -2.5,
+        0.5
+      ],
+      "origin": [
+        -7.0,
+        -3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_64",
+      "from": [
+        -7.5,
+        -4.5,
+        -0.5
+      ],
+      "to": [
+        -6.5,
+        -3.5,
+        0.5
+      ],
+      "origin": [
+        -7.0,
+        -4.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_65",
+      "from": [
+        -6.5,
+        -5.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        -4.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        -5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_66",
+      "from": [
+        -6.5,
+        -6.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        -5.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        -6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_67",
+      "from": [
+        -5.5,
+        -6.5,
+        -0.5
+      ],
+      "to": [
+        -4.5,
+        -5.5,
+        0.5
+      ],
+      "origin": [
+        -5.0,
+        -6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_68",
+      "from": [
+        -4.5,
+        -7.5,
+        -0.5
+      ],
+      "to": [
+        -3.5,
+        -6.5,
+        0.5
+      ],
+      "origin": [
+        -4.0,
+        -7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_69",
+      "from": [
+        -3.5,
+        -7.5,
+        -0.5
+      ],
+      "to": [
+        -2.5,
+        -6.5,
+        0.5
+      ],
+      "origin": [
+        -3.0,
+        -7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_70",
+      "from": [
+        -2.5,
+        -8.5,
+        -0.5
+      ],
+      "to": [
+        -1.5,
+        -7.5,
+        0.5
+      ],
+      "origin": [
+        -2.0,
+        -8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_71",
+      "from": [
+        -1.5,
+        -8.5,
+        -0.5
+      ],
+      "to": [
+        -0.5,
+        -7.5,
+        0.5
+      ],
+      "origin": [
+        -1.0,
+        -8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_72",
+      "from": [
+        -0.5,
+        -8.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        -7.5,
+        0.5
+      ],
+      "origin": [
+        0.0,
+        -8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_73",
+      "from": [
+        0.5,
+        -8.5,
+        -0.5
+      ],
+      "to": [
+        1.5,
+        -7.5,
+        0.5
+      ],
+      "origin": [
+        1.0,
+        -8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_74",
+      "from": [
+        1.5,
+        -8.5,
+        -0.5
+      ],
+      "to": [
+        2.5,
+        -7.5,
+        0.5
+      ],
+      "origin": [
+        2.0,
+        -8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_75",
+      "from": [
+        2.5,
+        -7.5,
+        -0.5
+      ],
+      "to": [
+        3.5,
+        -6.5,
+        0.5
+      ],
+      "origin": [
+        3.0,
+        -7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_76",
+      "from": [
+        3.5,
+        -7.5,
+        -0.5
+      ],
+      "to": [
+        4.5,
+        -6.5,
+        0.5
+      ],
+      "origin": [
+        4.0,
+        -7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_77",
+      "from": [
+        4.5,
+        -6.5,
+        -0.5
+      ],
+      "to": [
+        5.5,
+        -5.5,
+        0.5
+      ],
+      "origin": [
+        5.0,
+        -6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_78",
+      "from": [
+        5.5,
+        -6.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        -5.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        -6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_79",
+      "from": [
+        5.5,
+        -5.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        -4.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        -5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_80",
+      "from": [
+        6.5,
+        -4.5,
+        -0.5
+      ],
+      "to": [
+        7.5,
+        -3.5,
+        0.5
+      ],
+      "origin": [
+        7.0,
+        -4.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_81",
+      "from": [
+        6.5,
+        -3.5,
+        -0.5
+      ],
+      "to": [
+        7.5,
+        -2.5,
+        0.5
+      ],
+      "origin": [
+        7.0,
+        -3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_82",
+      "from": [
+        7.5,
+        -2.5,
+        -0.5
+      ],
+      "to": [
+        8.5,
+        -1.5,
+        0.5
+      ],
+      "origin": [
+        8.0,
+        -2.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_halo_outer_83",
+      "from": [
+        7.5,
+        -1.5,
+        -0.5
+      ],
+      "to": [
+        8.5,
+        -0.5,
+        0.5
+      ],
+      "origin": [
+        8.0,
+        -1.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_84",
+      "from": [
+        9.0,
+        -1.125,
+        -0.5
+      ],
+      "to": [
+        10.0,
+        0.025,
+        0.5
+      ],
+      "origin": [
+        9.5,
+        -0.55,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_85",
+      "from": [
+        9.55,
+        -0.575,
+        -0.5
+      ],
+      "to": [
+        10.55,
+        0.575,
+        0.5
+      ],
+      "origin": [
+        10.05,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_86",
+      "from": [
+        9.0,
+        -0.025,
+        -0.5
+      ],
+      "to": [
+        10.0,
+        1.125,
+        0.5
+      ],
+      "origin": [
+        9.5,
+        0.55,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_87",
+      "from": [
+        8.45,
+        -0.025,
+        -0.5
+      ],
+      "to": [
+        9.45,
+        0.575,
+        0.5
+      ],
+      "origin": [
+        8.95,
+        0.275,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_88",
+      "from": [
+        8.725,
+        -0.3,
+        -0.5
+      ],
+      "to": [
+        9.725,
+        0.3,
+        0.5
+      ],
+      "origin": [
+        9.225,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_89",
+      "from": [
+        9.0,
+        -0.025,
+        -0.5
+      ],
+      "to": [
+        10.0,
+        1.125,
+        0.5
+      ],
+      "origin": [
+        9.5,
+        0.55,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_90",
+      "from": [
+        6.217514,
+        5.592514,
+        -0.5
+      ],
+      "to": [
+        7.217514,
+        6.742514,
+        0.5
+      ],
+      "origin": [
+        6.717514,
+        6.167514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_91",
+      "from": [
+        6.767514,
+        6.142514,
+        -0.5
+      ],
+      "to": [
+        7.767514,
+        7.292514,
+        0.5
+      ],
+      "origin": [
+        7.267514,
+        6.717514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_92",
+      "from": [
+        6.217514,
+        6.692514,
+        -0.5
+      ],
+      "to": [
+        7.217514,
+        7.842514,
+        0.5
+      ],
+      "origin": [
+        6.717514,
+        7.267514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_93",
+      "from": [
+        5.667514,
+        6.692514,
+        -0.5
+      ],
+      "to": [
+        6.667514,
+        7.292514,
+        0.5
+      ],
+      "origin": [
+        6.167514,
+        6.992514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_94",
+      "from": [
+        5.942514,
+        6.417514,
+        -0.5
+      ],
+      "to": [
+        6.942514,
+        7.017514,
+        0.5
+      ],
+      "origin": [
+        6.442514,
+        6.717514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_95",
+      "from": [
+        6.217514,
+        6.692514,
+        -0.5
+      ],
+      "to": [
+        7.217514,
+        7.842514,
+        0.5
+      ],
+      "origin": [
+        6.717514,
+        7.267514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_96",
+      "from": [
+        -0.5,
+        8.375,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        9.525,
+        0.5
+      ],
+      "origin": [
+        0.0,
+        8.95,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_97",
+      "from": [
+        0.05,
+        8.925,
+        -0.5
+      ],
+      "to": [
+        1.05,
+        10.075,
+        0.5
+      ],
+      "origin": [
+        0.55,
+        9.5,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_98",
+      "from": [
+        -0.5,
+        9.475,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        10.625,
+        0.5
+      ],
+      "origin": [
+        0.0,
+        10.05,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_99",
+      "from": [
+        -1.05,
+        9.475,
+        -0.5
+      ],
+      "to": [
+        -0.05,
+        10.075,
+        0.5
+      ],
+      "origin": [
+        -0.55,
+        9.775,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_100",
+      "from": [
+        -0.775,
+        9.2,
+        -0.5
+      ],
+      "to": [
+        0.225,
+        9.8,
+        0.5
+      ],
+      "origin": [
+        -0.275,
+        9.5,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_101",
+      "from": [
+        -0.5,
+        9.475,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        10.625,
+        0.5
+      ],
+      "origin": [
+        0.0,
+        10.05,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_102",
+      "from": [
+        -7.217514,
+        5.592514,
+        -0.5
+      ],
+      "to": [
+        -6.217514,
+        6.742514,
+        0.5
+      ],
+      "origin": [
+        -6.717514,
+        6.167514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_103",
+      "from": [
+        -6.667514,
+        6.142514,
+        -0.5
+      ],
+      "to": [
+        -5.667514,
+        7.292514,
+        0.5
+      ],
+      "origin": [
+        -6.167514,
+        6.717514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_104",
+      "from": [
+        -7.217514,
+        6.692514,
+        -0.5
+      ],
+      "to": [
+        -6.217514,
+        7.842514,
+        0.5
+      ],
+      "origin": [
+        -6.717514,
+        7.267514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_105",
+      "from": [
+        -7.767514,
+        6.692514,
+        -0.5
+      ],
+      "to": [
+        -6.767514,
+        7.292514,
+        0.5
+      ],
+      "origin": [
+        -7.267514,
+        6.992514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_106",
+      "from": [
+        -7.492514,
+        6.417514,
+        -0.5
+      ],
+      "to": [
+        -6.492514,
+        7.017514,
+        0.5
+      ],
+      "origin": [
+        -6.992514,
+        6.717514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_107",
+      "from": [
+        -7.217514,
+        6.692514,
+        -0.5
+      ],
+      "to": [
+        -6.217514,
+        7.842514,
+        0.5
+      ],
+      "origin": [
+        -6.717514,
+        7.267514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_108",
+      "from": [
+        -10.0,
+        -1.125,
+        -0.5
+      ],
+      "to": [
+        -9.0,
+        0.025,
+        0.5
+      ],
+      "origin": [
+        -9.5,
+        -0.55,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_109",
+      "from": [
+        -9.45,
+        -0.575,
+        -0.5
+      ],
+      "to": [
+        -8.45,
+        0.575,
+        0.5
+      ],
+      "origin": [
+        -8.95,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_110",
+      "from": [
+        -10.0,
+        -0.025,
+        -0.5
+      ],
+      "to": [
+        -9.0,
+        1.125,
+        0.5
+      ],
+      "origin": [
+        -9.5,
+        0.55,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_111",
+      "from": [
+        -10.55,
+        -0.025,
+        -0.5
+      ],
+      "to": [
+        -9.55,
+        0.575,
+        0.5
+      ],
+      "origin": [
+        -10.05,
+        0.275,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_112",
+      "from": [
+        -10.275,
+        -0.3,
+        -0.5
+      ],
+      "to": [
+        -9.275,
+        0.3,
+        0.5
+      ],
+      "origin": [
+        -9.775,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_113",
+      "from": [
+        -10.0,
+        -0.025,
+        -0.5
+      ],
+      "to": [
+        -9.0,
+        1.125,
+        0.5
+      ],
+      "origin": [
+        -9.5,
+        0.55,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_114",
+      "from": [
+        -7.217514,
+        -7.842514,
+        -0.5
+      ],
+      "to": [
+        -6.217514,
+        -6.692514,
+        0.5
+      ],
+      "origin": [
+        -6.717514,
+        -7.267514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_115",
+      "from": [
+        -6.667514,
+        -7.292514,
+        -0.5
+      ],
+      "to": [
+        -5.667514,
+        -6.142514,
+        0.5
+      ],
+      "origin": [
+        -6.167514,
+        -6.717514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_116",
+      "from": [
+        -7.217514,
+        -6.742514,
+        -0.5
+      ],
+      "to": [
+        -6.217514,
+        -5.592514,
+        0.5
+      ],
+      "origin": [
+        -6.717514,
+        -6.167514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_117",
+      "from": [
+        -7.767514,
+        -6.742514,
+        -0.5
+      ],
+      "to": [
+        -6.767514,
+        -6.142514,
+        0.5
+      ],
+      "origin": [
+        -7.267514,
+        -6.442514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_118",
+      "from": [
+        -7.492514,
+        -7.017514,
+        -0.5
+      ],
+      "to": [
+        -6.492514,
+        -6.417514,
+        0.5
+      ],
+      "origin": [
+        -6.992514,
+        -6.717514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_119",
+      "from": [
+        -7.217514,
+        -6.742514,
+        -0.5
+      ],
+      "to": [
+        -6.217514,
+        -5.592514,
+        0.5
+      ],
+      "origin": [
+        -6.717514,
+        -6.167514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_120",
+      "from": [
+        -0.5,
+        -10.625,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        -9.475,
+        0.5
+      ],
+      "origin": [
+        -0.0,
+        -10.05,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_121",
+      "from": [
+        0.05,
+        -10.075,
+        -0.5
+      ],
+      "to": [
+        1.05,
+        -8.925,
+        0.5
+      ],
+      "origin": [
+        0.55,
+        -9.5,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_122",
+      "from": [
+        -0.5,
+        -9.525,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        -8.375,
+        0.5
+      ],
+      "origin": [
+        -0.0,
+        -8.95,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_123",
+      "from": [
+        -1.05,
+        -9.525,
+        -0.5
+      ],
+      "to": [
+        -0.05,
+        -8.925,
+        0.5
+      ],
+      "origin": [
+        -0.55,
+        -9.225,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_124",
+      "from": [
+        -0.775,
+        -9.8,
+        -0.5
+      ],
+      "to": [
+        0.225,
+        -9.2,
+        0.5
+      ],
+      "origin": [
+        -0.275,
+        -9.5,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_125",
+      "from": [
+        -0.5,
+        -9.525,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        -8.375,
+        0.5
+      ],
+      "origin": [
+        -0.0,
+        -8.95,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_126",
+      "from": [
+        6.217514,
+        -7.842514,
+        -0.5
+      ],
+      "to": [
+        7.217514,
+        -6.692514,
+        0.5
+      ],
+      "origin": [
+        6.717514,
+        -7.267514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_127",
+      "from": [
+        6.767514,
+        -7.292514,
+        -0.5
+      ],
+      "to": [
+        7.767514,
+        -6.142514,
+        0.5
+      ],
+      "origin": [
+        7.267514,
+        -6.717514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_128",
+      "from": [
+        6.217514,
+        -6.742514,
+        -0.5
+      ],
+      "to": [
+        7.217514,
+        -5.592514,
+        0.5
+      ],
+      "origin": [
+        6.717514,
+        -6.167514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        90.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_129",
+      "from": [
+        5.667514,
+        -6.742514,
+        -0.5
+      ],
+      "to": [
+        6.667514,
+        -6.142514,
+        0.5
+      ],
+      "origin": [
+        6.167514,
+        -6.442514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -180.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_130",
+      "from": [
+        5.942514,
+        -7.017514,
+        -0.5
+      ],
+      "to": [
+        6.942514,
+        -6.417514,
+        0.5
+      ],
+      "origin": [
+        6.442514,
+        -6.717514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -90.0
+      ],
+      "material": "accent",
+      "uv": [
+        512,
+        327
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          513,
+          327
+        ],
+        [
+          514,
+          327
+        ],
+        [
+          512,
+          328
+        ],
+        [
+          513,
+          328
+        ],
+        [
+          514,
+          328
+        ],
+        [
+          515,
+          328
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "halo_root_rune_131",
+      "from": [
+        6.217514,
+        -6.742514,
+        -0.5
+      ],
+      "to": [
+        7.217514,
+        -5.592514,
+        0.5
+      ],
+      "origin": [
+        6.717514,
+        -6.167514,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0,
+        -0.0
+      ],
+      "material": "accent",
+      "uv": [
+        270,
+        174
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          271,
+          174
+        ],
+        [
+          272,
+          174
+        ],
+        [
+          270,
+          175
+        ],
+        [
+          271,
+          175
+        ],
+        [
+          272,
+          175
+        ],
+        [
+          273,
+          175
+        ]
+      ]
+    }
+  ],
+  "concept": "04-anjo-guardiao-acessorios.png"
+}

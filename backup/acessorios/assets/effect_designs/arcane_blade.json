@@ -1,0 +1,417 @@
+{
+  "texture": "metallurgia:textures/entity/accessory_voxel/materials.png",
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "cubes": [
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "arcane_blade_root_arcane_blade_0",
+      "from": [
+        -1.4,
+        -2.5,
+        -0.7
+      ],
+      "to": [
+        1.4,
+        14.5,
+        0.7
+      ],
+      "origin": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "metal",
+      "uv": [
+        26,
+        346
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          28,
+          346
+        ],
+        [
+          31,
+          346
+        ],
+        [
+          26,
+          348
+        ],
+        [
+          28,
+          348
+        ],
+        [
+          31,
+          348
+        ],
+        [
+          33,
+          348
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "arcane_blade_root_arcane_edge_1",
+      "from": [
+        -0.35,
+        -0.5,
+        -1.2
+      ],
+      "to": [
+        0.35,
+        14.5,
+        -0.6
+      ],
+      "origin": [
+        0.0,
+        7.0,
+        -0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        236,
+        281
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          237,
+          281
+        ],
+        [
+          238,
+          281
+        ],
+        [
+          236,
+          282
+        ],
+        [
+          237,
+          282
+        ],
+        [
+          238,
+          282
+        ],
+        [
+          239,
+          282
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "arcane_blade_root_arcane_blade_tip_2",
+      "from": [
+        -0.7,
+        14.0,
+        -0.5
+      ],
+      "to": [
+        0.7,
+        16.0,
+        0.5
+      ],
+      "origin": [
+        0.0,
+        15.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        404,
+        84
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          405,
+          84
+        ],
+        [
+          407,
+          84
+        ],
+        [
+          404,
+          85
+        ],
+        [
+          405,
+          85
+        ],
+        [
+          407,
+          85
+        ],
+        [
+          408,
+          85
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "arcane_blade_root_arcane_guard_3",
+      "from": [
+        -4.5,
+        -3.65,
+        -1.0
+      ],
+      "to": [
+        4.5,
+        -2.35,
+        1.0
+      ],
+      "origin": [
+        0.0,
+        -3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        192,
+        273
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          194,
+          273
+        ],
+        [
+          203,
+          273
+        ],
+        [
+          192,
+          275
+        ],
+        [
+          194,
+          275
+        ],
+        [
+          203,
+          275
+        ],
+        [
+          205,
+          275
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "arcane_blade_root_arcane_grip_4",
+      "from": [
+        -0.75,
+        -10.5,
+        -0.75
+      ],
+      "to": [
+        0.75,
+        -3.5,
+        0.75
+      ],
+      "origin": [
+        0.0,
+        -7.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "cloth",
+      "uv": [
+        954,
+        303
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          956,
+          303
+        ],
+        [
+          958,
+          303
+        ],
+        [
+          954,
+          305
+        ],
+        [
+          956,
+          305
+        ],
+        [
+          958,
+          305
+        ],
+        [
+          960,
+          305
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "arcane_blade_root_arcane_guard_stone_rim_5",
+      "from": [
+        -1.1,
+        -4.1,
+        -2.05
+      ],
+      "to": [
+        1.1,
+        -1.9,
+        -1.35
+      ],
+      "origin": [
+        0.0,
+        -3.0,
+        -1.7
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "trim",
+      "uv": [
+        850,
+        283
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          851,
+          283
+        ],
+        [
+          854,
+          283
+        ],
+        [
+          850,
+          284
+        ],
+        [
+          851,
+          284
+        ],
+        [
+          854,
+          284
+        ],
+        [
+          855,
+          284
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "arcane_blade_root_arcane_guard_stone_6",
+      "from": [
+        -0.8,
+        -3.8,
+        -2.2
+      ],
+      "to": [
+        0.8,
+        -2.2,
+        -1.2
+      ],
+      "origin": [
+        0.0,
+        -3.0,
+        -1.7
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "accent",
+      "uv": [
+        630,
+        242
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "finish": "crystal",
+      "uv_faces": [
+        [
+          631,
+          242
+        ],
+        [
+          633,
+          242
+        ],
+        [
+          630,
+          243
+        ],
+        [
+          631,
+          243
+        ],
+        [
+          633,
+          243
+        ],
+        [
+          634,
+          243
+        ]
+      ]
+    }
+  ],
+  "concept": "04-anjo-guardiao-acessorios.png"
+}

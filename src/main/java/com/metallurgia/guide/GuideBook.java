@@ -20,13 +20,13 @@ import net.minecraft.world.item.Items;
  * server's real recipes, so they are always up to date.
  * The manual teaches how to build and work the forge and how each mechanic works, but tells nothing
  * about the materials: each one found gets a blank page for the player's own notes, alloys only get
- * hints, and the recipes of tools, weapons, armor and accessories appear while the player works
+ * hints, and the recipes of tools, weapons and armor appear while the player works
  * ({@link GuideRecipes}); the ones not known yet are drawn as "???".
  * New features add chapters here (and their text in ModGuideTexts).
  */
 public final class GuideBook {
     public sealed interface Block permits Heading, Text, Recipe, Diagram, Image, Showcase, Assembly, Animation, Note, MaterialPage, Progress, Locked,
-            Recipes, AccessoryRecipes, AlloyHints {}
+            Recipes, AlloyHints {}
 
     /** A smith's note written by hand in the margin: it shows once the player reaches that smith level ("guide.metallurgia.note.&lt;key&gt;"). */
     public record Note(String key, int level) implements Block {}
@@ -37,8 +37,6 @@ public final class GuideBook {
     /** The Smithing Bench recipes of these forged items: the known ones drawn, the others "???". */
     public record Recipes(List<ForgedKind> kinds) implements Block {}
 
-    /** The recipes of the accessories (known ones drawn, the others "???"). */
-    public record AccessoryRecipes() implements Block {}
 
     /** A hint per alloy (once one of its metals is found), its proportions once the player has made it. */
     public record AlloyHints() implements Block {}
@@ -75,7 +73,7 @@ public final class GuideBook {
             java.util.Map.entry("orders", new Unlock(8, null)), java.util.Map.entry("tempering", new Unlock(10, null)),
             java.util.Map.entry("gems", new Unlock(10, "flag:gem")),
             java.util.Map.entry("damascus", new Unlock(20, null)), java.util.Map.entry("runes", new Unlock(20, null)),
-            java.util.Map.entry("legendary", new Unlock(30, "flag:legendary")), java.util.Map.entry("fusions", new Unlock(40, "flag:legendary")), java.util.Map.entry("accessories", new Unlock(30, "flag:legendary")));
+            java.util.Map.entry("legendary", new Unlock(30, "flag:legendary")), java.util.Map.entry("fusions", new Unlock(40, "flag:legendary")));
 
     /** Whether a chapter is open for a player with this smith level and these discoveries. */
     public static boolean unlocked(String chapter, int level, List<String> discovered, boolean creative) {
@@ -192,11 +190,9 @@ public final class GuideBook {
                     new Recipes(GuideRecipes.kinds(GuideRecipes.Family.FANTASY))),
             chapter("fusions", () -> ModItems.INGOTS.get(Metal.CATACLYSMITE).toStack(),
                     text("fusions.1"), text("fusions.2"), text("fusions.3"), text("fusions.4"), text("fusions.5"), text("fusions.6"), text("fusions.armor"), text("fusions.armor.2"), text("fusions.gear")),
-            chapter("accessories", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ORBITING_SWORDS).toStack(),
-                    text("accessories.1"), text("accessories.2"), text("accessories.3"), new AccessoryRecipes()),
             chapter("cosmetics", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ARMOR_CAPE_GOLD).toStack(),
                     text("cosmetics.1"), text("cosmetics.2"), recipe("accessory_armor_hair_cobalt"), recipe("accessory_armor_cape_gold"),
-                    recipe("accessory_armor_jade_dragon"), text("cosmetics.3"), text("cosmetics.4"),
+                    text("cosmetics.3"), text("cosmetics.4"),
                     text("cosmetics.fusions"), recipe("accessory_armor_cape_infernite")),
             chapter("decor", () -> com.metallurgia.registry.ModDecor.ITEMS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(Metal.COBALT).toStack(),
                                         text("decor.1"), animation("anim_decor", 4, 61, 63), text("decor.2"), text("decor.3"), recipe("cobalt_tapestry"),

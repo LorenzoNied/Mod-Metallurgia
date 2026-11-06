@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The creative inventory changes slots on the client and tells the server the menu slot number,
- * but vanilla only accepts slots 1 to 45: the accessory slots (46 and 47) were never saved, so the
+ * but vanilla only accepts slots 1 to 45: the look slots (46 to 48) were never saved, so the
  * accessory showed in the slot but did nothing. This accepts them (accessories only, or empty).
  */
 @Mixin(ServerGamePacketListenerImpl.class)

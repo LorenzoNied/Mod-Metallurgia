@@ -123,7 +123,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         if (metal == null || mainFound != mainCount) return null;
         if (this.metal.isPresent() && this.metal.get() != metal) return null;
         if (this.result instanceof ForgedItem forged && forged.kind().isFantasy() && !metal.isLegendary()) return null; // fantasy pieces: legendary metals only
-        if (this.result instanceof com.metallurgia.accessory.AccessoryItem && !metal.isLegendary()) return null; // accessories too
+        if (this.result instanceof com.metallurgia.accessory.AccessoryItem && !metal.isLegendary()) return null; // wings too
         // Fusions: only their 4 armor pieces and their 3 weapons.
         if (Fusions.isFusion(metal) && !(this.result instanceof ForgedItem forged && Fusions.allows(metal, forged.kind()))) return null;
         for (int e = 0; e < extras.size(); e++) {
@@ -140,8 +140,6 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
             ForgedBows.apply(result, metal, puritySum / mainCount, registries);
         } else if (this.result instanceof ForgedArrowItem) {
             ForgedArrowItem.setMetal(result, metal); // arrows only keep their metal
-        } else if (this.result instanceof com.metallurgia.accessory.AccessoryItem item && !item.effect().isArmorAdornment()) {
-            result.set(ModDataComponents.CAST_METAL.get(), metal); // the core's metal gives the accessory its small bonus
         }
         return result;
     }

@@ -282,7 +282,6 @@ public class GuideScreen extends Screen {
                     case GuideBook.Progress progress -> layoutProgress(layout);
                     case GuideBook.MaterialPage page -> layoutMaterial(layout, page.metal());
                     case GuideBook.Recipes list -> layoutRecipes(layout, list.kinds());
-                    case GuideBook.AccessoryRecipes accessories -> layoutAccessories(layout);
                     case GuideBook.AlloyHints hints -> layoutAlloys(layout);
                 }
             }
@@ -403,37 +402,6 @@ public class GuideScreen extends Screen {
             layout.keep(LINE + 2 + 3 * 18 + 12); // the name stays on the page of its recipe
             layout.place(LINE + 2, y -> new HeadingLine(name, y));
             layout.place(3 * 18 + 12, y -> new AssemblyElement(variants, results, y));
-        }
-    }
-
-    /** The accessories: each one's recipe and what it does once the player knows how to make them, "???" before. */
-    private void layoutAccessories(Layout layout) {
-        if (minecraft.level == null) return;
-        var registries = minecraft.level.registryAccess();
-        boolean known = com.metallurgia.guide.GuideRecipes.knowsAccessories(discovered, creative);
-        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
-            var holder = ModItems.ACCESSORIES.get(effect);
-            if (holder == null) continue;
-            net.minecraft.world.item.Item result = holder.get();
-            if (effect.isArmorAdornment()) continue; // the looks have their own chapter
-            AssemblyRecipe recipe = com.metallurgia.guide.GuideRecipes.recipe(registries, result);
-            if (recipe == null) continue;
-            layout.y += 2;
-            if (!known) {
-                layout.place(3 * 18 + 12, UnknownElement::new);
-                continue;
-            }
-            Metal metal = recipe.metal().orElse(Metal.IGNITE);
-            List<Cell> cells = assemblyCells(result, metal);
-            if (cells.isEmpty()) continue;
-            layout.keep(LINE + 2 + 3 * 18 + 12);
-            layout.place(LINE + 2, y -> new HeadingLine(Component.translatable(result.getDescriptionId()), y));
-            layout.place(3 * 18 + 12, y -> new AssemblyElement(List.of(cells), List.of(new ItemStack(result)), y));
-            String what = "guide.metallurgia.accessories.effect." + effect.id;
-            if (Language.getInstance().has(what)) {
-                layout.text(Component.translatable(what));
-                layout.y += 3;
-            }
         }
     }
 

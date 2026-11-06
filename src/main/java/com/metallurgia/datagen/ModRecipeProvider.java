@@ -95,13 +95,13 @@ public class ModRecipeProvider extends RecipeProvider {
     // ---- the Metalworking Table: every block and tool of the mod is made in its 4x4 grid ----
 
     /**
-     * Hair, capes and ornaments at the crafting table: the material, its item and an amethyst, with small forged details of
-     * any metal: hair = string + 2 mail rings (drawplate), cape = wool + a clasp (mold), ornament = 4 rings + a clasp.
+     * Hair and capes at the crafting table: the material, its item and an amethyst, with small forged details of
+     * any metal: hair = string + 2 mail rings (drawplate), cape = wool + a clasp (mold).
      * Wings are made at the Armor Bench instead (ModAssembly).
      */
     private void armorAdornmentRecipes() {
         Ingredient rings = forgedDetail("rings"), clasp = forgedDetail("clasp");
-        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) if (effect.isArmorAdornment()) {
+        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
             int slot = effect.cosmeticSlotIndex();
             if (slot == com.metallurgia.accessory.Accessories.WINGS_SLOT) continue;
             Metal metal = effect.armorMetal;
@@ -110,10 +110,8 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('M', material).define('A', effect.extra).define('C', Items.AMETHYST_SHARD);
             if (slot == com.metallurgia.accessory.Accessories.HAIR_SLOT) {
                 recipe.define('S', Items.STRING).define('R', rings).pattern("SMS").pattern("ACA").pattern("RMR");
-            } else if (slot == com.metallurgia.accessory.Accessories.CAPE_SLOT) {
-                recipe.define('W', Items.WOOL.white()).define('K', clasp).pattern("WMW").pattern("ACA").pattern("WKW");
             } else {
-                recipe.define('R', rings).define('K', clasp).pattern("RMR").pattern("ACA").pattern("RKR");
+                recipe.define('W', Items.WOOL.white()).define('K', clasp).pattern("WMW").pattern("ACA").pattern("WKW");
             }
             recipe.unlockedBy("has_material", has(material)).save(output);
             if(effect.isDyeableCosmetic())dyedItem(ModItems.ACCESSORIES.get(effect).get(),"dyed_cosmetics");

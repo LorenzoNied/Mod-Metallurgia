@@ -1,0 +1,474 @@
+{
+  "texture": "metallurgia:textures/entity/accessory_voxel/materials.png",
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "cubes": [
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "chain_root_chain_side_0",
+      "from": [
+        -5.85,
+        -3.0,
+        -0.45
+      ],
+      "to": [
+        -4.95,
+        3.0,
+        0.45
+      ],
+      "origin": [
+        -5.4,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        436,
+        161
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          437,
+          161
+        ],
+        [
+          438,
+          161
+        ],
+        [
+          436,
+          162
+        ],
+        [
+          437,
+          162
+        ],
+        [
+          438,
+          162
+        ],
+        [
+          439,
+          162
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "chain_root_chain_side_1",
+      "from": [
+        -1.05,
+        -3.0,
+        -0.45
+      ],
+      "to": [
+        -0.15,
+        3.0,
+        0.45
+      ],
+      "origin": [
+        -0.6,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        436,
+        161
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          437,
+          161
+        ],
+        [
+          438,
+          161
+        ],
+        [
+          436,
+          162
+        ],
+        [
+          437,
+          162
+        ],
+        [
+          438,
+          162
+        ],
+        [
+          439,
+          162
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "chain_root_chain_end_2",
+      "from": [
+        -5.85,
+        -3.45,
+        -0.45
+      ],
+      "to": [
+        -0.15,
+        -2.55,
+        0.45
+      ],
+      "origin": [
+        -3.0,
+        -3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        322,
+        272
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          323,
+          272
+        ],
+        [
+          329,
+          272
+        ],
+        [
+          322,
+          273
+        ],
+        [
+          323,
+          273
+        ],
+        [
+          329,
+          273
+        ],
+        [
+          330,
+          273
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "chain_root_chain_end_3",
+      "from": [
+        -5.85,
+        2.55,
+        -0.45
+      ],
+      "to": [
+        -0.15,
+        3.45,
+        0.45
+      ],
+      "origin": [
+        -3.0,
+        3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        322,
+        272
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          323,
+          272
+        ],
+        [
+          329,
+          272
+        ],
+        [
+          322,
+          273
+        ],
+        [
+          323,
+          273
+        ],
+        [
+          329,
+          273
+        ],
+        [
+          330,
+          273
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "chain_root_chain_side_4",
+      "from": [
+        0.15,
+        -0.45,
+        -3.0
+      ],
+      "to": [
+        1.05,
+        0.45,
+        3.0
+      ],
+      "origin": [
+        0.6,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        134,
+        430
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          140,
+          430
+        ],
+        [
+          141,
+          430
+        ],
+        [
+          134,
+          436
+        ],
+        [
+          140,
+          436
+        ],
+        [
+          141,
+          436
+        ],
+        [
+          147,
+          436
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "chain_root_chain_side_5",
+      "from": [
+        4.95,
+        -0.45,
+        -3.0
+      ],
+      "to": [
+        5.85,
+        0.45,
+        3.0
+      ],
+      "origin": [
+        5.4,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        134,
+        430
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          140,
+          430
+        ],
+        [
+          141,
+          430
+        ],
+        [
+          134,
+          436
+        ],
+        [
+          140,
+          436
+        ],
+        [
+          141,
+          436
+        ],
+        [
+          147,
+          436
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "chain_root_chain_end_6",
+      "from": [
+        0.15,
+        -0.45,
+        -3.45
+      ],
+      "to": [
+        5.85,
+        0.45,
+        -2.55
+      ],
+      "origin": [
+        3.0,
+        0.0,
+        -3.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        322,
+        272
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          323,
+          272
+        ],
+        [
+          329,
+          272
+        ],
+        [
+          322,
+          273
+        ],
+        [
+          323,
+          273
+        ],
+        [
+          329,
+          273
+        ],
+        [
+          330,
+          273
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "chain_root_chain_end_7",
+      "from": [
+        0.15,
+        -0.45,
+        2.55
+      ],
+      "to": [
+        5.85,
+        0.45,
+        3.45
+      ],
+      "origin": [
+        3.0,
+        0.0,
+        3.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "accent",
+      "uv": [
+        322,
+        272
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          323,
+          272
+        ],
+        [
+          329,
+          272
+        ],
+        [
+          322,
+          273
+        ],
+        [
+          323,
+          273
+        ],
+        [
+          329,
+          273
+        ],
+        [
+          330,
+          273
+        ]
+      ]
+    }
+  ],
+  "concept": "04-anjo-guardiao-acessorios.png"
+}

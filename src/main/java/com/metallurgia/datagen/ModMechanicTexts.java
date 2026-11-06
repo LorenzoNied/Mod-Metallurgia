@@ -252,14 +252,14 @@ public final class ModMechanicTexts {
         g("gems.title", "Pedras e Cristais", "Gems and Crystals");
         g("gems.1", "Pedras não derretem no cadinho: são lapidadas. Coloque pedras brutas na Mesa de Lapidação (um tipo por vez), escolha o corte com agachado + clique e bata com o Cinzel no brilho: 5 golpes fazem a peça. Golpe no brilho = corte limpo (mais qualidade); fora dele a pedra lasca.",
                 "Gems do not melt in a crucible: they are cut. Put rough gems on the Lapidary Table (one kind at a time), pick the cut with sneak + click and strike with the Chisel on the sparkle: 5 strikes make the piece. A strike on the sparkle = a clean cut (better quality); off it the stone chips.");
-        g("gems.2", "Cortes: placa (2 pedras), guarda, lâminas de espada, adaga, ponta de flecha e núcleo de acessório. Monte as peças como as de metal: placas + rebites + couro = armadura (Bancada de Armadura); lâmina + guarda + empunhadura = espada (Bancada de Armas).",
-                "Cuts: plate (2 gems), guard, sword blades, dagger, arrowhead and accessory core. Assemble them like metal pieces: plates + rivets + leather = armor (Armor Bench); blade + guard + grip = sword (Weapon Bench).");
+        g("gems.2", "Cortes: placa (2 pedras), guarda, lâminas de espada, adaga e ponta de flecha. Monte as peças como as de metal: placas + rebites + couro = armadura (Bancada de Armadura); lâmina + guarda + empunhadura = espada (Bancada de Armas).",
+                "Cuts: plate (2 gems), guard, sword blades, dagger and arrowhead. Assemble them like metal pieces: plates + rivets + leather = armor (Armor Bench); blade + guard + grip = sword (Weapon Bench).");
         g("gems.3", "Onde achar: Jade nas selvas, Rubi nos desertos e badlands, Safira nos oceanos e praias, Topázio nas savanas e colinas. Esmeralda, Ametista e Quartzo são os do Minecraft. Cristais mágicos: Sangue (floresta carmesim), Solar (deltas de basalto), Espiritual (vale das almas), Etéreo e do Vazio (ilhas do End), Glacial (picos gelados, bem fundo).",
                 "Where to find them: Jade in jungles, Ruby in deserts and badlands, Sapphire in oceans and beaches, Topaz in savannas and hills. Emerald, Amethyst and Quartz are Minecraft's. Magic crystals: Blood (crimson forest), Solar (basalt deltas), Spirit (soul sand valley), Ethereal and Void (End islands), Glacial (frozen peaks, deep down).");
         g("gems.4", "Armadura completa: Jade regenera, Rubi dá força, Safira respira na água e nada rápido, Topázio dá velocidade, Esmeralda dá Herói da Vila, Ametista dá visão noturna, Quartzo dá pressa. Etéreo: pulo alto e plana; Sangue: rouba vida; Vazio: 25% de chance de escapar teleportando; Solar: imune a fogo; Glacial: congela quem bate; Espiritual: resistência.",
                 "Full armor: Jade regenerates, Ruby gives strength, Sapphire breathes underwater and swims fast, Topaz gives speed, Emerald gives Hero of the Village, Amethyst night vision, Quartz haste. Ethereal: high jumps and gliding; Blood: steals life; Void: 25% chance to blink away; Solar: immune to fire; Glacial: freezes attackers; Spirit: resistance.");
-        g("gems.5", "Armas: Jade cura um pouco, Rubi queima, Safira deixa lento, Topázio e Quartzo batem mais forte, Ametista enfraquece. Cristais: Etéreo faz levitar, Sangue rouba vida, Vazio cega, Solar queima e marca, Glacial congela, Espiritual seca (wither). Os cristais mágicos contam como lendários: precisam de ferreiro nível 30 e servem para acessórios.",
-                "Weapons: Jade heals a little, Ruby burns, Sapphire slows, Topaz and Quartz hit harder, Amethyst weakens. Crystals: Ethereal levitates, Blood steals life, Void blinds, Solar burns and marks, Glacial freezes, Spirit withers. The magic crystals count as legendary: they need a level 30 smith and work for accessories.");
+        g("gems.5", "Armas: Jade cura um pouco, Rubi queima, Safira deixa lento, Topázio e Quartzo batem mais forte, Ametista enfraquece. Cristais: Etéreo faz levitar, Sangue rouba vida, Vazio cega, Solar queima e marca, Glacial congela, Espiritual seca (wither). Os cristais mágicos contam como lendários: precisam de ferreiro nível 30 e servem para asas.",
+                "Weapons: Jade heals a little, Ruby burns, Sapphire slows, Topaz and Quartz hit harder, Amethyst weakens. Crystals: Ethereal levitates, Blood steals life, Void blinds, Solar burns and marks, Glacial freezes, Spirit withers. The magic crystals count as legendary: they need a level 30 smith and work for wings.");
 
         // ---- mechanism ----
         String[][] parts = {{"shaft", "Eixo", "Shaft"}, {"cogwheel", "Engrenagem", "Cogwheel"}, {"large_cogwheel", "Engrenagem Grande", "Large Cogwheel"},
@@ -283,36 +283,15 @@ public final class ModMechanicTexts {
         g("mechanism.4", "Encoste o eixo no Fole Mecânico (4 SU por RPM) ou no Soprador (8 SU por RPM), por qualquer lado menos o bico. Se as máquinas pedirem mais que a força, tudo para. Agachado + clique em uma peça mostra a velocidade e a carga.",
                 "Touch the Mechanical Bellows (4 SU per RPM) or the Blower (8 SU per RPM) with the shaft, on any side but the nozzle. If the machines need more than the power, everything stops. Sneak + click a part to see the speed and the load.");
 
-        // ---- accessories ----
+        // ---- looks (hair, capes and wings) ----
         for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
             k("item.metallurgia." + effect.itemId(), effect.portuguese, effect.english);
             k("accessory.metallurgia." + effect.id + ".desc", effect.portugueseDescription, effect.englishDescription);
-            g("accessories.effect." + effect.id, effect.portuguese + ": " + effect.portugueseDescription + ". Peça extra: " + extraName(effect, true) + ".",
-                    effect.english + ": " + effect.englishDescription + ". Extra part: " + extraName(effect, false) + ".");
         }
-        k("accessory.metallurgia.needs_set", "O efeito só funciona com a armadura lendária completa", "The effect works only with a full legendary armor set");
-        k("accessory.metallurgia.attribute", "Sempre (%s): %s", "Always (%s): %s");
-        k("accessory.metallurgia.attribute.fire", "queima 50% menos", "burns 50% shorter");
-        k("accessory.metallurgia.attribute.ice", "+1 de resistência da armadura", "+1 armor toughness");
-        k("accessory.metallurgia.attribute.lightning", "+5% de velocidade de ataque", "+5% attack speed");
-        k("accessory.metallurgia.attribute.light", "+1 de sorte", "+1 luck");
-        k("accessory.metallurgia.attribute.shadow", "anda mais rápido agachado", "faster while sneaking");
-        k("accessory.metallurgia.attribute.water", "fôlego maior embaixo d'água", "longer breath underwater");
-        k("accessory.metallurgia.attribute.wind", "+5% de velocidade", "+5% speed");
-        k("accessory.metallurgia.attribute.earth", "+10% de resistência a empurrão", "+10% knockback resistance");
-        k("accessory.metallurgia.attribute.life", "+1 coração", "+1 heart");
-        k("accessory.metallurgia.attribute.blood", "+1 de dano", "+1 damage");
-        k("accessory.metallurgia.attribute.arcane", "+0,5 de alcance", "+0.5 reach");
-        k("accessory.metallurgia.attribute.will", "+2 de armadura", "+2 armor");
-        k("accessory.metallurgia.attribute.none", "+1 de armadura", "+1 armor");
-        k("accessory.metallurgia.guardian_angel.saved", "Seu anjo guardião te salvou!", "Your guardian angel saved you!");
-        g("accessories.title", "Acessórios", "Accessories");
-        g("accessories.1", "O inventário tem 4 slots de acessório de poder (em cima da mão secundária e acima da fabricação) e 4 de visual (cabelo, capa, asas e enfeite, veja o próximo capítulo). Um acessório de poder só funciona com a armadura lendária completa (4 peças do mesmo metal lendário), e o efeito aparece em volta de você na cor desse metal. Os acessórios não caem quando você morre.",
-                "The inventory has 4 power accessory slots (above the off hand and above crafting) and 4 looks slots (hair, cape, wings and ornament, see the next chapter). A power accessory works only with a full legendary armor set (4 pieces of the same legendary metal), and its effect shows around you in that metal's color. Accessories stay with you when you die.");
-        g("accessories.3", "Mesmo sem a armadura completa, todo acessório dá sempre um bônus pequeno pelo elemento do metal do núcleo: Fogo queima menos, Gelo +1 de resistência, Raio +5% de ataque, Luz +1 de sorte, Sombra mais rápido agachado, Água mais fôlego, Vento +5% de velocidade, Terra resiste a empurrão, Vida +1 coração, Sangue +1 de dano, Arcano +0,5 de alcance, Vontade +2 de armadura.",
-                "Even without the full set, every accessory always gives a small bonus from its core metal's element: Fire burns shorter, Ice +1 toughness, Lightning +5% attack speed, Light +1 luck, Shadow faster sneaking, Water longer breath, Wind +5% speed, Earth resists knockback, Life +1 heart, Blood +1 damage, Arcane +0.5 reach, Will +2 armor.");
-        g("accessories.2", "Funda um Núcleo de Acessório (molde novo) de metal lendário. Na Bancada de Armadura, coloque o núcleo e a peça extra do efeito e clique com o martelo: encaixe e rebites.",
-                "Cast an Accessory Core (new mold) of a legendary metal. At the Armor Bench, lay the core and the effect's extra part and click with the hammer: fit them and drive the rivets.");
+        k("accessory.metallurgia.slot.hair", "Slot de cabelo", "Hair slot");
+        k("accessory.metallurgia.slot.cape", "Slot de capa", "Cape slot");
+        k("accessory.metallurgia.slot.wings", "Slot de asas", "Wings slot");
+        k("accessory.metallurgia.cosmetic", "Só visual: funciona com qualquer armadura", "Looks only: works with any armor");
         g("archery.title", "Arcos e Bestas", "Bows and Crossbows");
         g("archery.1", "Funda 2 Braços de Arco (molde novo). Na Bancada de Arqueiro, coloque as peças e bata os rebites com o martelo quando sair a faísca.",
                 "Cast 2 Bow Limbs (new mold). On the Archery Bench, lay the parts and strike the rivets with the hammer when the spark shows.");
@@ -572,63 +551,6 @@ public final class ModMechanicTexts {
     /** Frame captions: pairs of Portuguese and English texts, frame 0 first. */
     private static void steps(String animation, String... texts) {
         for (int i = 0; i < texts.length / 2; i++) g(animation + "." + i, texts[i * 2], texts[i * 2 + 1]);
-    }
-
-    /** The extra part of each accessory recipe, by name. */
-    private static String extraName(com.metallurgia.accessory.AccessoryEffect effect, boolean portuguese) {
-        String[] names = switch (effect) {
-            case ORBITING_SWORDS -> new String[]{"Espada de Ferro", "Iron Sword"};
-            case ORBITING_SHIELDS -> new String[]{"Escudo", "Shield"};
-            case GUARDIAN_ANGEL -> new String[]{"Totem da Imortalidade", "Totem of Undying"};
-            case COMETS -> new String[]{"Bola de Fogo", "Fire Charge"};
-            case MAGIC_CIRCLE -> new String[]{"Bloco de Lápis-lazúli", "Block of Lapis Lazuli"};
-            case ELEMENTAL_ORBS -> new String[]{"Pérola do Ender", "Ender Pearl"};
-            case WINGS_OF_LIGHT -> new String[]{"Membrana de Phantom", "Phantom Membrane"};
-            case RUNE_HALO -> new String[]{"Pó de Pedra Luminosa", "Glowstone Dust"};
-            case GRIMOIRE -> new String[]{"Livro", "Book"};
-            case CRYSTALS -> new String[]{"Fragmento de Ametista", "Amethyst Shard"};
-            case SPECTRAL_CHAINS -> new String[]{"Corrente de Ferro", "Iron Chain"};
-            case SPIRIT_LANTERN -> new String[]{"Lanterna", "Lantern"};
-            case ELEMENTAL_STEPS -> new String[]{"Pó de Blaze", "Blaze Powder"};
-            case SHADOW_CLONE -> new String[]{"Fragmento de Eco", "Echo Shard"};
-            case FLAME_CROWN -> new String[]{"Capacete de Ouro", "Golden Helmet"};
-            case FALLING_FEATHERS -> new String[]{"Pena", "Feather"};
-            case FAMILIAR -> new String[]{"Lágrima de Ghast", "Ghast Tear"};
-            case PLANETARY_RINGS -> new String[]{"Olho do Ender", "Eye of Ender"};
-            case LIGHT_PILLAR -> new String[]{"Vara do End", "End Rod"};
-            case GRAVITY_STONES -> new String[]{"Obsidiana", "Obsidian"};
-            case GUARDIAN_IGNITE -> new String[]{"1 Totem da Imortalidade + 4 Creme de Magma; núcleo de Ignita", "1 Totem of Undying + 4 Magma Cream; Ignite core"};
-            case GUARDIAN_GLACITE -> new String[]{"1 Totem da Imortalidade + 4 Gelo Azul; núcleo de Glaciar", "1 Totem of Undying + 4 Blue Ice; Glacite core"};
-            case GUARDIAN_UMBRITE -> new String[]{"1 Totem da Imortalidade + 4 Fragmento de Eco; núcleo de Umbrita", "1 Totem of Undying + 4 Echo Shard; Umbrite core"};
-            case GUARDIAN_SOLARITE -> new String[]{"1 Totem da Imortalidade + 4 Pó de Pedra Luminosa; núcleo de Solarita", "1 Totem of Undying + 4 Glowstone Dust; Solarite core"};
-            case GUARDIAN_FULGURITE -> new String[]{"1 Totem da Imortalidade + 4 Para-raios; núcleo de Fulgurita", "1 Totem of Undying + 4 Lightning Rod; Fulgurite core"};
-            case GUARDIAN_ABYSSITE -> new String[]{"1 Totem da Imortalidade + 4 Cristais de Prismarinho; núcleo de Abissita", "1 Totem of Undying + 4 Prismarine Crystals; Abyssite core"};
-            case GUARDIAN_RESOLVITE -> new String[]{"1 Totem da Imortalidade + 4 Bloco de Ferro; núcleo de Vontadita", "1 Totem of Undying + 4 Iron Block; Resolvite core"};
-            case GUARDIAN_COURAGITE -> new String[]{"1 Totem da Imortalidade + 4 Maçã Dourada; núcleo de Coragita", "1 Totem of Undying + 4 Golden Apple; Couragite core"};
-            case GUARDIAN_FURORITE -> new String[]{"1 Totem da Imortalidade + 4 Pó de Blaze; núcleo de Furorita", "1 Totem of Undying + 4 Blaze Powder; Furorite core"};
-            case GUARDIAN_ESPERITE -> new String[]{"1 Totem da Imortalidade + 4 Bagas Brilhantes; núcleo de Esperita", "1 Totem of Undying + 4 Glow Berries; Esperite core"};
-            case GUARDIAN_VAPORITE -> new String[]{"1 Totem da Imortalidade + 4 Lágrima de Ghast; núcleo de Vaporita", "1 Totem of Undying + 4 Ghast Tear; Vaporite core"};
-            case GUARDIAN_ECLIPSITE -> new String[]{"1 Totem da Imortalidade + 4 Olho do Ender; núcleo de Eclipsita", "1 Totem of Undying + 4 Eye of Ender; Eclipsite core"};
-            case GUARDIAN_TEMPESTITE -> new String[]{"1 Totem da Imortalidade + 4 Coração do Mar; núcleo de Tempestita", "1 Totem of Undying + 4 Heart of the Sea; Tempestite core"};
-            case GUARDIAN_ETHEREAL_CRYSTAL -> new String[]{"1 Totem da Imortalidade + 4 Membrana de Phantom; núcleo de Cristal Etéreo", "1 Totem of Undying + 4 Phantom Membrane; Ethereal Crystal core"};
-            case GUARDIAN_BLOOD_CRYSTAL -> new String[]{"1 Totem da Imortalidade + 4 Fungo do Nether; núcleo de Cristal de Sangue", "1 Totem of Undying + 4 Nether Wart; Blood Crystal core"};
-            case GUARDIAN_VOID_CRYSTAL -> new String[]{"1 Totem da Imortalidade + 4 Pérola do Ender; núcleo de Cristal do Vazio", "1 Totem of Undying + 4 Ender Pearl; Void Crystal core"};
-            case GUARDIAN_SOLAR_CRYSTAL -> new String[]{"1 Totem da Imortalidade + 4 Girassol; núcleo de Cristal Solar", "1 Totem of Undying + 4 Sunflower; Solar Crystal core"};
-            case GUARDIAN_GLACIAL_CRYSTAL -> new String[]{"1 Totem da Imortalidade + 4 Gelo Compactado; núcleo de Cristal Glacial", "1 Totem of Undying + 4 Packed Ice; Glacial Crystal core"};
-            case GUARDIAN_SPIRIT_CRYSTAL -> new String[]{"1 Totem da Imortalidade + 4 Lanterna das Almas; núcleo de Cristal Espiritual", "1 Totem of Undying + 4 Soul Lantern; Spirit Crystal core"};
-            case DRAGON_SPIRIT -> new String[]{"Bafo do Dragão", "Dragon Breath"};
-            case CELESTIAL_MANTLE -> new String[]{"Lã Branca", "White Wool"};
-            case VOID_RIFT -> new String[]{"Obsidiana Chorona", "Crying Obsidian"};
-            case CRYSTAL_CHOIR -> new String[]{"Aglomerado de Ametista", "Amethyst Cluster"};
-            case STORM_CROWN -> new String[]{"Para-raios", "Lightning Rod"};
-            case ARCANE_BLADES -> new String[]{"Livro Encantado", "Enchanted Book"};
-            case CELESTIAL_THRONE -> new String[]{"4 Estrela do Nether", "4 Nether Star"};
-            case PHOENIX_MANTLE -> new String[]{"4 Vara de Blaze", "4 Blaze Rod"};
-            case ABYSSAL_CROWN -> new String[]{"4 Fragmento de Eco", "4 Echo Shard"};
-            case RUNIC_MONOLITHS -> new String[]{"4 Ardósia Talhada", "4 Chiseled Deepslate"};
-            default -> new String[]{"Receita própria na Bancada de Trabalho", "Own Crafting Table recipe"};
-        };
-        return names[portuguese ? 0 : 1];
     }
 
     /** A plain translation key. */

@@ -136,11 +136,11 @@ public final class ModGuideTexts {
 
         t("armor.title", "Armaduras", "Armor");
         t("armor.1", "Placas + rebites (pepitas) + couro, montados na Bancada de Armadura. Fica com a cor do metal.", "Plates + rivets (nuggets) + leather, put together at the Armor Bench. Takes the metal's color.");
-        t("cosmetics.title", "Cabelos, Capas, Asas e Enfeites", "Hair, Capes, Wings and Ornaments");
-        t("cosmetics.1", "Só visual: vão nos 4 slots de visual do inventário (cabelo, capa, asas e enfeite) e funcionam com qualquer armadura. Cabelo e capa podem ser tingidos na mesa de trabalho com corante.",
-                "Looks only: they go in the inventory's 4 looks slots (hair, cape, wings and ornament) and work with any armor. Hair and capes can be dyed at the crafting table.");
-        t("cosmetics.2", "Mesa de trabalho: 2 do material (lingote ou gema), 2 do item do adorno e uma ametista no meio, mais detalhes forjados de qualquer metal. Cabelo: barbante + 2 anéis de malha. Capa: lã + 1 fecho. Enfeite: 4 anéis + 1 fecho.",
-                "Crafting table: 2 of the material (ingot or gem), 2 of the adornment's item and an amethyst in the middle, plus forged details of any metal. Hair: string + 2 mail rings. Cape: wool + 1 clasp. Ornament: 4 rings + 1 clasp.");
+        t("cosmetics.title", "Cabelos, Capas e Asas", "Hair, Capes and Wings");
+        t("cosmetics.1", "Só visual: vão nos 3 slots do inventário, embaixo da fabricação (cabelo, capa e asas), e funcionam com qualquer armadura. As asas também planam como um élitro. Cabelo e capa podem ser tingidos na mesa de trabalho com corante. Não caem quando você morre.",
+                "Looks only: they go in the inventory's 3 slots, under crafting (hair, cape and wings), and work with any armor. The wings also glide like an elytra. Hair and capes can be dyed at the crafting table. They stay with you when you die.");
+        t("cosmetics.2", "Mesa de trabalho: 2 do material (lingote ou gema), 2 do item do adorno e uma ametista no meio, mais detalhes forjados de qualquer metal. Cabelo: barbante + 2 anéis de malha. Capa: lã + 1 fecho.",
+                "Crafting table: 2 of the material (ingot or gem), 2 of the adornment's item and an amethyst in the middle, plus forged details of any metal. Hair: string + 2 mail rings. Cape: wool + 1 clasp.");
         t("cosmetics.3", "O Fecho sai de um molde (45 mB). Os anéis saem da Fieira: lingote → 4 arames → cada arame, 2 anéis.",
                 "The Clasp comes from a mold (45 mB). The rings come from the Drawplate: ingot → 4 wires → each wire, 2 rings.");
         t("cosmetics.4", "Asas: na Bancada de Armadura, 2 placas do metal + 2 membranas de phantom + 4 rebites. As de cristal levam placas de qualquer metal lendário + 2 cristais brutos.",

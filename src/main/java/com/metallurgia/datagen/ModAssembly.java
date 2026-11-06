@@ -97,14 +97,6 @@ public final class ModAssembly {
         add(context, ForgedKind.HALO, "plate", 1, item(Items.GLOWSTONE_DUST, 2));
         add(context, ForgedKind.HORNS, "plate", 2, item(Items.BONE, 2));
         add(context, ForgedKind.SCEPTER, "handle", 1, item(Items.GOLD_INGOT, 1), rivets(1));
-        // Accessories: a cast accessory core (legendary metals only) + the item that gives the effect.
-        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
-            if(effect.isArmorAdornment())continue; // These cosmetic items use their own crafting-table recipes.
-            context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, effect.itemId())),
-                    effect.guardianMetal == null
-                            ? new AssemblyRecipe(ModRegistries.shapeKey("accessory_core"), 1, List.of(item(effect.extra, effect.extraCount())), ModItems.ACCESSORIES.get(effect).get(), 1)
-                            : new AssemblyRecipe(ModRegistries.shapeKey("accessory_core"), 1, List.of(item(Items.TOTEM_OF_UNDYING, 1), item(effect.extra, 4)), ModItems.ACCESSORIES.get(effect).get(), 1, java.util.Optional.of(effect.guardianMetal)));
-        }
         // Adornment wings, at the Armor Bench: 2 plates of their metal, the membranes and 4 rivets. Crystals cannot be cast
         // alone, so crystal wings take plates of any legendary metal and 2 of the rough crystal.
         for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {

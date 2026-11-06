@@ -1,0 +1,3258 @@
+{
+  "texture": "metallurgia:textures/entity/accessory_voxel/materials.png",
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "cubes": [
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_0",
+      "from": [
+        5.5,
+        -0.5,
+        -0.5
+      ],
+      "to": [
+        6.5,
+        0.5,
+        0.5
+      ],
+      "origin": [
+        6.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_1",
+      "from": [
+        5.5,
+        -0.5,
+        0.5
+      ],
+      "to": [
+        6.5,
+        0.5,
+        1.5
+      ],
+      "origin": [
+        6.0,
+        0.0,
+        1.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_2",
+      "from": [
+        5.5,
+        -0.5,
+        1.5
+      ],
+      "to": [
+        6.5,
+        0.5,
+        2.5
+      ],
+      "origin": [
+        6.0,
+        0.0,
+        2.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_3",
+      "from": [
+        4.5,
+        -0.5,
+        2.5
+      ],
+      "to": [
+        5.5,
+        0.5,
+        3.5
+      ],
+      "origin": [
+        5.0,
+        0.0,
+        3.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_4",
+      "from": [
+        3.5,
+        -0.5,
+        3.5
+      ],
+      "to": [
+        4.5,
+        0.5,
+        4.5
+      ],
+      "origin": [
+        4.0,
+        0.0,
+        4.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_5",
+      "from": [
+        2.5,
+        -0.5,
+        4.5
+      ],
+      "to": [
+        3.5,
+        0.5,
+        5.5
+      ],
+      "origin": [
+        3.0,
+        0.0,
+        5.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_6",
+      "from": [
+        1.5,
+        -0.5,
+        5.5
+      ],
+      "to": [
+        2.5,
+        0.5,
+        6.5
+      ],
+      "origin": [
+        2.0,
+        0.0,
+        6.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_7",
+      "from": [
+        0.5,
+        -0.5,
+        5.5
+      ],
+      "to": [
+        1.5,
+        0.5,
+        6.5
+      ],
+      "origin": [
+        1.0,
+        0.0,
+        6.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_8",
+      "from": [
+        -0.5,
+        -0.5,
+        5.5
+      ],
+      "to": [
+        0.5,
+        0.5,
+        6.5
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_9",
+      "from": [
+        -1.5,
+        -0.5,
+        5.5
+      ],
+      "to": [
+        -0.5,
+        0.5,
+        6.5
+      ],
+      "origin": [
+        -1.0,
+        0.0,
+        6.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_10",
+      "from": [
+        -2.5,
+        -0.5,
+        5.5
+      ],
+      "to": [
+        -1.5,
+        0.5,
+        6.5
+      ],
+      "origin": [
+        -2.0,
+        0.0,
+        6.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_11",
+      "from": [
+        -3.5,
+        -0.5,
+        4.5
+      ],
+      "to": [
+        -2.5,
+        0.5,
+        5.5
+      ],
+      "origin": [
+        -3.0,
+        0.0,
+        5.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_12",
+      "from": [
+        -4.5,
+        -0.5,
+        3.5
+      ],
+      "to": [
+        -3.5,
+        0.5,
+        4.5
+      ],
+      "origin": [
+        -4.0,
+        0.0,
+        4.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_13",
+      "from": [
+        -5.5,
+        -0.5,
+        2.5
+      ],
+      "to": [
+        -4.5,
+        0.5,
+        3.5
+      ],
+      "origin": [
+        -5.0,
+        0.0,
+        3.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_14",
+      "from": [
+        -6.5,
+        -0.5,
+        1.5
+      ],
+      "to": [
+        -5.5,
+        0.5,
+        2.5
+      ],
+      "origin": [
+        -6.0,
+        0.0,
+        2.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_15",
+      "from": [
+        -6.5,
+        -0.5,
+        0.5
+      ],
+      "to": [
+        -5.5,
+        0.5,
+        1.5
+      ],
+      "origin": [
+        -6.0,
+        0.0,
+        1.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_16",
+      "from": [
+        -6.5,
+        -0.5,
+        -0.5
+      ],
+      "to": [
+        -5.5,
+        0.5,
+        0.5
+      ],
+      "origin": [
+        -6.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_17",
+      "from": [
+        -6.5,
+        -0.5,
+        -1.5
+      ],
+      "to": [
+        -5.5,
+        0.5,
+        -0.5
+      ],
+      "origin": [
+        -6.0,
+        0.0,
+        -1.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_18",
+      "from": [
+        -6.5,
+        -0.5,
+        -2.5
+      ],
+      "to": [
+        -5.5,
+        0.5,
+        -1.5
+      ],
+      "origin": [
+        -6.0,
+        0.0,
+        -2.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_19",
+      "from": [
+        -5.5,
+        -0.5,
+        -3.5
+      ],
+      "to": [
+        -4.5,
+        0.5,
+        -2.5
+      ],
+      "origin": [
+        -5.0,
+        0.0,
+        -3.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_20",
+      "from": [
+        -4.5,
+        -0.5,
+        -4.5
+      ],
+      "to": [
+        -3.5,
+        0.5,
+        -3.5
+      ],
+      "origin": [
+        -4.0,
+        0.0,
+        -4.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_21",
+      "from": [
+        -3.5,
+        -0.5,
+        -5.5
+      ],
+      "to": [
+        -2.5,
+        0.5,
+        -4.5
+      ],
+      "origin": [
+        -3.0,
+        0.0,
+        -5.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_22",
+      "from": [
+        -2.5,
+        -0.5,
+        -6.5
+      ],
+      "to": [
+        -1.5,
+        0.5,
+        -5.5
+      ],
+      "origin": [
+        -2.0,
+        0.0,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_23",
+      "from": [
+        -1.5,
+        -0.5,
+        -6.5
+      ],
+      "to": [
+        -0.5,
+        0.5,
+        -5.5
+      ],
+      "origin": [
+        -1.0,
+        0.0,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_24",
+      "from": [
+        -0.5,
+        -0.5,
+        -6.5
+      ],
+      "to": [
+        0.5,
+        0.5,
+        -5.5
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_25",
+      "from": [
+        0.5,
+        -0.5,
+        -6.5
+      ],
+      "to": [
+        1.5,
+        0.5,
+        -5.5
+      ],
+      "origin": [
+        1.0,
+        0.0,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_26",
+      "from": [
+        1.5,
+        -0.5,
+        -6.5
+      ],
+      "to": [
+        2.5,
+        0.5,
+        -5.5
+      ],
+      "origin": [
+        2.0,
+        0.0,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_27",
+      "from": [
+        2.5,
+        -0.5,
+        -5.5
+      ],
+      "to": [
+        3.5,
+        0.5,
+        -4.5
+      ],
+      "origin": [
+        3.0,
+        0.0,
+        -5.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_28",
+      "from": [
+        3.5,
+        -0.5,
+        -4.5
+      ],
+      "to": [
+        4.5,
+        0.5,
+        -3.5
+      ],
+      "origin": [
+        4.0,
+        0.0,
+        -4.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_29",
+      "from": [
+        4.5,
+        -0.5,
+        -3.5
+      ],
+      "to": [
+        5.5,
+        0.5,
+        -2.5
+      ],
+      "origin": [
+        5.0,
+        0.0,
+        -3.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_30",
+      "from": [
+        5.5,
+        -0.5,
+        -2.5
+      ],
+      "to": [
+        6.5,
+        0.5,
+        -1.5
+      ],
+      "origin": [
+        6.0,
+        0.0,
+        -2.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_31",
+      "from": [
+        5.5,
+        -0.5,
+        -1.5
+      ],
+      "to": [
+        6.5,
+        0.5,
+        -0.5
+      ],
+      "origin": [
+        6.0,
+        0.0,
+        -1.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "trim",
+      "uv": [
+        658,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          659,
+          249
+        ],
+        [
+          660,
+          249
+        ],
+        [
+          658,
+          250
+        ],
+        [
+          659,
+          250
+        ],
+        [
+          660,
+          250
+        ],
+        [
+          661,
+          250
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_32",
+      "from": [
+        5.4,
+        -1.35,
+        -0.6
+      ],
+      "to": [
+        6.6,
+        1.35,
+        0.6
+      ],
+      "origin": [
+        6.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_33",
+      "from": [
+        6.4,
+        1.65,
+        -0.6
+      ],
+      "to": [
+        7.6,
+        4.35,
+        0.6
+      ],
+      "origin": [
+        7.0,
+        3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_34",
+      "from": [
+        4.4,
+        3.65,
+        -0.6
+      ],
+      "to": [
+        5.6,
+        6.35,
+        0.6
+      ],
+      "origin": [
+        5.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_35",
+      "from": [
+        7.4,
+        6.65,
+        -0.6
+      ],
+      "to": [
+        8.6,
+        9.35,
+        0.6
+      ],
+      "origin": [
+        8.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_36",
+      "from": [
+        2.4,
+        -1.35,
+        4.596152
+      ],
+      "to": [
+        3.6,
+        1.35,
+        5.796152
+      ],
+      "origin": [
+        3.0,
+        0.0,
+        5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_37",
+      "from": [
+        3.4,
+        1.65,
+        4.596152
+      ],
+      "to": [
+        4.6,
+        4.35,
+        5.796152
+      ],
+      "origin": [
+        4.0,
+        3.0,
+        5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_38",
+      "from": [
+        1.4,
+        3.65,
+        4.596152
+      ],
+      "to": [
+        2.6,
+        6.35,
+        5.796152
+      ],
+      "origin": [
+        2.0,
+        5.0,
+        5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_39",
+      "from": [
+        4.4,
+        6.65,
+        4.596152
+      ],
+      "to": [
+        5.6,
+        9.35,
+        5.796152
+      ],
+      "origin": [
+        5.0,
+        8.0,
+        5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_40",
+      "from": [
+        -3.6,
+        -1.35,
+        4.596152
+      ],
+      "to": [
+        -2.4,
+        1.35,
+        5.796152
+      ],
+      "origin": [
+        -3.0,
+        0.0,
+        5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_41",
+      "from": [
+        -2.6,
+        1.65,
+        4.596152
+      ],
+      "to": [
+        -1.4,
+        4.35,
+        5.796152
+      ],
+      "origin": [
+        -2.0,
+        3.0,
+        5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_42",
+      "from": [
+        -4.6,
+        3.65,
+        4.596152
+      ],
+      "to": [
+        -3.4,
+        6.35,
+        5.796152
+      ],
+      "origin": [
+        -4.0,
+        5.0,
+        5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_43",
+      "from": [
+        -1.6,
+        6.65,
+        4.596152
+      ],
+      "to": [
+        -0.4,
+        9.35,
+        5.796152
+      ],
+      "origin": [
+        -1.0,
+        8.0,
+        5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_44",
+      "from": [
+        -6.6,
+        -1.35,
+        -0.6
+      ],
+      "to": [
+        -5.4,
+        1.35,
+        0.6
+      ],
+      "origin": [
+        -6.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_45",
+      "from": [
+        -5.6,
+        1.65,
+        -0.6
+      ],
+      "to": [
+        -4.4,
+        4.35,
+        0.6
+      ],
+      "origin": [
+        -5.0,
+        3.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_46",
+      "from": [
+        -7.6,
+        3.65,
+        -0.6
+      ],
+      "to": [
+        -6.4,
+        6.35,
+        0.6
+      ],
+      "origin": [
+        -7.0,
+        5.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_47",
+      "from": [
+        -4.6,
+        6.65,
+        -0.6
+      ],
+      "to": [
+        -3.4,
+        9.35,
+        0.6
+      ],
+      "origin": [
+        -4.0,
+        8.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_48",
+      "from": [
+        -3.6,
+        -1.35,
+        -5.796152
+      ],
+      "to": [
+        -2.4,
+        1.35,
+        -4.596152
+      ],
+      "origin": [
+        -3.0,
+        0.0,
+        -5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_49",
+      "from": [
+        -2.6,
+        1.65,
+        -5.796152
+      ],
+      "to": [
+        -1.4,
+        4.35,
+        -4.596152
+      ],
+      "origin": [
+        -2.0,
+        3.0,
+        -5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_50",
+      "from": [
+        -4.6,
+        3.65,
+        -5.796152
+      ],
+      "to": [
+        -3.4,
+        6.35,
+        -4.596152
+      ],
+      "origin": [
+        -4.0,
+        5.0,
+        -5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_51",
+      "from": [
+        -1.6,
+        6.65,
+        -5.796152
+      ],
+      "to": [
+        -0.4,
+        9.35,
+        -4.596152
+      ],
+      "origin": [
+        -1.0,
+        8.0,
+        -5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_52",
+      "from": [
+        2.4,
+        -1.35,
+        -5.796152
+      ],
+      "to": [
+        3.6,
+        1.35,
+        -4.596152
+      ],
+      "origin": [
+        3.0,
+        0.0,
+        -5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_53",
+      "from": [
+        3.4,
+        1.65,
+        -5.796152
+      ],
+      "to": [
+        4.6,
+        4.35,
+        -4.596152
+      ],
+      "origin": [
+        4.0,
+        3.0,
+        -5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_54",
+      "from": [
+        1.4,
+        3.65,
+        -5.796152
+      ],
+      "to": [
+        2.6,
+        6.35,
+        -4.596152
+      ],
+      "origin": [
+        2.0,
+        5.0,
+        -5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        -20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    },
+    {
+      "slot": "effect",
+      "part": "root",
+      "name": "storm_crown_root_storm_diadem_arc_55",
+      "from": [
+        4.4,
+        6.65,
+        -5.796152
+      ],
+      "to": [
+        5.6,
+        9.35,
+        -4.596152
+      ],
+      "origin": [
+        5.0,
+        8.0,
+        -5.196152
+      ],
+      "rotation": [
+        0,
+        0,
+        20
+      ],
+      "material": "accent",
+      "uv": [
+        778,
+        249
+      ],
+      "uv_density": 1,
+      "uv_floor": false,
+      "uv_faces": [
+        [
+          780,
+          249
+        ],
+        [
+          782,
+          249
+        ],
+        [
+          778,
+          251
+        ],
+        [
+          780,
+          251
+        ],
+        [
+          782,
+          251
+        ],
+        [
+          784,
+          251
+        ]
+      ]
+    }
+  ],
+  "concept": "04-anjo-guardiao-acessorios.png"
+}
