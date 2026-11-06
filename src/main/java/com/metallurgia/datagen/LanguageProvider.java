@@ -6,7 +6,6 @@ import java.util.function.Supplier;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -41,9 +40,5 @@ public abstract class LanguageProvider extends FabricLanguageProvider {
 
     protected void addItem(Supplier<? extends Item> item, String name) {
         add(item.get().getDescriptionId(), name);
-    }
-
-    protected void addEntityType(Supplier<? extends EntityType<?>> entity, String name) {
-        add(entity.get().getDescriptionId(), name);
     }
 }

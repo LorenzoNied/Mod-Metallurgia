@@ -37,10 +37,6 @@ public class DeferredHolder<R, T extends R> implements Supplier<T> {
         return get();
     }
 
-    public boolean isBound() {
-        return value != null;
-    }
-
     public ResourceKey<R> key() {
         return key;
     }

@@ -1,7 +1,6 @@
 package com.metallurgia.platform;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -86,10 +85,6 @@ public class DeferredRegister<R> {
         Registry<R> registry = (Registry<R>) BuiltInRegistries.REGISTRY.getValue(registryKey.identifier());
         if (registry == null) throw new IllegalStateException("Unknown registry " + registryKey);
         for (DeferredHolder<R, ?> entry : entries) entry.register(registry);
-    }
-
-    public List<DeferredHolder<R, ?>> getEntries() {
-        return Collections.unmodifiableList(entries);
     }
 
     // ---- specialised registers ----

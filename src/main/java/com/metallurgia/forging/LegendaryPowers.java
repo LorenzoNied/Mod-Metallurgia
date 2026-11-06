@@ -46,7 +46,6 @@ public final class LegendaryPowers {
     private static final Map<UUID, long[]> COMBOS = new HashMap<>();    // furorite: {last hit time, combo}
     private static final Map<UUID, Long> LAST_HOPE = new HashMap<>();   // esperite armor: last time it saved you
 
-    /** Extra damage and effects of a legendary weapon hit. Returns the new damage. */
     /** All the hit powers of a weapon's metal: its own if legendary, and both materials' for a fusion. Returns the changed damage. */
     public static float applyPowers(LivingEntity attacker, LivingEntity target, @org.jspecify.annotations.Nullable Metal metal, float amount) {
         if (metal == null) return amount;
@@ -57,6 +56,7 @@ public final class LegendaryPowers {
         return amount;
     }
 
+    /** Extra damage and effects of a legendary weapon hit. Returns the new damage. */
     public static float onHit(LivingEntity attacker, LivingEntity target, Metal metal, float amount) {
         if (!(attacker.level() instanceof ServerLevel level)) return amount;
         var random = attacker.getRandom();
@@ -168,39 +168,11 @@ public final class LegendaryPowers {
         FusionArmor.tick(player); // fusions: extra hearts and their own full-set powers
     }
 
-    /**
-     * The aura of a full legendary armor set: particles of its element or feeling around the player
-     * (called every few ticks). Not shown while invisible from sneaking in shadow armor.
-     */
-    public static void auraTick(Player player) {
-        // Ambient armor visuals are emitted locally by ArmorParticleVisuals.
-        // This compatibility hook no longer sends the old generic particle shower.
-    }
-
     /** The legendary metal of a complete 4-piece armor set, or null. */
     public static @org.jspecify.annotations.Nullable Metal fullSet(LivingEntity entity) {
         ItemStack chest = entity.getItemBySlot(EquipmentSlot.CHEST);
         Metal metal = chest.get(ModDataComponents.CAST_METAL.get());
         return metal != null && metal.isLegendary() && pieces(entity, metal) >= 4 ? metal : null;
-    }
-
-    public static ParticleOptions auraParticle(Metal metal) {
-        return switch (metal) {
-            case IGNITE -> ParticleTypes.FLAME;
-            case GLACITE -> ParticleTypes.SNOWFLAKE;
-            case UMBRITE -> ParticleTypes.SQUID_INK;
-            case SOLARITE -> ParticleTypes.WAX_ON;
-            case FULGURITE -> ParticleTypes.ELECTRIC_SPARK;
-            case ABYSSITE -> ParticleTypes.BUBBLE_POP;
-            case VAPORITE -> ParticleTypes.CLOUD;
-            case ECLIPSITE -> ParticleTypes.REVERSE_PORTAL;
-            case TEMPESTITE -> ParticleTypes.DRIPPING_WATER;
-            case RESOLVITE -> ParticleTypes.ENCHANT;
-            case COURAGITE -> ParticleTypes.WAX_OFF;
-            case FURORITE -> ParticleTypes.CRIMSON_SPORE;
-            case ESPERITE -> ParticleTypes.HAPPY_VILLAGER;
-            default -> ParticleTypes.ENCHANT;
-        };
     }
 
     /** The scepter: a beam of its element (24 blocks) that hits the first creature in line. 3 s cooldown. */

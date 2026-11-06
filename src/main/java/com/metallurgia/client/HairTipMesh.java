@@ -63,6 +63,7 @@ final class HairTipMesh {
             CUBES.set(part,replacement);
         } catch(IllegalAccessException e){throw new IllegalStateException("Cannot retain authored armor geometry",e);}
     }
+    @SuppressWarnings("unchecked")
     static java.util.List<ModelPart.Cube> sourceCubes(ModelPart part) {
         try { return (java.util.List<ModelPart.Cube>)CUBES.get(part); }
         catch(IllegalAccessException e){throw new IllegalStateException(e);}

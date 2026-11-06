@@ -33,20 +33,11 @@ public final class ModMechanicTexts {
                 "4. Lave no caldeirão: lingote + pepitas", "4. Wash in a cauldron: ingot + nuggets");
 
         // ---- slag ----
-        k("item.metallurgia.skimmer", "Escumadeira", "Skimmer");
         k("item.metallurgia.slag", "Escória", "Slag");
         k("item.metallurgia.wooden_handle", "Cabo de Madeira", "Wooden Handle");
         k("item.metallurgia.long_shaft", "Haste Longa", "Long Shaft");
         k("item.metallurgia.leather_grip", "Empunhadura de Couro", "Leather Grip");
         k("block.metallurgia.slag_bricks", "Tijolos de Escória", "Slag Bricks");
-        k("gui.metallurgia.furnace.slag", "Escória: %s%% (peça sai com -%s de pureza; use a Escumadeira)", "Slag: %s%% (pieces lose %s purity; use the Skimmer)");
-        k("metallurgia.skimmer.took", "Escória retirada! Sobrou %s%%", "Slag removed! %s%% left");
-        k("metallurgia.skimmer.clean", "O metal está limpo, sem escória.", "The metal is clean, no slag.");
-        g("slag.title", "Escória", "Slag");
-        g("slag.1", "Minério bruto, minério e triturado soltam escória ao derreter (lingotes não). Passe o mouse no tanque do forno para ver quanto tem.",
-                "Raw ore, ores and crushed ore leave slag when they melt (ingots do not). Hover over the furnace tank to see how much.");
-        g("slag.2", "Cada 5% de escória tira 1 de pureza da próxima peça (até -20). Clique no controlador com a Escumadeira: tira 25% e vira Escória, que faz Tijolos de Escória.",
-                "Every 5% of slag takes 1 purity from the next piece (up to -20). Click the controller with the Skimmer: it removes 25% and gives Slag, which makes Slag Bricks.");
         steps("anim_slag",
                 "1. Escória boiando no metal", "1. Slag floating on the metal",
                 "2. Escumadeira no controlador", "2. Skimmer on the controller",
@@ -220,8 +211,6 @@ public final class ModMechanicTexts {
                 "Katana: dash; holding, Iaijutsu (a cut in a line). Longsword: spin. Greatsword: blade wave. Rapier: triple thrust. Daggers: Shadow Step. Maces and hammers: earthquake. Axes, flail and double blade: spin. Scythe: steals life. Spears: charge. Trident: storm. Shield: bash.");
         g("skills.3", "Arco: puxe por 3 segundos e um círculo mágico se forma; solte para o tiro do elemento (bola de fogo, raio, laser, estilhaços de gelo, mísseis arcanos...).",
                 "Bow: draw for 3 seconds and a magic circle forms; let go for the element's shot (fireball, lightning, laser, ice shards, arcane missiles...).");
-        g("skills.4", "Metais mágicos e cristais têm um poder exclusivo a mais: Ignita = meteoro, Glaciar = prisão de gelo, Umbrita = buraco negro, Solarita = pilar solar, Fulgurita = raio em cadeia, Abissita = maremoto, Vontadita = vontade inquebrável, Coragita = grito de guerra, Furorita = fúria, Esperita = pulso de esperança, Vaporita = vapor, Eclipsita = eclipse, Tempestita = tempestade, Etéreo = fase etérea, Sangue = nova de sangue, Vazio = fenda, Solar = explosão solar, Glacial = nevasca, Espiritual = lobos espirituais.",
-                "Magic metals and crystals have one more, exclusive power: Ignite = meteor, Glacite = ice prison, Umbrite = black hole, Solarite = solar pillar, Fulgurite = chain lightning, Abyssite = tidal wave, Resolvite = unbreakable will, Couragite = war cry, Furorite = frenzy, Esperite = pulse of hope, Vaporite = steam, Eclipsite = eclipse, Tempestite = storm, Ethereal = ethereal phase, Blood = blood nova, Void = rift, Solar = sunburst, Glacial = blizzard, Spirit = spirit wolves.");
         g("skills.5", "Ferramentas (em pé; agachado minera 1 bloco) crescem com o nível do metal. Nível 1-2: só mais rápidas. Nível 3: 3x3, veio de minério e árvore inteira. Nível 4: veio e árvore maiores e Pressa I segurando. Nível 5: 3x3 com 2 de profundidade, Pressa II e +1 de Fortuna na picareta. Nível 6 e lendárias: 5x5 com 2 de profundidade, +2 de Fortuna e visão noturna no subterrâneo.",
                 "Tools (standing; sneaking mines 1 block) grow with their metal's level. Level 1-2: only faster. Level 3: 3x3, the ore vein and the whole tree. Level 4: bigger vein and tree, and Haste I while held. Level 5: 3x3 two deep, Haste II and +1 Fortune on the pickaxe. Level 6 and legendary: 5x5 two deep, +2 Fortune and night vision underground.");
         g("skills.6", "Pá: a mesma área da picareta. Enxada: colhe em volta (3x3; 5x5 nas lendárias) e replanta, com 10/20/30% de chance de colheita extra nos níveis 4/5/6. Elemento: Fogo derrete o que minera, Sombra pega o minério inteiro, Vida dá colheita extra, Terra minera 30% mais rápido.",
@@ -254,34 +243,7 @@ public final class ModMechanicTexts {
                 "Gems do not melt in a crucible: they are cut. Put rough gems on the Lapidary Table (one kind at a time), pick the cut with sneak + click and strike with the Chisel on the sparkle: 5 strikes make the piece. A strike on the sparkle = a clean cut (better quality); off it the stone chips.");
         g("gems.2", "Cortes: placa (2 pedras), guarda, lâminas de espada, adaga e ponta de flecha. Monte as peças como as de metal: placas + rebites + couro = armadura (Bancada de Armadura); lâmina + guarda + empunhadura = espada (Bancada de Armas).",
                 "Cuts: plate (2 gems), guard, sword blades, dagger and arrowhead. Assemble them like metal pieces: plates + rivets + leather = armor (Armor Bench); blade + guard + grip = sword (Weapon Bench).");
-        g("gems.3", "Onde achar: Jade nas selvas, Rubi nos desertos e badlands, Safira nos oceanos e praias, Topázio nas savanas e colinas. Esmeralda, Ametista e Quartzo são os do Minecraft. Cristais mágicos: Sangue (floresta carmesim), Solar (deltas de basalto), Espiritual (vale das almas), Etéreo e do Vazio (ilhas do End), Glacial (picos gelados, bem fundo).",
-                "Where to find them: Jade in jungles, Ruby in deserts and badlands, Sapphire in oceans and beaches, Topaz in savannas and hills. Emerald, Amethyst and Quartz are Minecraft's. Magic crystals: Blood (crimson forest), Solar (basalt deltas), Spirit (soul sand valley), Ethereal and Void (End islands), Glacial (frozen peaks, deep down).");
-        g("gems.4", "Armadura completa: Jade regenera, Rubi dá força, Safira respira na água e nada rápido, Topázio dá velocidade, Esmeralda dá Herói da Vila, Ametista dá visão noturna, Quartzo dá pressa. Etéreo: pulo alto e plana; Sangue: rouba vida; Vazio: 25% de chance de escapar teleportando; Solar: imune a fogo; Glacial: congela quem bate; Espiritual: resistência.",
-                "Full armor: Jade regenerates, Ruby gives strength, Sapphire breathes underwater and swims fast, Topaz gives speed, Emerald gives Hero of the Village, Amethyst night vision, Quartz haste. Ethereal: high jumps and gliding; Blood: steals life; Void: 25% chance to blink away; Solar: immune to fire; Glacial: freezes attackers; Spirit: resistance.");
-        g("gems.5", "Armas: Jade cura um pouco, Rubi queima, Safira deixa lento, Topázio e Quartzo batem mais forte, Ametista enfraquece. Cristais: Etéreo faz levitar, Sangue rouba vida, Vazio cega, Solar queima e marca, Glacial congela, Espiritual seca (wither). Os cristais mágicos contam como lendários: precisam de ferreiro nível 30 e servem para asas.",
-                "Weapons: Jade heals a little, Ruby burns, Sapphire slows, Topaz and Quartz hit harder, Amethyst weakens. Crystals: Ethereal levitates, Blood steals life, Void blinds, Solar burns and marks, Glacial freezes, Spirit withers. The magic crystals count as legendary: they need a level 30 smith and work for wings.");
 
-        // ---- mechanism ----
-        String[][] parts = {{"shaft", "Eixo", "Shaft"}, {"cogwheel", "Engrenagem", "Cogwheel"}, {"large_cogwheel", "Engrenagem Grande", "Large Cogwheel"},
-                {"gearbox", "Caixa de Engrenagens", "Gearbox"}, {"clutch", "Embreagem", "Clutch"}, {"water_wheel", "Roda d'Água", "Water Wheel"}, {"windmill", "Moinho de Vento", "Windmill"}};
-        for (String[] part : parts) k("block.metallurgia." + part[0], part[1], part[2]);
-        k("kinetic.metallurgia.info", "%s RPM · carga %s/%s SU", "%s RPM · load %s/%s SU");
-        k("kinetic.metallurgia.stopped", "Parado", "Stopped");
-        k("kinetic.metallurgia.overstressed", "Sobrecarregado! %s/%s SU", "Overstressed! %s/%s SU");
-        k("kinetic.metallurgia.clutch.locked", "Embreagem travada: a força não passa", "Clutch locked: the power does not pass");
-        k("kinetic.metallurgia.clutch.free", "Embreagem solta: a força passa", "Clutch free: the power passes");
-        k("block.metallurgia.mechanical_hammer", "Martelo Mecânico", "Mechanical Hammer");
-        g("mechanism.5", "Outras máquinas: o Triturador gira sozinho com um eixo num lado (6 SU por RPM). O Martelo Mecânico vai em cima da Bigorna de Forja e bate na peça quente sozinho, uma vez por segundo a 16 RPM (8 SU por RPM). Os golpes dele são sempre bons (+3), nunca perfeitos: o ferreiro na mão ainda é melhor.",
-                "Other machines: the Crusher turns by itself with a shaft on one side (6 SU per RPM). The Mechanical Hammer goes on top of the Forging Anvil and strikes the hot piece by itself, once a second at 16 RPM (8 SU per RPM). Its strikes are always good (+3), never perfect: the smith by hand is still better.");
-        g("mechanism.title", "Mecanismo", "Mechanism");
-        g("mechanism.1", "A Roda d'Água gira com água em volta dela (16 RPM; cada bloco de água nos 8 em volta dá 64 SU de força). O Moinho de Vento precisa de céu aberto e espaço livre em volta das pás; quanto mais alto, mais rápido (até 24 RPM, mais na chuva), e dá 512 SU.",
-                "The Water Wheel turns with water around it (16 RPM; each water block among the 8 around it gives 64 SU of power). The Windmill needs open sky and free space around its sails; the higher, the faster (up to 24 RPM, more in rain), and it gives 512 SU.");
-        g("mechanism.2", "Eixos levam a força em linha reta. Duas engrenagens lado a lado giram juntas (ao contrário); uma grande na diagonal de uma pequena faz a pequena girar 2x mais rápido. A Caixa de Engrenagens passa a força para os 6 lados.",
-                "Shafts carry the power in a straight line. Two cogwheels side by side turn together (the other way); a large one diagonal to a small one makes the small one turn 2x faster. The Gearbox passes the power to all 6 sides.");
-        g("mechanism.3", "Embreagem: clique nela para travar ou soltar a alavanca. Travada, a força para ali. Um sinal de redstone também trava.",
-                "Clutch: click it to lock or free the lever. Locked, the power stops there. A redstone signal also locks it.");
-        g("mechanism.4", "Encoste o eixo no Fole Mecânico (4 SU por RPM) ou no Soprador (8 SU por RPM), por qualquer lado menos o bico. Se as máquinas pedirem mais que a força, tudo para. Agachado + clique em uma peça mostra a velocidade e a carga.",
-                "Touch the Mechanical Bellows (4 SU per RPM) or the Blower (8 SU per RPM) with the shaft, on any side but the nozzle. If the machines need more than the power, everything stops. Sneak + click a part to see the speed and the load.");
 
         // ---- looks (hair, capes and wings) ----
         for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
@@ -352,18 +314,6 @@ public final class ModMechanicTexts {
                 "Ores of the elements and feelings, only in the Nether and the End. They need a level 6 pickaxe (astralium or aurorite), a refractory crucible above 3,500 °C and a level 30 smith.");
         g("legendary.2", "Para chegar a 3.500 °C: forja com grelha bem baixa, pó de brasânio ou vara de blaze e o fole soprando.",
                 "To reach 3,500 °C: a forge with the grill right over the embers, brasanium dust or blaze rods and the bellows blowing.");
-        g("legendary.elements", "Elementos", "Elements");
-        g("legendary.3", "Ignita (fogo, Deltas de Basalto): queima e explode · armadura: imune a fogo\nGlaciar (gelo, Vale das Almas): congela · armadura: anda sobre a água\nUmbrita (sombra, ilhas do End): rouba vida e cega · armadura: invisível agachado\nSolarita (luz, alto nas ilhas do End): forte contra mortos-vivos · armadura: regenera no sol\nFulgurita (raio, Planaltos do End): chama raios · armadura: velocidade\nAbissita (abismo, embaixo das ilhas do End): puxa o alvo · armadura: respira e nada rápido",
-                "Ignite (fire, Basalt Deltas): burns and explodes · armor: fire immune\nGlacite (ice, Soul Sand Valley): freezes · armor: walks on water\nUmbrite (shadow, End islands): steals life and blinds · armor: invisible while sneaking\nSolarite (light, high on the End islands): strong against undead · armor: regenerates in the sun\nFulgurite (lightning, End Highlands): calls lightning · armor: speed\nAbyssite (abyss, under the End islands): pulls the target · armor: breathes and swims fast");
-        g("legendary.alloys", "Ligas de elementos", "Element alloys");
-        g("legendary.4", "No cadinho, meio a meio: Vaporita = Ignita + Glaciar (queima e congela) · Eclipsita = Umbrita + Solarita (+20% de dano) · Tempestita = Fulgurita + Abissita (raio que atinge todos em volta).\nArmadura completa: Vaporita imune a fogo e anda sobre a água · Eclipsita visão noturna e invisível agachado · Tempestita velocidade e respira na água.\nToda armadura lendária completa solta uma aura de partículas do seu elemento.",
-                "In the crucible, half and half: Vaporite = Ignite + Glacite (burns and freezes) · Eclipsite = Umbrite + Solarite (+20% damage) · Tempestite = Fulgurite + Abyssite (lightning that hits everyone around).\nFull armor: Vaporite fire immune and walks on water · Eclipsite night vision and invisible while sneaking · Tempestite speed and water breathing.\nEvery full legendary armor gives off an aura of particles of its element.");
-        g("legendary.feelings", "Sentimentos", "Feelings");
-        g("legendary.5", "Vontadita (força de vontade, ilha do dragão): quanto menos vida, mais forte · armadura: resistência\nCoragita (coragem, Ermos do Nether): mais dano em inimigos maiores · armadura: força\nFurorita (fúria, Floresta Carmesim): cada golpe seguido bate mais · armadura: pressa\nEsperita (esperança, ilhas do End): cada golpe cura um pouco · armadura: regeneração e sobrevive a um golpe mortal por minuto",
-                "Resolvite (willpower, the dragon's island): the less health, the stronger · armor: resistance\nCouragite (courage, Nether Wastes): more damage to bigger foes · armor: strength\nFurorite (fury, Crimson Forest): each hit in a row hits harder · armor: haste\nEsperite (hope, End islands): each hit heals a little · armor: regeneration and survives a deadly hit once a minute");
-        g("legendary.items", "Peças fantasy", "Fantasy pieces");
-        g("legendary.6", "Só em metais lendários: Asas (peitoral que plana), Coroa (+2 corações), Cetro (raio do elemento), Auréola (regeneração) e Chifres (força).",
-                "Legendary metals only: Wings (a chestplate that glides), Crown (+2 hearts), Scepter (elemental beam), Halo (regeneration) and Horns (strength).");
         steps("anim_legendary",
                 "1. Minério lendário no Nether ou no End", "1. Legendary ore in the Nether or the End",
                 "2. Grelha baixa, bem quente", "2. The grill low, very hot",
@@ -413,12 +363,6 @@ public final class ModMechanicTexts {
                 "Pedestal de Pedra", "Stone Pedestal");
 
         // ---- h) chimney ----
-        k("block.metallurgia.chimney", "Chaminé", "Chimney");
-        g("chimney.title", "Chaminé", "Chimney");
-        g("chimney.1", "Empilhe chaminés em cima de uma parede do anel mais alto do forno. Cada bloco puxa mais ar: +5% na temperatura do fogo, até 3 blocos (+15%).",
-                "Stack chimneys on a wall of the furnace's highest ring. Each block pulls more air: +5% fire temperature, up to 3 blocks (+15%).");
-        g("chimney.2", "Com o fogo aceso, sai fumaça pelo topo. Assim o carvão chega mais perto do ponto de fusão dos metais difíceis.",
-                "While the fire burns, smoke comes out of the top. It helps coal get closer to the melting point of hard metals.");
 
         // ---- a) repair ----
         k("container.metallurgia.repairing", "Consertando", "Repairing");
@@ -486,10 +430,8 @@ public final class ModMechanicTexts {
 
         // ---- e) shields and f) horse gear ----
         k("metallurgia.horseshoes.applied", "Ferraduras de %s pregadas: +%s%% de velocidade", "%s horseshoes nailed on: +%s%% speed");
-        g("shields.title", "Escudos", "Shields");
         g("shields.1", "Escudos forjados bloqueiam como o vanilla. Quanto mais forte o metal, menos tempo o machado deixa o escudo desativado.",
                 "Forged shields block like the vanilla one. The stronger the metal, the less time an axe disables the shield.");
-        g("horses.title", "Cavalos", "Horses");
         g("horses.1", "Armadura de cavalo forjada: põe no cavalo como a vanilla. Protege cerca de um terço da armadura completa do metal.",
                 "Forged horse armor: put it on the horse like the vanilla one. It protects about a third of the metal's full armor.");
         g("horses.2", "Ferraduras: clique com o botão direito no cavalo. Ele fica mais rápido para sempre: +4% e mais 2% por nível do metal. Ferraduras novas trocam as velhas.",

@@ -12,6 +12,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 
 /** The looks (hair, capes and wings): their recipes, their 3 slots, gliding, and old saves with the removed accessories. */
+@SuppressWarnings("removal") // makeMockServerPlayerInLevel: no replacement yet that puts the mock player in the level
 public class LookGameTests {
  static void wear(ServerPlayer p,AccessoryEffect e){for(int slot:Accessories.LOOK_SLOTS)Accessories.setWorn(p,slot,ItemStack.EMPTY);Accessories.setWorn(p,e.cosmeticSlotIndex(),new ItemStack(ModItems.ACCESSORIES.get(e).get()));}
  @GameTest public void wingsAreMadeAtTheArmorBench(GameTestHelper h){
