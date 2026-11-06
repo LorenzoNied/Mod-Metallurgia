@@ -47,6 +47,16 @@ public final class LegendaryPowers {
     private static final Map<UUID, Long> LAST_HOPE = new HashMap<>();   // esperite armor: last time it saved you
 
     /** Extra damage and effects of a legendary weapon hit. Returns the new damage. */
+    /** All the hit powers of a weapon's metal: its own if legendary, and both materials' for a fusion. Returns the changed damage. */
+    public static float applyPowers(LivingEntity attacker, LivingEntity target, @org.jspecify.annotations.Nullable Metal metal, float amount) {
+        if (metal == null) return amount;
+        if (metal.isLegendary()) amount = onHit(attacker, target, metal, amount);
+        for (Metal power : Fusions.powers(metal)) {
+            amount = power.isGem() ? com.metallurgia.gem.GemPowers.onHit(attacker, target, power, amount) : onHit(attacker, target, power, amount);
+        }
+        return amount;
+    }
+
     public static float onHit(LivingEntity attacker, LivingEntity target, Metal metal, float amount) {
         if (!(attacker.level() instanceof ServerLevel level)) return amount;
         var random = attacker.getRandom();
@@ -208,13 +218,11 @@ public final class LegendaryPowers {
                 server.sendParticles(particle, p.x, p.y, p.z, 1, 0.02, 0.02, 0.02, 0);
             }
             if (hit != null && hit.getEntity() instanceof LivingEntity target) {
-                float damage = Fusions.isFusion(metal) ? 11.0F : 8.0F; // fusions: about 30% stronger
+                // Fusions about 30% stronger; the powers (a fusion: both of its materials) may raise the damage before it is dealt.
+                float damage = (Fusions.isFusion(metal) ? com.metallurgia.config.FurnaceConfig.FUSION_SCEPTER_DAMAGE
+                        : com.metallurgia.config.FurnaceConfig.SCEPTER_DAMAGE).get().floatValue();
+                damage = applyPowers(player, target, metal, damage);
                 target.hurtServer(server, server.damageSources().indirectMagic(player, player), damage);
-                onHit(player, target, metal, damage);
-                for (Metal power : Fusions.powers(metal)) { // a fusion hits with the powers of both of its materials
-                    if (power.isGem()) com.metallurgia.gem.GemPowers.onHit(player, target, power, damage);
-                    else onHit(player, target, power, damage);
-                }
             }
             server.playSound(null, player.blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 0.8F, 1.2F);
             scepter.hurtAndBreak(1, player, hand);

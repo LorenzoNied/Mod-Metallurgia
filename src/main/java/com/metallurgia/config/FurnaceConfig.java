@@ -107,6 +107,21 @@ public final class FurnaceConfig {
             .comment("Damage / mining speed / protection bonus for Rustic, Common, Good, Excellent, Masterwork (0.1 = +10%).")
             .defineList("qualityStats", List.of(-0.10, 0.0, 0.05, 0.10, 0.15), () -> 0.0, o -> o instanceof Double);
 
+    // ---- fusion and legendary gear ----
+
+    public static final ModConfigSpec.DoubleValue FUSION_HEALTH_PER_PIECE = BUILDER
+            .comment("Extra max health per fusion armor piece (4 = 2 hearts).")
+            .defineInRange("fusionHealthPerPiece", 4.0, 0.0, 1000.0);
+    public static final ModConfigSpec.IntValue CATACLYSMITE_BOLT_COOLDOWN = BUILDER
+            .comment("Ticks between two lightning strikes of a full cataclysmite armor on its attackers (20 = 1 s).")
+            .defineInRange("cataclysmiteBoltCooldown", 100, 0, 100000);
+    public static final ModConfigSpec.DoubleValue SCEPTER_DAMAGE = BUILDER
+            .comment("Damage of a scepter beam (before the metal powers).")
+            .defineInRange("scepterDamage", 8.0, 0.0, 1000.0);
+    public static final ModConfigSpec.DoubleValue FUSION_SCEPTER_DAMAGE = BUILDER
+            .comment("Damage of a fusion scepter beam (before the powers of its two materials).")
+            .defineInRange("fusionScepterDamage", 11.0, 0.0, 1000.0);
+
     // ---- general ----
 
     public static final ModConfigSpec.BooleanValue GIVE_GUIDE_ON_FIRST_JOIN = BUILDER

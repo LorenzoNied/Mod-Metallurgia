@@ -37,6 +37,7 @@ public final class ForgedEvents {
         VillagerOrders.register();
         Bleeding.register();
         // Damage changes are applied by LivingEntityMixin, which calls modifyDamage.
+        FusionArmor.register(); // fusion armor answering a hit, once the damage is taken
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
             updateTwoHanded(player);
                         if (server.getTickCount() % 20 == 0) metalEffects(player);
@@ -51,8 +52,7 @@ public final class ForgedEvents {
     /** Changes the damage a living entity is about to take (called from LivingEntityMixin). */
         public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
         // Esperite armor may save the target from a deadly hit (after every other change).
-        return LegendaryPowers.onHurt(target, FusionArmor.onHurt(target, source, com.metallurgia.gem.GemPowers.onHurt(target, source,
-                changeDamage(target, source, amount))));
+        return LegendaryPowers.onHurt(target, com.metallurgia.gem.GemPowers.onHurt(target, source, changeDamage(target, source, amount)));
     }
 
     private static float changeDamage(LivingEntity target, DamageSource source, float amount) {
@@ -124,11 +124,7 @@ public final class ForgedEvents {
         if (kind != null) {
             amount += Sharpening.useEdge(weapon);
             Runes.onHit(weapon, target);
-            Metal legendary = weapon.get(ModDataComponents.CAST_METAL.get());
-            if (legendary != null && legendary.isLegendary()) amount = LegendaryPowers.onHit(attacker, target, legendary, amount);
-            for (Metal power : Fusions.powers(legendary)) { // a fusion hits with the powers of both of its materials
-                amount = power.isGem() ? com.metallurgia.gem.GemPowers.onHit(attacker, target, power, amount) : LegendaryPowers.onHit(attacker, target, power, amount);
-            }
+            amount = LegendaryPowers.applyPowers(attacker, target, weapon.get(ModDataComponents.CAST_METAL.get()), amount);
             Metal gem = com.metallurgia.gem.GemPowers.gemOf(weapon);
             if (gem != null) amount = com.metallurgia.gem.GemPowers.onHit(attacker, target, gem, amount); // gem weapons
         }

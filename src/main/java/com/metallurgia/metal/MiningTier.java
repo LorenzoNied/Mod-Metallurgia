@@ -33,10 +33,6 @@ public enum MiningTier {
     ASTRAL(6, mod("needs_tier_6"), mod("incorrect_for_tier_6")),
     LEGENDARY(7, mod("needs_tier_7"), mod("incorrect_for_tier_7"));
 
-    // Ore hardness by level (vanilla iron ore is 3 / 4.5, ancient debris 30): in stone or netherrack, and in deepslate or end stone.
-    private static final float[] HARDNESS = {3.0F, 3.5F, 4.5F, 6.0F, 10.0F, 20.0F, 25.0F};
-    private static final float[] DEEP_HARDNESS = {4.5F, 5.0F, 6.0F, 8.0F, 10.0F, 20.0F, 25.0F};
-
     private final int level;
     private final TagKey<Block> needs;
     private final TagKey<Block> incorrect;
@@ -63,7 +59,9 @@ public enum MiningTier {
 
     /** How hard an ore of this level is to break: deep = in deepslate or end stone. */
     public float oreHardness(boolean deep) {
-        return (deep ? DEEP_HARDNESS : HARDNESS)[level - 1];
+        // Tables by level in config/metallurgia-startup.json (a shorter list: its last value for the higher levels).
+        var table = (deep ? com.metallurgia.config.StartupConfig.DEEP_ORE_HARDNESS : com.metallurgia.config.StartupConfig.ORE_HARDNESS).get();
+        return table.isEmpty() ? 3.0F : table.get(Math.min(level, table.size()) - 1).floatValue();
     }
 
     /** From level 5 on, ores resist explosions like ancient debris (creepers, TNT and fire arrows do not destroy them). */

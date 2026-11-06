@@ -131,6 +131,11 @@ public class ModGameTests {
         helper.assertTrue(most > 1, "Tin sometimes drops more than 1 raw piece");
         var back = ModItems.SMITH_HAMMER.get().getCraftingRemainder(ModItems.SMITH_HAMMER.toStack());
         helper.assertTrue(back != null && back.create().getDamageValue() == 1, "The hammer comes back from the manual's recipe, 1 point worn");
+        ItemStack worn = ModItems.SMITH_HAMMER.toStack();
+        worn.setDamageValue(50);
+        var repair = net.minecraft.world.item.crafting.CraftingInput.of(2, 1, List.of(worn, worn.copy()));
+        helper.assertTrue(net.minecraft.world.item.crafting.RepairItemRecipe.INSTANCE.getRemainingItems(repair).stream().allMatch(ItemStack::isEmpty),
+                "Repairing 2 hammers in the grid gives neither back (no duplication)");
         helper.succeed();
     }
 
@@ -805,14 +810,18 @@ public class ModGameTests {
                 "Full valorite: regeneration, resistance and haste");
         for (ForgedKind kind : armor) wear.accept(kind, Metal.ASTRAL_CRYSTAL);
         var level = helper.getLevel();
-        helper.assertTrue(com.metallurgia.forging.FusionArmor.onHurt(player, level.damageSources().fall(), 10F) == 0, "Full astral crystal: no fall damage");
+        com.metallurgia.forging.LegendaryPowers.armorTick(player);
+        var fall = net.minecraft.world.entity.ai.attributes.Attributes.FALL_DAMAGE_MULTIPLIER;
+        helper.assertTrue(player.getAttributeValue(fall) == 0, "Full astral crystal: no fall damage");
         for (ForgedKind kind : armor) wear.accept(kind, Metal.INFERNITE);
         var zombie = helper.spawn(net.minecraft.world.entity.EntityTypes.HUSK, new BlockPos(1, 2, 1));
-        com.metallurgia.forging.FusionArmor.onHurt(player, level.damageSources().mobAttack(zombie), 4F);
+        com.metallurgia.forging.FusionArmor.afterDamage(player, level.damageSources().mobAttack(zombie), 4F, 0F, false);
+        helper.assertFalse(zombie.isOnFire(), "A hit that deals no damage does not answer");
+        com.metallurgia.forging.FusionArmor.afterDamage(player, level.damageSources().mobAttack(zombie), 4F, 4F, false);
         helper.assertTrue(zombie.isOnFire(), "Full infernite: whoever hits you catches fire");
         for (ForgedKind kind : armor) player.setItemSlot(kind.slot, ItemStack.EMPTY);
         com.metallurgia.forging.LegendaryPowers.armorTick(player);
-        helper.assertTrue(player.getMaxHealth() == 20, "No fusion armor: back to 10 hearts");
+        helper.assertTrue(player.getMaxHealth() == 20 && player.getAttributeValue(fall) == 1, "No fusion armor: back to 10 hearts and normal falls");
         helper.succeed();
     }
 
