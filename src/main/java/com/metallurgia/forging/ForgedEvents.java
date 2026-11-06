@@ -41,6 +41,7 @@ public final class ForgedEvents {
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register(com.metallurgia.gem.GemPowers::afterDamage);
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
             updateTwoHanded(player);
+            LegendaryPowers.shadowTick(player); // shadow sets: invisible only while sneaking
                         if (server.getTickCount() % 20 == 0) metalEffects(player);
         }));
     }

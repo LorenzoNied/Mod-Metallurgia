@@ -129,10 +129,24 @@ public final class LegendaryPowers {
         return Math.max(0, target.getHealth() - 2);
     }
 
+    /**
+     * Every tick: a full shadow set (umbrite, eclipsite, or a fusion that carries one) is invisible while sneaking, and
+     * stops being invisible as soon as the wearer stands up (the usual 13 s of an armor effect hid the cape long after).
+     * Only our own invisibility (ambient) is taken away, never a potion's.
+     */
+    public static void shadowTick(Player player) {
+        boolean shadow = player.isShiftKeyDown() && (pieces(player, Metal.UMBRITE) >= 4 || pieces(player, Metal.ECLIPSITE) >= 4);
+        if (shadow) {
+            com.metallurgia.skill.PassiveEffects.keep(player, MobEffects.INVISIBILITY, 60, 0);
+            return;
+        }
+        var current = player.getEffect(MobEffects.INVISIBILITY);
+        if (current != null && current.isAmbient()) player.removeEffect(MobEffects.INVISIBILITY);
+    }
+
     /** Full armor sets and the halo/horns, refreshed every second (ForgedEvents). */
     public static void armorTick(Player player) {
         if (pieces(player, Metal.IGNITE) >= 4) effect(player, MobEffects.FIRE_RESISTANCE, 0);
-        if (pieces(player, Metal.UMBRITE) >= 4 && player.isShiftKeyDown()) effect(player, MobEffects.INVISIBILITY, 0);
         if (pieces(player, Metal.SOLARITE) >= 4) {
             effect(player, MobEffects.NIGHT_VISION, 0);
             if (player.level().isBrightOutside() && player.level().canSeeSky(player.blockPosition())) effect(player, MobEffects.REGENERATION, 0);
@@ -153,7 +167,6 @@ public final class LegendaryPowers {
         }
         if (pieces(player, Metal.ECLIPSITE) >= 4) {
             effect(player, MobEffects.NIGHT_VISION, 0);
-            if (player.isShiftKeyDown()) effect(player, MobEffects.INVISIBILITY, 0);
         }
         if (pieces(player, Metal.TEMPESTITE) >= 4) {
             effect(player, MobEffects.SPEED, 0);

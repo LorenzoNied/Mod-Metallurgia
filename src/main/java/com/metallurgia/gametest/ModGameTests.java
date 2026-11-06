@@ -819,6 +819,12 @@ public class ModGameTests {
         helper.assertFalse(zombie.isOnFire(), "A hit that deals no damage does not answer");
         com.metallurgia.forging.FusionArmor.afterDamage(player, level.damageSources().mobAttack(zombie), 4F, 4F, false);
         helper.assertTrue(zombie.isOnFire(), "Full infernite: whoever hits you catches fire");
+        player.setShiftKeyDown(true);
+        com.metallurgia.forging.LegendaryPowers.shadowTick(player);
+        helper.assertTrue(player.hasEffect(MobEffects.INVISIBILITY), "Full infernite (carries eclipsite): invisible while sneaking");
+        player.setShiftKeyDown(false);
+        com.metallurgia.forging.LegendaryPowers.shadowTick(player);
+        helper.assertFalse(player.hasEffect(MobEffects.INVISIBILITY), "Standing up ends the invisibility at once (the cape shows again)");
         for (ForgedKind kind : armor) wear.accept(kind, Metal.PRISMATIC_CRYSTAL); // carries the glacial crystal: slows attackers
         com.metallurgia.gem.GemPowers.afterDamage(player, level.damageSources().mobAttack(zombie), 4F, 4F, true);
         helper.assertFalse(zombie.hasEffect(MobEffects.SLOWNESS), "A blocked hit does not slow the attacker");
