@@ -5,10 +5,10 @@
     "S": "minecraft:stick"
   },
   "pattern": [
-    "CCC ",
-    "CCC ",
-    " S  ",
-    " S  "
+    "CCC",
+    "CCC",
+    " S ",
+    " S "
   ],
   "result": {
     "id": "metallurgia:smith_hammer"

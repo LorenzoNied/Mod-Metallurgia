@@ -909,6 +909,11 @@ public class ModGameTests {
         var vanilla = net.minecraft.world.item.crafting.CraftingInput.of(3, 2, List.of(c, e, c, e, s, e));
         helper.assertTrue(level.recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, vanilla, level).isEmpty(),
                 "The vanilla crafting table should not make tongs any more");
+        // Smith's hammer: its pattern has an empty 4th column, so it must match the 3-wide filled area.
+        List<ItemStack> hammerGrid = List.of(c, c, c, e, c, c, c, e, e, s, e, e, e, s, e, e);
+        var hammerInput = net.minecraft.world.item.crafting.CraftingInput.ofPositioned(4, 4, hammerGrid).input();
+        helper.assertTrue(level.recipeAccess().getRecipeFor(ModRecipes.METALWORKING.get(), hammerInput, level)
+                .map(r -> r.value().assemble(hammerInput).is(ModItems.SMITH_HAMMER.get())).orElse(false), "The table should make the smith's hammer");
 
         var registries = level.registryAccess();
         var basic = SmithHammerItem.bonus(new ItemStack(ModItems.SMITH_HAMMER.get()), registries);

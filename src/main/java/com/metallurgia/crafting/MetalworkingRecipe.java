@@ -44,6 +44,21 @@ public record MetalworkingRecipe(List<String> pattern, Map<String, Ingredient> k
                                  ItemStackTemplate result) implements Recipe<CraftingInput> {
     public static final int SIZE = 4;
 
+    public MetalworkingRecipe {
+        pattern = trim(pattern);
+    }
+
+    /** Drops empty rows and columns at the edges: the grid is trimmed to its filled area before matching. */
+    private static List<String> trim(List<String> pattern) {
+        int top = 0, bottom = pattern.size();
+        while (top < bottom && pattern.get(top).isBlank()) top++;
+        while (bottom > top && pattern.get(bottom - 1).isBlank()) bottom--;
+        List<String> rows = pattern.subList(top, bottom);
+        int left = rows.stream().filter(r -> !r.isBlank()).mapToInt(r -> r.length() - r.stripLeading().length()).min().orElse(0);
+        int right = rows.stream().mapToInt(r -> r.stripTrailing().length()).max().orElse(0);
+        return rows.stream().map(r -> r.length() <= left ? "" : r.substring(left, Math.min(right, r.length()))).toList();
+    }
+
     public static final MapCodec<MetalworkingRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.listOf().optionalFieldOf("pattern", List.of()).forGetter(MetalworkingRecipe::pattern),
             Codec.unboundedMap(Codec.STRING, Ingredient.CODEC).optionalFieldOf("key", Map.of()).forGetter(MetalworkingRecipe::key),
