@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * (build/clientgametest/screenshots). Used to check the book's pictures by eye.
  */
 public class ModClientGameTests implements FabricClientGameTest {
-    private static final List<String> CHAPTERS = List.of("forge", "heat", "crucible", "forges", "alloys", "weapons", "armor_bench", "sharpening", "cosmetics");
+    private static final List<String> CHAPTERS = List.of("forge", "heat", "crucible", "forges", "alloys", "weapons", "armor_bench", "armor", "sharpening", "cosmetics");
 
     public ModClientGameTests() {}
 

@@ -75,14 +75,14 @@ public class GuideScreen extends Screen {
     /** A forged item in several metals (shown one after the other). */
     private record ShowcaseElement(List<ItemStack> stacks, ForgedKind kind, int y) implements Element {}
     /** A Smithing Bench recipe in several metals: the parts and the result of each, shown one after the other. */
-    private record AssemblyElement(List<List<Cell>> variants, List<ItemStack> results, int y) implements Element {}
+    private record AssemblyElement(List<List<Cell>> variants, List<ItemStack> results, ItemStack bench, int y) implements Element {}
     private record AnimationElement(GuideBook.Animation animation, int scale, int y) implements Element {}
     /** Icons in rows (the materials of the progress page; the ones not found yet are drawn as "?"). */
     private record GridElement(List<ItemStack> icons, List<Boolean> found, int y) implements Element {}
     /** A few items drawn bigger, side by side (the pictures of a material). */
     private record IconsElement(List<ItemStack> icons, int scale, int y) implements Element {}
     /** A recipe the player does not know yet: an empty bench grid and "?". */
-    private record UnknownElement(int y) implements Element {}
+    private record UnknownElement(ItemStack bench, int y) implements Element {}
     /** The space where the player writes on a material's page (a text box is placed over it). */
     private record NoteElement(String material, int y, int height) implements Element {}
     /** A chapter as this player sees it: open or locked, and the key it is saved under once read (null: never "NEW"). */
@@ -267,9 +267,7 @@ public class GuideScreen extends Screen {
                         List<List<Cell>> variants = new ArrayList<>();
                         List<ItemStack> results = forgedVariants(assembly.kind());
                         for (ItemStack stack : results) variants.add(assemblyCells(ModItems.FORGED.get(assembly.kind()).get(), stack.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get())));
-                        if (!variants.isEmpty() && !variants.get(0).isEmpty() && results.size() == variants.size()) {
-                            layout.place(3 * 18 + 12, y -> new AssemblyElement(variants, results, y));
-                        }
+                        placeAssembly(layout, null, ModItems.FORGED.get(assembly.kind()).get(), variants, results);
                     }
                     case GuideBook.Note note -> {
                         if (noteVisible(note)) {
@@ -382,6 +380,7 @@ public class GuideScreen extends Screen {
     /** The Smithing Bench recipes of these items: the known ones drawn (cycling through metals), the others "???". */
     private void layoutRecipes(Layout layout, List<ForgedKind> kinds) {
         if (minecraft.level == null) return;
+        assemblyIntro(layout);
         var registries = minecraft.level.registryAccess();
         for (ForgedKind kind : kinds) {
             net.minecraft.world.item.Item result = ModItems.FORGED.get(kind).get();
@@ -391,17 +390,16 @@ public class GuideScreen extends Screen {
             List<Metal> metals = creative ? null : com.metallurgia.guide.GuideRecipes.knownMetals(registries, kind, discovered, false).stream()
                     .filter(m -> ForgedStats.stats(registries, m) != null).toList();
             if (metals != null && metals.isEmpty()) {
-                layout.place(3 * 18 + 12, UnknownElement::new);
+                layout.keep(LINE + 2 + ASSEMBLY_H);
+                layout.place(LINE + 2, y -> new HeadingLine(Component.translatable("guide.metallurgia.recipe.unknown"), y));
+                ItemStack bench = benchItem(result);
+                layout.place(ASSEMBLY_H, y -> new UnknownElement(bench, y));
                 continue;
             }
             List<List<Cell>> variants = new ArrayList<>();
             List<ItemStack> results = metals == null ? forgedVariants(kind) : forgedIn(kind, metals);
             for (ItemStack stack : results) variants.add(assemblyCells(result, stack.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get())));
-            if (variants.isEmpty() || variants.get(0).isEmpty()) continue;
-            Component name = Component.translatable(result.getDescriptionId());
-            layout.keep(LINE + 2 + 3 * 18 + 12); // the name stays on the page of its recipe
-            layout.place(LINE + 2, y -> new HeadingLine(name, y));
-            layout.place(3 * 18 + 12, y -> new AssemblyElement(variants, results, y));
+            placeAssembly(layout, Component.translatable(result.getDescriptionId()), result, variants, results);
         }
     }
 
@@ -441,6 +439,66 @@ public class GuideScreen extends Screen {
         }
     }
 
+    /** Height of a bench recipe drawing: the parts row, then the bench and the item. */
+    private static final int ASSEMBLY_H = 54;
+
+    /**
+     * A bench recipe as it is really made: the parts side by side, the bench that puts them together and the item;
+     * under it, what to do at the bench and where each metal part comes from (its mold, its metal, the anvil).
+     */
+    private void placeAssembly(Layout layout, @Nullable Component heading, net.minecraft.world.item.Item result, List<List<Cell>> variants, List<ItemStack> results) {
+        if (variants.isEmpty() || variants.get(0).isEmpty() || results.size() != variants.size()) return;
+        if (heading != null) {
+            layout.keep(LINE + 2 + ASSEMBLY_H); // the name stays on the page of its recipe
+            layout.place(LINE + 2, y -> new HeadingLine(heading, y));
+        }
+        ItemStack bench = benchItem(result);
+        layout.place(ASSEMBLY_H, y -> new AssemblyElement(variants, results, bench, y));
+        AssemblyRecipe recipe = minecraft.level == null ? null : com.metallurgia.guide.GuideRecipes.recipe(minecraft.level.registryAccess(), result);
+        if (recipe == null) return;
+        for (Component note : partNotes(recipe)) layout.text(note);
+        layout.y += 4;
+    }
+
+    /** The bench that puts this item together, as an icon. */
+    private static ItemStack benchItem(net.minecraft.world.item.Item result) {
+        return new ItemStack(switch (com.metallurgia.forging.BenchStation.of(result)) {
+            case WEAPONS -> ModItems.SMITHING_BENCH.get();
+            case ARMOR -> ModItems.ARMOR_BENCH.get();
+            case ARCHERY -> ModItems.ARCHERY_BENCH.get();
+        });
+    }
+
+    /** How to read the bench recipes that follow (once per list). */
+    private void assemblyIntro(Layout layout) {
+        layout.text(Component.translatable("guide.metallurgia.part.how"));
+        layout.y += 4;
+    }
+
+    /** Whether the metal parts of this recipe must be beaten on the anvil first (not arrowheads nor one-metal decor). */
+    private static boolean needsAnvil(AssemblyRecipe recipe) {
+        return recipe.metal().isEmpty() && !(recipe.result() instanceof com.metallurgia.forging.ForgedArrowItem);
+    }
+
+    /** Where each metal part comes from: "• Plate: 2-clay mold, 180 mB of metal, then the anvil, all of one metal". */
+    private List<Component> partNotes(AssemblyRecipe recipe) {
+        List<Component> notes = new ArrayList<>();
+        var shapes = minecraft.level.registryAccess().lookup(ModRegistries.MOLD_SHAPE);
+        if (shapes.isEmpty()) return notes;
+        String moldKey = needsAnvil(recipe) ? "guide.metallurgia.part.mold" : "guide.metallurgia.part.cast";
+        java.util.function.BiConsumer<net.minecraft.resources.ResourceKey<com.metallurgia.mold.MoldShape>, String> add = (key, suffix) ->
+                shapes.get().get(key).ifPresent(holder -> {
+                    var shape = holder.value();
+                    Component name = com.metallurgia.mold.MoldItem.shapeName(key);
+                    MutableComponent line = shape.drawn() ? Component.translatable("guide.metallurgia.part.drawn", name)
+                            : Component.translatable(moldKey, name, shape.clayCost(), shape.amount());
+                    if (suffix != null) line.append(Component.translatable(suffix));
+                    notes.add(line);
+                });
+        add.accept(recipe.mainShape(), recipe.mainCount() > 1 ? "guide.metallurgia.part.same_metal" : null);
+        for (AssemblyRecipe.Extra extra : recipe.extras()) extra.shape().ifPresent(key -> add.accept(key, "guide.metallurgia.part.any_metal"));
+        return notes;
+    }
     /** Height a text takes on the page (wrapped lines and paragraph gaps). */
     private int textHeight(GuideBook.Text text) {
         int h = 5;
@@ -641,10 +699,10 @@ public class GuideScreen extends Screen {
                 }
                 case AnimationElement animation -> drawAnimation(graphics, animation, x0, y0, w);
                 case ShowcaseElement showcase -> drawShowcase(graphics, showcase, x0, y0, w, mouseX, mouseY);
-                case AssemblyElement assembly -> drawAssembly(graphics, assembly, x0 + (w - (3 * 18 + 42)) / 2, y0 + assembly.y() + 4, mouseX, mouseY, context);
+                case AssemblyElement assembly -> drawAssembly(graphics, assembly, x0, w, y0 + assembly.y() + 4, mouseX, mouseY, context);
                 case GridElement grid -> drawGrid(graphics, grid, x0, y0 + grid.y(), w, mouseX, mouseY);
                 case IconsElement icons -> drawIcons(graphics, icons, x0, y0 + icons.y(), w, mouseX, mouseY);
-                case UnknownElement unknown -> drawUnknown(graphics, x0 + (w - (3 * 18 + 42)) / 2, y0 + unknown.y() + 4);
+                case UnknownElement unknown -> drawUnknown(graphics, unknown, x0, w, y0 + unknown.y() + 4, mouseX, mouseY);
                 case NoteElement note -> {
                     // A slightly darker area for the writing, with faint lines (the text box draws the words).
                     int top = y0 + note.y();
@@ -813,10 +871,16 @@ public class GuideScreen extends Screen {
 
     /** Draws one ingredient; tags (e.g. any planks) cycle through their items every second. */
     private void slot(GuiGraphicsExtractor graphics, @Nullable SlotDisplay display, int x, int y, int mx, int my, ContextMap context) {
+        slot(graphics, display, x, y, mx, my, context, 1);
+    }
+
+    /** A recipe slot (the items it accepts take turns), showing {@code count} of them when more than one is needed. */
+    private void slot(GuiGraphicsExtractor graphics, @Nullable SlotDisplay display, int x, int y, int mx, int my, ContextMap context, int count) {
         if (display == null) return;
         List<ItemStack> stacks = display.resolveForStacks(context);
         if (stacks.isEmpty()) return;
         ItemStack stack = stacks.get((int) (System.currentTimeMillis() / 1000 % stacks.size()));
+        if (count > 1) stack = stack.copyWithCount(count);
         graphics.item(stack, x, y);
         graphics.itemDecorations(font, stack, x, y);
         if (mx >= x && mx < x + 16 && my >= y && my < y + 16) hovered = stack;
@@ -855,7 +919,7 @@ public class GuideScreen extends Screen {
         return n <= 0 ? 0 : (int) (System.currentTimeMillis() / METAL_MILLIS % n);
     }
 
-    /** The parts of the Smithing Bench recipe of an item: main parts of the given metal, copper extra parts, other ingredients. */
+    /** The parts of the bench recipe of an item, as they go on the bench: metal parts in the given metal (already forged), other ingredients. */
     private List<Cell> assemblyCells(net.minecraft.world.item.Item result, Metal metal) {
         List<Cell> cells = new ArrayList<>();
         if (minecraft.level == null) return cells;
@@ -864,9 +928,10 @@ public class GuideScreen extends Screen {
         for (var holder : registry.get().listElements().toList()) {
             AssemblyRecipe recipe = holder.value();
             if (recipe.result() != result) continue;
-            cells.add(new Cell(CastPieces.cold(metal, recipe.mainShape()), null, recipe.mainCount()));
+            boolean forged = needsAnvil(recipe);
+            cells.add(new Cell(benchPiece(metal, recipe.mainShape(), forged), null, recipe.mainCount()));
             for (AssemblyRecipe.Extra extra : recipe.extras()) {
-                if (extra.shape().isPresent()) cells.add(new Cell(CastPieces.cold(Metal.COPPER, extra.shape().get()), null, extra.count()));
+                if (extra.shape().isPresent()) cells.add(new Cell(benchPiece(metal, extra.shape().get(), forged), null, extra.count()));
                 else extra.ingredient().ifPresent(i -> cells.add(new Cell(null, i.display(), extra.count())));
             }
             break;
@@ -925,17 +990,22 @@ public class GuideScreen extends Screen {
         }
     }
 
-    /** A recipe not known yet: the bench grid empty, an arrow and a "?" where the item would be. */
-    private void drawUnknown(GuiGraphicsExtractor graphics, int x, int y) {
-        grid(graphics, x, y, 3);
-        for (int i = 0; i < 9; i++) graphics.fill(x + 1 + i % 3 * 18, y + 1 + i / 3 * 18, x + 17 + i % 3 * 18, y + 17 + i / 3 * 18, 0xFFC8B898);
-        arrow(graphics, x + 3 * 18 + 4, y + 23);
-        int rx = x + 3 * 18 + 24, ry = y + 19;
-        graphics.fill(rx - 4, ry - 4, rx + 20, ry + 20, 0xFF8B6A40);
-        cell(graphics, rx - 1, ry - 1);
-        graphics.text(font, "?", rx + 8 - font.width("?") / 2, ry + 4, 0xFF6A5A48, false);
-        Component unknown = Component.translatable("guide.metallurgia.recipe.unknown");
-        graphics.text(font, unknown, x - font.width(unknown) - 6 > 0 ? x - font.width(unknown) - 6 : x, y - 9, LOCKED_COLOR, false);
+    /** A recipe not known yet, drawn like the known ones: "?" parts, the bench it is made at and a "?" item. */
+    private void drawUnknown(GuiGraphicsExtractor graphics, UnknownElement unknown, int x0, int w, int y, int mx, int my) {
+        int x = x0 + (w - (3 * 28 - 10)) / 2;
+        for (int i = 0; i < 3; i++) {
+            if (i > 0) graphics.text(font, "+", x - 5 - font.width("+") / 2, y + 5, 0xFF5A4A30, false);
+            cell(graphics, x, y);
+            graphics.text(font, "?", x + 9 - font.width("?") / 2, y + 5, 0xFF6A5A48, false);
+            x += 28;
+        }
+        int bx = x0 + (w - 62) / 2, by = y + 30;
+        icon(graphics, unknown.bench(), bx, by, mx, my);
+        arrow(graphics, bx + 20, by + 4);
+        int rx = bx + 46;
+        graphics.fill(rx - 4, by - 4, rx + 20, by + 20, 0xFF8B6A40);
+        cell(graphics, rx - 1, by - 1);
+        graphics.text(font, "?", rx + 8 - font.width("?") / 2, by + 4, 0xFF6A5A48, false);
     }
 
     // ---- the player's notes on material pages ----
@@ -986,29 +1056,38 @@ public class GuideScreen extends Screen {
         changedNotes.clear();
     }
 
-    /** A 3x3 Smithing Bench grid with the parts (count in the corner), an arrow and the finished item. */
-    private void drawAssembly(GuiGraphicsExtractor graphics, AssemblyElement assembly, int x, int y, int mx, int my, ContextMap context) {
-        grid(graphics, x, y, 3);
+    /** A metal part as it goes on the bench: beaten on the anvil when the recipe asks for it. */
+    private static ItemStack benchPiece(Metal metal, net.minecraft.resources.ResourceKey<com.metallurgia.mold.MoldShape> shape, boolean forged) {
+        ItemStack stack = CastPieces.cold(metal, shape);
+        if (forged && stack.is(ModItems.CAST_PIECE.get())) stack.set(com.metallurgia.registry.ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.FORGED);
+        return stack;
+    }
+
+    /** A bench recipe: the parts side by side with "+" between them, then the bench → the item (not a crafting grid). */
+    private void drawAssembly(GuiGraphicsExtractor graphics, AssemblyElement assembly, int x0, int w, int y, int mx, int my, ContextMap context) {
         int v = variant(assembly.variants().size());
         List<Cell> cells = assembly.variants().get(v);
-        for (int i = 0; i < cells.size() && i < 9; i++) {
+        int n = cells.size();
+        int x = x0 + Math.max(0, (w - (n * 28 - 10)) / 2);
+        for (int i = 0; i < n; i++) {
+            if (i > 0) graphics.text(font, "+", x - 5 - font.width("+") / 2, y + 5, 0xFF5A4A30, false);
+            cell(graphics, x, y);
             Cell cell = cells.get(i);
-            int cx = x + 1 + i % 3 * 18, cy = y + 1 + i / 3 * 18;
-            if (cell.stack() != null) icon(graphics, cell.stack(), cx, cy, mx, my);
-            else slot(graphics, cell.display(), cx, cy, mx, my, context);
-            if (cell.count() > 1) {
-                String n = String.valueOf(cell.count());
-                graphics.pose().pushMatrix();
-                graphics.pose().translate(0, 0);
-                graphics.text(font, n, cx + 17 - font.width(n), cy + 9, 0xFFFFFFFF, true);
-                graphics.pose().popMatrix();
-            }
+            if (cell.stack() != null) {
+                ItemStack stack = cell.stack().copyWithCount(cell.count());
+                icon(graphics, stack, x + 1, y + 1, mx, my);
+                graphics.itemDecorations(font, stack, x + 1, y + 1); // the count, drawn over the item like in a slot
+            } else slot(graphics, cell.display(), x + 1, y + 1, mx, my, context, cell.count());
+            x += 28;
         }
-        arrow(graphics, x + 3 * 18 + 4, y + 23);
-        int rx = x + 3 * 18 + 24, ry = y + 19;
-        graphics.fill(rx - 4, ry - 4, rx + 20, ry + 20, 0xFF8B6A40);
-        cell(graphics, rx - 1, ry - 1);
-        icon(graphics, assembly.results().get(v), rx, ry, mx, my);
+        // The bench that puts them together, then the finished item.
+        int bx = x0 + (w - 62) / 2, by = y + 30;
+        icon(graphics, assembly.bench(), bx, by, mx, my);
+        arrow(graphics, bx + 20, by + 4);
+        int rx = bx + 46;
+        graphics.fill(rx - 4, by - 4, rx + 20, by + 20, 0xFF8B6A40);
+        cell(graphics, rx - 1, by - 1);
+        icon(graphics, assembly.results().get(v), rx, by, mx, my);
     }
 
     // ---- diagrams ----

@@ -100,6 +100,15 @@ public final class ModForgingTexts {
         add.accept("gui.metallurgia.forging.impurities", pt ? "Impurezas: faltam %s golpes" : "Impurities: %s strikes to go");
         add.accept("gui.metallurgia.forging.forged", pt ? "Forjada! Pronta para montar" : "Forged! Ready to assemble");
         add.accept("metallurgia.bench.rough", pt ? "Peça bruta: forje na bigorna antes de montar." : "A rough piece: forge it on the anvil before assembling it.");
+        // The book's bench recipes: where the parts go and where each metal part comes from.
+        add.accept("guide.metallurgia.part.how", pt
+                ? "Cada receita: as partes, a bancada onde se montam e o item. Ponha as partes em cima da bancada e clique com o martelo. Embaixo, de onde vem cada peça de metal."
+                : "Each recipe: the parts, the bench they go on and the item. Put the parts on the bench and click it with the hammer. Below it, where each metal part comes from.");
+        add.accept("guide.metallurgia.part.mold", pt ? "• %s: molde %s argila · %s mB · bigorna" : "• %s: %s-clay mold · %s mB · anvil");
+        add.accept("guide.metallurgia.part.cast", pt ? "• %s: molde %s argila · %s mB" : "• %s: %s-clay mold · %s mB");
+        add.accept("guide.metallurgia.part.drawn", pt ? "• %s: Fieira" : "• %s: Drawplate");
+        add.accept("guide.metallurgia.part.same_metal", pt ? " · mesmo metal" : " · one metal");
+        add.accept("guide.metallurgia.part.any_metal", pt ? " · qualquer metal" : " · any metal");
         add.accept("tooltip.metallurgia.stage.cast", pt ? "Recém-fundida: esfrie na água" : "Fresh cast: cool it in water");
         add.accept("tooltip.metallurgia.stage.rough", pt ? "Bruta: reaqueça e bata na bigorna" : "Rough: reheat it and beat it on the anvil");
         add.accept("tooltip.metallurgia.stage.forged", pt ? "Forjada: pronta para montar" : "Forged: ready to assemble");
