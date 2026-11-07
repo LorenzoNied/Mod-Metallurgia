@@ -46,7 +46,7 @@ public enum Metal {
     LUMINIUM("luminium", "Luminium", "Lumínio", 0xF6F08A, MiningTier.STEEL, OreBase.STONE, OreBase.DEEPSLATE),     // lush caves
     // ---- legendary metals (Nether and End only): elements and feelings. Pickaxe level 6, furnace level 5 (3,500+ °C), smith level 30 ----
     IGNITE("ignite", "Ignite", "Ignita", 0xFF4A10, MiningTier.ASTRAL, OreBase.NETHERRACK),           // fire: basalt deltas
-    GLACITE("glacite", "Glacite", "Glaciar", 0x9FE8FF, MiningTier.ASTRAL, OreBase.NETHERRACK),        // ice: soul sand valley
+    GLACITE("glacite", "Glacite", "Glacita", 0x9FE8FF, MiningTier.ASTRAL, OreBase.NETHERRACK),        // ice: soul sand valley
     UMBRITE("umbrite", "Umbrite", "Umbrita", 0x2A1F3D, MiningTier.ASTRAL, OreBase.END_STONE),        // shadow: outer End
     SOLARITE("solarite", "Solarite", "Solarita", 0xFFE27A, MiningTier.ASTRAL, OreBase.END_STONE),    // light: outer End, high
     FULGURITE("fulgurite", "Fulgurite", "Fulgurita", 0xC8B8FF, MiningTier.ASTRAL, OreBase.END_STONE), // lightning: End highlands

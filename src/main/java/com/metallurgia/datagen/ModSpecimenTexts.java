@@ -16,7 +16,7 @@ public final class ModSpecimenTexts {
             out.accept("block.metallurgia." + metal.id() + "_showcase", pt ? "Mostruário de " + name : name + " Showcase");
         }
         out.accept("guide.metallurgia.decor.specimens", pt
-                ? "Cada mineral tem sua Amostra (meio bloco, num pedestal de madeira com plaquinha) e seu Mostruário (dois blocos de altura, num pedestal de pedra). Feitos na Mesa de Metalurgia com o mineral bruto."
+                ? "Cada mineral tem sua Amostra (meio bloco, num pedestal de madeira com plaquinha) e seu Mostruário (dois blocos de altura, num pedestal de pedra). Feitos na Bancada de Metalurgia com o mineral bruto."
                 : "Every mineral has its Specimen (half a block, on a wooden plinth with a label) and its Showcase (two blocks high, on a stone pedestal). Made on the Metalworking Table with the raw mineral.");
     }
 }

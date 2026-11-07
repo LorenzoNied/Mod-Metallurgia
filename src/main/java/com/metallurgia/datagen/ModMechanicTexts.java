@@ -38,10 +38,6 @@ public final class ModMechanicTexts {
         k("item.metallurgia.long_shaft", "Haste Longa", "Long Shaft");
         k("item.metallurgia.leather_grip", "Empunhadura de Couro", "Leather Grip");
         k("block.metallurgia.slag_bricks", "Tijolos de Escória", "Slag Bricks");
-        steps("anim_slag",
-                "1. Escória boiando no metal", "1. Slag floating on the metal",
-                "2. Escumadeira no controlador", "2. Skimmer on the controller",
-                "3. Metal limpo + Escória", "3. Clean metal + Slag");
 
         // ---- forged arrows ----
         k("item.metallurgia.forged_arrow", "Flecha Forjada", "Forged Arrow");
@@ -207,8 +203,8 @@ public final class ModMechanicTexts {
         g("skills.title", "Habilidades", "Skills");
         g("skills.1", "Toda arma forjada tem uma habilidade: segure o clique esquerdo por 1 segundo e solte (a barrinha embaixo da mira mostra a carga). Segurando 2,5 segundos sai a versão carregada (mais forte). Depois a arma descansa alguns segundos (aparece na barra). O metal dá o elemento: Fogo queima, Gelo congela, Raio chama raios, Luz atira laser, Sombra abre buraco negro, Água empurra, Vento joga para cima, Terra treme, Vida cura, Sangue rouba vida, Arcano dá dano mágico, Vontade dá escudo.",
                 "Every forged weapon has a skill: hold left-click for 1 second and let go (the bar under the crosshair shows the charge). Held for 2.5 seconds it is the charged version (stronger). Then the weapon rests a few seconds (shown on the hotbar). The metal gives the element: Fire burns, Ice freezes, Lightning calls bolts, Light shoots lasers, Shadow opens a black hole, Water pushes, Wind throws up, Earth shakes, Life heals, Blood steals life, Arcane deals magic damage, Will gives a shield.");
-        g("skills.2", "Katana: avanço; segurando, Iaijutsu (corte em linha). Espada Longa: giro. Montante: onda de lâmina. Rapieira: estocada tripla. Adagas: Passo Sombrio. Maças e martelos: terremoto. Machados, mangual e lâmina dupla: giro. Foice: rouba vida. Lanças: investida. Tridente: tempestade. Escudo: investida.",
-                "Katana: dash; holding, Iaijutsu (a cut in a line). Longsword: spin. Greatsword: blade wave. Rapier: triple thrust. Daggers: Shadow Step. Maces and hammers: earthquake. Axes, flail and double blade: spin. Scythe: steals life. Spears: charge. Trident: storm. Shield: bash.");
+        g("skills.2", "Katana: avanço; segurando, Iaijutsu (corte em linha). Espada Longa: giro. Montante: onda de lâmina. Rapieira: estocada tripla. Adagas: Passo Sombrio. Maças e martelos: terremoto. Machados e lâmina dupla: giro. Foice: rouba vida. Lanças: investida. Tridente: tempestade. Escudo: investida.",
+                "Katana: dash; holding, Iaijutsu (a cut in a line). Longsword: spin. Greatsword: blade wave. Rapier: triple thrust. Daggers: Shadow Step. Maces and hammers: earthquake. Axes and double blade: spin. Scythe: steals life. Spears: charge. Trident: storm. Shield: bash.");
         g("skills.3", "Arco: puxe por 3 segundos e um círculo mágico se forma; solte para o tiro do elemento (bola de fogo, raio, laser, estilhaços de gelo, mísseis arcanos...).",
                 "Bow: draw for 3 seconds and a magic circle forms; let go for the element's shot (fireball, lightning, laser, ice shards, arcane missiles...).");
         g("skills.5", "Ferramentas (em pé; agachado minera 1 bloco) crescem com o nível do metal. Nível 1-2: só mais rápidas. Nível 3: 3x3, veio de minério e árvore inteira. Nível 4: veio e árvore maiores e Pressa I segurando. Nível 5: 3x3 com 2 de profundidade, Pressa II e +1 de Fortuna na picareta. Nível 6 e lendárias: 5x5 com 2 de profundidade, +2 de Fortuna e visão noturna no subterrâneo.",
@@ -278,12 +274,12 @@ public final class ModMechanicTexts {
         steps("anim_bench",
                 "1. Lâmina na bancada", "1. Blade on the bench",
                 "2. Guarda e couro junto", "2. Guard and leather with it",
-                "3. Martele os rebites na faísca", "3. Hammer the rivets on the spark",
+                "3. Encaixe as partes e crave os pinos", "3. Fit the parts and drive the pins",
                 "4. Espada pronta!", "4. Sword done!");
 
         // ---- legendary metals ----
         k("metallurgia.skill.too_low", "Só um ferreiro nível %s trabalha metais lendários.", "Only a level %s smith can work legendary metals.");
-        k("guide.metallurgia.special.wings", "Plana como a élitra", "Glides like an elytra");
+        k("guide.metallurgia.special.wings", "Plana como um élitro", "Glides like an elytra");
         k("guide.metallurgia.special.crown", "+2 corações", "+2 hearts");
         k("guide.metallurgia.special.halo", "Regeneração", "Regeneration");
         k("guide.metallurgia.special.horns", "Força", "Strength");
@@ -453,16 +449,6 @@ public final class ModMechanicTexts {
 
     /** Captions of the animated scenes of the manual, one per frame. */
     private static void animations() {
-        steps("anim_furnace_build",
-                "1. Anel de baixo: fornalha na frente", "1. Bottom ring: firebox in front",
-                "2. Anel de cima: controlador sobre a fornalha", "2. Top ring: controller over the firebox",
-                "3. Chaminé em cima (opcional)", "3. Chimney on top (optional)",
-                "4. Carvão na fornalha: o metal derrete", "4. Coal in the firebox: the metal melts");
-        steps("anim_casting",
-                "1. Torneira na parede, molde embaixo", "1. Faucet on the wall, mold below",
-                "2. Clique na torneira: o metal escorre", "2. Click the faucet: the metal runs",
-                "3. O molde vai enchendo", "3. The mold fills up",
-                "4. Pegue a peça quente com a tenaz", "4. Take the hot piece with tongs");
         steps("anim_anvil",
                 "1. Peça quente na bigorna", "1. Hot piece on the anvil",
                 "2. Clique com o martelo", "2. Click it with the hammer",
@@ -484,10 +470,6 @@ public final class ModMechanicTexts {
                 "1. Item forjado frio + gema", "1. Cold forged item + gem",
                 "2. Clique: 3 níveis de experiência", "2. Click: 3 experience levels",
                 "3. A runa brilha na peça", "3. The rune glows on the item");
-        steps("anim_chimney",
-                "Cada bloco de chaminé: +5% de calor", "Each chimney block: +5% heat",
-                "Até 3 blocos (+15%)", "Up to 3 blocks (+15%)",
-                "Sai fumaça com o fogo aceso", "Smoke comes out while the fire burns");
     }
 
     /** Frame captions: pairs of Portuguese and English texts, frame 0 first. */

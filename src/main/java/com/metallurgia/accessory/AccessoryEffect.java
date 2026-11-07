@@ -102,12 +102,19 @@ public enum AccessoryEffect {
     public final com.metallurgia.metal.Metal armorMetal;
     public final String portuguese, english, portugueseDescription, englishDescription;
 
+    /**
+     * The names given here are used only by the styles (Viking Cape, Wild Mane...). A look made of a metal is named after
+     * it in both languages ("Capa de Prata", "Silver Cape"), so a new metal or a renamed one never goes out of step.
+     */
     AccessoryEffect(String id, Item extra, String portuguese, String english, String portugueseDescription, String englishDescription, com.metallurgia.metal.Metal material) {
         this.armorMetal = material;
         this.id = id;
         this.extra = extra;
-        this.portuguese = portuguese;
-        this.english = english;
+        boolean styled = id.contains("_style_");
+        String kindPt = id.startsWith("armor_hair_") ? "Cabelo" : id.startsWith("armor_cape_") ? "Capa" : "Asas";
+        String kindEn = id.startsWith("armor_hair_") ? "Hair" : id.startsWith("armor_cape_") ? "Cape" : "Wings";
+        this.portuguese = styled ? portuguese : kindPt + " de " + material.portugueseName();
+        this.english = styled ? english : material.englishName() + " " + kindEn;
         this.portugueseDescription = portugueseDescription;
         this.englishDescription = englishDescription;
     }

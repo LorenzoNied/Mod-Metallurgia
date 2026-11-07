@@ -78,6 +78,11 @@ public final class ModMetalProperties {
             Map.entry(Metal.CARBON, new MetalProperties(0, 1))
     );
 
+    /** The default melting point of a metal, in °C (the Smith's Manual prints its melting table from here). */
+    public static int meltingPoint(Metal metal) {
+        return DEFAULTS.get(metal).meltingPoint();
+    }
+
     public static void bootstrap(BootstrapContext<MetalProperties> context) {
         for (Metal metal : Metal.values()) {
             context.register(ModRegistries.key(metal), DEFAULTS.get(metal));

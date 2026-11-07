@@ -23,8 +23,8 @@ public final class ModGuideMaterialTexts {
             {"anvil.streak", "Golpes perfeitos seguidos ficam guardados na peça e viram bônus no item pronto.", "Perfect strikes in a row are kept on the piece and become a bonus on the finished item."},
             {"tempering", "Cada cor da têmpera muda o dano e a durabilidade: olhe a dica no item antes de travar a cor.",
                     "Each temper color changes damage and durability: read the hint on the item before you lock the color."},
-            {"assembly", "Na bancada, bata os rebites no brilho: cada acerto dá +2 de pureza; fora do ritmo o rebite fica frouxo.",
-                    "On the bench, strike the rivets on the spark: each hit gives +2 purity; off the beat the rivet is loose."},
+            {"assembly", "Na bancada, solte cada parte bem em cima do contorno e crave os pinos no amarelo: a montagem perfeita dá até +8 de pureza.",
+                    "On the bench, drop each part right on its outline and drive the pins in the yellow: a perfect assembly gives up to +8 purity."},
             {"combat", "Espere a barrinha ficar rosa antes de soltar: a habilidade carregada bate 50% mais forte.", "Wait for the bar to turn pink before letting go: the charged skill hits 50% harder."},
             {"gems", "Os cortes limpos sobem a pureza da peça: lapide no ritmo do brilho.", "Clean cuts raise the piece's purity: cut on the beat of the sparkle."},
             {"damascus", "Três dobras com níquel transformam o aço em Damasco.", "Three folds with nickel turn steel into Damascus."},
@@ -36,7 +36,6 @@ public final class ModGuideMaterialTexts {
         for (String[] n : NOTES) out.accept("guide.metallurgia.note." + n[0], pt ? n[1] : n[2]);
         String[][] keys = {
                 {"note.label", "✎ Anotação (nível %s): ", "✎ Note (level %s): "},
-                {"note.heat", "Trabalhe na bigorna acima de %s °C; abaixo disso a peça não aceita golpes.", "Work it on the anvil above %s °C; below that the piece takes no blows."},
                 {"locked.title", "???", "???"},
                 {"locked.short", "??? (nível %s)", "??? (level %s)"},
                 {"locked.text", "Esta parte do manual ainda está em branco.", "This part of the manual is still blank."},
