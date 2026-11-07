@@ -5,47 +5,70 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/iron/axe"
+          "model": "metallurgia:item/forged/axe_icon",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": 10526880
+            }
+          ]
         },
-        "when": "iron"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/silver/axe"
-        },
-        "when": "silver"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/brasanium/axe"
-        },
-        "when": "brasanium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged3d/astralium/axe"
-        },
-        "when": "astralium"
+        "when": "gui"
       }
     ],
-    "component": "metallurgia:cast_metal",
     "fallback": {
-      "type": "minecraft:model",
-      "model": "metallurgia:item/forged3d/axe",
-      "tints": [
+      "type": "minecraft:select",
+      "cases": [
         {
-          "type": "minecraft:constant",
-          "value": -1
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged3d/iron/axe"
+          },
+          "when": "iron"
         },
         {
-          "type": "minecraft:custom_model_data",
-          "default": 10526880
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged3d/silver/axe"
+          },
+          "when": "silver"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged3d/brasanium/axe"
+          },
+          "when": "brasanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged3d/astralium/axe"
+          },
+          "when": "astralium"
         }
-      ]
+      ],
+      "component": "metallurgia:cast_metal",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/forged3d/axe",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": -1
+          },
+          {
+            "type": "minecraft:custom_model_data",
+            "default": 10526880
+          }
+        ]
+      },
+      "property": "minecraft:component"
     },
-    "property": "minecraft:component"
+    "property": "minecraft:display_context"
   }
 }

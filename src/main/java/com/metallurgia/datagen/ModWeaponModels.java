@@ -70,25 +70,37 @@ final class ModWeaponModels {
                 appearance(kind.equals("scepter") ? Metal.IGNITE : Metal.IRON, kind), cases);
     }
 
-    /** Weapons drawn in one picture (no separate handle and head: textures/item/forged/<kind>.png). */
-    private static final Set<String> ONE_PICTURE = Set.of("double_blade", "cleaver", "scythe", "lance", "trident");
+    /** Drawn in one picture, all of it metal (no separate handle and head: textures/item/forged/<kind>.png). */
+    private static final Set<String> ONE_PICTURE = Set.of("double_blade", "cleaver", "scythe", "lance", "trident", "tongs",
+            "helmet", "boots", "mail_coif", "mail_boots", "samurai_helmet", "halo", "wings");
+    /** Icon models already written in each datagen run (keyed by its model output): the basic copper hammer and tongs share them with the forged ones. */
+    private static final java.util.Map<Object, Set<Identifier>> WRITTEN = new java.util.WeakHashMap<>();
 
     /**
      * Inventory and hotbar show the flat picture (handle as is, metal part in the metal color); in the hand, on the ground
      * and on a stand the 3D mesh stays. The meshes have up to ~9500 faces each, and a screen full of them drew them all.
      */
     static ItemModel.Unbaked flatInGui(String kind, ItemModel.Unbaked model, ItemModelGenerators itemModels, ItemTintSource metalTint) {
+        return inGui(model, flatIcon(kind, itemModels, metalTint));
+    }
+
+    /** The model, with this flat picture in the inventory and hotbar instead (for items whose picture has its own states). */
+    static ItemModel.Unbaked inGui(ItemModel.Unbaked model, ItemModel.Unbaked flat) {
+        return ItemModelUtils.select(new DisplayContext(), model, ItemModelUtils.when(List.of(ItemDisplayContext.GUI), flat));
+    }
+
+    /** item/forged/<kind>_icon: <kind>.png in the metal color, or <kind>_handle.png as it is under <kind>_head.png in the metal color. */
+    static ItemModel.Unbaked flatIcon(String kind, ItemModelGenerators itemModels, ItemTintSource metalTint) {
         Identifier icon = Identifier.fromNamespaceAndPath("metallurgia", "item/forged/" + kind + "_icon");
         String picture = "item/forged/" + kind;
-        ItemModel.Unbaked flat;
+        boolean write = WRITTEN.computeIfAbsent(itemModels.modelOutput, output -> new java.util.HashSet<>()).add(icon);
         if (ONE_PICTURE.contains(kind)) {
-            ModelTemplates.FLAT_ITEM.create(icon, TextureMapping.layer0(new Material(Identifier.fromNamespaceAndPath("metallurgia", picture))), itemModels.modelOutput);
-            flat = ItemModelUtils.tintedModel(icon, metalTint);
-        } else {
-            ModelTemplates.TWO_LAYERED_ITEM.create(icon, TextureMapping.layered(new Material(Identifier.fromNamespaceAndPath("metallurgia", picture + "_handle")),
-                    new Material(Identifier.fromNamespaceAndPath("metallurgia", picture + "_head"))), itemModels.modelOutput);
-            flat = ItemModelUtils.tintedModel(icon, ItemModelUtils.constantTint(0xFFFFFF), metalTint);
+            if (write) ModelTemplates.FLAT_ITEM.create(icon, TextureMapping.layer0(new Material(Identifier.fromNamespaceAndPath("metallurgia", picture))), itemModels.modelOutput);
+            return ItemModelUtils.tintedModel(icon, metalTint);
         }
-        return ItemModelUtils.select(new DisplayContext(), model, ItemModelUtils.when(List.of(ItemDisplayContext.GUI), flat));
+        if (write) ModelTemplates.TWO_LAYERED_ITEM.create(icon, TextureMapping.layered(
+                new Material(Identifier.fromNamespaceAndPath("metallurgia", picture + "_handle")),
+                new Material(Identifier.fromNamespaceAndPath("metallurgia", picture + "_head"))), itemModels.modelOutput);
+        return ItemModelUtils.tintedModel(icon, ItemModelUtils.constantTint(0xFFFFFF), metalTint);
     }
 }

@@ -5,450 +5,469 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/tin/samurai_helmet"
+          "model": "metallurgia:item/forged/samurai_helmet_icon",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": 10526880
+            }
+          ]
         },
-        "when": "tin"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/lead/samurai_helmet"
-        },
-        "when": "lead"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/zinc/samurai_helmet"
-        },
-        "when": "zinc"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/silver/samurai_helmet"
-        },
-        "when": "silver"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/nickel/samurai_helmet"
-        },
-        "when": "nickel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/cobalt/samurai_helmet"
-        },
-        "when": "cobalt"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/titanium/samurai_helmet"
-        },
-        "when": "titanium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/platinum/samurai_helmet"
-        },
-        "when": "platinum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/brasanium/samurai_helmet"
-        },
-        "when": "brasanium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/umbralium/samurai_helmet"
-        },
-        "when": "umbralium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/tungsten/samurai_helmet"
-        },
-        "when": "tungsten"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/astralium/samurai_helmet"
-        },
-        "when": "astralium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/chromium/samurai_helmet"
-        },
-        "when": "chromium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/bismuth/samurai_helmet"
-        },
-        "when": "bismuth"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/orichalcum/samurai_helmet"
-        },
-        "when": "orichalcum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/mithril/samurai_helmet"
-        },
-        "when": "mithril"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/adamantite/samurai_helmet"
-        },
-        "when": "adamantite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/luminium/samurai_helmet"
-        },
-        "when": "luminium"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/ignite/samurai_helmet"
-        },
-        "when": "ignite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/glacite/samurai_helmet"
-        },
-        "when": "glacite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/umbrite/samurai_helmet"
-        },
-        "when": "umbrite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/solarite/samurai_helmet"
-        },
-        "when": "solarite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/fulgurite/samurai_helmet"
-        },
-        "when": "fulgurite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/abyssite/samurai_helmet"
-        },
-        "when": "abyssite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/resolvite/samurai_helmet"
-        },
-        "when": "resolvite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/couragite/samurai_helmet"
-        },
-        "when": "couragite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/furorite/samurai_helmet"
-        },
-        "when": "furorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/esperite/samurai_helmet"
-        },
-        "when": "esperite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/gold/samurai_helmet"
-        },
-        "when": "gold"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/copper/samurai_helmet"
-        },
-        "when": "copper"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/iron/samurai_helmet"
-        },
-        "when": "iron"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/bronze/samurai_helmet"
-        },
-        "when": "bronze"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/brass/samurai_helmet"
-        },
-        "when": "brass"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/electrum/samurai_helmet"
-        },
-        "when": "electrum"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/steel/samurai_helmet"
-        },
-        "when": "steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/nickel_steel/samurai_helmet"
-        },
-        "when": "nickel_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/tungsten_carbide/samurai_helmet"
-        },
-        "when": "tungsten_carbide"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/aurorite/samurai_helmet"
-        },
-        "when": "aurorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/stainless_steel/samurai_helmet"
-        },
-        "when": "stainless_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/damascus_steel/samurai_helmet"
-        },
-        "when": "damascus_steel"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/vaporite/samurai_helmet"
-        },
-        "when": "vaporite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/eclipsite/samurai_helmet"
-        },
-        "when": "eclipsite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/tempestite/samurai_helmet"
-        },
-        "when": "tempestite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/astral_crystal/samurai_helmet"
-        },
-        "when": "astral_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/animic_crystal/samurai_helmet"
-        },
-        "when": "animic_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/prismatic_crystal/samurai_helmet"
-        },
-        "when": "prismatic_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/ascendite/samurai_helmet"
-        },
-        "when": "ascendite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/valorite/samurai_helmet"
-        },
-        "when": "valorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/cataclysmite/samurai_helmet"
-        },
-        "when": "cataclysmite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/infernite/samurai_helmet"
-        },
-        "when": "infernite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/jade/samurai_helmet"
-        },
-        "when": "jade"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/ruby/samurai_helmet"
-        },
-        "when": "ruby"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/sapphire/samurai_helmet"
-        },
-        "when": "sapphire"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/topaz/samurai_helmet"
-        },
-        "when": "topaz"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/emerald/samurai_helmet"
-        },
-        "when": "emerald"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/amethyst/samurai_helmet"
-        },
-        "when": "amethyst"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/quartz/samurai_helmet"
-        },
-        "when": "quartz"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/ethereal_crystal/samurai_helmet"
-        },
-        "when": "ethereal_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/blood_crystal/samurai_helmet"
-        },
-        "when": "blood_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/void_crystal/samurai_helmet"
-        },
-        "when": "void_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/solar_crystal/samurai_helmet"
-        },
-        "when": "solar_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/glacial_crystal/samurai_helmet"
-        },
-        "when": "glacial_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/voxel_v4/spirit_crystal/samurai_helmet"
-        },
-        "when": "spirit_crystal"
+        "when": "gui"
       }
     ],
-    "component": "metallurgia:cast_metal",
     "fallback": {
-      "type": "minecraft:model",
-      "model": "metallurgia:item/voxel_v4/iron/samurai_helmet"
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tin/samurai_helmet"
+          },
+          "when": "tin"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/lead/samurai_helmet"
+          },
+          "when": "lead"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/zinc/samurai_helmet"
+          },
+          "when": "zinc"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/silver/samurai_helmet"
+          },
+          "when": "silver"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/nickel/samurai_helmet"
+          },
+          "when": "nickel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/cobalt/samurai_helmet"
+          },
+          "when": "cobalt"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/titanium/samurai_helmet"
+          },
+          "when": "titanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/platinum/samurai_helmet"
+          },
+          "when": "platinum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/brasanium/samurai_helmet"
+          },
+          "when": "brasanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/umbralium/samurai_helmet"
+          },
+          "when": "umbralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tungsten/samurai_helmet"
+          },
+          "when": "tungsten"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/astralium/samurai_helmet"
+          },
+          "when": "astralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/chromium/samurai_helmet"
+          },
+          "when": "chromium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/bismuth/samurai_helmet"
+          },
+          "when": "bismuth"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/orichalcum/samurai_helmet"
+          },
+          "when": "orichalcum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/mithril/samurai_helmet"
+          },
+          "when": "mithril"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/adamantite/samurai_helmet"
+          },
+          "when": "adamantite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/luminium/samurai_helmet"
+          },
+          "when": "luminium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/ignite/samurai_helmet"
+          },
+          "when": "ignite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/glacite/samurai_helmet"
+          },
+          "when": "glacite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/umbrite/samurai_helmet"
+          },
+          "when": "umbrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/solarite/samurai_helmet"
+          },
+          "when": "solarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/fulgurite/samurai_helmet"
+          },
+          "when": "fulgurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/abyssite/samurai_helmet"
+          },
+          "when": "abyssite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/resolvite/samurai_helmet"
+          },
+          "when": "resolvite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/couragite/samurai_helmet"
+          },
+          "when": "couragite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/furorite/samurai_helmet"
+          },
+          "when": "furorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/esperite/samurai_helmet"
+          },
+          "when": "esperite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/gold/samurai_helmet"
+          },
+          "when": "gold"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/copper/samurai_helmet"
+          },
+          "when": "copper"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/iron/samurai_helmet"
+          },
+          "when": "iron"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/bronze/samurai_helmet"
+          },
+          "when": "bronze"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/brass/samurai_helmet"
+          },
+          "when": "brass"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/electrum/samurai_helmet"
+          },
+          "when": "electrum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/steel/samurai_helmet"
+          },
+          "when": "steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/nickel_steel/samurai_helmet"
+          },
+          "when": "nickel_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tungsten_carbide/samurai_helmet"
+          },
+          "when": "tungsten_carbide"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/aurorite/samurai_helmet"
+          },
+          "when": "aurorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/stainless_steel/samurai_helmet"
+          },
+          "when": "stainless_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/damascus_steel/samurai_helmet"
+          },
+          "when": "damascus_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/vaporite/samurai_helmet"
+          },
+          "when": "vaporite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/eclipsite/samurai_helmet"
+          },
+          "when": "eclipsite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tempestite/samurai_helmet"
+          },
+          "when": "tempestite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/astral_crystal/samurai_helmet"
+          },
+          "when": "astral_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/animic_crystal/samurai_helmet"
+          },
+          "when": "animic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/prismatic_crystal/samurai_helmet"
+          },
+          "when": "prismatic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/ascendite/samurai_helmet"
+          },
+          "when": "ascendite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/valorite/samurai_helmet"
+          },
+          "when": "valorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/cataclysmite/samurai_helmet"
+          },
+          "when": "cataclysmite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/infernite/samurai_helmet"
+          },
+          "when": "infernite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/jade/samurai_helmet"
+          },
+          "when": "jade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/ruby/samurai_helmet"
+          },
+          "when": "ruby"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/sapphire/samurai_helmet"
+          },
+          "when": "sapphire"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/topaz/samurai_helmet"
+          },
+          "when": "topaz"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/emerald/samurai_helmet"
+          },
+          "when": "emerald"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/amethyst/samurai_helmet"
+          },
+          "when": "amethyst"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/quartz/samurai_helmet"
+          },
+          "when": "quartz"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/ethereal_crystal/samurai_helmet"
+          },
+          "when": "ethereal_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/blood_crystal/samurai_helmet"
+          },
+          "when": "blood_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/void_crystal/samurai_helmet"
+          },
+          "when": "void_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/solar_crystal/samurai_helmet"
+          },
+          "when": "solar_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/glacial_crystal/samurai_helmet"
+          },
+          "when": "glacial_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/spirit_crystal/samurai_helmet"
+          },
+          "when": "spirit_crystal"
+        }
+      ],
+      "component": "metallurgia:cast_metal",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/voxel_v4/iron/samurai_helmet"
+      },
+      "property": "minecraft:component"
     },
-    "property": "minecraft:component"
+    "property": "minecraft:display_context"
   }
 }

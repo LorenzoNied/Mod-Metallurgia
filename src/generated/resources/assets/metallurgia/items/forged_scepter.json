@@ -5,497 +5,520 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ignite/scepter"
-        },
-        "when": "ignite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/glacite/scepter"
-        },
-        "when": "glacite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/umbrite/scepter"
-        },
-        "when": "umbrite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/solarite/scepter"
-        },
-        "when": "solarite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/fulgurite/scepter"
-        },
-        "when": "fulgurite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/abyssite/scepter"
-        },
-        "when": "abyssite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/resolvite/scepter"
-        },
-        "when": "resolvite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/couragite/scepter"
-        },
-        "when": "couragite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/furorite/scepter"
-        },
-        "when": "furorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/esperite/scepter"
-        },
-        "when": "esperite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/vaporite/scepter"
-        },
-        "when": "vaporite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/eclipsite/scepter"
-        },
-        "when": "eclipsite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/tempestite/scepter"
-        },
-        "when": "tempestite"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
+          "model": "metallurgia:item/forged/scepter_icon",
+          "tints": [
             {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/scepter_phase0"
-              },
-              "threshold": 0.0
+              "type": "minecraft:constant",
+              "value": -1
             },
             {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/scepter_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/scepter_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/astral_crystal/scepter_phase3"
-              },
-              "threshold": 12.0
+              "type": "minecraft:custom_model_data",
+              "default": 10526880
             }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/astral_crystal/scepter"
-          },
-          "property": "metallurgia:visual_cycle"
+          ]
         },
-        "when": "astral_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/scepter_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/scepter_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/scepter_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/animic_crystal/scepter_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/animic_crystal/scepter"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "animic_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/scepter_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/scepter_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/scepter_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/prismatic_crystal/scepter_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/prismatic_crystal/scepter"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "prismatic_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/ascendite/scepter"
-        },
-        "when": "ascendite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/valorite/scepter"
-        },
-        "when": "valorite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/cataclysmite/scepter"
-        },
-        "when": "cataclysmite"
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/weapons/infernite/scepter"
-        },
-        "when": "infernite"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/scepter_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/scepter_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/scepter_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/ethereal_crystal/scepter_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/ethereal_crystal/scepter"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "ethereal_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/scepter_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/scepter_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/scepter_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/blood_crystal/scepter_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/blood_crystal/scepter"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "blood_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/scepter_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/scepter_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/scepter_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/void_crystal/scepter_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/void_crystal/scepter"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "void_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/scepter_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/scepter_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/scepter_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/solar_crystal/scepter_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/solar_crystal/scepter"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "solar_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/scepter_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/scepter_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/scepter_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/glacial_crystal/scepter_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/glacial_crystal/scepter"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "glacial_crystal"
-      },
-      {
-        "model": {
-          "type": "minecraft:range_dispatch",
-          "entries": [
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/scepter_phase0"
-              },
-              "threshold": 0.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/scepter_phase1"
-              },
-              "threshold": 4.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/scepter_phase2"
-              },
-              "threshold": 8.0
-            },
-            {
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/weapons/spirit_crystal/scepter_phase3"
-              },
-              "threshold": 12.0
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/weapons/spirit_crystal/scepter"
-          },
-          "property": "metallurgia:visual_cycle"
-        },
-        "when": "spirit_crystal"
+        "when": "gui"
       }
     ],
-    "component": "metallurgia:cast_metal",
     "fallback": {
-      "type": "minecraft:model",
-      "model": "metallurgia:item/weapons/ignite/scepter"
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ignite/scepter"
+          },
+          "when": "ignite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacite/scepter"
+          },
+          "when": "glacite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbrite/scepter"
+          },
+          "when": "umbrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solarite/scepter"
+          },
+          "when": "solarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/fulgurite/scepter"
+          },
+          "when": "fulgurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/abyssite/scepter"
+          },
+          "when": "abyssite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/resolvite/scepter"
+          },
+          "when": "resolvite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/couragite/scepter"
+          },
+          "when": "couragite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/furorite/scepter"
+          },
+          "when": "furorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/esperite/scepter"
+          },
+          "when": "esperite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/vaporite/scepter"
+          },
+          "when": "vaporite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/eclipsite/scepter"
+          },
+          "when": "eclipsite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tempestite/scepter"
+          },
+          "when": "tempestite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/scepter_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/scepter_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/scepter_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/scepter_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/astral_crystal/scepter"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "astral_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/scepter_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/scepter_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/scepter_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/scepter_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/animic_crystal/scepter"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "animic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/scepter_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/scepter_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/scepter_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/scepter_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/prismatic_crystal/scepter"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "prismatic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ascendite/scepter"
+          },
+          "when": "ascendite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/valorite/scepter"
+          },
+          "when": "valorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cataclysmite/scepter"
+          },
+          "when": "cataclysmite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/infernite/scepter"
+          },
+          "when": "infernite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/scepter_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/scepter_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/scepter_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/scepter_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/ethereal_crystal/scepter"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "ethereal_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/scepter_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/scepter_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/scepter_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/scepter_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/blood_crystal/scepter"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "blood_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/scepter_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/scepter_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/scepter_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/scepter_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/void_crystal/scepter"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "void_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/scepter_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/scepter_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/scepter_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/scepter_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/solar_crystal/scepter"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "solar_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/scepter_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/scepter_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/scepter_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/scepter_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/glacial_crystal/scepter"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "glacial_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/scepter_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/scepter_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/scepter_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/scepter_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/spirit_crystal/scepter"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "spirit_crystal"
+        }
+      ],
+      "component": "metallurgia:cast_metal",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/weapons/ignite/scepter"
+      },
+      "property": "minecraft:component"
     },
-    "property": "minecraft:component"
+    "property": "minecraft:display_context"
   }
 }

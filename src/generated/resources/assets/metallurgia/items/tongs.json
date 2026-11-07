@@ -1,16 +1,35 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "metallurgia:item/forged3d/tongs",
-    "tints": [
+    "type": "minecraft:select",
+    "cases": [
       {
-        "type": "minecraft:constant",
-        "value": -1
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -1606570
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged/tongs_icon",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1606570
+            }
+          ]
+        },
+        "when": "gui"
       }
-    ]
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "metallurgia:item/forged3d/tongs",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": -1
+        },
+        {
+          "type": "minecraft:constant",
+          "value": -1606570
+        }
+      ]
+    },
+    "property": "minecraft:display_context"
   }
 }

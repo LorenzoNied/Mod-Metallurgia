@@ -139,21 +139,21 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.itemModelOutput.accept(ModItems.FORGING_ANVIL.get(), ItemModelUtils.plainModel(id("block/forging_anvil")));
         // (The workbenches are 3D models: ModBenchModels.)
         // 3D models (tools/GenerateModels.java): tint 0 = wood/leather as is, tint 1 = the metal part.
-        itemModels.itemModelOutput.accept(ModItems.SMITH_HAMMER.get(), ItemModelUtils.tintedModel(id("item/forged3d/smith_hammer"),
-                ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(COPPER)));
+        itemModels.itemModelOutput.accept(ModItems.SMITH_HAMMER.get(), ModWeaponModels.flatInGui("smith_hammer", ItemModelUtils.tintedModel(id("item/forged3d/smith_hammer"),
+                ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(COPPER)), itemModels, ItemModelUtils.constantTint(COPPER)));
 
         // Forged items: the metal part takes the color stored in custom_model_data (set when assembled).
-        ItemTintSource metalTint = new CustomModelDataSource(0, 0xA0A0A0);
-        // Forged arrow: shaft and feathers as they are (layer 0), the arrowhead in the metal color (layer 1).
+        ItemTintSource metalTint = METAL_TINT;
+        // Forged arrow: shaft and feathers as they are (layer 0), the arrowhead in the metal color (layer 1); its inventory picture.
         Identifier arrowModel = ModelTemplates.TWO_LAYERED_ITEM.create(id("item/forged_arrow"),
                 TextureMapping.layered(new Material(id("item/forged/arrow_shaft")), new Material(id("item/forged/arrow_head"))), itemModels.modelOutput);
-        itemModels.itemModelOutput.accept(ModItems.FORGED_ARROW.get(), ModWeaponModels.create("arrow"));
+        itemModels.itemModelOutput.accept(ModItems.FORGED_ARROW.get(), ModWeaponModels.inGui(ModWeaponModels.create("arrow"),
+                ItemModelUtils.tintedModel(arrowModel, ItemModelUtils.constantTint(0xFFFFFF), metalTint)));
         for (ForgedKind kind : ForgedKind.values()) {
             Item item = ModItems.FORGED.get(kind).get();
             if (kind.category == ForgedKind.Category.WEAPON || kind == ForgedKind.SHIELD || kind == ForgedKind.SCEPTER) {
                 ItemModel.Unbaked model = ModWeaponModels.create(kind.id);
-                itemModels.itemModelOutput.accept(item, kind.category == ForgedKind.Category.WEAPON
-                        ? ModWeaponModels.flatInGui(kind.id, model, itemModels, metalTint) : model);
+                itemModels.itemModelOutput.accept(item, ModWeaponModels.flatInGui(kind.id, model, itemModels, metalTint));
                 continue;
             }
             if (kind.category == ForgedKind.Category.ARMOR) {
@@ -161,8 +161,8 @@ public class ModModelProvider extends FabricModelProvider {
                 for (Metal material : Metal.values()) if (material.hasFluid() || material.isGem())
                     if (!kind.isFantasy() || material.isLegendary())
                         appearances.add(ItemModelUtils.when(material, ItemModelUtils.plainModel(id("item/voxel_v4/" + material.id() + "/" + kind.id))));
-                itemModels.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()),
-                        ItemModelUtils.plainModel(id("item/voxel_v4/iron/" + (kind.isFantasy() ? "helmet" : kind.id))), appearances));
+                itemModels.itemModelOutput.accept(item, ModWeaponModels.flatInGui(kind.id, ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()),
+                        ItemModelUtils.plainModel(id("item/voxel_v4/iron/" + (kind.isFantasy() ? "helmet" : kind.id))), appearances), itemModels, metalTint));
                 continue;
             }
             Identifier model = id("item/forged/" + kind.id);
@@ -176,8 +176,9 @@ public class ModModelProvider extends FabricModelProvider {
                 for (Metal metal : DESIGNED_METALS) {
                     designs.add(ItemModelUtils.when(metal, ItemModelUtils.plainModel(id("item/forged3d/" + metal.id() + "/" + kind.id))));
                 }
-                itemModels.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()),
-                        ItemModelUtils.tintedModel(id("item/forged3d/" + kind.id), ItemModelUtils.constantTint(0xFFFFFF), metalTint), designs));
+                ItemModel.Unbaked shaped = ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()),
+                        ItemModelUtils.tintedModel(id("item/forged3d/" + kind.id), ItemModelUtils.constantTint(0xFFFFFF), metalTint), designs);
+                itemModels.itemModelOutput.accept(item, kind.category == ForgedKind.Category.TOOL ? ModWeaponModels.flatInGui(kind.id, shaped, itemModels, metalTint) : shaped);
             }
         }
     }
@@ -253,8 +254,8 @@ public class ModModelProvider extends FabricModelProvider {
                         .select(false, BlockModelGenerators.plainVariant(id("block/casting_mold_ceramic")))
                         .select(true, BlockModelGenerators.plainVariant(id("block/casting_mold_refractory")))));
 
-        itemModels.itemModelOutput.accept(ModItems.TONGS.get(), ItemModelUtils.tintedModel(id("item/forged3d/tongs"),
-                ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(COPPER)));
+        itemModels.itemModelOutput.accept(ModItems.TONGS.get(), ModWeaponModels.flatInGui("tongs", ItemModelUtils.tintedModel(id("item/forged3d/tongs"),
+                ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(COPPER)), itemModels, ItemModelUtils.constantTint(COPPER)));
         itemModels.generateFlatItem(ModItems.GUIDE_BOOK.get(), ModelTemplates.FLAT_ITEM);
 
         // Pieces: one picture per shape (item/piece/<shape>.png). Hot pieces glow orange;
@@ -297,6 +298,8 @@ public class ModModelProvider extends FabricModelProvider {
 
     /** The copper of the basic hammer and tongs. */
     private static final int COPPER = 0xE77C56;
+    /** The metal part of forged items: the color stored in custom_model_data (set when assembled), gray until then. */
+    private static final ItemTintSource METAL_TINT = new CustomModelDataSource(0, 0xA0A0A0);
 
     // ---- furnace (phase 4) ----
 
@@ -325,9 +328,13 @@ public class ModModelProvider extends FabricModelProvider {
         });
         // Archery: the bench and the forged bow and crossbow (with their pulling pictures).
         ModelTemplates.BOW.create(ModItems.FORGED_BOW.get(), TextureMapping.layer0(ModItems.FORGED_BOW.get()), itemModels.modelOutput);
-        itemModels.itemModelOutput.accept(ModItems.FORGED_BOW.get(), ModWeaponModels.create("bow"));
+        itemModels.itemModelOutput.accept(ModItems.FORGED_BOW.get(), ModWeaponModels.flatInGui("bow", ModWeaponModels.create("bow"), itemModels, METAL_TINT));
         ModelTemplates.CROSSBOW.create(ModItems.FORGED_CROSSBOW.get(), TextureMapping.layer0(new Material(id("item/forged_crossbow_standby"))), itemModels.modelOutput);
-        itemModels.itemModelOutput.accept(ModItems.FORGED_CROSSBOW.get(), ModWeaponModels.create("crossbow"));
+        // In the inventory a loaded crossbow shows what it holds: an arrow or a firework.
+        itemModels.itemModelOutput.accept(ModItems.FORGED_CROSSBOW.get(), ModWeaponModels.inGui(ModWeaponModels.create("crossbow"),
+                ItemModelUtils.select(new net.minecraft.client.renderer.item.properties.select.Charge(), ModWeaponModels.flatIcon("crossbow", itemModels, METAL_TINT),
+                        ItemModelUtils.when(net.minecraft.world.item.CrossbowItem.ChargeType.ARROW, ModWeaponModels.flatIcon("crossbow_loaded", itemModels, METAL_TINT)),
+                        ItemModelUtils.when(net.minecraft.world.item.CrossbowItem.ChargeType.ROCKET, ModWeaponModels.flatIcon("crossbow_firework", itemModels, METAL_TINT)))));
         // Mannequin: the vanilla armor stand picture.
         itemModels.itemModelOutput.accept(ModItems.MANNEQUIN.get(), ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(id("item/mannequin"),
                 TextureMapping.layer0(new Material(Identifier.withDefaultNamespace("item/armor_stand"))), itemModels.modelOutput)));
