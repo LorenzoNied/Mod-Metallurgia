@@ -84,6 +84,8 @@ public class MetallurgiaClient implements ClientModInitializer {
             if (cracks > 0) {
                 lines.add(Component.translatable("tooltip.metallurgia.cracks", cracks, com.metallurgia.forging.ForgingAnvilBlockEntity.MAX_CRACKS).withStyle(ChatFormatting.RED));
             }
+            int reheats = stack.getOrDefault(ModDataComponents.REHEATS.get(), 0);
+            if (reheats > 0) lines.add(Component.translatable("tooltip.metallurgia.reheats", reheats).withStyle(ChatFormatting.GRAY));
         }
         // Forged pieces and items: quality from purity, and whether they were quenched.
         Integer purity = stack.get(ModDataComponents.PURITY.get());

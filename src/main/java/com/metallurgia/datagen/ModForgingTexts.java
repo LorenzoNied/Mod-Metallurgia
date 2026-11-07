@@ -113,6 +113,7 @@ public final class ModForgingTexts {
         add.accept("tooltip.metallurgia.stage.rough", pt ? "Bruta: reaqueça e bata na bigorna" : "Rough: reheat it and beat it on the anvil");
         add.accept("tooltip.metallurgia.stage.forged", pt ? "Forjada: pronta para montar" : "Forged: ready to assemble");
         add.accept("tooltip.metallurgia.cracks", pt ? "Trincas: %s/%s" : "Cracks: %s/%s");
+        add.accept("tooltip.metallurgia.reheats", pt ? "Reaquecida %s×" : "Reheated %s×");
         add.accept("gui.metallurgia.forging.help", pt ? "Clique ou aperte Espaço no amarelo!" : "Click or press Space on the yellow!");
         add.accept("gui.metallurgia.forging.purity", pt ? "Pureza: %s%%" : "Purity: %s%%");
         add.accept("gui.metallurgia.forging.temperature", pt ? "Temperatura: %s °C" : "Temperature: %s °C");

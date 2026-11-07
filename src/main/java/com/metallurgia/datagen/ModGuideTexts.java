@@ -85,8 +85,8 @@ public final class ModGuideTexts {
                 "Click or Space on the yellow. Perfect +8 · good +3 · miss −5 purity and a crack. At the 3rd crack the piece breaks (half the metal is left as nuggets).");
         t("anvil.5", "Cada golpe bom tira impurezas (o perfeito vale 2). Zerou a barra, a peça fica Forjada: só peças forjadas vão para a bancada. Metais mais duros pedem mais golpes.",
                 "Every good strike beats impurities out (a perfect one counts twice). Once the bar is empty the piece is Forged: only forged pieces go to the bench. Harder metals need more strikes.");
-        t("anvil.3", "Pureza: Rústica <20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Fria? Reaqueça nas brasas da forja (onde vai o cadinho) ou na grelha.",
-                "Purity: Rustic <20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Reheat it on the forge embers (where the crucible goes) or on the grill.");
+        t("anvil.3", "Pureza: Rústica <20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Fria? Reaqueça nas brasas da forja (onde vai o cadinho) ou na grelha: ela fica 30 s em brasa antes de esfriar. Do 4º reaquecimento em diante, cada um tira 2 de pureza.",
+                "Purity: Rustic <20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Reheat it on the forge embers (where the crucible goes) or on the grill: it stays glowing for 30 s before it cools. From the 4th reheat on, each one costs 2 purity.");
         t("anvil.4", "Martelo de metal melhor = zona maior e marcador lento. Perfeitos seguidos: +1% por golpe (até +15%).",
                 "Better metal hammer = wider zone, slower marker. Perfects in a row: +1% each (up to +15%).");
 

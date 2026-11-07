@@ -17,7 +17,8 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Reheating a cast piece in the forge (on the embers of a hearth or bed, or on the grill): when the piece is below
  * its working temperature and the forge is above it, it becomes hot again after a few seconds
- * (reheatTicks), at most maxReheats times. Purity and forging progress are kept.
+ * (reheatTicks). It then holds that heat for reheatHoldTicks before cooling, so there is always time for the anvil.
+ * Purity and forging progress are kept; past freeReheats each reheat costs a little purity, but there is no limit.
  */
 public final class Reheat {
     private Reheat() {}
@@ -35,10 +36,7 @@ public final class Reheat {
         out[0] = null;
         Metal metal = piece.get(ModDataComponents.CAST_METAL.get());
         var shape = piece.get(ModDataComponents.MOLD_SHAPE.get());
-        if (!canReheat(piece) || metal == null || shape == null
-                || piece.getOrDefault(ModDataComponents.REHEATS.get(), 0) >= FurnaceConfig.MAX_REHEATS.get()) {
-            return 0;
-        }
+        if (!canReheat(piece) || metal == null || shape == null) return 0;
         int meltingPoint = Crucibles.meltingPoint(level.registryAccess(), metal);
         int work = (int) Math.round(meltingPoint * FurnaceConfig.WORK_TEMPERATURE.get());
         Heat current = piece.get(ModDataComponents.HEAT.get());
@@ -48,9 +46,16 @@ public final class Reheat {
             level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 1, 0.15, 0.02, 0.15, 0.01);
         }
         if (++progress < FurnaceConfig.REHEAT_TICKS.get()) return progress;
-        ItemStack hot = CastPieces.hot(metal, shape, new Heat(level.getGameTime(), Math.min((int) heat, meltingPoint)));
+        // The heat "starts" reheatHoldTicks from now: until then the piece keeps its full temperature.
+        long holdUntil = level.getGameTime() + FurnaceConfig.REHEAT_HOLD_TICKS.get();
+        ItemStack hot = CastPieces.hot(metal, shape, new Heat(holdUntil, Math.min((int) heat, meltingPoint)));
         CastPieces.copyForging(piece, hot);
-        hot.set(ModDataComponents.REHEATS.get(), piece.getOrDefault(ModDataComponents.REHEATS.get(), 0) + 1);
+        int reheats = piece.getOrDefault(ModDataComponents.REHEATS.get(), 0);
+        hot.set(ModDataComponents.REHEATS.get(), reheats + 1);
+        if (reheats >= FurnaceConfig.FREE_REHEATS.get()) {
+            int purity = hot.getOrDefault(ModDataComponents.PURITY.get(), 0);
+            hot.set(ModDataComponents.PURITY.get(), Math.max(0, purity - FurnaceConfig.REHEAT_PURITY_LOSS.get()));
+        }
         level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4F, 1.4F);
         out[0] = hot;
         return 0;

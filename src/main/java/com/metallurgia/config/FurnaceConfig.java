@@ -70,9 +70,15 @@ public final class FurnaceConfig {
     public static final ModConfigSpec.IntValue REHEAT_TICKS = BUILDER
             .comment("Ticks a piece needs on a heating slab to become hot again.")
             .defineInRange("reheatTicks", 100, 1, 100000);
-    public static final ModConfigSpec.IntValue MAX_REHEATS = BUILDER
-            .comment("How many times a piece can be reheated.")
-            .defineInRange("maxReheats", 3, 0, 100);
+    public static final ModConfigSpec.IntValue FREE_REHEATS = BUILDER
+            .comment("Reheats a piece takes without harm; every one after these costs reheatPurityLoss purity (there is no limit).")
+            .defineInRange("freeReheats", 3, 0, 100);
+    public static final ModConfigSpec.IntValue REHEAT_PURITY_LOSS = BUILDER
+            .comment("Purity a piece loses on each reheat past freeReheats (the metal scales in the fire).")
+            .defineInRange("reheatPurityLoss", 2, 0, 100);
+    public static final ModConfigSpec.IntValue REHEAT_HOLD_TICKS = BUILDER
+            .comment("Ticks a reheated piece keeps its heat before it starts to cool (time to work it on the anvil).")
+            .defineInRange("reheatHoldTicks", 600, 0, 100000);
     public static final ModConfigSpec.IntValue START_PURITY = BUILDER
             .comment("Purity (%) of a freshly cast piece.")
             .defineInRange("startPurity", 10, 0, 100);

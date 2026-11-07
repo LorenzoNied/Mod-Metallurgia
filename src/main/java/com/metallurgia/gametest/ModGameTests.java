@@ -393,6 +393,28 @@ public class ModGameTests {
         });
     }
 
+    /** There is no reheat limit (past the free ones each reheat costs purity), and a reheated piece holds its heat for a while. */
+    @GameTest
+    public void reheatHoldsHeat(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack piece = part(Metal.TIN, "plate", 42, false, 1);
+        piece.set(ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.ROUGH);
+        piece.set(ModDataComponents.REHEATS.get(), FurnaceConfig.FREE_REHEATS.get());
+        ItemStack[] out = new ItemStack[1];
+        int progress = 0;
+        for (int i = 0; i < FurnaceConfig.REHEAT_TICKS.get() && out[0] == null; i++) {
+            progress = com.metallurgia.forge.Reheat.tick(level, helper.absolutePos(BlockPos.ZERO), piece, 1600, progress, out);
+        }
+        helper.assertTrue(out[0] != null, "A piece past the free reheats still heats up");
+        int purity = out[0].getOrDefault(ModDataComponents.PURITY.get(), 0);
+        helper.assertTrue(purity == 42 - FurnaceConfig.REHEAT_PURITY_LOSS.get(), "...losing a little purity, got " + purity);
+        Heat heat = out[0].get(ModDataComponents.HEAT.get());
+        long now = level.getGameTime(), hold = FurnaceConfig.REHEAT_HOLD_TICKS.get();
+        helper.assertTrue(heat.temperature(now + hold - 1) == heat.startTemperature(), "It keeps its full heat while it holds");
+        helper.assertTrue(heat.temperature(now + hold + 200) < heat.startTemperature(), "Then it cools");
+        helper.succeed();
+    }
+
     /** Nine hearths in a 3x3 build one bed: their fuel heaps in the middle (up to 64), one crucible of any size in the middle; breaking one undoes it. */
     @GameTest
     public void forgeBed(GameTestHelper helper) {

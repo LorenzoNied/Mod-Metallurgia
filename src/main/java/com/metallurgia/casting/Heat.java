@@ -13,7 +13,8 @@ import net.minecraft.network.codec.StreamCodec;
  * Instead of changing the item every tick, it stores WHEN the piece solidified and how
  * hot it was; the current temperature is calculated from the clock whenever needed.
  *
- * @param castTime          game time (ticks) when the piece solidified
+ * @param castTime          game time (ticks) when the piece solidified; a reheated piece puts it a little in the
+ *                          future, and keeps its full heat until then
  * @param startTemperature  temperature at that moment (the metal's melting point), °C
  */
 public record Heat(long castTime, int startTemperature) {
