@@ -60,7 +60,7 @@
       "ingredient": "minecraft:leather"
     }
   ],
-  "main_count": 4,
+  "main_count": 3,
   "main_shape": "metallurgia:plate",
   "result": "metallurgia:forged_leggings"
 }

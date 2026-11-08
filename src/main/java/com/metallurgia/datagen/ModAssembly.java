@@ -72,7 +72,7 @@ public final class ModAssembly {
         add(context, ForgedKind.SAMURAI_MASK, "plate", 2, rivets(2), item(Items.LEATHER, 1), item(Items.BONE, 2));
         add(context, ForgedKind.SAMURAI_HELMET_MASK, "plate", 4, rivets(4), item(Items.LEATHER, 2), item(Items.BONE, 2));
         add(context, ForgedKind.CHESTPLATE, "plate", 4, rivets(4), item(Items.LEATHER, 2));
-        add(context, ForgedKind.LEGGINGS, "plate", 4, rivets(4), item(Items.LEATHER, 2));
+        add(context, ForgedKind.LEGGINGS, "plate", 3, rivets(4), item(Items.LEATHER, 2)); // one plate less than the chestplate
         add(context, ForgedKind.BOOTS, "plate", 2, rivets(2), item(Items.LEATHER, 1));
 
         // Gear: shield (plates riveted on a handle), horse armor (big barding), horseshoes (one plate, nailed).

@@ -143,7 +143,7 @@ public final class ModGuideTexts {
         t("special.war_axe", "Quebra escudos", "Breaks shields");
         t("special.helmet", "3 placas · 2 rebites · 1 couro", "3 plates · 2 rivets · 1 leather");
         t("special.chestplate", "4 placas · 4 rebites · 2 couros", "4 plates · 4 rivets · 2 leather");
-        t("special.leggings", "4 placas · 4 rebites · 2 couros", "4 plates · 4 rivets · 2 leather");
+        t("special.leggings", "3 placas · 4 rebites · 2 couros", "3 plates · 4 rivets · 2 leather");
         t("special.boots", "2 placas · 2 rebites · 1 couro", "2 plates · 2 rivets · 1 leather");
     }
 

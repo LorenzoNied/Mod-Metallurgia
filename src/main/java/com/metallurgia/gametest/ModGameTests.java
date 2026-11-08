@@ -1153,6 +1153,32 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** No two bench recipes take the same parts (the first one found would always win), and the leggings have their own. */
+    @GameTest
+    public void assemblyRecipesAreDistinct(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var ops = registries.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+        java.util.Map<String, String> seen = new java.util.HashMap<>();
+        for (var holder : registries.lookupOrThrow(com.metallurgia.registry.ModRegistries.ASSEMBLY).listElements().toList()) {
+            AssemblyRecipe recipe = holder.value();
+            var json = AssemblyRecipe.CODEC.encodeStart(ops, recipe).getOrThrow().getAsJsonObject();
+            json.remove("result");
+            json.remove("count");
+            List<String> extras = new java.util.ArrayList<>();
+            if (json.has("extras")) json.remove("extras").getAsJsonArray().forEach(e -> extras.add(e.toString()));
+            java.util.Collections.sort(extras);
+            String parts = json + " " + extras;
+            String other = seen.put(parts, holder.key().identifier().toString());
+            helper.assertTrue(other == null, other + " and " + holder.key().identifier() + " take the same parts");
+        }
+        java.util.function.IntFunction<ItemStack> armor = plates -> AssemblyRecipe.find(List.of(part(Metal.IRON, "plate", 30, false, plates),
+                new ItemStack(Items.IRON_NUGGET, 4), new ItemStack(Items.LEATHER, 2)), registries);
+        ItemStack chestplate = armor.apply(4), leggings = armor.apply(3);
+        helper.assertTrue(chestplate != null && chestplate.is(ModItems.FORGED.get(ForgedKind.CHESTPLATE).get()), "4 plates + 4 rivets + 2 leather = chestplate");
+        helper.assertTrue(leggings != null && leggings.is(ModItems.FORGED.get(ForgedKind.LEGGINGS).get()), "3 plates + 4 rivets + 2 leather = leggings");
+        helper.succeed();
+    }
+
     /** Full legendary armor: the set is recognised (for its aura and effects) only with all 4 pieces of the same legendary metal. */
     @GameTest
     public void legendaryArmorSet(GameTestHelper helper) {
