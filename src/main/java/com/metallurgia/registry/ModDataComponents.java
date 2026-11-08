@@ -125,6 +125,12 @@ public final class ModDataComponents {
                     .persistent(com.metallurgia.forging.Temper.CODEC)
                     .networkSynchronized(com.metallurgia.forging.Temper.STREAM_CODEC));
 
+    /** What a masterwork was born good at (see ForgeVariation). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.metallurgia.forging.ForgeTrait>> FORGE_TRAIT =
+            COMPONENTS.registerComponentType("forge_trait", builder -> builder
+                    .persistent(com.metallurgia.forging.ForgeTrait.CODEC)
+                    .networkSynchronized(com.metallurgia.forging.ForgeTrait.STREAM_CODEC));
+
     /** Name of the smith who assembled a forged item ("Forjada por ..."). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> FORGER =
             COMPONENTS.registerComponentType("forger", builder -> builder

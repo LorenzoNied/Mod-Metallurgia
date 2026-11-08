@@ -161,6 +161,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         if (item == null) return false;
         if (loose > 0 && item.has(net.minecraft.core.component.DataComponents.MAX_DAMAGE)) item.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,
                 Math.max(1, Math.round(item.getMaxDamage() * (1 - 0.05F * loose))));
+        ForgeVariation.apply(item, level.getRandom());
         MakersMark.apply(item, smith);
                 if (item.has(ModDataComponents.CAST_METAL.get()) && item.has(ModDataComponents.PURITY.get())) {
             int metalLevel = ForgedStats.metalLevel(level.registryAccess(), item.get(ModDataComponents.CAST_METAL.get()));

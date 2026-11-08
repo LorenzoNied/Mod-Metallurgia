@@ -23,8 +23,8 @@ public enum Temper implements StringRepresentable {
 
     public static final Codec<Temper> CODEC = StringRepresentable.fromEnum(Temper::values);
     public static final StreamCodec<ByteBuf, Temper> STREAM_CODEC = ByteBufCodecs.idMapper(i -> values()[i], Temper::ordinal);
-    /** Ticks each color lasts (5 seconds). */
-    public static final int STEP_TICKS = 100;
+    /** Ticks each color lasts (10 seconds). */
+    public static final int STEP_TICKS = 200;
 
     private final String id;
     private final int color;
@@ -42,6 +42,17 @@ public enum Temper implements StringRepresentable {
     public static Temper at(long startTime, long now) {
         long step = Math.max(0, (now - startTime) / STEP_TICKS);
         return values()[(int) Math.min(values().length - 1, step)];
+    }
+
+    /** Seconds until the next color, 0 once it is the last one. */
+    public static int secondsToNext(long startTime, long now) {
+        long elapsed = Math.max(0, now - startTime), step = elapsed / STEP_TICKS;
+        return step >= values().length - 1 ? 0 : (int) Math.ceil((STEP_TICKS * (step + 1) - elapsed) / 20.0);
+    }
+
+    /** Whether the piece has just reached the last color (the moment to say so). */
+    public static boolean justEnded(long startTime, long now) {
+        return now - startTime < STEP_TICKS * (values().length - 1) + 60;
     }
 
     public int color() {

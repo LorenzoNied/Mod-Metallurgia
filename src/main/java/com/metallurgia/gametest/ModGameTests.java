@@ -445,6 +445,52 @@ public class ModGameTests {
         });
     }
 
+    /** Great pieces come out different: up to 8% either way, and a masterwork with a trait of its kind. A plain one stays as it was. */
+    @GameTest
+    public void masterworksVary(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var random = net.minecraft.util.RandomSource.create(7);
+        ItemStack master = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
+        ForgedStats.apply(master, ForgedKind.LONGSWORD, Metal.IRON, 100, false, registries);
+        double baseAttack = attack(master);
+        int baseDurability = master.getMaxDamage();
+        java.util.Set<com.metallurgia.forging.ForgeTrait> traits = new java.util.HashSet<>();
+        java.util.Set<Integer> durabilities = new java.util.HashSet<>();
+        for (int i = 0; i < 200; i++) {
+            ItemStack copy = master.copy();
+            com.metallurgia.forging.ForgeVariation.apply(copy, random);
+            var trait = copy.get(ModDataComponents.FORGE_TRAIT.get());
+            helper.assertTrue(trait != null, "Every masterwork has a trait");
+            traits.add(trait);
+            durabilities.add(copy.getMaxDamage());
+            if (trait != com.metallurgia.forging.ForgeTrait.TOUGH) helper.assertTrue(Math.abs(copy.getMaxDamage() / (double) baseDurability - 1) <= 0.09, "Durability within 8%");
+            if (trait != com.metallurgia.forging.ForgeTrait.SHARP) helper.assertTrue(Math.abs(attack(copy) / baseAttack - 1) <= 0.09, "Strength within 8%");
+        }
+        helper.assertTrue(traits.equals(java.util.Set.of(com.metallurgia.forging.ForgeTrait.SHARP, com.metallurgia.forging.ForgeTrait.NIMBLE,
+                com.metallurgia.forging.ForgeTrait.BALANCED, com.metallurgia.forging.ForgeTrait.TOUGH)), "A sword gets the weapon traits: " + traits);
+        helper.assertTrue(durabilities.size() > 5, "They come out different");
+        ItemStack excellent = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
+        ForgedStats.apply(excellent, ForgedKind.LONGSWORD, Metal.IRON, 80, false, registries);
+        com.metallurgia.forging.ForgeVariation.apply(excellent, random);
+        helper.assertFalse(excellent.has(ModDataComponents.FORGE_TRAIT.get()), "An excellent piece varies but has no trait");
+        ItemStack good = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
+        ForgedStats.apply(good, ForgedKind.LONGSWORD, Metal.IRON, 60, false, registries);
+        ItemStack goodBefore = good.copy();
+        com.metallurgia.forging.ForgeVariation.apply(good, random);
+        helper.assertTrue(ItemStack.isSameItemSameComponents(good, goodBefore), "Below excellent nothing changes");
+        ItemStack boots = ModItems.FORGED.get(ForgedKind.BOOTS).toStack();
+        ForgedStats.apply(boots, ForgedKind.BOOTS, Metal.IRON, 100, false, registries);
+        com.metallurgia.forging.ForgeVariation.give(boots, ForgedKind.BOOTS, com.metallurgia.forging.ForgeTrait.LIGHT);
+        helper.assertTrue(boots.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS).modifiers().stream()
+                .anyMatch(e -> e.attribute().equals(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)), "Light boots make you faster");
+        ItemStack pickaxe = ModItems.FORGED.get(ForgedKind.PICKAXE).toStack();
+        ForgedStats.apply(pickaxe, ForgedKind.PICKAXE, Metal.IRON, 100, false, registries);
+        float before = pickaxe.get(net.minecraft.core.component.DataComponents.TOOL).rules().get(1).speed().orElse(0F);
+        com.metallurgia.forging.ForgeVariation.give(pickaxe, ForgedKind.PICKAXE, com.metallurgia.forging.ForgeTrait.SWIFT);
+        helper.assertTrue(pickaxe.get(net.minecraft.core.component.DataComponents.TOOL).rules().get(1).speed().orElse(0F) > before * 1.2F, "A swift pickaxe mines faster");
+        helper.succeed();
+    }
+
     /** A click on the grill takes what the player looks at, whichever it is. */
     @GameTest
     public void grillTakesWhatYouAimAt(GameTestHelper helper) {
@@ -1211,12 +1257,15 @@ public class ModGameTests {
         return 0;
     }
 
-    /** Tempering: colors change every 5 s; a straw blade makes a harder (more damage) but shorter-lived sword than a blue one. */
+    /** Tempering: colors change every 10 s; a straw blade makes a harder (more damage) but shorter-lived sword than a blue one. */
     @GameTest
     public void tempering(GameTestHelper helper) {
         helper.assertTrue(com.metallurgia.forging.Temper.at(0, 0) == com.metallurgia.forging.Temper.STRAW
-                && com.metallurgia.forging.Temper.at(0, 150) == com.metallurgia.forging.Temper.BRONZE
-                && com.metallurgia.forging.Temper.at(0, 10000) == com.metallurgia.forging.Temper.BLUE, "Straw, then bronze after 5 s, blue at the end");
+                && com.metallurgia.forging.Temper.at(0, 150) == com.metallurgia.forging.Temper.STRAW
+                && com.metallurgia.forging.Temper.at(0, 250) == com.metallurgia.forging.Temper.BRONZE
+                && com.metallurgia.forging.Temper.at(0, 10000) == com.metallurgia.forging.Temper.BLUE, "Straw, then bronze after 10 s, blue at the end");
+        helper.assertTrue(com.metallurgia.forging.Temper.secondsToNext(0, 0) == 10 && com.metallurgia.forging.Temper.secondsToNext(0, 190) == 1
+                && com.metallurgia.forging.Temper.secondsToNext(0, 10000) == 0, "It tells how long the color has left");
         var registries = helper.getLevel().registryAccess();
         ItemStack strawBlade = part(Metal.IRON, "longsword_blade", 30, true, 1);
         strawBlade.set(ModDataComponents.TEMPER.get(), com.metallurgia.forging.Temper.STRAW);

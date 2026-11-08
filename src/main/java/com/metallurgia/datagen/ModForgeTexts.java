@@ -82,6 +82,21 @@ public final class ModForgeTexts {
         // ---- tooltips ----
         k("tooltip.metallurgia.crucible.capacity", "%s / %s mB · %s", "%s / %s mB · %s");
         k("tooltip.metallurgia.crucible.ceramic", "cerâmica, aguenta 1.800 °C", "ceramic, holds 1,800 °C");
+        k("tooltip.metallurgia.trait", "%s: %s", "%s: %s");
+        k("metallurgia.temper.progress", "Revenindo: %s · próxima cor em %s s · clique direito com a peça na mão para travar", "Tempering: %s · next color in %s s · right-click with the piece in hand to lock it");
+        k("metallurgia.temper.last", "Revenindo: %s, a última cor", "Tempering: %s, the last color");
+        String[][] traits = {
+                {"sharp", "Afiada", "mais dano", "Sharp", "more damage"}, {"nimble", "Leve", "ataca mais rápido", "Nimble", "attacks faster"},
+                {"balanced", "Equilibrada", "mais alcance", "Balanced", "more reach"}, {"tough", "Resistente", "dura mais", "Tough", "lasts longer"},
+                {"reinforced", "Reforçada", "mais armadura", "Reinforced", "more armor"}, {"light", "Leve", "anda mais rápido", "Light", "moves faster"},
+                {"robust", "Robusta", "mais resistência", "Robust", "more toughness"}, {"firm", "Firme", "menos empurrão", "Firm", "less knockback"},
+                {"swift", "Veloz", "minera mais rápido", "Swift", "mines faster"}, {"durable", "Durável", "dura muito mais", "Durable", "lasts much longer"}};
+        for (String[] trait : traits) {
+            k("trait.metallurgia." + trait[0], trait[1], trait[3]);
+            k("trait.metallurgia." + trait[0] + ".desc", trait[2], trait[4]);
+        }
+        g("mark.variation", "Peças Excelentes e Obras-Primas nunca saem iguais: a força e a durabilidade variam até 8% para mais ou para menos. A Obra-Prima ainda nasce com uma característica sorteada, escrita no item: Afiada, Leve, Reforçada, Veloz e outras.",
+                "Excellent pieces and Masterworks never come out alike: strength and durability vary by up to 8% either way. A Masterwork is also born with a random trait, written on the item: Sharp, Nimble, Reinforced, Swift and others.");
         k("tooltip.metallurgia.crucible.refractory", "refratário, aguenta 5.000 °C", "refractory, holds 5,000 °C");
         k("tooltip.metallurgia.crucible.empty", "Vazio", "Empty");
         k("tooltip.metallurgia.crucible.metal", "%s: %s mB", "%s: %s mB");

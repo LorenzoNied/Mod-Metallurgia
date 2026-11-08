@@ -81,8 +81,8 @@ public final class ModMechanicTexts {
         k("tooltip.metallurgia.temper", "Revenido %s: %s%% de força, %s%% de durabilidade", "%s temper: %s%% strength, %s%% durability");
         k("metallurgia.temper.locked", "Cor travada: %s", "Color locked: %s");
         g("tempering.title", "Revenimento", "Tempering");
-        g("tempering.1", "Com a peça já forjada, reaqueça e jogue na água de novo: ela endurece e muda de cor a cada 5 segundos: palha, bronze, roxo, azul. Clique direito com ela na mão para travar a cor.",
-                "Once the piece is forged, reheat it and plunge it into water again: it hardens and changes color every 5 seconds: straw, bronze, purple, blue. Right-click while holding it to lock the color.");
+        g("tempering.1", "Com a peça já forjada, reaqueça e jogue na água de novo: ela endurece e muda de cor a cada 10 segundos: palha, bronze, roxo, azul. Um aviso na tela mostra a cor e quanto falta para a próxima. Clique direito com ela na mão para travar a cor.",
+                "Once the piece is forged, reheat it and plunge it into water again: it hardens and changes color every 10 seconds: straw, bronze, purple, blue. A message on screen shows the color and how long until the next. Right-click while holding it to lock the color.");
         g("tempering.2", "Palha: +8% de dano e armadura, -15% de durabilidade · Bronze: +4% / -5% · Roxo: +5% de durabilidade · Azul: -4% de dano, +15% de durabilidade. Sem travar, fica azul.",
                 "Straw: +8% damage and armor, -15% durability · Bronze: +4% / -5% · Purple: +5% durability · Blue: -4% damage, +15% durability. Not locked, it ends blue.");
         steps("anim_tempering",
