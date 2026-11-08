@@ -1213,7 +1213,7 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Complementary packs get labPBR and the reflections (to read the mod's maps); a choice the player made is kept, other shaders are not touched. */
+    /** Complementary packs get labPBR (to read the mod's maps); a choice the player made is kept, other shaders are not touched. */
     @GameTest
     public void shaderDefaults(GameTestHelper helper) {
         try {
@@ -1223,12 +1223,11 @@ public class ModGameTests {
             java.nio.file.Files.createFile(dir.resolve("photon.zip"));
             java.nio.file.Files.writeString(dir.resolve("ComplementaryUnbound_r5.6.zip.txt"), "RP_MODE=1\nBLOOM_STRENGTH=0.5\n");
             int written = com.metallurgia.client.ShaderDefaults.apply(dir);
-            helper.assertTrue(written == 2, "Both Complementary packs get what they miss, changed " + written);
+            helper.assertTrue(written == 1, "Only the pack without a choice gets labPBR, changed " + written);
             String fresh = java.nio.file.Files.readString(dir.resolve("ComplementaryReimagined_r5.9.3.zip.txt"));
-            helper.assertTrue(fresh.contains("RP_MODE=3") && fresh.contains("WORLD_SPACE_REFLECTIONS=1"), "labPBR and reflections are set");
+            helper.assertTrue(fresh.contains("RP_MODE=3") && !fresh.contains("WORLD_SPACE_REFLECTIONS"), "labPBR is set (world-space reflections would need Advanced Color Tracing)");
             String own = java.nio.file.Files.readString(dir.resolve("ComplementaryUnbound_r5.6.zip.txt"));
-            helper.assertTrue(own.contains("RP_MODE=1") && !own.contains("RP_MODE=3") && own.contains("BLOOM_STRENGTH=0.5") && own.contains("WORLD_SPACE_REFLECTIONS=1"),
-                    "The player's choices are kept, the missing options are added: " + own);
+            helper.assertTrue(own.equals("RP_MODE=1\nBLOOM_STRENGTH=0.5\n"), "The player's choices are kept: " + own);
             helper.assertFalse(java.nio.file.Files.exists(dir.resolve("photon.zip.txt")), "Other shaders are not touched");
             helper.assertTrue(com.metallurgia.client.ShaderDefaults.apply(dir) == 0, "Nothing more to add the second time");
             // A pack installed while the game runs: set up when Iris loads it.
