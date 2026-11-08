@@ -66,6 +66,11 @@ public class GrillBlockEntity extends BlockEntity {
             return;
         }
         grill.heat = ForgeHeat.grill(level, pos);
+        int step = HeatColor.step(grill.heat);
+        if (state.getValue(GrillBlock.HEAT) != step) { // it glows (and lights the forge) with the heat
+            state = state.setValue(GrillBlock.HEAT, step);
+            level.setBlock(pos, state, 3);
+        }
         // While it slides the chain rattles over the pulley; it stops with a jolt.
         long sliding = level.getGameTime() - grill.slideStart;
         if (sliding >= 0 && sliding < SLIDE_TICKS && sliding % 3 == 0) {

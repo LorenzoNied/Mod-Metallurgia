@@ -62,9 +62,11 @@ public class HearthBlock extends BaseEntityBlock {
         registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(HEAT, 0).setValue(PART, BedPart.SINGLE));
     }
 
+    public static final int LIT_LIGHT = 12;
+
     public static int light(BlockState state) {
         int light = LIGHT[state.getValue(HEAT)];
-        return state.getValue(LIT) ? Math.max(4, light) : light;
+        return state.getValue(LIT) ? Math.max(LIT_LIGHT, light) : light; // a lit fire lights the room at once; the heat takes it to 15
     }
 
     @Override

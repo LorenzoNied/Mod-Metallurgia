@@ -41,16 +41,24 @@ import org.jspecify.annotations.Nullable;
 public class GrillBlock extends BaseEntityBlock {
     /** How the grill is turned (to face the player who hung it). */
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
+    /** How hot it glows ({@link HeatColor#step}), set by the grill entity: a glowing grill gives light. */
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty HEAT =
+            net.minecraft.world.level.block.state.properties.IntegerProperty.create("heat", 0, 6);
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
+    private static final int[] LIGHT = {0, 4, 6, 8, 10, 12, 13};
 
     public GrillBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X));
+        registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(HEAT, 0));
+    }
+
+    public static int light(BlockState state) {
+        return LIGHT[state.getValue(HEAT)];
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AXIS);
+        builder.add(AXIS, HEAT);
     }
 
     /** Not placed like a block: it has to be hung on a pulley (click the pulley with it). */

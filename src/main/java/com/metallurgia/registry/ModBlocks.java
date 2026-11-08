@@ -88,7 +88,8 @@ public final class ModBlocks {
     public static final DeferredBlock<com.metallurgia.forge.CrucibleBlock> LARGE_CRUCIBLE = crucible("large_crucible", com.metallurgia.forge.CrucibleSize.LARGE);
     // The grill hangs from the pulley (click the pulley with it); the crank linked to the pulley by a chain lowers and raises it.
     public static final DeferredBlock<com.metallurgia.forge.GrillBlock> FORGE_GRILL = BLOCKS.registerBlock("forge_grill", com.metallurgia.forge.GrillBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
+                    .lightLevel(com.metallurgia.forge.GrillBlock::light));
     public static final DeferredBlock<com.metallurgia.forge.PulleyBlock> FORGE_PULLEY = BLOCKS.registerBlock("forge_pulley", com.metallurgia.forge.PulleyBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<com.metallurgia.forge.CrankBlock> FORGE_CRANK = BLOCKS.registerBlock("forge_crank", com.metallurgia.forge.CrankBlock::new,

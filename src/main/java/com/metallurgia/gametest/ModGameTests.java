@@ -271,6 +271,8 @@ public class ModGameTests {
             helper.assertTrue(blaze.temperature() > coal.temperature(), "A blaze rod heats faster: " + blaze.temperature() + " vs " + coal.temperature());
             helper.assertTrue(coal.fuel().size() == 7 && !coal.burning().isEmpty(), "One piece burns at a time");
             helper.assertTrue(helper.getBlockState(coalPos).getValue(HearthBlock.LIT), "The block shows it burning");
+            int light = helper.getLevel().getLightEmission(helper.absolutePos(coalPos));
+            helper.assertTrue(light >= HearthBlock.LIT_LIGHT, "A lit forge lights the room: " + light);
             helper.succeed();
         });
     }
@@ -1176,6 +1178,27 @@ public class ModGameTests {
         ItemStack chestplate = armor.apply(4), leggings = armor.apply(3);
         helper.assertTrue(chestplate != null && chestplate.is(ModItems.FORGED.get(ForgedKind.CHESTPLATE).get()), "4 plates + 4 rivets + 2 leather = chestplate");
         helper.assertTrue(leggings != null && leggings.is(ModItems.FORGED.get(ForgedKind.LEGGINGS).get()), "3 plates + 4 rivets + 2 leather = leggings");
+        helper.succeed();
+    }
+
+    /** A Complementary pack without options gets labPBR (to read the mod's reflection maps); one already set up is left alone. */
+    @GameTest
+    public void shaderDefaults(GameTestHelper helper) {
+        try {
+            java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("shaderpacks");
+            java.nio.file.Files.createFile(dir.resolve("ComplementaryReimagined_r5.9.3.zip"));
+            java.nio.file.Files.createFile(dir.resolve("ComplementaryUnbound_r5.6.zip"));
+            java.nio.file.Files.createFile(dir.resolve("photon.zip"));
+            java.nio.file.Files.writeString(dir.resolve("ComplementaryUnbound_r5.6.zip.txt"), "RP_MODE=1\n");
+            int written = com.metallurgia.client.ShaderDefaults.apply(dir);
+            helper.assertTrue(written == 1, "Only the pack without options gets them, wrote " + written);
+            helper.assertTrue(java.nio.file.Files.readString(dir.resolve("ComplementaryReimagined_r5.9.3.zip.txt")).contains("RP_MODE=3"), "labPBR is set");
+            helper.assertTrue(java.nio.file.Files.readString(dir.resolve("ComplementaryUnbound_r5.6.zip.txt")).equals("RP_MODE=1\n"), "The player's options are kept");
+            helper.assertFalse(java.nio.file.Files.exists(dir.resolve("photon.zip.txt")), "Other shaders are not touched");
+            helper.assertTrue(com.metallurgia.client.ShaderDefaults.apply(dir) == 0, "Once only");
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
         helper.succeed();
     }
 
