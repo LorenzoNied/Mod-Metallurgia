@@ -92,6 +92,7 @@ public final class ForgedStats {
         if (temper != null) durability *= 1 + temper.durabilityBonus();
         bonus += SmithSkill.statBonus(skillLevel);
         if (skillLevel >= 40) durability *= 1.10;
+        durability = Math.min(durability, FurnaceConfig.DURABILITY_BONUS_CAP.get()); // quality, water, temper and skill do not pile up without end
 
         stack.set(ModDataComponents.CAST_METAL.get(), metal);
         stack.set(ModDataComponents.PURITY.get(), purity);

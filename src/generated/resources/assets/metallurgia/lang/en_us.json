@@ -769,7 +769,7 @@
   "guide.metallurgia.arrows.title": "Forged Arrows",
   "guide.metallurgia.assembly.1": "The bench is 2 blocks wide. Click it with each forged part (blade, guard, grip, handle, shaft...) to lay it on top; an empty hand takes the last one back.",
   "guide.metallurgia.assembly.2": "When the parts make the item, click with the hammer: drag each part onto its outline (the closer, the better) and drive 3 pins on the yellow. A perfect job = +8 purity; a sloppy one = loose parts (up to -10% durability).",
-  "guide.metallurgia.assembly.3": "The main part's metal sets the numbers; quality multiplies them. A forged piece hardened in water = +10% durability.",
+  "guide.metallurgia.assembly.3": "The main part's metal sets the numbers; quality multiplies them. A forged piece hardened in water = +10% durability. All together, quality, water, temper and the smith's level multiply durability by 1.6 at most.",
   "guide.metallurgia.assembly.skill": "Assembling gets easier with practice: from smith level 5 on, each level makes the zone wider and the marker slower. The hammer helps even more: the better its metal and purity, the wider the zone and the slower everything goes. On armor the rivets stay lit longer; at the archery bench you get longer to hit the beat.",
   "guide.metallurgia.assembly.title": "Weapon and Tool Bench",
   "guide.metallurgia.bellows.1": "The Tuyere is a stone with a pipe: put it against the Forge Hearth.",

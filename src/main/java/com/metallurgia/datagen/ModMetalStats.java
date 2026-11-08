@@ -19,6 +19,8 @@ import net.minecraft.world.level.block.Block;
  */
 public final class ModMetalStats {
     // Pickaxe level of each metal (see MiningTier): what its tools cannot mine.
+    private static final int IRON_DURABILITY = 250, IRON_ARMOR_DURABILITY = 15;
+    private static final float ABOVE_IRON = 0.4F;
     private static final TagKey<Block> GOLD = BlockTags.INCORRECT_FOR_GOLD_TOOL;
     private static final TagKey<Block> COPPER = BlockTags.INCORRECT_FOR_COPPER_TOOL;
     private static final TagKey<Block> L1 = MiningTier.STONE.incorrect();
@@ -105,9 +107,14 @@ public final class ModMetalStats {
                             TagKey<Block> incorrect, int helmet, int chest, int legs, int boots, float toughness, float knockback,
                             int armorDurability, float movement, float undeadProtection, int fire, float undeadMultiplier,
                             float lifesteal, float knockbackBonus) {
-        context.register(ModRegistries.statsKey(metal), new MetalStats(durability, speed, attack, enchant, incorrect,
-                List.of(helmet, chest, legs, boots), toughness, knockback, armorDurability, movement, undeadProtection,
+        context.register(ModRegistries.statsKey(metal), new MetalStats(tamed(durability, IRON_DURABILITY), speed, attack, enchant, incorrect,
+                List.of(helmet, chest, legs, boots), toughness, knockback, tamed(armorDurability, IRON_ARMOR_DURABILITY), movement, undeadProtection,
                 fire, undeadMultiplier, lifesteal, knockbackBonus));
+    }
+
+    /** Iron and below stay as they are; above iron, only {@link #ABOVE_IRON} of what a metal has over iron counts. */
+    private static int tamed(int value, int iron) {
+        return value <= iron ? value : iron + Math.round((value - iron) * ABOVE_IRON);
     }
 
     private ModMetalStats() {}

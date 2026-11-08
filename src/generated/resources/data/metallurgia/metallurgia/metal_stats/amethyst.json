@@ -5,9 +5,9 @@
     4,
     2
   ],
-  "armor_durability": 16,
+  "armor_durability": 15,
   "attack_bonus": 2.5,
-  "durability": 350,
+  "durability": 290,
   "enchantability": 22,
   "incorrect_blocks": "#minecraft:incorrect_for_iron_tool",
   "mining_speed": 7.0,

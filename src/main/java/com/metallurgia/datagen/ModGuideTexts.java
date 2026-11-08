@@ -102,7 +102,7 @@ public final class ModGuideTexts {
                 "The bench is 2 blocks wide. Click it with each forged part (blade, guard, grip, handle, shaft...) to lay it on top; an empty hand takes the last one back.");
         t("assembly.2", "Quando as partes formam o item, clique com o martelo: arraste cada parte até o seu contorno (quanto mais perto, melhor) e crave 3 pinos no amarelo. Montagem perfeita = +8 de pureza; malfeita = partes frouxas (até -10% de durabilidade).",
                 "When the parts make the item, click with the hammer: drag each part onto its outline (the closer, the better) and drive 3 pins on the yellow. A perfect job = +8 purity; a sloppy one = loose parts (up to -10% durability).");
-        t("assembly.3", "O metal da peça principal decide os números; a qualidade multiplica. Peça forjada endurecida na água = +10% de durabilidade.", "The main part's metal sets the numbers; quality multiplies them. A forged piece hardened in water = +10% durability.");
+        t("assembly.3", "O metal da peça principal decide os números; a qualidade multiplica. Peça forjada endurecida na água = +10% de durabilidade. Somados, qualidade, água, revenido e nível do ferreiro multiplicam a durabilidade por no máximo 1,6.", "The main part's metal sets the numbers; quality multiplies them. A forged piece hardened in water = +10% durability. All together, quality, water, temper and the smith's level multiply durability by 1.6 at most.");
 
         t("weapons.title", "Armas", "Weapons");
         t("weapons.1", "Cada arma tem uma habilidade. Armas de duas mãos ficam lentas com algo na outra mão.",

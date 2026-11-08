@@ -769,7 +769,7 @@
   "guide.metallurgia.arrows.title": "Flechas Forjadas",
   "guide.metallurgia.assembly.1": "A bancada ocupa 2 blocos. Clique nela com cada parte forjada (lâmina, guarda, empunhadura, cabo, haste...) para pôr em cima; mão vazia tira a última.",
   "guide.metallurgia.assembly.2": "Quando as partes formam o item, clique com o martelo: arraste cada parte até o seu contorno (quanto mais perto, melhor) e crave 3 pinos no amarelo. Montagem perfeita = +8 de pureza; malfeita = partes frouxas (até -10% de durabilidade).",
-  "guide.metallurgia.assembly.3": "O metal da peça principal decide os números; a qualidade multiplica. Peça forjada endurecida na água = +10% de durabilidade.",
+  "guide.metallurgia.assembly.3": "O metal da peça principal decide os números; a qualidade multiplica. Peça forjada endurecida na água = +10% de durabilidade. Somados, qualidade, água, revenido e nível do ferreiro multiplicam a durabilidade por no máximo 1,6.",
   "guide.metallurgia.assembly.skill": "Montar fica mais fácil com a prática: do nível 5 de ferreiro em diante, cada nível deixa a faixa maior e o marcador mais lento. O martelo ajuda ainda mais: quanto melhor o metal e a pureza dele, maior a faixa e mais devagar tudo anda. Na armadura, os rebites ficam acesos por mais tempo; na arquearia, o tempo para acertar o ritmo aumenta.",
   "guide.metallurgia.assembly.title": "Bancada de Armas e Ferramentas",
   "guide.metallurgia.bellows.1": "A Ventaneira é uma pedra com um tubo: encoste-a no Chão da Forja.",

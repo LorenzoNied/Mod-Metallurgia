@@ -1186,6 +1186,13 @@ public class ModGameTests {
         // Excellent (purity 80) and quenched: 250 x 1.35 x 1.10 = 371 uses.
         ItemStack fine = AssemblyRecipe.find(List.of(part(Metal.IRON, "pickaxe_head", 80, true, 1), new ItemStack(ModItems.WOODEN_HANDLE.get())), registries);
         helper.assertTrue(fine != null && fine.getMaxDamage() == 371, "Excellent quenched pickaxe should have 371 uses, got " + (fine == null ? "none" : fine.getMaxDamage()));
+        var durabilityRegistries = helper.getLevel().registryAccess();
+        ItemStack steelPick = ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.PICKAXE).toStack();
+        com.metallurgia.forging.ForgedStats.apply(steelPick, com.metallurgia.forging.ForgedKind.PICKAXE, Metal.STEEL, 30, false, durabilityRegistries);
+        helper.assertTrue(steelPick.getMaxDamage() == 390, "Above iron only 40% of the difference counts: 390 uses, got " + steelPick.getMaxDamage());
+        ItemStack bestPick = ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.PICKAXE).toStack();
+        com.metallurgia.forging.ForgedStats.apply(bestPick, com.metallurgia.forging.ForgedKind.PICKAXE, Metal.IRON, 100, true, 0, com.metallurgia.forging.Temper.BLUE, 50, durabilityRegistries);
+        helper.assertTrue(bestPick.getMaxDamage() == 400, "All the bonuses together stop at x1.6: 400 uses, got " + bestPick.getMaxDamage());
 
         // Iron longsword, Common: (3 + 2) x 1.15 = 5.75 attack.
         ItemStack sword = AssemblyRecipe.find(List.of(part(Metal.IRON, "longsword_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1),
