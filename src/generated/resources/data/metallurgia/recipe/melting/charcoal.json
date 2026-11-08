@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 10,
+  "ingredient": "minecraft:charcoal",
+  "metal": "metallurgia:carbon"
+}

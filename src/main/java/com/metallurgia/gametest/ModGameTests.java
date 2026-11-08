@@ -304,6 +304,38 @@ public class ModGameTests {
         });
     }
 
+    /** Coal is the carbon (coal dust no longer goes in); sneaking with an empty hand takes back the last unmelted piece, a hot one only with tongs. */
+    @GameTest
+    public void crucibleGivesPiecesBack(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var carbon = Crucibles.meltOf(new ItemStack(Items.COAL), level);
+        helper.assertTrue(carbon != null && carbon.metal() == Metal.CARBON && carbon.amount() == 10, "Coal is 10 mB of carbon");
+        helper.assertTrue(Crucibles.meltOf(new ItemStack(Items.CHARCOAL), level) != null, "So is charcoal");
+        helper.assertTrue(Crucibles.meltOf(new ItemStack(ModItems.COAL_DUST.get()), level) == null, "Coal dust does not go in");
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        var hearth = helper.getBlockEntity(pos, HearthBlockEntity.class);
+        ItemStack crucible = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack();
+        Crucibles.insert(level, crucible, new ItemStack(Items.IRON_INGOT));
+        Crucibles.insert(level, crucible, new ItemStack(Items.RAW_IRON));
+        hearth.setCrucible(crucible);
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.setShiftKeyDown(true);
+        BlockPos at = helper.absolutePos(pos);
+        com.metallurgia.forge.ForgeInteractions.useEmpty(hearth, level, at, player);
+        helper.assertTrue(player.getInventory().countItem(Items.RAW_IRON) == 1 && Crucibles.contents(hearth.crucible()).solids().size() == 1,
+                "The last piece comes back out, the crucible stays on the forge");
+        var c = Crucibles.contents(hearth.crucible());
+        hearth.crucible().set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(c.solids(), c.liquid(), 900, level.getGameTime(), 0, 0, 0, 0));
+        com.metallurgia.forge.ForgeInteractions.useEmpty(hearth, level, at, player);
+        helper.assertTrue(player.getInventory().countItem(Items.IRON_INGOT) == 0, "Hot, without tongs: it burns and stays in");
+        player.getInventory().add(ModItems.TONGS.toStack());
+        com.metallurgia.forge.ForgeInteractions.useEmpty(hearth, level, at, player);
+        helper.assertTrue(player.getInventory().countItem(Items.IRON_INGOT) == 1 && Crucibles.contents(hearth.crucible()).solids().isEmpty(),
+                "With tongs in the inventory the hot piece comes out");
+        helper.succeed();
+    }
+
     /** 10 copper ingots and 1 tin ingot melted in a large crucible turn into 990 mB of bronze. */
     @GameTest
     public void crucibleAlloy(GameTestHelper helper) {

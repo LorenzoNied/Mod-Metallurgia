@@ -143,7 +143,7 @@ public final class GuideBook {
                     text("bellows.1"), recipe("tuyere"),
                     text("bellows.2"), recipe("bellows")),
             chapter("alloys", () -> ModItems.INGOTS.get(Metal.BRONZE).toStack(),
-                    text("alloys.1"), recipe("coal_dust_from_coal"), text("alloys.3"), new AlloyHints(), note("alloys", 5), note("alloys.heat", 12)),
+                    text("alloys.1"), text("alloys.3"), new AlloyHints(), note("alloys", 5), note("alloys.heat", 12)),
             chapter("molds", () -> ModItems.SHAPING_TABLE.toStack(),
                     text("molds.1"), recipe("shaping_table"),
                     text("molds.2"), recipe("refractory_clay_ball"),
@@ -210,8 +210,7 @@ public final class GuideBook {
                     recipe("forge_grill"), recipe("forge_pulley"), recipe("forge_crank"), recipe("tuyere"),
                     recipe("bellows"), recipe("tongs"),
                     recipe("smith_hammer"), recipe("forging_anvil"), recipe("smithing_bench"), recipe("archery_bench"), recipe("drawplate"),
-                    recipe("crusher"), recipe("lapidary_table"), recipe("chisel"), recipe("coal_dust_from_coal"),
-                    recipe("coal_dust_from_charcoal"), recipe("brasanium_dust"))
+                    recipe("crusher"), recipe("lapidary_table"), recipe("chisel"), recipe("brasanium_dust"))
     );
 
     /** Every recipe id the book shows (the server sends these when the book opens). */

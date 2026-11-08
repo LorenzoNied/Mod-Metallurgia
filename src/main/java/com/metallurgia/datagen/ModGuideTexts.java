@@ -53,8 +53,8 @@ public final class ModGuideTexts {
                 "Put the Bellows against it and click: each puff goes to every joined hearth (+9% per click, up to +30%). Stop and the extra fades.");
 
         t("alloys.title", "Ligas", "Alloys");
-        t("alloys.1", "Derreta os metais juntos no mesmo cadinho, na proporção certa. Carbono = pó de carvão:",
-                "Melt metals together in the same crucible, in the right proportion. Carbon = coal dust:");
+        t("alloys.1", "Derreta os metais juntos no mesmo cadinho, na proporção certa. Carbono = carvão ou carvão vegetal (10 mB cada), posto no cadinho fora da forja; na forja ele vira combustível.",
+                "Melt metals together in the same crucible, in the right proportion. Carbon = coal or charcoal (10 mB each), put in the crucible away from the forge; on the forge it is fuel.");
         t("alloys.3", "Quando tudo derrete na proporção e no calor da liga, o metal vira a liga.", "When everything is molten in proportion and hot enough for the alloy, it turns into the alloy.");
 
         t("parts.title", "Cabos, Hastes e Empunhaduras", "Handles, Shafts and Grips");

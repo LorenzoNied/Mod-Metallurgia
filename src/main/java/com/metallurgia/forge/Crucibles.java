@@ -38,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * Everything a crucible does. A crucible is an item ({@link CrucibleItem}) whose contents travel
  * with it ({@link CrucibleContents}); whatever holds it (a hearth, the heating slab, the grill, the
  * ground, a pair of tongs) calls {@link #tick} with the heat it gives.
- * - It takes raw ore, crushed ore and ingots (and coal dust for steel; cast pieces and forged items
+ * - It takes raw ore, crushed ore and ingots (and coal or charcoal, the carbon for steel; cast pieces and forged items
  *   to recycle them), never blocks, up to its capacity.
  * - Its temperature follows the heat of the forge; out of the forge it cools down.
  * - Pieces above their melting point melt one after the other into the liquid; metals in the right
@@ -118,7 +118,7 @@ public final class Crucibles {
         Metal crystal = com.metallurgia.forging.Fusions.crystalOf(stack);
         if (crystal != null) return new Melt(crystal, 90); // the six crystals: only for a fusion
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        boolean allowed = path.startsWith("raw_") || path.startsWith("crushed_") || path.endsWith("_ingot") || stack.is(ModItems.COAL_DUST.get())
+        boolean allowed = path.startsWith("raw_") || path.startsWith("crushed_") || path.endsWith("_ingot") || stack.is(net.minecraft.world.item.Items.COAL) || stack.is(net.minecraft.world.item.Items.CHARCOAL)
                 || stack.isDamageableItem(); // vanilla tools and armor: recycling
         if (!allowed) return null;
         Optional<RecipeHolder<MeltingRecipe>> recipe = MELTING.getRecipeFor(new SingleRecipeInput(stack), level);

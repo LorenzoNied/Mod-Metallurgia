@@ -39,9 +39,10 @@ public final class ModForgeTexts {
         // ---- messages (over the hotbar) ----
         k("metallurgia.crucible.too_big", "Esse cadinho não cabe aqui: no Chão da Forja sozinho só vai o pequeno.", "This crucible does not fit here: a single hearth only takes the small one.");
         k("metallurgia.crucible.full", "O cadinho está cheio.", "The crucible is full.");
-        k("metallurgia.crucible.not_meltable", "Isso não vai no cadinho: só minério bruto, triturado, lingote, pó de carvão e peças.",
-                "That does not go in a crucible: only raw ore, crushed ore, ingots, coal dust and pieces.");
+        k("metallurgia.crucible.not_meltable", "Isso não vai no cadinho: só minério bruto, triturado, lingote, carvão e peças.",
+                "That does not go in a crucible: only raw ore, crushed ore, ingots, coal and pieces.");
         k("metallurgia.crucible.hot", "Está quente! Pegue com a Tenaz.", "It is hot! Take it with Tongs.");
+        k("metallurgia.crucible.need_tongs", "Está quente! Tenha uma Tenaz no inventário para tirar a peça.", "It is hot! Keep Tongs in your inventory to take the piece out.");
         k("metallurgia.hearth.full", "Está cheio (8 peças num Chão da Forja, 64 num leito 3x3).", "It is full (8 pieces on a hearth, 64 on a 3x3 bed).");
         k("metallurgia.hearth.crucible_taken", "O leito já tem um cadinho no meio.", "The bed already has a crucible in its middle.");
         k("metallurgia.hearth.crucible_there", "Há um cadinho aí: tire-o para pôr peças nas brasas.", "There is a crucible there: take it out to lay pieces on the embers.");
@@ -101,8 +102,8 @@ public final class ModForgeTexts {
         g("crucible.title", "O Cadinho", "The Crucible");
         g("crucible.1", "Pequeno: 3 lingotes (ferramentas e lâminas curtas) · médio: 6 (armas grandes) · grande: 12 (placas de armadura e blocos). Cerâmica aguenta 1.800 °C; refratário, 4.000 °C.",
                 "Small: 3 ingots (tools and short blades) · medium: 6 (big weapons) · large: 12 (armor plates and blocks). Ceramic holds 1,800 °C; refractory, 4,000 °C.");
-        g("crucible.2", "Clique com minério bruto, triturado ou lingote (agachado: vários). Blocos não entram. Pó de carvão é o carbono do aço; peças e itens forjados voltam a metal. O bruto rende 90 mB e solta escória; triturado rende mais.",
-                "Click with raw ore, crushed ore or ingots (sneaking: several). Blocks do not go in. Coal dust is the carbon for steel; pieces and forged items turn back into metal. Raw ore gives 90 mB and leaves slag; crushed ore gives more.");
+        g("crucible.2", "Clique com minério bruto, triturado ou lingote (agachado: vários). Blocos não entram. Carvão é o carbono do aço (na forja ele vira combustível: ponha no cadinho fora dela); peças e itens forjados voltam a metal. O bruto rende 90 mB e solta escória; triturado rende mais. Agachado com a mão vazia, você tira de volta a última peça que ainda não derreteu (quente: tenha a Tenaz no inventário).",
+                "Click with raw ore, crushed ore or ingots (sneaking: several). Blocks do not go in. Coal is the carbon for steel (on the forge it is fuel: put it in the crucible away from it); pieces and forged items turn back into metal. Raw ore gives 90 mB and leaves slag; crushed ore gives more. Sneaking with an empty hand takes back the last piece that has not melted (hot: keep Tongs in your inventory).");
         g("crucible.3", "Leve-o à forja. As peças derretem uma a uma e o metal aparece líquido; quando tudo derrete, ele borbulha.",
                 "Take it to the forge. The pieces melt one by one and the metal shows liquid; when everything has melted, it bubbles.");
         g("crucible.4", "Quente, só com a Tenaz: clique no cadinho para segurar, clique no molde para despejar. Fora do fogo ele esfria e o metal endurece. Com a mão você se queima.",

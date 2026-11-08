@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * A crucible standing on the ground (placed from a crucible item or set down by tongs). It cools
  * down there. Click it with ore or ingots to fill it, with water to cool it, with tongs to carry it
- * (hot or not); with an empty hand it is picked up (only when cold), sneaking takes the last piece out.
+ * (hot or not); with an empty hand it is picked up (only when cold), sneaking takes the last piece out (hot: with tongs).
  * Drawn by CrucibleRenderer (walls, the pieces inside, the liquid metal, cracks).
  */
 public class CrucibleBlock extends BaseEntityBlock {
@@ -81,20 +81,6 @@ public class CrucibleBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucible)) return InteractionResult.PASS;
-        if (player.isSecondaryUseActive()) { // sneaking: the last piece back (before it melts)
-            if (level instanceof ServerLevel server) {
-                if (Crucibles.isHot(crucible.crucible(), level.getGameTime()) && !player.isCreative()) {
-                    com.metallurgia.casting.HotPieceItem.burn(player);
-                } else {
-                    ItemStack taken = Crucibles.takeLast(server, crucible.crucible());
-                    if (!taken.isEmpty()) {
-                        crucible.setCrucible(crucible.crucible());
-                        player.getInventory().placeItemBackInInventory(taken, Prediction.SERVER_ONLY);
-                    }
-                }
-            }
-            return InteractionResult.SUCCESS;
-        }
         InteractionResult result = ForgeInteractions.useEmpty(crucible, level, pos, player);
         return result == null ? InteractionResult.PASS : result;
     }

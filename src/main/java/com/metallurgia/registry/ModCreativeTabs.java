@@ -54,7 +54,6 @@ public final class ModCreativeTabs {
                 }
                 output.accept(ModItems.COKE);
                 output.accept(ModItems.BRASANIUM_DUST);
-                output.accept(ModItems.COAL_DUST);
             })
             .build());
 

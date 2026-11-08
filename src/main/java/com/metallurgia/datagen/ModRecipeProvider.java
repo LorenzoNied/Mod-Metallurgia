@@ -183,8 +183,6 @@ public class ModRecipeProvider extends RecipeProvider {
         metalworking(ModItems.CRUSHER.get(), 1).row("SFFS").row("SIIS").row("SSSS")
                 .key('S', Items.COBBLESTONE).key('F', Items.FLINT).key('I', Items.IRON_INGOT).save("crusher");
         metalworking(ModItems.BRASANIUM_DUST.get(), 2).add(ModItems.RAW.get(Metal.BRASANIUM).get(), 1).save("brasanium_dust");
-        metalworking(ModItems.COAL_DUST.get(), 2).add(Items.COAL, 1).save("coal_dust_from_coal");
-        metalworking(ModItems.COAL_DUST.get(), 2).add(Items.CHARCOAL, 1).save("coal_dust_from_charcoal");
 
         // Air for the fire.
         metalworking(ModItems.BELLOWS.get(), 1).row("PPPP").row("LLLL").row("PPPP")
@@ -322,7 +320,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
     /**
      * What melts in a crucible, in mB: ingot 90, raw ore 90 (bismuth 110: rich ore), crushed ore 60
-     * (2 per raw ore = 120, the reward for crushing), coal dust 10 of carbon, vanilla tools and armor
+     * (2 per raw ore = 120, the reward for crushing), coal and charcoal 10 of carbon, vanilla tools and armor
      * half of their ingots. Blocks and nuggets do not go into a crucible.
      */
     private void meltingRecipes() {
@@ -337,8 +335,9 @@ public class ModRecipeProvider extends RecipeProvider {
         }
         // Crushed ore: 2 per raw ore, 60 each (washing it instead gives more metal).
         ModItems.CRUSHED.forEach((metal, item) -> melting(getItemName(item.get()), item.get(), metal, metal == Metal.BISMUTH ? 75 : 60));
-        // Carbon for steel and tungsten carbide: 1 coal dust = 10 mB.
-        melting("coal_dust", ModItems.COAL_DUST.get(), Metal.CARBON, 10);
+        // Carbon for steel and tungsten carbide: 1 coal or charcoal = 10 mB.
+        melting("coal", Items.COAL, Metal.CARBON, 10);
+        melting("charcoal", Items.CHARCOAL, Metal.CARBON, 10);
         vanillaMelting(Metal.IRON, Items.IRON_INGOT, Items.RAW_IRON);
         vanillaMelting(Metal.GOLD, Items.GOLD_INGOT, Items.RAW_GOLD);
         vanillaMelting(Metal.COPPER, Items.COPPER_INGOT, Items.RAW_COPPER);

@@ -31,7 +31,8 @@ import org.jspecify.annotations.Nullable;
  * - tongs: take the crucible (hot or not), or put down the one they hold;
  * - ore, ingots...: into the crucible;
  * - a water bucket or bottle: cools the crucible at once (a hot ceramic one may crack);
- * - an empty hand: takes a cold crucible; a hot one burns.
+ * - an empty hand: takes a cold crucible; a hot one burns;
+ * - sneaking with an empty hand: takes back the last piece that has not melted (a hot crucible needs tongs in the inventory).
  */
 public final class ForgeInteractions {
     private ForgeInteractions() {}
@@ -105,10 +106,24 @@ public final class ForgeInteractions {
         return InteractionResult.SUCCESS;
     }
 
-    /** A click with an empty hand: takes the crucible (cold), or burns. Null if there is no crucible. */
+    /** A click with an empty hand: takes the crucible (cold), or burns; sneaking takes a piece back out. Null if there is no crucible. */
     public static @Nullable InteractionResult useEmpty(CrucibleHolder holder, Level level, BlockPos pos, Player player) {
         ItemStack current = holder.crucible();
         if (current.isEmpty()) return null;
+        if (player.isSecondaryUseActive() && !Crucibles.contents(current).solids().isEmpty()) {
+            if (level instanceof ServerLevel server) {
+                if (Crucibles.isHot(current, level.getGameTime()) && !player.isCreative() && !TongsItem.hasTongs(player)) {
+                    HotPieceItem.burn(player);
+                    tell(player, "metallurgia.crucible.need_tongs");
+                } else {
+                    ItemStack taken = Crucibles.takeLast(server, current);
+                    holder.setCrucible(current);
+                    player.getInventory().placeItemBackInInventory(taken, Prediction.SERVER_ONLY);
+                    level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.6F, 1.3F);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (!level.isClientSide()) {
             if (Crucibles.isHot(current, level.getGameTime()) && !player.isCreative()) {
                 HotPieceItem.burn(player);
@@ -127,7 +142,7 @@ public final class ForgeInteractions {
         if (stack.getItem() instanceof com.metallurgia.accessory.AccessoryItem) return false; // hair, capes and wings do not melt
         if (stack.has(ModDataComponents.CAST_METAL.get())) return true;
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        return path.startsWith("raw_") || path.startsWith("crushed_") || path.endsWith("_ingot") || path.equals("coal_dust")
+        return path.startsWith("raw_") || path.startsWith("crushed_") || path.endsWith("_ingot") || stack.is(Items.COAL) || stack.is(Items.CHARCOAL)
                 || path.endsWith("_nugget") || path.startsWith("rough_");
     }
 

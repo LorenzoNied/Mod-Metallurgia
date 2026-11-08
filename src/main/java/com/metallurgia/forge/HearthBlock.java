@@ -120,7 +120,7 @@ public class HearthBlock extends BaseEntityBlock {
         HearthBlockEntity hearth = clicked.master();
         pos = hearth.getBlockPos();
         GrillBlockEntity grill = loweredGrill(level, hearth);
-        if (grill != null && (Crucibles.isCrucible(stack) || com.metallurgia.casting.TongsItem.isTongs(stack) || ForgeInteractions.mightMelt(stack)
+        if (grill != null && (Crucibles.isCrucible(stack) || com.metallurgia.casting.TongsItem.isTongs(stack) || ForgeInteractions.mightMelt(stack) && ModDataMaps.fuel(stack) == null // coal on the forge is fuel
                 || Reheat.canReheat(stack) || ForgeInteractions.isWater(stack) && grill.hasCrucible())) {
             return GrillBlock.interact(grill, stack, level, player, hand, hit.getLocation());
         }
