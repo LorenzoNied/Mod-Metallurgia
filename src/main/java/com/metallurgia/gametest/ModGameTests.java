@@ -821,6 +821,8 @@ public class ModGameTests {
         helper.assertTrue(com.metallurgia.guide.GuideProgress.discovered(player).size() == found.size(), "Materials should be found only once");
 
         helper.assertTrue(GuideBook.unlocked("gems", 1, found, false), "Finding a gem should open the gems chapter at level 1");
+        helper.assertFalse(GuideBook.unlocked("netherite_forge", 50, found, false), "No smith level opens the Netherite Forge");
+        helper.assertTrue(GuideBook.unlocked("netherite_forge", 1, List.of("flag:netherite_scrap"), false), "A netherite scrap does");
         helper.assertFalse(GuideBook.unlocked("damascus", 19, found, false), "Damascus needs smith level 20");
         helper.assertTrue(GuideBook.unlocked("damascus", 20, found, false), "Damascus opens at smith level 20");
         helper.assertTrue(GuideBook.unlocked("legendary", 1, List.of(), true), "Creative opens everything");

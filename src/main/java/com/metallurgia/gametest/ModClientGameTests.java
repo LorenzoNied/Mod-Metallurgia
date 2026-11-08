@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * (build/clientgametest/screenshots). Used to check the book's pictures by eye.
  */
 public class ModClientGameTests implements FabricClientGameTest {
-    private static final List<String> CHAPTERS = List.of("forge", "heat", "crucible", "forges", "alloys", "weapons", "armor_bench", "armor", "gems", "fusions", "sharpening", "cosmetics");
+    private static final List<String> CHAPTERS = List.of("forge", "heat", "crucible", "forges", "netherite_forge", "alloys", "weapons", "armor_bench", "armor", "gems", "fusions", "sharpening", "cosmetics");
 
     public ModClientGameTests() {}
 
@@ -253,6 +253,37 @@ public class ModClientGameTests implements FabricClientGameTest {
                 context.waitTicks(20);
                 context.takeScreenshot("metallurgia_specimens_" + group);
             }
+            // Netherite forges with lava: a bed and a 1x1, with a crucible standing in it.
+            BlockPos lavaBed = world.getServer().computeOnServer(server -> {
+                ServerLevel level = server.overworld();
+                BlockPos base = server.getPlayerList().getPlayers().getFirst().blockPosition().north(50);
+                for (BlockPos p : BlockPos.betweenClosed(base.offset(-4, -1, -4), base.offset(9, 6, 8))) {
+                    level.setBlockAndUpdate(p, p.getY() == base.getY() - 1 ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState());
+                }
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) level.setBlockAndUpdate(base.offset(dx, 0, dz), ModBlocks.NETHERITE_HEARTH.get().defaultBlockState());
+                }
+                level.setBlockAndUpdate(base.offset(4, 0, 0), ModBlocks.NETHERITE_HEARTH.get().defaultBlockState());
+                return base;
+            });
+            context.waitTicks(10);
+            world.getServer().computeOnServer(server -> {
+                ServerLevel level = server.overworld();
+                if (level.getBlockEntity(lavaBed) instanceof com.metallurgia.forge.HearthBlockEntity bed) {
+                    for (int i = 0; i < 4; i++) bed.addFuel(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
+                    bed.ignite();
+                    bed.setCrucible(ModItems.REFRACTORY_CRUCIBLES.get(com.metallurgia.forge.CrucibleSize.SMALL).toStack());
+                }
+                if (level.getBlockEntity(lavaBed.offset(4, 0, 0)) instanceof com.metallurgia.forge.HearthBlockEntity single) {
+                    single.addFuel(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
+                    single.addFuel(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
+                    single.ignite();
+                }
+                return lavaBed;
+            });
+            look(world, lavaBed, 2.0, 3.2, 5.5, 180, 35);
+            context.waitTicks(30);
+            context.takeScreenshot("metallurgia_netherite_lava");
             // The workbenches in a row.
             BlockPos benches = world.getServer().computeOnServer(server -> {
                 ServerLevel level = server.overworld();
@@ -492,6 +523,10 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openFirstResult());
             context.waitTicks(5);
             context.takeScreenshot("metallurgia_book_search_open");
+            // A search that finds recipes opens them, each by itself: every iron one, standing still.
+            context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).search("Ferro"));
+            context.waitTicks(5);
+            context.takeScreenshot("metallurgia_book_search_recipes");
             context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).search(""));
             for (String chapter : CHAPTERS) {
                 context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openChapter(chapter));

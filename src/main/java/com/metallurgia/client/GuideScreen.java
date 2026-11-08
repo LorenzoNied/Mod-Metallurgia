@@ -107,6 +107,11 @@ public class GuideScreen extends Screen {
     private final List<String> pageText = new ArrayList<>();
     private final List<Integer> results = new ArrayList<>(), resultPage = new ArrayList<>();
     private List<Integer> allRows = List.of();
+    /** The pages of the book itself; the pages of what a search found come after them, from searchStart (-1: none). */
+    private int bookPages, searchStart = -1, foundRecipes;
+    /** Where the book was open when the search began, to go back when it is cleared (-1: not searching). */
+    private int beforeSearch = -1;
+    private static final int MAX_FOUND = 150;
     // Book geometry, computed in init().
     private int bookX, bookY, bookW, bookH, pageW, pageH, leftPageX, rightPageX, pageY;
     private @Nullable ItemStack hovered;
@@ -206,7 +211,10 @@ public class GuideScreen extends Screen {
         leftPageX = pagesX;
         rightPageX = pagesX + pageW + MARGIN;
         pageY = bookY + MARGIN;
+        boolean wasOnResults = onResults();
         layoutPages();
+        bookPages = pages.size();
+        searchStart = -1;
         indexPages();
         spread = Math.min(spread, Math.max(0, (pages.size() - 1) & ~1));
         search = new net.minecraft.client.gui.components.EditBox(font, bookX + 10, bookY + 8, SIDEBAR_W - 34, 13, Component.translatable("guide.metallurgia.search"));
@@ -217,9 +225,13 @@ public class GuideScreen extends Screen {
             query = text;
             sidebarScroll = 0;
             findMatches();
+            buildFoundPages();
+            showSearch();
         });
         addRenderableWidget(search);
         findMatches();
+        buildFoundPages();
+        if (wasOnResults && searchStart >= 0) spread = searchStart;
         noteBoxes.clear(); // the screen's widgets were cleared: the boxes are made again when their page shows
     }
 
@@ -275,7 +287,7 @@ public class GuideScreen extends Screen {
         if (q.isEmpty()) return;
         for (int i = 0; i < shown.size() && i < chapterStart.size(); i++) {
             if (shown.get(i).locked()) continue;
-            int from = Math.max(0, chapterStart.get(i)), to = i + 1 < chapterStart.size() ? chapterStart.get(i + 1) : pages.size();
+            int from = Math.max(0, chapterStart.get(i)), to = i + 1 < chapterStart.size() ? chapterStart.get(i + 1) : bookPages;
             for (int p = from; p < to && p < pageText.size(); p++) {
                 if (pageText.get(p).contains(q)) {
                     results.add(i);
@@ -286,9 +298,90 @@ public class GuideScreen extends Screen {
         }
     }
 
-    /** The chapters in the list: all of them, or while searching the ones that match. */
+    /** The chapters in the list: all of them, or while searching the ones that match (after a row, -1, for the recipes found). */
     private List<Integer> rows() {
-        return query.isBlank() ? allRows : results;
+        if (query.isBlank()) return allRows;
+        if (searchStart < 0) return results;
+        List<Integer> rows = new ArrayList<>(results.size() + 1);
+        rows.add(-1);
+        rows.addAll(results);
+        return rows;
+    }
+
+    private boolean onResults() {
+        return searchStart >= 0 && spread >= searchStart;
+    }
+
+    /** The first page and one past the last page of what is open: the book, or what the search found. */
+    private int firstPage() {
+        return onResults() ? searchStart : 0;
+    }
+
+    private int endPage() {
+        return onResults() || searchStart < 0 ? pages.size() : searchStart;
+    }
+
+    /**
+     * Every recipe of the open chapters whose result has the search in its name, each by itself and standing still: searching
+     * "iron" shows each iron recipe once, in iron, never a recipe that keeps changing metal. They go on pages after the book's.
+     */
+    private void buildFoundPages() {
+        if (pages.size() > bookPages) pages.subList(bookPages, pages.size()).clear();
+        searchStart = -1;
+        foundRecipes = 0;
+        String q = plain(query.strip());
+        if (q.length() < 2) return;
+        Set<String> already = new HashSet<>();
+        List<java.util.function.Consumer<Layout>> found = new ArrayList<>();
+        for (int i = 0; i < shown.size() && i < chapterStart.size() && found.size() < MAX_FOUND; i++) {
+            if (shown.get(i).locked()) continue;
+            int from = Math.max(0, chapterStart.get(i)), to = i + 1 < chapterStart.size() ? chapterStart.get(i + 1) : bookPages;
+            for (int p = from; p < to; p++) {
+                for (Element element : pages.get(p)) {
+                    if (element instanceof AssemblyElement assembly) {
+                        for (int v = 0; v < assembly.results().size() && found.size() < MAX_FOUND; v++) {
+                            ItemStack result = assembly.results().get(v);
+                            Component name = result.getHoverName();
+                            if (!plain(name.getString()).contains(q) || !already.add("a" + name.getString())) continue;
+                            List<Cell> cells = assembly.variants().get(v);
+                            found.add(layout -> {
+                                layout.keep(LINE + 4 + ASSEMBLY_H);
+                                layout.place(LINE + 4, y -> new HeadingLine(name, y));
+                                layout.place(ASSEMBLY_H, y -> new AssemblyElement(List.of(cells), List.of(result), assembly.bench(), y));
+                                layout.y += 8;
+                            });
+                        }
+                    } else if (element instanceof RecipeElement recipe && minecraft.level != null) {
+                        var context = SlotDisplayContext.fromLevel(minecraft.level);
+                        boolean match = recipe.display().result().resolveForStacks(context).stream().anyMatch(s -> plain(s.getHoverName().getString()).contains(q));
+                        if (match && already.add("r" + System.identityHashCode(recipe.display()))) {
+                            found.add(layout -> layout.place(recipeHeight(recipe.display()) + 8, y -> new RecipeElement(recipe.display(), y)));
+                        }
+                    }
+                }
+            }
+        }
+        if (found.isEmpty()) return;
+        if (pages.size() % 2 != 0) pages.add(new ArrayList<>()); // the found pages start on a left page
+        searchStart = pages.size();
+        foundRecipes = found.size();
+        Layout layout = new Layout();
+        Component title = Component.translatable("guide.metallurgia.search.results", query.strip(), found.size());
+        layout.place(18, y -> new Title(title, y));
+        layout.y += 6;
+        found.forEach(place -> place.accept(layout));
+    }
+
+    /** Goes to what the search found: the recipes, or else the first page with the words. Cleared, back to where the book was. */
+    private void showSearch() {
+        if (query.isBlank()) {
+            if (beforeSearch >= 0) spread = beforeSearch;
+            beforeSearch = -1;
+            return;
+        }
+        if (beforeSearch < 0) beforeSearch = spread;
+        if (searchStart >= 0) spread = searchStart;
+        else spread = results.isEmpty() ? beforeSearch : resultPage.get(0) & ~1;
     }
 
     /** Searches the book (the client tests use it; a player types in the box). */
@@ -297,12 +390,15 @@ public class GuideScreen extends Screen {
         else {
             query = text;
             findMatches();
+            buildFoundPages();
+            showSearch();
         }
     }
 
     /** Opens the first chapter found, on the page where the search is. */
     public void openFirstResult() {
-        if (!results.isEmpty()) spread = resultPage.get(0) & ~1;
+        if (searchStart >= 0) spread = searchStart;
+        else if (!results.isEmpty()) spread = resultPage.get(0) & ~1;
     }
 
     private int textH() {
@@ -823,6 +919,18 @@ public class GuideScreen extends Screen {
         if (rows.isEmpty()) graphics.text(font, Component.translatable("guide.metallurgia.search.none"), x, y + 4, 0xFF8A7458, false);
         for (int r = sidebarScroll; r < rows.size() && r < sidebarScroll + visible; r++) {
             int i = rows.get(r);
+            if (i < 0) { // the recipes found
+                int rowTop = y + (r - sidebarScroll) * row;
+                if (onResults()) graphics.fill(x - 2, rowTop, bookX + SIDEBAR_W - 4, rowTop + row, 0xFF6B4528);
+                else if (mouseX >= x - 2 && mouseX < bookX + SIDEBAR_W - 4 && mouseY >= rowTop && mouseY < rowTop + row) graphics.fill(x - 2, rowTop, bookX + SIDEBAR_W - 4, rowTop + row, 0xFF553420);
+                graphics.pose().pushMatrix();
+                graphics.pose().translate(x, rowTop + (row - 16 * iconScale) / 2);
+                graphics.pose().scale(iconScale, iconScale);
+                graphics.item(new ItemStack(Items.CRAFTING_TABLE), 0, 0);
+                graphics.pose().popMatrix();
+                graphics.text(font, Component.translatable("guide.metallurgia.search.found", foundRecipes), x + 20, rowTop + (row - 8) / 2, 0xFFFFE8B0, false);
+                continue;
+            }
             Shown chapter = shown.get(i);
             int indent = chapter.material() && query.isBlank() ? 8 : 0; // material pages hang under Metals
             int rowY = y + (r - sidebarScroll) * row;
@@ -861,6 +969,7 @@ public class GuideScreen extends Screen {
     }
 
     private int currentChapter() {
+        if (onResults()) return -1; // the pages of a search belong to no chapter
         int current = 0;
         for (int i = 0; i < chapterStart.size(); i++) {
             if (chapterStart.get(i) <= spread + 1) current = i;
@@ -870,6 +979,7 @@ public class GuideScreen extends Screen {
 
     /** The chapter the left page belongs to (the right page may already start the next one). */
     private int currentChapterLeft() {
+        if (onResults()) return -1;
         int current = 0;
         for (int i = 0; i < chapterStart.size(); i++) {
             if (chapterStart.get(i) <= spread) current = i;
@@ -902,6 +1012,7 @@ public class GuideScreen extends Screen {
                 }
                 case DiagramElement diagram -> {
                     if (diagram.type().equals("order")) drawOrderDiagram(graphics, x0 + (w - 110) / 2, y0 + diagram.y(), mouseX, mouseY);
+                    else if (diagram.type().endsWith("_build")) drawForgeBuild(graphics, x0, w, y0 + diagram.y(), diagram.type().equals("netherite_build"), mouseX, mouseY);
                     else drawHeatColors(graphics, x0, w, y0 + diagram.y());
                 }
                 case AnimationElement animation -> drawAnimation(graphics, animation, x0, y0, w);
@@ -929,11 +1040,12 @@ public class GuideScreen extends Screen {
 
     private void drawFooter(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         int y = bookY + bookH - FOOTER + 4;
-        String counter = (spread + 1) + "-" + Math.min(pages.size(), spread + 2) + " / " + pages.size();
+        int first = firstPage(), end = endPage();
+        String counter = (spread - first + 1) + "-" + Math.min(end - first, spread - first + 2) + " / " + (end - first);
         int pagesCenter = (leftPageX + rightPageX + pageW) / 2;
         graphics.text(font, counter, pagesCenter - font.width(counter) / 2, y + 3, 0xFFF0D8A0, false);
-        if (spread > 0) arrowButton(graphics, leftPageX, y, "◀", mouseX, mouseY);
-        if (spread + 2 < pages.size()) arrowButton(graphics, rightPageX + pageW - 24, y, "▶", mouseX, mouseY);
+        if (spread > first) arrowButton(graphics, leftPageX, y, "◀", mouseX, mouseY);
+        if (spread + 2 < end) arrowButton(graphics, rightPageX + pageW - 24, y, "▶", mouseX, mouseY);
     }
 
     private void arrowButton(GuiGraphicsExtractor graphics, int x, int y, String label, int mouseX, int mouseY) {
@@ -1301,7 +1413,67 @@ public class GuideScreen extends Screen {
 
     /** Height of a diagram on the page. */
     private static int diagramHeight(GuideBook.Diagram diagram) {
-        return diagram.type().equals("order") ? 44 : com.metallurgia.forge.HeatColor.CHART_KEYS.length * 13 + 6;
+        return diagram.type().equals("order") ? 44 : diagram.type().endsWith("_build") ? BUILD_H : com.metallurgia.forge.HeatColor.CHART_KEYS.length * 13 + 6;
+    }
+
+    private static final int BUILD_H = 108;
+    /** Block icons drawn this big make a perspective: one block over and across moves the icon this much. */
+    private static final float ISO_SCALE = 1.25F, ISO_ACROSS = 7.07F * ISO_SCALE, ISO_DEPTH = 3.54F * ISO_SCALE, ISO_UP = 8.66F * ISO_SCALE;
+
+    /**
+     * How to build a forge, in perspective and with the game's own blocks, numbered (the text after it says what each number is):
+     * the 3x3 bed, the tuyere and bellows at its side, and the grill hanging from a pulley, worked by a crank on a chain.
+     */
+    private void drawForgeBuild(GuiGraphicsExtractor graphics, int x, int w, int y, boolean netherite, int mx, int my) {
+        int ox = x + w / 2 - 12, oy = y + 70;
+        ItemStack hearth = (netherite ? ModItems.NETHERITE_HEARTH : ModItems.FORGE_HEARTH).toStack();
+        for (int sum = 0; sum <= 4; sum++) {
+            for (int gx = 0; gx <= 2; gx++) {
+                int gz = sum - gx;
+                if (gz >= 0 && gz <= 2) isoBlock(graphics, hearth, ox, oy, gx, gz, 0, mx, my);
+            }
+        }
+        int[] tuyere = isoBlock(graphics, ModItems.TUYERE.toStack(), ox, oy, 3.3F, 1, 0, mx, my);
+        int[] bellows = isoBlock(graphics, (netherite ? ModItems.MECHANICAL_BELLOWS : ModItems.BELLOWS).toStack(), ox, oy, 4.8F, 1, 0, mx, my);
+        if (netherite) isoBlock(graphics, new ItemStack(Items.REDSTONE_BLOCK), ox, oy, 6.3F, 1, 0, mx, my);
+        int[] crank = isoBlock(graphics, ModItems.FORGE_CRANK.toStack(), ox, oy, 1, 4, 1, mx, my);
+        int[] grill = isoBlock(graphics, ModItems.FORGE_GRILL.toStack(), ox, oy, 1, 1, 2.6F, mx, my);
+        int[] pulley = isoBlock(graphics, ModItems.FORGE_PULLEY.toStack(), ox, oy, 1, 1, 5.4F, mx, my);
+        dottedLine(graphics, pulley[0], pulley[1] + 8, grill[0], grill[1] - 2);
+        dottedLine(graphics, crank[0] + 4, crank[1] - 6, pulley[0] - 7, pulley[1] + 2);
+        buildNumber(graphics, 1, ox - 24, oy + 22);
+        buildNumber(graphics, 2, tuyere[0] - 2, tuyere[1] - 18);
+        buildNumber(graphics, 3, bellows[0] + 4, bellows[1] - 18);
+        buildNumber(graphics, 4, pulley[0] + 12, pulley[1] - 6);
+        buildNumber(graphics, 5, grill[0] + 13, grill[1] - 7);
+        buildNumber(graphics, 6, crank[0] - 18, crank[1] - 4);
+    }
+
+    /** A block's icon at a place of the drawing; returns the middle of the icon on the screen. */
+    private int[] isoBlock(GuiGraphicsExtractor graphics, ItemStack stack, int ox, int oy, float gx, float gz, float up, int mx, int my) {
+        int sx = Math.round(ox + (gx - gz) * ISO_ACROSS), sy = Math.round(oy + (gx + gz) * ISO_DEPTH - up * ISO_UP);
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(sx - 8 * ISO_SCALE, sy - 8 * ISO_SCALE);
+        graphics.pose().scale(ISO_SCALE, ISO_SCALE);
+        graphics.item(stack, 0, 0);
+        graphics.pose().popMatrix();
+        if (Math.abs(mx - sx) < 8 * ISO_SCALE && Math.abs(my - sy) < 8 * ISO_SCALE) hovered = stack;
+        return new int[]{sx, sy};
+    }
+
+    /** A chain in the drawing. */
+    private static void dottedLine(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1) {
+        int steps = Math.max(1, Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) / 3);
+        for (int i = 0; i <= steps; i++) {
+            int px = x0 + (x1 - x0) * i / steps, py = y0 + (y1 - y0) * i / steps;
+            graphics.fill(px, py, px + 2, py + 2, 0xFF5A5A5A);
+        }
+    }
+
+    private void buildNumber(GuiGraphicsExtractor graphics, int number, int x, int y) {
+        String text = String.valueOf(number);
+        graphics.fill(x - 2, y - 2, x + font.width(text) + 1, y + 9, 0xFF6A3A12);
+        graphics.text(font, text, x, y, 0xFFFFE8B0, false);
     }
 
     /** The heat colors: a glowing swatch per step, its name and about how hot it is. */
@@ -1348,8 +1520,8 @@ public class GuideScreen extends Screen {
     }
 
     private void turn(int delta) {
-        int last = Math.max(0, (pages.size() - 1) & ~1);
-        spread = Math.max(0, Math.min(last, spread + delta * 2));
+        int first = firstPage(), last = Math.max(first, (endPage() - 1) & ~1);
+        spread = Math.max(first, Math.min(last, spread + delta * 2));
     }
 
     @Override
@@ -1362,19 +1534,20 @@ public class GuideScreen extends Screen {
             int r = row + sidebarScroll;
             List<Integer> rows = rows();
             if (row >= 0 && row < visibleRows() && r < rows.size() && rows.get(r) < chapterStart.size()) {
-                // Searching: straight to the page where the words are.
-                spread = (query.isBlank() ? chapterStart.get(rows.get(r)) : resultPage.get(r)) & ~1;
+                // Searching: straight to the recipes found, or to the page where the words are.
+                int chapter = rows.get(r);
+                spread = chapter < 0 ? searchStart : (query.isBlank() ? chapterStart.get(chapter) : resultPage.get(results.indexOf(chapter))) & ~1;
                 return true;
             }
         }
         // Arrows.
         int fy = bookY + bookH - FOOTER + 4;
         if (my >= fy && my < fy + 14) {
-            if (spread > 0 && mx >= leftPageX && mx < leftPageX + 24) {
+            if (spread > firstPage() && mx >= leftPageX && mx < leftPageX + 24) {
                 turn(-1);
                 return true;
             }
-            if (spread + 2 < pages.size() && mx >= rightPageX + pageW - 24 && mx < rightPageX + pageW) {
+            if (spread + 2 < endPage() && mx >= rightPageX + pageW - 24 && mx < rightPageX + pageW) {
                 turn(1);
                 return true;
             }

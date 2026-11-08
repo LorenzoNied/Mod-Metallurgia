@@ -40,6 +40,7 @@ public final class ModGuideJournalTexts {
         g("recipe.unknown", "???", "???");
         g("tools.title", "Ferramentas", "Tools");
         g("gear.title", "Escudos e Cavalos", "Shields and Horses");
+        g("locked.flag.netherite_scrap", "Pegue um fragmento de netherita.", "Pick up a netherite scrap.");
         g("locked.flag.melted", "Derreta seu primeiro metal num cadinho.", "Melt your first metal in a crucible.");
         g("locked.flag.cast", "Tire sua primeira peça de um molde.", "Take your first piece out of a mold.");
 

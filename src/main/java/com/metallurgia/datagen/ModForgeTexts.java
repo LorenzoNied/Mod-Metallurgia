@@ -122,6 +122,12 @@ public final class ModForgeTexts {
                 "Over its limit it cracks (3 times) and bursts: the crucible is lost and the metal sets fire. Water cools it at once, but may crack hot ceramic.");
 
         g("forges.title", "As Forjas", "The Forges");
+        g("netherite_forge.title", "Forja de Netherita", "Netherite Forge");
+        g("forges.build", "Como montar", "How to build it");
+        g("forges.build.legend", "1: 9 Chãos da Forja em quadrado.\n2: Ventaneira encostada no leito.\n3: Fole encostado na ventaneira.\n4: Roldana no teto, até 8 blocos acima do leito.\n5: Grelha, pendurada na roldana.\n6: Manivela numa parede, ligada à roldana com corrente de ferro.",
+                "1: 9 Forge Hearths in a square.\n2: Tuyere against the bed.\n3: Bellows against the tuyere.\n4: Pulley on the ceiling, up to 8 blocks above the bed.\n5: Grill, hung on the pulley.\n6: Crank on a wall, linked to the pulley with an iron chain.");
+        g("forges.netherite.legend", "Montagem igual à da forja comum (1: 9 Chãos de Netherita). 3: o Fole Mecânico funciona sozinho com um sinal de redstone (bloco de redstone, alavanca) encostado nele. Para a lava, clique no leito com o balde.",
+                "Built like the common forge (1: 9 Netherite Hearths). 3: the Mechanical Bellows work by themselves with a redstone signal (a redstone block, a lever) against them. For the lava, click the bed with the bucket.");
         g("forges.one", "Forja 1x1", "1x1 Forge");
         g("forges.one.text", "Um Chão da Forja: só o cadinho pequeno (ou 1 peça para reaquecer), 75% do calor (até 2.400 °C).",
                 "One Forge Hearth: small crucible only (or 1 piece to reheat), 75% of the heat (up to 2,400 °C).");

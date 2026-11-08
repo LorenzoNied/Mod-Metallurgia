@@ -143,6 +143,7 @@ public final class GuideProgress {
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);
             if (stack.isEmpty()) continue;
+            if (stack.is(net.minecraft.world.item.Items.NETHERITE_SCRAP)) add(known, found, "flag:netherite_scrap"); // opens the Netherite Forge
             Metal metal = materialOf(stack);
             if (metal != null) {
                 add(known, found, metal.id());

@@ -113,6 +113,8 @@ public final class ModForgingTexts {
         add.accept("guide.metallurgia.part.any_metal", pt ? " · qualquer metal" : " · any metal");
         add.accept("guide.metallurgia.search", pt ? "Pesquisar…" : "Search…");
         add.accept("guide.metallurgia.search.none", pt ? "Nada encontrado" : "Nothing found");
+        add.accept("guide.metallurgia.search.results", pt ? "Busca: %s (%s)" : "Search: %s (%s)");
+        add.accept("guide.metallurgia.search.found", pt ? "Receitas: %s" : "Recipes: %s");
         add.accept("guide.metallurgia.part.cut", pt ? "• %s: Mesa de Lapidação · %s pedras" : "• %s: Lapidary Table · %s gems");
         add.accept("guide.metallurgia.part.same_gem", pt ? " · mesma pedra" : " · one gem");
         add.accept("guide.metallurgia.part.gem_or_metal", pt ? " · qualquer pedra ou metal" : " · any gem or metal");
