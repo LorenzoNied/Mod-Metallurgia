@@ -3,6 +3,9 @@ package com.metallurgia.client;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import java.util.stream.Stream;
 
 import com.metallurgia.Metallurgia;
@@ -10,39 +13,63 @@ import com.metallurgia.Metallurgia;
 import net.fabricmc.loader.api.FabricLoader;
 
 /**
- * The mod's armor, weapons and blocks carry LabPBR maps (and the vanilla blocks get theirs from the mod too), but
- * Complementary only reads them with its "RP Support" set to labPBR. On start, a Complementary pack that has no
- * options file yet gets one with labPBR and the reflections on. A pack already set up by the player is left alone.
+ * The mod's armor, weapons and blocks carry LabPBR maps (the vanilla blocks get theirs from the mod too), but
+ * Complementary only reads them with its "RP Support" set to labPBR. So a Complementary pack gets labPBR and the
+ * reflections, at start and right before Iris loads it (see IrisPackLoadMixin): install the mod and the shader and
+ * it works. Only options the player never set are added; a choice already in the options file is kept.
  */
 public final class ShaderDefaults {
     private ShaderDefaults() {}
 
-    static final String OPTIONS = """
-            RP_MODE=3
-            WORLD_SPACE_REFLECTIONS=1
-            WORLD_SPACE_PLAYER_REF=1
-            """;
+    static final List<String> OPTIONS = List.of("RP_MODE=3", "WORLD_SPACE_REFLECTIONS=1", "WORLD_SPACE_PLAYER_REF=1");
 
-    public static void apply() {
-        apply(FabricLoader.getInstance().getGameDir().resolve("shaderpacks"));
+    public static Path shaderpacks() {
+        return FabricLoader.getInstance().getGameDir().resolve("shaderpacks");
     }
 
-    /** Writes the options next to each Complementary pack (zip or folder) that has none. Returns how many were written. */
+    /** At start: every Complementary pack in the folder. */
+    public static void apply() {
+        apply(shaderpacks());
+    }
+
+    /** Sets up every Complementary pack (zip or folder) in the folder. Returns how many options files changed. */
     public static int apply(Path shaderpacks) {
         if (!Files.isDirectory(shaderpacks)) return 0;
-        int written = 0;
+        int changed = 0;
         try (Stream<Path> packs = Files.list(shaderpacks)) {
             for (Path pack : packs.toList()) {
-                String name = pack.getFileName().toString();
-                if (!name.toLowerCase(java.util.Locale.ROOT).startsWith("complementary") || name.endsWith(".txt")) continue;
-                Path options = pack.resolveSibling(name + ".txt");
-                if (Files.exists(options)) continue;
-                Files.writeString(options, OPTIONS);
-                written++;
+                if (prepare(shaderpacks, pack.getFileName().toString())) changed++;
             }
         } catch (IOException e) {
             Metallurgia.LOGGER.warn("Could not set up the shader options in {}", shaderpacks, e);
         }
-        return written;
+        return changed;
+    }
+
+    /** Right before Iris loads this pack. */
+    public static void prepare(String pack) {
+        prepare(shaderpacks(), pack);
+    }
+
+    /** Adds the missing options to this pack's options file (made if there is none). True if it changed. */
+    public static boolean prepare(Path shaderpacks, String pack) {
+        if (pack == null || !pack.toLowerCase(Locale.ROOT).startsWith("complementary") || pack.endsWith(".txt")) return false;
+        Path options = shaderpacks.resolve(pack + ".txt");
+        try {
+            List<String> lines = Files.exists(options) ? new ArrayList<>(Files.readAllLines(options)) : new ArrayList<>();
+            boolean changed = false;
+            for (String option : OPTIONS) {
+                String key = option.substring(0, option.indexOf('=') + 1);
+                if (lines.stream().noneMatch(line -> line.strip().startsWith(key))) {
+                    lines.add(option);
+                    changed = true;
+                }
+            }
+            if (changed) Files.write(options, lines);
+            return changed;
+        } catch (IOException e) {
+            Metallurgia.LOGGER.warn("Could not set up the shader options of {}", pack, e);
+            return false;
+        }
     }
 }

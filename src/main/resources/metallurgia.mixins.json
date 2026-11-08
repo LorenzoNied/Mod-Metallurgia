@@ -18,7 +18,8 @@
     "client.AbstractContainerScreenAccessor",
     "client.CreativeModeInventoryScreenMixin",
     "client.InventoryScreenMixin",
-    "client.PlayerArmorCoverageMixin"
+    "client.PlayerArmorCoverageMixin",
+    "client.IrisPackLoadMixin"
   ],
   "injectors": {
     "defaultRequire": 1

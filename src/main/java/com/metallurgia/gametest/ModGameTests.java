@@ -1213,7 +1213,7 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** A Complementary pack without options gets labPBR (to read the mod's reflection maps); one already set up is left alone. */
+    /** Complementary packs get labPBR and the reflections (to read the mod's maps); a choice the player made is kept, other shaders are not touched. */
     @GameTest
     public void shaderDefaults(GameTestHelper helper) {
         try {
@@ -1221,13 +1221,20 @@ public class ModGameTests {
             java.nio.file.Files.createFile(dir.resolve("ComplementaryReimagined_r5.9.3.zip"));
             java.nio.file.Files.createFile(dir.resolve("ComplementaryUnbound_r5.6.zip"));
             java.nio.file.Files.createFile(dir.resolve("photon.zip"));
-            java.nio.file.Files.writeString(dir.resolve("ComplementaryUnbound_r5.6.zip.txt"), "RP_MODE=1\n");
+            java.nio.file.Files.writeString(dir.resolve("ComplementaryUnbound_r5.6.zip.txt"), "RP_MODE=1\nBLOOM_STRENGTH=0.5\n");
             int written = com.metallurgia.client.ShaderDefaults.apply(dir);
-            helper.assertTrue(written == 1, "Only the pack without options gets them, wrote " + written);
-            helper.assertTrue(java.nio.file.Files.readString(dir.resolve("ComplementaryReimagined_r5.9.3.zip.txt")).contains("RP_MODE=3"), "labPBR is set");
-            helper.assertTrue(java.nio.file.Files.readString(dir.resolve("ComplementaryUnbound_r5.6.zip.txt")).equals("RP_MODE=1\n"), "The player's options are kept");
+            helper.assertTrue(written == 2, "Both Complementary packs get what they miss, changed " + written);
+            String fresh = java.nio.file.Files.readString(dir.resolve("ComplementaryReimagined_r5.9.3.zip.txt"));
+            helper.assertTrue(fresh.contains("RP_MODE=3") && fresh.contains("WORLD_SPACE_REFLECTIONS=1"), "labPBR and reflections are set");
+            String own = java.nio.file.Files.readString(dir.resolve("ComplementaryUnbound_r5.6.zip.txt"));
+            helper.assertTrue(own.contains("RP_MODE=1") && !own.contains("RP_MODE=3") && own.contains("BLOOM_STRENGTH=0.5") && own.contains("WORLD_SPACE_REFLECTIONS=1"),
+                    "The player's choices are kept, the missing options are added: " + own);
             helper.assertFalse(java.nio.file.Files.exists(dir.resolve("photon.zip.txt")), "Other shaders are not touched");
-            helper.assertTrue(com.metallurgia.client.ShaderDefaults.apply(dir) == 0, "Once only");
+            helper.assertTrue(com.metallurgia.client.ShaderDefaults.apply(dir) == 0, "Nothing more to add the second time");
+            // A pack installed while the game runs: set up when Iris loads it.
+            java.nio.file.Files.createFile(dir.resolve("ComplementaryReimagined_r6.0.zip"));
+            helper.assertTrue(com.metallurgia.client.ShaderDefaults.prepare(dir, "ComplementaryReimagined_r6.0.zip"), "A new pack is set up when it loads");
+            helper.assertFalse(com.metallurgia.client.ShaderDefaults.prepare(dir, "photon.zip"), "Not other shaders");
         } catch (java.io.IOException e) {
             throw new IllegalStateException(e);
         }
