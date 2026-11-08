@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * Display blocks: wall mounts, katana racks and armory racks in oak, spruce and dark oak; a glass
+ * Display blocks: wall mounts and katana racks in oak, spruce and dark oak, armory racks in oak; a glass
  * display case and a stone pedestal. All share one block entity (DisplayBlockEntity).
  */
 public final class ModDisplay {
@@ -41,7 +41,9 @@ public final class ModDisplay {
     static void registerBlocks() {
         for (DisplayType type : DisplayType.values()) {
             if (type.wooden()) {
-                for (Material wood : WOODS) add(wood.id() + "_" + type.id, type, wood);
+                for (Material wood : WOODS) {
+                    if (type != DisplayType.ARMORY_RACK || wood.id().equals("oak")) add(wood.id() + "_" + type.id, type, wood); // the armory rack is oak only
+                }
             } else {
                 add(type == DisplayType.PEDESTAL ? "stone_pedestal" : type.id, type, null);
             }

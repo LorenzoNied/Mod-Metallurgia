@@ -364,7 +364,7 @@ public class ModClientGameTests implements FabricClientGameTest {
                 ServerLevel level = server.overworld();
                 var player = server.getPlayerList().getPlayers().getFirst();
                 BlockPos start = player.blockPosition().north(4).west(4).east(0);
-                String[] names = {"oak_wall_mount", "spruce_katana_rack", "dark_oak_armory_rack", "display_case", "stone_pedestal"};
+                String[] names = {"oak_wall_mount", "spruce_katana_rack", "oak_armory_rack", "display_case", "stone_pedestal"};
                 // Shield mount and a dressed mannequin next to them.
                 BlockPos shieldPos = start.east(10);
                 level.setBlockAndUpdate(shieldPos.north(), Blocks.STONE_BRICKS.defaultBlockState());
