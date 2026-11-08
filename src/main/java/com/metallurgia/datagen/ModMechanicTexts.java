@@ -115,8 +115,8 @@ public final class ModMechanicTexts {
         g("mark.title", "Marca do Ferreiro", "Smith's Mark");
         g("mark.1", "Tudo que você monta nas bancadas (Armas, Armadura, Arqueiro) leva o seu nome: «Forjada por você».",
                 "Everything you assemble at the benches (Weapons, Armor, Archery) carries your name: «Forged by you».");
-        g("mark.2", "Obras-primas (pureza alta) ganham um nome lendário em dourado, como «Espada Longa do Inverno Antigo», e uma frase de história.",
-                "Masterworks (high purity) get a legendary golden name, like «Longsword of the Ancient Winter», and a line of story.");
+        g("mark.2", "Obras-primas (pureza alta) ganham um nome lendário em dourado e uma história de duas linhas, que dependem de onde foram forjadas: bioma, altura, Nether ou End.",
+                "Masterworks (high purity) get a legendary golden name and a two-line story, which depend on where they were forged: biome, height, Nether or End.");
         steps("anim_masterwork",
                 "1. Peça montada na bancada", "1. Piece assembled on the bench",
                 "2. Pureza de obra-prima...", "2. Masterwork purity...",

@@ -284,6 +284,34 @@ public class ModClientGameTests implements FabricClientGameTest {
             look(world, lavaBed, 2.0, 3.2, 5.5, 180, 35);
             context.waitTicks(30);
             context.takeScreenshot("metallurgia_netherite_lava");
+            // How the names read: a masterwork of a place, and the Sun King's Rapier with its frame.
+            var legend = world.getServer().computeOnServer(server -> {
+                var registries = server.overworld().registryAccess();
+                net.minecraft.world.item.ItemStack boots = ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.BOOTS).toStack();
+                com.metallurgia.forging.ForgedStats.apply(boots, com.metallurgia.forging.ForgedKind.BOOTS, Metal.IRON, 100, false, registries);
+                com.metallurgia.forging.LegendNames.write(boots, com.metallurgia.forging.ForgedKind.BOOTS, com.metallurgia.forging.LegendWords.Region.CRIMSON, com.metallurgia.forging.LegendWords.Altitude.SURFACE, new com.metallurgia.forging.LegendNames.Picks(5, 3, 2, 4));
+                net.minecraft.world.item.ItemStack axe = ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.AXE).toStack();
+                com.metallurgia.forging.ForgedStats.apply(axe, com.metallurgia.forging.ForgedKind.AXE, Metal.IRON, 100, false, registries);
+                com.metallurgia.forging.LegendNames.write(axe, com.metallurgia.forging.ForgedKind.AXE, com.metallurgia.forging.LegendWords.Region.CAVES, com.metallurgia.forging.LegendWords.Altitude.ABYSS, new com.metallurgia.forging.LegendNames.Picks(1, 5, 2, 5));
+                net.minecraft.world.item.ItemStack rapier = ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.RAPIER).toStack();
+                com.metallurgia.forging.ForgedStats.apply(rapier, com.metallurgia.forging.ForgedKind.RAPIER, Metal.JADE, 100, false, registries);
+                com.metallurgia.forging.LegendNames.makeSunKing(rapier);
+                return java.util.List.of(boots, axe, rapier);
+            });
+            String[] legendShots = {"metallurgia_name_boots", "metallurgia_name_axe", "metallurgia_name_sun_king"};
+            for (int i = 0; i < legend.size(); i++) {
+                net.minecraft.world.item.ItemStack shown = legend.get(i);
+                context.setScreen(() -> new net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component.literal("names")) {
+                    @Override
+                    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+                        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                        graphics.setTooltipForNextFrame(font, shown, 40, 40);
+                    }
+                });
+                context.waitTicks(5);
+                context.takeScreenshot(legendShots[i]);
+            }
+            context.setScreen(() -> null);
             // The workbenches in a row.
             BlockPos benches = world.getServer().computeOnServer(server -> {
                 ServerLevel level = server.overworld();

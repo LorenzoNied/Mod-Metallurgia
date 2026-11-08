@@ -74,6 +74,7 @@ public class MechanicsClient implements ClientModInitializer {
                     || stack.getItem() instanceof com.metallurgia.forging.ForgedBowItem)) {
                 lines.add(Component.translatable("tooltip.metallurgia.signature", Component.translatable(signature)).withStyle(ChatFormatting.LIGHT_PURPLE));
             }
+            if (Boolean.TRUE.equals(stack.get(ModDataComponents.SUN_KING.get()))) SunKingTooltip.animate(lines);
             var trait = stack.get(ModDataComponents.FORGE_TRAIT.get());
             if (trait != null) lines.add(Component.translatable("tooltip.metallurgia.trait", trait.displayName(), trait.description()).withStyle(ChatFormatting.GOLD));
             Temper temper = stack.get(ModDataComponents.TEMPER.get());

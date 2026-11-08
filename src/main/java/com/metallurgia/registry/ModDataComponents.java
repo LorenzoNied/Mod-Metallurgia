@@ -125,6 +125,12 @@ public final class ModDataComponents {
                     .persistent(com.metallurgia.forging.Temper.CODEC)
                     .networkSynchronized(com.metallurgia.forging.Temper.STREAM_CODEC));
 
+    /** The one Sun King's Rapier of a world (see LegendNames). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> SUN_KING =
+            COMPONENTS.registerComponentType("sun_king", builder -> builder
+                    .persistent(Codec.BOOL)
+                    .networkSynchronized(ByteBufCodecs.BOOL));
+
     /** What a masterwork was born good at (see ForgeVariation). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.metallurgia.forging.ForgeTrait>> FORGE_TRAIT =
             COMPONENTS.registerComponentType("forge_trait", builder -> builder

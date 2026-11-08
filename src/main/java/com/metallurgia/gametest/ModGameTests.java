@@ -491,6 +491,63 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** The word bank: every place has its words, every text fills its slots in both languages, and the biomes land where they should. */
+    @GameTest
+    public void legendWords(GameTestHelper helper) {
+        for (var region : com.metallurgia.forging.LegendWords.Region.values()) {
+            helper.assertTrue(region.nouns.length >= 10 && region.adjectives.length >= 8 && region.lines.length >= 5, region + " has enough words");
+            for (String[] noun : region.nouns) helper.assertTrue(noun[0].matches("(do|da|dos|das) .*"), "A noun says its gender: " + noun[0]);
+            for (String[] line : region.lines) helper.assertTrue(line[0].contains("%3$s") && line[1].contains("%3$s"), "A place line speaks of the title: " + line[0]);
+        }
+        for (var use : com.metallurgia.forging.LegendWords.Use.values()) helper.assertTrue(use.lines.length >= 6, use + " has enough lines");
+        for (ForgedKind kind : ForgedKind.values()) {
+            helper.assertTrue(com.metallurgia.forging.LegendWords.name(kind) != null && com.metallurgia.forging.LegendWords.Use.of(kind) != null, kind + " has a name and a use");
+        }
+        java.util.function.BiPredicate<String, com.metallurgia.forging.LegendWords.Region> in = (biome, region) -> com.metallurgia.forging.LegendWords.Region.of("overworld", biome) == region;
+        helper.assertTrue(in.test("snowy_taiga", com.metallurgia.forging.LegendWords.Region.SNOW) && in.test("old_growth_birch_forest", com.metallurgia.forging.LegendWords.Region.FOREST)
+                && in.test("deep_dark", com.metallurgia.forging.LegendWords.Region.CAVES) && in.test("warm_ocean", com.metallurgia.forging.LegendWords.Region.OCEAN)
+                && in.test("jagged_peaks", com.metallurgia.forging.LegendWords.Region.MOUNTAIN) && in.test("eroded_badlands", com.metallurgia.forging.LegendWords.Region.DESERT)
+                && in.test("meadow", com.metallurgia.forging.LegendWords.Region.PLAINS), "Biomes land in their places");
+        helper.assertTrue(com.metallurgia.forging.LegendWords.Region.of("nether", "crimson_forest") == com.metallurgia.forging.LegendWords.Region.CRIMSON
+                && com.metallurgia.forging.LegendWords.Region.of("end", "the_end") == com.metallurgia.forging.LegendWords.Region.END_CENTER
+                && com.metallurgia.forging.LegendWords.Region.of("end", "end_highlands") == com.metallurgia.forging.LegendWords.Region.END_OUTER, "Nether and End too");
+        helper.assertTrue(com.metallurgia.forging.LegendWords.Altitude.of(150) == com.metallurgia.forging.LegendWords.Altitude.SKY && com.metallurgia.forging.LegendWords.Altitude.of(64) == com.metallurgia.forging.LegendWords.Altitude.SURFACE
+                && com.metallurgia.forging.LegendWords.Altitude.of(10) == com.metallurgia.forging.LegendWords.Altitude.UNDERGROUND && com.metallurgia.forging.LegendWords.Altitude.of(-30) == com.metallurgia.forging.LegendWords.Altitude.ABYSS, "Heights");
+        // Twenty masterworks made in one place never share a title.
+        var names = new java.util.HashSet<String>();
+        for (int i = 0; i < 20; i++) {
+            ItemStack item = ModItems.FORGED.get(ForgedKind.AXE).toStack();
+            com.metallurgia.forging.LegendNames.name(item, ForgedKind.AXE, helper.getLevel(), helper.absolutePos(BlockPos.ZERO), helper.getLevel().getRandom());
+            names.add(item.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME).getString());
+        }
+        helper.assertTrue(names.size() == 20, "No repeated names: " + names.size());
+        helper.succeed();
+    }
+
+    /** The Sun King's Rapier: only a Jade Rapier, only by luck, and only one per world. */
+    @GameTest
+    public void sunKingRapier(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var level = helper.getLevel();
+        var ledger = com.metallurgia.forging.LegendLedger.get(level);
+        ledger.setSunKingMade(false);
+        java.util.function.BiFunction<ForgedKind, Metal, ItemStack> make = (kind, metal) -> {
+            ItemStack item = ModItems.FORGED.get(kind).toStack();
+            ForgedStats.apply(item, kind, metal, 100, false, registries);
+            return item;
+        };
+        helper.assertFalse(com.metallurgia.forging.LegendNames.sunKing(make.apply(ForgedKind.RAPIER, Metal.JADE), ForgedKind.RAPIER, level, 0.5F), "Only with the right luck");
+        helper.assertFalse(com.metallurgia.forging.LegendNames.sunKing(make.apply(ForgedKind.RAPIER, Metal.RUBY), ForgedKind.RAPIER, level, 0F), "Only of Jade");
+        helper.assertFalse(com.metallurgia.forging.LegendNames.sunKing(make.apply(ForgedKind.KATANA, Metal.JADE), ForgedKind.KATANA, level, 0F), "Only a rapier");
+        ItemStack rapier = make.apply(ForgedKind.RAPIER, Metal.JADE);
+        helper.assertTrue(com.metallurgia.forging.LegendNames.sunKing(rapier, ForgedKind.RAPIER, level, 0F), "A Jade Rapier with the luck");
+        helper.assertTrue(Boolean.TRUE.equals(rapier.get(ModDataComponents.SUN_KING.get())) && rapier.get(net.minecraft.core.component.DataComponents.LORE).lines().size() == 6
+                && rapier.has(net.minecraft.core.component.DataComponents.TOOLTIP_STYLE), "It has its name, its verses and its look");
+        helper.assertFalse(com.metallurgia.forging.LegendNames.sunKing(make.apply(ForgedKind.RAPIER, Metal.JADE), ForgedKind.RAPIER, level, 0F), "Never a second one in this world");
+        ledger.setSunKingMade(false);
+        helper.succeed();
+    }
+
     /** A click on the grill takes what the player looks at, whichever it is. */
     @GameTest
     public void grillTakesWhatYouAimAt(GameTestHelper helper) {
@@ -1285,16 +1342,14 @@ public class ModGameTests {
         var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         ItemStack common = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
         ForgedStats.apply(common, ForgedKind.LONGSWORD, Metal.IRON, 30, false, helper.getLevel().registryAccess());
-        com.metallurgia.forging.MakersMark.apply(common, player);
+        com.metallurgia.forging.MakersMark.apply(common, player, helper.getLevel(), helper.absolutePos(BlockPos.ZERO));
         helper.assertTrue(player.getName().getString().equals(common.get(ModDataComponents.FORGER.get())), "The smith's name is on the item");
         helper.assertFalse(common.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME), "A common item gets no legendary name");
         ItemStack master = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
         ForgedStats.apply(master, ForgedKind.LONGSWORD, Metal.IRON, 100, false, helper.getLevel().registryAccess());
-        com.metallurgia.forging.MakersMark.apply(master, player);
-        ItemStack again = master.copy();
-        com.metallurgia.forging.MakersMark.apply(again, player);
+        com.metallurgia.forging.MakersMark.apply(master, player, helper.getLevel(), helper.absolutePos(BlockPos.ZERO));
         helper.assertTrue(master.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME) && master.has(net.minecraft.core.component.DataComponents.LORE), "A masterwork gets a name and a story");
-        helper.assertTrue(master.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME).equals(again.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME)), "The name stays the same");
+        helper.assertTrue(master.get(net.minecraft.core.component.DataComponents.LORE).lines().size() == 2, "The story has two lines");
         helper.succeed();
     }
 

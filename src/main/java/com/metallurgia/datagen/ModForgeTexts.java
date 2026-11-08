@@ -82,6 +82,11 @@ public final class ModForgeTexts {
         // ---- tooltips ----
         k("tooltip.metallurgia.crucible.capacity", "%s / %s mB · %s", "%s / %s mB · %s");
         k("tooltip.metallurgia.crucible.ceramic", "cerâmica, aguenta 1.800 °C", "ceramic, holds 1,800 °C");
+        com.metallurgia.forging.LegendWords.texts(ModForgeTexts::k);
+        k(com.metallurgia.forging.LegendNames.SUN_KING_NAME, "Rapieira do Rei Sol", "Rapier of the Sun King");
+        String[][] verses = {{"Em uma noite sem esperança;", "On a night without hope;"}, {"Em uma manhã sem luz;", "On a morning without light;"}, {"Há de levantar-se;", "He shall rise;"},
+                {"Dos confins do horizonte;", "From the ends of the horizon;"}, {"O único e apenas ele;", "The one and only;"}, {"Rei Sol.", "Sun King."}};
+        for (int i = 0; i < verses.length; i++) k(com.metallurgia.forging.LegendNames.SUN_KING_LINE + i, verses[i][0], verses[i][1]);
         k("tooltip.metallurgia.trait", "%s: %s", "%s: %s");
         k("metallurgia.temper.progress", "Revenindo: %s · próxima cor em %s s · clique direito com a peça na mão para travar", "Tempering: %s · next color in %s s · right-click with the piece in hand to lock it");
         k("metallurgia.temper.last", "Revenindo: %s, a última cor", "Tempering: %s, the last color");
