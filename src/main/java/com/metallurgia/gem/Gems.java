@@ -18,8 +18,20 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Gems {
     /** The pieces a gem can be cut into (mold shape ids), in the order the table cycles through them. */
-    public static final List<String> CUTS = List.of("plate", "guard", "longsword_blade", "katana_blade", "rapier_blade",
-            "greatsword_blade", "dagger_blade", "stiletto_blade", "arrowhead");
+    public static final List<String> CUTS = List.of("plate", "guard",
+            "longsword_blade", "katana_blade", "rapier_blade", "greatsword_blade", "double_blade", "dagger_blade", "stiletto_blade", "cleaver_blade",
+            "pickaxe_head", "axe_head", "shovel_head", "hoe_head", "scythe_blade",
+            "war_axe_head", "warhammer_head", "hammer_head", "flanged_mace_head",
+            "spear_head", "halberd_head", "glaive_blade", "trident_head", "lance_head",
+            "arrowhead");
+
+    /** From this smith level every cut piece comes out with full purity; below it the level sets a floor (10 per level). */
+    public static final int MASTER_LEVEL = 10;
+
+    /** The purity of a cut piece: what the strikes gave, never below 10 per smith level (100 from level 10). */
+    public static int cutPurity(int strikes, int smithLevel) {
+        return smithLevel >= MASTER_LEVEL ? 100 : Math.max(strikes, Math.min(100, smithLevel * 10));
+    }
 
     private Gems() {}
 

@@ -26,7 +26,7 @@ public final class ModGuideMaterialTexts {
             {"assembly", "Na bancada, solte cada parte bem em cima do contorno e crave os pinos no amarelo: a montagem perfeita dá até +8 de pureza.",
                     "On the bench, drop each part right on its outline and drive the pins in the yellow: a perfect assembly gives up to +8 purity."},
             {"combat", "Espere a barrinha ficar rosa antes de soltar: a habilidade carregada bate 50% mais forte.", "Wait for the bar to turn pink before letting go: the charged skill hits 50% harder."},
-            {"gems", "Os cortes limpos sobem a pureza da peça: lapide no ritmo do brilho.", "Clean cuts raise the piece's purity: cut on the beat of the sparkle."},
+            {"gems", "Os cortes limpos sobem a pureza da peça: lapide no ritmo do brilho. No nível 10 a mão já sai perfeita.", "Clean cuts raise the piece's purity: cut on the beat of the sparkle. At level 10 your hand cuts perfectly."},
             {"damascus", "Três dobras com níquel transformam o aço em Damasco.", "Three folds with nickel turn steel into Damascus."},
             {"runes", "As runas gravadas ficam na arma para sempre: escolha bem.", "Engraved runes stay on the weapon for good: choose well."},
             {"legendary", "Prepare a grelha bem baixa sobre a brasa, com pó de brasânio ou vara de blaze, o fole soprando e um cadinho refratário.",

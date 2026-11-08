@@ -280,6 +280,7 @@ public class GuideScreen extends Screen {
                     case GuideBook.Progress progress -> layoutProgress(layout);
                     case GuideBook.MaterialPage page -> layoutMaterial(layout, page.metal());
                     case GuideBook.Recipes list -> layoutRecipes(layout, list.kinds());
+                    case GuideBook.GemRecipes gems -> layoutGemRecipes(layout);
                     case GuideBook.AlloyHints hints -> layoutAlloys(layout);
                 }
             }
@@ -447,6 +448,13 @@ public class GuideScreen extends Screen {
      * under it, what to do at the bench and where each metal part comes from (its mold, its metal, the anvil).
      */
     private void placeAssembly(Layout layout, @Nullable Component heading, net.minecraft.world.item.Item result, List<List<Cell>> variants, List<ItemStack> results) {
+        AssemblyRecipe recipe = minecraft.level == null ? null : com.metallurgia.guide.GuideRecipes.recipe(minecraft.level.registryAccess(), result);
+        placeAssembly(layout, heading, result, variants, results, recipe == null ? List.of() : partNotes(recipe));
+    }
+
+    /** A bench recipe with these notes under it (where each part comes from). */
+    private void placeAssembly(Layout layout, @Nullable Component heading, net.minecraft.world.item.Item result, List<List<Cell>> variants, List<ItemStack> results,
+                               List<Component> notes) {
         if (variants.isEmpty() || variants.get(0).isEmpty() || results.size() != variants.size()) return;
         if (heading != null) {
             layout.keep(LINE + 2 + ASSEMBLY_H); // the name stays on the page of its recipe
@@ -454,10 +462,110 @@ public class GuideScreen extends Screen {
         }
         ItemStack bench = benchItem(result);
         layout.place(ASSEMBLY_H, y -> new AssemblyElement(variants, results, bench, y));
-        AssemblyRecipe recipe = minecraft.level == null ? null : com.metallurgia.guide.GuideRecipes.recipe(minecraft.level.registryAccess(), result);
-        if (recipe == null) return;
-        for (Component note : partNotes(recipe)) layout.text(note);
+        for (Component note : notes) layout.text(note);
         layout.y += 4;
+    }
+
+    /**
+     * The gems chapter: every bench recipe whose main part the Lapidary Table cuts (armor, blades, tool and weapon heads),
+     * with the same rules as the metals: drawn in the gems and crystals the player has cut that part in (or made the item in),
+     * "???" before that (fantasy pieces in crystals only).
+     */
+    private void layoutGemRecipes(Layout layout) {
+        if (minecraft.level == null) return;
+        var registries = minecraft.level.registryAccess();
+        var registry = registries.lookup(ModRegistries.ASSEMBLY);
+        if (registry.isEmpty()) return;
+        layout.y += 4;
+        layout.text(Component.translatable("guide.metallurgia.gems.recipes"));
+        layout.y += 4;
+        List<AssemblyRecipe> list = new ArrayList<>();
+        for (var holder : registry.get().listElements().toList()) {
+            AssemblyRecipe recipe = holder.value();
+            if (recipe.metal().isEmpty() && recipe.result() instanceof com.metallurgia.forging.ForgedItem
+                    && com.metallurgia.gem.Gems.CUTS.contains(recipe.mainShape().identifier().getPath())) list.add(recipe);
+        }
+        list.sort(java.util.Comparator.comparingInt(r -> ((com.metallurgia.forging.ForgedItem) r.result()).kind().ordinal()));
+        for (AssemblyRecipe recipe : list) {
+            ForgedKind kind = ((com.metallurgia.forging.ForgedItem) recipe.result()).kind();
+            List<Metal> usable = com.metallurgia.guide.GuideRecipes.knownMetals(registries, kind, discovered, creative).stream()
+                    .filter(g -> g.isGem() && ForgedStats.stats(registries, g) != null && (!kind.isFantasy() || g.isLegendary())).toList();
+            if (usable.isEmpty()) {
+                layout.y += 2;
+                placeUnknown(layout, recipe.result());
+                continue;
+            }
+            List<ItemStack> results = forgedIn(kind, usable);
+            List<List<Cell>> variants = new ArrayList<>();
+            for (ItemStack stack : results) variants.add(gemCells(recipe, stack.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get())));
+            layout.y += 2;
+            placeAssembly(layout, Component.translatable(recipe.result().getDescriptionId()), recipe.result(), variants, results, gemPartNotes(recipe));
+        }
+    }
+
+    /** A recipe not known yet: "???" and the bench it is made at. */
+    private void placeUnknown(Layout layout, net.minecraft.world.item.Item result) {
+        layout.keep(LINE + 2 + ASSEMBLY_H);
+        layout.place(LINE + 2, y -> new HeadingLine(Component.translatable("guide.metallurgia.recipe.unknown"), y));
+        ItemStack bench = benchItem(result);
+        layout.place(ASSEMBLY_H, y -> new UnknownElement(bench, y));
+    }
+
+    /** The bench recipe of this item in one metal, once the player knows it (cast its main part or made it); "???" before. */
+    private void placeKnownIn(Layout layout, ForgedKind kind, Metal metal) {
+        net.minecraft.world.item.Item result = ModItems.FORGED.get(kind).get();
+        var registries = minecraft.level.registryAccess();
+        if (com.metallurgia.guide.GuideRecipes.recipe(registries, result) == null) return;
+        layout.y += 2;
+        if (!com.metallurgia.guide.GuideRecipes.knows(registries, kind, metal, discovered, creative)) {
+            placeUnknown(layout, result);
+            return;
+        }
+        List<ItemStack> results = forgedIn(kind, List.of(metal));
+        if (results.isEmpty()) return;
+        placeAssembly(layout, Component.translatable(result.getDescriptionId()), result, List.of(assemblyCells(result, metal)), results);
+    }
+
+    private static boolean gemCut(net.minecraft.resources.ResourceKey<com.metallurgia.mold.MoldShape> shape) {
+        return com.metallurgia.gem.Gems.CUTS.contains(shape.identifier().getPath());
+    }
+
+    /** The parts of a recipe in this gem: the parts a gem can be cut into in the gem, the others (a shield's handle) in iron. */
+    private static List<Cell> gemCells(AssemblyRecipe recipe, Metal gem) {
+        List<Cell> cells = new ArrayList<>();
+        cells.add(new Cell(benchPiece(gem, recipe.mainShape(), true), null, recipe.mainCount()));
+        for (AssemblyRecipe.Extra extra : recipe.extras()) {
+            if (extra.shape().isPresent()) {
+                var shape = extra.shape().get();
+                cells.add(new Cell(benchPiece(gemCut(shape) ? gem : Metal.IRON, shape, true), null, extra.count()));
+            } else {
+                extra.ingredient().ifPresent(i -> cells.add(new Cell(null, i.display(), extra.count())));
+            }
+        }
+        return cells;
+    }
+
+    /** Where each part of a gem recipe comes from: "• Plate: Lapidary Table · 2 gems", or its mold for a metal part. */
+    private List<Component> gemPartNotes(AssemblyRecipe recipe) {
+        List<Component> notes = new ArrayList<>();
+        var registries = minecraft.level.registryAccess();
+        var shapes = registries.lookup(ModRegistries.MOLD_SHAPE);
+        if (shapes.isEmpty()) return notes;
+        java.util.function.BiConsumer<net.minecraft.resources.ResourceKey<com.metallurgia.mold.MoldShape>, String> add = (key, suffix) -> {
+            Component name = com.metallurgia.mold.MoldItem.shapeName(key);
+            MutableComponent line = gemCut(key)
+                    ? Component.translatable("guide.metallurgia.part.cut", name, com.metallurgia.gem.Gems.cost(registries, key.identifier().getPath()))
+                    : shapes.get().get(key).map(h -> h.value().drawn() ? Component.translatable("guide.metallurgia.part.drawn", name)
+                            : Component.translatable("guide.metallurgia.part.mold", name, h.value().clayCost(), h.value().amount())).orElse(null);
+            if (line == null) return;
+            if (suffix != null) line.append(Component.translatable(suffix));
+            notes.add(line);
+        };
+        add.accept(recipe.mainShape(), recipe.mainCount() > 1 ? "guide.metallurgia.part.same_gem" : null);
+        for (AssemblyRecipe.Extra extra : recipe.extras()) {
+            extra.shape().ifPresent(key -> add.accept(key, gemCut(key) ? "guide.metallurgia.part.gem_or_metal" : "guide.metallurgia.part.any_metal"));
+        }
+        return notes;
     }
 
     /** The bench that puts this item together, as an icon. */

@@ -336,6 +336,24 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** Gems are cut into tool heads too (a jade pickaxe), and the smith's level sets the purity of a cut: 100 from level 10. */
+    @GameTest
+    public void gemPickaxe(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        helper.assertTrue(com.metallurgia.gem.Gems.CUTS.contains("pickaxe_head") && com.metallurgia.gem.Gems.cost(registries, "pickaxe_head") == 3, "A pickaxe head takes 3 gems");
+        for (String cut : com.metallurgia.gem.Gems.CUTS) {
+            helper.assertTrue(com.metallurgia.gem.Gems.cost(registries, cut) <= com.metallurgia.gem.LapidaryTableBlockEntity.MAX_GEMS, cut + " fits on the table");
+        }
+        ItemStack head = part(Metal.JADE, "pickaxe_head", 60, false, 1);
+        ItemStack pickaxe = AssemblyRecipe.find(List.of(head, new ItemStack(ModItems.WOODEN_HANDLE.get())), registries);
+        helper.assertTrue(pickaxe != null && pickaxe.is(ModItems.FORGED.get(ForgedKind.PICKAXE).get())
+                && pickaxe.get(ModDataComponents.CAST_METAL.get()) == Metal.JADE, "Jade pickaxe head + wooden handle = jade pickaxe");
+        helper.assertTrue(com.metallurgia.gem.Gems.cutPurity(30, 1) == 30 && com.metallurgia.gem.Gems.cutPurity(30, 6) == 60
+                && com.metallurgia.gem.Gems.cutPurity(80, 6) == 80, "Below level 10 the level is a floor (10 per level)");
+        helper.assertTrue(com.metallurgia.gem.Gems.cutPurity(0, 10) == 100 && com.metallurgia.gem.Gems.cutPurity(0, 25) == 100, "From level 10: always 100");
+        helper.succeed();
+    }
+
     /** 10 copper ingots and 1 tin ingot melted in a large crucible turn into 990 mB of bronze. */
     @GameTest
     public void crucibleAlloy(GameTestHelper helper) {

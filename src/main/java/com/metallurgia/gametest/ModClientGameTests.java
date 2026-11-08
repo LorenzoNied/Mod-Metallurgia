@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * (build/clientgametest/screenshots). Used to check the book's pictures by eye.
  */
 public class ModClientGameTests implements FabricClientGameTest {
-    private static final List<String> CHAPTERS = List.of("forge", "heat", "crucible", "forges", "alloys", "weapons", "armor_bench", "armor", "sharpening", "cosmetics");
+    private static final List<String> CHAPTERS = List.of("forge", "heat", "crucible", "forges", "alloys", "weapons", "armor_bench", "armor", "gems", "fusions", "sharpening", "cosmetics");
 
     public ModClientGameTests() {}
 
@@ -489,7 +489,7 @@ public class ModClientGameTests implements FabricClientGameTest {
                 context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openChapter(chapter));
                 context.waitTicks(5);
                 context.takeScreenshot("metallurgia_book_" + chapter + "_1");
-                int spreads = chapter.equals("furnace") ? 5 : 2;
+                int spreads = chapter.equals("furnace") ? 5 : chapter.equals("gems") ? 7 : chapter.equals("fusions") ? 5 : 2;
                 for (int s = 2; s <= spreads; s++) {
                     context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).turnPages(1));
                     context.waitTicks(5);

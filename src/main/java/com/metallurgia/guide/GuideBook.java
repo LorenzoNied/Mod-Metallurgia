@@ -26,7 +26,7 @@ import net.minecraft.world.item.Items;
  */
 public final class GuideBook {
     public sealed interface Block permits Heading, Text, Recipe, Diagram, Image, Showcase, Assembly, Animation, Note, MaterialPage, Progress, Locked,
-            Recipes, AlloyHints {}
+            Recipes, AlloyHints, GemRecipes {}
 
     /** A smith's note written by hand in the margin: it shows once the player reaches that smith level ("guide.metallurgia.note.&lt;key&gt;"). */
     public record Note(String key, int level) implements Block {}
@@ -40,6 +40,9 @@ public final class GuideBook {
 
     /** A hint per alloy (once one of its metals is found), its proportions once the player has made it. */
     public record AlloyHints() implements Block {}
+
+    /** The armor and weapons made of cut gems and crystals: every bench recipe whose main part the Lapidary Table cuts. */
+    public record GemRecipes() implements Block {}
 
     /** How much of the manual the player has filled: materials found, chapters open. */
     public record Progress() implements Block {}
@@ -182,7 +185,7 @@ public final class GuideBook {
             chapter("chainmail", () -> ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).toStack(), text("chainmail.1"), animation("anim_chainmail", 3, 72, 66), recipe("drawplate"),
                     text("chainmail.2")),
             chapter("gems", () -> ModItems.GEMS.get(com.metallurgia.metal.Metal.RUBY).toStack(), text("gems.1"), recipe("lapidary_table"), recipe("chisel"),
-                    text("gems.2"), note("gems", 12)),
+                    text("gems.2"), new GemRecipes(), note("gems", 12)),
             chapter("damascus", () -> ModItems.INGOTS.get(Metal.DAMASCUS_STEEL).toStack(), text("damascus.1"), animation("anim_damascus", 4, 54, 56), text("damascus.2"), note("damascus", 22)),
             chapter("runes", () -> new ItemStack(Items.AMETHYST_SHARD), text("runes.1"), animation("anim_runes", 3, 49, 55), text("runes.2"), note("runes", 22)),
             chapter("orders", () -> new ItemStack(Items.EMERALD), text("orders.1"), new Diagram("order"), text("orders.2")),

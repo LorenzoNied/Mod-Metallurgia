@@ -109,6 +109,12 @@ public final class ModForgingTexts {
         add.accept("guide.metallurgia.part.drawn", pt ? "• %s: Fieira" : "• %s: Drawplate");
         add.accept("guide.metallurgia.part.same_metal", pt ? " · mesmo metal" : " · one metal");
         add.accept("guide.metallurgia.part.any_metal", pt ? " · qualquer metal" : " · any metal");
+        add.accept("guide.metallurgia.part.cut", pt ? "• %s: Mesa de Lapidação · %s pedras" : "• %s: Lapidary Table · %s gems");
+        add.accept("guide.metallurgia.part.same_gem", pt ? " · mesma pedra" : " · one gem");
+        add.accept("guide.metallurgia.part.gem_or_metal", pt ? " · qualquer pedra ou metal" : " · any gem or metal");
+        add.accept("guide.metallurgia.gems.recipes", pt
+                ? "Armaduras e armas de pedra: as peças lapidadas entram no lugar das de metal, na mesma bancada. Cristais também fazem as peças de fantasia. O que a pedra não tem (o cabo do escudo, os rebites) vem do jeito de sempre."
+                : "Gem armor and weapons: cut pieces take the place of the metal ones, at the same bench. Crystals also make the fantasy pieces. What a gem cannot be (the shield handle, the rivets) comes as usual.");
         add.accept("tooltip.metallurgia.stage.cast", pt ? "Recém-fundida: esfrie na água" : "Fresh cast: cool it in water");
         add.accept("tooltip.metallurgia.stage.rough", pt ? "Bruta: reaqueça e bata na bigorna" : "Rough: reheat it and beat it on the anvil");
         add.accept("tooltip.metallurgia.stage.forged", pt ? "Forjada: pronta para montar" : "Forged: ready to assemble");
