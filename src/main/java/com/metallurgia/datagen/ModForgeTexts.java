@@ -121,6 +121,8 @@ public final class ModForgeTexts {
         g("crucible.5", "Passou do limite? Ele racha (3 vezes) e estoura: perde o cadinho e o metal pega fogo. Água esfria na hora, mas pode rachar a cerâmica quente.",
                 "Over its limit it cracks (3 times) and bursts: the crucible is lost and the metal sets fire. Water cools it at once, but may crack hot ceramic.");
 
+        g("assembly.skill", "Montar fica mais fácil com a prática: do nível 5 de ferreiro em diante, cada nível deixa a faixa maior e o marcador mais lento. O martelo ajuda ainda mais: quanto melhor o metal e a pureza dele, maior a faixa e mais devagar tudo anda. Na armadura, os rebites ficam acesos por mais tempo; na arquearia, o tempo para acertar o ritmo aumenta.",
+                "Assembling gets easier with practice: from smith level 5 on, each level makes the zone wider and the marker slower. The hammer helps even more: the better its metal and purity, the wider the zone and the slower everything goes. On armor the rivets stay lit longer; at the archery bench you get longer to hit the beat.");
         g("forges.title", "As Forjas", "The Forges");
         g("netherite_forge.title", "Forja de Netherita", "Netherite Forge");
         g("forges.build", "Como montar", "How to build it");

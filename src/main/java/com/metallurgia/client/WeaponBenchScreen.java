@@ -108,7 +108,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
 
     /** How long a rivet stays lit: harder metals go out sooner. */
     private int litWindow() {
-        return Math.max(12, 30 - 4 * (menu.difficulty() - 1));
+        return Math.round(Math.max(12, 30 - 4 * (menu.difficulty() - 1)) / menu.speed());
     }
 
     /** Rivets around the edge of the silhouette; rings in two rows over it, in a snake (each next to the one before). */
@@ -172,7 +172,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     // ---- the pins (same rules as the anvil's marker: harder metals sweep faster, smaller zone) ----
 
     private float goodWidth() {
-        return Math.max(0.14F, 0.34F - 0.04F * (menu.difficulty() - 1));
+        return Math.min(0.85F, Math.max(0.14F, 0.34F - 0.04F * (menu.difficulty() - 1)) * menu.zone());
     }
 
     private float perfectWidth() {
@@ -180,7 +180,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     }
 
     private float marker(float partialTick) {
-        float speed = 0.7F + 0.2F * (menu.difficulty() - 1);
+        float speed = (0.7F + 0.2F * (menu.difficulty() - 1)) * menu.speed();
         float t = (minecraft.level.getGameTime() + partialTick) / 20F * speed;
         float frac = t - (float) Math.floor(t);
         return frac < 0.5F ? frac * 2 : 2 - frac * 2;
@@ -250,8 +250,9 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
         if (dragged != null) {
             float distance = (float) Math.hypot(dragged.x - dragged.tx, dragged.y - dragged.ty);
             if (distance <= SNAP) {
-                // Dropped within a few pixels = a perfect fit; at the edge of the snap = a poor one.
-                dragged.fit = distance <= PERFECT_DROP ? 1F : 1F - (distance - PERFECT_DROP) / (SNAP - PERFECT_DROP) * 0.8F;
+                // Dropped within a few pixels = a perfect fit (more of them for a better smith and hammer); at the edge of the snap = a poor one.
+                float perfectDrop = Math.min(SNAP / 2F, PERFECT_DROP * menu.zone());
+                dragged.fit = distance <= perfectDrop ? 1F : 1F - (distance - perfectDrop) / (SNAP - perfectDrop) * 0.8F;
                 dragged.locked = true;
                 dragged.x = dragged.tx;
                 dragged.y = dragged.ty;

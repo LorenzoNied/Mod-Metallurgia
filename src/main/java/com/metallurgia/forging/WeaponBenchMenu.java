@@ -28,7 +28,8 @@ import org.jspecify.annotations.Nullable;
 public class WeaponBenchMenu extends AbstractContainerMenu {
     public static final int DATA_DIFFICULTY = 0; // metal tier of the main part: faster pins
     public static final int DATA_STATION = 1;    // BenchStation ordinal: the Armor Bench rivets instead of pins
-    public static final int DATA_COUNT = 2;
+    public static final int DATA_ZONE = 2, DATA_SPEED = 3; // x1000: how the smith's level and hammer ease the minigame
+    public static final int DATA_COUNT = 4;
     /** The hidden slot after the parts: the item they make (the armor's silhouette). */
     private static final int RESULT = SmithingBenchBlockEntity.MAX_PARTS;
 
@@ -62,6 +63,10 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
         this.data = new SimpleContainerData(DATA_COUNT);
         data.set(DATA_DIFFICULTY, tier);
         data.set(DATA_STATION, bench.station().ordinal());
+        int skill = SmithSkill.level(inventory.player);
+        SmithHammerItem.Bonus hammer = SmithHammerItem.bonus(inventory.player.getMainHandItem(), level.registryAccess());
+        data.set(DATA_ZONE, Math.round(SmithSkill.benchZone(skill, hammer) * 1000));
+        data.set(DATA_SPEED, Math.round(SmithSkill.benchSpeed(skill, hammer) * 1000));
         addSlots();
         addDataSlots(data);
     }
@@ -119,6 +124,16 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
     public BenchStation station() {
         int i = data.get(DATA_STATION);
         return i >= 0 && i < BenchStation.values().length ? BenchStation.values()[i] : BenchStation.WEAPONS;
+    }
+
+    /** How many times wider the target is for this smith and hammer. */
+    public float zone() {
+        return data.get(DATA_ZONE) > 0 ? data.get(DATA_ZONE) / 1000F : 1F;
+    }
+
+    /** How fast the minigame goes for this smith and hammer (under 1: slower). */
+    public float speed() {
+        return data.get(DATA_SPEED) > 0 ? data.get(DATA_SPEED) / 1000F : 1F;
     }
 
     public int difficulty() {

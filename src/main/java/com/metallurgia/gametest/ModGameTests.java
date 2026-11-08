@@ -348,9 +348,9 @@ public class ModGameTests {
         ItemStack pickaxe = AssemblyRecipe.find(List.of(head, new ItemStack(ModItems.WOODEN_HANDLE.get())), registries);
         helper.assertTrue(pickaxe != null && pickaxe.is(ModItems.FORGED.get(ForgedKind.PICKAXE).get())
                 && pickaxe.get(ModDataComponents.CAST_METAL.get()) == Metal.JADE, "Jade pickaxe head + wooden handle = jade pickaxe");
-        helper.assertTrue(com.metallurgia.gem.Gems.cutPurity(30, 1) == 30 && com.metallurgia.gem.Gems.cutPurity(30, 6) == 60
-                && com.metallurgia.gem.Gems.cutPurity(80, 6) == 80, "Below level 10 the level is a floor (10 per level)");
-        helper.assertTrue(com.metallurgia.gem.Gems.cutPurity(0, 10) == 100 && com.metallurgia.gem.Gems.cutPurity(0, 25) == 100, "From level 10: always 100");
+        helper.assertTrue(com.metallurgia.gem.Gems.cutPurity(30, 1) == 31 && com.metallurgia.gem.Gems.cutPurity(70, 10) == 80, "The cuts plus 1 per smith level");
+        helper.assertTrue(com.metallurgia.gem.Gems.cutPurity(70, 29) == 99 && com.metallurgia.gem.Gems.cutPurity(70, 30) == 100, "100 only at level 30 with every cut clean");
+        helper.assertTrue(com.metallurgia.gem.Gems.cutPurity(10, 10) == 20, "Level 10 is no longer perfect by itself");
         helper.succeed();
     }
 
@@ -474,6 +474,11 @@ public class ModGameTests {
     public void mechanicalBellows(GameTestHelper helper) {
         helper.assertTrue(com.metallurgia.forging.SmithSkill.anvilZone(5) == 1F && com.metallurgia.forging.SmithSkill.anvilSpeed(1) == 1F, "Up to level 5: as before");
         helper.assertTrue(com.metallurgia.forging.SmithSkill.anvilZone(30) > 1.45F && com.metallurgia.forging.SmithSkill.anvilSpeed(30) < 0.8F, "Level 30: wider zone, slower marker");
+        var none = com.metallurgia.forging.SmithHammerItem.Bonus.NONE;
+        var bestHammer = new com.metallurgia.forging.SmithHammerItem.Bonus(0.55F, 0.7F, 2);
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.benchZone(1, none) == 1F && com.metallurgia.forging.SmithSkill.benchSpeed(1, none) == 1F, "A beginner with a basic hammer: as before");
+        helper.assertTrue(Math.abs(com.metallurgia.forging.SmithSkill.benchZone(1, bestHammer) - 2.1F) < 0.01F && Math.abs(com.metallurgia.forging.SmithSkill.benchSpeed(1, bestHammer) - 0.4F) < 0.01F, "The hammer counts double at the bench");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.benchZone(30, none) > 1.45F && com.metallurgia.forging.SmithSkill.benchSpeed(30, none) < 0.8F, "The smith's level eases it too");
         BlockPos hearthPos = new BlockPos(1, 1, 1);
         helper.setBlock(hearthPos, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
         helper.setBlock(new BlockPos(2, 1, 1), ModBlocks.TUYERE.get().defaultBlockState());

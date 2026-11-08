@@ -105,10 +105,10 @@ public class SmithingBenchBlockEntity extends BlockEntity {
     }
 
     /** Ticks until the next spark, 0 = on the beat now. */
-    public boolean onBeat(long now) {
+    public boolean onBeat(long now, int window) {
         if (beatStart < 0) return false;
         long t = (now - beatStart) % BEAT;
-        return t <= WINDOW || t >= BEAT - WINDOW;
+        return t <= window || t >= BEAT - window;
     }
 
     /** One hammer strike. Returns a message for the player, or null if nothing is ready. */
@@ -118,7 +118,9 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         Metal metal = preview.get(ModDataComponents.CAST_METAL.get());
         if (!SmithSkill.canWork(smith, metal)) return Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(metal)).withStyle(ChatFormatting.RED);
         if (beatStart < 0) beatStart = level.getGameTime();
-        boolean perfect = onBeat(level.getGameTime());
+        // A better smith and a better hammer have longer to hit the beat (never the whole of it).
+        int window = Math.min(BEAT / 2 - 1, Math.round(WINDOW * SmithSkill.benchZone(SmithSkill.level(smith), SmithHammerItem.bonus(smith.getMainHandItem(), level.registryAccess()))));
+        boolean perfect = onBeat(level.getGameTime(), window);
         rivets++;
         if (perfect) bonusPurity += 2;
         else loose++;

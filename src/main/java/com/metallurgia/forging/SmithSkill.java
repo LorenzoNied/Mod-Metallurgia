@@ -43,6 +43,16 @@ public final class SmithSkill {
         return 1F - 0.01F * Math.max(0, level - ANVIL_EASE_FROM);
     }
 
+    /** How much wider the good zone is when assembling: the smith's level as on the anvil, and the hammer counts double. */
+    public static float benchZone(int level, SmithHammerItem.Bonus hammer) {
+        return anvilZone(level) * (1F + 2F * hammer.zone());
+    }
+
+    /** How much slower assembling goes (under 1 = slower): the smith's level as on the anvil, and the hammer counts double. */
+    public static float benchSpeed(int level, SmithHammerItem.Bonus hammer) {
+        return anvilSpeed(level) * Math.max(0.2F, 1F - 2F * (1F - hammer.speed()));
+    }
+
     public static int xpForNext(int level) {
         return 30 + 10 * level;
     }

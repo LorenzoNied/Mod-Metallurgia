@@ -25,12 +25,9 @@ public final class Gems {
             "spear_head", "halberd_head", "glaive_blade", "trident_head", "lance_head",
             "arrowhead");
 
-    /** From this smith level every cut piece comes out with full purity; below it the level sets a floor (10 per level). */
-    public static final int MASTER_LEVEL = 10;
-
-    /** The purity of a cut piece: what the strikes gave, never below 10 per smith level (100 from level 10). */
+    /** The purity of a cut piece: what the strikes gave (70 at best) plus 1 per smith level, so 100 takes level 30 and five clean cuts. */
     public static int cutPurity(int strikes, int smithLevel) {
-        return smithLevel >= MASTER_LEVEL ? 100 : Math.max(strikes, Math.min(100, smithLevel * 10));
+        return Math.min(100, strikes + smithLevel);
     }
 
     private Gems() {}
