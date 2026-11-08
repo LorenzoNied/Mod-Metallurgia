@@ -61,7 +61,7 @@ public final class ModMetalProperties {
             Map.entry(Metal.VAPORITE, new MetalProperties(3600, 5)),
             Map.entry(Metal.ECLIPSITE, new MetalProperties(3700, 5)),
             Map.entry(Metal.TEMPESTITE, new MetalProperties(3650, 5)),
-            // Fusions: almost at the limit of a refractory crucible (4000 °C), only reached on the grill over a very hot bed.
+            // Fusions: almost 4000 °C, only reached on the grill over a very hot bed or in a netherite bed.
             Map.entry(Metal.ASTRAL_CRYSTAL, new MetalProperties(3980, 5)), Map.entry(Metal.ANIMIC_CRYSTAL, new MetalProperties(3980, 5)),
             Map.entry(Metal.PRISMATIC_CRYSTAL, new MetalProperties(3980, 5)), Map.entry(Metal.ASCENDITE, new MetalProperties(3990, 5)),
             Map.entry(Metal.VALORITE, new MetalProperties(3970, 5)), Map.entry(Metal.CATACLYSMITE, new MetalProperties(3980, 5)),

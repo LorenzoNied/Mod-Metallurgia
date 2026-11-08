@@ -40,6 +40,32 @@ public final class FurnaceConfig {
             .comment("Seconds above its limit before a crucible cracks once more (after 3 cracks it bursts).")
             .defineInRange("crucibleCrackSeconds", 8, 1, 100000);
 
+    public static final ModConfigSpec.IntValue REFRACTORY_LIMIT = BUILDER
+            .comment("Degrees Celsius a refractory crucible stands; above it, it cracks.")
+            .defineInRange("refractoryCrucibleLimit", 5000, 1, 100000);
+
+    // ---- netherite forge ----
+
+    public static final ModConfigSpec.IntValue NETHERITE_MELTING = BUILDER
+            .comment("How many times faster a netherite forge heats its crucibles and melts, on any fuel.")
+            .defineInRange("netheriteMeltingSpeed", 10, 1, 1000);
+    public static final ModConfigSpec.IntValue LAVA_MELTING = BUILDER
+            .comment("The same while it burns lava (in total, not on top of netheriteMeltingSpeed).")
+            .defineInRange("netheriteLavaMeltingSpeed", 12, 1, 1000);
+    public static final ModConfigSpec.IntValue NETHERITE_SINGLE_MAX = BUILDER
+            .comment("Hottest a crucible gets on a lone netherite hearth, in degrees Celsius.")
+            .defineInRange("netheriteSingleMax", 3750, 1, 100000);
+    public static final ModConfigSpec.IntValue NETHERITE_BED_MAX = BUILDER
+            .comment("Hottest a crucible gets in the middle of a netherite 3x3 bed, in degrees Celsius.")
+            .defineInRange("netheriteBedMax", 5000, 1, 100000);
+    public static final ModConfigSpec.IntValue NETHERITE_GRILL_MAX = BUILDER
+            .comment("Hottest the grill over a netherite 3x3 bed gets, in degrees Celsius.")
+            .defineInRange("netheriteGrillMax", 5000, 1, 100000);
+
+    public static final ModConfigSpec.DoubleValue VARIATION_SPREAD = BUILDER
+            .comment("How far (up or down) the strength and durability of Excellent and Masterwork items vary when made (0.08 = 8%).")
+            .defineInRange("forgeVariationSpread", 0.08, 0.0, 1.0);
+
     // ---- casting (phase 5) ----
 
     public static final ModConfigSpec.IntValue SOLIDIFY_TICKS = BUILDER

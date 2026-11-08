@@ -66,8 +66,8 @@ public final class ModGuideTexts {
                 "Swords and double blade: blade + guard + Leather Grip. Dagger, stiletto and cleaver: blade + Grip.");
 
         t("fusions.title", "Fusões", "Fusions");
-        t("fusions.1", "Os materiais mais fortes: dois lendários derretidos juntos, metade e metade, a quase 4.000 °C. Só a grelha logo acima de uma forja de 9 blocos muito quente chega lá, e só em cadinho refratário.",
-                "The strongest materials: two legendary ones melted together, half and half, at almost 4,000 °C. Only the grill right above a very hot 9-block forge gets there, and only in a refractory crucible.");
+        t("fusions.1", "Os materiais mais fortes: dois lendários derretidos juntos, metade e metade, a quase 4.000 °C. Na forja de pedra, só a grelha logo acima dos 9 blocos muito quentes chega lá; a Forja de Netherita de 9 blocos chega no próprio chão. Sempre em cadinho refratário.",
+                "The strongest materials: two legendary ones melted together, half and half, at almost 4,000 °C. In a stone forge only the grill right above the 9 very hot blocks gets there; a 9-block Netherite Forge gets there on its own floor. Always in a refractory crucible.");
         t("fusions.2", "Ponha o catalisador no cadinho: Bafo do Dragão para os cristais, Estrela do Nether para os minerais (um por fusão). Rende metade do metal que entrou. Só ferreiro de nível 40 trabalha fusões.",
                 "Put the catalyst in the crucible: Dragon's Breath for crystals, a Nether Star for minerals (one per fusion). It gives half of the metal that went in. Only a level 40 smith works fusions.");
         t("fusions.3", "Cristais (derretem a 3.950 °C, mas sozinhos não se despejam): Etéreo + Vazio = Cristal Astral · Sangue + Espiritual = Cristal Anímico · Solar + Glacial = Cristal Prismático.",

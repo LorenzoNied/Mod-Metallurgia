@@ -50,8 +50,8 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
     /** The game's lava: a strip of frames, each shown for 2 ticks, played forwards and backwards. */
     private static final Identifier LAVA = Identifier.withDefaultNamespace("textures/block/lava_still.png");
     private static final int LAVA_FRAMES = 20, LAVA_FRAME_TICKS = 2;
-    /** How many buckets fill each forge to just under its rim. */
-    private static final float SINGLE_FULL = 4, BED_FULL = 8;
+    /** How many buckets fill a 1x1 forge to just under its rim. */
+    private static final float SINGLE_FULL = 4;
 
     public static class State extends BlockEntityRenderState {
         final List<ItemStackRenderState> fuel = new ArrayList<>();
@@ -133,11 +133,6 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
         return fuel.is(net.minecraft.world.item.Items.LAVA_BUCKET);
     }
 
-    /** Where the lava's surface is: a thin layer for the first bit, just under the rim when full. All in pixels; 0 if there is none. */
-    private static float lavaTop(float amount, float full, float floor, float rim) {
-        return amount <= 0 ? 0 : floor + 0.8F + (rim - floor - 1.2F) * Math.min(1F, amount / full);
-    }
-
     /** The surface of the lava over a square of the floor (pixels from the block's corner), the texture tiling every block. */
     private static void lava(State state, PoseStack pose, SubmitNodeCollector collector, float top, int from, int to) {
         float y = top / 16F, s = ForgeDraw.P;
@@ -171,7 +166,7 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
                             2 / 16F, 2 / 16F, 14 / 16F, 14 / 16F, 0xFFFFFFFF, state.lightCoords, 0, 1, 0));
         }
         float base = BED + (state.ash > 0 ? state.ash * 0.12F / 16F : 0);
-        float lavaTop = lavaTop(state.lava, SINGLE_FULL, 10, 12);
+        float lavaTop = HearthBlockEntity.lavaTop(state.lava, SINGLE_FULL, 10, 12);
         if (lavaTop > 0) lava(state, pose, collector, lavaTop, 2, 14);
         List<ItemStackRenderState> pile = new ArrayList<>();
         if (state.hasBurning) pile.add(state.burning);
@@ -223,7 +218,7 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
     }
 
     private static float height(int pieces) {
-        return pieces <= 0 ? 0 : 0.05F + 0.42F * pieces / (float) HearthBlockEntity.MAX_BED_FUEL;
+        return HearthBlockEntity.heapHeight(pieces);
     }
 
     /** The heap for each amount of fuel, worked out once. */
@@ -282,7 +277,7 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
             collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(GLOW), (p, b) -> columns(p, b, h, base + 0.003F, heat, ForgeDraw.FULL_BRIGHT, glow));
         }
         int peak = n == 0 ? 0 : h[n / 2][n / 2];
-        float lavaTop = lavaTop(state.lava, BED_FULL, 9, 13);
+        float lavaTop = HearthBlockEntity.bedLavaTop(state.lava);
         if (lavaTop > 0) lava(state, pose, collector, lavaTop, INSIDE_FROM - 1, INSIDE_TO + 1);
         float lavaFloat = (lavaTop - 0.5F) / 16F; // what stands in the lava floats, its foot sunk in it
         // A few pieces of the fuel on top: the burning one on the peak, the others around it.

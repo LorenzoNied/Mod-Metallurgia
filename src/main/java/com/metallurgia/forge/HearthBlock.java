@@ -105,12 +105,14 @@ public class HearthBlock extends BaseEntityBlock {
         ForgeBeds.update(level, pos);
     }
 
-    /** The grill a click on this bed really goes to: lowered right onto it (it covers the floor), or hanging over it with the look passing through it. */
+    /** The grill a click on this bed really goes to: lowered right onto it (it covers the floor), or hanging over a bare bed, holding something, with the look passing through it. */
     static @Nullable GrillBlockEntity grillFor(Level level, HearthBlockEntity hearth, Player player) {
         if (!hearth.isBedCenter()) return null;
         for (int d = 1; d <= ForgeHeat.GRILL_RANGE; d++) {
             BlockPos above = hearth.getBlockPos().above(d);
-            if (level.getBlockEntity(above) instanceof GrillBlockEntity grill) return d == 1 || grill.crossedBy(player.getEyePosition(), player.getViewVector(1F)) ? grill : null;
+            if (level.getBlockEntity(above) instanceof GrillBlockEntity grill) {
+                return d == 1 || !grill.isEmpty() && hearth.crucible().isEmpty() && hearth.pieces().isEmpty() && grill.crossedBy(player.getEyePosition(), player.getViewVector(1F)) ? grill : null;
+            }
             if (!level.getBlockState(above).isAir()) return null;
         }
         return null;
@@ -139,7 +141,8 @@ public class HearthBlock extends BaseEntityBlock {
         pos = hearth.getBlockPos();
         GrillBlockEntity grill = grillFor(level, hearth, player);
         if (grill != null && (Crucibles.isCrucible(stack) || com.metallurgia.casting.TongsItem.isTongs(stack) || ForgeInteractions.mightMelt(stack) && ModDataMaps.fuel(stack) == null // coal on the forge is fuel
-                || Reheat.canReheat(stack) || ForgeInteractions.isWater(stack) && grill.hasCrucible())) {
+                || Reheat.canReheat(stack) && grill.getBlockPos().getY() - pos.getY() <= 2 // higher up the grill gives no heat
+                || ForgeInteractions.isWater(stack) && grill.hasCrucible())) {
             return GrillBlock.interact(grill, stack, level, player, hand);
         }
         // A cast piece to reheat, where the crucible would go (never both).

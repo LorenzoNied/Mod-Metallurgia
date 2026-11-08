@@ -407,7 +407,7 @@ public class ModGameTests {
             helper.assertTrue(netherite.temperature() > stone.temperature() * 5, "Heats much faster: " + netherite.temperature() + " vs " + stone.temperature());
             int stoneLoss = 1000 - stoneCooling.temperature(), netheriteLoss = 1000 - netheriteCooling.temperature();
             helper.assertTrue(netheriteLoss > 0 && netheriteLoss * 5 < stoneLoss, "Cools much slower: lost " + netheriteLoss + " vs " + stoneLoss);
-            helper.assertTrue(netherite.meltSpeed() == HearthBlockEntity.LAVA_MELTING && netheriteCooling.meltSpeed() == HearthBlockEntity.NETHERITE_MELTING && stone.meltSpeed() == 1,
+            helper.assertTrue(netherite.meltSpeed() == com.metallurgia.config.FurnaceConfig.LAVA_MELTING.get() && netheriteCooling.meltSpeed() == com.metallurgia.config.FurnaceConfig.NETHERITE_MELTING.get() && stone.meltSpeed() == 1,
                     "12x on lava, 10x on anything else, 1x in stone");
             netheriteCooling.setTemperature(6000);
             stoneCooling.setTemperature(6000);
@@ -427,7 +427,7 @@ public class ModGameTests {
             helper.runAfterDelay(i, () -> {
                 Crucibles.tick(level, pos, small, 4000);
                 Crucibles.tick(level, pos, large, 4000);
-                Crucibles.tick(level, pos, fast, 4900, HearthBlockEntity.LAVA_MELTING);
+                Crucibles.tick(level, pos, fast, 4900, com.metallurgia.config.FurnaceConfig.LAVA_MELTING.get());
             });
         }
         for (int i = 42; i <= 62; i++) helper.runAfterDelay(i, () -> Crucibles.tick(level, pos, small, 20));
@@ -1432,7 +1432,7 @@ public class ModGameTests {
     public void legendaryMetals(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         var props = registries.lookupOrThrow(ModRegistries.METAL).getOrThrow(ModRegistries.key(Metal.IGNITE)).value();
-        helper.assertTrue(props.tier() == 5 && props.meltingPoint() > 3500 && props.meltingPoint() < Crucibles.REFRACTORY_LIMIT,
+        helper.assertTrue(props.tier() == 5 && props.meltingPoint() > 3500 && props.meltingPoint() < com.metallurgia.config.FurnaceConfig.REFRACTORY_LIMIT.get(),
                 "Ignite is tier 5 and melts above 3,500 °C, in a refractory crucible");
         helper.assertTrue(Metal.IGNITE.tier() == MiningTier.ASTRAL, "Legendary ores need a level 6 pickaxe");
         ItemStack ironWings = AssemblyRecipe.find(List.of(part(Metal.IRON, "plate", 30, false, 4), new ItemStack(Items.PHANTOM_MEMBRANE, 2), new ItemStack(Items.IRON_NUGGET, 2)), registries);

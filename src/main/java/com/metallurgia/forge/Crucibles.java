@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * - Water cools it at once, but a hot ceramic crucible may crack.
  */
 public final class Crucibles {
-    public static final int CERAMIC_LIMIT = 1800, REFRACTORY_LIMIT = 5000, MAX_CRACKS = 3;
+    public static final int CERAMIC_LIMIT = 1800, MAX_CRACKS = 3;
     /** Soot: one more every 10 seconds in a fire of at least 500 °C, up to this (about 17 minutes of work). */
     public static final int MAX_SOOT = 100, SOOT_HEAT = 500, SOOT_TICKS = 200;
     /** Above this a crucible (or a piece) burns bare hands. */
@@ -77,7 +77,7 @@ public final class Crucibles {
 
     /** Above this temperature the crucible cracks. */
     public static int limit(ItemStack crucible) {
-        return refractory(crucible) ? REFRACTORY_LIMIT : CERAMIC_LIMIT;
+        return refractory(crucible) ? FurnaceConfig.REFRACTORY_LIMIT.get() : CERAMIC_LIMIT;
     }
 
     public static CrucibleContents contents(ItemStack crucible) {

@@ -217,6 +217,7 @@ public class GuideScreen extends Screen {
         searchStart = -1;
         indexPages();
         spread = Math.min(spread, Math.max(0, (pages.size() - 1) & ~1));
+        if (beforeSearch >= 0) beforeSearch = Math.min(beforeSearch, Math.max(0, (pages.size() - 1) & ~1));
         search = new net.minecraft.client.gui.components.EditBox(font, bookX + 10, bookY + 8, SIDEBAR_W - 34, 13, Component.translatable("guide.metallurgia.search"));
         search.setHint(Component.translatable("guide.metallurgia.search").withColor(0xFF8A7458));
         search.setMaxLength(40);

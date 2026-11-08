@@ -17,7 +17,7 @@ import org.jspecify.annotations.Nullable;
  * The fusions: the strongest materials, two legendary materials melted into one.
  * - Crystal fusions: two crystals that only melt together (a lone crystal can melt, but never be poured);
  * - Mineral fusions: two magic minerals or legendary alloys.
- * They form in the crucible at almost 4000 °C (only on the grill right above a very hot bed), only with their
+ * They form in the crucible at almost 4000 °C (on the grill right above a very hot bed, or in a netherite bed), only with their
  * catalyst lying in the crucible (dragon's breath for crystals, a Nether star for minerals), and give half of
  * the metal put in. Only a level {@link #SMITH_LEVEL} smith can work them. Each one makes the 4 armor pieces
  * and just 3 weapons, drawn once among all the weapons. Everything they wear or wield has the powers of both

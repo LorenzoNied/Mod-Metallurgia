@@ -29,7 +29,7 @@ final class SunKingTooltip {
 
     private static Component flow(String text, int line, boolean italic) {
         MutableComponent out = Component.empty();
-        float now = Util.getMillis() / MILLIS + line * 3;
+        float now = (Util.getMillis() % (long) (SUN.length * LETTERS * MILLIS)) / MILLIS + line * 3; // one whole turn of the colors: a float holds it exactly
         int[] letters = text.codePoints().toArray();
         for (int i = 0; i < letters.length; i++) {
             int color = color((now - i) / LETTERS);

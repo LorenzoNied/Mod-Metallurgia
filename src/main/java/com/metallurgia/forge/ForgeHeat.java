@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
  * A forge that is not complete gives the ambient temperature.
  */
 public final class ForgeHeat {
-    public static final int GRILL_MAX = 4000, GRILL_NETHERITE_MAX = 5000, GRILL_RANGE = 5;
+    public static final int GRILL_MAX = 4000, GRILL_RANGE = 5;
     public static final float GRILL_SHARE = 1.1F, GRILL_SECOND_BLOCK = 0.4F;
 
     private ForgeHeat() {}
@@ -35,7 +35,7 @@ public final class ForgeHeat {
         float bed = hearth.temperature();
         float share = d == 1 ? 1F : d == 2 ? GRILL_SECOND_BLOCK : 0F;
         float ambient = FurnaceConfig.AMBIENT_TEMPERATURE.get();
-        return Math.min(hearth.isNetherite() ? GRILL_NETHERITE_MAX : GRILL_MAX, ambient + (bed * GRILL_SHARE - ambient) * share);
+        return Math.min(hearth.isNetherite() ? FurnaceConfig.NETHERITE_GRILL_MAX.get() : GRILL_MAX, ambient + (bed * GRILL_SHARE - ambient) * share);
     }
 
     /** How many times faster the fire under this grill works its crucibles (1 unless it is a netherite forge close enough to heat). */

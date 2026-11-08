@@ -3,6 +3,7 @@ package com.metallurgia.forging;
 import java.util.List;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.registry.ModDataComponents;
 
 import net.minecraft.core.Holder;
@@ -19,19 +20,16 @@ import net.minecraft.world.item.component.Tool;
 
 /**
  * No two great pieces come out alike. When an item is finished at a bench, Excellent and Masterwork ones get their
- * strength and durability moved by up to {@link #SPREAD} either way, and a Masterwork is also born with one {@link ForgeTrait}.
+ * strength and durability moved by up to {@link FurnaceConfig#VARIATION_SPREAD} either way, and a Masterwork is also born with one {@link ForgeTrait}.
  * Done once, on the finished item: the stats are written on it, so they never change afterwards.
  */
 public final class ForgeVariation {
-    /** How far (up or down) strength and durability can move. */
-    public static final double SPREAD = 0.08;
-
     /** An item just finished at a bench (stacking items stay alike, or they would not stack). */
     public static void apply(ItemStack stack, RandomSource random) {
         if (!(stack.getItem() instanceof ForgedItem forged) || stack.getMaxStackSize() > 1) return;
         Quality quality = Quality.of(stack.getOrDefault(ModDataComponents.PURITY.get(), 0));
         if (quality != Quality.EXCELLENT && quality != Quality.MASTERWORK) return;
-        double strength = 1 + (random.nextDouble() * 2 - 1) * SPREAD, durability = 1 + (random.nextDouble() * 2 - 1) * SPREAD;
+        double spread = FurnaceConfig.VARIATION_SPREAD.get(), strength = 1 + (random.nextDouble() * 2 - 1) * spread, durability = 1 + (random.nextDouble() * 2 - 1) * spread;
         scaleAttribute(stack, Attributes.ATTACK_DAMAGE, strength);
         scaleAttribute(stack, Attributes.ARMOR, strength);
         scaleMining(stack, strength);
@@ -84,12 +82,9 @@ public final class ForgeVariation {
 
     private static void add(ItemStack stack, Holder<Attribute> attribute, ForgedKind kind, ForgeTrait trait, double amount, AttributeModifier.Operation operation, EquipmentSlotGroup slot) {
         ItemAttributeModifiers current = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
-        ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
-        for (var entry : current.modifiers()) builder.add(entry.attribute(), entry.modifier(), entry.slot(), entry.display());
         // One id per kind of piece: two pieces of a set must both count.
         Identifier id = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "trait." + trait.getSerializedName() + "." + kind.id);
-        builder.add(attribute, new AttributeModifier(id, amount, operation), slot);
-        stack.set(DataComponents.ATTRIBUTE_MODIFIERS, builder.build());
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS, current.withModifierAdded(attribute, new AttributeModifier(id, amount, operation), slot));
     }
 
     private static void scaleMining(ItemStack stack, double factor) {

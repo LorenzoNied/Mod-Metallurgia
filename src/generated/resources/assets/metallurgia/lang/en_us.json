@@ -835,7 +835,7 @@
   "guide.metallurgia.forges.one": "1x1 Forge",
   "guide.metallurgia.forges.one.text": "One Forge Hearth: small crucible only (or 1 piece to reheat), 75% of the heat (up to 2,400 °C).",
   "guide.metallurgia.forges.title": "The Forges",
-  "guide.metallurgia.fusions.1": "The strongest materials: two legendary ones melted together, half and half, at almost 4,000 °C. Only the grill right above a very hot 9-block forge gets there, and only in a refractory crucible.",
+  "guide.metallurgia.fusions.1": "The strongest materials: two legendary ones melted together, half and half, at almost 4,000 °C. In a stone forge only the grill right above the 9 very hot blocks gets there; a 9-block Netherite Forge gets there on its own floor. Always in a refractory crucible.",
   "guide.metallurgia.fusions.2": "Put the catalyst in the crucible: Dragon's Breath for crystals, a Nether Star for minerals (one per fusion). It gives half of the metal that went in. Only a level 40 smith works fusions.",
   "guide.metallurgia.fusions.3": "Crystals (they melt at 3,950 °C, but cannot be poured alone): Ethereal + Void = Astral Crystal · Blood + Spirit = Animic Crystal · Solar + Glacial = Prismatic Crystal.",
   "guide.metallurgia.fusions.4": "Minerals: Resolvite + Esperite = Ascendite · Couragite + Furorite = Valorite · Vaporite + Tempestite = Cataclysmite · Eclipsite + Ignite = Infernite.",

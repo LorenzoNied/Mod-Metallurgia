@@ -43,10 +43,6 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     public static final int MAX_FUEL = 8, MAX_BED_FUEL = 64, MAX_ASH = 8;
     /** A netherite forge heats this many times faster and cools this many times slower. */
     public static final double NETHERITE_HEATING = 10.0, NETHERITE_COOLING = 0.1;
-    /** How many times faster a netherite forge heats its crucibles and melts: on any fuel, and on lava. */
-    public static final int NETHERITE_MELTING = 10, LAVA_MELTING = 12;
-    /** A netherite forge reaches further: its 1x1 (75% of 5000 °C) and its 3x3 bed. */
-    public static final int SINGLE_NETHERITE_MAX = 3750, BED_NETHERITE_MAX = 5000;
     /** Cast pieces reheating on the embers: one on a lone hearth, three in the middle of a bed. */
     public static final int MAX_PIECES = 1, MAX_BED_PIECES = 3;
     /** The 1x1 forge: share of the hearth's heat its crucible gets, and the most it can reach. */
@@ -142,7 +138,8 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         }
         setChanged();
         int look = fuel.size() * 7 + (burning.isEmpty() ? 0 : 3) + ash * 101 + Math.round(HeatColor.strength(temperature) * 16) * 1009
-                + Math.round(temperature / 100) * 10007 + CrucibleBlockEntity.look(level, crucible) * 31 + pieces.size() * 7919;
+                + Math.round(temperature / 100) * 10007 + CrucibleBlockEntity.look(level, crucible) * 31 + pieces.size() * 7919
+                + (burning.is(net.minecraft.world.item.Items.LAVA_BUCKET) ? Math.round(burnLeft() * 16) * 104729 : 0); // the layer of lava goes down as it burns
         if (look != lastLook) {
             lastLook = look;
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -151,12 +148,12 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
 
     /** The heat a crucible on this hearth gets (the 1x1 forge). */
     public float singleHeat() {
-        return Math.min(isNetherite() ? SINGLE_NETHERITE_MAX : SINGLE_MAX, temperature() * SINGLE_SHARE);
+        return Math.min(isNetherite() ? FurnaceConfig.NETHERITE_SINGLE_MAX.get() : SINGLE_MAX, temperature() * SINGLE_SHARE);
     }
 
     /** The heat the crucible in the middle of a 3x3 bed gets. */
     public float bedHeat() {
-        return Math.min(isNetherite() ? BED_NETHERITE_MAX : BED_MAX, temperature());
+        return Math.min(isNetherite() ? FurnaceConfig.NETHERITE_BED_MAX.get() : BED_MAX, temperature());
     }
 
     /** Lava is on the fire right now. */
@@ -166,7 +163,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
 
     /** How many times faster than a stone forge this one heats its crucibles and melts what is in them. */
     public int meltSpeed() {
-        return !isNetherite() ? 1 : burningLava() ? LAVA_MELTING : NETHERITE_MELTING;
+        return !isNetherite() ? 1 : burningLava() ? FurnaceConfig.LAVA_MELTING.get() : FurnaceConfig.NETHERITE_MELTING.get();
     }
 
     // ---- the 3x3 bed ----
@@ -290,16 +287,40 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     /** The piece drawn closest to this line of sight (see HearthRenderer: three around the middle of a bed), 0 if there is only one. */
     public int pieceAimed(net.minecraft.world.phys.Vec3 eye, net.minecraft.world.phys.Vec3 look) {
         int best = 0;
-        double bestOff = Double.MAX_VALUE;
+        double bestOff = Double.MAX_VALUE, y = worldPosition.getY() + pieceHeight();
         for (int i = 0; i < pieces.size() && pieces.size() > 1; i++) {
             double a = Math.toRadians(i * 120 + 30);
-            double off = Grills.offAim(eye, look, worldPosition.getX() + 0.5 + 0.3 * Math.cos(a), worldPosition.getY() + 10 / 16.0, worldPosition.getZ() + 0.5 + 0.3 * Math.sin(a));
+            double off = Grills.offAim(eye, look, worldPosition.getX() + 0.5 + 0.3 * Math.cos(a), y, worldPosition.getZ() + 0.5 + 0.3 * Math.sin(a));
             if (off < bestOff) {
                 bestOff = off;
                 best = i;
             }
         }
         return best;
+    }
+
+    /** How high over a bed's block its pieces lie, in blocks: on the heap, or floating on the lava (where HearthRenderer draws them). */
+    private double pieceHeight() {
+        int lava = (int) fuel.stream().filter(piece -> piece.is(net.minecraft.world.item.Items.LAVA_BUCKET)).count();
+        boolean burningLava = burning.is(net.minecraft.world.item.Items.LAVA_BUCKET);
+        int heap = fuel.size() - lava + (burning.isEmpty() || burningLava ? 0 : 1);
+        float onHeap = 9 + ash * 0.12F + heapHeight(heap) * 16 * 0.8F + 0.3F, onLava = bedLavaTop(lava + (burningLava ? burnLeft() : 0)) + 0.14F;
+        return Math.max(onHeap, onLava) / 16.0;
+    }
+
+    /** Height in blocks of a bed's heap with this many pieces: it grows as the pile does. */
+    public static float heapHeight(int pieces) {
+        return pieces <= 0 ? 0 : 0.05F + 0.42F * pieces / (float) MAX_BED_FUEL;
+    }
+
+    /** Where a layer of lava reaches: a thin layer for the first bit, just under the rim when full. All in pixels; 0 if there is none. */
+    public static float lavaTop(float amount, float full, float floor, float rim) {
+        return amount <= 0 ? 0 : floor + 0.8F + (rim - floor - 1.2F) * Math.min(1F, amount / full);
+    }
+
+    /** The lava's surface in a 3x3 bed, with this many buckets. */
+    public static float bedLavaTop(float amount) {
+        return lavaTop(amount, 8, 9, 13);
     }
 
     // ---- fuel ----

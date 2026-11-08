@@ -29,7 +29,7 @@ public class CastPieceItem extends Item {
         Metal metal = stack.get(ModDataComponents.CAST_METAL.get());
         if (start == null || metal == null || level.getGameTime() % 10 != 0) return;
         tint(stack, metal, Temper.at(start, level.getGameTime()));
-        if (owner instanceof net.minecraft.world.entity.player.Player player) { // the color keeps moving: say where it is and how long it has
+        if (owner instanceof net.minecraft.world.entity.player.Player player && player.isHolding(held -> held == stack)) { // the color keeps moving: say where it is and how long it has
             int next = Temper.secondsToNext(start, level.getGameTime());
             if (next > 0) player.sendOverlayMessage(Component.translatable("metallurgia.temper.progress", Temper.at(start, level.getGameTime()).displayName(), next));
             else if (Temper.justEnded(start, level.getGameTime())) player.sendOverlayMessage(Component.translatable("metallurgia.temper.last", Temper.at(start, level.getGameTime()).displayName()));
