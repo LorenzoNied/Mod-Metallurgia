@@ -30,7 +30,7 @@ public final class ModGuideTexts {
         t("melting_table.title", "Tabela de Fusão", "Melting Table");
         // From the metal data (ModMetalProperties), so the table always shows the real melting points.
         t("melting_table.1", "Cadinho de cerâmica (até 1.800°): " + melting(true, false), "Ceramic crucible (up to 1,800°): " + melting(false, false));
-        t("melting_table.2", "Cadinho refratário (até 4.000°): " + melting(true, true), "Refractory crucible (up to 4,000°): " + melting(false, true));
+        t("melting_table.2", "Cadinho refratário (até 5.000°): " + melting(true, true), "Refractory crucible (up to 5,000°): " + melting(false, true));
 
 
         t("molds.title", "Moldes de Argila", "Clay Molds");

@@ -105,9 +105,15 @@ public class HearthBlock extends BaseEntityBlock {
         ForgeBeds.update(level, pos);
     }
 
-    /** The grill lowered right onto this bed (it covers the floor), or null. */
-    static @Nullable GrillBlockEntity loweredGrill(Level level, HearthBlockEntity hearth) {
-        return hearth.isBedCenter() && level.getBlockEntity(hearth.getBlockPos().above()) instanceof GrillBlockEntity grill ? grill : null;
+    /** The grill a click on this bed really goes to: lowered right onto it (it covers the floor), or hanging over it with the look passing through it. */
+    static @Nullable GrillBlockEntity grillFor(Level level, HearthBlockEntity hearth, Player player) {
+        if (!hearth.isBedCenter()) return null;
+        for (int d = 1; d <= ForgeHeat.GRILL_RANGE; d++) {
+            BlockPos above = hearth.getBlockPos().above(d);
+            if (level.getBlockEntity(above) instanceof GrillBlockEntity grill) return d == 1 || grill.crossedBy(player.getEyePosition(), player.getViewVector(1F)) ? grill : null;
+            if (!level.getBlockState(above).isAir()) return null;
+        }
+        return null;
     }
 
     @Override
@@ -131,10 +137,10 @@ public class HearthBlock extends BaseEntityBlock {
         // Any part of a bed works the bed: the pile and the crucible are in its middle.
         HearthBlockEntity hearth = clicked.master();
         pos = hearth.getBlockPos();
-        GrillBlockEntity grill = loweredGrill(level, hearth);
+        GrillBlockEntity grill = grillFor(level, hearth, player);
         if (grill != null && (Crucibles.isCrucible(stack) || com.metallurgia.casting.TongsItem.isTongs(stack) || ForgeInteractions.mightMelt(stack) && ModDataMaps.fuel(stack) == null // coal on the forge is fuel
                 || Reheat.canReheat(stack) || ForgeInteractions.isWater(stack) && grill.hasCrucible())) {
-            return GrillBlock.interact(grill, stack, level, player, hand, hit.getLocation());
+            return GrillBlock.interact(grill, stack, level, player, hand);
         }
         // A cast piece to reheat, where the crucible would go (never both).
         if (Reheat.canReheat(stack)) {
@@ -156,6 +162,7 @@ public class HearthBlock extends BaseEntityBlock {
                 if (!hearth.isNetherite()) ForgeInteractions.tell(player, "metallurgia.hearth.lava_netherite");
                 else if (hearth.addFuel(new ItemStack(Items.LAVA_BUCKET))) {
                     if (!player.isCreative()) player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
+                    hearth.ignite();
                     level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 1.0F, 1.0F);
                 } else ForgeInteractions.tell(player, "metallurgia.hearth.full");
             }
@@ -216,12 +223,12 @@ public class HearthBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof HearthBlockEntity clicked)) return InteractionResult.PASS;
         HearthBlockEntity hearth = clicked.master();
         pos = hearth.getBlockPos();
-        GrillBlockEntity grill = loweredGrill(level, hearth);
-        if (grill != null && !grill.isEmpty()) return GrillBlock.takeFrom(grill, level, player, hit.getLocation());
-        // A piece first (a hot one needs tongs in the inventory).
+        GrillBlockEntity grill = grillFor(level, hearth, player);
+        if (grill != null && !grill.isEmpty()) return GrillBlock.takeFrom(grill, level, player);
+        // A piece first, the one the player is looking at (a hot one needs tongs in the inventory).
         if (!hearth.pieces().isEmpty()) {
             if (!level.isClientSide()) {
-                ItemStack piece = hearth.takePiece();
+                ItemStack piece = hearth.takePiece(hearth.pieceAimed(player.getEyePosition(), player.getViewVector(1F)));
                 if (piece.getItem() instanceof com.metallurgia.casting.HotPieceItem && !player.isCreative() && !com.metallurgia.casting.TongsItem.hasTongs(player)) {
                     com.metallurgia.casting.HotPieceItem.burn(player);
                     Block.popResource(level, pos.above(), piece);

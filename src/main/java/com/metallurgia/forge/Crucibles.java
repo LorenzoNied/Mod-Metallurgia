@@ -43,12 +43,12 @@ import org.jspecify.annotations.Nullable;
  * - Its temperature follows the heat of the forge; out of the forge it cools down.
  * - Pieces above their melting point melt one after the other into the liquid; metals in the right
  *   proportion turn into their alloy.
- * - Above its limit (ceramic 1800 °C, refractory 4000 °C) it cracks every few seconds; after 3
+ * - Above its limit (ceramic 1800 °C, refractory 5000 °C) it cracks every few seconds; after 3
  *   cracks it bursts: the crucible is lost and the metal sets things on fire.
  * - Water cools it at once, but a hot ceramic crucible may crack.
  */
 public final class Crucibles {
-    public static final int CERAMIC_LIMIT = 1800, REFRACTORY_LIMIT = 4000, MAX_CRACKS = 3;
+    public static final int CERAMIC_LIMIT = 1800, REFRACTORY_LIMIT = 5000, MAX_CRACKS = 3;
     /** Soot: one more every 10 seconds in a fire of at least 500 °C, up to this (about 17 minutes of work). */
     public static final int MAX_SOOT = 100, SOOT_HEAT = 500, SOOT_TICKS = 200;
     /** Above this a crucible (or a piece) burns bare hands. */
@@ -188,11 +188,19 @@ public final class Crucibles {
      * Returns true if the crucible burst (the holder must then remove it).
      */
     public static boolean tick(ServerLevel level, BlockPos pos, ItemStack crucible, float heat) {
+        return tick(level, pos, crucible, heat, 1);
+    }
+
+    /** The same in a forge that heats the crucible and melts {@code speed} times faster (a netherite forge). */
+    public static boolean tick(ServerLevel level, BlockPos pos, ItemStack crucible, float heat, int speed) {
         long now = level.getGameTime();
         CrucibleContents c = contents(crucible);
-        float temperature = temperature(crucible, now);
-        float rate = (float) (heat > temperature ? FurnaceConfig.CRUCIBLE_HEATING_RATE.get() * size(crucible).heating : FurnaceConfig.CRUCIBLE_COOLING_RATE.get()) / 20F;
-        temperature += Math.max(-rate, Math.min(rate, heat - temperature));
+        // Held by something that ticks it nothing cooled it since the last tick; after a gap it cooled on its own.
+        float temperature = now - c.time() <= 1 ? c.temperature() : temperature(crucible, now);
+        double rate = (heat > temperature ? FurnaceConfig.CRUCIBLE_HEATING_RATE.get() * size(crucible).heating * speed : FurnaceConfig.CRUCIBLE_COOLING_RATE.get()) / 20.0;
+        // Kept in whole degrees: whole steps that add up to the exact rate (1.5 a tick = 1, 2, 1, 2...).
+        int step = (int) (Math.floor(rate * (now + 1)) - Math.floor(rate * now));
+        temperature += Math.max(-step, Math.min(step, heat - temperature));
         // The fire blackens it, little by little.
         if (heat >= SOOT_HEAT && now % SOOT_TICKS == 0) {
             int soot = soot(crucible);
@@ -217,7 +225,8 @@ public final class Crucibles {
         } else {
             CrucibleContents.Solid solid = solids.get(meltable);
             float above = temperature - meltingPoint(level.registryAccess(), solid.metal());
-            if (++progress >= meltTicks(solid.amount(), above)) {
+            progress += speed;
+            if (progress >= meltTicks(solid.amount(), above)) {
                 progress = 0;
                 solids.remove(meltable);
                 liquid.merge(solid.metal(), solid.amount(), Integer::sum);

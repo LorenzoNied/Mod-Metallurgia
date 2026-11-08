@@ -6,6 +6,7 @@ import java.util.List;
 import com.metallurgia.registry.ModBlockEntities;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -78,8 +80,9 @@ public class GrillBlockEntity extends BlockEntity {
         } else if (sliding == SLIDE_TICKS) {
             level.playSound(null, pos, SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.6F, grill.slideFrom > 0 ? 0.7F : 1.1F);
         }
+        int speed = ForgeHeat.meltSpeed(level, pos);
         for (int i = grill.crucibles.size() - 1; i >= 0; i--) {
-            if (Crucibles.tick(server, pos, grill.crucibles.get(i), grill.heat)) grill.crucibles.remove(i);
+            if (Crucibles.tick(server, pos, grill.crucibles.get(i), grill.heat, speed)) grill.crucibles.remove(i);
         }
         ItemStack[] hot = new ItemStack[1];
         for (int i = 0; i < grill.pieces.size(); i++) {
@@ -125,9 +128,11 @@ public class GrillBlockEntity extends BlockEntity {
         return true;
     }
 
-    public ItemStack takePiece() {
-        if (pieces.isEmpty()) return ItemStack.EMPTY;
-        ItemStack piece = pieces.remove(pieces.size() - 1);
+    /** Takes this piece off (the ones after it move up, each keeping how far it has reheated). */
+    public ItemStack takePiece(int index) {
+        ItemStack piece = pieces.remove(index);
+        System.arraycopy(progress, index + 1, progress, index, MAX_PIECES - index - 1);
+        progress[MAX_PIECES - 1] = 0;
         changed();
         return piece;
     }
@@ -161,17 +166,46 @@ public class GrillBlockEntity extends BlockEntity {
         return true;
     }
 
-    /** The crucible nearest to this place on the grill (pixels in the block, in the grill's own turn), or -1 if there is none. */
-    public int crucibleNear(float x, float z) {
-        int best = -1;
+    /** What a look lands on: a crucible, or (if {@code piece}) one of the pieces. */
+    public record Aim(boolean piece, int index) {}
+
+    /**
+     * What this line of sight points at: whatever is drawn closest to it (the size of the thing counted, so the edge of a
+     * big crucible still is that crucible). Null if the grill holds nothing it could be.
+     */
+    public @Nullable Aim aimed(Vec3 eye, Vec3 look, boolean cruciblesOnly) {
+        Aim best = null;
+        double bestOff = Double.MAX_VALUE;
         for (int i = 0; i < crucibles.size(); i++) {
-            if (best < 0 || dist(CORNERS[i], x, z) < dist(CORNERS[best], x, z)) best = i;
+            double off = offAim(eye, look, CORNERS[i], 5) - Crucibles.size(crucibles.get(i)).width / 32.0;
+            if (off < bestOff) {
+                bestOff = off;
+                best = new Aim(false, i);
+            }
+        }
+        for (int i = 0; !cruciblesOnly && i < pieces.size(); i++) {
+            double off = offAim(eye, look, PIECE_SPOTS[i], 3) - 2.5 / 16.0;
+            if (off < bestOff) {
+                bestOff = off;
+                best = new Aim(true, i);
+            }
         }
         return best;
     }
 
-    private static float dist(float[] corner, float x, float z) {
-        return (corner[0] - x) * (corner[0] - x) + (corner[1] - z) * (corner[1] - z);
+    /** How far a spot of the grill (pixels, in the grill's own turn) is from the line of sight. A grill along Z is one along X turned a quarter. */
+    private double offAim(Vec3 eye, Vec3 look, float[] spot, float height) {
+        boolean alongZ = getBlockState().getValue(GrillBlock.AXIS) == Direction.Axis.Z;
+        float x = (alongZ ? 8 - spot[1] : spot[0] - 8) / 16F, z = (alongZ ? spot[0] - 8 : spot[1] - 8) / 16F;
+        return Grills.offAim(eye, look, worldPosition.getX() + 0.5 + x, worldPosition.getY() + height / 16.0, worldPosition.getZ() + 0.5 + z);
+    }
+
+    /** Whether this line of sight goes through the grill on its way down (the grill is wider than its block). */
+    public boolean crossedBy(Vec3 eye, Vec3 look) {
+        if (look.y >= 0 || eye.y <= worldPosition.getY()) return false;
+        double t = (worldPosition.getY() + 1 / 16.0 - eye.y) / look.y;
+        double x = eye.x + look.x * t - worldPosition.getX() - 0.5, z = eye.z + look.z * t - worldPosition.getZ() - 0.5;
+        return Math.abs(x) <= HALF / 16.0 && Math.abs(z) <= HALF / 16.0;
     }
 
     /** One crucible of the row (an index past the end: a new one at the end), as a place a crucible sits in, for the clicks the forge shares. */

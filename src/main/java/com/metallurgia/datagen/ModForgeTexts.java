@@ -29,8 +29,8 @@ public final class ModForgeTexts {
         k("block.metallurgia.mechanical_bellows", "Fole Mecânico", "Mechanical Bellows");
         k("metallurgia.hearth.lava_netherite", "Só a Forja de Netherita aceita lava (na de 9 blocos, todos os 9 de netherita).",
                 "Only a Netherite Forge takes lava (in a 9-block forge, all nine of netherite).");
-        g("forges.netherite", "Forja de Netherita: o mesmo chão da forja, sozinho ou nos 9 blocos, feito com 4 lingotes de netherita. Esquenta 10 vezes mais rápido e esfria 10 vezes mais devagar. Só ela aceita balde de lava: a lava é o fogo mais quente (4.000 °C) e dura 2 minutos por balde. Na forja de 9 blocos, valem só se os 9 forem de netherita.",
-                "Netherite Forge: the same forge hearth, alone or in the 9 blocks, made with 4 netherite ingots. It heats 10 times faster and cools 10 times slower. Only it takes a lava bucket: lava is the hottest fire (4,000 °C) and lasts 2 minutes a bucket. In a 9-block forge, only when all nine are netherite.");
+        g("forges.netherite", "Forja de Netherita: o mesmo chão da forja, sozinho ou nos 9 blocos, feito com 4 lingotes de netherita. Esquenta 10 vezes mais rápido, esfria 10 vezes mais devagar, e o cadinho nela esquenta e derrete 10 vezes mais rápido (12 vezes sobre lava). Só ela aceita balde de lava: forma uma camada de lava que acende sozinha, sem isqueiro, é o fogo mais quente (5.000 °C) e dura 2 minutos por balde. Água apaga e acaba com a lava. Chega a 3.750 °C na 1x1 e a 5.000 °C no leito e na grelha. Na forja de 9 blocos, vale só se os 9 forem de netherita.",
+                "Netherite Forge: the same forge hearth, alone or in the 9 blocks, made with 4 netherite ingots. It heats 10 times faster, cools 10 times slower, and a crucible on it heats and melts 10 times faster (12 times over lava). Only it takes a lava bucket: it makes a layer of lava that lights by itself, with no flint, is the hottest fire (5,000 °C) and lasts 2 minutes a bucket. Water puts it out and ends the lava. It reaches 3,750 °C as a 1x1 and 5,000 °C in the bed and on the grill. In a 9-block forge, only when all nine are netherite.");
         g("bellows.mechanical", "Fole Mecânico: encoste na ventaneira como o fole e ligue redstone nele (alavanca, botão, relógio). Enquanto tiver sinal, ele bombeia sozinho uma vez por segundo e segura o fogo no máximo do fole.",
                 "Mechanical Bellows: place it against the tuyere like the bellows and give it redstone (a lever, a button, a clock). While powered it pumps by itself once a second and keeps the fire at the bellows' best.");
         g("anvil.skill", "A partir do nível 5 de ferreiro, cada nível deixa a faixa de acerto da bigorna maior e o marcador mais lento (no nível 50: faixa quase o dobro e marcador quase na metade da velocidade).",
@@ -82,7 +82,7 @@ public final class ModForgeTexts {
         // ---- tooltips ----
         k("tooltip.metallurgia.crucible.capacity", "%s / %s mB · %s", "%s / %s mB · %s");
         k("tooltip.metallurgia.crucible.ceramic", "cerâmica, aguenta 1.800 °C", "ceramic, holds 1,800 °C");
-        k("tooltip.metallurgia.crucible.refractory", "refratário, aguenta 4.000 °C", "refractory, holds 4,000 °C");
+        k("tooltip.metallurgia.crucible.refractory", "refratário, aguenta 5.000 °C", "refractory, holds 5,000 °C");
         k("tooltip.metallurgia.crucible.empty", "Vazio", "Empty");
         k("tooltip.metallurgia.crucible.metal", "%s: %s mB", "%s: %s mB");
         k("tooltip.metallurgia.crucible.cracks", "Rachado: %s de %s", "Cracked: %s of %s");
@@ -110,8 +110,8 @@ public final class ModForgeTexts {
         for (String[] c : colors) g("heat.color." + c[0], c[1], c[2]);
 
         g("crucible.title", "O Cadinho", "The Crucible");
-        g("crucible.1", "Pequeno: 3 lingotes (ferramentas e lâminas curtas) · médio: 6 (armas grandes) · grande: 12 (placas de armadura e blocos). Cerâmica aguenta 1.800 °C; refratário, 4.000 °C.",
-                "Small: 3 ingots (tools and short blades) · medium: 6 (big weapons) · large: 12 (armor plates and blocks). Ceramic holds 1,800 °C; refractory, 4,000 °C.");
+        g("crucible.1", "Pequeno: 3 lingotes (ferramentas e lâminas curtas) · médio: 6 (armas grandes) · grande: 12 (placas de armadura e blocos). Cerâmica aguenta 1.800 °C; refratário, 5.000 °C.",
+                "Small: 3 ingots (tools and short blades) · medium: 6 (big weapons) · large: 12 (armor plates and blocks). Ceramic holds 1,800 °C; refractory, 5,000 °C.");
         g("crucible.2", "Clique com minério bruto, triturado ou lingote (agachado: vários). Blocos não entram. Carvão é o carbono do aço (na forja ele vira combustível: ponha no cadinho fora dela); peças e itens forjados voltam a metal. O bruto rende 90 mB e solta escória; triturado rende mais. Agachado com a mão vazia, você tira de volta a última peça que ainda não derreteu (quente: tenha a Tenaz no inventário).",
                 "Click with raw ore, crushed ore or ingots (sneaking: several). Blocks do not go in. Coal is the carbon for steel (on the forge it is fuel: put it in the crucible away from it); pieces and forged items turn back into metal. Raw ore gives 90 mB and leaves slag; crushed ore gives more. Sneaking with an empty hand takes back the last piece that has not melted (hot: keep Tongs in your inventory).");
         g("crucible.3", "Leve-o à forja. As peças derretem uma a uma e o metal aparece líquido; quando tudo derrete, ele borbulha.",

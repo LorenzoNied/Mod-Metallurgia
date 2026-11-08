@@ -390,10 +390,11 @@ public class ModGameTests {
         var netherite = helper.getBlockEntity(netheritePos, HearthBlockEntity.class);
         helper.assertTrue(netherite.isNetherite() && !stone.isNetherite(), "Only the netherite hearth is a netherite forge");
         helper.assertTrue(netherite.addFuel(new ItemStack(Items.LAVA_BUCKET)), "Lava goes on the netherite forge");
-        helper.assertTrue(com.metallurgia.registry.ModDataMaps.fuel(new ItemStack(Items.LAVA_BUCKET)).temperature() == 4000, "Lava is the hottest fire");
+        helper.assertTrue(com.metallurgia.registry.ModDataMaps.fuel(new ItemStack(Items.LAVA_BUCKET)).temperature() == 5000, "Lava is the hottest fire");
         stone.addFuel(new ItemStack(Items.COAL));
-        netherite.light(helper.getLevel());
+        netherite.ignite(); // lava needs no flint
         stone.light(helper.getLevel());
+        helper.assertTrue(netherite.isLit(), "Lava lights by itself");
         // Two kept unlit, both set to 1000 °C: the netherite one loses much less heat.
         BlockPos coolStone = new BlockPos(1, 1, 4), coolNetherite = new BlockPos(4, 1, 4);
         helper.setBlock(coolStone, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
@@ -406,8 +407,66 @@ public class ModGameTests {
             helper.assertTrue(netherite.temperature() > stone.temperature() * 5, "Heats much faster: " + netherite.temperature() + " vs " + stone.temperature());
             int stoneLoss = 1000 - stoneCooling.temperature(), netheriteLoss = 1000 - netheriteCooling.temperature();
             helper.assertTrue(netheriteLoss > 0 && netheriteLoss * 5 < stoneLoss, "Cools much slower: lost " + netheriteLoss + " vs " + stoneLoss);
+            helper.assertTrue(netherite.meltSpeed() == HearthBlockEntity.LAVA_MELTING && netheriteCooling.meltSpeed() == HearthBlockEntity.NETHERITE_MELTING && stone.meltSpeed() == 1,
+                    "12x on lava, 10x on anything else, 1x in stone");
+            netheriteCooling.setTemperature(6000);
+            stoneCooling.setTemperature(6000);
+            helper.assertTrue(netheriteCooling.singleHeat() == 3750 && stoneCooling.singleHeat() == 2400, "A netherite 1x1 goes further than a stone one");
             helper.succeed();
         });
+    }
+
+    /** A crucible follows the fire at its real rate (small 60 °C/s, large 30), speeded up by the forge, and cools at 10 °C/s. */
+    @GameTest(maxTicks = 100)
+    public void crucibleHeatRate(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(BlockPos.ZERO);
+        ItemStack small = ModItems.REFRACTORY_CRUCIBLES.get(CrucibleSize.SMALL).toStack(), large = ModItems.REFRACTORY_CRUCIBLES.get(CrucibleSize.LARGE).toStack();
+        ItemStack fast = ModItems.REFRACTORY_CRUCIBLES.get(CrucibleSize.LARGE).toStack();
+        for (int i = 1; i <= 41; i++) {
+            helper.runAfterDelay(i, () -> {
+                Crucibles.tick(level, pos, small, 4000);
+                Crucibles.tick(level, pos, large, 4000);
+                Crucibles.tick(level, pos, fast, 4900, HearthBlockEntity.LAVA_MELTING);
+            });
+        }
+        for (int i = 42; i <= 62; i++) helper.runAfterDelay(i, () -> Crucibles.tick(level, pos, small, 20));
+        helper.runAfterDelay(41, () -> {
+            // 40 ticks after the first one; the first one starts from the ambient temperature.
+            int s = Crucibles.contents(small).temperature(), l = Crucibles.contents(large).temperature(), f = Crucibles.contents(fast).temperature();
+            helper.assertTrue(s >= 130 && s <= 150, "A small crucible gains 60 °C/s: " + s);
+            helper.assertTrue(l >= 70 && l <= 90, "A large one 30 °C/s: " + l);
+            helper.assertTrue(f >= 700 && f <= 760, "A large one on lava in a netherite forge 12x that: " + f);
+        });
+        helper.runAfterDelay(63, () -> {
+            int s = Crucibles.contents(small).temperature();
+            helper.assertTrue(s >= 125 && s <= 145, "It cools at 10 °C/s: " + s);
+            helper.succeed();
+        });
+    }
+
+    /** A click on the grill takes what the player looks at, whichever it is. */
+    @GameTest
+    public void grillTakesWhatYouAimAt(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.FORGE_GRILL.get().defaultBlockState());
+        var grill = helper.getBlockEntity(pos, com.metallurgia.forge.GrillBlockEntity.class);
+        BlockPos world = helper.absolutePos(pos);
+        var down = new net.minecraft.world.phys.Vec3(0, -1, 0);
+        java.util.function.Function<float[], net.minecraft.world.phys.Vec3> above = spot -> new net.minecraft.world.phys.Vec3(world.getX() + spot[0] / 16.0, world.getY() + 2, world.getZ() + spot[1] / 16.0);
+        grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
+        grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
+        grill.addPiece(new ItemStack(Items.IRON_INGOT));
+        grill.addPiece(new ItemStack(Items.GOLD_INGOT));
+        grill.addPiece(new ItemStack(Items.COPPER_INGOT));
+        helper.assertTrue(new com.metallurgia.forge.GrillBlockEntity.Aim(false, 1).equals(grill.aimed(above.apply(com.metallurgia.forge.GrillBlockEntity.CORNERS[1]), down, false)), "Looking at the second crucible");
+        var third = grill.aimed(above.apply(com.metallurgia.forge.GrillBlockEntity.PIECE_SPOTS[2]), down, false);
+        helper.assertTrue(new com.metallurgia.forge.GrillBlockEntity.Aim(true, 2).equals(third), "Looking at the third piece");
+        helper.assertTrue(grill.takePiece(third.index()).is(Items.COPPER_INGOT), "That piece is the one taken");
+        var gold = grill.aimed(above.apply(com.metallurgia.forge.GrillBlockEntity.PIECE_SPOTS[1]), down, false);
+        helper.assertTrue(grill.takePiece(gold.index()).is(Items.GOLD_INGOT), "And then the one in the middle");
+        helper.assertFalse(grill.aimed(above.apply(com.metallurgia.forge.GrillBlockEntity.PIECE_SPOTS[0]), down, true).piece(), "With an item in hand only crucibles count");
+        helper.succeed();
     }
 
     /** The mechanical bellows pump by themselves while powered; from smith level 5 the anvil gets easier. */

@@ -22,6 +22,12 @@ import org.jspecify.annotations.Nullable;
 public final class Grills {
     public static final int MAX_DROP = 8;
 
+    /** How far a point is from a line of sight (in blocks); {@code look} has length 1. */
+    public static double offAim(net.minecraft.world.phys.Vec3 eye, net.minecraft.world.phys.Vec3 look, double x, double y, double z) {
+        net.minecraft.world.phys.Vec3 to = new net.minecraft.world.phys.Vec3(x, y, z).subtract(eye);
+        return to.subtract(look.scale(Math.max(0, to.dot(look)))).length();
+    }
+
     private Grills() {}
 
     /** Hangs a grill right under this pulley (its row across the player's view). Returns a message key if it cannot, else null. */

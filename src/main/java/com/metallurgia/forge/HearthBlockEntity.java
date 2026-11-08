@@ -43,6 +43,10 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     public static final int MAX_FUEL = 8, MAX_BED_FUEL = 64, MAX_ASH = 8;
     /** A netherite forge heats this many times faster and cools this many times slower. */
     public static final double NETHERITE_HEATING = 10.0, NETHERITE_COOLING = 0.1;
+    /** How many times faster a netherite forge heats its crucibles and melts: on any fuel, and on lava. */
+    public static final int NETHERITE_MELTING = 10, LAVA_MELTING = 12;
+    /** A netherite forge reaches further: its 1x1 (75% of 5000 °C) and its 3x3 bed. */
+    public static final int SINGLE_NETHERITE_MAX = 3750, BED_NETHERITE_MAX = 5000;
     /** Cast pieces reheating on the embers: one on a lone hearth, three in the middle of a bed. */
     public static final int MAX_PIECES = 1, MAX_BED_PIECES = 3;
     /** The 1x1 forge: share of the hearth's heat its crucible gets, and the most it can reach. */
@@ -120,7 +124,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         temperature += Math.max(-rate, Math.min(rate, target - temperature));
 
         float heat = isBedCenter() ? bedHeat() : singleHeat(); // what the crucible and the pieces get
-        if (!crucible.isEmpty() && Crucibles.tick(level, worldPosition, crucible, heat)) {
+        if (!crucible.isEmpty() && Crucibles.tick(level, worldPosition, crucible, heat, meltSpeed())) {
             crucible = ItemStack.EMPTY;
         }
         ItemStack[] hot = new ItemStack[1];
@@ -147,12 +151,22 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
 
     /** The heat a crucible on this hearth gets (the 1x1 forge). */
     public float singleHeat() {
-        return Math.min(SINGLE_MAX, temperature() * SINGLE_SHARE);
+        return Math.min(isNetherite() ? SINGLE_NETHERITE_MAX : SINGLE_MAX, temperature() * SINGLE_SHARE);
     }
 
     /** The heat the crucible in the middle of a 3x3 bed gets. */
     public float bedHeat() {
-        return Math.min(BED_MAX, temperature());
+        return Math.min(isNetherite() ? BED_NETHERITE_MAX : BED_MAX, temperature());
+    }
+
+    /** Lava is on the fire right now. */
+    public boolean burningLava() {
+        return lit && burnTime > 0 && burning.is(net.minecraft.world.item.Items.LAVA_BUCKET);
+    }
+
+    /** How many times faster than a stone forge this one heats its crucibles and melts what is in them. */
+    public int meltSpeed() {
+        return !isNetherite() ? 1 : burningLava() ? LAVA_MELTING : NETHERITE_MELTING;
     }
 
     // ---- the 3x3 bed ----
@@ -261,10 +275,31 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     }
 
     public ItemStack takePiece() {
-        if (pieces.isEmpty()) return ItemStack.EMPTY;
-        ItemStack piece = pieces.remove(pieces.size() - 1);
+        return pieces.isEmpty() ? ItemStack.EMPTY : takePiece(pieces.size() - 1);
+    }
+
+    /** Takes this piece off (the ones after it move up, each keeping how far it has reheated). */
+    public ItemStack takePiece(int index) {
+        ItemStack piece = pieces.remove(index);
+        System.arraycopy(reheat, index + 1, reheat, index, MAX_BED_PIECES - index - 1);
+        reheat[MAX_BED_PIECES - 1] = 0;
         changed();
         return piece;
+    }
+
+    /** The piece drawn closest to this line of sight (see HearthRenderer: three around the middle of a bed), 0 if there is only one. */
+    public int pieceAimed(net.minecraft.world.phys.Vec3 eye, net.minecraft.world.phys.Vec3 look) {
+        int best = 0;
+        double bestOff = Double.MAX_VALUE;
+        for (int i = 0; i < pieces.size() && pieces.size() > 1; i++) {
+            double a = Math.toRadians(i * 120 + 30);
+            double off = Grills.offAim(eye, look, worldPosition.getX() + 0.5 + 0.3 * Math.cos(a), worldPosition.getY() + 10 / 16.0, worldPosition.getZ() + 0.5 + 0.3 * Math.sin(a));
+            if (off < bestOff) {
+                bestOff = off;
+                best = i;
+            }
+        }
+        return best;
     }
 
     // ---- fuel ----
@@ -298,7 +333,15 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         return any;
     }
 
+    /** Lights this forge alone, with no flint: lava is already burning when it lands here. */
+    public void ignite() {
+        if (lit) return;
+        lit = true;
+        changed();
+    }
+
     public void extinguish(ServerLevel level) {
+        fuel.removeIf(piece -> piece.is(net.minecraft.world.item.Items.LAVA_BUCKET)); // water turns the lava to stone: it is gone
         lit = false;
         burnTime = 0;
         burning = ItemStack.EMPTY;

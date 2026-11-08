@@ -31,6 +31,7 @@ import org.jspecify.annotations.Nullable;
  * Draws what lies on a forge hearth.
  * - Alone: the fuel piled up in 3D (the piece burning at the bottom, shrinking as it burns), glowing in
  *   the color of the heat; the ash; and a small crucible on the embers.
+ * - Lava (a netherite forge's) is no piece on the pile: it is a layer of real lava over the floor, rising with the buckets.
  * - The middle of a 3x3 bed: one heap of embers in the middle of the nine, built of small columns that
  *   grow with the pile (up to 64 pieces), glowing in the color of the heat, a few pieces of the fuel on
  *   top, the ash on the floor around it and the crucible sitting on the heap. The eight around draw nothing.
@@ -46,13 +47,19 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
     /** The floor of a 3x3 bed (see models/block/forge_bed_*.json) and its inside, in pixels from the middle block's corner. */
     private static final float BED_FLOOR = 9 / 16F;
     private static final int INSIDE_FROM = -12, INSIDE_TO = 28, CELL = 2;
+    /** The game's lava: a strip of frames, each shown for 2 ticks, played forwards and backwards. */
+    private static final Identifier LAVA = Identifier.withDefaultNamespace("textures/block/lava_still.png");
+    private static final int LAVA_FRAMES = 20, LAVA_FRAME_TICKS = 2;
+    /** How many buckets fill each forge to just under its rim. */
+    private static final float SINGLE_FULL = 4, BED_FULL = 8;
 
     public static class State extends BlockEntityRenderState {
         final List<ItemStackRenderState> fuel = new ArrayList<>();
         final ItemStackRenderState burning = new ItemStackRenderState();
         boolean hasBurning;
         float burnLeft, temperature;
-        int ash, pieces;
+        int ash, pieces, lavaFrame;
+        float lava; // buckets of lava on the fire (the one burning counts for what is left of it)
         BedPart part = BedPart.SINGLE;
         final List<ItemStackRenderState> reheating = new ArrayList<>();
         final CrucibleRenderer.View crucible = new CrucibleRenderer.View();
@@ -80,16 +87,21 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
         BlockEntityRenderer.super.extractRenderState(hearth, state, partialTicks, cameraPosition, breakProgress);
         state.part = hearth.part();
         state.fuel.clear();
+        // Lava is drawn as a layer, not as pieces of fuel.
+        List<ItemStack> fuel = hearth.fuel().stream().filter(s -> !isLava(s)).toList();
+        boolean burningLava = isLava(hearth.burning());
+        state.lava = hearth.fuel().size() - fuel.size() + (burningLava ? hearth.burnLeft() : 0);
+        int tick = (int) (hearth.getLevel().getGameTime() % (2L * (LAVA_FRAMES - 1) * LAVA_FRAME_TICKS)) / LAVA_FRAME_TICKS;
+        state.lavaFrame = tick < LAVA_FRAMES ? tick : 2 * (LAVA_FRAMES - 1) - tick;
         // A bed shows only a few pieces on top of its heap (the heap itself is the rest).
-        List<ItemStack> fuel = hearth.fuel();
         int shown = state.part == BedPart.CENTER ? Math.min(6, fuel.size()) : fuel.size();
         for (int i = 0; i < shown; i++) {
             ItemStackRenderState item = new ItemStackRenderState();
-            resolver.updateForTopItem(item, shown(fuel.get(fuel.size() - 1 - i)), ItemDisplayContext.FIXED, hearth.getLevel(), null, i);
+            resolver.updateForTopItem(item, fuel.get(fuel.size() - 1 - i), ItemDisplayContext.FIXED, hearth.getLevel(), null, i);
             state.fuel.add(item);
         }
-        state.hasBurning = !hearth.burning().isEmpty();
-        if (state.hasBurning) resolver.updateForTopItem(state.burning, shown(hearth.burning()), ItemDisplayContext.FIXED, hearth.getLevel(), null, 99);
+        state.hasBurning = !hearth.burning().isEmpty() && !burningLava;
+        if (state.hasBurning) resolver.updateForTopItem(state.burning, hearth.burning(), ItemDisplayContext.FIXED, hearth.getLevel(), null, 99);
         state.pieces = fuel.size() + (state.hasBurning ? 1 : 0);
         state.burnLeft = hearth.burnLeft();
         state.temperature = hearth.temperature();
@@ -117,9 +129,28 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
         }
     }
 
-    /** How a piece of fuel looks on the fire: lava (a netherite forge's) as a lump of magma, not as its bucket. */
-    private static ItemStack shown(ItemStack fuel) {
-        return fuel.is(net.minecraft.world.item.Items.LAVA_BUCKET) ? new ItemStack(net.minecraft.world.item.Items.MAGMA_BLOCK) : fuel;
+    private static boolean isLava(ItemStack fuel) {
+        return fuel.is(net.minecraft.world.item.Items.LAVA_BUCKET);
+    }
+
+    /** Where the lava's surface is: a thin layer for the first bit, just under the rim when full. All in pixels; 0 if there is none. */
+    private static float lavaTop(float amount, float full, float floor, float rim) {
+        return amount <= 0 ? 0 : floor + 0.8F + (rim - floor - 1.2F) * Math.min(1F, amount / full);
+    }
+
+    /** The surface of the lava over a square of the floor (pixels from the block's corner), the texture tiling every block. */
+    private static void lava(State state, PoseStack pose, SubmitNodeCollector collector, float top, int from, int to) {
+        float y = top / 16F, s = ForgeDraw.P;
+        collector.submitCustomGeometry(pose, RenderTypes.entitySolid(LAVA), (p, b) -> {
+            for (int bx = Math.floorDiv(from, 16); bx * 16 < to; bx++) {
+                for (int bz = Math.floorDiv(from, 16); bz * 16 < to; bz++) {
+                    int x0 = Math.max(from, bx * 16), x1 = Math.min(to, (bx + 1) * 16), z0 = Math.max(from, bz * 16), z1 = Math.min(to, (bz + 1) * 16);
+                    float v0 = (state.lavaFrame + (z0 - bz * 16) * s) / LAVA_FRAMES, v1 = (state.lavaFrame + (z1 - bz * 16) * s) / LAVA_FRAMES;
+                    ForgeDraw.quad(p, b, x0 * s, y, z0 * s, x0 * s, y, z1 * s, x1 * s, y, z1 * s, x1 * s, y, z0 * s,
+                            (x0 - bx * 16) * s, v0, (x1 - bx * 16) * s, v1, 0xFFFFFFFF, ForgeDraw.FULL_BRIGHT, 0, 1, 0);
+                }
+            }
+        });
     }
 
     @Override
@@ -140,6 +171,8 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
                             2 / 16F, 2 / 16F, 14 / 16F, 14 / 16F, 0xFFFFFFFF, state.lightCoords, 0, 1, 0));
         }
         float base = BED + (state.ash > 0 ? state.ash * 0.12F / 16F : 0);
+        float lavaTop = lavaTop(state.lava, SINGLE_FULL, 10, 12);
+        if (lavaTop > 0) lava(state, pose, collector, lavaTop, 2, 14);
         List<ItemStackRenderState> pile = new ArrayList<>();
         if (state.hasBurning) pile.add(state.burning);
         for (int i = state.fuel.size() - 1; i >= 0; i--) pile.add(state.fuel.get(i)); // bottom piece first
@@ -163,7 +196,7 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
                     ForgeDraw.box(p, b, 2F / 16F, base, 2F / 16F, 14F / 16F, base + height, 14F / 16F, color, ForgeDraw.FULL_BRIGHT, 1));
         }
         // A small crucible sits on the embers (or a piece lies there to reheat).
-        float onTop = base + (pile.size() > 4 ? 2.6F : pile.isEmpty() ? 0 : 1.4F) / 16F;
+        float onTop = Math.max(base + (pile.size() > 4 ? 2.6F : pile.isEmpty() ? 0 : 1.4F) / 16F, (lavaTop - 0.5F) / 16F); // over the lava, its foot sunk in it
         if (state.crucible.present) {
             pose.pushPose();
             pose.translate(0.5, onTop, 0.5);
@@ -249,6 +282,9 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
             collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(GLOW), (p, b) -> columns(p, b, h, base + 0.003F, heat, ForgeDraw.FULL_BRIGHT, glow));
         }
         int peak = n == 0 ? 0 : h[n / 2][n / 2];
+        float lavaTop = lavaTop(state.lava, BED_FULL, 9, 13);
+        if (lavaTop > 0) lava(state, pose, collector, lavaTop, INSIDE_FROM - 1, INSIDE_TO + 1);
+        float lavaFloat = (lavaTop - 0.5F) / 16F; // what stands in the lava floats, its foot sunk in it
         // A few pieces of the fuel on top: the burning one on the peak, the others around it.
         float ring = radius(state.pieces) * 0.4F;
         for (int i = 0; i < state.fuel.size() + (state.hasBurning ? 1 : 0); i++) {
@@ -269,11 +305,11 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
         // The crucible sits on the heap, sunk a little into it (two fifths of the heap's height); or the pieces lie on it to reheat.
         if (state.crucible.present) {
             pose.pushPose();
-            pose.translate(0.5, base + peak * 0.6F / 16F, 0.5);
+            pose.translate(0.5, Math.max(base + peak * 0.6F / 16F, lavaFloat), 0.5);
             CrucibleRenderer.draw(state.crucible, pose, collector, state.lightCoords);
             pose.popPose();
         }
-        submitPieces(state, pose, collector, 0.5F, base + (peak * 0.8F + 0.3F) / 16F, 0.5F, 0.3F);
+        submitPieces(state, pose, collector, 0.5F, Math.max(base + (peak * 0.8F + 0.3F) / 16F, lavaFloat + 0.04F), 0.5F, 0.3F);
     }
 
     /**

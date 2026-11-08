@@ -8,11 +8,11 @@ import net.minecraft.world.level.Level;
 /**
  * The heat the 3x3 forge gives through its grill:
  * - the grill over the middle of a 3x3 bed: the bed's heat x1.1 right over the embers, 40% of that one block
- *   higher, nothing above that; at most 4000 °C.
+ *   higher, nothing above that; at most 4000 °C (a netherite bed: 5000 °C).
  * A forge that is not complete gives the ambient temperature.
  */
 public final class ForgeHeat {
-    public static final int GRILL_MAX = 4000, GRILL_RANGE = 5;
+    public static final int GRILL_MAX = 4000, GRILL_NETHERITE_MAX = 5000, GRILL_RANGE = 5;
     public static final float GRILL_SHARE = 1.1F, GRILL_SECOND_BLOCK = 0.4F;
 
     private ForgeHeat() {}
@@ -31,9 +31,16 @@ public final class ForgeHeat {
     public static float grill(Level level, BlockPos grill) {
         int d = grillHeight(level, grill);
         if (d == 0) return FurnaceConfig.AMBIENT_TEMPERATURE.get();
-        float bed = ((HearthBlockEntity) level.getBlockEntity(grill.below(d))).temperature();
+        HearthBlockEntity hearth = (HearthBlockEntity) level.getBlockEntity(grill.below(d));
+        float bed = hearth.temperature();
         float share = d == 1 ? 1F : d == 2 ? GRILL_SECOND_BLOCK : 0F;
         float ambient = FurnaceConfig.AMBIENT_TEMPERATURE.get();
-        return Math.min(GRILL_MAX, ambient + (bed * GRILL_SHARE - ambient) * share);
+        return Math.min(hearth.isNetherite() ? GRILL_NETHERITE_MAX : GRILL_MAX, ambient + (bed * GRILL_SHARE - ambient) * share);
+    }
+
+    /** How many times faster the fire under this grill works its crucibles (1 unless it is a netherite forge close enough to heat). */
+    public static int meltSpeed(Level level, BlockPos grill) {
+        int d = grillHeight(level, grill);
+        return d >= 1 && d <= 2 && level.getBlockEntity(grill.below(d)) instanceof HearthBlockEntity hearth ? hearth.meltSpeed() : 1;
     }
 }

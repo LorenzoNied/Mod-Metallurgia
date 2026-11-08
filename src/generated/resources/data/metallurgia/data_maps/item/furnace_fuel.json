@@ -30,7 +30,7 @@
     },
     "minecraft:lava_bucket": {
       "burn_time": 2400,
-      "temperature": 4000
+      "temperature": 5000
     }
   }
 }
