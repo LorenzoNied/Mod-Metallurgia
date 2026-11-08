@@ -57,9 +57,21 @@ public class HearthBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 12, 16);
     private static final int[] LIGHT = {0, 6, 8, 10, 12, 14, 15};
 
+    /** A netherite hearth: heats 10x faster, cools 10x slower and takes lava (see HearthBlockEntity#isNetherite). */
+    private final boolean netherite;
+
     public HearthBlock(Properties properties) {
+        this(properties, false);
+    }
+
+    public HearthBlock(Properties properties, boolean netherite) {
         super(properties);
+        this.netherite = netherite;
         registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(HEAT, 0).setValue(PART, BedPart.SINGLE));
+    }
+
+    public boolean netherite() {
+        return netherite;
     }
 
     public static final int LIT_LIGHT = 12;
@@ -137,6 +149,16 @@ public class HearthBlock extends BaseEntityBlock {
         }
         if (!hearth.pieces().isEmpty() && (Crucibles.isCrucible(stack) || com.metallurgia.casting.TongsItem.isTongs(stack) && !com.metallurgia.casting.TongsItem.heldCrucible(stack).isEmpty())) {
             ForgeInteractions.tell(player, "metallurgia.hearth.pieces_there");
+            return InteractionResult.SUCCESS;
+        }
+        if (stack.is(Items.LAVA_BUCKET)) { // lava: only a netherite forge takes it (a bed: all nine of netherite)
+            if (!level.isClientSide()) {
+                if (!hearth.isNetherite()) ForgeInteractions.tell(player, "metallurgia.hearth.lava_netherite");
+                else if (hearth.addFuel(new ItemStack(Items.LAVA_BUCKET))) {
+                    if (!player.isCreative()) player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
+                    level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 1.0F, 1.0F);
+                } else ForgeInteractions.tell(player, "metallurgia.hearth.full");
+            }
             return InteractionResult.SUCCESS;
         }
         if (ModDataMaps.fuel(stack) != null) {

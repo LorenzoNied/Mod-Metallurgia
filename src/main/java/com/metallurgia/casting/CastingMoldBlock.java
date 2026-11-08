@@ -71,7 +71,10 @@ public class CastingMoldBlock extends BaseEntityBlock {
         if (!crucible.isEmpty()) {
             if (level instanceof ServerLevel serverLevel) {
                 String problem = com.metallurgia.forge.Crucibles.pour(serverLevel, crucible, mold);
-                if (problem != null) {
+                if ("fusion_shape".equals(problem)) { // a fusion only makes its own pieces: say which
+                    player.sendOverlayMessage(com.metallurgia.forging.Fusions.onlyMessage(com.metallurgia.forge.Crucibles.pourMetal(crucible)).copy()
+                            .withStyle(net.minecraft.ChatFormatting.GOLD));
+                } else if (problem != null) {
                     player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.pour." + problem).withStyle(net.minecraft.ChatFormatting.GOLD));
                 } else {
                     TongsItem.setHeldCrucible(stack, crucible);

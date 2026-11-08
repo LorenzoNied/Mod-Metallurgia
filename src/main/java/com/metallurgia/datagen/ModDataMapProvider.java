@@ -53,6 +53,7 @@ public class ModDataMapProvider implements DataProvider {
         fuel(ModItems.COKE, 2100, 1600);
         fuel(Items.BLAZE_ROD, 3000, 2400);
         fuel(ModItems.BRASANIUM_DUST, 3600, 800);
+        fuel(Items.LAVA_BUCKET, 4000, 2400); // only the netherite forge takes it: the hottest fire, 2 minutes a bucket
     }
 
     @Override

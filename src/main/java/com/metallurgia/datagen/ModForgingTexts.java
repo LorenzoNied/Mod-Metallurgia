@@ -99,6 +99,8 @@ public final class ModForgingTexts {
         add.accept("metallurgia.anvil.broke", pt ? "A peça quebrou! Sobrou um pouco de metal para refundir." : "The piece broke! A little metal is left to melt again.");
         add.accept("gui.metallurgia.forging.impurities", pt ? "Impurezas: faltam %s golpes" : "Impurities: %s strikes to go");
         add.accept("gui.metallurgia.forging.forged", pt ? "Forjada! Pronta para montar" : "Forged! Ready to assemble");
+        add.accept("metallurgia.fusion.only", pt ? "%s só faz armadura, cetro, escudo e: %s. Essa peça não serve para ela."
+                : "%s only makes armor, a scepter, a shield and: %s. This piece is not one of them.");
         add.accept("metallurgia.bench.rough", pt ? "Peça bruta: forje na bigorna antes de montar." : "A rough piece: forge it on the anvil before assembling it.");
         // The book's bench recipes: where the parts go and where each metal part comes from.
         add.accept("guide.metallurgia.part.how", pt
@@ -109,6 +111,8 @@ public final class ModForgingTexts {
         add.accept("guide.metallurgia.part.drawn", pt ? "• %s: Fieira" : "• %s: Drawplate");
         add.accept("guide.metallurgia.part.same_metal", pt ? " · mesmo metal" : " · one metal");
         add.accept("guide.metallurgia.part.any_metal", pt ? " · qualquer metal" : " · any metal");
+        add.accept("guide.metallurgia.search", pt ? "Pesquisar…" : "Search…");
+        add.accept("guide.metallurgia.search.none", pt ? "Nada encontrado" : "Nothing found");
         add.accept("guide.metallurgia.part.cut", pt ? "• %s: Mesa de Lapidação · %s pedras" : "• %s: Lapidary Table · %s gems");
         add.accept("guide.metallurgia.part.same_gem", pt ? " · mesma pedra" : " · one gem");
         add.accept("guide.metallurgia.part.gem_or_metal", pt ? " · qualquer pedra ou metal" : " · any gem or metal");

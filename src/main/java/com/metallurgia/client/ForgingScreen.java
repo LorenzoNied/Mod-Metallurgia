@@ -37,7 +37,8 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     /** Width of the good zone, as a fraction of the bar. */
     private float goodWidth() {
         float base = Math.max(0.12F, 0.36F - 0.05F * (difficulty() - 1));
-        return Math.min(0.8F, base * (1 + menu.get(ForgingMenu.DATA_HAMMER_BONUS) / 1000F));
+        float skill = com.metallurgia.forging.SmithSkill.anvilZone(menu.get(ForgingMenu.DATA_SKILL_LEVEL)); // a skilled smith hits more easily
+        return Math.min(0.8F, base * (1 + menu.get(ForgingMenu.DATA_HAMMER_BONUS) / 1000F) * skill);
     }
 
     private float perfectWidth() {
@@ -47,7 +48,8 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     /** Marker position 0..1, bouncing back and forth; faster for harder metals. */
     private float marker(float partialTick) {
         int hammerSpeed = menu.get(ForgingMenu.DATA_HAMMER_SPEED);
-        float speed = (0.6F + 0.2F * (difficulty() - 1)) * (hammerSpeed > 0 ? hammerSpeed / 1000F : 1F); // sweeps per second; better hammers slow it
+        float speed = (0.6F + 0.2F * (difficulty() - 1)) * (hammerSpeed > 0 ? hammerSpeed / 1000F : 1F) // sweeps per second; better hammers slow it
+                * com.metallurgia.forging.SmithSkill.anvilSpeed(menu.get(ForgingMenu.DATA_SKILL_LEVEL)); // and so does skill, from level 5
         float t = (minecraft.level.getGameTime() + partialTick) / 20F * speed;
         float frac = t - (float) Math.floor(t);
         return frac < 0.5F ? frac * 2 : 2 - frac * 2;

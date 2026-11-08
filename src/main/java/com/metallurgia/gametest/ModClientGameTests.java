@@ -485,6 +485,14 @@ public class ModClientGameTests implements FabricClientGameTest {
             OpenGuidePayload payload = world.getServer().computeOnServer(server -> GuideBookItem.createPayload(server.overworld(), null));
             context.setScreen(() -> new GuideScreen(payload));
             context.waitForScreen(GuideScreen.class);
+            // The search: the chapters that speak of "lava" (accents and capitals do not matter), then the first one, on its page.
+            context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).search("Lava"));
+            context.waitTicks(5);
+            context.takeScreenshot("metallurgia_book_search");
+            context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openFirstResult());
+            context.waitTicks(5);
+            context.takeScreenshot("metallurgia_book_search_open");
+            context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).search(""));
             for (String chapter : CHAPTERS) {
                 context.runOnClient(mc -> ((GuideScreen) mc.gui.screen()).openChapter(chapter));
                 context.waitTicks(5);

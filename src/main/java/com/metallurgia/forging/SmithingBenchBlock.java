@@ -80,6 +80,8 @@ public class SmithingBenchBlock extends BaseEntityBlock {
                     if (preview != null) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.ready", preview.getHoverName()));
                     else if (other != null) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.other_station",
                             net.minecraft.network.chat.Component.translatable(other.blockKey())).withStyle(net.minecraft.ChatFormatting.YELLOW));
+                    else if (com.metallurgia.forging.Fusions.benchProblem(bench.parts(), server.registryAccess()) instanceof net.minecraft.network.chat.Component fusion)
+                        player.sendOverlayMessage(fusion.copy().withStyle(net.minecraft.ChatFormatting.YELLOW));
                     else if (rough) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.rough")
                             .withStyle(net.minecraft.ChatFormatting.YELLOW));
                 }

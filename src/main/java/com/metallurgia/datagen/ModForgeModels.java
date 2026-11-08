@@ -35,6 +35,13 @@ public final class ModForgeModels {
         }
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FORGE_HEARTH.get()).with(hearth));
         itemModels.itemModelOutput.accept(ModItems.FORGE_HEARTH.get(), ItemModelUtils.plainModel(id("block/forge_hearth")));
+        // The netherite hearth: the same shapes in netherite (block/netherite_forge_*), lava cracks in the joints.
+        var netherite = PropertyDispatch.initial(com.metallurgia.forge.HearthBlock.PART);
+        for (com.metallurgia.forge.BedPart part : com.metallurgia.forge.BedPart.values()) {
+            netherite.select(part, BlockModelGenerators.plainVariant(id(part.formed() ? "block/netherite_forge_bed_" + part.getSerializedName() : "block/netherite_forge_hearth")));
+        }
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.NETHERITE_HEARTH.get()).with(netherite));
+        itemModels.itemModelOutput.accept(ModItems.NETHERITE_HEARTH.get(), ItemModelUtils.plainModel(id("block/netherite_forge_hearth")));
         // The grill: wide when placed, the small one in the hand.
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FORGE_GRILL.get(), BlockModelGenerators.plainVariant(id("block/forge_grill"))));
         itemModels.itemModelOutput.accept(ModItems.FORGE_GRILL.get(), ItemModelUtils.plainModel(id("block/forge_grill_item")));
@@ -57,6 +64,15 @@ public final class ModForgeModels {
                         .select(Direction.NORTH, BlockModelGenerators.plainVariant(bellows).with(BlockModelGenerators.Y_ROT_180))
                         .select(Direction.EAST, BlockModelGenerators.plainVariant(bellows).with(BlockModelGenerators.Y_ROT_270))));
         itemModels.itemModelOutput.accept(ModItems.BELLOWS.get(), ItemModelUtils.plainModel(id("block/forge_bellows_item")));
+        // The mechanical bellows: the same bellows with iron boards.
+        Identifier mechanical = id("block/mechanical_bellows");
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.MECHANICAL_BELLOWS.get()).with(
+                PropertyDispatch.initial(com.metallurgia.furnace.BellowsBlock.FACING)
+                        .select(Direction.SOUTH, BlockModelGenerators.plainVariant(mechanical))
+                        .select(Direction.WEST, BlockModelGenerators.plainVariant(mechanical).with(BlockModelGenerators.Y_ROT_90))
+                        .select(Direction.NORTH, BlockModelGenerators.plainVariant(mechanical).with(BlockModelGenerators.Y_ROT_180))
+                        .select(Direction.EAST, BlockModelGenerators.plainVariant(mechanical).with(BlockModelGenerators.Y_ROT_270))));
+        itemModels.itemModelOutput.accept(ModItems.MECHANICAL_BELLOWS.get(), ItemModelUtils.plainModel(id("block/mechanical_bellows_item")));
         ModBenchModels.register(blockModels, itemModels); // the workbenches in 3D
         // The tuyere: masonry with a clay nozzle on the front (hand-made model, front to the north), turned by facing.
         Identifier tuyere = id("block/forge_tuyere");

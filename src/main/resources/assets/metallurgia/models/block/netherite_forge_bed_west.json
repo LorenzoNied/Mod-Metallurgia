@@ -1,0 +1,12 @@
+{
+  "__comment": "The forge_bed_west in netherite: same shapes, lava cracks in the joints.",
+  "parent": "metallurgia:block/forge_bed_west",
+  "textures": {
+    "side": "metallurgia:block/netherite_forge_hearth_side",
+    "top": "metallurgia:block/netherite_forge_hearth_top",
+    "bed": "metallurgia:block/netherite_forge_hearth_bed",
+    "floor": "metallurgia:block/netherite_forge_bed_floor",
+    "bottom": "minecraft:block/polished_blackstone_bricks",
+    "particle": "metallurgia:block/netherite_forge_hearth_side"
+  }
+}

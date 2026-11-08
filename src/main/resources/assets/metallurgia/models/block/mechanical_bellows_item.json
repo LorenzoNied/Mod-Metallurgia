@@ -1,0 +1,10 @@
+{
+  "__comment": "The mechanical bellows: the bellows with iron boards.",
+  "parent": "metallurgia:block/forge_bellows_item",
+  "textures": {
+    "wood": "metallurgia:block/forge_iron",
+    "leather": "metallurgia:block/forge_leather",
+    "iron": "metallurgia:block/forge_iron",
+    "particle": "metallurgia:block/forge_iron"
+  }
+}

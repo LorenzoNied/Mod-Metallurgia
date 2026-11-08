@@ -83,6 +83,7 @@ public final class ModItems {
     public static final DeferredItem<Item> COKE = ITEMS.registerSimpleItem("coke");
     public static final DeferredItem<Item> BRASANIUM_DUST = ITEMS.registerSimpleItem("brasanium_dust");
     public static final DeferredItem<BlockItem> FORGE_HEARTH = ITEMS.registerSimpleBlockItem(ModBlocks.FORGE_HEARTH);
+    public static final DeferredItem<BlockItem> NETHERITE_HEARTH = ITEMS.registerSimpleBlockItem(ModBlocks.NETHERITE_HEARTH, p -> p.fireResistant());
     public static final DeferredItem<BlockItem> FORGE_GRILL = ITEMS.registerSimpleBlockItem(ModBlocks.FORGE_GRILL);
     public static final DeferredItem<BlockItem> FORGE_PULLEY = ITEMS.registerSimpleBlockItem(ModBlocks.FORGE_PULLEY);
     public static final DeferredItem<BlockItem> FORGE_CRANK = ITEMS.registerSimpleBlockItem(ModBlocks.FORGE_CRANK);
@@ -117,6 +118,7 @@ public final class ModItems {
     // ---- bellows and alloys ----
 
     public static final DeferredItem<BlockItem> BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS);
+    public static final DeferredItem<BlockItem> MECHANICAL_BELLOWS = ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_BELLOWS);
     public static final DeferredItem<BlockItem> LAPIDARY_TABLE = ITEMS.registerSimpleBlockItem(ModBlocks.LAPIDARY_TABLE);
     /** The chisel: strikes on the Lapidary Table. */
     public static final DeferredItem<Item> CHISEL = ITEMS.registerItem("chisel", Item::new, p -> p.durability(200));

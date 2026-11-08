@@ -18,14 +18,14 @@ public final class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Metallurgia.MODID);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.HearthBlockEntity>> FORGE_HEARTH =
-            BLOCK_ENTITIES.register("forge_hearth", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.HearthBlockEntity::new, ModBlocks.FORGE_HEARTH.get()).build());
+            BLOCK_ENTITIES.register("forge_hearth", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.HearthBlockEntity::new, ModBlocks.FORGE_HEARTH.get(), ModBlocks.NETHERITE_HEARTH.get()).build());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.CrucibleBlockEntity>> CRUCIBLE =
             BLOCK_ENTITIES.register("crucible", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.CrucibleBlockEntity::new,
                     ModBlocks.SMALL_CRUCIBLE.get(), ModBlocks.MEDIUM_CRUCIBLE.get(), ModBlocks.LARGE_CRUCIBLE.get()).build());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.GrillBlockEntity>> FORGE_GRILL =
             BLOCK_ENTITIES.register("forge_grill", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.GrillBlockEntity::new, ModBlocks.FORGE_GRILL.get()).build());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.furnace.BellowsBlockEntity>> BELLOWS =
-            BLOCK_ENTITIES.register("bellows", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.furnace.BellowsBlockEntity::new, ModBlocks.BELLOWS.get()).build());
+            BLOCK_ENTITIES.register("bellows", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.furnace.BellowsBlockEntity::new, ModBlocks.BELLOWS.get(), ModBlocks.MECHANICAL_BELLOWS.get()).build());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.metallurgia.forge.CrankBlockEntity>> FORGE_CRANK =
             BLOCK_ENTITIES.register("forge_crank", () -> FabricBlockEntityTypeBuilder.create(com.metallurgia.forge.CrankBlockEntity::new, ModBlocks.FORGE_CRANK.get()).build());
 

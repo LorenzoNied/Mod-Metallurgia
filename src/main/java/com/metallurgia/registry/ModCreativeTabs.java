@@ -69,6 +69,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.FORGING_ANVIL);
                 // The forge: hearth, crucibles, grill on its pulley and crank, tuyere and bellows.
                 output.accept(ModItems.FORGE_HEARTH);
+                output.accept(ModItems.NETHERITE_HEARTH);
                 ModItems.CERAMIC_CRUCIBLES.values().forEach(output::accept);
                 output.accept(ModItems.REFRACTORY_BRICK);
                 ModItems.REFRACTORY_CRUCIBLES.values().forEach(output::accept);
@@ -77,6 +78,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.FORGE_CRANK);
                 output.accept(ModItems.TUYERE);
                 output.accept(ModItems.BELLOWS);
+                output.accept(ModItems.MECHANICAL_BELLOWS);
                 output.accept(ModItems.LAPIDARY_TABLE);
                 output.accept(ModItems.CHISEL);
                 ModItems.GEMS.values().forEach(output::accept); // rough gems

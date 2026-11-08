@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "part=center": {
+      "model": "metallurgia:block/netherite_forge_bed_center"
+    },
+    "part=east": {
+      "model": "metallurgia:block/netherite_forge_bed_east"
+    },
+    "part=north": {
+      "model": "metallurgia:block/netherite_forge_bed_north"
+    },
+    "part=north_east": {
+      "model": "metallurgia:block/netherite_forge_bed_north_east"
+    },
+    "part=north_west": {
+      "model": "metallurgia:block/netherite_forge_bed_north_west"
+    },
+    "part=single": {
+      "model": "metallurgia:block/netherite_forge_hearth"
+    },
+    "part=south": {
+      "model": "metallurgia:block/netherite_forge_bed_south"
+    },
+    "part=south_east": {
+      "model": "metallurgia:block/netherite_forge_bed_south_east"
+    },
+    "part=south_west": {
+      "model": "metallurgia:block/netherite_forge_bed_south_west"
+    },
+    "part=west": {
+      "model": "metallurgia:block/netherite_forge_bed_west"
+    }
+  }
+}

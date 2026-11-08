@@ -25,6 +25,16 @@ public final class ModForgeTexts {
         pt = portuguese;
         // ---- names ----
         k("block.metallurgia.forge_hearth", "Chão da Forja", "Forge Hearth");
+        k("block.metallurgia.netherite_forge_hearth", "Chão da Forja de Netherita", "Netherite Forge Hearth");
+        k("block.metallurgia.mechanical_bellows", "Fole Mecânico", "Mechanical Bellows");
+        k("metallurgia.hearth.lava_netherite", "Só a Forja de Netherita aceita lava (na de 9 blocos, todos os 9 de netherita).",
+                "Only a Netherite Forge takes lava (in a 9-block forge, all nine of netherite).");
+        g("forges.netherite", "Forja de Netherita: o mesmo chão da forja, sozinho ou nos 9 blocos, feito com 4 lingotes de netherita. Esquenta 10 vezes mais rápido e esfria 10 vezes mais devagar. Só ela aceita balde de lava: a lava é o fogo mais quente (4.000 °C) e dura 2 minutos por balde. Na forja de 9 blocos, valem só se os 9 forem de netherita.",
+                "Netherite Forge: the same forge hearth, alone or in the 9 blocks, made with 4 netherite ingots. It heats 10 times faster and cools 10 times slower. Only it takes a lava bucket: lava is the hottest fire (4,000 °C) and lasts 2 minutes a bucket. In a 9-block forge, only when all nine are netherite.");
+        g("bellows.mechanical", "Fole Mecânico: encoste na ventaneira como o fole e ligue redstone nele (alavanca, botão, relógio). Enquanto tiver sinal, ele bombeia sozinho uma vez por segundo e segura o fogo no máximo do fole.",
+                "Mechanical Bellows: place it against the tuyere like the bellows and give it redstone (a lever, a button, a clock). While powered it pumps by itself once a second and keeps the fire at the bellows' best.");
+        g("anvil.skill", "A partir do nível 5 de ferreiro, cada nível deixa a faixa de acerto da bigorna maior e o marcador mais lento (no nível 50: faixa quase o dobro e marcador quase na metade da velocidade).",
+                "From smith level 5, each level makes the anvil's hit zone wider and the marker slower (at level 50: almost twice the zone, the marker at almost half speed).");
         k("block.metallurgia.forge_grill", "Grelha da Forja", "Forge Grill");
         k("block.metallurgia.forge_pulley", "Roldana", "Pulley");
         k("block.metallurgia.forge_crank", "Manivela", "Crank");

@@ -67,21 +67,24 @@ public class BellowsBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel serverLevel) {
-            level.playSound(null, pos, SoundEvents.ENDER_DRAGON_FLAP, SoundSource.BLOCKS, 0.4F, 1.6F + level.getRandom().nextFloat() * 0.2F);
-            serverLevel.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 3, 0.2, 0.1, 0.2, 0.01);
-            if (level.getBlockEntity(pos) instanceof BellowsBlockEntity bellows) bellows.pump(level.getGameTime());
-            Set<HearthBlockEntity> hearths = hearths(level, pos);
-            if (hearths.isEmpty()) ForgeInteractions.tell(player, "metallurgia.bellows.no_tuyere");
-            for (HearthBlockEntity hearth : hearths) {
-                hearth.pump();
-                if (hearth.isLit()) {
-                    BlockPos at = hearth.getBlockPos();
-                    serverLevel.sendParticles(ParticleTypes.FLAME, at.getX() + 0.5, at.getY() + 0.9, at.getZ() + 0.5, 2, 0.25, 0.05, 0.25, 0.02);
-                }
+        if (level instanceof ServerLevel serverLevel) blow(serverLevel, pos, player);
+        return InteractionResult.SUCCESS;
+    }
+
+    /** One pump: air into every hearth behind the tuyeres it touches (by hand, or by redstone for the mechanical bellows). */
+    public static void blow(ServerLevel level, BlockPos pos, @org.jspecify.annotations.Nullable Player player) {
+        level.playSound(null, pos, SoundEvents.ENDER_DRAGON_FLAP, SoundSource.BLOCKS, 0.4F, 1.6F + level.getRandom().nextFloat() * 0.2F);
+        level.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 3, 0.2, 0.1, 0.2, 0.01);
+        if (level.getBlockEntity(pos) instanceof BellowsBlockEntity bellows) bellows.pump(level.getGameTime());
+        Set<HearthBlockEntity> hearths = hearths(level, pos);
+        if (hearths.isEmpty() && player != null) ForgeInteractions.tell(player, "metallurgia.bellows.no_tuyere");
+        for (HearthBlockEntity hearth : hearths) {
+            hearth.pump();
+            if (hearth.isLit()) {
+                BlockPos at = hearth.getBlockPos();
+                level.sendParticles(ParticleTypes.FLAME, at.getX() + 0.5, at.getY() + 0.9, at.getZ() + 0.5, 2, 0.25, 0.05, 0.25, 0.02);
             }
         }
-        return InteractionResult.SUCCESS;
     }
 
     /** The hearths these bellows blow into, through the tuyeres they touch. */

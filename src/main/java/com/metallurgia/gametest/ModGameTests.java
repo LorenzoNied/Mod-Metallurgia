@@ -354,6 +354,80 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** A fusion only casts its own pieces: valorite pours into a halberd head or a plate, not a long sword blade; the bench says so. */
+    @GameTest
+    public void fusionOnlyItsPieces(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var registries = level.registryAccess();
+        helper.assertFalse(com.metallurgia.forging.Fusions.allowsShape(Metal.VALORITE, ModRegistries.shapeKey("longsword_blade"), registries), "No valorite long sword");
+        helper.assertTrue(com.metallurgia.forging.Fusions.allowsShape(Metal.VALORITE, ModRegistries.shapeKey("halberd_head"), registries), "Its halberd");
+        helper.assertTrue(com.metallurgia.forging.Fusions.allowsShape(Metal.VALORITE, ModRegistries.shapeKey("plate"), registries), "Its armor");
+        helper.assertTrue(com.metallurgia.forging.Fusions.allowsShape(Metal.VALORITE, ModRegistries.shapeKey("guard"), registries), "A guard takes any metal");
+        helper.assertTrue(com.metallurgia.forging.Fusions.allowsShape(Metal.CATACLYSMITE, ModRegistries.shapeKey("longsword_blade"), registries), "Cataclysmite makes the long sword");
+        helper.assertTrue(com.metallurgia.forging.Fusions.allowsShape(Metal.IRON, ModRegistries.shapeKey("longsword_blade"), registries), "Other metals: anything");
+        helper.assertTrue(com.metallurgia.forging.Fusions.allowsShape(Metal.VALORITE, CastPieces.INGOT, registries), "A fusion still pours into an ingot mold");
+        ItemStack crucible = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack();
+        crucible.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(), List.of(new CrucibleContents.Liquid(Metal.VALORITE, 270)), 4000, level.getGameTime(), 0, 0, 0, 0));
+        BlockPos moldPos = new BlockPos(1, 1, 1);
+        helper.setBlock(moldPos, ModBlocks.CASTING_MOLD.get().defaultBlockState());
+        var mold = helper.getBlockEntity(moldPos, CastingMoldBlockEntity.class);
+        mold.setMold(ModItems.CERAMIC_MOLD.get().withShape(ModRegistries.shapeKey("longsword_blade")));
+        helper.assertTrue("fusion_shape".equals(Crucibles.pour(level, crucible, mold)), "The mold refuses a valorite long sword blade");
+        helper.assertTrue(Crucibles.contents(crucible).liquidAmount() == 270, "Nothing was poured");
+        var message = com.metallurgia.forging.Fusions.benchProblem(List.of(part(Metal.VALORITE, "longsword_blade", 40, false, 1)), registries);
+        helper.assertTrue(message != null, "The bench tells what valorite makes");
+        helper.assertTrue(com.metallurgia.forging.Fusions.benchProblem(List.of(part(Metal.VALORITE, "halberd_head", 40, false, 1)), registries) == null, "Its own pieces: no warning");
+        helper.succeed();
+    }
+
+    /** The netherite forge heats 10x faster and cools 10x slower than a stone one, and burns lava; a stone one does not. */
+    @GameTest(maxTicks = 200)
+    public void netheriteForge(GameTestHelper helper) {
+        BlockPos stonePos = new BlockPos(1, 1, 1), netheritePos = new BlockPos(4, 1, 1);
+        helper.setBlock(stonePos, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        helper.setBlock(netheritePos, ModBlocks.NETHERITE_HEARTH.get().defaultBlockState());
+        var stone = helper.getBlockEntity(stonePos, HearthBlockEntity.class);
+        var netherite = helper.getBlockEntity(netheritePos, HearthBlockEntity.class);
+        helper.assertTrue(netherite.isNetherite() && !stone.isNetherite(), "Only the netherite hearth is a netherite forge");
+        helper.assertTrue(netherite.addFuel(new ItemStack(Items.LAVA_BUCKET)), "Lava goes on the netherite forge");
+        helper.assertTrue(com.metallurgia.registry.ModDataMaps.fuel(new ItemStack(Items.LAVA_BUCKET)).temperature() == 4000, "Lava is the hottest fire");
+        stone.addFuel(new ItemStack(Items.COAL));
+        netherite.light(helper.getLevel());
+        stone.light(helper.getLevel());
+        // Two kept unlit, both set to 1000 °C: the netherite one loses much less heat.
+        BlockPos coolStone = new BlockPos(1, 1, 4), coolNetherite = new BlockPos(4, 1, 4);
+        helper.setBlock(coolStone, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        helper.setBlock(coolNetherite, ModBlocks.NETHERITE_HEARTH.get().defaultBlockState());
+        var stoneCooling = helper.getBlockEntity(coolStone, HearthBlockEntity.class);
+        var netheriteCooling = helper.getBlockEntity(coolNetherite, HearthBlockEntity.class);
+        stoneCooling.setTemperature(1000);
+        netheriteCooling.setTemperature(1000);
+        helper.runAfterDelay(100, () -> {
+            helper.assertTrue(netherite.temperature() > stone.temperature() * 5, "Heats much faster: " + netherite.temperature() + " vs " + stone.temperature());
+            int stoneLoss = 1000 - stoneCooling.temperature(), netheriteLoss = 1000 - netheriteCooling.temperature();
+            helper.assertTrue(netheriteLoss > 0 && netheriteLoss * 5 < stoneLoss, "Cools much slower: lost " + netheriteLoss + " vs " + stoneLoss);
+            helper.succeed();
+        });
+    }
+
+    /** The mechanical bellows pump by themselves while powered; from smith level 5 the anvil gets easier. */
+    @GameTest(maxTicks = 100)
+    public void mechanicalBellows(GameTestHelper helper) {
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.anvilZone(5) == 1F && com.metallurgia.forging.SmithSkill.anvilSpeed(1) == 1F, "Up to level 5: as before");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.anvilZone(30) > 1.45F && com.metallurgia.forging.SmithSkill.anvilSpeed(30) < 0.8F, "Level 30: wider zone, slower marker");
+        BlockPos hearthPos = new BlockPos(1, 1, 1);
+        helper.setBlock(hearthPos, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
+        helper.setBlock(new BlockPos(2, 1, 1), ModBlocks.TUYERE.get().defaultBlockState());
+        helper.setBlock(new BlockPos(3, 1, 1), ModBlocks.MECHANICAL_BELLOWS.get().defaultBlockState());
+        var hearth = helper.getBlockEntity(hearthPos, HearthBlockEntity.class);
+        helper.runAfterDelay(30, () -> helper.assertTrue(hearth.bellows() == 0, "Without redstone it waits"));
+        helper.runAfterDelay(31, () -> helper.setBlock(new BlockPos(3, 2, 1), net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK.defaultBlockState()));
+        helper.runAfterDelay(80, () -> {
+            helper.assertTrue(hearth.bellows() > com.metallurgia.config.FurnaceConfig.BELLOWS_STEP.get().floatValue(), "Powered, it pumps by itself: " + hearth.bellows());
+            helper.succeed();
+        });
+    }
+
     /** 10 copper ingots and 1 tin ingot melted in a large crucible turn into 990 mB of bronze. */
     @GameTest
     public void crucibleAlloy(GameTestHelper helper) {

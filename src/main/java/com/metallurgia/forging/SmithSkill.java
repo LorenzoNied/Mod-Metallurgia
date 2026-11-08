@@ -30,6 +30,19 @@ public final class SmithSkill {
             Identifier.fromNamespaceAndPath(Metallurgia.MODID, "smith_xp"), builder -> builder.persistent(Codec.INT).copyOnDeath());
 
     /** Experience needed to go from this level to the next one. */
+    /** From this level on, each level eases the anvil a little (see anvilZone and anvilSpeed). */
+    public static final int ANVIL_EASE_FROM = 5;
+
+    /** The anvil's hit zone grows 2% a level from level 5 (level 50: +90%). */
+    public static float anvilZone(int level) {
+        return 1F + 0.02F * Math.max(0, level - ANVIL_EASE_FROM);
+    }
+
+    /** The anvil's marker slows 1% a level from level 5 (level 50: 45% slower). */
+    public static float anvilSpeed(int level) {
+        return 1F - 0.01F * Math.max(0, level - ANVIL_EASE_FROM);
+    }
+
     public static int xpForNext(int level) {
         return 30 + 10 * level;
     }

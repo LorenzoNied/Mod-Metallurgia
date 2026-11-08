@@ -59,7 +59,7 @@ public class ModBlockLoot extends FabricBlockLootSubProvider {
         add(ModBlocks.ARMOR_BENCH.get(), block -> createSinglePropConditionTable(block, com.metallurgia.forging.WeaponBenchBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.FOOT));
         dropSelf(ModBlocks.METALWORKING_TABLE.get());
         // The forge (crucibles have no loot table: their block entity drops the crucible with what is inside).
-        for (var block : java.util.List.of(ModBlocks.BELLOWS, ModBlocks.FORGE_HEARTH, ModBlocks.FORGE_GRILL,
+        for (var block : java.util.List.of(ModBlocks.BELLOWS, ModBlocks.MECHANICAL_BELLOWS, ModBlocks.FORGE_HEARTH, ModBlocks.NETHERITE_HEARTH, ModBlocks.FORGE_GRILL,
                 ModBlocks.FORGE_PULLEY, ModBlocks.FORGE_CRANK, ModBlocks.TUYERE)) {
             dropSelf(block.get());
         }

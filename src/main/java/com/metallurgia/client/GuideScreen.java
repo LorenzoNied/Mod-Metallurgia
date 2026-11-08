@@ -101,6 +101,12 @@ public class GuideScreen extends Screen {
     private final List<Integer> chapterStart = new ArrayList<>();
     private int spread; // index of the left page shown (always even)
     private int sidebarScroll; // first chapter shown in the list
+    /** The search box over the chapter list, what it holds, and the open chapters that match (with the first page that does). */
+    private net.minecraft.client.gui.components.@Nullable EditBox search;
+    private String query = "";
+    private final List<String> pageText = new ArrayList<>();
+    private final List<Integer> results = new ArrayList<>(), resultPage = new ArrayList<>();
+    private List<Integer> allRows = List.of();
     // Book geometry, computed in init().
     private int bookX, bookY, bookW, bookH, pageW, pageH, leftPageX, rightPageX, pageY;
     private @Nullable ItemStack hovered;
@@ -201,12 +207,102 @@ public class GuideScreen extends Screen {
         rightPageX = pagesX + pageW + MARGIN;
         pageY = bookY + MARGIN;
         layoutPages();
+        indexPages();
         spread = Math.min(spread, Math.max(0, (pages.size() - 1) & ~1));
+        search = new net.minecraft.client.gui.components.EditBox(font, bookX + 10, bookY + 8, SIDEBAR_W - 34, 13, Component.translatable("guide.metallurgia.search"));
+        search.setHint(Component.translatable("guide.metallurgia.search").withColor(0xFF8A7458));
+        search.setMaxLength(40);
+        search.setValue(query);
+        search.setResponder(text -> {
+            query = text;
+            sidebarScroll = 0;
+            findMatches();
+        });
+        addRenderableWidget(search);
+        findMatches();
         noteBoxes.clear(); // the screen's widgets were cleared: the boxes are made again when their page shows
     }
 
     private int textW() {
         return pageW - PAD * 2;
+    }
+
+    // ---- search ----
+
+    /** Lower case, without accents: "Fusões" and "fusoes" are the same word. */
+    private static String plain(String text) {
+        return java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /** What each page says, to search it: its titles and text, and the names of the items drawn on it. */
+    private void indexPages() {
+        allRows = java.util.stream.IntStream.range(0, shown.size()).boxed().toList();
+        pageText.clear();
+        for (List<Element> page : pages) {
+            StringBuilder text = new StringBuilder();
+            for (Element element : page) {
+                switch (element) {
+                    case Title title -> text.append(title.text().getString()).append('\n');
+                    case HeadingLine heading -> text.append(heading.text().getString()).append('\n');
+                    case TextLine line -> {
+                        line.text().accept((index, style, codePoint) -> {
+                            text.appendCodePoint(codePoint);
+                            return true;
+                        });
+                        text.append('\n');
+                    }
+                    case AssemblyElement assembly -> assembly.results().forEach(s -> text.append(s.getHoverName().getString()).append('\n'));
+                    case RecipeElement recipe -> {
+                        if (minecraft.level != null) {
+                            var context = net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(minecraft.level);
+                            recipe.display().result().resolveForStacks(context).forEach(s -> text.append(s.getHoverName().getString()).append('\n'));
+                        }
+                    }
+                    case ShowcaseElement showcase -> showcase.stacks().forEach(s -> text.append(s.getHoverName().getString()).append('\n'));
+                    case IconsElement icons -> icons.icons().forEach(s -> text.append(s.getHoverName().getString()).append('\n'));
+                    default -> {}
+                }
+            }
+            pageText.add(plain(text.toString()));
+        }
+    }
+
+    /** The open chapters whose pages hold the search (locked ones never: the search must not tell what is still hidden). */
+    private void findMatches() {
+        results.clear();
+        resultPage.clear();
+        String q = plain(query.strip());
+        if (q.isEmpty()) return;
+        for (int i = 0; i < shown.size() && i < chapterStart.size(); i++) {
+            if (shown.get(i).locked()) continue;
+            int from = Math.max(0, chapterStart.get(i)), to = i + 1 < chapterStart.size() ? chapterStart.get(i + 1) : pages.size();
+            for (int p = from; p < to && p < pageText.size(); p++) {
+                if (pageText.get(p).contains(q)) {
+                    results.add(i);
+                    resultPage.add(p);
+                    break;
+                }
+            }
+        }
+    }
+
+    /** The chapters in the list: all of them, or while searching the ones that match. */
+    private List<Integer> rows() {
+        return query.isBlank() ? allRows : results;
+    }
+
+    /** Searches the book (the client tests use it; a player types in the box). */
+    public void search(String text) {
+        if (search != null) search.setValue(text);
+        else {
+            query = text;
+            findMatches();
+        }
+    }
+
+    /** Opens the first chapter found, on the page where the search is. */
+    public void openFirstResult() {
+        if (!results.isEmpty()) spread = resultPage.get(0) & ~1;
     }
 
     private int textH() {
@@ -714,19 +810,22 @@ public class GuideScreen extends Screen {
 
     private void drawSidebar(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         int x = bookX + 10, y = bookY + 12;
-        graphics.text(font, Component.translatable("guide.metallurgia.index"), x, y, 0xFFF0D8A0, false);
+        if (search == null) graphics.text(font, Component.translatable("guide.metallurgia.index"), x, y, 0xFFF0D8A0, false); // the search box sits here
         y += 14;
         int current = currentChapter();
         int row = rowHeight();
         float iconScale = Math.min(1F, (row - 1) / 16F);
         int visible = visibleRows();
-        sidebarScroll = Math.max(0, Math.min(sidebarScroll, shown.size() - visible));
+        List<Integer> rows = rows();
+        sidebarScroll = Math.max(0, Math.min(sidebarScroll, rows.size() - visible));
         if (sidebarScroll > 0) graphics.text(font, "▲", bookX + SIDEBAR_W - 16, y - 12, 0xFFF0D8A0, false);
-        if (sidebarScroll + visible < shown.size()) graphics.text(font, "▼", bookX + SIDEBAR_W - 16, y + visible * row, 0xFFF0D8A0, false);
-        for (int i = sidebarScroll; i < shown.size() && i < sidebarScroll + visible; i++) {
+        if (sidebarScroll + visible < rows.size()) graphics.text(font, "▼", bookX + SIDEBAR_W - 16, y + visible * row, 0xFFF0D8A0, false);
+        if (rows.isEmpty()) graphics.text(font, Component.translatable("guide.metallurgia.search.none"), x, y + 4, 0xFF8A7458, false);
+        for (int r = sidebarScroll; r < rows.size() && r < sidebarScroll + visible; r++) {
+            int i = rows.get(r);
             Shown chapter = shown.get(i);
-            int indent = chapter.material() ? 8 : 0; // material pages hang under Metals
-            int rowY = y + (i - sidebarScroll) * row;
+            int indent = chapter.material() && query.isBlank() ? 8 : 0; // material pages hang under Metals
+            int rowY = y + (r - sidebarScroll) * row;
             boolean over = mouseX >= x - 2 && mouseX < bookX + SIDEBAR_W - 4 && mouseY >= rowY && mouseY < rowY + row;
             if (i == current) graphics.fill(x - 2, rowY, bookX + SIDEBAR_W - 4, rowY + row, 0xFF6B4528);
             else if (over) graphics.fill(x - 2, rowY, bookX + SIDEBAR_W - 4, rowY + row, 0xFF553420);
@@ -1260,9 +1359,11 @@ public class GuideScreen extends Screen {
         int x = bookX + 10, y = bookY + 26;
         if (mx >= x - 2 && mx < bookX + SIDEBAR_W - 4 && my >= y) {
             int row = (int) ((my - y) / rowHeight());
-            int i = row + sidebarScroll;
-            if (row >= 0 && row < visibleRows() && i < chapterStart.size()) {
-                spread = chapterStart.get(i) & ~1;
+            int r = row + sidebarScroll;
+            List<Integer> rows = rows();
+            if (row >= 0 && row < visibleRows() && r < rows.size() && rows.get(r) < chapterStart.size()) {
+                // Searching: straight to the page where the words are.
+                spread = (query.isBlank() ? chapterStart.get(rows.get(r)) : resultPage.get(r)) & ~1;
                 return true;
             }
         }
@@ -1292,6 +1393,14 @@ public class GuideScreen extends Screen {
     public boolean keyPressed(KeyEvent event) {
         // Writing on a page: the keys go to the text (Escape still closes the book).
         if (getFocused() instanceof MultiLineEditBox && event.key() != InputConstants.KEY_ESCAPE) return super.keyPressed(event);
+        // Searching: Enter opens the first chapter found; the other keys go to the box.
+        if (getFocused() == search && search != null && event.key() != InputConstants.KEY_ESCAPE) {
+            if (event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER) {
+                openFirstResult();
+                return true;
+            }
+            return super.keyPressed(event);
+        }
         if (event.key() == InputConstants.KEY_RIGHT || event.key() == InputConstants.KEY_PAGEDOWN) {
             turn(1);
             return true;

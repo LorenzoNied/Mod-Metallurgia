@@ -143,7 +143,10 @@ public class WeaponBenchBlock extends SmithingBenchBlock {
         if (SmithHammerItem.isHammer(stack) && !bench.parts().isEmpty()) {
             if (level instanceof ServerLevel) {
                 ItemStack preview = bench.result(player);
-                if (preview == null) {
+                Component fusion = preview == null ? Fusions.benchProblem(bench.parts(), level.registryAccess()) : null;
+                if (fusion != null) {
+                    player.sendOverlayMessage(fusion.copy().withStyle(ChatFormatting.RED));
+                } else if (preview == null) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.bench.not_ready").withStyle(ChatFormatting.RED));
                 } else if (!SmithSkill.canWork(player, preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))).withStyle(ChatFormatting.RED));

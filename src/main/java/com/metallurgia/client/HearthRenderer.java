@@ -85,11 +85,11 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
         int shown = state.part == BedPart.CENTER ? Math.min(6, fuel.size()) : fuel.size();
         for (int i = 0; i < shown; i++) {
             ItemStackRenderState item = new ItemStackRenderState();
-            resolver.updateForTopItem(item, fuel.get(fuel.size() - 1 - i), ItemDisplayContext.FIXED, hearth.getLevel(), null, i);
+            resolver.updateForTopItem(item, shown(fuel.get(fuel.size() - 1 - i)), ItemDisplayContext.FIXED, hearth.getLevel(), null, i);
             state.fuel.add(item);
         }
         state.hasBurning = !hearth.burning().isEmpty();
-        if (state.hasBurning) resolver.updateForTopItem(state.burning, hearth.burning(), ItemDisplayContext.FIXED, hearth.getLevel(), null, 99);
+        if (state.hasBurning) resolver.updateForTopItem(state.burning, shown(hearth.burning()), ItemDisplayContext.FIXED, hearth.getLevel(), null, 99);
         state.pieces = fuel.size() + (state.hasBurning ? 1 : 0);
         state.burnLeft = hearth.burnLeft();
         state.temperature = hearth.temperature();
@@ -115,6 +115,11 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
             state.reheating.get(i).submit(pose, collector, ForgeDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
+    }
+
+    /** How a piece of fuel looks on the fire: lava (a netherite forge's) as a lump of magma, not as its bucket. */
+    private static ItemStack shown(ItemStack fuel) {
+        return fuel.is(net.minecraft.world.item.Items.LAVA_BUCKET) ? new ItemStack(net.minecraft.world.item.Items.MAGMA_BLOCK) : fuel;
     }
 
     @Override

@@ -1,0 +1,11 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:bellows",
+    "minecraft:piston",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "id": "metallurgia:mechanical_bellows"
+  }
+}

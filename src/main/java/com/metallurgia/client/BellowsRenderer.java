@@ -26,6 +26,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class BellowsRenderer implements BlockEntityRenderer<BellowsBlockEntity, BellowsRenderer.State> {
     private static final Identifier WOOD = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/forge_wood.png");
+    /** The mechanical bellows' boards are iron. */
+    private static final Identifier IRON = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/forge_iron.png");
     private static final Identifier LEATHER = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/forge_leather.png");
     private static final float P = ForgeDraw.P;
     /** The hinge: where the top board turns (y and z, pixels). */
@@ -34,6 +36,7 @@ public class BellowsRenderer implements BlockEntityRenderer<BellowsBlockEntity, 
     public static class State extends BlockEntityRenderState {
         Direction facing = Direction.SOUTH;
         float opening;
+        boolean mechanical;
     }
 
     public BellowsRenderer(BlockEntityRendererProvider.Context context) {}
@@ -48,6 +51,7 @@ public class BellowsRenderer implements BlockEntityRenderer<BellowsBlockEntity, 
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(bellows, state, partialTicks, cameraPosition, breakProgress);
         state.facing = bellows.getBlockState().getValue(BellowsBlock.FACING);
+        state.mechanical = bellows.getBlockState().getBlock() instanceof com.metallurgia.furnace.MechanicalBellowsBlock;
         state.opening = bellows.getLevel() == null ? BellowsBlockEntity.OPEN : bellows.opening(bellows.getLevel().getGameTime(), partialTicks);
     }
 
@@ -72,7 +76,7 @@ public class BellowsRenderer implements BlockEntityRenderer<BellowsBlockEntity, 
         pose.translate(0, HINGE_Y * P, HINGE_Z * P);
         pose.rotateDegrees(Axis.XP, -state.opening);
         pose.translate(0, -HINGE_Y * P, -HINGE_Z * P);
-        collector.submitCustomGeometry(pose, RenderTypes.entitySolid(WOOD), (p, b) -> {
+        collector.submitCustomGeometry(pose, RenderTypes.entitySolid(state.mechanical ? IRON : WOOD), (p, b) -> {
             ForgeDraw.box(p, b, 3 * P, HINGE_Y * P, 6 * P, 13 * P, (HINGE_Y + 1) * P, 15 * P, 0xFFFFFFFF, light, 0);
             ForgeDraw.box(p, b, 4 * P, HINGE_Y * P, 4.5F * P, 12 * P, (HINGE_Y + 1) * P, 6 * P, 0xFFFFFFFF, light, 0);
             ForgeDraw.box(p, b, 7 * P, HINGE_Y * P, 15 * P, 9 * P, (HINGE_Y + 1) * P, 16 * P, 0xFFFFFFFF, light, 0); // handle

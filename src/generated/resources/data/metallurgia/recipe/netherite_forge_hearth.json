@@ -1,0 +1,13 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:forge_hearth",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_ingot"
+  ],
+  "result": {
+    "id": "metallurgia:netherite_forge_hearth"
+  }
+}

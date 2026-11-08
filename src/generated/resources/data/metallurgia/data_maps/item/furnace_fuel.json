@@ -27,6 +27,10 @@
     "minecraft:coal": {
       "burn_time": 1600,
       "temperature": 1600
+    },
+    "minecraft:lava_bucket": {
+      "burn_time": 2400,
+      "temperature": 4000
     }
   }
 }

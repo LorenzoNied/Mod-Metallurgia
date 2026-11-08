@@ -82,6 +82,11 @@ public final class ModBlocks {
     public static final DeferredBlock<com.metallurgia.forge.HearthBlock> FORGE_HEARTH = BLOCKS.registerBlock("forge_hearth", com.metallurgia.forge.HearthBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
                     .strength(2.5F, 6.0F).noOcclusion().lightLevel(com.metallurgia.forge.HearthBlock::light));
+    // Netherite forge hearth: the same forge (alone or in a 3x3 bed), heating 10x faster, cooling 10x slower, burning lava.
+    public static final DeferredBlock<com.metallurgia.forge.HearthBlock> NETHERITE_HEARTH = BLOCKS.registerBlock("netherite_forge_hearth",
+            p -> new com.metallurgia.forge.HearthBlock(p, true),
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
+                    .strength(50.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(com.metallurgia.forge.HearthBlock::light));
     // Placed crucibles (the crucible items place them): no loot table, the block entity drops the crucible with what is inside.
     public static final DeferredBlock<com.metallurgia.forge.CrucibleBlock> SMALL_CRUCIBLE = crucible("small_crucible", com.metallurgia.forge.CrucibleSize.SMALL);
     public static final DeferredBlock<com.metallurgia.forge.CrucibleBlock> MEDIUM_CRUCIBLE = crucible("medium_crucible", com.metallurgia.forge.CrucibleSize.MEDIUM);
@@ -131,6 +136,10 @@ public final class ModBlocks {
 
     public static final DeferredBlock<BellowsBlock> BELLOWS = BLOCKS.registerBlock("bellows", BellowsBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).ignitedByLava().noOcclusion());
+    // Mechanical bellows: iron-bound, pumps by itself once a second while powered by redstone.
+    public static final DeferredBlock<com.metallurgia.furnace.MechanicalBellowsBlock> MECHANICAL_BELLOWS = BLOCKS.registerBlock("mechanical_bellows",
+            com.metallurgia.furnace.MechanicalBellowsBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).noOcclusion());
 
     // ---- gems: the Lapidary Table cuts rough gems into pieces ----
 

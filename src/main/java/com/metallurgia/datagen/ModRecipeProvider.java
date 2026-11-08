@@ -187,6 +187,7 @@ public class ModRecipeProvider extends RecipeProvider {
         // Air for the fire.
         metalworking(ModItems.BELLOWS.get(), 1).row("PPPP").row("LLLL").row("PPPP")
                 .key('P', tag(ItemTags.PLANKS)).key('L', Items.LEATHER).save("bellows");
+        metalworking(ModItems.MECHANICAL_BELLOWS.get(), 1).add(ModItems.BELLOWS.get(), 1).add(Items.PISTON, 1).add(Items.REDSTONE, 1).save("mechanical_bellows");
         metalworking(ModItems.LAPIDARY_TABLE.get(), 1).row("ICCI").row("SSSS").row("P  P")
                 .key('I', Items.IRON_INGOT).key('C', Items.GRINDSTONE)
                 .key('S', Items.SMOOTH_STONE).key('P', tag(ItemTags.PLANKS)).save("lapidary_table");
@@ -268,6 +269,7 @@ public class ModRecipeProvider extends RecipeProvider {
     private void forgeRecipes() {
         metalworking(ModItems.FORGE_HEARTH.get(), 2).row("SSSS").row("SBBS").row("SSSS")
                 .key('S', Items.STONE_BRICKS).key('B', Items.IRON_BARS).save("forge_hearth");
+        metalworking(ModItems.NETHERITE_HEARTH.get(), 1).add(ModItems.FORGE_HEARTH.get(), 1).add(Items.NETHERITE_INGOT, 4).save("netherite_forge_hearth");
         for (boolean refractory : new boolean[]{false, true}) {
             var bricks = refractory ? ModItems.REFRACTORY_BRICK.get() : Items.BRICK;
             var crucibles = refractory ? ModItems.REFRACTORY_CRUCIBLES : ModItems.CERAMIC_CRUCIBLES;

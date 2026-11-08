@@ -41,6 +41,8 @@ import net.minecraft.world.level.storage.ValueOutput;
  */
 public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     public static final int MAX_FUEL = 8, MAX_BED_FUEL = 64, MAX_ASH = 8;
+    /** A netherite forge heats this many times faster and cools this many times slower. */
+    public static final double NETHERITE_HEATING = 10.0, NETHERITE_COOLING = 0.1;
     /** Cast pieces reheating on the embers: one on a lone hearth, three in the middle of a bed. */
     public static final int MAX_PIECES = 1, MAX_BED_PIECES = 3;
     /** The 1x1 forge: share of the hearth's heat its crucible gets, and the most it can reach. */
@@ -88,8 +90,12 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         // Burning: one piece after the other while lit.
         if (lit && burnTime <= 0) {
             if (!burning.isEmpty()) {
+                if (!burning.is(net.minecraft.world.item.Items.LAVA_BUCKET)) ash = Math.min(MAX_ASH, ash + 1); // lava leaves no ash
                 burning = ItemStack.EMPTY;
-                ash = Math.min(MAX_ASH, ash + 1);
+            }
+            // Lava only burns in a netherite forge: in any other (a mixed bed took it in) the bucket comes back out.
+            while (!fuel.isEmpty() && fuel.get(0).is(net.minecraft.world.item.Items.LAVA_BUCKET) && !isNetherite()) {
+                net.minecraft.world.level.block.Block.popResource(level, worldPosition.above(), fuel.remove(0));
             }
             FurnaceFuel next = fuel.isEmpty() ? null : ModDataMaps.fuel(fuel.get(0));
             if (next == null) {
@@ -101,13 +107,15 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
                 burnTemperature = next.temperature();
             }
         }
+        if (burning.is(net.minecraft.world.item.Items.LAVA_BUCKET) && burnTime > 0 && !isNetherite()) burnTime = 0; // no longer a netherite forge: the lava goes out
         if (lit && burnTime > 0) burnTime--;
         if (bellows > 0) bellows = Math.max(0, bellows - FurnaceConfig.BELLOWS_DECAY.get().floatValue() / 20F);
 
         float target = lit && burnTime > 0 ? burnTemperature * (1 + bellows) : ambient;
+        boolean netherite = isNetherite();
         double perSecond = target > temperature
-                ? FurnaceConfig.HEATING_RATE.get() * Math.max(0.4, burnTemperature / 1600.0) * (bellows > 0 ? 1.5 : 1.0)
-                : FurnaceConfig.COOLING_RATE.get();
+                ? FurnaceConfig.HEATING_RATE.get() * Math.max(0.4, burnTemperature / 1600.0) * (bellows > 0 ? 1.5 : 1.0) * (netherite ? NETHERITE_HEATING : 1.0)
+                : FurnaceConfig.COOLING_RATE.get() * (netherite ? NETHERITE_COOLING : 1.0);
         float rate = (float) perSecond / 20F;
         temperature += Math.max(-rate, Math.min(rate, target - temperature));
 
@@ -152,6 +160,31 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     /** Where this hearth sits (alone, or one of the nine places of a bed). */
     public BedPart part() {
         return getBlockState().getValue(HearthBlock.PART);
+    }
+
+    private boolean netherite;
+    private long netheriteAt = -1000; // not looked yet (far enough back to look at once)
+
+    /** A netherite forge: this hearth alone, or a bed whose nine hearths are all netherite (looked at again once a second). */
+    public boolean isNetherite() {
+        if (level == null) return false;
+        long now = level.getGameTime();
+        if (now - netheriteAt >= 20 || now < netheriteAt) {
+            netherite = lookNetherite();
+            netheriteAt = now;
+        }
+        return netherite;
+    }
+
+    private boolean lookNetherite() {
+        if (!part().formed()) return getBlockState().getBlock() instanceof HearthBlock block && block.netherite();
+        BlockPos center = master().getBlockPos();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (!(level.getBlockState(center.offset(dx, 0, dz)).getBlock() instanceof HearthBlock block && block.netherite())) return false;
+            }
+        }
+        return true;
     }
 
     public boolean isBedCenter() {
