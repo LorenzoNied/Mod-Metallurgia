@@ -29,12 +29,12 @@ public final class ModForgeTexts {
         k("block.metallurgia.mechanical_bellows", "Fole Mecânico", "Mechanical Bellows");
         k("metallurgia.hearth.lava_netherite", "Só a Forja de Netherita aceita lava (na de 9 blocos, todos os 9 de netherita).",
                 "Only a Netherite Forge takes lava (in a 9-block forge, all nine of netherite).");
-        g("forges.netherite", "Forja de Netherita: o mesmo chão da forja, sozinho ou nos 9 blocos, feito com 4 lingotes de netherita. Esquenta 10 vezes mais rápido, esfria 10 vezes mais devagar, e o cadinho nela esquenta e derrete 10 vezes mais rápido (12 vezes sobre lava). Só ela aceita balde de lava: forma uma camada de lava que acende sozinha, sem isqueiro, é o fogo mais quente (5.000 °C) e dura 2 minutos por balde. Água apaga e acaba com a lava. Chega a 3.750 °C na 1x1 e a 5.000 °C no leito e na grelha. Na forja de 9 blocos, vale só se os 9 forem de netherita.",
-                "Netherite Forge: the same forge hearth, alone or in the 9 blocks, made with 4 netherite ingots. It heats 10 times faster, cools 10 times slower, and a crucible on it heats and melts 10 times faster (12 times over lava). Only it takes a lava bucket: it makes a layer of lava that lights by itself, with no flint, is the hottest fire (5,000 °C) and lasts 2 minutes a bucket. Water puts it out and ends the lava. It reaches 3,750 °C as a 1x1 and 5,000 °C in the bed and on the grill. In a 9-block forge, only when all nine are netherite.");
-        g("bellows.mechanical", "Fole Mecânico: encoste na ventaneira como o fole e ligue redstone nele (alavanca, botão, relógio). Enquanto tiver sinal, ele bombeia sozinho uma vez por segundo e segura o fogo no máximo do fole.",
-                "Mechanical Bellows: place it against the tuyere like the bellows and give it redstone (a lever, a button, a clock). While powered it pumps by itself once a second and keeps the fire at the bellows' best.");
-        g("anvil.skill", "A partir do nível 5 de ferreiro, cada nível deixa a faixa de acerto da bigorna maior e o marcador mais lento (no nível 50: faixa quase o dobro e marcador quase na metade da velocidade).",
-                "From smith level 5, each level makes the anvil's hit zone wider and the marker slower (at level 50: almost twice the zone, the marker at almost half speed).");
+        g("forges.netherite", "Feita com 4 lingotes de netherita, sozinha ou nos 9 blocos (os 9 têm que ser de netherita). Esquenta e derrete 10 vezes mais rápido. Sem combustível, esfria em cerca de 3 minutos. Aceita balde de lava, que acende sozinha: 5.000 °C, 2 minutos por balde, 12 vezes mais rápido. Água acaba com a lava. Máximo: 3.750 °C na 1x1, 5.000 °C no leito e na grelha.",
+                "Made with 4 netherite ingots, alone or as 9 blocks (all 9 must be netherite). It heats and melts 10 times faster. Out of fuel, it cools in about 3 minutes. It takes lava buckets, which light by themselves: 5,000 °C, 2 minutes a bucket, 12 times faster. Water ends the lava. Maximum: 3,750 °C on the 1x1, 5,000 °C on the bed and the grill.");
+        g("bellows.mechanical", "Fole Mecânico: encoste na Ventaneira e ligue redstone. Com sinal, ele sopra sozinho uma vez por segundo.",
+                "Mechanical Bellows: put it against the Tuyere and give it redstone. With a signal, it blows by itself once a second.");
+        g("anvil.skill", "Do nível 5 de ferreiro em diante, cada nível aumenta a faixa e deixa o marcador mais lento. No nível 50: faixa quase dobrada e marcador quase na metade.",
+                "From smith level 5 on, each level widens the zone and slows the marker. At level 50: almost twice the zone and almost half the speed.");
         k("block.metallurgia.forge_grill", "Grelha da Forja", "Forge Grill");
         k("block.metallurgia.forge_pulley", "Roldana", "Pulley");
         k("block.metallurgia.forge_crank", "Manivela", "Crank");
@@ -100,8 +100,8 @@ public final class ModForgeTexts {
             k("trait.metallurgia." + trait[0], trait[1], trait[3]);
             k("trait.metallurgia." + trait[0] + ".desc", trait[2], trait[4]);
         }
-        g("mark.variation", "Peças Excelentes e Obras-Primas nunca saem iguais: a força e a durabilidade variam até 8% para mais ou para menos. A Obra-Prima ainda nasce com uma característica sorteada, escrita no item: Afiada, Leve, Reforçada, Veloz e outras.",
-                "Excellent pieces and Masterworks never come out alike: strength and durability vary by up to 8% either way. A Masterwork is also born with a random trait, written on the item: Sharp, Nimble, Reinforced, Swift and others.");
+        g("mark.variation", "Peças Excelentes e Obras-Primas variam até 8% em força e durabilidade. A Obra-Prima nasce com uma característica sorteada.",
+                "Excellent pieces and Masterworks vary up to 8% in strength and durability. A Masterwork is born with a random trait.");
         k("tooltip.metallurgia.crucible.refractory", "refratário, aguenta 5.000 °C", "refractory, holds 5,000 °C");
         k("tooltip.metallurgia.crucible.empty", "Vazio", "Empty");
         k("tooltip.metallurgia.crucible.metal", "%s: %s mB", "%s: %s mB");
@@ -110,20 +110,20 @@ public final class ModForgeTexts {
 
         // ---- the Smith's Manual ----
         g("forge.title", "A Forja", "The Forge");
-        g("forge.1", "O Chão da Forja é onde o fogo queima. Clique com combustível para empilhar até 8 peças (agachado: o monte todo).",
-                "The Forge Hearth is where the fire burns. Click with fuel to pile up to 8 pieces (sneaking: the whole stack).");
-        g("forge.2", "Acenda com isqueiro ou carga de fogo: o fogo passa para os chãos encostados. Queima uma peça por vez e fica cinza (tire com a pá). Água apaga. Ficar em cima da forja quente queima, mesmo agachado: a partir de 300 °C, 1 de dano por segundo, até 4; acima de 1.000 °C pega fogo.",
-                "Light it with flint and steel or a fire charge: the fire spreads to the hearths it touches. It burns one piece at a time and leaves ash (clear it with a shovel). Water puts it out. Standing on a hot forge burns, even sneaking: from 300 °C, 1 damage a second, up to 4; above 1,000 °C you catch fire.");
+        g("forge.1", "O Chão da Forja é onde o fogo queima. Clique com combustível: até 8 peças (agachado: o monte todo).",
+                "The Forge Hearth is where the fire burns. Click with fuel: up to 8 pieces (sneaking: the whole stack).");
+        g("forge.2", "Acenda com isqueiro ou carga de fogo. O fogo passa para os chãos encostados. Cada peça queimada vira cinza: tire com a pá. Água apaga. Forja quente queima quem pisa nela.",
+                "Light it with flint and steel or a fire charge. The fire spreads to touching hearths. Each burned piece leaves ash: clear it with a shovel. Water puts it out. A hot forge burns whoever steps on it.");
         g("forge.3", "Combustível: madeira 1.100° · carvão e carvão vegetal 1.600° · coque 2.100° · vara de blaze 3.000° · pó de brasânio 3.600°. Quanto mais quente, mais rápido esquenta.",
                 "Fuel: wood 1,100° · coal and charcoal 1,600° · coke 2,100° · blaze rod 3,000° · brasanium dust 3,600°. The hotter, the faster it heats.");
-        g("forge.4", "Sozinho ele é a Forja 1x1: o cadinho pequeno vai em cima da brasa e chega a 75% do calor (no máximo 2.400 °C).",
-                "Alone it is the 1x1 Forge: the small crucible sits on the embers and gets 75% of the heat (2,400 °C at most).");
+        g("forge.4", "Sozinho, ele é a Forja 1x1: aceita o cadinho pequeno, com 75% do calor, até 2.400 °C.",
+                "Alone it is the 1x1 Forge: it takes the small crucible, with 75% of the heat, up to 2,400 °C.");
 
         g("heat.title", "Cores do Calor", "Heat Colors");
         g("heat.1", "Não há termômetro: o ferreiro lê o calor pela cor da brasa, do cadinho e do metal.",
                 "There is no thermometer: a smith reads the heat from the color of the embers, the crucible and the metal.");
-        g("heat.2", "O metal derretido brilha forte. Se esfriar abaixo do ponto de fusão fica opaco e endurece. Compare a cor com a Tabela de Fusão.",
-                "Molten metal glows bright. If it cools below its melting point it turns dull and sets. Compare the color with the Melting Table.");
+        g("heat.2", "O metal derretido brilha forte. Abaixo do ponto de fusão, fica opaco e endurece.",
+                "Molten metal shines bright. Below its melting point it turns dull and hardens.");
         String[][] colors = {{"dark_red", "Vermelho escuro", "Dark red"}, {"cherry", "Vermelho cereja", "Cherry red"}, {"red", "Vermelho vivo", "Bright red"},
                 {"orange", "Laranja", "Orange"}, {"yellow", "Amarelo", "Yellow"}, {"light_yellow", "Amarelo claro", "Light yellow"},
                 {"white", "Branco", "White"}, {"blue_white", "Branco azulado", "Bluish white"}};
@@ -132,35 +132,35 @@ public final class ModForgeTexts {
         g("crucible.title", "O Cadinho", "The Crucible");
         g("crucible.1", "Pequeno: 3 lingotes (ferramentas e lâminas curtas) · médio: 6 (armas grandes) · grande: 12 (placas de armadura e blocos). Cerâmica aguenta 1.800 °C; refratário, 5.000 °C.",
                 "Small: 3 ingots (tools and short blades) · medium: 6 (big weapons) · large: 12 (armor plates and blocks). Ceramic holds 1,800 °C; refractory, 5,000 °C.");
-        g("crucible.2", "Clique com minério bruto, triturado ou lingote (agachado: vários). Blocos não entram. Carvão é o carbono do aço (na forja ele vira combustível: ponha no cadinho fora dela); peças e itens forjados voltam a metal. O bruto rende 90 mB e solta escória; triturado rende mais. Agachado com a mão vazia, você tira de volta a última peça que ainda não derreteu (quente: tenha a Tenaz no inventário).",
-                "Click with raw ore, crushed ore or ingots (sneaking: several). Blocks do not go in. Coal is the carbon for steel (on the forge it is fuel: put it in the crucible away from it); pieces and forged items turn back into metal. Raw ore gives 90 mB and leaves slag; crushed ore gives more. Sneaking with an empty hand takes back the last piece that has not melted (hot: keep Tongs in your inventory).");
-        g("crucible.3", "Leve-o à forja. As peças derretem uma a uma e o metal aparece líquido; quando tudo derrete, ele borbulha. Só derrete no fogo: no chão, por mais quente que esteja, o que é sólido continua sólido.",
-                "Take it to the forge. The pieces melt one by one and the metal shows liquid; when everything has melted, it bubbles. It only melts in a fire: on the ground, however hot it is, what is solid stays solid.");
-        g("crucible.4", "Quente, só com a Tenaz: clique no cadinho para segurar, clique no molde para despejar. Fora do fogo ele esfria e o metal endurece. Com a mão você se queima.",
-                "Hot, only with Tongs: click the crucible to hold it, click a mold to pour. Out of the fire it cools and the metal sets. Bare hands get burned.");
-        g("crucible.5", "Passou do limite? Ele racha (3 vezes) e estoura: perde o cadinho e o metal pega fogo. Água esfria na hora, mas pode rachar a cerâmica quente.",
-                "Over its limit it cracks (3 times) and bursts: the crucible is lost and the metal sets fire. Water cools it at once, but may crack hot ceramic.");
+        g("crucible.2", "Clique com minério bruto, triturado ou lingote (agachado: vários). Blocos não entram. Carvão é o carbono do aço: ponha com o cadinho fora da forja. O bruto rende 90 mB e solta escória. O triturado rende mais. Agachado com a mão vazia, tira a última peça não derretida.",
+                "Click with raw ore, crushed ore or an ingot (sneaking: several). Blocks do not fit. Coal is the carbon of steel: add it away from the forge. Raw ore gives 90 mB and slag. Crushed gives more. Sneaking with an empty hand takes back the last unmelted piece.");
+        g("crucible.3", "Leve-o à forja. As peças derretem uma a uma. Quando tudo derrete, ele borbulha. Só derrete no fogo: no chão, o que é sólido continua sólido.",
+                "Take it to the forge. The pieces melt one by one. When all has melted, it bubbles. It only melts in a fire: on the ground, what is solid stays solid.");
+        g("crucible.4", "Quente, só com a Tenaz. Clique no cadinho para segurar e no molde para despejar. Fora do fogo ele esfria e o metal endurece.",
+                "When hot, use Tongs only. Click the crucible to hold it and the mold to pour. Out of the fire it cools and the metal hardens.");
+        g("crucible.5", "Passou do limite? Ele racha 3 vezes e estoura: você perde o cadinho e o metal pega fogo. Água esfria na hora, mas pode rachar a cerâmica.",
+                "Past its limit? It cracks 3 times and bursts: you lose the crucible and the metal catches fire. Water cools it at once, but may crack ceramic.");
 
-        g("assembly.skill", "Montar fica mais fácil com a prática: do nível 5 de ferreiro em diante, cada nível deixa a faixa maior e o marcador mais lento. O martelo ajuda ainda mais: quanto melhor o metal e a pureza dele, maior a faixa e mais devagar tudo anda. Na armadura, os rebites ficam acesos por mais tempo; na arquearia, o tempo para acertar o ritmo aumenta.",
-                "Assembling gets easier with practice: from smith level 5 on, each level makes the zone wider and the marker slower. The hammer helps even more: the better its metal and purity, the wider the zone and the slower everything goes. On armor the rivets stay lit longer; at the archery bench you get longer to hit the beat.");
+        g("assembly.skill", "Do nível 5 de ferreiro em diante, montar fica mais fácil. Um martelo melhor ajuda ainda mais: faixa maior e tudo mais lento.",
+                "From smith level 5 on, assembling gets easier. A better hammer helps even more: a bigger zone and everything slower.");
         g("forges.title", "As Forjas", "The Forges");
         g("netherite_forge.title", "Forja de Netherita", "Netherite Forge");
         g("forges.build", "Como montar", "How to build it");
         g("forges.build.legend", "1: 9 Chãos da Forja em quadrado.\n2: Ventaneira encostada no leito.\n3: Fole encostado na ventaneira.\n4: Roldana no teto, até 8 blocos acima do leito.\n5: Grelha, pendurada na roldana.\n6: Manivela numa parede, ligada à roldana com corrente de ferro.",
                 "1: 9 Forge Hearths in a square.\n2: Tuyere against the bed.\n3: Bellows against the tuyere.\n4: Pulley on the ceiling, up to 8 blocks above the bed.\n5: Grill, hung on the pulley.\n6: Crank on a wall, linked to the pulley with an iron chain.");
-        g("forges.netherite.legend", "Montagem igual à da forja comum (1: 9 Chãos de Netherita). 3: o Fole Mecânico funciona sozinho com um sinal de redstone (bloco de redstone, alavanca) encostado nele. Para a lava, clique no leito com o balde.",
-                "Built like the common forge (1: 9 Netherite Hearths). 3: the Mechanical Bellows work by themselves with a redstone signal (a redstone block, a lever) against them. For the lava, click the bed with the bucket.");
+        g("forges.netherite.legend", "Monte como a forja comum, com Chãos de Netherita. O Fole Mecânico funciona com sinal de redstone. Para a lava, clique no leito com o balde.",
+                "Build it like the normal forge, with Netherite Hearths. The Mechanical Bellows works with a redstone signal. For lava, click the bed with the bucket.");
         g("forges.one", "Forja 1x1", "1x1 Forge");
-        g("forges.one.text", "Um Chão da Forja: só o cadinho pequeno (ou 1 peça para reaquecer), 75% do calor (até 2.400 °C).",
-                "One Forge Hearth: small crucible only (or 1 piece to reheat), 75% of the heat (up to 2,400 °C).");
+        g("forges.one.text", "Um Chão da Forja sozinho. Aceita cadinho pequeno ou 1 peça. Recebe 75% do calor, até 2.400 °C.",
+                "One Forge Hearth alone. It takes the small crucible or 1 piece. It gets 75% of the heat, up to 2,400 °C.");
         g("forges.bed", "Forja 3x3: o Leito", "3x3 Forge: the Bed");
-        g("forges.bed.text", "9 Chãos da Forja em 3x3 viram um leito só: a borda de pedra fica por fora e o combustível vai num monte no meio (até 64 peças), clicando em qualquer parte. Um cadinho de qualquer tamanho (ou até 3 peças para reaquecer), só no meio, com todo o calor do leito (até 3.500 °C).",
-                "9 Forge Hearths in a 3x3 become one bed: the stone rim goes round the outside and the fuel heaps in the middle (up to 64 pieces), clicking any part. One crucible of any size (or up to 3 pieces to reheat), in the middle only, with all the bed's heat (up to 3,500 °C).");
+        g("forges.bed.text", "Junte 9 Chãos da Forja em 3x3. O combustível fica no meio, até 64 peças. Cabe 1 cadinho de qualquer tamanho ou 3 peças. Recebe todo o calor, até 3.500 °C.",
+                "Put 9 Forge Hearths in a 3x3. The fuel goes in the middle, up to 64 pieces. It holds 1 crucible of any size or 3 pieces. It gets all the heat, up to 3,500 °C.");
         g("forges.grill", "Forja 3x3: a Grelha", "3x3 Forge: the Grill");
-        g("forges.grill.text", "No teto, a Roldana (até 8 blocos acima do leito). Clique na roldana com a Grelha: ela fica pendurada logo abaixo, presa na corrente. A Manivela pode ficar baixa, numa parede: clique nela com uma corrente de ferro e depois na roldana (até 8 blocos). Cada volta desce a grelha um bloco (agachado: sobe).",
-                "On the ceiling, the Pulley (up to 8 blocks over the bed). Click the pulley with the Grill: it hangs right under it, on its chain. The Crank can stay low, on a wall: click it with an iron chain, then the pulley (up to 8 blocks). Each turn lowers the grill a block (sneaking: raises it).");
-        g("forges.grill.heat", "Só esquenta perto da brasa: logo em cima, 110% do calor; um bloco acima, 40%; mais alto, nada (até 4.000 °C). Cabem 3 cadinhos médios (ou só 2 grandes), um em cada canto, e 3 peças no quarto canto. Abaixada, a grelha cobre o leito: tire o cadinho do meio antes de descê-la.",
-                "It only heats close to the embers: right over them, 110% of the heat; one block higher, 40%; higher, nothing (up to 4,000 °C). It holds 3 medium crucibles (or only 2 large), one in each corner, and 3 pieces in the fourth corner. Lowered, the grill covers the bed: take the crucible out of the middle before lowering it.");
+        g("forges.grill.text", "Coloque a Roldana no teto, até 8 blocos acima do leito. Clique nela com a Grelha. Ligue a Manivela à Roldana com corrente de ferro. Cada volta desce 1 bloco; agachado, sobe.",
+                "Put the Pulley on the ceiling, up to 8 blocks above the bed. Click it with the Grill. Link the Crank to the Pulley with an iron chain. Each turn lowers it 1 block; sneaking raises it.");
+        g("forges.grill.heat", "Logo acima da brasa: 110% do calor. Um bloco acima: 40%. Mais alto: nada. Máximo: 4.000 °C. Cabem 3 cadinhos e 3 peças. Tire o cadinho do leito antes de descer a grelha.",
+                "Right over the embers: 110% of the heat. One block up: 40%. Higher: none. Maximum: 4,000 °C. It holds 3 crucibles and 3 pieces. Take the crucible off the bed before lowering the grill.");
         g("material.crucible_ceramic", "de cerâmica", "ceramic");
         g("material.crucible_refractory", "refratário", "refractory");
     }

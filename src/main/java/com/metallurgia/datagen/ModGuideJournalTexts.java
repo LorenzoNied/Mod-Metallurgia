@@ -22,10 +22,10 @@ public final class ModGuideJournalTexts {
         pt = portuguese;
         // ---- materials: a blank page each ----
         g("materials.title", "Materiais", "Materials");
-        g("materials.1", "Cada material que você encontrar ganha uma página logo abaixo deste capítulo. O manual não diz nada sobre ele: descubra você mesmo.",
-                "Every material you find gets a page right below this chapter. The manual says nothing about it: find out for yourself.");
-        g("materials.2", "Escreva na página o que aprender: a cor em que derreteu, onde achou, para que serve. Clique no espaço da página para escrever.",
-                "Write on the page what you learn: the color it melted at, where you found it, what it is good for. Click the space on the page to write.");
+        g("materials.1", "Cada material encontrado ganha uma página abaixo deste capítulo.",
+                "Each material you find gets a page under this chapter.");
+        g("materials.2", "Anote na página o que aprender. Clique no espaço para escrever.",
+                "Write down what you learn on its page. Click the space to write.");
         g("material.notes", "Anotações", "Notes");
         g("material.notes_hint", "Escreva aqui...", "Write here...");
         g("material.found_at", "Encontrado em: %s · %s · altura %s", "Found in: %s · %s · height %s");
@@ -35,8 +35,8 @@ public final class ModGuideJournalTexts {
         g("progress.found", "Materiais encontrados: %s", "Materials found: %s");
 
         // ---- the recipes appear while working ----
-        g("recipes.1", "As receitas aparecem enquanto você trabalha, no metal em que trabalhou: tire uma peça de ferro do molde e a montagem dela em ferro aparece aqui; monte um item de ferro e aparecem os parecidos em ferro.",
-                "Recipes appear while you work, in the metal you worked: take an iron piece out of a mold and its iron assembly shows here; make an iron item and the similar ones appear in iron.");
+        g("recipes.1", "As receitas aparecem conforme você trabalha, no metal em que trabalhou.",
+                "Recipes appear as you work, in the metal you worked with.");
         g("recipe.unknown", "???", "???");
         g("tools.title", "Ferramentas", "Tools");
         g("gear.title", "Escudos e Cavalos", "Shields and Horses");

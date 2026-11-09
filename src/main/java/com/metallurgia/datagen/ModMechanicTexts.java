@@ -22,10 +22,10 @@ public final class ModMechanicTexts {
         }
         k("metallurgia.crusher.empty", "Ponha minério bruto no triturador primeiro.", "Put raw ore in the crusher first.");
         g("crushing.title", "Triturar e Lavar", "Crushing and Washing");
-        g("crushing.1", "Clique no Triturador com minério bruto para colocar. Depois clique com a mão vazia para girar a manivela: 4 voltas = 1 minério vira 2 triturados.",
-                "Click the Crusher with raw ore to put it in. Then click with an empty hand to turn the crank: 4 turns = 1 ore becomes 2 crushed.");
-        g("crushing.2", "Lave 2 triturados num caldeirão com água: 1 lingote e 4 ou 5 pepitas. Rende uns 50% a mais que derreter o minério bruto. Um baú ou funil embaixo do triturador recolhe tudo sozinho.",
-                "Wash 2 crushed ore in a water cauldron: 1 ingot and 4 or 5 nuggets. About 50% more than melting the raw ore. A chest or hopper under the crusher collects everything by itself.");
+        g("crushing.1", "Clique no Triturador com minério bruto. Depois gire a manivela com a mão vazia: 4 voltas = 2 triturados.",
+                "Click the Crusher with raw ore. Then turn the crank with an empty hand: 4 turns = 2 crushed.");
+        g("crushing.2", "Lave 2 triturados num caldeirão com água: 1 lingote e 4 ou 5 pepitas. Rende uns 50% a mais. Baú ou funil embaixo recolhe tudo.",
+                "Wash 2 crushed in a water cauldron: 1 ingot and 4 or 5 nuggets. About 50% more metal. A chest or hopper below collects everything.");
         steps("anim_crushing",
                 "1. Minério bruto no triturador", "1. Raw ore in the crusher",
                 "2. Gire a manivela 4 vezes", "2. Turn the crank 4 times",
@@ -44,12 +44,12 @@ public final class ModMechanicTexts {
         k("item.metallurgia.forged_arrow.named", "Flecha de %s", "%s Arrow");
         k("entity.metallurgia.forged_arrow", "Flecha Forjada", "Forged Arrow");
         g("arrows.title", "Flechas Forjadas", "Forged Arrows");
-        g("arrows.1", "Funda uma Ponta de Flecha (molde novo, 20 mB). Na Bancada de Armas e Ferramentas: 1 ponta + 1 graveto + 1 pena = 4 flechas. Arco e besta atiram elas.",
-                "Cast an Arrowhead (new mold, 20 mB). On the Weapon and Tool Bench: 1 head + 1 stick + 1 feather = 4 arrows. Bows and crossbows shoot them.");
-        g("arrows.2", "Cada elemento dá um poder, mais forte quanto mais forte o metal (nível 1 a 6, fusões 7). Fogo explode e quebra blocos · Raio chama um raio · Gelo congela (do nível 5, tudo em volta) · Luz cega e queima mortos-vivos · Sombra dá Murchar e cura você · Água puxa o alvo até você.",
-                "Each element gives a power, stronger the stronger the metal (level 1 to 6, fusions 7). Fire explodes and breaks blocks · Lightning calls down lightning · Ice freezes (from level 5, everything around) · Light blinds and burns undead · Shadow withers and heals you · Water pulls the target to you.");
-        g("arrows.3", "Vento joga tudo em volta longe · Terra derruba e deixa lento · Vida cura você e os jogadores perto · Sangue faz sangrar · Arcano persegue o alvo · Vontade se divide em 3 flechas (5 do nível 5). Sem elemento, atravessa 1 a 3 criaturas. Cuidado: explosão, raio e vento pegam você também.",
-                "Wind throws everything around away · Earth knocks down and slows · Life heals you and the players near you · Blood makes the target bleed · Arcane seeks the target · Will splits into 3 arrows (5 from level 5). With no element it goes through 1 to 3 creatures. Careful: explosions, lightning and gusts hit you too.");
+        g("arrows.1", "Funda uma Ponta de Flecha (20 mB). Na Bancada de Armas e Ferramentas: 1 ponta + 1 graveto + 1 pena = 4 flechas.",
+                "Cast an Arrowhead (20 mB). At the Weapon and Tool Bench: 1 head + 1 stick + 1 feather = 4 arrows.");
+        g("arrows.2", "Cada elemento dá um poder. Metal mais forte, poder maior. Fogo explode · Raio chama um raio · Gelo congela · Luz cega e queima mortos-vivos · Sombra dá Murchar e cura você · Água puxa o alvo.",
+                "Each element gives a power. Stronger metal, stronger power. Fire explodes · Lightning calls a bolt · Ice freezes · Light blinds and burns the undead · Shadow withers and heals you · Water pulls the target.");
+        g("arrows.3", "Vento joga tudo longe · Terra derruba e deixa lento · Vida cura você e quem está perto · Sangue faz sangrar · Arcano persegue o alvo · Vontade vira 3 flechas (5 do nível 5). Sem elemento, atravessa 1 a 3 criaturas. Explosão, raio e vento pegam você também.",
+                "Wind throws everything away · Earth knocks down and slows · Life heals you and those nearby · Blood makes it bleed · Arcane chases the target · Will splits into 3 arrows (5 from level 5). With no element, it pierces 1 to 3 creatures. Explosions, lightning and wind hit you too.");
         steps("anim_arrows",
                 "1. Ponta + graveto + pena", "1. Head + stick + feather",
                 "2. 4 Flechas Forjadas", "2. 4 Forged Arrows",
@@ -64,8 +64,8 @@ public final class ModMechanicTexts {
         g("chainmail.title", "Cota de Malha", "Chainmail");
         g("chainmail.1", "Clique na Fieira com um lingote: 4 arames. Clique com um arame: 2 anéis de malha. Funciona com qualquer metal.",
                 "Click the Drawplate with an ingot: 4 wires. Click it with a wire: 2 mail rings. Works with any metal.");
-        g("chainmail.2", "Na Bancada de Armadura, anéis + couro fazem a cota de malha (no minigame, os anéis vão se ligando um no outro). Protege 65% da armadura de placas, mas cada peça dá +2% de velocidade.",
-                "On the Armor Bench, rings + leather make chainmail (in the minigame, the rings link up one by one). It protects 65% of plate armor, but each piece gives +2% speed.");
+        g("chainmail.2", "Na Bancada de Armadura, anéis + couro fazem a cota de malha. Protege 65% da armadura de placas. Cada peça dá +2% de velocidade.",
+                "At the Armor Bench, rings + leather make chainmail. It protects 65% as much as plate. Each piece gives +2% speed.");
         steps("anim_chainmail",
                 "1. Lingote na Fieira", "1. Ingot on the Drawplate",
                 "2. Sai arame", "2. Out comes wire",
@@ -81,8 +81,8 @@ public final class ModMechanicTexts {
         k("tooltip.metallurgia.temper", "Revenido %s: %s%% de força, %s%% de durabilidade", "%s temper: %s%% strength, %s%% durability");
         k("metallurgia.temper.locked", "Cor travada: %s", "Color locked: %s");
         g("tempering.title", "Revenimento", "Tempering");
-        g("tempering.1", "Com a peça já forjada, reaqueça e jogue na água de novo: ela endurece e muda de cor a cada 10 segundos: palha, bronze, roxo, azul. Um aviso na tela mostra a cor e quanto falta para a próxima. Clique direito com ela na mão para travar a cor.",
-                "Once the piece is forged, reheat it and plunge it into water again: it hardens and changes color every 10 seconds: straw, bronze, purple, blue. A message on screen shows the color and how long until the next. Right-click while holding it to lock the color.");
+        g("tempering.1", "Reaqueça a peça forjada e jogue na água de novo. A cor muda a cada 10 s: palha, bronze, roxo, azul. Clique direito para travar a cor.",
+                "Reheat the forged piece and drop it in water again. The color changes every 10 s: straw, bronze, purple, blue. Right-click to lock the color.");
         g("tempering.2", "Palha: +8% de dano e armadura, -15% de durabilidade · Bronze: +4% / -5% · Roxo: +5% de durabilidade · Azul: -4% de dano, +15% de durabilidade. Sem travar, fica azul.",
                 "Straw: +8% damage and armor, -15% durability · Bronze: +4% / -5% · Purple: +5% durability · Blue: -4% damage, +15% durability. Not locked, it ends blue.");
         steps("anim_tempering",
@@ -115,8 +115,8 @@ public final class ModMechanicTexts {
         g("mark.title", "Marca do Ferreiro", "Smith's Mark");
         g("mark.1", "Tudo que você monta nas bancadas (Armas, Armadura, Arqueiro) leva o seu nome: «Forjada por você».",
                 "Everything you assemble at the benches (Weapons, Armor, Archery) carries your name: «Forged by you».");
-        g("mark.2", "Obras-primas (pureza alta) ganham um nome lendário em dourado e uma história de duas linhas, que dependem de onde foram forjadas: bioma, altura, Nether ou End.",
-                "Masterworks (high purity) get a legendary golden name and a two-line story, which depend on where they were forged: biome, height, Nether or End.");
+        g("mark.2", "Obras-primas ganham nome lendário e uma história de duas linhas, conforme o lugar onde foram forjadas.",
+                "Masterworks get a legendary name and a two-line story, according to where they were forged.");
         steps("anim_masterwork",
                 "1. Peça montada na bancada", "1. Piece assembled on the bench",
                 "2. Pureza de obra-prima...", "2. Masterwork purity...",
@@ -132,8 +132,8 @@ public final class ModMechanicTexts {
         k("metallurgia.skill.perk.40", "Nível 40: +10% de durabilidade no que você forja.", "Level 40: +10% durability on what you forge.");
         k("metallurgia.skill.perk.50", "Nível 50: Grão-Mestre Ferreiro! +1 de pureza a mais.", "Level 50: Grandmaster Smith! Another +1 purity.");
         g("skill.title", "Habilidade de Ferreiro", "Smithing Skill");
-        g("skill.1", "Você ganha experiência de ferreiro com golpes bons e perfeitos na bigorna e a cada peça montada (metal difícil e obra-prima dão mais). O nível aparece na tela da bigorna, de 1 a 50.",
-                "You gain smithing experience from good and perfect strikes on the anvil and for every item assembled (hard metals and masterworks give more). Your level shows on the anvil screen, 1 to 50.");
+        g("skill.1", "Você ganha experiência com bons golpes na bigorna e com cada peça montada. O nível vai de 1 a 50 e aparece na bigorna.",
+                "You gain experience from good anvil strikes and each piece assembled. The level goes from 1 to 50 and shows at the anvil.");
         g("skill.2", "Cada nível: +0,5% em todos os status do que você forja e zona da bigorna maior.\nNível 10: conserto às vezes sem gastar pepita\nNível 20: +1 de pureza no perfeito\nNível 30: golpe crítico (pureza em dobro)\nNível 40: +10% de durabilidade\nNível 50: Grão-Mestre, +1 de pureza a mais",
                 "Every level: +0.5% to all stats of what you forge and a wider anvil zone.\nLevel 10: repairs sometimes free\nLevel 20: +1 purity on perfect\nLevel 30: critical strikes (double purity)\nLevel 40: +10% durability\nLevel 50: Grandmaster, another +1 purity");
         steps("anim_skill",
@@ -196,24 +196,24 @@ public final class ModMechanicTexts {
                 {"spirit_crystal", "Espíritos Guardiões", "Guardian Spirits"}};
         for (String[] s : signatures) k("signature.metallurgia." + s[0], s[1], s[2]);
         g("combat.title", "Combate", "Combat");
-        g("combat.1", "As armas forjadas atacam como no Minecraft: clique para golpear; o golpe forte sai quando a barra de ataque enche. Cada acerto com força total deixa um rastro na cor do elemento da arma e treme a tela (mais forte nas armas pesadas).",
-                "Forged weapons attack like in Minecraft: click to strike; the strong blow comes when the attack bar is full. Every full-strength hit leaves a trail in the color of the weapon's element and shakes the screen (harder with heavy weapons).");
-        g("combat.2", "Habilidade: segure o clique esquerdo (sem mirar num bloco). Uma barrinha aparece embaixo da mira: cinza enquanto carrega, azul quando já pode soltar (1 segundo) e rosa quando está carregada (2,5 segundos, a versão mais forte). Solte para usar. Vale para as armas, o escudo e a besta. No arco, a barrinha enche enquanto você puxa a corda, até o tiro especial.",
-                "Skill: hold left-click (not aiming at a block). A small bar shows under the crosshair: gray while charging, blue when you can let go (1 second) and pink when charged (2.5 seconds, the stronger version). Let go to use it. It works for weapons, the shield and the crossbow. With the bow, the bar fills while you draw, up to the special shot.");
+        g("combat.1", "Clique para golpear. O golpe forte sai com a barra de ataque cheia. Acerto forte deixa rastro na cor do elemento.",
+                "Click to strike. The strong blow needs a full attack bar. A strong hit leaves a trail in the element's color.");
+        g("combat.2", "Habilidade: segure o clique esquerdo sem mirar em bloco. Barrinha cinza: carregando. Azul (1 s): já pode soltar. Rosa (2,5 s): carga máxima. Solte para usar. Vale para armas, escudo e besta.",
+                "Skill: hold left-click, not aiming at a block. Gray bar: charging. Blue (1 s): you can let go. Pink (2.5 s): full charge. Let go to use it. It works for weapons, shield and crossbow.");
         g("skills.title", "Habilidades", "Skills");
-        g("skills.1", "Toda arma forjada tem uma habilidade: segure o clique esquerdo por 1 segundo e solte (a barrinha embaixo da mira mostra a carga). Segurando 2,5 segundos sai a versão carregada (mais forte). Depois a arma descansa alguns segundos (aparece na barra). O metal dá o elemento: Fogo queima, Gelo congela, Raio chama raios, Luz atira laser, Sombra abre buraco negro, Água empurra, Vento joga para cima, Terra treme, Vida cura, Sangue rouba vida, Arcano dá dano mágico, Vontade dá escudo.",
-                "Every forged weapon has a skill: hold left-click for 1 second and let go (the bar under the crosshair shows the charge). Held for 2.5 seconds it is the charged version (stronger). Then the weapon rests a few seconds (shown on the hotbar). The metal gives the element: Fire burns, Ice freezes, Lightning calls bolts, Light shoots lasers, Shadow opens a black hole, Water pushes, Wind throws up, Earth shakes, Life heals, Blood steals life, Arcane deals magic damage, Will gives a shield.");
+        g("skills.1", "Toda arma forjada tem uma habilidade. Segure o clique esquerdo por 1 s e solte; por 2,5 s sai mais forte. O metal dá o elemento: Fogo queima, Gelo congela, Raio chama raios, Luz atira laser, Sombra abre buraco negro, Água empurra, Vento joga para cima, Terra treme, Vida cura, Sangue rouba vida, Arcano dá dano mágico, Vontade dá escudo.",
+                "Every forged weapon has a skill. Hold left-click for 1 s and let go; for 2.5 s it is stronger. The metal gives the element: Fire burns, Ice freezes, Lightning calls bolts, Light shoots lasers, Shadow opens a black hole, Water pushes, Wind throws up, Earth shakes, Life heals, Blood steals life, Arcane deals magic damage, Will gives a shield.");
         g("skills.2", "Katana: avanço; segurando, Iaijutsu (corte em linha). Espada Longa: giro. Montante: onda de lâmina. Rapieira: estocada tripla. Adagas: Passo Sombrio. Maças e martelos: terremoto. Machados e lâmina dupla: giro. Foice: rouba vida. Lanças: investida. Tridente: tempestade. Escudo: investida.",
                 "Katana: dash; holding, Iaijutsu (a cut in a line). Longsword: spin. Greatsword: blade wave. Rapier: triple thrust. Daggers: Shadow Step. Maces and hammers: earthquake. Axes and double blade: spin. Scythe: steals life. Spears: charge. Trident: storm. Shield: bash.");
         g("skills.3", "Arco: puxe por 3 segundos e um círculo mágico se forma; solte para o tiro do elemento (bola de fogo, raio, laser, estilhaços de gelo, mísseis arcanos...).",
                 "Bow: draw for 3 seconds and a magic circle forms; let go for the element's shot (fireball, lightning, laser, ice shards, arcane missiles...).");
-        g("skills.5", "Ferramentas (em pé; agachado minera 1 bloco) crescem com o nível do metal. Nível 1-2: só mais rápidas. Nível 3: 3x3, veio de minério e árvore inteira. Nível 4: veio e árvore maiores e Pressa I segurando. Nível 5: 3x3 com 2 de profundidade, Pressa II e +1 de Fortuna na picareta. Nível 6 e lendárias: 5x5 com 2 de profundidade, +2 de Fortuna e visão noturna no subterrâneo.",
-                "Tools (standing; sneaking mines 1 block) grow with their metal's level. Level 1-2: only faster. Level 3: 3x3, the ore vein and the whole tree. Level 4: bigger vein and tree, and Haste I while held. Level 5: 3x3 two deep, Haste II and +1 Fortune on the pickaxe. Level 6 and legendary: 5x5 two deep, +2 Fortune and night vision underground.");
-        g("skills.6", "Pá: a mesma área da picareta. Enxada: colhe em volta (3x3; 5x5 nas lendárias) e replanta, com 10/20/30% de chance de colheita extra nos níveis 4/5/6. Elemento: Fogo derrete o que minera, Sombra pega o minério inteiro, Vida dá colheita extra, Terra minera 30% mais rápido.",
-                "Shovel: the same area as the pickaxe. Hoe: harvests around (3x3; 5x5 for legendary) and replants, with a 10/20/30% chance of an extra crop at levels 4/5/6. Element: Fire smelts what it mines, Shadow takes the whole ore, Life gives extra crops, Earth mines 30% faster.");
+        g("skills.5", "Ferramentas crescem com o nível do metal (agachado, minera 1 bloco). Nível 3: 3x3, veio e árvore inteira. Nível 4: veio e árvore maiores, Pressa I. Nível 5: 3x3 com 2 de fundo, Pressa II, +1 de Fortuna. Nível 6 e lendárias: 5x5 com 2 de fundo, +2 de Fortuna, visão noturna no subterrâneo.",
+                "Tools grow with the metal level (sneaking mines 1 block). Level 3: 3x3, whole veins and trees. Level 4: bigger veins and trees, Haste I. Level 5: 3x3 and 2 deep, Haste II, +1 Fortune. Level 6 and legendary: 5x5 and 2 deep, +2 Fortune, night vision underground.");
+        g("skills.6", "Pá: mesma área da picareta. Enxada: colhe em volta e replanta. Fogo derrete o que minera, Sombra pega o minério inteiro, Vida dá colheita extra, Terra minera 30% mais rápido.",
+                "Shovel: same area as the pickaxe. Hoe: harvests around and replants. Fire smelts what it mines, Shadow takes the whole ore, Life gives extra crops, Earth mines 30% faster.");
 
-        g("skills.7", "Botão direito com a ferramenta (no ar, ou num bloco onde ela não faz nada) liga a habilidade por 20 s; depois ela descansa 60 s. Picareta: Eficiência 3 a 10 e, do nível 3 em diante, Fortuna I a IV. Machado: Eficiência e árvores 2x maiores (3x no nível 6). Pá: Eficiência e área 3x3 (5x5 do nível 5). Enxada: +1 a +3 colheitas por planta e área de 3x3 até 9x9.",
-                "Right-click with the tool (in the air, or on a block it does nothing to) turns its skill on for 20 s; then it rests 60 s. Pickaxe: Efficiency 3 to 10 and, from level 3, Fortune I to IV. Axe: Efficiency and trees 2x bigger (3x at level 6). Shovel: Efficiency and a 3x3 area (5x5 from level 5). Hoe: +1 to +3 crops per plant and an area from 3x3 up to 9x9.");
+        g("skills.7", "Botão direito com a ferramenta liga a habilidade por 20 s; depois ela descansa 60 s. Picareta: Eficiência e Fortuna. Machado: Eficiência e árvores maiores. Pá: Eficiência e área maior. Enxada: colheitas extras e área maior.",
+                "Right-click with the tool turns its skill on for 20 s; then it rests for 60 s. Pickaxe: Efficiency and Fortune. Axe: Efficiency and bigger trees. Shovel: Efficiency and a bigger area. Hoe: extra crops and a bigger area.");
         k("metallurgia.tool_skill.plain", "Habilidade ativa por 20 s: Eficiência %s", "Skill on for 20 s: Efficiency %s");
         k("metallurgia.tool_skill.pickaxe", "Habilidade ativa por 20 s: Eficiência %s, Fortuna %s", "Skill on for 20 s: Efficiency %s, Fortune %s");
         k("metallurgia.tool_skill.axe", "Habilidade ativa por 20 s: Eficiência %s, árvores %sx maiores", "Skill on for 20 s: Efficiency %s, trees %sx bigger");
@@ -235,12 +235,12 @@ public final class ModMechanicTexts {
         k("lapidary.metallurgia.full", "A mesa só aceita até 9 pedras de um tipo", "The table only takes up to 9 gems of one kind");
         k("lapidary.metallurgia.cut", "Corte: %s (%s pedras)", "Cut: %s (%s gems)");
         g("gems.title", "Pedras e Cristais", "Gems and Crystals");
-        g("gems.0", "Gema é toda pedra preciosa ou cristal: não é metal, não vira lingote e já sai da mina pronta para lapidar. As pedras são Jade, Rubi, Safira, Topázio, Esmeralda, Ametista e Quartzo; os cristais são o Etéreo, o de Sangue, o do Vazio, o Solar, o Glacial e o Espiritual. Com elas se fazem armaduras, armas e ferramentas. Os cristais só entram no cadinho para fazer uma fusão.",
-                "A gem is any precious stone or crystal: it is not a metal, never becomes an ingot and comes out of the mine ready to cut. The stones are Jade, Ruby, Sapphire, Topaz, Emerald, Amethyst and Quartz; the crystals are Ethereal, Blood, Void, Solar, Glacial and Spirit. They make armor, weapons and tools. Crystals only go in a crucible to make a fusion.");
-        g("gems.1", "Pedras não derretem no cadinho: são lapidadas. Coloque pedras brutas na Mesa de Lapidação (um tipo por vez) e bata com o Cinzel no brilho: 5 golpes fazem a peça. Golpe no brilho = corte limpo (mais pureza); fora dele a pedra lasca. A pureza começa em 30, sobe 8 por corte limpo e cai 4 por lasca (no máximo 70 nos 5 cortes); depois soma 1 por nível de ferreiro. Só chega a 100 no nível 30, com os 5 cortes limpos.",
-                "Gems do not melt in a crucible: they are cut. Put rough gems on the Lapidary Table (one kind at a time) and strike with the Chisel on the sparkle: 5 strikes make the piece. A strike on the sparkle = a clean cut (more purity); off it the stone chips. Purity starts at 30, gains 8 per clean cut and loses 4 per chip (70 at best over the 5 cuts); then it adds 1 per smith level. It only reaches 100 at level 30, with all 5 cuts clean.");
-        g("gems.2", "Trocar o corte: agachado, com a mão vazia, clique na mesa; cada clique passa para o próximo e a mensagem diz qual é e quantas pedras gasta (1 a cada 90 mB da peça). Sem agachar, a mão vazia pega as pedras de volta. Cortes, nesta ordem: placa, guarda, lâminas (espada longa, katana, rapieira, montante, lâmina dupla, adaga, estilete, cutelo), cabeças de ferramenta (picareta, machado, pá, enxada, foice), machado de guerra, martelo de guerra, martelo, maça, pontas (lança, alabarda, glaive, tridente, lança de cavalaria) e ponta de flecha. Monte as peças como as de metal, na mesma bancada.",
-                "Changing the cut: sneak and click the table with an empty hand; each click goes to the next one and the message tells which and how many gems it takes (1 per 90 mB of the piece). Without sneaking, an empty hand takes the gems back. Cuts, in this order: plate, guard, blades (long sword, katana, rapier, greatsword, double blade, dagger, stiletto, cleaver), tool heads (pickaxe, axe, shovel, hoe, scythe), war axe, warhammer, hammer, mace, heads (spear, halberd, glaive, trident, lance) and arrowhead. Assemble the pieces like metal ones, at the same bench.");
+        g("gems.0", "Gema é pedra preciosa ou cristal. Não é metal e não vira lingote. Pedras: Jade, Rubi, Safira, Topázio, Esmeralda, Ametista e Quartzo. Cristais: Etéreo, Sangue, Vazio, Solar, Glacial e Espiritual. Cristais só entram no cadinho para fazer fusão.",
+                "A gem is a precious stone or a crystal. It is not a metal and makes no ingots. Stones: Jade, Ruby, Sapphire, Topaz, Emerald, Amethyst and Quartz. Crystals: Ethereal, Blood, Void, Solar, Glacial and Spirit. Crystals only go in the crucible for a fusion.");
+        g("gems.1", "Pedras são lapidadas, não derretidas. Coloque pedras brutas na Mesa de Lapidação e bata com o Cinzel no brilho: 5 golpes fazem a peça. No brilho: +8 de pureza. Fora dele: −4. Começa em 30 e soma 1 por nível de ferreiro. 100 só no nível 30, com 5 cortes limpos.",
+                "Stones are cut, not melted. Put rough stones on the Lapidary Table and strike with the Chisel on the shine: 5 strikes make the piece. On the shine: +8 purity. Off it: −4. It starts at 30 and adds 1 per smith level. 100 only at level 30, with 5 clean cuts.");
+        g("gems.2", "Trocar o corte: agachado, mão vazia, clique na mesa. Sem agachar, a mão vazia pega as pedras de volta. Cada 90 mB da peça gasta 1 pedra. Monte as peças como as de metal.",
+                "To change the cut: sneak and click the table with an empty hand. Not sneaking, an empty hand takes the stones back. Each 90 mB of the piece uses 1 stone. Assemble the pieces like metal ones.");
 
 
         // ---- looks (hair, capes and wings) ----
@@ -253,10 +253,10 @@ public final class ModMechanicTexts {
         k("accessory.metallurgia.slot.wings", "Slot de asas", "Wings slot");
         k("accessory.metallurgia.cosmetic", "Só visual: funciona com qualquer armadura", "Looks only: works with any armor");
         g("archery.title", "Arcos e Bestas", "Bows and Crossbows");
-        g("archery.1", "Funda 2 Braços de Arco (molde novo). Na Bancada de Arqueiro, coloque as peças e bata os rebites com o martelo quando sair a faísca.",
-                "Cast 2 Bow Limbs (new mold). On the Archery Bench, lay the parts and strike the rivets with the hammer when the spark shows.");
-        g("archery.2", "Arco: 2 braços + linha (ou 1 arame da Fieira) + couro. Besta: 1 braço + linha + gancho + 2 gravetos. Cada nível do metal: +8% de dano na flecha e +6% de velocidade para puxar.",
-                "Bow: 2 limbs + string (or 1 wire from the Drawplate) + leather. Crossbow: 1 limb + string + tripwire hook + 2 sticks. Each metal level: +8% arrow damage and +6% faster draw.");
+        g("archery.1", "Funda 2 Braços de Arco. Na Bancada de Arqueiro, coloque as peças e bata os rebites com o martelo quando sair a faísca.",
+                "Cast 2 Bow Limbs. At the Archery Bench, place the pieces and strike the rivets with the hammer when the spark comes.");
+        g("archery.2", "Arco: 2 braços + linha (ou 1 arame) + couro. Besta: 1 braço + linha + gancho + 2 gravetos. Cada nível do metal: +8% de dano na flecha e +6% de velocidade ao puxar.",
+                "Bow: 2 limbs + string (or 1 wire) + leather. Crossbow: 1 limb + string + hook + 2 sticks. Each metal level: +8% arrow damage and +6% draw speed.");
         steps("anim_archery",
                 "1. Dois braços de arco", "1. Two bow limbs",
                 "2. Corda e couro na bancada", "2. String and leather on the bench",
@@ -286,32 +286,32 @@ public final class ModMechanicTexts {
         k("guide.metallurgia.special.halo", "Regeneração", "Regeneration");
         k("guide.metallurgia.special.horns", "Força", "Strength");
         k("guide.metallurgia.special.scepter", "Raio do elemento (recarga 3 s)", "Elemental beam (3 s cooldown)");
-        g("intro.book", "Perdeu o manual? Faça outro com um livro e o martelo de ferreiro (o martelo volta, só um pouco mais gasto). As anotações e o que você descobriu continuam: ficam com você, não com o livro.",
-                "Lost the manual? Make another with a book and the smith's hammer (the hammer comes back, just a little more worn). Your notes and what you found stay: they belong to you, not to the book.");
+        g("intro.book", "Perdeu o manual? Faça outro com um livro e o martelo de ferreiro. Suas anotações e descobertas continuam.",
+                "Lost the manual? Make another with a book and the smith's hammer. Your notes and discoveries stay.");
         g("ores.title", "Minérios", "Ores");
-        g("ores.1", "Quanto mais forte o minério, mais raro, menor o veio e mais duro de quebrar. Sem a picareta do nível certo ele quebra devagar e não solta nada.",
-                "The stronger the ore, the rarer it is, the smaller its veins and the harder it is to break. Without a pickaxe of the right level it breaks slowly and drops nothing.");
+        g("ores.1", "Minério forte é mais raro, tem veio menor e é mais duro. Sem a picareta certa, não solta nada.",
+                "Stronger ore is rarer, with smaller veins, and harder. Without the right pickaxe it drops nothing.");
         g("ores.2", "Nível que cada minério pede: estanho, zinco, chumbo, bismuto, jade = 1 · prata, níquel, cromo, rubi, safira, topázio = 2 · cobalto, titânio, platina, oricalco, mithril, lumínio = 3 · adamantita, brasânio, umbrálio, tungstênio = 4 · astrálio = 5 · lendários = 6 · cristais fantásticos = 7.",
                 "Level each ore needs: tin, zinc, lead, bismuth, jade = 1 · silver, nickel, chromium, ruby, sapphire, topaz = 2 · cobalt, titanium, platinum, orichalcum, mithril, luminium = 3 · adamantite, brasanium, umbralium, tungsten = 4 · astralium = 5 · legendary ores = 6 · fantasy crystals = 7.");
         g("ores.3", "Nível das picaretas: pedra, cobre, estanho, zinco, chumbo, bismuto, bronze, latão = 1 · ferro, prata, níquel, cromo, electrum, jade, ametista, quartzo = 2 · aço, aço-níquel, aço inox, damasco, diamante, rubi, safira, topázio = 3 · cobalto, titânio, platina, oricalco, mithril, lumínio, esmeralda = 4 · adamantita, brasânio, umbrálio, tungstênio, carbeto, netherite = 5 · astrálio, aurorita = 6 · lendários, cristais e fusões = 7.",
                 "Pickaxe levels: stone, copper, tin, zinc, lead, bismuth, bronze, brass = 1 · iron, silver, nickel, chromium, electrum, jade, amethyst, quartz = 2 · steel, nickel steel, stainless steel, damascus, diamond, ruby, sapphire, topaz = 3 · cobalt, titanium, platinum, orichalcum, mithril, luminium, emerald = 4 · adamantite, brasanium, umbralium, tungsten, carbide, netherite = 5 · astralium, aurorite = 6 · legendary metals, crystals and fusions = 7.");
-        g("ores.4", "Raridade: os de nível 1 aparecem em quase toda caverna; do nível 3 em diante, 1 a 3 veios pequenos por chunk; os lendários, 1 veio a cada 2 chunks do bioma deles, e os cristais, 1 a cada 3. Dureza: de 3 (nível 1) a 20 (lendários) e 25 (cristais), um pouco mais na ardósia. Do nível 5 em diante, explosões não destroem o minério.",
-                "Rarity: level 1 ores show up in almost every cave; from level 3 on, 1 to 3 small veins per chunk; legendary ores, 1 vein every 2 chunks of their biome, and crystals 1 every 3. Hardness: from 3 (level 1) to 20 (legendary) and 25 (crystals), a bit more in deepslate. From level 5 on, explosions do not destroy the ore.");
-        g("ores.5", "Os minérios de nível 1 soltam 1 a 3 brutos; os outros, 1 (mais com Fortuna). Quanto mais forte o minério, mais experiência ao minerar. Os chunks já gerados do mundo não mudam.",
-                "Level 1 ores drop 1 to 3 raw pieces; the others 1 (more with Fortune). The stronger the ore, the more experience mining it gives. Chunks already generated in the world do not change.");
+        g("ores.4", "Nível 1: em quase toda caverna. Nível 3 em diante: 1 a 3 veios pequenos por chunk. Lendários: 1 veio a cada 2 chunks do bioma. Cristais: 1 a cada 3. Do nível 5 em diante, explosões não destroem o minério.",
+                "Level 1: in almost every cave. Level 3 on: 1 to 3 small veins per chunk. Legendary: 1 vein every 2 chunks of their biome. Crystals: 1 every 3. From level 5 on, explosions do not destroy the ore.");
+        g("ores.5", "Nível 1 solta 1 a 3 brutos; os outros, 1 (mais com Fortuna). Chunks já gerados não mudam.",
+                "Level 1 drops 1 to 3 raw; the others, 1 (more with Fortune). Chunks already generated do not change.");
         g("fusions.armor", "Armadura de fusão: cada peça dá +2 corações (+8 com as 4, mesmo misturando fusões). Com as 4 da mesma fusão: Regeneração I, Força I e Resistência I sempre, os efeitos dos dois materiais e um poder próprio:",
                 "Fusion armor: each piece gives +2 hearts (+8 with all 4, even mixing fusions). With all 4 of the same fusion: Regeneration I, Strength I and Resistance I at all times, the effects of both materials and a power of its own:");
         g("fusions.armor.2", "Astral: Velocidade II, Salto III, sem dano de queda · Anímico: Resistência II, Regeneração II, rouba 30% do dano como vida · Prismático: Absorção II a cada 30 s, Regeneração II no sol · Ascendita: Resistência II, Regeneração II, não morre a cada 30 s · Valorita: Força III, Pressa II · Cataclismita: Força II, Velocidade II, raio em quem te acerta (a cada 5 s) · Infernita: Força II, quem te bate pega fogo, lava e fogo te curam.",
                 "Astral: Speed II, Jump Boost III, no fall damage · Animic: Resistance II, Regeneration II, steals 30% of the damage as health · Prismatic: Absorption II every 30 s, Regeneration II in the sun · Ascendite: Resistance II, Regeneration II, does not die every 30 s · Valorite: Strength III, Haste II · Cataclysmite: Strength II, Speed II, lightning on whoever hits you (every 5 s) · Infernite: Strength II, whoever hits you catches fire, lava and fire heal you.");
-        g("fusions.gear", "Toda fusão também faz o Cetro e o Escudo, na bancada como os outros. Cetro: cabo da fusão + lingote de ouro + 1 rebite; o raio dá 11 de dano (8 nos lendários) com os poderes dos dois materiais. Escudo: 3 placas da fusão + 1 cabo + 2 rebites.",
-                "Every fusion also makes the Scepter and the Shield, on the bench like the others. Scepter: a handle of the fusion + a gold ingot + 1 rivet; its beam deals 11 damage (8 for legendary metals) with the powers of both materials. Shield: 3 plates of the fusion + 1 handle + 2 rivets.");
-        g("cosmetics.fusions", "As 7 fusões também têm capa e asas (Cristal Astral, Anímico e Prismático, Ascendita, Valorita, Cataclismita e Infernita). Capa: igual às outras, com 2 lingotes da fusão no lugar do metal, e dá para tingir. Asas: na Bancada de Armadura, 2 placas da fusão + 2 membranas de phantom + 4 rebites.",
-                "The 7 fusions have a cape and wings too (Astral, Animic and Prismatic Crystal, Ascendite, Valorite, Cataclysmite and Infernite). Cape: like the others, with 2 ingots of the fusion instead of the metal, and it can be dyed. Wings: at the Armor Bench, 2 plates of the fusion + 2 phantom membranes + 4 rivets.");
+        g("fusions.gear", "Toda fusão também faz Cetro e Escudo. Cetro: cabo da fusão + lingote de ouro + 1 rebite; o raio dá 11 de dano. Escudo: 3 placas da fusão + 1 cabo + 2 rebites.",
+                "Every fusion also makes a Scepter and a Shield. Scepter: fusion handle + gold ingot + 1 rivet; its beam deals 11 damage. Shield: 3 fusion plates + 1 handle + 2 rivets.");
+        g("cosmetics.fusions", "As 7 fusões também têm capa e asas. Capa: 2 lingotes da fusão no lugar do metal. Asas: 2 placas da fusão, 2 membranas de phantom e 4 rebites.",
+                "The 7 fusions have capes and wings too. Cape: 2 fusion ingots instead of the metal. Wings: 2 fusion plates, 2 phantom membranes and 4 rivets.");
         g("legendary.title", "Metais Lendários", "Legendary Metals");
-        g("legendary.1", "Minérios dos elementos e dos sentimentos, só no Nether e no End. Precisam de picareta nível 6 (astrálio ou aurorita), de um cadinho refratário a mais de 3.500 °C e de ferreiro nível 30.",
-                "Ores of the elements and feelings, only in the Nether and the End. They need a level 6 pickaxe (astralium or aurorite), a refractory crucible above 3,500 °C and a level 30 smith.");
-        g("legendary.2", "Para chegar a 3.500 °C: forja com grelha bem baixa, pó de brasânio ou vara de blaze e o fole soprando.",
-                "To reach 3,500 °C: a forge with the grill right over the embers, brasanium dust or blaze rods and the bellows blowing.");
+        g("legendary.1", "Minérios dos elementos e dos sentimentos, só no Nether e no End. Pedem picareta nível 6, cadinho refratário a mais de 3.500 °C e ferreiro nível 30.",
+                "Ores of the elements and the feelings, only in the Nether and the End. They need a level 6 pickaxe, a refractory crucible above 3,500 °C and a level 30 smith.");
+        g("legendary.2", "Para chegar a 3.500 °C: grelha bem baixa, pó de brasânio ou vara de blaze e fole soprando.",
+                "To reach 3,500 °C: a very low grill, brasanium dust or blaze rods and the bellows blowing.");
         steps("anim_legendary",
                 "1. Minério lendário no Nether ou no End", "1. Legendary ore in the Nether or the End",
                 "2. Grelha baixa, bem quente", "2. The grill low, very hot",
@@ -344,13 +344,13 @@ public final class ModMechanicTexts {
         });
         k("item.metallurgia.mannequin", "Manequim de Ferreiro", "Smith's Mannequin");
         k("entity.metallurgia.mannequin", "Manequim", "Mannequin");
-        g("display.3", "Suporte de Escudo: pendure um escudo na parede. Manequim de Ferreiro: coloque em cima de um bloco; ele segura a espada no meio, na frente da armadura. Clique nele com armadura e espada para vestir.",
-                "Shield Mount: hang a shield on the wall. Smith's Mannequin: place it on top of a block; it holds the sword in the middle, in front of the armor. Click it with armor and a sword to dress it.");
+        g("display.3", "Suporte de Escudo: pendure um escudo na parede. Manequim: coloque sobre um bloco e clique com armadura e espada.",
+                "Shield Mount: hang a shield on the wall. Mannequin: place it on a block and click with armor and sword.");
         g("display.title", "Expositores", "Display Blocks");
-        g("display.4", "Estante de Barras: clique com uma barra de metal do mod para empilhar (8 em cada prateleira, 16 no total, pode misturar metais). Com a mão vazia, tira a barra de cima.",
-                "Ingot Shelf: click with one of the mod's metal ingots to stack it (8 on each board, 16 in all, metals can be mixed). With an empty hand, take the top ingot.");
-        g("display.1", "Clique direito com qualquer item para expor; com a mão vazia, tira. Agachado + mão vazia gira o item (suporte de parede e pedestal). Olhe para o item para ver o nome e a qualidade.",
-                "Right-click with any item to display it; with an empty hand, take it back. Sneak + empty hand turns the item (wall mount and pedestal). Look at the item to see its name and quality.");
+        g("display.4", "Estante de Barras: clique com uma barra do mod. Cabem 16, e pode misturar metais. Mão vazia tira a de cima.",
+                "Ingot Shelf: click with one of the mod's bars. It holds 16, and metals can be mixed. An empty hand takes the top one.");
+        g("display.1", "Clique com um item para expor; mão vazia tira. Agachado com a mão vazia, gira. Olhe o item para ver nome e qualidade.",
+                "Click with an item to display it; an empty hand takes it. Sneaking with an empty hand turns it. Look at the item to see its name and quality.");
         g("display.2", "Suporte de Parede (1 item, na parede) · Suporte de Katana (2 espadas deitadas) · Armeiro (4 em pé) · Vitrine (o item flutua girando) · Pedestal de Pedra (espada cravada).",
                 "Wall Mount (1 item, on a wall) · Katana Rack (2 swords lying) · Armory Rack (4 standing) · Display Case (the item floats, turning) · Stone Pedestal (sword in the stone).");
         steps("anim_display",
@@ -390,22 +390,22 @@ public final class ModMechanicTexts {
         k("tooltip.metallurgia.sharpness", "Afiada: +%s de dano (%s golpes)", "Sharp: +%s damage (%s hits)");
         k("tooltip.metallurgia.edge", "Fio: %s%% (passa para a arma)", "Edge: %s%% (passes on to the weapon)");
         g("sharpening.title", "Afiar", "Sharpening");
-        g("sharpening.1", "Agachado, clique num Rebolo (o vanilla) segurando uma lâmina: espadas, adagas, lanças, machados, enxada, foice... Maças, martelos, picaretas e pás não têm fio. Dá para afiar a lâmina solta (forjada) antes de montar: o fio passa para a arma.",
-                "Sneak and click a Grindstone (the vanilla one) holding a blade: swords, daggers, spears, axes, hoe, scythe... Maces, hammers, pickaxes and shovels have no edge. A loose (forged) blade can be sharpened before assembly: the edge passes on to the weapon.");
-        g("sharpening.2", "Segure o clique para encostar no rebolo e mova o mouse para cima e para baixo: o ângulo da lâmina tem que ficar na faixa verde, que vai se mexendo. Ângulo errado gasta o fio. Metais mais duros têm faixa mais estreita.",
-                "Hold the click to press it on the wheel and move the mouse up and down: the blade's angle must stay in the green band, which wanders. A wrong angle grinds the edge away. Harder metals have a narrower band.");
-        g("sharpening.3", "Pressionar esquenta o aço: solte antes de a barra de calor encher, ou a peça perde a têmpera (o item pronto perde também 10% de durabilidade). Fio de 100% = +3 de dano por 40 golpes (80 no Aço Damasco); gasta 3 de durabilidade.",
-                "Pressing heats the steel: let go before the heat bar fills, or the piece loses its temper (a finished item also loses 10% durability). A 100% edge = +3 damage for 40 hits (80 for Damascus steel); it costs 3 durability.");
+        g("sharpening.1", "Agachado, clique num Rebolo segurando uma lâmina. Maças, martelos, picaretas e pás não têm fio. Dá para afiar a lâmina solta: o fio passa para a arma.",
+                "Sneak and click a Grindstone holding a blade. Maces, hammers, pickaxes and shovels have no edge. A loose blade can be sharpened: the edge passes to the weapon.");
+        g("sharpening.2", "Segure o clique e mova o mouse para cima e para baixo. Mantenha o ângulo na faixa verde. Ângulo errado gasta o fio.",
+                "Hold the click and move the mouse up and down. Keep the angle in the green band. A wrong angle wears the edge.");
+        g("sharpening.3", "Pressionar esquenta o aço: solte antes de encher a barra, ou a peça perde a têmpera. Fio de 100%: +3 de dano por 40 golpes (80 no Damasco).",
+                "Pressing heats the steel: let go before the bar fills, or the piece loses its temper. 100% edge: +3 damage for 40 hits (80 on Damascus).");
 
         // ---- c) Damascus steel ----
         k("metallurgia.anvil.fold", "Dobra %s/%s: aço e níquel em camadas", "Fold %s/%s: steel and nickel in layers");
         k("metallurgia.anvil.damascus", "As camadas se fundiram: Aço Damasco!", "The layers fused: Damascus steel!");
         k("tooltip.metallurgia.folds", "Dobras: %s/%s (Aço Damasco)", "Folds: %s/%s (Damascus steel)");
         g("damascus.title", "Aço Damasco", "Damascus Steel");
-        g("damascus.1", "Ponha uma peça quente de Aço na bigorna e clique com um Lingote de Níquel. Cada clique dobra o metal (gasta o lingote).",
-                "Put a hot Steel piece on the anvil and click it with a Nickel Ingot. Each click folds the metal (uses the ingot).");
-        g("damascus.2", "Depois de 3 dobras a peça vira Aço Damasco: mais forte que o aço e o fio afiado dura o dobro. Continue martelando para a pureza.",
-                "After 3 folds the piece becomes Damascus steel: stronger than steel, and a sharpened edge lasts twice as long. Keep hammering for purity.");
+        g("damascus.1", "Ponha uma peça quente de Aço na bigorna e clique com um Lingote de Níquel. Cada clique dobra o metal e gasta o lingote.",
+                "Put a hot Steel piece on the anvil and click with a Nickel Ingot. Each click folds the metal and uses the ingot.");
+        g("damascus.2", "Com 3 dobras ela vira Aço Damasco: mais forte, e o fio dura o dobro. Continue martelando para ganhar pureza.",
+                "After 3 folds it becomes Damascus Steel: stronger, and its edge lasts twice as long. Keep hammering for purity.");
 
         // ---- d) runes ----
         k("rune.metallurgia.fire", "Fogo", "Fire");
@@ -430,10 +430,10 @@ public final class ModMechanicTexts {
         k("metallurgia.horseshoes.applied", "Ferraduras de %s pregadas: +%s%% de velocidade", "%s horseshoes nailed on: +%s%% speed");
         g("shields.1", "Escudos forjados bloqueiam como o vanilla. Quanto mais forte o metal, menos tempo o machado deixa o escudo desativado.",
                 "Forged shields block like the vanilla one. The stronger the metal, the less time an axe disables the shield.");
-        g("horses.1", "Armadura de cavalo forjada: põe no cavalo como a vanilla. Protege cerca de um terço da armadura completa do metal.",
-                "Forged horse armor: put it on the horse like the vanilla one. It protects about a third of the metal's full armor.");
-        g("horses.2", "Ferraduras: clique com o botão direito no cavalo. Ele fica mais rápido para sempre: +4% e mais 2% por nível do metal. Ferraduras novas trocam as velhas.",
-                "Horseshoes: right-click the horse. It runs faster for good: +4% plus 2% per metal level. New horseshoes replace the old ones.");
+        g("horses.1", "Armadura de cavalo forjada: protege cerca de um terço da armadura completa do metal.",
+                "Forged horse armor: it protects about a third as much as the metal's full armor.");
+        g("horses.2", "Ferraduras: clique direito no cavalo. Ele fica mais rápido para sempre: +4%, mais 2% por nível do metal.",
+                "Horseshoes: right-click the horse. It gets faster for good: +4%, plus 2% per metal level.");
         k("guide.metallurgia.special.shield", "Bloqueia ataques; metal forte = desativa menos", "Blocks attacks; strong metal = disabled less");
         k("guide.metallurgia.special.horse_armor", "Protege o cavalo", "Protects the horse");
         k("guide.metallurgia.special.horseshoes", "Cavalo mais rápido", "Faster horse");
@@ -443,10 +443,10 @@ public final class ModMechanicTexts {
         k("metallurgia.order.low_quality", "Qualidade baixa! Quero %s de qualidade %s ou melhor (%s esmeraldas).", "Quality too low! I want %s of %s quality or better (%s emeralds).");
         k("metallurgia.order.delivered", "Encomenda entregue: +%s esmeraldas!", "Order delivered: +%s emeralds!");
         g("orders.title", "Encomendas", "Orders");
-        g("orders.1", "Armeiros, ferreiros de armaduras e ferramenteiros fazem encomendas. Agachado, clique com o botão direito no aldeão para ver o pedido.",
-                "Weaponsmiths, armorers and toolsmiths place orders. Sneak and right-click the villager to see what it wants.");
-        g("orders.2", "Segurando o item certo, com a qualidade pedida ou melhor, ele compra: Boa ~8, Excelente ~16, Obra-prima ~32 esmeraldas. Depois ele pensa em outra encomenda.",
-                "Holding the right item, of the asked quality or better, it buys it: Good ~8, Excellent ~16, Masterwork ~32 emeralds. Then it thinks of a new order.");
+        g("orders.1", "Armeiros, ferreiros de armaduras e ferramenteiros fazem encomendas. Agachado, clique direito no aldeão.",
+                "Weaponsmiths, armorers and toolsmiths place orders. Sneak and right-click the villager.");
+        g("orders.2", "Com o item e a qualidade pedidos, ele compra: Boa ~8, Excelente ~16, Obra-prima ~32 esmeraldas.",
+                "With the item and quality asked, he buys it: Good ~8, Excellent ~16, Masterwork ~32 emeralds.");
     }
 
     /** Captions of the animated scenes of the manual, one per frame. */

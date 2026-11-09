@@ -43,23 +43,23 @@ public final class ModGuideTexts {
                 "Put the fired mold on the ground. With the crucible in your Tongs, click the mold: the metal pours in.");
         t("casting.2", "Um cadinho enche vários moldes até esvaziar. Lingote e bloco aceitam o que sobrar.",
                 "One crucible fills several molds until it is empty. Ingot and block molds take what is left.");
-        t("casting.3", "A peça sai quente: pegue com a Tenaz e jogue na água (caldeirão, rio ou lago). Ela vira uma Peça Bruta. Se esfriar no ar, fica tensa: −5 de pureza.",
-                "The piece comes out hot: take it with Tongs and plunge it into water (a cauldron, river or lake). It becomes a Rough Piece. Left to cool in the air, it gets stressed: −5 purity.");
+        t("casting.3", "A peça sai quente. Pegue com a Tenaz e jogue na água (caldeirão, rio ou lago): vira Peça Bruta. Se esfriar no ar, perde 5 de pureza.",
+                "The piece comes out hot. Take it with Tongs and drop it in water (cauldron, river or lake): it becomes a Raw Piece. If it cools in the air, it loses 5 purity.");
         t("casting.4", "Esfria em 1 minuto. Acima de 2.000 °C só molde refratário.", "Cools in 1 minute. Above 2,000 °C only refractory molds.");
 
         t("bellows.title", "Ventaneira e Fole", "Tuyere and Bellows");
         t("bellows.1", "A Ventaneira é uma pedra com um tubo: encoste-a no Chão da Forja.", "The Tuyere is a stone with a pipe: put it against the Forge Hearth.");
-        t("bellows.2", "Ponha o Fole encostado nela e clique: cada sopro vale para todos os chãos ligados (+9% por clique, até +30%). Parou de soprar, o extra some.",
-                "Put the Bellows against it and click: each puff goes to every joined hearth (+9% per click, up to +30%). Stop and the extra fades.");
+        t("bellows.2", "Encoste o Fole na Ventaneira e clique. Cada sopro dá +9% em todos os chãos ligados, até +30%. Parou de soprar, o extra some.",
+                "Put the Bellows against the Tuyere and click. Each puff gives +9% to all linked hearths, up to +30%. Stop and the extra fades.");
 
         t("alloys.title", "Ligas", "Alloys");
-        t("alloys.1", "Derreta os metais juntos no mesmo cadinho, na proporção certa. Carbono = carvão ou carvão vegetal (10 mB cada), posto no cadinho fora da forja; na forja ele vira combustível.",
-                "Melt metals together in the same crucible, in the right proportion. Carbon = coal or charcoal (10 mB each), put in the crucible away from the forge; on the forge it is fuel.");
+        t("alloys.1", "Derreta os metais juntos no mesmo cadinho, na proporção certa. Carbono é carvão ou carvão vegetal (10 mB cada). Coloque-o no cadinho fora da forja.",
+                "Melt the metals together in one crucible, in the right proportion. Carbon is coal or charcoal (10 mB each). Put it in the crucible away from the forge.");
         t("alloys.3", "Quando tudo derrete na proporção e no calor da liga, o metal vira a liga.", "When everything is molten in proportion and hot enough for the alloy, it turns into the alloy.");
 
         t("parts.title", "Cabos, Hastes e Empunhaduras", "Handles, Shafts and Grips");
-        t("parts.1", "Cada arma é feita de partes. As de metal saem do molde e passam pela bigorna; as de madeira e couro se fazem na mesa de trabalho:",
-                "Every weapon is made of parts. Metal parts come from the mold and go through the anvil; wood and leather parts are made at the crafting table:");
+        t("parts.1", "Cada arma é feita de partes. As de metal saem do molde e passam pela bigorna. As de madeira e couro se fazem na mesa de trabalho.",
+                "Each weapon is made of parts. Metal ones come from the mold and go through the anvil. Wood and leather ones are made at the crafting table.");
         t("parts.2", "Ferramentas, machados, martelos e maças: cabeça + Cabo de Madeira. Pique, alabarda, glaive, foice, tridente e lança de cavaleiro: ponta + Haste Longa.",
                 "Tools, axes, hammers and maces: head + Wooden Handle. Pike, halberd, glaive, scythe, trident and lance: head + Long Shaft.");
         t("parts.3", "Espadas e lâmina dupla: lâmina + guarda + Empunhadura de Couro. Adaga, punhal e cutelo: lâmina + Empunhadura.",
@@ -83,43 +83,43 @@ public final class ModGuideTexts {
         t("cosmetics.wings", "Asas", "Wings");
 
         t("fusions.title", "Fusões", "Fusions");
-        t("fusions.1", "Os materiais mais fortes: dois lendários derretidos juntos, metade e metade, a quase 4.000 °C. Na forja de pedra, só a grelha logo acima dos 9 blocos muito quentes chega lá; a Forja de Netherita de 9 blocos chega no próprio chão. Sempre em cadinho refratário.",
-                "The strongest materials: two legendary ones melted together, half and half, at almost 4,000 °C. In a stone forge only the grill right above the 9 very hot blocks gets there; a 9-block Netherite Forge gets there on its own floor. Always in a refractory crucible.");
-        t("fusions.2", "Ponha o catalisador no cadinho: Bafo do Dragão para os cristais, Estrela do Nether para os minerais (um por fusão). Rende metade do metal que entrou. Só ferreiro de nível 40 trabalha fusões.",
-                "Put the catalyst in the crucible: Dragon's Breath for crystals, a Nether Star for minerals (one per fusion). It gives half of the metal that went in. Only a level 40 smith works fusions.");
+        t("fusions.1", "Os materiais mais fortes: dois lendários derretidos juntos, meio a meio, a quase 4.000 °C. Só em cadinho refratário. Na forja de pedra, use a grelha logo acima dos 9 blocos. Na Forja de Netherita de 9 blocos, basta o chão.",
+                "The strongest materials: two legendary ones melted together, half and half, at almost 4,000 °C. Only in a refractory crucible. On a stone forge, use the grill right above the 9 blocks. On a 9-block Netherite Forge, the floor is enough.");
+        t("fusions.2", "Ponha o catalisador no cadinho: Bafo do Dragão para cristais, Estrela do Nether para minerais. Rende metade do metal. Exige ferreiro nível 40.",
+                "Put the catalyst in the crucible: Dragon's Breath for crystals, a Nether Star for minerals. It gives half the metal. It needs a level 40 smith.");
         t("fusions.3", "Cristais (derretem a 3.950 °C, mas sozinhos não se despejam): Etéreo + Vazio = Cristal Astral · Sangue + Espiritual = Cristal Anímico · Solar + Glacial = Cristal Prismático.",
                 "Crystals (they melt at 3,950 °C, but cannot be poured alone): Ethereal + Void = Astral Crystal · Blood + Spirit = Animic Crystal · Solar + Glacial = Prismatic Crystal.");
         t("fusions.4", "Minerais: Vontadita + Esperita = Ascendita · Coragita + Furorita = Valorita · Vaporita + Tempestita = Cataclismita · Eclipsita + Ignita = Infernita.",
                 "Minerals: Resolvite + Esperite = Ascendite · Couragite + Furorite = Valorite · Vaporite + Tempestite = Cataclysmite · Eclipsite + Ignite = Infernite.");
         t("fusions.5", "Cada fusão faz a armadura completa e só 2 ou 3 armas. Astral: glaive, katana · Anímico: lâmina dupla, tridente · Prismático: cutelo, lança de cavaleiro, adaga · Ascendita: pique, martelo de guerra, rapieira · Valorita: alabarda, foice · Cataclismita: montante, espada longa, punhal · Infernita: maça flangeada, machado de guerra, adaga.",
                 "Each fusion makes the full armor and only 2 or 3 weapons. Astral: glaive, katana · Animic: double blade, trident · Prismatic: cleaver, lance, dagger · Ascendite: pike, warhammer, rapier · Valorite: halberd, scythe · Cataclysmite: greatsword, longsword, stiletto · Infernite: flanged mace, war axe, dagger.");
-        t("fusions.6", "Tudo de uma fusão tem os poderes dos dois materiais: os golpes e os efeitos do conjunto completo. Cerca de 30% mais forte que o melhor lendário.",
-                "Everything made of a fusion has the powers of both materials: their hits and their full-set effects. About 30% stronger than the best legendary metal.");
+        t("fusions.6", "Uma fusão tem os poderes dos seus dois materiais e é cerca de 30% mais forte que o melhor lendário.",
+                "A fusion has the powers of its two materials and is about 30% stronger than the best legendary.");
 
         t("anvil.title", "Bigorna e Qualidade", "Anvil and Quality");
-        t("anvil.1", "Reaqueça a Peça Bruta nas brasas até ficar vermelha. Ponha na bigorna e clique com o martelo:", "Reheat the Rough Piece on the embers until it glows red. Put it on the anvil and click with the hammer:");
-        t("anvil.2", "Clique ou Espaço no amarelo. Perfeito +8 · bom +3 · erro −5 de pureza e uma trinca. Na 3ª trinca a peça quebra (sobra metade do metal em pepitas).",
-                "Click or Space on the yellow. Perfect +8 · good +3 · miss −5 purity and a crack. At the 3rd crack the piece breaks (half the metal is left as nuggets).");
-        t("anvil.5", "Cada golpe bom tira impurezas (o perfeito vale 2). Zerou a barra, a peça fica Forjada: só peças forjadas vão para a bancada. Metais mais duros pedem mais golpes.",
-                "Every good strike beats impurities out (a perfect one counts twice). Once the bar is empty the piece is Forged: only forged pieces go to the bench. Harder metals need more strikes.");
-        t("anvil.3", "Pureza: Rústica <20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Fria? Reaqueça nas brasas da forja (onde vai o cadinho) ou na grelha: ela fica 30 s em brasa antes de esfriar. Do 4º reaquecimento em diante, cada um tira 2 de pureza.",
-                "Purity: Rustic <20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Reheat it on the forge embers (where the crucible goes) or on the grill: it stays glowing for 30 s before it cools. From the 4th reheat on, each one costs 2 purity.");
-        t("anvil.4", "Martelo de metal melhor = zona maior e marcador lento. Perfeitos seguidos: +1% por golpe (até +15%).",
-                "Better metal hammer = wider zone, slower marker. Perfects in a row: +1% each (up to +15%).");
+        t("anvil.1", "Reaqueça a Peça Bruta nas brasas até ficar vermelha. Ponha na bigorna e clique com o martelo.", "Reheat the Raw Piece on the embers until it glows red. Put it on the anvil and click with the hammer.");
+        t("anvil.2", "Clique ou aperte Espaço no amarelo. Perfeito: +8 de pureza. Bom: +3. Erro: −5 e uma trinca. Na 3ª trinca a peça quebra e sobra metade do metal em pepitas.",
+                "Click or press Space on the yellow. Perfect: +8 purity. Good: +3. Miss: −5 and a crack. At the 3rd crack the piece breaks and half the metal is left as nuggets.");
+        t("anvil.5", "Cada golpe bom tira impurezas; o perfeito vale 2. Barra zerada: a peça fica Forjada. Só peça forjada vai para a bancada. Metais duros pedem mais golpes.",
+                "Each good strike removes impurities; a perfect one counts as 2. Bar empty: the piece is Forged. Only forged pieces go to the bench. Hard metals take more strikes.");
+        t("anvil.3", "Pureza: Rústica abaixo de 20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Esfriou? Reaqueça na forja ou na grelha. A peça começa a esfriar assim que sai do fogo. Do 4º reaquecimento em diante, cada um tira 2 de pureza.",
+                "Purity: Rustic below 20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Reheat it on the forge or the grill. The piece starts to cool as soon as it leaves the fire. From the 4th reheat on, each one takes 2 purity.");
+        t("anvil.4", "Martelo melhor: zona maior e marcador mais lento. Perfeitos seguidos: +1% por golpe, até +15%.",
+                "A better hammer: bigger zone and slower marker. Perfect strikes in a row: +1% each, up to +15%.");
 
         t("armor_bench.title", "Bancada de Armadura", "Armor Bench");
-        t("armor_bench.1", "Armaduras, cota de malha, coroas, auréolas, chifres, asas, armadura e ferraduras de cavalo e acessórios se montam aqui, não na Bancada de Armas. Também ocupa 2 blocos: ponha as partes em cima e clique com o martelo.",
-                "Armor, chainmail, crowns, halos, horns, wings, horse armor, horseshoes and accessories are put together here, not at the Weapon Bench. It is two blocks wide too: lay the parts on it and click with the hammer.");
-        t("armor_bench.2", "Primeiro encaixe as placas no contorno. Depois os rebites acendem um de cada vez na silhueta da peça: clique em cada um antes de apagar (rápido = perfeito). Na cota de malha são anéis, que vão se ligando.",
-                "First fit the plates on their outline. Then the rivets light up one at a time on the piece's silhouette: click each one before it goes out (quick = perfect). On chainmail they are rings, which link up as you go.");
-        t("armor_bench.3", "Metais mais duros apagam os rebites mais rápido. Montagem perfeita = +8 de pureza; malfeita = rebites frouxos (até -10% de durabilidade).",
-                "Harder metals put the rivets out faster. A perfect job = +8 purity; a sloppy one = loose rivets (down to -10% durability).");
+        t("armor_bench.1", "Aqui se montam armaduras, cota de malha, coroas, auréolas, chifres, asas, armadura e ferraduras de cavalo e acessórios. Ocupa 2 blocos. Ponha as partes em cima e clique com o martelo.",
+                "Armor, chainmail, crowns, halos, horns, wings, horse armor, horseshoes and accessories are assembled here. It takes 2 blocks. Put the parts on top and click with the hammer.");
+        t("armor_bench.2", "Encaixe as placas no contorno. Depois os rebites acendem em lugares e tempos imprevisíveis: clique antes de apagar. Rápido é perfeito. Na cota de malha, os anéis vão se ligando.",
+                "Fit the plates on the outline. Then the rivets light up at unpredictable places and times: click before they go out. Quick is perfect. In chainmail, the rings link one to the next.");
+        t("armor_bench.3", "Metais duros apagam os rebites mais rápido. Montagem perfeita: +8 de pureza. Malfeita: rebites frouxos, até −10% de durabilidade.",
+                "Hard metals put rivets out faster. Perfect assembly: +8 purity. Poor: loose rivets, up to −10% durability.");
         t("assembly.title", "Bancada de Armas e Ferramentas", "Weapon and Tool Bench");
-        t("assembly.1", "A bancada ocupa 2 blocos. Clique nela com cada parte forjada (lâmina, guarda, empunhadura, cabo, haste...) para pôr em cima; mão vazia tira a última.",
-                "The bench is 2 blocks wide. Click it with each forged part (blade, guard, grip, handle, shaft...) to lay it on top; an empty hand takes the last one back.");
-        t("assembly.2", "Quando as partes formam o item, clique com o martelo: arraste cada parte até o seu contorno (quanto mais perto, melhor) e crave 3 pinos no amarelo. Montagem perfeita = +8 de pureza; malfeita = partes frouxas (até -10% de durabilidade).",
-                "When the parts make the item, click with the hammer: drag each part onto its outline (the closer, the better) and drive 3 pins on the yellow. A perfect job = +8 purity; a sloppy one = loose parts (up to -10% durability).");
-        t("assembly.3", "O metal da peça principal decide os números; a qualidade multiplica. Peça forjada endurecida na água = +10% de durabilidade. Somados, qualidade, água, revenido e nível do ferreiro multiplicam a durabilidade por no máximo 1,6.", "The main part's metal sets the numbers; quality multiplies them. A forged piece hardened in water = +10% durability. All together, quality, water, temper and the smith's level multiply durability by 1.6 at most.");
+        t("assembly.1", "A bancada ocupa 2 blocos. Clique nela com cada parte forjada. Com a mão vazia, você tira a última.",
+                "The bench takes 2 blocks. Click it with each forged part. An empty hand takes the last one back.");
+        t("assembly.2", "Com as partes certas, clique com o martelo. Arraste cada parte até o contorno e crave 3 pinos no amarelo. Perfeita: +8 de pureza. Malfeita: até −10% de durabilidade.",
+                "With the right parts, click with the hammer. Drag each part to its outline and drive 3 pins on the yellow. Perfect: +8 purity. Poor: up to −10% durability.");
+        t("assembly.3", "O metal da peça principal decide os números. A qualidade multiplica. Endurecer na água dá +10% de durabilidade. Somados, esses bônus param em ×1,6.", "The main part's metal sets the numbers. Quality multiplies them. Hardening in water gives +10% durability. Together, these bonuses stop at x1.6.");
 
         t("weapons.title", "Armas", "Weapons");
         t("weapons.1", "Cada arma tem uma habilidade. Armas de duas mãos ficam lentas com algo na outra mão.",
@@ -128,14 +128,14 @@ public final class ModGuideTexts {
         t("armor.title", "Armaduras", "Armor");
         t("armor.1", "Placas + rebites (pepitas) + couro, montados na Bancada de Armadura. Fica com a cor do metal.", "Plates + rivets (nuggets) + leather, put together at the Armor Bench. Takes the metal's color.");
         t("cosmetics.title", "Cabelos, Capas e Asas", "Hair, Capes and Wings");
-        t("cosmetics.1", "Só visual: vão nos 3 slots do inventário, embaixo da fabricação (cabelo, capa e asas), e funcionam com qualquer armadura. As asas também planam como um élitro. Cabelo e capa podem ser tingidos na mesa de trabalho com corante. Não caem quando você morre.",
-                "Looks only: they go in the inventory's 3 slots, under crafting (hair, cape and wings), and work with any armor. The wings also glide like an elytra. Hair and capes can be dyed at the crafting table. They stay with you when you die.");
-        t("cosmetics.2", "Mesa de trabalho: 2 do material (lingote ou gema), 2 do item do adorno e uma ametista no meio, mais detalhes forjados de qualquer metal. Cabelo: barbante + 2 anéis de malha. Capa: lã + 1 fecho.",
-                "Crafting table: 2 of the material (ingot or gem), 2 of the adornment's item and an amethyst in the middle, plus forged details of any metal. Hair: string + 2 mail rings. Cape: wool + 1 clasp.");
-        t("cosmetics.3", "O Fecho sai de um molde (45 mB). Os anéis saem da Fieira: lingote → 4 arames → cada arame, 2 anéis.",
-                "The Clasp comes from a mold (45 mB). The rings come from the Drawplate: ingot → 4 wires → each wire, 2 rings.");
-        t("cosmetics.4", "Asas: na Bancada de Armadura, 2 placas do metal + 2 membranas de phantom + 4 rebites. As de cristal levam placas de qualquer metal lendário + 2 cristais brutos.",
-                "Wings: at the Armor Bench, 2 plates of the metal + 2 phantom membranes + 4 rivets. Crystal wings take plates of any legendary metal + 2 rough crystals.");
+        t("cosmetics.1", "Só visual: cabelo, capa e asas vão nos 3 slots embaixo da fabricação. As asas planam como élitro. Cabelo e capa aceitam corante. Não caem quando você morre.",
+                "Looks only: hair, cape and wings go in the 3 slots under crafting. Wings glide like an elytra. Hair and capes take dye. They stay when you die.");
+        t("cosmetics.2", "Mesa de trabalho: 2 do material, 2 do item do adorno e 1 ametista no meio. Cabelo: barbante + 2 anéis. Capa: lã + 1 fecho.",
+                "Crafting table: 2 of the material, 2 of the adornment item and 1 amethyst in the middle. Hair: string + 2 rings. Cape: wool + 1 clasp.");
+        t("cosmetics.3", "O Fecho sai de um molde (45 mB). Anéis: lingote → 4 arames na Fieira → cada arame, 2 anéis.",
+                "The Clasp comes from a mold (45 mB). Rings: ingot → 4 wires at the Drawplate → each wire, 2 rings.");
+        t("cosmetics.4", "Asas: na Bancada de Armadura. 2 placas do metal, 2 membranas de phantom e 4 rebites. As de cristal levam placas de metal lendário e 2 cristais brutos.",
+                "Wings: at the Armor Bench. 2 plates of the metal, 2 phantom membranes and 4 rivets. Crystal wings take plates of a legendary metal and 2 rough crystals.");
 
         t("recycling.title", "Reciclagem", "Recycling");
         t("recycling.1", "No cadinho: ferramentas e armaduras vanilla devolvem metade. Peças fundidas voltam inteiras; itens forjados, metade.",
