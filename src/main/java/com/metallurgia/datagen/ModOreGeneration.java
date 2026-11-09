@@ -76,6 +76,7 @@ public final class ModOreGeneration {
             b.getOrThrow(Biomes.SMALL_END_ISLANDS), b.getOrThrow(Biomes.END_BARRENS));
 
     // The stronger the ore (the pickaxe level it needs), the rarer and smaller its veins. For comparison, vanilla iron is 10 veins of 9, diamond 7 of 4.
+    // A very small vein places almost nothing (size 2: not one block in hundreds of chunks), so the rare ores use size 5 and stay rare by how seldom they spawn.
     private static final List<OreSpec> SPECS = List.of(
             // Level 1.
             ore(Metal.TIN, 12, 10, 0, 96, OVERWORLD),
@@ -100,28 +101,28 @@ public final class ModOreGeneration {
             // Level 4.
             ore(Metal.BRASANIUM, 2, 4, 10, 40, NETHER),
             ore(Metal.UMBRALIUM, 2, 4, -64, -20, DEEP_DARK),
-            ore(Metal.ADAMANTITE, 2, 3, -64, -24, OVERWORLD),  // dark forest, deep
+            ore(Metal.ADAMANTITE, 2, 5, -64, -24, OVERWORLD),  // dark forest, deep
             ore(Metal.TUNGSTEN, 1, 4, -64, -48, OVERWORLD),
             // Level 5.
             ore(Metal.ASTRALIUM, 1, 3, 0, 96, OUTER_END),
             // Level 6: legendary ores (Nether and End only), 1 vein every 2 chunks of their biome.
-            rare(Metal.IGNITE, 2, 3, 10, 100, NETHER),
-            rare(Metal.GLACITE, 2, 3, 10, 100, NETHER),
-            rare(Metal.COURAGITE, 2, 2, 10, 100, NETHER),
-            rare(Metal.FURORITE, 2, 2, 10, 100, NETHER),
-            rare(Metal.UMBRITE, 2, 3, 0, 80, OUTER_END),
-            rare(Metal.SOLARITE, 2, 3, 40, 120, OUTER_END),
-            rare(Metal.FULGURITE, 2, 3, 50, 120, OUTER_END),
-            rare(Metal.ABYSSITE, 2, 3, 0, 50, OUTER_END),
-            rare(Metal.ESPERITE, 2, 2, 0, 100, OUTER_END),
-            rare(Metal.RESOLVITE, 2, 2, 0, 80, b -> HolderSet.direct(b.getOrThrow(Biomes.THE_END))),
-            // Level 7: the fantasy crystals, 1 small vein every 3 chunks.
-            rare(Metal.BLOOD_CRYSTAL, 3, 2, 10, 100, NETHER),
-            rare(Metal.SOLAR_CRYSTAL, 3, 2, 10, 100, NETHER),
-            rare(Metal.SPIRIT_CRYSTAL, 3, 2, 10, 100, NETHER),
-            rare(Metal.ETHEREAL_CRYSTAL, 3, 2, 40, 120, OUTER_END),
-            rare(Metal.VOID_CRYSTAL, 3, 2, 0, 60, OUTER_END),
-            rare(Metal.GLACIAL_CRYSTAL, 3, 2, -64, -16, OVERWORLD)
+            rare(Metal.IGNITE, 2, 5, 10, 100, NETHER),
+            rare(Metal.GLACITE, 2, 5, 10, 100, NETHER),
+            rare(Metal.COURAGITE, 2, 5, 10, 100, NETHER),
+            rare(Metal.FURORITE, 2, 5, 10, 100, NETHER),
+            rare(Metal.UMBRITE, 2, 5, 0, 80, OUTER_END),
+            rare(Metal.SOLARITE, 2, 5, 40, 120, OUTER_END),
+            rare(Metal.FULGURITE, 2, 5, 50, 120, OUTER_END),
+            rare(Metal.ABYSSITE, 2, 5, 0, 50, OUTER_END),
+            rare(Metal.ESPERITE, 2, 5, 0, 100, OUTER_END),
+            rare(Metal.RESOLVITE, 2, 5, 0, 80, b -> HolderSet.direct(b.getOrThrow(Biomes.THE_END))),
+            // Level 7: the fantasy crystals, 1 vein every 3 chunks.
+            rare(Metal.BLOOD_CRYSTAL, 3, 5, 10, 100, NETHER),
+            rare(Metal.SOLAR_CRYSTAL, 3, 5, 10, 100, NETHER),
+            rare(Metal.SPIRIT_CRYSTAL, 3, 5, 10, 100, NETHER),
+            rare(Metal.ETHEREAL_CRYSTAL, 3, 5, 40, 120, OUTER_END),
+            rare(Metal.VOID_CRYSTAL, 3, 5, 0, 60, OUTER_END),
+            rare(Metal.GLACIAL_CRYSTAL, 3, 5, -64, -16, OVERWORLD)
     );
 
     public static void features(BootstrapContext<Feature> context) {
