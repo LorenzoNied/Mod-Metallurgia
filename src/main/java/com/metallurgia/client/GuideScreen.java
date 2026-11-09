@@ -59,8 +59,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class GuideScreen extends Screen {
     // Colors: leather cover, parchment, ink.
-    private static final int COVER = 0xFF4A2E1A, COVER_EDGE = 0xFF2A180C, COVER_LIGHT = 0xFF6B4528;
-    private static final int PAGE = 0xFFF4E8CC, PAGE_SHADE = 0xFFE2D2AE, INK = 0xFF3B2A1A, TITLE = 0xFF8A2A10, HEADING = 0xFF6A3A12;
+    private static final int COVER = 0xFF3B2414, COVER_EDGE = 0xFF1E1008, COVER_LIGHT = 0xFFB8923F;
+    private static final int PAGE = 0xFFE9D7AE, PAGE_SHADE = 0xFFD8C291, INK = 0xFF33200F, TITLE = 0xFF6E1E0E, HEADING = 0xFF5A3210, PAGE_RULE = 0xFF9C7A45, GILT = 0xFFB8923F;
     private static final int SIDEBAR_W = 132, MARGIN = 10, PAD = 12, FOOTER = 22, LINE = 11, ROW = 20;
 
     /** Something placed on a page at a vertical offset (relative to the page's text area). */
@@ -111,6 +111,8 @@ public class GuideScreen extends Screen {
     private int bookPages, searchStart = -1, foundRecipes;
     /** Where the book was open when the search began, to go back when it is cleared (-1: not searching). */
     private int beforeSearch = -1;
+    /** Whether the search matches whole words (some page has the word) or only the start of one. */
+    private boolean wholeWord;
     private static final int MAX_FOUND = 150;
     // Book geometry, computed in init().
     private int bookX, bookY, bookW, bookH, pageW, pageH, leftPageX, rightPageX, pageY;
@@ -249,7 +251,15 @@ public class GuideScreen extends Screen {
 
     /** What each page says, to search it: its titles and text, and the names of the items drawn on it. */
     private void indexPages() {
-        allRows = java.util.stream.IntStream.range(0, shown.size()).boxed().toList();
+        List<Integer> contents = new ArrayList<>(); // the chapters, each section after its heading (a row of -2 - section)
+        int section = -1;
+        for (int i = 0; i < shown.size(); i++) {
+            int s = GuideBook.sectionOf(shown.get(i).id());
+            if (s != section) contents.add(-2 - s);
+            section = s;
+            contents.add(i);
+        }
+        allRows = contents;
         pageText.clear();
         for (List<Element> page : pages) {
             StringBuilder text = new StringBuilder();
@@ -286,11 +296,12 @@ public class GuideScreen extends Screen {
         resultPage.clear();
         String q = plain(query.strip());
         if (q.isEmpty()) return;
+        wholeWord = pageText.stream().anyMatch(text -> matches(text, q, true));
         for (int i = 0; i < shown.size() && i < chapterStart.size(); i++) {
             if (shown.get(i).locked()) continue;
             int from = Math.max(0, chapterStart.get(i)), to = i + 1 < chapterStart.size() ? chapterStart.get(i + 1) : bookPages;
             for (int p = from; p < to && p < pageText.size(); p++) {
-                if (pageText.get(p).contains(q)) {
+                if (matches(pageText.get(p), q, wholeWord)) {
                     results.add(i);
                     resultPage.add(p);
                     break;
@@ -311,6 +322,16 @@ public class GuideScreen extends Screen {
 
     private boolean onResults() {
         return searchStart >= 0 && spread >= searchStart;
+    }
+
+    /** Whether the words start a word in the text ({@code whole}: and end it too). The text is already plain. */
+    private static boolean matches(String text, String words, boolean whole) {
+        for (int i = text.indexOf(words); i >= 0; i = text.indexOf(words, i + 1)) {
+            int end = i + words.length();
+            boolean starts = i == 0 || !Character.isLetterOrDigit(text.charAt(i - 1));
+            if (starts && (!whole || end == text.length() || !Character.isLetterOrDigit(text.charAt(end)))) return true;
+        }
+        return false;
     }
 
     /** The first page and one past the last page of what is open: the book, or what the search found. */
@@ -343,7 +364,7 @@ public class GuideScreen extends Screen {
                         for (int v = 0; v < assembly.results().size() && found.size() < MAX_FOUND; v++) {
                             ItemStack result = assembly.results().get(v);
                             Component name = result.getHoverName();
-                            if (!plain(name.getString()).contains(q) || !already.add("a" + name.getString())) continue;
+                            if (!matches(plain(name.getString()), q, wholeWord) || !already.add("a" + name.getString())) continue;
                             List<Cell> cells = assembly.variants().get(v);
                             found.add(layout -> {
                                 layout.keep(LINE + 4 + ASSEMBLY_H);
@@ -354,12 +375,22 @@ public class GuideScreen extends Screen {
                         }
                     } else if (element instanceof RecipeElement recipe && minecraft.level != null) {
                         var context = SlotDisplayContext.fromLevel(minecraft.level);
-                        boolean match = recipe.display().result().resolveForStacks(context).stream().anyMatch(s -> plain(s.getHoverName().getString()).contains(q));
+                        boolean match = recipe.display().result().resolveForStacks(context).stream().anyMatch(s -> matches(plain(s.getHoverName().getString()), q, wholeWord));
                         if (match && already.add("r" + System.identityHashCode(recipe.display()))) {
                             found.add(layout -> layout.place(recipeHeight(recipe.display()) + 8, y -> new RecipeElement(recipe.display(), y)));
                         }
                     }
                 }
+            }
+        }
+        if (minecraft.level != null && shown.stream().anyMatch(chapter -> chapter.id().equals("cosmetics") && !chapter.locked())) { // every hair and cape
+            var context = SlotDisplayContext.fromLevel(minecraft.level);
+            for (var entry : recipes.entrySet()) {
+                if (found.size() >= MAX_FOUND) break;
+                if (!entry.getKey().getPath().startsWith("accessory_")) continue;
+                RecipeDisplay display = entry.getValue();
+                boolean match = display.result().resolveForStacks(context).stream().anyMatch(s -> matches(plain(s.getHoverName().getString()), q, wholeWord));
+                if (match && already.add("r" + System.identityHashCode(display))) found.add(layout -> layout.place(recipeHeight(display) + 8, y -> new RecipeElement(display, y)));
             }
         }
         if (found.isEmpty()) return;
@@ -474,6 +505,7 @@ public class GuideScreen extends Screen {
                     case GuideBook.MaterialPage page -> layoutMaterial(layout, page.metal());
                     case GuideBook.Recipes list -> layoutRecipes(layout, list.kinds());
                     case GuideBook.GemRecipes gems -> layoutGemRecipes(layout);
+                    case GuideBook.WingRecipes wings -> layoutWings(layout);
                     case GuideBook.AlloyHints hints -> layoutAlloys(layout);
                 }
             }
@@ -631,6 +663,27 @@ public class GuideScreen extends Screen {
             layout.y += 4;
             layout.text(Component.translatable("guide.metallurgia.alloy.unknown").withColor(LOCKED_COLOR).withStyle(ChatFormatting.ITALIC));
         }
+    }
+
+    /** The wings, all in one bench recipe that goes through the materials. */
+    private void layoutWings(Layout layout) {
+        if (minecraft.level == null) return;
+        var registries = minecraft.level.registryAccess();
+        List<List<Cell>> variants = new ArrayList<>();
+        List<ItemStack> results = new ArrayList<>();
+        net.minecraft.world.item.Item first = null;
+        for (var entry : ModItems.ACCESSORIES.entrySet()) {
+            if (entry.getKey().cosmeticSlotIndex() != com.metallurgia.accessory.Accessories.WINGS_SLOT) continue;
+            net.minecraft.world.item.Item item = entry.getValue().get();
+            AssemblyRecipe recipe = com.metallurgia.guide.GuideRecipes.recipe(registries, item);
+            if (recipe == null) continue;
+            List<Cell> cells = assemblyCells(item, recipe.metal().orElse(Metal.IGNITE));
+            if (cells.isEmpty()) continue;
+            if (first == null) first = item;
+            variants.add(cells);
+            results.add(new ItemStack(item));
+        }
+        if (first != null) placeAssembly(layout, Component.translatable("guide.metallurgia.cosmetics.wings"), first, variants, results);
     }
 
     /** Height of a bench recipe drawing: the parts row, then the bench and the item. */
@@ -876,6 +929,35 @@ public class GuideScreen extends Screen {
         // Two pages with a shadow towards the spine.
         drawPage(graphics, leftPageX, true);
         drawPage(graphics, rightPageX, false);
+        graphics.outline(bookX + 2, bookY + 2, bookW - 4, bookH - 4, GILT);
+        graphics.outline(bookX + 4, bookY + 4, bookW - 8, bookH - 8, 0x90B8923F);
+        agePage(graphics, leftPageX, true);
+        agePage(graphics, rightPageX, false);
+    }
+
+    /** Old paper: spots, edges darkened by time and a thin ruled frame. */
+    private void agePage(GuiGraphicsExtractor graphics, int x, boolean left) {
+        java.util.Random spots = new java.util.Random(left ? 17 : 43); // the same spots every frame
+        for (int i = 0; i < 110; i++) {
+            int size = 1 + spots.nextInt(4), sx = x + spots.nextInt(pageW - size), sy = pageY + spots.nextInt(pageH - size);
+            graphics.fill(sx, sy, sx + size, sy + size, (0x0C + spots.nextInt(0x16)) << 24 | 0x6B4A20);
+        }
+        for (int i = 0; i < 5; i++) {
+            int shade = (0x30 - i * 9) << 24 | 0x5A3A14;
+            graphics.fill(x, pageY + i, x + pageW, pageY + i + 1, shade);
+            graphics.fill(x, pageY + pageH - 1 - i, x + pageW, pageY + pageH - i, shade);
+            graphics.fill(x + i, pageY, x + i + 1, pageY + pageH, shade);
+            graphics.fill(x + pageW - 1 - i, pageY, x + pageW - i, pageY + pageH, shade);
+        }
+        graphics.outline(x + 5, pageY + 5, pageW - 10, pageH - 10, PAGE_RULE);
+        for (int[] corner : new int[][]{{x + 5, pageY + 5}, {x + pageW - 6, pageY + 5}, {x + 5, pageY + pageH - 6}, {x + pageW - 6, pageY + pageH - 6}}) {
+            graphics.fill(corner[0] - 1, corner[1] - 1, corner[0] + 2, corner[1] + 2, PAGE_RULE);
+        }
+    }
+
+    private static void diamond(GuiGraphicsExtractor graphics, int x, int y, int color) {
+        graphics.fill(x - 1, y - 2, x + 1, y + 3, color);
+        graphics.fill(x - 2, y - 1, x + 2, y + 2, color);
     }
 
     private void drawPage(GuiGraphicsExtractor graphics, int x, boolean left) {
@@ -920,6 +1002,14 @@ public class GuideScreen extends Screen {
         if (rows.isEmpty()) graphics.text(font, Component.translatable("guide.metallurgia.search.none"), x, y + 4, 0xFF8A7458, false);
         for (int r = sidebarScroll; r < rows.size() && r < sidebarScroll + visible; r++) {
             int i = rows.get(r);
+            if (i <= -2) { // the heading of a section
+                Component name = Component.translatable("guide.metallurgia.section." + GuideBook.SECTIONS.get(-2 - i).key());
+                int top = y + (r - sidebarScroll) * row, right = bookX + SIDEBAR_W - 6, nameW = font.width(name), nameX = x + (right - x - nameW) / 2, mid = top + row / 2;
+                graphics.text(font, name, nameX, top + (row - 8) / 2, 0xFFD8B25A, false);
+                graphics.fill(x, mid, nameX - 4, mid + 1, 0xFF8A6A30);
+                graphics.fill(nameX + nameW + 4, mid, right, mid + 1, 0xFF8A6A30);
+                continue;
+            }
             if (i < 0) { // the recipes found
                 int rowTop = y + (r - sidebarScroll) * row;
                 if (onResults()) graphics.fill(x - 2, rowTop, bookX + SIDEBAR_W - 4, rowTop + row, 0xFF6B4528);
@@ -995,16 +1085,21 @@ public class GuideScreen extends Screen {
             switch (element) {
                 case Title title -> {
                     graphics.pose().pushMatrix();
-                    graphics.pose().translate(x0, y0 + title.y());
+                    graphics.pose().translate(x0 + (w - font.width(title.text()) * Math.min(1.5F, (float) w / Math.max(1, font.width(title.text())))) / 2, y0 + title.y());
                     float titleScale = Math.min(1.5F, (float) w / Math.max(1, font.width(title.text())));
                     graphics.pose().scale(titleScale, titleScale);
                     graphics.text(font, title.text(), 0, 0, TITLE, false);
                     graphics.pose().popMatrix();
-                    graphics.fill(x0, y0 + title.y() + 15, x0 + w, y0 + title.y() + 16, 0xFFB08050);
+                    int ruleX = x0 + w / 2, ruleY = y0 + title.y() + 16;
+                    graphics.fill(x0 + 6, ruleY, ruleX - 6, ruleY + 1, HEADING);
+                    graphics.fill(ruleX + 6, ruleY, x0 + w - 6, ruleY + 1, HEADING);
+                    diamond(graphics, ruleX, ruleY, TITLE);
                 }
                 case HeadingLine heading -> {
-                    graphics.text(font, heading.text(), x0, y0 + heading.y() + 2, HEADING, false);
-                    graphics.fill(x0, y0 + heading.y() + 12, x0 + font.width(heading.text()), y0 + heading.y() + 13, 0xFFC09060);
+                    int headingW = font.width(heading.text()), headingX = x0 + (w - headingW) / 2, headingY = y0 + heading.y() + 2;
+                    graphics.text(font, heading.text(), headingX, headingY, HEADING, false);
+                    diamond(graphics, headingX - 6, headingY + 3, HEADING);
+                    diamond(graphics, headingX + headingW + 5, headingY + 3, HEADING);
                 }
                 case TextLine line -> graphics.text(font, line.text(), x0, y0 + line.y(), INK, false);
                 case RecipeElement recipe -> {
@@ -1534,7 +1629,7 @@ public class GuideScreen extends Screen {
             int row = (int) ((my - y) / rowHeight());
             int r = row + sidebarScroll;
             List<Integer> rows = rows();
-            if (row >= 0 && row < visibleRows() && r < rows.size() && rows.get(r) < chapterStart.size()) {
+            if (row >= 0 && row < visibleRows() && r < rows.size() && rows.get(r) > -2 && rows.get(r) < chapterStart.size()) {
                 // Searching: straight to the recipes found, or to the page where the words are.
                 int chapter = rows.get(r);
                 spread = chapter < 0 ? searchStart : (query.isBlank() ? chapterStart.get(chapter) : resultPage.get(results.indexOf(chapter))) & ~1;

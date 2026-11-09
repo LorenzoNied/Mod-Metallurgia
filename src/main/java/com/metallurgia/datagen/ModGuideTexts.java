@@ -65,6 +65,23 @@ public final class ModGuideTexts {
         t("parts.3", "Espadas e lâmina dupla: lâmina + guarda + Empunhadura de Couro. Adaga, punhal e cutelo: lâmina + Empunhadura.",
                 "Swords and double blade: blade + guard + Leather Grip. Dagger, stiletto and cleaver: blade + Grip.");
 
+        t("history.title", "A Fábula de Roguestrange", "The Fable of Roguestrange");
+        t("history.1", "Antes das forjas, o ferro dormia dentro da pedra e ninguém sabia acordá-lo.", "Before the forges, iron slept inside the stone and no one knew how to wake it.");
+        t("history.2", "Roguestrange era um andarilho sem casa e sem ofício. Numa noite fria, acendeu uma fogueira sobre uma rocha escura. De manhã, achou na cinza uma gota dura e brilhante. Bateu nela com uma pedra. Ela não quebrou: mudou de forma.",
+                "Roguestrange was a wanderer with no home and no trade. One cold night he lit a fire on a dark rock. In the morning he found a hard, shining drop in the ashes. He struck it with a stone. It did not break: it changed shape.");
+        t("history.3", "Os vizinhos riram. \"Vai passar a vida batendo em pedra?\" Ele respondeu: \"Só até a pedra me responder.\"", "The neighbors laughed. \"Will you spend your life hitting stones?\" He answered: \"Only until the stone answers me.\"");
+        t("history.4", "Errou mil vezes. Queimou as mãos, rachou moldes, perdeu invernos inteiros. E guardava cada erro como quem guarda moeda.", "He failed a thousand times. He burned his hands, cracked molds, lost whole winters. And he kept each mistake the way one keeps a coin.");
+        t("history.5", "Um dia fez uma enxada. O vizinho que mais riu foi o primeiro a pedir outra.", "One day he made a hoe. The neighbor who had laughed the most was the first to ask for another.");
+        t("history.moral", "Moral: o ferro não obedece a quem tem pressa. Obedece a quem volta à bigorna.", "Moral: iron does not obey those in a hurry. It obeys those who return to the anvil.");
+        t("section.history", "História", "Story");
+        t("section.start", "Começo", "Getting Started");
+        t("section.forge", "Forja", "Forge");
+        t("section.anvil", "Bigorna", "Anvil");
+        t("section.assembly", "Montagem", "Assembly");
+        t("section.items", "Itens", "Items");
+        t("section.extras", "Extras", "Extras");
+        t("cosmetics.wings", "Asas", "Wings");
+
         t("fusions.title", "Fusões", "Fusions");
         t("fusions.1", "Os materiais mais fortes: dois lendários derretidos juntos, metade e metade, a quase 4.000 °C. Na forja de pedra, só a grelha logo acima dos 9 blocos muito quentes chega lá; a Forja de Netherita de 9 blocos chega no próprio chão. Sempre em cadinho refratário.",
                 "The strongest materials: two legendary ones melted together, half and half, at almost 4,000 °C. In a stone forge only the grill right above the 9 very hot blocks gets there; a 9-block Netherite Forge gets there on its own floor. Always in a refractory crucible.");

@@ -26,7 +26,7 @@ import net.minecraft.world.item.Items;
  */
 public final class GuideBook {
     public sealed interface Block permits Heading, Text, Recipe, Diagram, Image, Showcase, Assembly, Animation, Note, MaterialPage, Progress, Locked,
-            Recipes, AlloyHints, GemRecipes {}
+            Recipes, AlloyHints, GemRecipes, WingRecipes {}
 
     /** A smith's note written by hand in the margin: it shows once the player reaches that smith level ("guide.metallurgia.note.&lt;key&gt;"). */
     public record Note(String key, int level) implements Block {}
@@ -43,6 +43,8 @@ public final class GuideBook {
 
     /** The armor and weapons made of cut gems and crystals: every bench recipe whose main part the Lapidary Table cuts. */
     public record GemRecipes() implements Block {}
+    /** All the wings in one bench recipe, going through the materials. */
+    public record WingRecipes() implements Block {}
 
     /** How much of the manual the player has filled: materials found, chapters open. */
     public record Progress() implements Block {}
@@ -119,7 +121,37 @@ public final class GuideBook {
         }
     }
 
-    public static final List<Chapter> CHAPTERS = List.of(
+    /** A part of the table of contents. */
+    public record Section(String key, List<String> chapters) {}
+
+    /** The table of contents, in reading order (a chapter that is not listed goes to the last section). */
+    public static final List<Section> SECTIONS = List.of(
+            new Section("history", List.of("history")),
+            new Section("start", List.of("intro", "progress", "ores", "materials", "crushing")),
+            new Section("forge", List.of("forge", "heat", "crucible", "forges", "netherite_forge", "bellows", "alloys", "legendary", "fusions")),
+            new Section("anvil", List.of("molds", "casting", "anvil", "tempering", "damascus", "sharpening", "repair")),
+            new Section("assembly", List.of("parts", "assembly", "armor_bench", "chainmail", "skill", "mark")),
+            new Section("items", List.of("tools", "weapons", "armor", "gear", "arrows", "archery", "gems", "cosmetics", "runes", "combat", "skills")),
+            new Section("extras", List.of("orders", "decor", "display", "recycling", "all_recipes")));
+
+    /** Which section a chapter (or a material's page, which hangs under Materials) belongs to. */
+    public static int sectionOf(String chapter) {
+        String id = chapter.startsWith("material:") ? "materials" : chapter;
+        for (int s = 0; s < SECTIONS.size(); s++) {
+            if (SECTIONS.get(s).chapters().contains(id)) return s;
+        }
+        return SECTIONS.size() - 1;
+    }
+
+    private static List<Chapter> ordered(List<Chapter> chapters) {
+        List<Chapter> sorted = new ArrayList<>(chapters);
+        sorted.sort(java.util.Comparator.comparingInt((Chapter chapter) -> sectionOf(chapter.id()))
+                .thenComparingInt(chapter -> SECTIONS.get(sectionOf(chapter.id())).chapters().indexOf(chapter.id())));
+        return List.copyOf(sorted);
+    }
+
+    public static final List<Chapter> CHAPTERS = ordered(List.of(
+            chapter("history", () -> new ItemStack(Items.ANVIL), text("history.1"), text("history.2"), text("history.3"), text("history.4"), text("history.5"), text("history.moral")),
             chapter("intro", () -> ModItems.GUIDE_BOOK.toStack(),
                     text("intro.1"), text("intro.2"), text("intro.3"), recipe("metalworking_table"), text("intro.book"), recipe("guide_book")),
             chapter("progress", () -> new ItemStack(Items.WRITABLE_BOOK), text("progress.1"), new Progress()),
@@ -200,7 +232,7 @@ public final class GuideBook {
                     text("fusions.1"), text("fusions.2"), text("fusions.3"), text("fusions.4"), text("fusions.5"), text("fusions.6"), text("fusions.armor"), text("fusions.armor.2"), text("fusions.gear")),
             chapter("cosmetics", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ARMOR_CAPE_GOLD).toStack(),
                     text("cosmetics.1"), text("cosmetics.2"), recipe("accessory_armor_hair_cobalt"), recipe("accessory_armor_cape_gold"),
-                    text("cosmetics.3"), text("cosmetics.4"),
+                    text("cosmetics.3"), text("cosmetics.4"), new WingRecipes(),
                     text("cosmetics.fusions"), recipe("accessory_armor_cape_infernite")),
             chapter("decor", () -> com.metallurgia.registry.ModDecor.ITEMS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(Metal.COBALT).toStack(),
                                         text("decor.1"), animation("anim_decor", 4, 61, 63), text("decor.2"), text("decor.3"), recipe("cobalt_tapestry"),
@@ -218,11 +250,14 @@ public final class GuideBook {
                     recipe("bellows"), recipe("tongs"),
                     recipe("smith_hammer"), recipe("forging_anvil"), recipe("smithing_bench"), recipe("archery_bench"), recipe("drawplate"),
                     recipe("crusher"), recipe("lapidary_table"), recipe("chisel"), recipe("brasanium_dust"))
-    );
+    ));
 
     /** Every recipe id the book shows (the server sends these when the book opens). */
     public static List<Identifier> recipeIds() {
         List<Identifier> ids = new ArrayList<>();
+        for (var entry : ModItems.ACCESSORIES.entrySet()) { // every hair and cape: too many for the pages, but the search finds them
+            if (entry.getKey().isDyeableCosmetic()) ids.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(entry.getValue().get()));
+        }
         for (Chapter chapter : CHAPTERS) {
             for (Block block : chapter.blocks()) {
                 if (block instanceof Recipe recipe && !ids.contains(recipe.id())) ids.add(recipe.id());
