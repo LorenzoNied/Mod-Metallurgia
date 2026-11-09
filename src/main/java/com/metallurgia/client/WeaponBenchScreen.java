@@ -60,7 +60,8 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     // Armor Bench: where the rivets are (window coordinates), how each went, which one is lit and for how long.
     private final List<int[]> rivets = new ArrayList<>();
     private final List<Float> riveted = new ArrayList<>();
-    private int lit = -1, litTicks, gap = RIVET_GAP;
+    private int lit = -1, litTicks, litFor, gap = RIVET_GAP;
+    private final RandomSource luck = RandomSource.create();
     private int preview = -1;
 
     public WeaponBenchScreen(WeaponBenchMenu menu, Inventory inventory, Component title) {
@@ -125,9 +126,11 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
         for (int i = 0; i < RIVETS; i++) {
             float angle = start + i * 6.2832F / RIVETS;
             // On the piece itself (an armor icon fills the middle of its square, a little wider than tall).
-            rivets.add(new int[]{SIL_X + Math.round((float) Math.cos(angle) * 30) + random.nextInt(5) - 2,
-                    SIL_Y - 2 + Math.round((float) Math.sin(angle) * 18) + random.nextInt(5) - 2});
+            float reach = 0.55F + random.nextFloat() * 0.45F;
+            rivets.add(new int[]{SIL_X + Math.round((float) Math.cos(angle) * 30 * reach) + random.nextInt(5) - 2,
+                    SIL_Y - 2 + Math.round((float) Math.sin(angle) * 18 * reach) + random.nextInt(5) - 2});
         }
+        net.minecraft.util.Util.shuffle(rivets, random); // they light up in no order
     }
 
     private int rivetCount() {
@@ -141,16 +144,17 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
             if (--gap <= 0 && riveted.size() < rivetCount()) {
                 lit = riveted.size();
                 litTicks = 0;
+                litFor = Math.max(6, Math.round(litWindow() * (0.7F + luck.nextFloat() * 0.6F))); // each one stays lit for its own time
             }
             return;
         }
-        if (++litTicks > litWindow()) rivetDone(0F); // it went out
+        if (++litTicks > litFor) rivetDone(0F); // it went out
     }
 
     private void rivetDone(float score) {
         riveted.add(score);
         lit = -1;
-        gap = RIVET_GAP;
+        gap = 4 + luck.nextInt(17); // from 0.2 to 1 second until the next one
         int quality = score == 1F ? 2 : score > 0 ? 1 : 0;
         lastResult = Component.translatable(quality == 0 ? "gui.metallurgia.bench.rivet.0" : "gui.metallurgia.bench.pin." + quality).getString();
         lastColor = quality == 2 ? 0xFFFFE040 : quality == 1 ? 0xFF60E060 : 0xFFE05050;
@@ -166,7 +170,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
         if (lit < 0 || sent) return;
         int[] rivet = rivets.get(lit);
         if (Math.abs(mx - rivet[0]) > HIT || Math.abs(my - rivet[1]) > HIT) return;
-        rivetDone(litTicks <= litWindow() / 2 ? 1F : 0.6F);
+        rivetDone(litTicks <= litFor / 2 ? 1F : 0.6F);
     }
 
     // ---- the pins (same rules as the anvil's marker: harder metals sweep faster, smaller zone) ----
@@ -388,7 +392,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
             }
             if (i == lit) {
                 // How long it stays lit: a shrinking bar under it.
-                int left = Math.round(14 * (1 - litTicks / (float) litWindow()));
+                int left = Math.round(14 * (1 - litTicks / (float) Math.max(1, litFor)));
                 graphics.fill(rx - 7, ry + r + 3, rx - 7 + left, ry + r + 5, 0xFFFFE8C0);
             }
         }

@@ -11,13 +11,15 @@ import java.util.Locale;
  */
 public final class LegendWords {
     public enum Gender {
-        M("o", ""), F("a", ""), MP("os", "s"), FP("as", "s");
+        M("o", "", "e"), F("a", "", "a"), MP("os", "s", "es"), FP("as", "s", "as");
 
-        public final String ending, plural;
+        /** ending: "feit-o"; plural: "antiga-s"; pronoun: "n-el-e", "d-el-a". */
+        public final String ending, plural, pronoun;
 
-        Gender(String ending, String plural) {
+        Gender(String ending, String plural, String pronoun) {
             this.ending = ending;
             this.plural = plural;
+            this.pronoun = pronoun;
         }
 
         public boolean isPlural() {
@@ -356,14 +358,39 @@ public final class LegendWords {
         for (Region region : Region.values()) {
             all(sink, "noun." + region.key(), region.nouns);
             all(sink, "adj." + region.key(), region.adjectives);
-            all(sink, "line." + region.key(), region.lines);
+            story(sink, "line." + region.key(), region.lines);
         }
         for (Altitude altitude : Altitude.values()) all(sink, "adj." + altitude.key(), altitude.adjectives);
-        for (Use use : Use.values()) all(sink, "use." + use.key(), use.lines);
+        for (Use use : Use.values()) story(sink, "use." + use.key(), use.lines);
     }
 
     private static void all(Sink sink, String group, String[][] words) {
         for (int i = 0; i < words.length; i++) sink.add("legend.metallurgia." + group + "." + i, words[i][0], words[i][1]);
+    }
+
+    /** The word "ele/ela" with its ending in the slot of the plain ending (el + o would be "elo"). */
+    private static final java.util.regex.Pattern PRONOUN = java.util.regex.Pattern.compile("\\b([nd]?)el%1\\$s");
+
+    /**
+     * A line of a story. One that says "nele/dele/ele" uses a slot of its own, under a key of its own; its old key stays, with no
+     * pronoun, for the items made before (they keep only the four words they were written with).
+     */
+    private static void story(Sink sink, String group, String[][] lines) {
+        for (int i = 0; i < lines.length; i++) {
+            String key = "legend.metallurgia." + group + "." + i, portuguese = lines[i][0];
+            if (!PRONOUN.matcher(portuguese).find()) {
+                sink.add(key, portuguese, lines[i][1]);
+                continue;
+            }
+            sink.add(key, portuguese.replace("nel%1$s", "nesta peça").replace("del%1$s", "desta peça").replace("el%1$s", "esta peça"), lines[i][1]);
+            sink.add(key + ".p", PRONOUN.matcher(portuguese).replaceAll("$1el%5\\$s"), lines[i][1]);
+        }
+    }
+
+    /** The key of a line of a story, as it is written on a new item. */
+    public static String storyKey(String group, String[][] lines, int index) {
+        String key = "legend.metallurgia." + group + "." + index;
+        return PRONOUN.matcher(lines[index][0]).find() ? key + ".p" : key;
     }
 
     public static String kindKey(ForgedKind kind) {

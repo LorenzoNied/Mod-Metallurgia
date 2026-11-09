@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Reheating a cast piece in the forge (on the embers of a hearth or bed, or on the grill): when the piece is below
  * its working temperature and the forge is above it, it becomes hot again after a few seconds
- * (reheatTicks). It then holds that heat for reheatHoldTicks before cooling, so there is always time for the anvil.
+ * (reheatTicks). It stays hot while it lies in the fire and starts to cool the moment it leaves.
  * Purity and forging progress are kept; past freeReheats each reheat costs a little purity, but there is no limit.
  */
 public final class Reheat {
@@ -41,14 +41,17 @@ public final class Reheat {
         int work = (int) Math.round(meltingPoint * FurnaceConfig.WORK_TEMPERATURE.get());
         Heat current = piece.get(ModDataComponents.HEAT.get());
         int temperature = current == null ? FurnaceConfig.AMBIENT_TEMPERATURE.get() : current.temperature(level.getGameTime());
+        if (current != null && temperature >= work && heat >= work) { // the fire holds it as hot as it is: it cools from the moment it leaves
+            piece.set(ModDataComponents.HEAT.get(), new Heat(level.getGameTime(), temperature));
+            if (level.getGameTime() % 100 == 0) out[0] = piece; // now and then, so that the players see it still glowing
+            return 0;
+        }
         if (temperature >= work || heat < work) return 0; // still hot enough to hammer, or the forge is too cold
         if (level.getGameTime() % 10 == 0) {
             level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 1, 0.15, 0.02, 0.15, 0.01);
         }
         if (++progress < FurnaceConfig.REHEAT_TICKS.get()) return progress;
-        // The heat "starts" reheatHoldTicks from now: until then the piece keeps its full temperature.
-        long holdUntil = level.getGameTime() + FurnaceConfig.REHEAT_HOLD_TICKS.get();
-        ItemStack hot = CastPieces.hot(metal, shape, new Heat(holdUntil, Math.min((int) heat, meltingPoint)));
+        ItemStack hot = CastPieces.hot(metal, shape, new Heat(level.getGameTime(), Math.min((int) heat, meltingPoint)));
         CastPieces.copyForging(piece, hot);
         int reheats = piece.getOrDefault(ModDataComponents.REHEATS.get(), 0);
         hot.set(ModDataComponents.REHEATS.get(), reheats + 1);

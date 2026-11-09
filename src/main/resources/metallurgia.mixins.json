@@ -19,7 +19,8 @@
     "client.CreativeModeInventoryScreenMixin",
     "client.InventoryScreenMixin",
     "client.PlayerArmorCoverageMixin",
-    "client.IrisPackLoadMixin"
+    "client.IrisPackLoadMixin",
+    "client.MinecraftGrillPickMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -76,12 +76,12 @@ public final class LegendNames {
         stack.set(DataComponents.CUSTOM_NAME, Component.translatable("legend.metallurgia.name", Component.translatable(LegendWords.kindKey(kind)), epithet)
                 .withStyle(style -> style.withColor(ChatFormatting.GOLD).withItalic(false)));
         stack.set(DataComponents.LORE, new ItemLore(List.of(
-                line("legend.metallurgia.line." + region.key() + "." + picks.line(), item, epithet),
-                line("legend.metallurgia.use." + Use.of(kind).key() + "." + picks.use(), item, epithet))));
+                line(LegendWords.storyKey("line." + region.key(), region.lines, picks.line()), item, epithet),
+                line(LegendWords.storyKey("use." + Use.of(kind).key(), Use.of(kind).lines, picks.use()), item, epithet))));
     }
 
     private static Component line(String key, Gender item, Component epithet) {
-        return Component.translatable(key, Component.literal(item.ending), Component.literal(item.plural), epithet, Component.literal(item.isPlural() ? "them" : "it"))
+        return Component.translatable(key, Component.literal(item.ending), Component.literal(item.plural), epithet, Component.literal(item.isPlural() ? "them" : "it"), Component.literal(item.pronoun))
                 .withStyle(style -> style.withColor(ChatFormatting.DARK_PURPLE).withItalic(true));
     }
 

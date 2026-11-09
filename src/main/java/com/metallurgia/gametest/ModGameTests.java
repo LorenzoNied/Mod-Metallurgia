@@ -577,6 +577,8 @@ public class ModGameTests {
         grill.addPiece(new ItemStack(Items.GOLD_INGOT));
         grill.addPiece(new ItemStack(Items.COPPER_INGOT));
         helper.assertTrue(new com.metallurgia.forge.GrillBlockEntity.Aim(false, 1).equals(grill.aimed(above.apply(com.metallurgia.forge.GrillBlockEntity.CORNERS[1]), down, false)), "Looking at the second crucible");
+        var picked = com.metallurgia.forge.Grills.pick(helper.getLevel(), above.apply(com.metallurgia.forge.GrillBlockEntity.PIECE_SPOTS[1]), down, 5);
+        helper.assertTrue(picked != null && picked.getBlockPos().equals(world), "A piece at the edge of the grill can be aimed at");
         var third = grill.aimed(above.apply(com.metallurgia.forge.GrillBlockEntity.PIECE_SPOTS[2]), down, false);
         helper.assertTrue(new com.metallurgia.forge.GrillBlockEntity.Aim(true, 2).equals(third), "Looking at the third piece");
         helper.assertTrue(grill.takePiece(third.index()).is(Items.COPPER_INGOT), "That piece is the one taken");
@@ -716,9 +718,8 @@ public class ModGameTests {
         int purity = out[0].getOrDefault(ModDataComponents.PURITY.get(), 0);
         helper.assertTrue(purity == 42 - FurnaceConfig.REHEAT_PURITY_LOSS.get(), "...losing a little purity, got " + purity);
         Heat heat = out[0].get(ModDataComponents.HEAT.get());
-        long now = level.getGameTime(), hold = FurnaceConfig.REHEAT_HOLD_TICKS.get();
-        helper.assertTrue(heat.temperature(now + hold - 1) == heat.startTemperature(), "It keeps its full heat while it holds");
-        helper.assertTrue(heat.temperature(now + hold + 200) < heat.startTemperature(), "Then it cools");
+        long now = level.getGameTime();
+        helper.assertTrue(heat.temperature(now) == heat.startTemperature() && heat.temperature(now + 200) < heat.startTemperature(), "Out of the fire it starts to cool at once");
         helper.succeed();
     }
 

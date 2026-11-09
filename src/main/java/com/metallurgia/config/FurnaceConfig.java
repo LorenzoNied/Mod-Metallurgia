@@ -106,9 +106,6 @@ public final class FurnaceConfig {
     public static final ModConfigSpec.IntValue REHEAT_PURITY_LOSS = BUILDER
             .comment("Purity a piece loses on each reheat past freeReheats (the metal scales in the fire).")
             .defineInRange("reheatPurityLoss", 2, 0, 100);
-    public static final ModConfigSpec.IntValue REHEAT_HOLD_TICKS = BUILDER
-            .comment("Ticks a reheated piece keeps its heat before it starts to cool (time to work it on the anvil).")
-            .defineInRange("reheatHoldTicks", 600, 0, 100000);
     public static final ModConfigSpec.IntValue START_PURITY = BUILDER
             .comment("Purity (%) of a freshly cast piece.")
             .defineInRange("startPurity", 10, 0, 100);

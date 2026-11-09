@@ -28,6 +28,31 @@ public final class Grills {
         return to.subtract(look.scale(Math.max(0, to.dot(look)))).length();
     }
 
+    /**
+     * The grill with something on it that this line of sight crosses first, if any. Only the middle of a grill is a block, so
+     * its corners cannot be hit like one: the place returned is inside the block, as the server wants a click to be.
+     */
+    public static net.minecraft.world.phys.@Nullable BlockHitResult pick(net.minecraft.world.level.Level level, net.minecraft.world.phys.Vec3 eye, net.minecraft.world.phys.Vec3 look, double reach) {
+        net.minecraft.world.phys.Vec3 end = eye.add(look.scale(reach));
+        net.minecraft.world.phys.BlockHitResult best = null;
+        double nearest = Double.MAX_VALUE, side = GrillBlockEntity.HALF / 16.0;
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        for (double along = 0; along <= reach; along += 0.5) {
+            BlockPos at = BlockPos.containing(eye.add(look.scale(along)));
+            for (BlockPos pos : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 0, 1))) {
+                if (!seen.add(pos.asLong()) || !(level.getBlockEntity(pos) instanceof GrillBlockEntity grill) || grill.isEmpty()) continue;
+                double x = pos.getX() + 0.5, z = pos.getZ() + 0.5;
+                var crossed = new net.minecraft.world.phys.AABB(x - side, pos.getY(), z - side, x + side, pos.getY() + 0.75, z + side).clip(eye, end);
+                if (crossed.isEmpty() || eye.distanceToSqr(crossed.get()) >= nearest) continue;
+                nearest = eye.distanceToSqr(crossed.get());
+                net.minecraft.world.phys.Vec3 hit = crossed.get();
+                net.minecraft.world.phys.Vec3 inside = new net.minecraft.world.phys.Vec3(Math.clamp(hit.x, pos.getX(), pos.getX() + 1.0), Math.clamp(hit.y, pos.getY(), pos.getY() + 1.0), Math.clamp(hit.z, pos.getZ(), pos.getZ() + 1.0));
+                best = new net.minecraft.world.phys.BlockHitResult(inside, Direction.UP, pos.immutable(), false);
+            }
+        }
+        return best;
+    }
+
     private Grills() {}
 
     /** Hangs a grill right under this pulley (its row across the player's view). Returns a message key if it cannot, else null. */
