@@ -1,6 +1,5 @@
 package com.metallurgia.forge;
 
-import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.registry.ModBlockEntities;
 
 import net.minecraft.core.BlockPos;
@@ -33,7 +32,7 @@ public class CrucibleBlockEntity extends BlockEntity implements CrucibleHolder {
             return;
         }
         ServerLevel server = (ServerLevel) level;
-        if (Crucibles.tick(server, pos, entity.crucible, FurnaceConfig.AMBIENT_TEMPERATURE.get())) {
+        if (Crucibles.tickOnGround(server, pos, entity.crucible)) {
             entity.crucible = ItemStack.EMPTY;
             level.removeBlock(pos, false);
             return;

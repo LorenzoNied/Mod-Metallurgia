@@ -138,7 +138,7 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
             pose.translate(GrillBlockEntity.PIECE_SPOTS[i][0] / 16F, TOP + 0.01F, GrillBlockEntity.PIECE_SPOTS[i][1] / 16F);
             pose.rotateDegrees(Axis.YP, 20 + i * 70);
             pose.rotateDegrees(Axis.XP, 90);
-            pose.scale(0.32F, 0.32F, 0.32F * 4); // lying flat, with some thickness
+            pose.scale(0.48F, 0.48F, 0.48F * 4); // lying flat, with some thickness
             state.pieces.get(i).submit(pose, collector, ForgeDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }

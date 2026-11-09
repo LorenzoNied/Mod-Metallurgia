@@ -795,7 +795,7 @@
   "guide.metallurgia.cosmetics.title": "Hair, Capes and Wings",
   "guide.metallurgia.crucible.1": "Small: 3 ingots (tools and short blades) · medium: 6 (big weapons) · large: 12 (armor plates and blocks). Ceramic holds 1,800 °C; refractory, 5,000 °C.",
   "guide.metallurgia.crucible.2": "Click with raw ore, crushed ore or ingots (sneaking: several). Blocks do not go in. Coal is the carbon for steel (on the forge it is fuel: put it in the crucible away from it); pieces and forged items turn back into metal. Raw ore gives 90 mB and leaves slag; crushed ore gives more. Sneaking with an empty hand takes back the last piece that has not melted (hot: keep Tongs in your inventory).",
-  "guide.metallurgia.crucible.3": "Take it to the forge. The pieces melt one by one and the metal shows liquid; when everything has melted, it bubbles.",
+  "guide.metallurgia.crucible.3": "Take it to the forge. The pieces melt one by one and the metal shows liquid; when everything has melted, it bubbles. It only melts in a fire: on the ground, however hot it is, what is solid stays solid.",
   "guide.metallurgia.crucible.4": "Hot, only with Tongs: click the crucible to hold it, click a mold to pour. Out of the fire it cools and the metal sets. Bare hands get burned.",
   "guide.metallurgia.crucible.5": "Over its limit it cracks (3 times) and bursts: the crucible is lost and the metal sets fire. Water cools it at once, but may crack hot ceramic.",
   "guide.metallurgia.crucible.title": "The Crucible",

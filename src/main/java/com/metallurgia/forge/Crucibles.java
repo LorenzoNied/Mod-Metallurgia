@@ -193,11 +193,21 @@ public final class Crucibles {
 
     /** The same in a forge that heats the crucible and melts {@code speed} times faster (a netherite forge). */
     public static boolean tick(ServerLevel level, BlockPos pos, ItemStack crucible, float heat, int speed) {
+        return tick(level, pos, crucible, heat, speed, false);
+    }
+
+    /** A crucible set down on the ground: it loses heat fast while very hot, and with no fire under it what is solid stays solid. */
+    public static boolean tickOnGround(ServerLevel level, BlockPos pos, ItemStack crucible) {
+        return tick(level, pos, crucible, FurnaceConfig.AMBIENT_TEMPERATURE.get(), 1, true);
+    }
+
+    private static boolean tick(ServerLevel level, BlockPos pos, ItemStack crucible, float heat, int speed, boolean onGround) {
         long now = level.getGameTime();
         CrucibleContents c = contents(crucible);
         // Held by something that ticks it nothing cooled it since the last tick; after a gap it cooled on its own.
         float temperature = now - c.time() <= 1 ? c.temperature() : temperature(crucible, now);
-        double rate = (heat > temperature ? FurnaceConfig.CRUCIBLE_HEATING_RATE.get() * size(crucible).heating * speed : FurnaceConfig.CRUCIBLE_COOLING_RATE.get()) / 20.0;
+        double rate = (heat > temperature ? FurnaceConfig.CRUCIBLE_HEATING_RATE.get() * size(crucible).heating * speed
+                : onGround ? Math.max(1.0, (temperature - heat) * FurnaceConfig.CRUCIBLE_GROUND_COOLING.get()) : FurnaceConfig.CRUCIBLE_COOLING_RATE.get()) / 20.0;
         // Kept in whole degrees: whole steps that add up to the exact rate (1.5 a tick = 1, 2, 1, 2...).
         int step = (int) (Math.floor(rate * (now + 1)) - Math.floor(rate * now));
         temperature += Math.max(-step, Math.min(step, heat - temperature));
@@ -212,9 +222,9 @@ public final class Crucibles {
         c.liquid().forEach(l -> liquid.merge(l.metal(), l.amount(), Integer::sum));
         int progress = c.progress(), crackTimer = c.crackTimer(), cracks = c.cracks(), slag = c.slag();
 
-        // Melting: the first piece that is hot enough, one at a time.
+        // Melting, in a fire only: the first piece that is hot enough, one at a time.
         int meltable = -1;
-        for (int i = 0; i < solids.size(); i++) {
+        for (int i = 0; !onGround && i < solids.size(); i++) {
             if (temperature >= meltingPoint(level.registryAccess(), solids.get(i).metal())) {
                 meltable = i;
                 break;

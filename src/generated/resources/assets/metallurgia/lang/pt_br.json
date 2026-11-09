@@ -795,7 +795,7 @@
   "guide.metallurgia.cosmetics.title": "Cabelos, Capas e Asas",
   "guide.metallurgia.crucible.1": "Pequeno: 3 lingotes (ferramentas e lâminas curtas) · médio: 6 (armas grandes) · grande: 12 (placas de armadura e blocos). Cerâmica aguenta 1.800 °C; refratário, 5.000 °C.",
   "guide.metallurgia.crucible.2": "Clique com minério bruto, triturado ou lingote (agachado: vários). Blocos não entram. Carvão é o carbono do aço (na forja ele vira combustível: ponha no cadinho fora dela); peças e itens forjados voltam a metal. O bruto rende 90 mB e solta escória; triturado rende mais. Agachado com a mão vazia, você tira de volta a última peça que ainda não derreteu (quente: tenha a Tenaz no inventário).",
-  "guide.metallurgia.crucible.3": "Leve-o à forja. As peças derretem uma a uma e o metal aparece líquido; quando tudo derrete, ele borbulha.",
+  "guide.metallurgia.crucible.3": "Leve-o à forja. As peças derretem uma a uma e o metal aparece líquido; quando tudo derrete, ele borbulha. Só derrete no fogo: no chão, por mais quente que esteja, o que é sólido continua sólido.",
   "guide.metallurgia.crucible.4": "Quente, só com a Tenaz: clique no cadinho para segurar, clique no molde para despejar. Fora do fogo ele esfria e o metal endurece. Com a mão você se queima.",
   "guide.metallurgia.crucible.5": "Passou do limite? Ele racha (3 vezes) e estoura: perde o cadinho e o metal pega fogo. Água esfria na hora, mas pode rachar a cerâmica quente.",
   "guide.metallurgia.crucible.title": "O Cadinho",

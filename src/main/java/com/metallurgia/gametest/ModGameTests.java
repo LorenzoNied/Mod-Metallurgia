@@ -416,6 +416,20 @@ public class ModGameTests {
         });
     }
 
+    /** On the ground a crucible at 5000 °C is near 1500 °C in about 24 s, and what is solid does not melt however hot it is. */
+    @GameTest
+    public void crucibleOnGround(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(BlockPos.ZERO);
+        ItemStack crucible = ModItems.REFRACTORY_CRUCIBLES.get(CrucibleSize.SMALL).toStack();
+        crucible.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(new CrucibleContents.Solid(new ItemStack(Items.RAW_IRON), Metal.IRON, 90, true)), List.of(), 5000, level.getGameTime(), 0, 0, 0, 0));
+        for (int i = 0; i < 20 * 24; i++) Crucibles.tickOnGround(level, pos, crucible);
+        int temperature = Crucibles.contents(crucible).temperature();
+        helper.assertTrue(temperature >= 1100 && temperature <= 2000, "24 s on the ground brings 5000 °C near 1500 °C: " + temperature);
+        helper.assertTrue(Crucibles.contents(crucible).solids().size() == 1, "On the ground nothing melts");
+        helper.succeed();
+    }
+
     /** A crucible follows the fire at its real rate (small 60 °C/s, large 30), speeded up by the forge, and cools at 10 °C/s. */
     @GameTest(maxTicks = 100)
     public void crucibleHeatRate(GameTestHelper helper) {

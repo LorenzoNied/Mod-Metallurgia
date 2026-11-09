@@ -42,7 +42,7 @@ public class GrillBlockEntity extends BlockEntity {
     private static final float NEAR = 8 - HALF / 2, FAR = 8 + HALF / 2;
     public static final float[][] CORNERS = {{NEAR, NEAR}, {FAR, NEAR}, {NEAR, FAR}, {FAR, FAR}};
     /** Where the pieces lie in the fourth corner (pixels in the block). */
-    public static final float[][] PIECE_SPOTS = {{FAR - 2.5F, FAR - 2.5F}, {FAR + 2.5F, FAR - 1.5F}, {FAR - 0.5F, FAR + 2.5F}};
+    public static final float[][] PIECE_SPOTS = {{FAR - 4.75F, FAR - 4.75F}, {FAR + 2.75F, FAR - 3.25F}, {FAR - 1.75F, FAR + 2.75F}};
 
     private final List<ItemStack> crucibles = new ArrayList<>();
     private final List<ItemStack> pieces = new ArrayList<>();
@@ -184,7 +184,7 @@ public class GrillBlockEntity extends BlockEntity {
             }
         }
         for (int i = 0; !cruciblesOnly && i < pieces.size(); i++) {
-            double off = offAim(eye, look, PIECE_SPOTS[i], 3) - 2.5 / 16.0;
+            double off = offAim(eye, look, PIECE_SPOTS[i], 3) - 4 / 16.0;
             if (off < bestOff) {
                 bestOff = off;
                 best = new Aim(true, i);

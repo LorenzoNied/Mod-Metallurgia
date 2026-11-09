@@ -24,8 +24,12 @@ public final class FurnaceConfig {
             .defineInRange("crucibleHeatingRate", 60.0, 0.1, 10000.0);
 
     public static final ModConfigSpec.DoubleValue CRUCIBLE_COOLING_RATE = BUILDER
-            .comment("Degrees Celsius per second a crucible cools down out of the forge (held with tongs, on the ground).")
+            .comment("Degrees Celsius per second a crucible cools down out of the forge (held with tongs).")
             .defineInRange("crucibleCoolingRate", 10.0, 0.1, 10000.0);
+
+    public static final ModConfigSpec.DoubleValue CRUCIBLE_GROUND_COOLING = BUILDER
+            .comment("Share of its heat above the ambient that a crucible set on the ground loses per second (0.05 = 5%: very hot cools fast, then slower).")
+            .defineInRange("crucibleGroundCooling", 0.05, 0.001, 1.0);
 
     public static final ModConfigSpec.IntValue AMBIENT_TEMPERATURE = BUILDER
             .comment("Temperature of a cold forge or crucible, in degrees Celsius.")
