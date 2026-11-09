@@ -49,7 +49,7 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     private float marker(float partialTick) {
         int hammerSpeed = menu.get(ForgingMenu.DATA_HAMMER_SPEED);
         float speed = (0.6F + 0.2F * (difficulty() - 1)) * (hammerSpeed > 0 ? hammerSpeed / 1000F : 1F) // sweeps per second; better hammers slow it
-                * com.metallurgia.forging.SmithSkill.anvilSpeed(menu.get(ForgingMenu.DATA_SKILL_LEVEL)); // and so does skill, from level 5
+                * com.metallurgia.forging.SmithSkill.anvilSpeed(menu.get(ForgingMenu.DATA_SKILL_LEVEL)); // and so does skill, from level 25
         float t = (minecraft.level.getGameTime() + partialTick) / 20F * speed;
         float frac = t - (float) Math.floor(t);
         return frac < 0.5F ? frac * 2 : 2 - frac * 2;

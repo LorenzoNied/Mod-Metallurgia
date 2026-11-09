@@ -40,7 +40,7 @@ import org.jspecify.annotations.Nullable;
 public class SmithingBenchBlockEntity extends BlockEntity {
     public static final int MAX_PARTS = 9, RIVETS = 3, BEAT = 16, WINDOW = 4;
     /** Purity a perfect assembly minigame adds to the parts (Weapon and Tool Bench). */
-    public static final int MAX_FIT_PURITY = 8;
+    public static final int MAX_FIT_PURITY = 4;
 
     private final List<ItemStack> parts = new ArrayList<>();
     private int rivets;          // rivets struck so far

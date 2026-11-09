@@ -18,7 +18,7 @@ import net.minecraft.world.entity.player.Player;
  * Experience: +1 for a good strike, +2 for a perfect one, and for every item assembled
  * 10 per metal level (+15 excellent, +30 masterwork).
  * <p>
- * Every level: +0.5% to all stats of the items you forge and a slightly wider anvil zone.
+ * Every level: +0.5% to all stats of the items you forge. From level 25 the anvil also gets a little easier.
  * Every 10 levels a bonus: 10 - repairs sometimes use no nugget (25%); 20 - +1 purity on perfect
  * strikes; 30 - critical strikes (15%: double purity); 40 - +10% durability on forged items;
  * 50 - grandmaster: another +1 purity on perfect strikes.
@@ -31,26 +31,26 @@ public final class SmithSkill {
 
     /** Experience needed to go from this level to the next one. */
     /** From this level on, each level eases the anvil a little (see anvilZone and anvilSpeed). */
-    public static final int ANVIL_EASE_FROM = 5;
+    public static final int ANVIL_EASE_FROM = 25;
 
-    /** The anvil's hit zone grows 2% a level from level 5 (level 50: +90%). */
+    /** The anvil's hit zone grows 2% a level from level 25 (level 50: +50%). */
     public static float anvilZone(int level) {
         return 1F + 0.02F * Math.max(0, level - ANVIL_EASE_FROM);
     }
 
-    /** The anvil's marker slows 1% a level from level 5 (level 50: 45% slower). */
+    /** The anvil's marker slows 1% a level from level 25 (level 50: 25% slower). */
     public static float anvilSpeed(int level) {
         return 1F - 0.01F * Math.max(0, level - ANVIL_EASE_FROM);
     }
 
-    /** How much wider the good zone is when assembling: the smith's level as on the anvil, and the hammer counts double. */
+    /** How much wider the good zone is when assembling: the smith's level and the hammer, as on the anvil. */
     public static float benchZone(int level, SmithHammerItem.Bonus hammer) {
-        return anvilZone(level) * (1F + 2F * hammer.zone());
+        return anvilZone(level) * (1F + hammer.zone());
     }
 
-    /** How much slower assembling goes (under 1 = slower): the smith's level as on the anvil, and the hammer counts double. */
+    /** How much slower assembling goes (under 1 = slower): the smith's level and the hammer, as on the anvil. */
     public static float benchSpeed(int level, SmithHammerItem.Bonus hammer) {
-        return anvilSpeed(level) * Math.max(0.2F, 1F - 2F * (1F - hammer.speed()));
+        return anvilSpeed(level) * hammer.speed();
     }
 
     public static int xpForNext(int level) {
@@ -113,9 +113,9 @@ public final class SmithSkill {
         return 0.005 * (level - 1);
     }
 
-    /** Extra width of the anvil's target zone (+0.4% per level). */
+    /** Extra width of the anvil's target zone (+0.4% per level from level 25). */
     public static float zoneBonus(int level) {
-        return 0.004F * (level - 1);
+        return 0.004F * Math.max(0, level - ANVIL_EASE_FROM);
     }
 
     /** Extra purity on perfect strikes: +1 from level 20, +2 at level 50. */

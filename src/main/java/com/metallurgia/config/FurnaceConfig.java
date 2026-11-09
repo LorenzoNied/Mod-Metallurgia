@@ -118,6 +118,12 @@ public final class FurnaceConfig {
     public static final ModConfigSpec.IntValue PURITY_GOOD = BUILDER
             .comment("Purity gained by a good hammer strike.")
             .defineInRange("purityGood", 3, -100, 100);
+    public static final ModConfigSpec.IntValue PURITY_REFINING_FROM = BUILDER
+            .comment("From this purity on, only perfect strikes still raise it (by purityRefiningPerfect, with no hammer or skill bonus).")
+            .defineInRange("purityRefiningFrom", 75, 0, 100);
+    public static final ModConfigSpec.IntValue PURITY_REFINING_PERFECT = BUILDER
+            .comment("Purity gained by a perfect strike once the piece has reached purityRefiningFrom.")
+            .defineInRange("purityRefiningPerfect", 3, 0, 100);
     public static final ModConfigSpec.IntValue PURITY_MISS = BUILDER
             .comment("Purity change of a missed strike (negative = lost).")
             .defineInRange("purityMiss", -5, -100, 100);

@@ -588,16 +588,16 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** The mechanical bellows pump by themselves while powered; from smith level 5 the anvil gets easier. */
+    /** The mechanical bellows pump by themselves while powered; from smith level 25 the anvil gets easier. */
     @GameTest(maxTicks = 100)
     public void mechanicalBellows(GameTestHelper helper) {
-        helper.assertTrue(com.metallurgia.forging.SmithSkill.anvilZone(5) == 1F && com.metallurgia.forging.SmithSkill.anvilSpeed(1) == 1F, "Up to level 5: as before");
-        helper.assertTrue(com.metallurgia.forging.SmithSkill.anvilZone(30) > 1.45F && com.metallurgia.forging.SmithSkill.anvilSpeed(30) < 0.8F, "Level 30: wider zone, slower marker");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.anvilZone(25) == 1F && com.metallurgia.forging.SmithSkill.anvilSpeed(15) == 1F && com.metallurgia.forging.SmithSkill.zoneBonus(15) == 0F, "Up to level 25: no relief");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.anvilZone(30) > 1.05F && com.metallurgia.forging.SmithSkill.anvilSpeed(30) < 1F, "Level 30: wider zone, slower marker");
         var none = com.metallurgia.forging.SmithHammerItem.Bonus.NONE;
         var bestHammer = new com.metallurgia.forging.SmithHammerItem.Bonus(0.55F, 0.7F, 2);
         helper.assertTrue(com.metallurgia.forging.SmithSkill.benchZone(1, none) == 1F && com.metallurgia.forging.SmithSkill.benchSpeed(1, none) == 1F, "A beginner with a basic hammer: as before");
-        helper.assertTrue(Math.abs(com.metallurgia.forging.SmithSkill.benchZone(1, bestHammer) - 2.1F) < 0.01F && Math.abs(com.metallurgia.forging.SmithSkill.benchSpeed(1, bestHammer) - 0.4F) < 0.01F, "The hammer counts double at the bench");
-        helper.assertTrue(com.metallurgia.forging.SmithSkill.benchZone(30, none) > 1.45F && com.metallurgia.forging.SmithSkill.benchSpeed(30, none) < 0.8F, "The smith's level eases it too");
+        helper.assertTrue(Math.abs(com.metallurgia.forging.SmithSkill.benchZone(1, bestHammer) - 1.55F) < 0.01F && Math.abs(com.metallurgia.forging.SmithSkill.benchSpeed(1, bestHammer) - 0.7F) < 0.01F, "The hammer counts as on the anvil at the bench");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.benchZone(30, none) > 1.05F && com.metallurgia.forging.SmithSkill.benchSpeed(30, none) < 1F, "The smith's level eases it too");
         BlockPos hearthPos = new BlockPos(1, 1, 1);
         helper.setBlock(hearthPos, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
         helper.setBlock(new BlockPos(2, 1, 1), ModBlocks.TUYERE.get().defaultBlockState());
@@ -1007,6 +1007,29 @@ public class ModGameTests {
         helper.assertTrue(anvil.temperature(level) < before, "A strike should cool the piece");
         helper.assertFalse(anvil.strike(level, 2, 0), "A second strike in the same tick should be refused");
         helper.succeed();
+    }
+
+    /** From 75 purity on, a good strike gives nothing and a perfect one +3, whatever the hammer; below 75 it is still +8. */
+    @GameTest(maxTicks = 40)
+    public void anvilRefining(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(0, 0, 0);
+        helper.setBlock(pos, ModBlocks.FORGING_ANVIL.get().defaultBlockState());
+        var anvil = helper.getBlockEntity(pos, ForgingAnvilBlockEntity.class);
+        ItemStack hot = CastPieces.hot(Metal.IRON, ModRegistries.shapeKey("katana_blade"), new Heat(helper.getLevel().getGameTime(), 1538));
+        hot.set(ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.ROUGH);
+        hot.set(ModDataComponents.PURITY.get(), 75);
+        anvil.setPiece(hot);
+        helper.assertTrue(anvil.strike(helper.getLevel(), 1, 0) && anvil.piece().get(ModDataComponents.PURITY.get()) == 75, "A good strike no longer raises it");
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(anvil.strike(helper.getLevel(), 2, 10) && anvil.piece().get(ModDataComponents.PURITY.get()) == 78, "A perfect one gives +3, with no bonus");
+            ItemStack below = anvil.piece().copy();
+            below.set(ModDataComponents.PURITY.get(), 74);
+            anvil.setPiece(below);
+        });
+        helper.runAfterDelay(10, () -> {
+            helper.assertTrue(anvil.strike(helper.getLevel(), 2, 0) && anvil.piece().get(ModDataComponents.PURITY.get()) == 82, "Below 75 a perfect strike still gives +8");
+            helper.succeed();
+        });
     }
 
     /** The road of a piece: cast → water (rough) → reheated → beaten until forged → assembled; the third miss breaks it. */
@@ -1808,7 +1831,7 @@ public class ModGameTests {
             if (player.getInventory().getItem(i).is(ModItems.FORGED.get(ForgedKind.LONGSWORD).get())) fine = player.getInventory().removeItemNoUpdate(i);
         }
         helper.assertTrue(fine.getOrDefault(ModDataComponents.PURITY.get(), 0) == 30 + com.metallurgia.forging.SmithingBenchBlockEntity.MAX_FIT_PURITY,
-                "The player gets the longsword with 30 + 8 purity, got " + fine.getOrDefault(ModDataComponents.PURITY.get(), 0));
+                "The player gets the longsword with 30 + the assembly bonus, got " + fine.getOrDefault(ModDataComponents.PURITY.get(), 0));
         // The same parts, put together badly.
         bench.addPart(part(Metal.IRON, "longsword_blade", 30, false, 1));
         bench.addPart(part(Metal.COPPER, "guard", 10, false, 1));

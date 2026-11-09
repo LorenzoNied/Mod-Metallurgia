@@ -33,7 +33,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 /**
  * The forging anvil holds one cast piece. A fresh cast must first be cooled (in water) and reheated
  * until red. While the piece is above its working temperature (60% of the melting point by default),
- * each hammer strike in the minigame changes its purity: perfect +8, good +3, miss -5 (config).
+ * each hammer strike in the minigame changes its purity: perfect +8, good +3, miss -5; from 75 on only a perfect one raises it, by +3 (config).
  * Good strikes also beat the impurities out (a perfect one counts twice): after {@link #workNeeded}
  * of them the rough piece is forged and can be assembled. A miss cracks it, and the third crack
  * breaks it into a few nuggets. Every strike also cools the piece a little.
@@ -122,6 +122,11 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         return lastEvent;
     }
 
+    /** The last stretch towards a masterwork: only perfect strikes still raise the purity, and by little. */
+    public boolean refining() {
+        return !holdsForgedItem() && piece.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()) >= FurnaceConfig.PURITY_REFINING_FROM.get();
+    }
+
     /**
      * Applies one hammer strike. quality: 0 = miss, 1 = good, 2 = perfect.
      * extraPurity is added on perfect strikes (better hammers). Returns false if the strike was refused (no hot piece, too cold, or too soon after the last one).
@@ -132,8 +137,8 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         lastStrike = now;
         lastEvent = StrikeEvent.NONE;
         int delta = switch (quality) {
-            case 2 -> FurnaceConfig.PURITY_PERFECT.get() + extraPurity;
-            case 1 -> FurnaceConfig.PURITY_GOOD.get();
+            case 2 -> refining() ? FurnaceConfig.PURITY_REFINING_PERFECT.get() : FurnaceConfig.PURITY_PERFECT.get() + extraPurity;
+            case 1 -> refining() ? 0 : FurnaceConfig.PURITY_GOOD.get();
             default -> FurnaceConfig.PURITY_MISS.get();
         };
         int purity = piece.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get());

@@ -33,8 +33,8 @@ public final class ModForgeTexts {
                 "Made with 4 netherite ingots, alone or as 9 blocks (all 9 must be netherite). It heats and melts 10 times faster. Out of fuel, it cools in about 3 minutes. It takes lava buckets, which light by themselves: 5,000 °C, 2 minutes a bucket, 12 times faster. Water ends the lava. Maximum: 3,750 °C on the 1x1, 5,000 °C on the bed and the grill.");
         g("bellows.mechanical", "Fole Mecânico: encoste na Ventaneira e ligue redstone. Com sinal, ele sopra sozinho uma vez por segundo.",
                 "Mechanical Bellows: put it against the Tuyere and give it redstone. With a signal, it blows by itself once a second.");
-        g("anvil.skill", "Do nível 5 de ferreiro em diante, cada nível aumenta a faixa e deixa o marcador mais lento. No nível 50: faixa quase dobrada e marcador quase na metade.",
-                "From smith level 5 on, each level widens the zone and slows the marker. At level 50: almost twice the zone and almost half the speed.");
+        g("anvil.skill", "Do nível 25 de ferreiro em diante, cada nível aumenta a faixa e deixa o marcador mais lento. No nível 50: faixa cerca de 65% maior e marcador 25% mais lento.",
+                "From smith level 25 on, each level widens the zone and slows the marker. At level 50: a zone about 65% wider and a marker 25% slower.");
         k("block.metallurgia.forge_grill", "Grelha da Forja", "Forge Grill");
         k("block.metallurgia.forge_pulley", "Roldana", "Pulley");
         k("block.metallurgia.forge_crank", "Manivela", "Crank");
@@ -141,8 +141,8 @@ public final class ModForgeTexts {
         g("crucible.5", "Passou do limite? Ele racha 3 vezes e estoura: você perde o cadinho e o metal pega fogo. Água esfria na hora, mas pode rachar a cerâmica.",
                 "Past its limit? It cracks 3 times and bursts: you lose the crucible and the metal catches fire. Water cools it at once, but may crack ceramic.");
 
-        g("assembly.skill", "Do nível 5 de ferreiro em diante, montar fica mais fácil. Um martelo melhor ajuda ainda mais: faixa maior e tudo mais lento.",
-                "From smith level 5 on, assembling gets easier. A better hammer helps even more: a bigger zone and everything slower.");
+        g("assembly.skill", "Do nível 25 de ferreiro em diante, montar fica um pouco mais fácil. Um martelo melhor também ajuda: faixa maior e tudo mais lento.",
+                "From smith level 25 on, assembling gets a little easier. A better hammer helps too: a bigger zone and everything slower.");
         g("forges.title", "As Forjas", "The Forges");
         g("netherite_forge.title", "Forja de Netherita", "Netherite Forge");
         g("forges.build", "Como montar", "How to build it");

@@ -101,7 +101,7 @@ public class ForgingMenu extends AbstractContainerMenu {
         if (!SmithHammerItem.isHammer(hammer)) return false;
         int skill = SmithSkill.level(player);
         int extra = SmithHammerItem.bonus(hammer, level.registryAccess()).extraPurity() + SmithSkill.perfectBonus(skill);
-        boolean critical = buttonId == 2 && skill >= 30 && level.getRandom().nextFloat() < 0.15F; // skill level 30 perk
+        boolean critical = buttonId == 2 && skill >= 30 && !anvil.refining() && level.getRandom().nextFloat() < 0.15F; // skill level 30 perk
         if (critical) extra += com.metallurgia.config.FurnaceConfig.PURITY_PERFECT.get();
         boolean struck = anvil.holdsForgedItem()
                 ? anvil.repairStrike(level, player, buttonId)

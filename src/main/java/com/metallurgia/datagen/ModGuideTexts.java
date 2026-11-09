@@ -98,8 +98,8 @@ public final class ModGuideTexts {
 
         t("anvil.title", "Bigorna e Qualidade", "Anvil and Quality");
         t("anvil.1", "Reaqueça a Peça Bruta nas brasas até ficar vermelha. Ponha na bigorna e clique com o martelo.", "Reheat the Raw Piece on the embers until it glows red. Put it on the anvil and click with the hammer.");
-        t("anvil.2", "Clique ou aperte Espaço no amarelo. Perfeito: +8 de pureza. Bom: +3. Erro: −5 e uma trinca. Na 3ª trinca a peça quebra e sobra metade do metal em pepitas.",
-                "Click or press Space on the yellow. Perfect: +8 purity. Good: +3. Miss: −5 and a crack. At the 3rd crack the piece breaks and half the metal is left as nuggets.");
+        t("anvil.2", "Clique ou aperte Espaço no amarelo. Perfeito: +8 de pureza. Bom: +3. De 75 em diante só o Perfeito sobe: +3, sem bônus. Erro: −5 e uma trinca. Na 3ª trinca a peça quebra e sobra metade do metal em pepitas.",
+                "Click or press Space on the yellow. Perfect: +8 purity. Good: +3. From 75 on only Perfect raises it: +3, no bonus. Miss: −5 and a crack. At the 3rd crack the piece breaks and half the metal is left as nuggets.");
         t("anvil.5", "Cada golpe bom tira impurezas; o perfeito vale 2. Barra zerada: a peça fica Forjada. Só peça forjada vai para a bancada. Metais duros pedem mais golpes.",
                 "Each good strike removes impurities; a perfect one counts as 2. Bar empty: the piece is Forged. Only forged pieces go to the bench. Hard metals take more strikes.");
         t("anvil.3", "Pureza: Rústica abaixo de 20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Esfriou? Reaqueça na forja ou na grelha. A peça começa a esfriar assim que sai do fogo. Do 4º reaquecimento em diante, cada um tira 2 de pureza.",
@@ -112,13 +112,13 @@ public final class ModGuideTexts {
                 "Armor, chainmail, crowns, halos, horns, wings, horse armor, horseshoes and accessories are assembled here. It takes 2 blocks. Put the parts on top and click with the hammer.");
         t("armor_bench.2", "Encaixe as placas no contorno. Depois os rebites acendem em lugares e tempos imprevisíveis: clique antes de apagar. Rápido é perfeito. Na cota de malha, os anéis vão se ligando.",
                 "Fit the plates on the outline. Then the rivets light up at unpredictable places and times: click before they go out. Quick is perfect. In chainmail, the rings link one to the next.");
-        t("armor_bench.3", "Metais duros apagam os rebites mais rápido. Montagem perfeita: +8 de pureza. Malfeita: rebites frouxos, até −10% de durabilidade.",
-                "Hard metals put rivets out faster. Perfect assembly: +8 purity. Poor: loose rivets, up to −10% durability.");
+        t("armor_bench.3", "Metais duros apagam os rebites mais rápido. Montagem perfeita: +4 de pureza. Malfeita: rebites frouxos, até −10% de durabilidade.",
+                "Hard metals put rivets out faster. Perfect assembly: +4 purity. Poor: loose rivets, up to −10% durability.");
         t("assembly.title", "Bancada de Armas e Ferramentas", "Weapon and Tool Bench");
         t("assembly.1", "A bancada ocupa 2 blocos. Clique nela com cada parte forjada. Com a mão vazia, você tira a última.",
                 "The bench takes 2 blocks. Click it with each forged part. An empty hand takes the last one back.");
-        t("assembly.2", "Com as partes certas, clique com o martelo. Arraste cada parte até o contorno e crave 3 pinos no amarelo. Perfeita: +8 de pureza. Malfeita: até −10% de durabilidade.",
-                "With the right parts, click with the hammer. Drag each part to its outline and drive 3 pins on the yellow. Perfect: +8 purity. Poor: up to −10% durability.");
+        t("assembly.2", "Com as partes certas, clique com o martelo. Arraste cada parte até o contorno e crave 3 pinos no amarelo. Perfeita: +4 de pureza. Malfeita: até −10% de durabilidade.",
+                "With the right parts, click with the hammer. Drag each part to its outline and drive 3 pins on the yellow. Perfect: +4 purity. Poor: up to −10% durability.");
         t("assembly.3", "O metal da peça principal decide os números. A qualidade multiplica. Endurecer na água dá +10% de durabilidade. Somados, esses bônus param em ×1,6.", "The main part's metal sets the numbers. Quality multiplies them. Hardening in water gives +10% durability. Together, these bonuses stop at x1.6.");
 
         t("weapons.title", "Armas", "Weapons");
