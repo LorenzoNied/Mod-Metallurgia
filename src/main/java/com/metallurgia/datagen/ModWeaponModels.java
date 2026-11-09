@@ -72,7 +72,7 @@ final class ModWeaponModels {
 
     /** Drawn in one picture, all of it metal (no separate handle and head: textures/item/forged/<kind>.png). */
     private static final Set<String> ONE_PICTURE = Set.of("double_blade", "cleaver", "scythe", "lance", "trident", "tongs",
-            "helmet", "boots", "mail_coif", "mail_boots", "samurai_helmet", "halo", "wings");
+            "helmet", "boots", "mail_coif", "mail_boots", "samurai_helmet", "halo");
     /** Icon models already written in each datagen run (keyed by its model output): the basic copper hammer and tongs share them with the forged ones. */
     private static final java.util.Map<Object, Set<Identifier>> WRITTEN = new java.util.WeakHashMap<>();
 

@@ -65,7 +65,6 @@ public enum ForgedKind {
         MAIL_BOOTS(EquipmentSlot.FEET, "mail_boots", 3, 13),
 
     // ---- fantasy pieces (legendary metals only) ----
-    WINGS(EquipmentSlot.CHEST, "wings", 1, 16),       // chestplate with wings: glides like an elytra
     CROWN(EquipmentSlot.HEAD, "crown", 0, 11),        // +2 hearts
     HALO(EquipmentSlot.HEAD, "halo", 0, 11),          // regeneration
     HORNS(EquipmentSlot.HEAD, "horns", 0, 11),        // strength
@@ -77,7 +76,7 @@ public enum ForgedKind {
     }
 
     public boolean isFantasy() {
-        return this == WINGS || this == CROWN || this == HALO || this == HORNS || this == SCEPTER;
+        return this == CROWN || this == HALO || this == HORNS || this == SCEPTER;
     }
 
     /** Chainmail pieces: less armor, more speed, their own look. */

@@ -968,7 +968,7 @@ public class ModGameTests {
         helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.SHOVEL, Metal.BRONZE, worked, false), "...not the bronze ones");
         helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.CHESTPLATE, Metal.IRON, worked, false), "...and not the armor");
         helper.assertTrue(com.metallurgia.guide.GuideRecipes.knownMetals(registries, ForgedKind.SHOVEL, worked, false).equals(List.of(Metal.IRON)), "Only iron shovels are known");
-        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.WINGS, Metal.IGNITE, worked, false), "Fantasy pieces need a legendary metal");
+        helper.assertFalse(com.metallurgia.guide.GuideRecipes.knows(registries, ForgedKind.CROWN, Metal.IGNITE, worked, false), "Fantasy pieces need a legendary metal");
         helper.succeed();
     }
 
@@ -1448,7 +1448,7 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Legendary metals: need pickaxe level 6, tier 5 and a refractory crucible; fantasy pieces only in legendary metals; wings glide; resolvite hits harder when hurt. */
+    /** Legendary metals: need pickaxe level 6, tier 5 and a refractory crucible; fantasy pieces only in legendary metals; resolvite hits harder when hurt. */
     @GameTest
     public void legendaryMetals(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
@@ -1456,10 +1456,6 @@ public class ModGameTests {
         helper.assertTrue(props.tier() == 5 && props.meltingPoint() > 3500 && props.meltingPoint() < com.metallurgia.config.FurnaceConfig.REFRACTORY_LIMIT.get(),
                 "Ignite is tier 5 and melts above 3,500 °C, in a refractory crucible");
         helper.assertTrue(Metal.IGNITE.tier() == MiningTier.ASTRAL, "Legendary ores need a level 6 pickaxe");
-        ItemStack ironWings = AssemblyRecipe.find(List.of(part(Metal.IRON, "plate", 30, false, 4), new ItemStack(Items.PHANTOM_MEMBRANE, 2), new ItemStack(Items.IRON_NUGGET, 2)), registries);
-        helper.assertTrue(ironWings == null, "No iron wings: fantasy pieces need a legendary metal");
-        ItemStack wings = AssemblyRecipe.find(List.of(part(Metal.FULGURITE, "plate", 30, false, 4), new ItemStack(Items.PHANTOM_MEMBRANE, 2), new ItemStack(Items.IRON_NUGGET, 2)), registries);
-        helper.assertTrue(wings != null && wings.has(net.minecraft.core.component.DataComponents.GLIDER), "Fulgurite wings glide");
         var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         helper.assertFalse(com.metallurgia.forging.SmithSkill.canWork(player, Metal.IGNITE), "A level 1 smith cannot work ignite");
         helper.assertTrue(com.metallurgia.forging.SmithSkill.canWork(player, Metal.IRON), "...but can work iron");

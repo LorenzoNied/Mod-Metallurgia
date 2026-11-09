@@ -32,7 +32,7 @@ public class ModItemTagsProvider extends FabricTagsProvider<Item> {
                 case SHOVEL -> ItemTags.SHOVELS;
                 case HOE -> ItemTags.HOES;
                                 case HELMET, MAIL_COIF, CROWN, HALO, HORNS -> ItemTags.HEAD_ARMOR;
-                                case CHESTPLATE, MAIL_SHIRT, WINGS -> ItemTags.CHEST_ARMOR;
+                                case CHESTPLATE, MAIL_SHIRT -> ItemTags.CHEST_ARMOR;
                 case LEGGINGS, MAIL_LEGGINGS -> ItemTags.LEG_ARMOR;
                 case BOOTS, MAIL_BOOTS -> ItemTags.FOOT_ARMOR;
                                                 case TONGS, SHIELD, HORSE_ARMOR, HORSESHOES, SCEPTER -> null;

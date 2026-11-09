@@ -289,7 +289,7 @@ public final class LegendWords {
                 case PIKE, HALBERD, GLAIVE, SCYTHE, FORGED_TRIDENT, LANCE -> POLE;
                 case SHIELD -> SHIELD;
                 case HORSE_ARMOR, HORSESHOES -> HORSE;
-                case CROWN, HALO, HORNS, WINGS, SCEPTER, SAMURAI_MASK -> REGALIA;
+                case CROWN, HALO, HORNS, SCEPTER, SAMURAI_MASK -> REGALIA;
                 default -> ARMOR;
             };
         }
@@ -337,7 +337,6 @@ public final class LegendWords {
             case MAIL_SHIRT -> new Name("Camisa de Malha", Gender.F, "Mail Shirt");
             case MAIL_LEGGINGS -> new Name("Calças de Malha", Gender.FP, "Mail Leggings");
             case MAIL_BOOTS -> new Name("Botas de Malha", Gender.FP, "Mail Boots");
-            case WINGS -> new Name("Asas", Gender.FP, "Wings");
             case CROWN -> new Name("Coroa", Gender.F, "Crown");
             case HALO -> new Name("Auréola", Gender.F, "Halo");
             case HORNS -> new Name("Chifres", Gender.MP, "Horns");

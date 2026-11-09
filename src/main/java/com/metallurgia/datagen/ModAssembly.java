@@ -92,7 +92,6 @@ public final class ModAssembly {
             }
         }
         // Fantasy pieces (legendary metals only, checked in AssemblyRecipe).
-        add(context, ForgedKind.WINGS, "plate", 4, item(Items.PHANTOM_MEMBRANE, 2), rivets(2));
         add(context, ForgedKind.CROWN, "plate", 2, item(Items.DIAMOND, 1), rivets(2));
         add(context, ForgedKind.HALO, "plate", 1, item(Items.GLOWSTONE_DUST, 2));
         add(context, ForgedKind.HORNS, "plate", 2, item(Items.BONE, 2));

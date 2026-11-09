@@ -114,8 +114,6 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
         }
         ForgedKind kind = forged.kind();
         String variant = kind.isSamurai() ? kind.id : kind.isMail() ? "mail" : kind.isFantasy() ? kind.id : "plate";
-        // The legacy chest item still glides; its built-in wings yield to a chosen cosmetic pair.
-        if(kind==ForgedKind.WINGS&&!state.isInvisible&&CosmeticFitPose.wingEquipped(state))variant="plate";
         List<Plate> plates = design.variants().getOrDefault(variant, design.plates());
         var keyMap=keys.get(metal);String[] pair=keyMap.get(variant);
         if(pair==null){pair=new String[]{metal.id()+"/"+variant+"/false",metal.id()+"/"+variant+"/true"};keyMap.put(variant,pair);}
