@@ -65,6 +65,9 @@ public final class FurnaceConfig {
     public static final ModConfigSpec.IntValue NETHERITE_GRILL_MAX = BUILDER
             .comment("Hottest the grill over a netherite 3x3 bed gets, in degrees Celsius.")
             .defineInRange("netheriteGrillMax", 5000, 1, 100000);
+    public static final ModConfigSpec.DoubleValue NETHERITE_OUT_OF_FUEL_COOLING = BUILDER
+            .comment("Share of its heat above the ambient that a netherite forge with no fuel loses per second (0.02 = 2%: very hot cools fast, then slower).")
+            .defineInRange("netheriteOutOfFuelCooling", 0.02, 0.001, 1.0);
 
     public static final ModConfigSpec.DoubleValue VARIATION_SPREAD = BUILDER
             .comment("How far (up or down) the strength and durability of Excellent and Masterwork items vary when made (0.08 = 8%).")

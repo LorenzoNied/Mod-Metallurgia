@@ -395,7 +395,7 @@ public class ModGameTests {
         netherite.ignite(); // lava needs no flint
         stone.light(helper.getLevel());
         helper.assertTrue(netherite.isLit(), "Lava lights by itself");
-        // Two kept unlit, both set to 1000 °C: the netherite one loses much less heat.
+        // Two kept unlit, both set to 1000 °C: out of fuel the netherite one loses its heat faster (2% a second).
         BlockPos coolStone = new BlockPos(1, 1, 4), coolNetherite = new BlockPos(4, 1, 4);
         helper.setBlock(coolStone, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
         helper.setBlock(coolNetherite, ModBlocks.NETHERITE_HEARTH.get().defaultBlockState());
@@ -406,7 +406,7 @@ public class ModGameTests {
         helper.runAfterDelay(100, () -> {
             helper.assertTrue(netherite.temperature() > stone.temperature() * 5, "Heats much faster: " + netherite.temperature() + " vs " + stone.temperature());
             int stoneLoss = 1000 - stoneCooling.temperature(), netheriteLoss = 1000 - netheriteCooling.temperature();
-            helper.assertTrue(netheriteLoss > 0 && netheriteLoss * 5 < stoneLoss, "Cools much slower: lost " + netheriteLoss + " vs " + stoneLoss);
+            helper.assertTrue(netheriteLoss > stoneLoss, "Out of fuel it cools fast: lost " + netheriteLoss + " vs " + stoneLoss);
             helper.assertTrue(netherite.meltSpeed() == com.metallurgia.config.FurnaceConfig.LAVA_MELTING.get() && netheriteCooling.meltSpeed() == com.metallurgia.config.FurnaceConfig.NETHERITE_MELTING.get() && stone.meltSpeed() == 1,
                     "12x on lava, 10x on anything else, 1x in stone");
             netheriteCooling.setTemperature(6000);

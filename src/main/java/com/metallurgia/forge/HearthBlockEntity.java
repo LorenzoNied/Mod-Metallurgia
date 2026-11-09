@@ -41,7 +41,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  */
 public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     public static final int MAX_FUEL = 8, MAX_BED_FUEL = 64, MAX_ASH = 8;
-    /** A netherite forge heats this many times faster and cools this many times slower. */
+    /** A netherite forge heats this many times faster and, while it has a fire, cools this many times slower (out of fuel it loses heat fast). */
     public static final double NETHERITE_HEATING = 10.0, NETHERITE_COOLING = 0.1;
     /** Cast pieces reheating on the embers: one on a lone hearth, three in the middle of a bed. */
     public static final int MAX_PIECES = 1, MAX_BED_PIECES = 3;
@@ -115,6 +115,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         boolean netherite = isNetherite();
         double perSecond = target > temperature
                 ? FurnaceConfig.HEATING_RATE.get() * Math.max(0.4, burnTemperature / 1600.0) * (bellows > 0 ? 1.5 : 1.0) * (netherite ? NETHERITE_HEATING : 1.0)
+                : netherite && !(lit && burnTime > 0) ? Math.max(FurnaceConfig.COOLING_RATE.get() * NETHERITE_COOLING, (temperature - ambient) * FurnaceConfig.NETHERITE_OUT_OF_FUEL_COOLING.get())
                 : FurnaceConfig.COOLING_RATE.get() * (netherite ? NETHERITE_COOLING : 1.0);
         float rate = (float) perSecond / 20F;
         temperature += Math.max(-rate, Math.min(rate, target - temperature));
