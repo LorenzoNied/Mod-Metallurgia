@@ -62,7 +62,7 @@ public class SmithingBenchBlock extends BaseEntityBlock {
                     net.minecraft.network.chat.Component.translatable(other.blockKey())).withStyle(net.minecraft.ChatFormatting.YELLOW));
         } else if (preview == null) {
             player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.not_ready").withStyle(net.minecraft.ChatFormatting.RED));
-        } else if (!SmithSkill.canWork(player, preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
+        } else if (!SmithSkill.canWork(player, SmithSkill.Craft.of(station), preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
             player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.skill.too_low",
                     SmithSkill.requiredLevel(preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))).withStyle(net.minecraft.ChatFormatting.RED));
         } else {

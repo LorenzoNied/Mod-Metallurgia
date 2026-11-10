@@ -26,7 +26,7 @@ import net.minecraft.world.item.Items;
  */
 public final class GuideBook {
     public sealed interface Block permits Heading, Text, Recipe, Diagram, Image, Showcase, Assembly, Animation, Note, MaterialPage, Progress, Locked,
-            Recipes, AlloyHints, GemRecipes, WingRecipes {}
+            Recipes, AlloyHints, GemRecipes, WingRecipes, Crafts {}
 
     /** A smith's note written by hand in the margin: it shows once the player reaches that smith level ("guide.metallurgia.note.&lt;key&gt;"). */
     public record Note(String key, int level) implements Block {}
@@ -45,6 +45,9 @@ public final class GuideBook {
     public record GemRecipes() implements Block {}
     /** All the wings in one bench recipe, going through the materials. */
     public record WingRecipes() implements Block {}
+
+    /** The player's crafts and their levels. */
+    public record Crafts() implements Block {}
 
     /** How much of the manual the player has filled: materials found, chapters open. */
     public record Progress() implements Block {}
@@ -130,7 +133,7 @@ public final class GuideBook {
             new Section("start", List.of("intro", "progress", "ores", "materials", "crushing")),
             new Section("forge", List.of("forge", "heat", "crucible", "forges", "netherite_forge", "bellows", "alloys", "legendary", "fusions")),
             new Section("anvil", List.of("molds", "casting", "anvil", "tempering", "damascus", "sharpening", "repair")),
-            new Section("assembly", List.of("parts", "assembly", "armor_bench", "chainmail", "skill", "mark")),
+            new Section("assembly", List.of("parts", "assembly", "armor_bench", "chainmail", "skill", "crafts", "mark")),
             new Section("items", List.of("tools", "weapons", "armor", "gear", "arrows", "archery", "gems", "cosmetics", "runes", "combat", "skills")),
             new Section("extras", List.of("orders", "decor", "display", "recycling", "all_recipes")));
 
@@ -213,6 +216,7 @@ public final class GuideBook {
             chapter("sharpening", () -> new ItemStack(Items.GRINDSTONE), text("sharpening.1"), animation("anim_sharpening", 3, 59, 53), text("sharpening.2"), text("sharpening.3")),
             chapter("repair", () -> ModItems.NUGGETS.get(Metal.STEEL).toStack(), text("repair.1"), animation("anim_repair", 3, 57, 61), text("repair.2")),
             chapter("skill", () -> ModItems.SMITH_HAMMER.toStack(), text("skill.1"), animation("anim_skill", 3, 63, 63), text("skill.2")),
+            chapter("crafts", () -> new ItemStack(Items.GRINDSTONE), text("crafts.1"), new Crafts()),
             chapter("mark", () -> new ItemStack(Items.NAME_TAG), text("mark.1"), animation("anim_masterwork", 3, 49, 53), text("mark.2"), text("mark.variation")),
             chapter("combat", () -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack(), text("combat.1"), text("combat.2"), note("combat", 5)),
             chapter("skills", () -> ModItems.FORGED.get(ForgedKind.KATANA).toStack(), text("skills.1"), text("skills.2"), text("skills.3"), text("skills.5"), text("skills.6"), text("skills.7")),

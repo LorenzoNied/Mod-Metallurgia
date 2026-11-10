@@ -124,7 +124,17 @@ public final class ModMechanicTexts {
 
         // ---- smith skill ----
         k("gui.metallurgia.forging.skill", "Ferreiro nível %s", "Smith level %s");
-        k("metallurgia.skill.level_up", "Você subiu para ferreiro nível %s!", "You reached smith level %s!");
+        k("gui.metallurgia.forging.craft_skill", "%s nível %s", "%s level %s");
+        k("metallurgia.craft.weaponsmith", "Armeiro de Armas", "Weaponsmith");
+        k("metallurgia.craft.armorsmith", "Armeiro de Armaduras", "Armorsmith");
+        k("metallurgia.craft.bowyer", "Arqueiro", "Bowyer");
+        k("metallurgia.craft.sharpener", "Afiador", "Sharpener");
+        k("metallurgia.craft.lapidary", "Lapidador", "Lapidary");
+        k("guide.metallurgia.crafts.level", "Nível %s · %s%% para o próximo", "Level %s · %s%% to the next");
+        g("crafts.title", "Ofícios", "Crafts");
+        g("crafts.1", "Cada ofício tem seu nível, de 1 a 50. Armeiro de Armas: armas e ferramentas. Armeiro de Armaduras: armaduras, malha e acessórios. Arqueiro: arcos e bestas. Na bigorna conta o ofício da peça (placas e anéis: armaduras; braços de arco: arqueiro). Afiador: sobe afiando; faixa verde maior e mais lenta. Lapidador: sobe lapidando; a pedra perde menos vida e nasce mais pura.",
+                "Each craft has its own level, 1 to 50. Weaponsmith: weapons and tools. Armorsmith: armor, mail and accessories. Bowyer: bows and crossbows. On the anvil the piece's craft counts (plates and rings: armor; bow limbs: bowyer). Sharpener: rises by sharpening; a wider, slower green band. Lapidary: rises by cutting; the stone loses less life and comes out purer.");
+        k("metallurgia.skill.level_up", "Você subiu para %s nível %s!", "You reached %s level %s!");
         k("metallurgia.skill.critical", "Golpe crítico! Pureza em dobro", "Critical strike! Double purity");
         k("metallurgia.skill.perk.10", "Nível 10: às vezes o conserto não gasta pepita.", "Level 10: repairs sometimes use no nugget.");
         k("metallurgia.skill.perk.20", "Nível 20: +1 de pureza nos golpes perfeitos.", "Level 20: +1 purity on perfect strikes.");
@@ -132,8 +142,8 @@ public final class ModMechanicTexts {
         k("metallurgia.skill.perk.40", "Nível 40: +10% de durabilidade no que você forja.", "Level 40: +10% durability on what you forge.");
         k("metallurgia.skill.perk.50", "Nível 50: Grão-Mestre Ferreiro! +1 de pureza a mais.", "Level 50: Grandmaster Smith! Another +1 purity.");
         g("skill.title", "Habilidade de Ferreiro", "Smithing Skill");
-        g("skill.1", "Você ganha experiência com bons golpes na bigorna e com cada peça montada. O nível vai de 1 a 50 e aparece na bigorna.",
-                "You gain experience from good anvil strikes and each piece assembled. The level goes from 1 to 50 and shows at the anvil.");
+        g("skill.1", "Cada ofício (armas, armaduras, arcos) ganha experiência com bons golpes na bigorna e com cada peça montada. O nível vai de 1 a 50 e aparece na bigorna. Veja todos em Ofícios.",
+                "Each craft (weapons, armor, bows) gains experience from good anvil strikes and each piece assembled. The level goes from 1 to 50 and shows at the anvil. See them all in Crafts.");
         g("skill.2", "Cada nível: +0,5% em todos os status do que você forja e zona da bigorna maior.\nNível 10: conserto às vezes sem gastar pepita\nNível 20: +1 de pureza no perfeito\nNível 30: golpe crítico (pureza em dobro)\nNível 40: +10% de durabilidade\nNível 50: Grão-Mestre, +1 de pureza a mais",
                 "Every level: +0.5% to all stats of what you forge and a wider anvil zone.\nLevel 10: repairs sometimes free\nLevel 20: +1 purity on perfect\nLevel 30: critical strikes (double purity)\nLevel 40: +10% durability\nLevel 50: Grandmaster, another +1 purity");
         steps("anim_skill",

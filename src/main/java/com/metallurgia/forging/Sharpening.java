@@ -90,6 +90,7 @@ public final class Sharpening {
      */
     public static Component apply(ItemStack stack, int edge, boolean overheated, Player smith, InteractionHand hand) {
         edge = Math.max(0, Math.min(100, edge));
+        if (edge >= MIN_EDGE) SmithSkill.addXp(smith, SmithSkill.Craft.SHARPENING, 1 + edge / 10); // the sharpener learns
         boolean piece = sharpenablePiece(stack);
         if (overheated) {
             stack.remove(ModDataComponents.TEMPER.get());

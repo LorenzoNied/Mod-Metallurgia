@@ -65,7 +65,7 @@ public class ForgingAnvilBlock extends BaseEntityBlock {
             if (level instanceof ServerLevel serverLevel) {
                 if (anvil.piece().isEmpty()) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.anvil.empty").withStyle(ChatFormatting.RED));
-                                } else if (!SmithSkill.canWork(player, anvil.piece().get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
+                                } else if (!SmithSkill.canWork(player, SmithSkill.Craft.ofPiece(anvil.piece()), anvil.piece().get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(anvil.piece().get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))).withStyle(ChatFormatting.RED));
                 } else if (anvil.needsQuench()) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.anvil.needs_quench").withStyle(ChatFormatting.RED));
@@ -74,7 +74,7 @@ public class ForgingAnvilBlock extends BaseEntityBlock {
                             .withStyle(ChatFormatting.RED));
                 } else {
                     SmithHammerItem.Bonus hammerBonus = SmithHammerItem.bonus(stack, serverLevel.registryAccess());
-                    int skill = SmithSkill.level(player); // a better smith gets a wider zone
+                    int skill = SmithSkill.level(player, SmithSkill.Craft.ofPiece(anvil.piece())); // a better smith gets a wider zone
                     SmithHammerItem.Bonus bonus = new SmithHammerItem.Bonus(hammerBonus.zone() + SmithSkill.zoneBonus(skill), hammerBonus.speed(), hammerBonus.extraPurity());
                     player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new ForgingMenu(id, inventory, anvil, bonus),
                             Component.translatable(anvil.holdsForgedItem() ? "container.metallurgia.repairing" : "container.metallurgia.forging")));

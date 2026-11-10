@@ -65,7 +65,7 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
         this.data = new SimpleContainerData(DATA_COUNT);
         data.set(DATA_DIFFICULTY, tier);
         data.set(DATA_STATION, bench.station().ordinal());
-        int skill = SmithSkill.level(inventory.player);
+        int skill = SmithSkill.level(inventory.player, SmithSkill.Craft.of(bench.station()));
         SmithHammerItem.Bonus hammer = SmithHammerItem.bonus(inventory.player.getMainHandItem(), level.registryAccess());
         data.set(DATA_ZONE, Math.round(SmithSkill.benchZone(skill, hammer) * 1000));
         data.set(DATA_SPEED, Math.round(SmithSkill.benchSpeed(skill, hammer) * 1000));

@@ -14,9 +14,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * The player's smithing skill, level 1 to {@link #MAX_LEVEL}, saved on the player (kept on death).
- * Experience: +1 for a good strike, +2 for a perfect one, and for every item assembled
- * 10 per metal level (+15 excellent, +30 masterwork).
+ * The player's crafts ({@link Craft}): weaponsmith, armorsmith, bowyer, sharpener and lapidary, each with its own level
+ * 1 to {@link #MAX_LEVEL}, saved on the player (kept on death). A smith's experience: +1 for a good strike, +2 for a
+ * perfect one (in the craft of the piece on the anvil), and for every item assembled 10 per metal level (+15 excellent,
+ * +30 masterwork) in the craft of its bench. The sharpener learns at the grindstone, the lapidary at the Lapidary Table.
  * <p>
  * Every level: +0.5% to all stats of the items you forge. From level 25 the anvil also gets a little easier.
  * Every 10 levels a bonus: 10 - repairs sometimes use no nugget (25%); 20 - +1 purity on perfect
@@ -26,8 +27,58 @@ import net.minecraft.world.entity.player.Player;
 public final class SmithSkill {
     public static final int MAX_LEVEL = 50;
 
+    /** The old single smithing skill: kept registered so old saves load quietly; no longer used (every craft starts at 1). */
     public static final AttachmentType<Integer> XP = AttachmentRegistry.create(
             Identifier.fromNamespaceAndPath(Metallurgia.MODID, "smith_xp"), builder -> builder.persistent(Codec.INT).copyOnDeath());
+
+    /** The crafts a player can learn. */
+    public enum Craft {
+        WEAPONS("weaponsmith"), ARMOR("armorsmith"), ARCHERY("bowyer"), SHARPENING("sharpener"), LAPIDARY("lapidary");
+
+        public final String id;
+
+        Craft(String id) {
+            this.id = id;
+        }
+
+        public net.minecraft.network.chat.Component displayName() {
+            return net.minecraft.network.chat.Component.translatable("metallurgia.craft." + id);
+        }
+
+        /** The three smithing crafts get the perks every 10 levels. */
+        public boolean smithing() {
+            return this == WEAPONS || this == ARMOR || this == ARCHERY;
+        }
+
+        /** The craft of a bench: weapons and tools, armor, or bows. */
+        public static Craft of(BenchStation station) {
+            return switch (station) {
+                case WEAPONS -> WEAPONS;
+                case ARMOR -> ARMOR;
+                case ARCHERY -> ARCHERY;
+            };
+        }
+
+        /** The craft that beats this piece on the anvil: by its mold (plates and rings: armor; bow limbs: bows), or, for a finished item, by its bench. */
+        public static Craft ofPiece(net.minecraft.world.item.ItemStack piece) {
+            if (piece.getItem() instanceof ForgedItem || piece.getItem() instanceof ForgedBowItem || piece.getItem() instanceof ForgedCrossbowItem
+                    || piece.getItem() instanceof com.metallurgia.accessory.AccessoryItem) {
+                return of(BenchStation.of(piece.getItem()));
+            }
+            var shape = piece.get(com.metallurgia.registry.ModDataComponents.MOLD_SHAPE.get());
+            return switch (shape == null ? "" : shape.identifier().getPath()) {
+                case "plate", "rings", "chain_link", "clasp" -> ARMOR;
+                case "bow_limb" -> ARCHERY;
+                default -> WEAPONS;
+            };
+        }
+    }
+
+    public static final AttachmentType<java.util.Map<String, Integer>> CRAFTS = AttachmentRegistry.create(
+            Identifier.fromNamespaceAndPath(Metallurgia.MODID, "crafts"), builder -> builder
+                    .persistent(Codec.unboundedMap(Codec.STRING, Codec.INT)).copyOnDeath()
+                    .syncWith(net.minecraft.network.codec.ByteBufCodecs.map(java.util.HashMap::new, net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8,
+                            net.minecraft.network.codec.ByteBufCodecs.VAR_INT), net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.targetOnly()));
 
     /** Experience needed to go from this level to the next one. */
     /** From this level on, each level eases the anvil a little (see anvilZone and anvilSpeed). */
@@ -65,12 +116,19 @@ public final class SmithSkill {
         return 30 + 10 * level;
     }
 
-    public static int xp(Player player) {
-        return player.getAttachedOrElse(XP, 0);
+    public static int xp(Player player, Craft craft) {
+        return player.getAttachedOrElse(CRAFTS, java.util.Map.of()).getOrDefault(craft.id, 0);
     }
 
-    public static int level(Player player) {
-        return levelOf(xp(player));
+    public static int level(Player player, Craft craft) {
+        return levelOf(xp(player, craft));
+    }
+
+    /** The player's best craft level (the book's notes open with it). */
+    public static int highest(Player player) {
+        int best = 1;
+        for (Craft craft : Craft.values()) best = Math.max(best, level(player, craft));
+        return best;
     }
 
     public static int levelOf(int xp) {
@@ -83,8 +141,8 @@ public final class SmithSkill {
     }
 
     /** Progress towards the next level, 0-1000. */
-    public static int progress(Player player) {
-        int xp = xp(player), level = 1;
+    public static int progress(Player player, Craft craft) {
+        int xp = xp(player, craft), level = 1;
         while (level < MAX_LEVEL && xp >= xpForNext(level)) {
             xp -= xpForNext(level);
             level++;
@@ -92,14 +150,16 @@ public final class SmithSkill {
         return level >= MAX_LEVEL ? 1000 : xp * 1000 / xpForNext(level);
     }
 
-    public static void addXp(Player player, int amount) {
+    public static void addXp(Player player, Craft craft, int amount) {
         if (amount <= 0 || player.level().isClientSide()) return;
-        int before = level(player);
-        player.setAttached(XP, xp(player) + amount);
-        int after = level(player);
+        int before = level(player, craft);
+        java.util.Map<String, Integer> all = new java.util.HashMap<>(player.getAttachedOrElse(CRAFTS, java.util.Map.of()));
+        all.merge(craft.id, amount, Integer::sum);
+        player.setAttached(CRAFTS, all);
+        int after = level(player, craft);
         if (after > before && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.sendSystemMessage(Component.translatable("metallurgia.skill.level_up", after).withStyle(ChatFormatting.GOLD));
-            if (after % 10 == 0) serverPlayer.sendSystemMessage(Component.translatable("metallurgia.skill.perk." + after).withStyle(ChatFormatting.YELLOW));
+            serverPlayer.sendSystemMessage(Component.translatable("metallurgia.skill.level_up", craft.displayName(), after).withStyle(ChatFormatting.GOLD));
+            if (after % 10 == 0 && craft.smithing()) serverPlayer.sendSystemMessage(Component.translatable("metallurgia.skill.perk." + after).withStyle(ChatFormatting.YELLOW));
             serverPlayer.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.4F);
         }
     }
@@ -107,8 +167,8 @@ public final class SmithSkill {
     /** Legendary metals can only be worked by a smith of at least this level. */
     public static final int LEGENDARY_LEVEL = 30;
 
-    public static boolean canWork(Player player, com.metallurgia.metal.Metal metal) {
-        return metal == null || !metal.isLegendary() || player.isCreative() || level(player) >= requiredLevel(metal);
+    public static boolean canWork(Player player, Craft craft, com.metallurgia.metal.Metal metal) {
+        return metal == null || !metal.isLegendary() || player.isCreative() || level(player, craft) >= requiredLevel(metal);
     }
 
     /** Smith level a metal needs: legendary metals 30, fusions 40. */

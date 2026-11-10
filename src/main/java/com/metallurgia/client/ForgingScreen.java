@@ -327,7 +327,8 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     private void drawSkill(GuiGraphicsExtractor graphics, int x, int y, int w) {
         int skill = menu.get(ForgingMenu.DATA_SKILL_LEVEL), progress = menu.get(ForgingMenu.DATA_SKILL_PROGRESS);
         if (skill <= 0) return;
-        graphics.text(font, Component.translatable("gui.metallurgia.forging.skill", skill), x, y, 0xFFFFD060, false);
+        int craft = Mth.clamp(menu.get(ForgingMenu.DATA_CRAFT), 0, SmithSkill.Craft.values().length - 1);
+        graphics.text(font, Component.translatable("gui.metallurgia.forging.craft_skill", SmithSkill.Craft.values()[craft].displayName(), skill), x, y, 0xFFFFD060, false);
         graphics.fill(x, y + 10, x + w, y + 12, 0xFF222222);
         graphics.fill(x, y + 10, x + w * progress / 1000, y + 12, 0xFFFFD060);
     }

@@ -252,7 +252,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         Metal metal = piece.get(ModDataComponents.CAST_METAL.get());
         Item nugget = metal == null ? null : CastPieces.nugget(metal);
         if (nugget == null) return false;
-        boolean freeNugget = SmithSkill.level(player) >= 10 && level.getRandom().nextFloat() < 0.25F; // skill level 10 perk
+        boolean freeNugget = SmithSkill.level(player, SmithSkill.Craft.ofPiece(piece)) >= 10 && level.getRandom().nextFloat() < 0.25F; // skill level 10 perk
         if (!player.isCreative() && !freeNugget) {
             int slot = player.getInventory().findSlotMatchingItem(new ItemStack(nugget));
             if (slot < 0) return false;

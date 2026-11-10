@@ -1433,9 +1433,14 @@ public class ModGameTests {
     @GameTest
     public void smithSkill(GameTestHelper helper) {
         var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
-        helper.assertTrue(com.metallurgia.forging.SmithSkill.level(player) == 1, "A new smith is level 1");
-        com.metallurgia.forging.SmithSkill.addXp(player, com.metallurgia.forging.SmithSkill.xpForNext(1));
-        helper.assertTrue(com.metallurgia.forging.SmithSkill.level(player) == 2, "Enough experience: level 2");
+        var weapons = com.metallurgia.forging.SmithSkill.Craft.WEAPONS;
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.level(player, weapons) == 1, "A new smith is level 1");
+        com.metallurgia.forging.SmithSkill.addXp(player, weapons, com.metallurgia.forging.SmithSkill.xpForNext(1));
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.level(player, weapons) == 2, "Enough experience: level 2");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.level(player, com.metallurgia.forging.SmithSkill.Craft.ARMOR) == 1, "Each craft has its own level");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.Craft.ofPiece(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("plate"))) == com.metallurgia.forging.SmithSkill.Craft.ARMOR
+                && com.metallurgia.forging.SmithSkill.Craft.ofPiece(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("bow_limb"))) == com.metallurgia.forging.SmithSkill.Craft.ARCHERY
+                && com.metallurgia.forging.SmithSkill.Craft.ofPiece(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("katana_blade"))) == weapons, "The anvil counts the piece's craft");
         helper.assertTrue(com.metallurgia.forging.SmithSkill.levelOf(1_000_000) == com.metallurgia.forging.SmithSkill.MAX_LEVEL, "The level stops at 50");
         var registries = helper.getLevel().registryAccess();
         List<ItemStack> grid = List.of(part(Metal.IRON, "longsword_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(ModItems.LEATHER_GRIP.get()));
@@ -1512,8 +1517,8 @@ public class ModGameTests {
                 "Ignite is tier 5 and melts above 3,500 °C, in a refractory crucible");
         helper.assertTrue(Metal.IGNITE.tier() == MiningTier.ASTRAL, "Legendary ores need a level 6 pickaxe");
         var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
-        helper.assertFalse(com.metallurgia.forging.SmithSkill.canWork(player, Metal.IGNITE), "A level 1 smith cannot work ignite");
-        helper.assertTrue(com.metallurgia.forging.SmithSkill.canWork(player, Metal.IRON), "...but can work iron");
+        helper.assertFalse(com.metallurgia.forging.SmithSkill.canWork(player, com.metallurgia.forging.SmithSkill.Craft.WEAPONS, Metal.IGNITE), "A level 1 smith cannot work ignite");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.canWork(player, com.metallurgia.forging.SmithSkill.Craft.WEAPONS, Metal.IRON), "...but can work iron");
         var zombie = helper.spawn(net.minecraft.world.entity.EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
         player.setHealth(2);
         float hurt = com.metallurgia.forging.LegendaryPowers.onHit(player, zombie, Metal.RESOLVITE, 10F);

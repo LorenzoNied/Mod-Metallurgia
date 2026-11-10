@@ -123,7 +123,7 @@ public class LapidaryTableBlockEntity extends BlockEntity {
             return Component.translatable(clean ? "lapidary.metallurgia.clean" : "lapidary.metallurgia.chip", strikes, CUTS);
         }
         // Finished: the cut piece (like a cast piece of the gem, with the cut's quality as purity, plus the smith's level).
-        purity = Gems.cutPurity(purity, com.metallurgia.forging.SmithSkill.level(player));
+        purity = Gems.cutPurity(purity, com.metallurgia.forging.SmithSkill.level(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY));
         ItemStack piece = CastPieces.cold(gem, ModRegistries.shapeKey(cutId()));
         piece.set(ModDataComponents.PURITY.get(), purity);
         piece.set(ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.FORGED); // cutting works a gem like the anvil works metal

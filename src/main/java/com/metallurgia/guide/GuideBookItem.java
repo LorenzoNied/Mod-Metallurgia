@@ -43,7 +43,7 @@ public class GuideBookItem extends Item {
             });
         }
         if (player == null) return new OpenGuidePayload(entries, 99, true, List.of(), List.of(), java.util.Map.of(), java.util.Map.of());
-        return new OpenGuidePayload(entries, com.metallurgia.forging.SmithSkill.level(player), player.isCreative(),
+        return new OpenGuidePayload(entries, com.metallurgia.forging.SmithSkill.highest(player), player.isCreative(),
                 GuideProgress.discovered(player), GuideProgress.seen(player),
                 player.getAttachedOrElse(GuideProgress.FOUND_AT, java.util.Map.of()), player.getAttachedOrElse(GuideProgress.NOTES, java.util.Map.of()));
     }

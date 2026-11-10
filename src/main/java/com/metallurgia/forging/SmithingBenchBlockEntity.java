@@ -89,7 +89,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
     /** What the parts make (with the smith's skill), or null. */
     public @Nullable ItemStack result(Player smith) {
         if (level == null || parts.isEmpty()) return null;
-        return AssemblyRecipe.find(parts, level.registryAccess(), SmithSkill.level(smith), station());
+        return AssemblyRecipe.find(parts, level.registryAccess(), SmithSkill.level(smith, SmithSkill.Craft.of(station())), station());
     }
 
     /** Which recipes this bench makes (bows at the Archery Bench, armor at the Armor Bench...). */
@@ -115,10 +115,10 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         ItemStack preview = result(smith);
         if (preview == null) return Component.translatable("metallurgia.bench.not_ready").withStyle(ChatFormatting.RED);
         Metal metal = preview.get(ModDataComponents.CAST_METAL.get());
-        if (!SmithSkill.canWork(smith, metal)) return Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(metal)).withStyle(ChatFormatting.RED);
+        if (!SmithSkill.canWork(smith, SmithSkill.Craft.of(station()), metal)) return Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(metal)).withStyle(ChatFormatting.RED);
         if (beatStart < 0) beatStart = level.getGameTime();
         // A better smith and a better hammer have longer to hit the beat (at most about four fifths of it).
-        int window = Math.min(BEAT * 3 / 8, Math.round(WINDOW * SmithSkill.benchZone(SmithSkill.level(smith), SmithHammerItem.bonus(smith.getMainHandItem(), level.registryAccess()))));
+        int window = Math.min(BEAT * 3 / 8, Math.round(WINDOW * SmithSkill.benchZone(SmithSkill.level(smith, SmithSkill.Craft.of(station())), SmithHammerItem.bonus(smith.getMainHandItem(), level.registryAccess()))));
         boolean perfect = onBeat(level.getGameTime(), window);
         rivets++;
         if (perfect) bonusPurity += 2;
@@ -156,7 +156,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
             }
             boosted.add(copy);
         }
-        ItemStack item = AssemblyRecipe.find(boosted, level.registryAccess(), SmithSkill.level(smith), station());
+        ItemStack item = AssemblyRecipe.find(boosted, level.registryAccess(), SmithSkill.level(smith, SmithSkill.Craft.of(station())), station());
         if (item == null) return false;
         if (loose > 0 && item.has(net.minecraft.core.component.DataComponents.MAX_DAMAGE)) item.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,
                 Math.max(1, Math.round(item.getMaxDamage() * (1 - 0.05F * loose))));
@@ -164,7 +164,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         MakersMark.apply(item, smith, level, worldPosition);
                 if (item.has(ModDataComponents.CAST_METAL.get()) && item.has(ModDataComponents.PURITY.get())) {
             int metalLevel = ForgedStats.metalLevel(level.registryAccess(), item.get(ModDataComponents.CAST_METAL.get()));
-            SmithSkill.addXp(smith, SmithSkill.assemblyXp(metalLevel, Quality.of(item.getOrDefault(ModDataComponents.PURITY.get(), 0))));
+            SmithSkill.addXp(smith, SmithSkill.Craft.of(station()), SmithSkill.assemblyXp(metalLevel, Quality.of(item.getOrDefault(ModDataComponents.PURITY.get(), 0))));
         }
         parts.clear();
         restart();

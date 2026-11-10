@@ -34,11 +34,14 @@ public class ForgingMenu extends AbstractContainerMenu {
     public static final int DATA_WORK_NEEDED = 12;   // points that forge it (see ForgingAnvilBlockEntity.workNeeded)
     public static final int DATA_CRACKS = 13;        // missed strikes; it breaks at MAX_CRACKS
     public static final int DATA_FORGED = 14;        // 1 once the impurities are out
-    public static final int DATA_COUNT = 15;
+    public static final int DATA_CRAFT = 15;         // SmithSkill.Craft ordinal of the piece
+    public static final int DATA_COUNT = 16;
 
     private final @Nullable ForgingAnvilBlockEntity anvil;
     /** The smith's level when the minigame opened (server side): a skilled smith's piece cools slower. */
     private final int skill;
+    /** Which craft this piece belongs to (its experience and level). */
+    private final SmithSkill.Craft craft;
     private final ContainerData data;
 
     // Client side
@@ -46,6 +49,7 @@ public class ForgingMenu extends AbstractContainerMenu {
         super(ModMenus.FORGING.get(), containerId);
         this.anvil = null;
         this.skill = 1;
+        this.craft = SmithSkill.Craft.WEAPONS;
         this.data = new SimpleContainerData(DATA_COUNT);
         addDataSlots(data);
     }
@@ -54,7 +58,8 @@ public class ForgingMenu extends AbstractContainerMenu {
     public ForgingMenu(int containerId, Inventory inventory, ForgingAnvilBlockEntity anvil, SmithHammerItem.Bonus hammer) {
         super(ModMenus.FORGING.get(), containerId);
         this.anvil = anvil;
-        this.skill = SmithSkill.level(inventory.player);
+        this.craft = SmithSkill.Craft.ofPiece(anvil.piece());
+        this.skill = SmithSkill.level(inventory.player, craft);
         ServerLevel level = (ServerLevel) anvil.getLevel();
         this.data = new ContainerData() {
             @Override
@@ -70,8 +75,9 @@ public class ForgingMenu extends AbstractContainerMenu {
                     case DATA_HAMMER_BONUS -> Math.round(hammer.zone() * 1000);
                     case DATA_HAMMER_SPEED -> Math.round(hammer.speed() * 1000);
                     case DATA_STREAK -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.STREAK.get(), 0);
-                    case DATA_SKILL_LEVEL -> SmithSkill.level(inventory.player);
-                    case DATA_SKILL_PROGRESS -> SmithSkill.progress(inventory.player);
+                    case DATA_SKILL_LEVEL -> SmithSkill.level(inventory.player, craft);
+                    case DATA_SKILL_PROGRESS -> SmithSkill.progress(inventory.player, craft);
+                    case DATA_CRAFT -> craft.ordinal();
                     case DATA_HAS_PIECE -> piece.isEmpty() ? 0 : anvil.holdsForgedItem() ? 2 : 1;
                     case DATA_WORK -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.WORK.get(), 0);
                     case DATA_WORK_NEEDED -> ForgingAnvilBlockEntity.workNeeded(anvil.difficulty(level));
@@ -113,7 +119,7 @@ public class ForgingMenu extends AbstractContainerMenu {
         }
         ItemStack hammer = player.getMainHandItem();
         if (!SmithHammerItem.isHammer(hammer)) return false;
-        int skill = SmithSkill.level(player);
+        int skill = SmithSkill.level(player, craft);
         int extra = SmithHammerItem.bonus(hammer, level.registryAccess()).extraPurity() + SmithSkill.perfectBonus(skill);
         boolean critical = buttonId == 2 && skill >= 30 && !anvil.refining() && level.getRandom().nextFloat() < 0.15F; // skill level 30 perk
         if (critical) extra += com.metallurgia.config.FurnaceConfig.PURITY_PERFECT.get();
@@ -121,7 +127,7 @@ public class ForgingMenu extends AbstractContainerMenu {
                 ? anvil.repairStrike(level, player, buttonId)
                 : anvil.strike(level, buttonId, extra, 1F - SmithSkill.ease(skill));
         if (struck) {
-            SmithSkill.addXp(player, buttonId); // good +1, perfect +2
+            SmithSkill.addXp(player, craft, buttonId); // good +1, perfect +2
             if (critical && !anvil.holdsForgedItem()) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.skill.critical"));
             switch (anvil.lastEvent()) {
                 case FORGED -> player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.anvil.forged")

@@ -110,13 +110,15 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
     // ---- the band ----
 
     private float bandCenter(float partialTick) {
-        float speed = 1F + 0.25F * (menu.difficulty() - 1);
+        // A skilled sharpener: the band wanders slower (level 50: about half as fast).
+        float speed = (1F + 0.25F * (menu.difficulty() - 1)) * (1F - 0.01F * (menu.skill() - 1));
         float t = (ticks + partialTick) * speed;
         return Mth.clamp(0.5F + 0.24F * Mth.sin(t * 0.045F) + 0.11F * Mth.sin(t * 0.13F + 1F), 0.05F, 0.95F);
     }
 
     private float bandHalf() {
-        return Math.max(0.07F, 0.19F - 0.025F * (menu.difficulty() - 1));
+        // ...and is wider (level 50: about twice as wide).
+        return Math.min(0.4F, Math.max(0.07F, 0.19F - 0.025F * (menu.difficulty() - 1)) * (1F + 0.02F * (menu.skill() - 1)));
     }
 
     private int gaugeTop() {

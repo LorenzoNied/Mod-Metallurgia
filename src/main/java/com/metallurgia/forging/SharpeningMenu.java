@@ -27,7 +27,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class SharpeningMenu extends AbstractContainerMenu {
     public static final int DATA_DIFFICULTY = 0; // metal tier: a narrower, faster green band
-    public static final int DATA_COUNT = 1;
+    public static final int DATA_SKILL = 1;      // the sharpener's level: a wider, slower green band
+    public static final int DATA_COUNT = 2;
     /** Added to the edge in the button id when the steel overheated. */
     public static final int OVERHEATED = 101;
     /** Sent while the blade is pressed on the stone: the smith's arm moves and sparks fly, for everyone to see. */
@@ -62,6 +63,7 @@ public class SharpeningMenu extends AbstractContainerMenu {
         }
         this.data = new SimpleContainerData(DATA_COUNT);
         data.set(DATA_DIFFICULTY, tier);
+        data.set(DATA_SKILL, SmithSkill.level(inventory.player, SmithSkill.Craft.SHARPENING));
         addSlots();
         addDataSlots(data);
     }
@@ -89,6 +91,11 @@ public class SharpeningMenu extends AbstractContainerMenu {
     /** The blade being sharpened (client side: as the server sent it). */
     public ItemStack blade() {
         return shown.getItem(0);
+    }
+
+    /** The sharpener's level (client side: as the server sent it). */
+    public int skill() {
+        return Math.max(1, data.get(DATA_SKILL));
     }
 
     public int difficulty() {

@@ -502,6 +502,7 @@ public class GuideScreen extends Screen {
                     }
                     case GuideBook.Locked locked -> layoutLocked(layout, locked.chapter());
                     case GuideBook.Progress progress -> layoutProgress(layout);
+                    case GuideBook.Crafts crafts -> layoutCrafts(layout);
                     case GuideBook.MaterialPage page -> layoutMaterial(layout, page.metal());
                     case GuideBook.Recipes list -> layoutRecipes(layout, list.kinds());
                     case GuideBook.GemRecipes gems -> layoutGemRecipes(layout);
@@ -531,6 +532,19 @@ public class GuideScreen extends Screen {
     }
 
     /** Smith level, how many materials and chapters are open (never how many there are), what the next level opens, the materials found. */
+    /** The player's five crafts: level and how far to the next one. */
+    private void layoutCrafts(Layout layout) {
+        if (minecraft.player == null) return;
+        layout.y += 4;
+        for (var craft : com.metallurgia.forging.SmithSkill.Craft.values()) {
+            int craftLevel = com.metallurgia.forging.SmithSkill.level(minecraft.player, craft);
+            int progress = com.metallurgia.forging.SmithSkill.progress(minecraft.player, craft) / 10;
+            layout.place(LINE + 2, y -> new HeadingLine(craft.displayName(), y));
+            layout.text(Component.translatable("guide.metallurgia.crafts.level", craftLevel, progress));
+            layout.y += 3;
+        }
+    }
+
     private void layoutProgress(Layout layout) {
         List<Metal> found = java.util.Arrays.stream(Metal.values()).filter(m -> m.kind() != Metal.Kind.ADDITIVE && (creative || discovered.contains(m.id()))).toList();
         long open = shown.stream().filter(c -> !c.material() && !c.locked()).count();
