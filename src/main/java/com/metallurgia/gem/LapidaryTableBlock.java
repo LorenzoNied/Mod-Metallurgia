@@ -29,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  * The Lapidary Table (gems never go in the furnace).
  * - Right-click with a rough gem: puts one on the table (one kind at a time, up to 9).
  * - Sneak + right-click with an empty hand: the next cut (plate, guard, blades...).
- * - Right-click with the chisel: one strike, on the sparkle for a clean cut; 5 strikes finish the piece.
+ * - Right-click with the chisel: the cutting minigame, on the table itself (see LapidaryMenu).
  * - Right-click with an empty hand: takes the gems back.
  */
 public class LapidaryTableBlock extends BaseEntityBlock {
@@ -51,7 +51,7 @@ public class LapidaryTableBlock extends BaseEntityBlock {
 
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide() ? null : createTickerHelper(type, ModBlockEntities.LAPIDARY_TABLE.get(), LapidaryTableBlockEntity::serverTick);
+        return null; // no rhythm any more: the cut is a minigame
     }
 
     @Override
@@ -60,8 +60,14 @@ public class LapidaryTableBlock extends BaseEntityBlock {
         if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof LapidaryTableBlockEntity table)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (stack.is(ModItems.CHISEL.get())) {
             if (level instanceof ServerLevel server) {
-                player.sendOverlayMessage(table.strike(server, player));
-                stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+                if (table.gem() == null) {
+                    player.sendOverlayMessage(Component.translatable("lapidary.metallurgia.empty"));
+                } else if (!table.ready(server.registryAccess())) {
+                    player.sendOverlayMessage(Component.translatable("lapidary.metallurgia.need", Gems.cost(server.registryAccess(), table.cutId()), table.cutName()));
+                } else {
+                    player.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventory, p) -> new LapidaryMenu(id, inventory, table),
+                            Component.translatable("container.metallurgia.lapidary")));
+                }
             }
             return InteractionResult.SUCCESS;
         }

@@ -31,5 +31,8 @@ public final class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<MetalworkingMenu>> METALWORKING =
             MENUS.register("metalworking", () -> new MenuType<>(MetalworkingMenu::new, FeatureFlags.VANILLA_SET));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<com.metallurgia.gem.LapidaryMenu>> LAPIDARY =
+            MENUS.register("lapidary", () -> new MenuType<>(com.metallurgia.gem.LapidaryMenu::new, FeatureFlags.VANILLA_SET));
+
     private ModMenus() {}
 }

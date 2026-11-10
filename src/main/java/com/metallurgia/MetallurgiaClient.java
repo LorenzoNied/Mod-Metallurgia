@@ -133,6 +133,7 @@ public class MetallurgiaClient implements ClientModInitializer {
         MenuScreens.register(ModMenus.FORGING.get(), ForgingScreen::new);
         MenuScreens.register(ModMenus.SMITHING_BENCH.get(), WeaponBenchScreen::new);
         MenuScreens.register(ModMenus.SHARPENING.get(), com.metallurgia.client.SharpeningScreen::new);
+        MenuScreens.register(ModMenus.LAPIDARY.get(), com.metallurgia.client.LapidaryScreen::new);
         MenuScreens.register(ModMenus.METALWORKING.get(), MetalworkingScreen::new);
     }
 

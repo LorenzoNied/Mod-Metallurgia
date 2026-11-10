@@ -122,7 +122,13 @@ public class LapidaryTableBlockEntity extends BlockEntity {
             changed();
             return Component.translatable(clean ? "lapidary.metallurgia.clean" : "lapidary.metallurgia.chip", strikes, CUTS);
         }
-        // Finished: the cut piece (like a cast piece of the gem, with the cut's quality as purity, plus the smith's level).
+        return deliver(level, player);
+    }
+
+    /** The cut is done: the piece (like a cast piece of the gem, the cut's quality as purity, plus the lapidary's level) drops on the table. */
+    private Component deliver(ServerLevel level, Player player) {
+        int cost = Gems.cost(level.registryAccess(), cutId());
+        double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 1.05, z = worldPosition.getZ() + 0.5;
         purity = Gems.cutPurity(purity, com.metallurgia.forging.SmithSkill.level(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY));
         ItemStack piece = CastPieces.cold(gem, ModRegistries.shapeKey(cutId()));
         piece.set(ModDataComponents.PURITY.get(), purity);
@@ -130,11 +136,38 @@ public class LapidaryTableBlockEntity extends BlockEntity {
         Containers.dropItemStack(level, x, y, z, piece);
         level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 1.2F);
         Component done = Component.translatable("lapidary.metallurgia.done", cutName(), purity);
+        com.metallurgia.forging.SmithSkill.addXp(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY, 2 + purity / 10);
         gems -= cost;
         if (gems == 0) gem = null;
         resetCut();
         changed();
         return done;
+    }
+
+    /**
+     * The cutting minigame is over: the stone's life left and the precision (0-100 each) make the cut's quality, from
+     * {@link #START_PURITY} up. Returns null if the table no longer has what the cut needs.
+     */
+    public @Nullable Component finishCut(ServerLevel level, Player player, int life, int precision) {
+        if (!ready(level.registryAccess())) return null;
+        purity = START_PURITY + Math.round(70F * (Math.max(0, Math.min(100, life)) + Math.max(0, Math.min(100, precision))) / 200F);
+        return deliver(level, player);
+    }
+
+    /** The stone's life ran out: it breaks, and only half the rough stones of the cut come back. */
+    public Component breakCut(ServerLevel level, Player player) {
+        if (!ready(level.registryAccess())) return Component.translatable("lapidary.metallurgia.empty");
+        int cost = Gems.cost(level.registryAccess(), cutId()), back = cost / 2;
+        Metal kind = gem;
+        gems -= cost;
+        if (gems == 0) gem = null;
+        if (back > 0) player.getInventory().placeItemBackInInventory(new ItemStack(Gems.rough(kind), back), net.minecraft.util.Prediction.SERVER_ONLY);
+        level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 0.6F);
+        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Gems.rough(kind)), worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
+                worldPosition.getZ() + 0.5, 16, 0.2, 0.05, 0.2, 0.12);
+        resetCut();
+        changed();
+        return Component.translatable("lapidary.metallurgia.broke", back).withStyle(net.minecraft.ChatFormatting.RED);
     }
 
     /** With enough gems for the cut, a sparkle marks the rhythm. */

@@ -1009,6 +1009,33 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** The cutting minigame's end: a clean cut drops a fine piece and teaches the lapidary; a broken stone gives half back. */
+    @GameTest
+    public void lapidaryMinigame(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.LAPIDARY_TABLE.get().defaultBlockState());
+        var table = helper.getBlockEntity(pos, com.metallurgia.gem.LapidaryTableBlockEntity.class);
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        ItemStack rough = new ItemStack(com.metallurgia.gem.Gems.rough(Metal.RUBY), 9);
+        while (table.addGem(rough)) rough.shrink(1);
+        int cost = com.metallurgia.gem.Gems.cost(helper.getLevel().registryAccess(), table.cutId());
+        helper.assertTrue(table.ready(helper.getLevel().registryAccess()), "Enough stones for the cut");
+        int before = table.gems();
+        helper.assertTrue(table.finishCut(helper.getLevel(), player, 100, 100) != null && table.gems() == before - cost, "A clean cut uses the stones");
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.xp(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY) > 0, "The lapidary learns");
+        if (table.ready(helper.getLevel().registryAccess())) {
+            int left = table.gems();
+            table.breakCut(helper.getLevel(), player);
+            helper.assertTrue(table.gems() == left - cost, "A broken stone takes the cut's stones");
+            int back = 0;
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                if (player.getInventory().getItem(i).is(com.metallurgia.gem.Gems.rough(Metal.RUBY))) back += player.getInventory().getItem(i).getCount();
+            }
+            helper.assertTrue(back == cost / 2, "Half of them come back, got " + back);
+        }
+        helper.succeed();
+    }
+
     /** A skilled smith: a piece cools less on each strike and keeps its heat longer while being worked. */
     @GameTest
     public void smithKeepsHeat(GameTestHelper helper) {

@@ -237,6 +237,11 @@ public final class ModMechanicTexts {
         k("block.metallurgia.lapidary_table", "Mesa de Lapidação", "Lapidary Table");
         k("item.metallurgia.chisel", "Cinzel", "Chisel");
         k("lapidary.metallurgia.empty", "Coloque pedras brutas na mesa primeiro", "Put rough gems on the table first");
+        k("lapidary.metallurgia.broke", "A pedra quebrou! Voltaram %s pedras brutas.", "The stone broke! %s rough stones came back.");
+        k("container.metallurgia.lapidary", "Mesa de Lapidação", "Lapidary Table");
+        k("gui.metallurgia.lapidary.help", "Segure o clique e siga a faixa verde com o mouse", "Hold the click and follow the green band with the mouse");
+        k("gui.metallurgia.lapidary.progress", "Lapidação %s%%", "Cut %s%%");
+        k("gui.metallurgia.lapidary.life", "Vida da pedra %s%%", "Stone's life %s%%");
         k("lapidary.metallurgia.need", "Precisa de %s pedras para: %s", "Needs %s gems for: %s");
         k("lapidary.metallurgia.clean", "Corte limpo! (%s/%s)", "Clean cut! (%s/%s)");
         k("lapidary.metallurgia.chip", "A pedra lascou... (%s/%s)", "The stone chipped... (%s/%s)");
@@ -247,7 +252,7 @@ public final class ModMechanicTexts {
         g("gems.title", "Pedras e Cristais", "Gems and Crystals");
         g("gems.0", "Gema é pedra preciosa ou cristal. Não é metal e não vira lingote. Pedras: Jade, Rubi, Safira, Topázio, Esmeralda, Ametista e Quartzo. Cristais: Etéreo, Sangue, Vazio, Solar, Glacial e Espiritual. Cristais só entram no cadinho para fazer fusão.",
                 "A gem is a precious stone or a crystal. It is not a metal and makes no ingots. Stones: Jade, Ruby, Sapphire, Topaz, Emerald, Amethyst and Quartz. Crystals: Ethereal, Blood, Void, Solar, Glacial and Spirit. Crystals only go in the crucible for a fusion.");
-        g("gems.1", "Pedras são lapidadas, não derretidas. Coloque pedras brutas na Mesa de Lapidação e bata com o Cinzel no brilho: 5 golpes fazem a peça. No brilho: +8 de pureza. Fora dele: −4. Começa em 30 e soma 1 por nível de ferreiro. 100 só no nível 30, com 5 cortes limpos.",
+        g("gems.1", "Pedras são lapidadas, não derretidas. Coloque pedras brutas na Mesa de Lapidação e clique com o Cinzel: a câmera desce e a pedra raspa na mesa. Segure o clique e siga a faixa verde da barra à direita. Fora dela a pedra lasca e perde vida (barra de baixo). Sem vida, ela quebra e só metade das pedras volta. A pureza começa em 30, sobe com a vida e a precisão, e soma 1 por nível de Lapidador.",
                 "Stones are cut, not melted. Put rough stones on the Lapidary Table and strike with the Chisel on the shine: 5 strikes make the piece. On the shine: +8 purity. Off it: −4. It starts at 30 and adds 1 per smith level. 100 only at level 30, with 5 clean cuts.");
         g("gems.2", "Trocar o corte: agachado, mão vazia, clique na mesa. Sem agachar, a mão vazia pega as pedras de volta. Cada 90 mB da peça gasta 1 pedra. Monte as peças como as de metal.",
                 "To change the cut: sneak and click the table with an empty hand. Not sneaking, an empty hand takes the stones back. Each 90 mB of the piece uses 1 stone. Assemble the pieces like metal ones.");
