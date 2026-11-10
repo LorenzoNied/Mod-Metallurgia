@@ -142,8 +142,8 @@ public final class ModMechanicTexts {
         k("metallurgia.skill.perk.40", "Nível 40: +10% de durabilidade no que você forja.", "Level 40: +10% durability on what you forge.");
         k("metallurgia.skill.perk.50", "Nível 50: Grão-Mestre Ferreiro! +1 de pureza a mais.", "Level 50: Grandmaster Smith! Another +1 purity.");
         g("skill.title", "Habilidade de Ferreiro", "Smithing Skill");
-        g("skill.1", "Cada ofício (armas, armaduras, arcos) ganha experiência com bons golpes na bigorna e com cada peça montada. O nível vai de 1 a 50 e aparece na bigorna. Veja todos em Ofícios.",
-                "Each craft (weapons, armor, bows) gains experience from good anvil strikes and each piece assembled. The level goes from 1 to 50 and shows at the anvil. See them all in Crafts.");
+        g("skill.1", "Cada ofício (armas, armaduras, arcos) ganha experiência com cada golpe na bigorna e com cada peça montada. Até os erros ensinam um pouco. O nível vai de 1 a 50 e aparece na bigorna. Veja todos em Ofícios.",
+                "Each craft (weapons, armor, bows) gains experience from every anvil strike and each piece assembled. Even mistakes teach a little. The level goes from 1 to 50 and shows at the anvil. See them all in Crafts.");
         g("skill.2", "Cada nível: +0,5% em todos os status do que você forja e zona da bigorna maior.\nNível 10: conserto às vezes sem gastar pepita\nNível 20: +1 de pureza no perfeito\nNível 30: golpe crítico (pureza em dobro)\nNível 40: +10% de durabilidade\nNível 50: Grão-Mestre, +1 de pureza a mais",
                 "Every level: +0.5% to all stats of what you forge and a wider anvil zone.\nLevel 10: repairs sometimes free\nLevel 20: +1 purity on perfect\nLevel 30: critical strikes (double purity)\nLevel 40: +10% durability\nLevel 50: Grandmaster, another +1 purity");
         steps("anim_skill",

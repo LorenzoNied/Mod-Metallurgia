@@ -15,7 +15,7 @@ import net.minecraft.world.entity.player.Player;
 
 /**
  * The player's crafts ({@link Craft}): weaponsmith, armorsmith, bowyer, sharpener and lapidary, each with its own level
- * 1 to {@link #MAX_LEVEL}, saved on the player (kept on death). A smith's experience: +1 for a good strike, +2 for a
+ * 1 to {@link #MAX_LEVEL}, saved on the player (kept on death). Mistakes teach too, a little. A smith's experience: +1 for a miss, +2 for a good strike, +3 for a
  * perfect one (in the craft of the piece on the anvil), and for every item assembled 10 per metal level (+15 excellent,
  * +30 masterwork) in the craft of its bench. The sharpener learns at the grindstone, the lapidary at the Lapidary Table.
  * <p>

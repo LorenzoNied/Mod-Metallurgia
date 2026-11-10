@@ -1068,7 +1068,7 @@
   "guide.metallurgia.sharpening.3": "Pressing heats the steel: let go before the bar fills, or the piece loses its temper. 100% edge: +3 damage for 40 hits (80 on Damascus).",
   "guide.metallurgia.sharpening.title": "Sharpening",
   "guide.metallurgia.shields.1": "Forged shields block like the vanilla one. The stronger the metal, the less time an axe disables the shield.",
-  "guide.metallurgia.skill.1": "Each craft (weapons, armor, bows) gains experience from good anvil strikes and each piece assembled. The level goes from 1 to 50 and shows at the anvil. See them all in Crafts.",
+  "guide.metallurgia.skill.1": "Each craft (weapons, armor, bows) gains experience from every anvil strike and each piece assembled. Even mistakes teach a little. The level goes from 1 to 50 and shows at the anvil. See them all in Crafts.",
   "guide.metallurgia.skill.2": "Every level: +0.5% to all stats of what you forge and a wider anvil zone.\nLevel 10: repairs sometimes free\nLevel 20: +1 purity on perfect\nLevel 30: critical strikes (double purity)\nLevel 40: +10% durability\nLevel 50: Grandmaster, another +1 purity",
   "guide.metallurgia.skill.title": "Smithing Skill",
   "guide.metallurgia.skills.1": "Every forged weapon has a skill. Hold left-click for 1 s and let go; for 2.5 s it is stronger. The metal gives the element: Fire burns, Ice freezes, Lightning calls bolts, Light shoots lasers, Shadow opens a black hole, Water pushes, Wind throws up, Earth shakes, Life heals, Blood steals life, Arcane deals magic damage, Will gives a shield.",

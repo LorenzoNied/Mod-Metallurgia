@@ -127,7 +127,7 @@ public class ForgingMenu extends AbstractContainerMenu {
                 ? anvil.repairStrike(level, player, buttonId)
                 : anvil.strike(level, buttonId, extra, 1F - SmithSkill.ease(skill));
         if (struck) {
-            SmithSkill.addXp(player, craft, buttonId); // good +1, perfect +2
+            SmithSkill.addXp(player, craft, buttonId + 1); // miss +1, good +2, perfect +3: even a mistake (or a piece that breaks) teaches a little
             if (critical && !anvil.holdsForgedItem()) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.skill.critical"));
             switch (anvil.lastEvent()) {
                 case FORGED -> player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.anvil.forged")

@@ -1068,7 +1068,7 @@
   "guide.metallurgia.sharpening.3": "Pressionar esquenta o aço: solte antes de encher a barra, ou a peça perde a têmpera. Fio de 100%: +3 de dano por 40 golpes (80 no Damasco).",
   "guide.metallurgia.sharpening.title": "Afiar",
   "guide.metallurgia.shields.1": "Escudos forjados bloqueiam como o vanilla. Quanto mais forte o metal, menos tempo o machado deixa o escudo desativado.",
-  "guide.metallurgia.skill.1": "Cada ofício (armas, armaduras, arcos) ganha experiência com bons golpes na bigorna e com cada peça montada. O nível vai de 1 a 50 e aparece na bigorna. Veja todos em Ofícios.",
+  "guide.metallurgia.skill.1": "Cada ofício (armas, armaduras, arcos) ganha experiência com cada golpe na bigorna e com cada peça montada. Até os erros ensinam um pouco. O nível vai de 1 a 50 e aparece na bigorna. Veja todos em Ofícios.",
   "guide.metallurgia.skill.2": "Cada nível: +0,5% em todos os status do que você forja e zona da bigorna maior.\nNível 10: conserto às vezes sem gastar pepita\nNível 20: +1 de pureza no perfeito\nNível 30: golpe crítico (pureza em dobro)\nNível 40: +10% de durabilidade\nNível 50: Grão-Mestre, +1 de pureza a mais",
   "guide.metallurgia.skill.title": "Habilidade de Ferreiro",
   "guide.metallurgia.skills.1": "Toda arma forjada tem uma habilidade. Segure o clique esquerdo por 1 s e solte; por 2,5 s sai mais forte. O metal dá o elemento: Fogo queima, Gelo congela, Raio chama raios, Luz atira laser, Sombra abre buraco negro, Água empurra, Vento joga para cima, Terra treme, Vida cura, Sangue rouba vida, Arcano dá dano mágico, Vontade dá escudo.",

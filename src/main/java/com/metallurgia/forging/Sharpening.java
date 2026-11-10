@@ -90,7 +90,7 @@ public final class Sharpening {
      */
     public static Component apply(ItemStack stack, int edge, boolean overheated, Player smith, InteractionHand hand) {
         edge = Math.max(0, Math.min(100, edge));
-        if (edge >= MIN_EDGE) SmithSkill.addXp(smith, SmithSkill.Craft.SHARPENING, 1 + edge / 10); // the sharpener learns
+        SmithSkill.addXp(smith, SmithSkill.Craft.SHARPENING, 1 + edge / 10); // the sharpener learns, even from a try that left no edge
         if (edge >= MIN_EDGE && smith instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
             Achievements.award(serverPlayer, "edge");
             if (edge >= 100) Achievements.award(serverPlayer, "razor");
