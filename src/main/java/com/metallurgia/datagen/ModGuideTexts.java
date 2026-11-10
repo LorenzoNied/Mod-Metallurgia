@@ -98,14 +98,14 @@ public final class ModGuideTexts {
 
         t("anvil.title", "Bigorna e Qualidade", "Anvil and Quality");
         t("anvil.1", "Reaqueça a Peça Bruta nas brasas até ficar vermelha. Ponha na bigorna e clique com o martelo.", "Reheat the Raw Piece on the embers until it glows red. Put it on the anvil and click with the hammer.");
-        t("anvil.2", "Clique ou aperte Espaço no amarelo. Perfeito: +8 de pureza. Bom: +3. De 75 em diante só o Perfeito sobe: +3, sem bônus. Erro: −5 e uma trinca. Na 3ª trinca a peça quebra e sobra metade do metal em pepitas.",
-                "Click or press Space on the yellow. Perfect: +8 purity. Good: +3. From 75 on only Perfect raises it: +3, no bonus. Miss: −5 and a crack. At the 3rd crack the piece breaks and half the metal is left as nuggets.");
+        t("anvil.2", "A câmera desce até a peça e um círculo aparece sobre o metal, fechando. Clique nele quando tocar a linha amarela. Perfeito: +8 de pureza. Bom: +3. De 75 em diante só o Perfeito sobe: +3, sem bônus. Erro: −5 e uma trinca. Na 3ª trinca a peça quebra e sobra metade do metal em pepitas.",
+                "The camera comes down to the piece and a circle appears on the metal, closing. Click it when it touches the yellow ring. Perfect: +8 purity. Good: +3. From 75 on only Perfect raises it: +3, no bonus. Miss: −5 and a crack. At the 3rd crack the piece breaks and half the metal is left as nuggets.");
         t("anvil.5", "Cada golpe bom tira impurezas; o perfeito vale 2. Barra zerada: a peça fica Forjada. Só peça forjada vai para a bancada. Metais duros pedem mais golpes.",
                 "Each good strike removes impurities; a perfect one counts as 2. Bar empty: the piece is Forged. Only forged pieces go to the bench. Hard metals take more strikes.");
         t("anvil.3", "Pureza: Rústica abaixo de 20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Esfriou? Reaqueça na forja ou na grelha. A peça começa a esfriar assim que sai do fogo. Do 4º reaquecimento em diante, cada um tira 2 de pureza.",
                 "Purity: Rustic below 20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Reheat it on the forge or the grill. The piece starts to cool as soon as it leaves the fire. From the 4th reheat on, each one takes 2 purity.");
-        t("anvil.4", "Martelo melhor: zona maior e marcador mais lento. Perfeitos seguidos: +1% por golpe, até +15%.",
-                "A better hammer: bigger zone and slower marker. Perfect strikes in a row: +1% each, up to +15%.");
+        t("anvil.4", "Martelo melhor: linha mais grossa e círculo mais lento. Metal duro: círculo rápido e pouca pausa. Fria demais? Aparece o aviso; reaqueça e volte. Esc ou Shift: sair. Perfeitos seguidos: +1% por golpe, até +15%.",
+                "A better hammer: thicker ring and slower circle. Hard metal: fast circle and short pause. Too cold? A warning shows; reheat and come back. Esc or Shift: leave. Perfect strikes in a row: +1% each, up to +15%.");
 
         t("armor_bench.title", "Bancada de Armadura", "Armor Bench");
         t("armor_bench.1", "Aqui se montam armaduras, cota de malha, coroas, auréolas, chifres, asas, armadura e ferraduras de cavalo e acessórios. Ocupa 2 blocos. Ponha as partes em cima e clique com o martelo.",

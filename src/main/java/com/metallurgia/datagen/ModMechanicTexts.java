@@ -368,7 +368,7 @@ public final class ModMechanicTexts {
         k("gui.metallurgia.forging.durability", "Durabilidade: %s%%", "Durability: %s%%");
         k("gui.metallurgia.forging.nuggets", "Pepitas do metal: %s", "Nuggets of the metal: %s");
         k("gui.metallurgia.forging.no_nuggets", "Sem pepitas do mesmo metal no inventário!", "No nuggets of the same metal in your inventory!");
-        k("gui.metallurgia.forging.repair_help", "Cada golpe usa 1 pepita", "Each strike uses 1 nugget");
+        k("gui.metallurgia.forging.repair_help", "Cada golpe usa 1 pepita · Esc ou Shift: sair", "Each strike uses 1 nugget · Esc or Shift: leave");
         g("repair.title", "Conserto", "Repair");
         g("repair.1", "Ponha um item forjado gasto na Bigorna de Forja e clique com o martelo. Não precisa esquentar.",
                 "Put a worn forged item on the Forging Anvil and click it with the hammer. No heating needed.");

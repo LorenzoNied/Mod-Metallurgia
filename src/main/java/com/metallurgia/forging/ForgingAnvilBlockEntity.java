@@ -122,6 +122,21 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         return lastEvent;
     }
 
+    private net.minecraft.world.phys.@org.jspecify.annotations.Nullable Vec3 strikeSpot;
+
+    /** Where the next strike lands (the circle the smith hit), for its sparks; null = the middle of the anvil. */
+    public void aimStrike(net.minecraft.world.phys.@org.jspecify.annotations.Nullable Vec3 spot) {
+        strikeSpot = spot;
+    }
+
+    /** The sparks (or smoke) of a strike, where it landed. */
+    private void sparks(ServerLevel level, net.minecraft.core.particles.ParticleOptions type, int count) {
+        var at = strikeSpot != null ? strikeSpot : new net.minecraft.world.phys.Vec3(worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5);
+        double spread = strikeSpot != null ? 0.03 : 0.15;
+        level.sendParticles(type, at.x, at.y, at.z, count, spread, 0.03, spread, 0.03);
+        if (strikeSpot != null) level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, count, spread, 0.05, spread, 0.15);
+    }
+
     /** The last stretch towards a masterwork: only perfect strikes still raise the purity, and by little. */
     public boolean refining() {
         return !holdsForgedItem() && piece.getOrDefault(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get()) >= FurnaceConfig.PURITY_REFINING_FROM.get();
@@ -153,8 +168,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
             piece.set(ModDataComponents.HEAT.get(), new Heat(heat.castTime() - FurnaceConfig.STRIKE_COOLING_TICKS.get(), heat.startTemperature()));
         }
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, quality == 2 ? 1.4F : quality == 1 ? 1.1F : 0.7F);
-        level.sendParticles(quality == 0 ? ParticleTypes.SMOKE : ParticleTypes.LAVA, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
-                worldPosition.getZ() + 0.5, quality == 2 ? 6 : 3, 0.15, 0.05, 0.15, 0.02);
+        sparks(level, quality == 0 ? ParticleTypes.SMOKE : ParticleTypes.LAVA, quality == 2 ? 6 : 3);
         if (quality == 0) {
             int cracks = piece.getOrDefault(ModDataComponents.CRACKS.get(), 0) + 1;
             if (cracks >= MAX_CRACKS) {
@@ -229,8 +243,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         float share = quality == 2 ? 0.15F : quality == 1 ? 0.08F : 0F;
         piece.setDamageValue(Math.max(0, piece.getDamageValue() - Math.round(piece.getMaxDamage() * share)));
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, quality == 2 ? 1.4F : quality == 1 ? 1.1F : 0.7F);
-        level.sendParticles(quality == 0 ? ParticleTypes.SMOKE : ParticleTypes.CRIT, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
-                worldPosition.getZ() + 0.5, quality == 2 ? 6 : 3, 0.15, 0.05, 0.15, 0.02);
+        sparks(level, quality == 0 ? ParticleTypes.SMOKE : ParticleTypes.CRIT, quality == 2 ? 6 : 3);
         setPiece(piece);
         return true;
     }

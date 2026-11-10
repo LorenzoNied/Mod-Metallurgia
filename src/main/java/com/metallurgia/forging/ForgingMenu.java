@@ -13,9 +13,10 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The hammering minigame. The client draws the moving marker and decides, at click time,
- * whether the strike was perfect, good or a miss; it sends that as a menu button
- * (0 miss, 1 good, 2 perfect). The server checks the piece is still hot and applies it.
+ * The hammering minigame. The client draws the closing circles on the piece and decides, at click time,
+ * whether the strike was perfect, good or a miss; it sends that as a menu button:
+ * quality (0 miss, 1 good, 2 perfect) + 3 × the spot it hit (0 = unknown, else 1 + x + 32 z in 1/32 of the block).
+ * The server checks the piece is still hot, applies it, swings the smith's arm and throws sparks there.
  */
 public class ForgingMenu extends AbstractContainerMenu {
     public static final int DATA_PURITY = 0;
@@ -91,11 +92,20 @@ public class ForgingMenu extends AbstractContainerMenu {
         return data.get(index);
     }
 
-    /** A strike from the client: 0 miss, 1 good, 2 perfect. */
+    /** Highest button id: quality 2 on the last of the 32 × 32 spots. */
+    public static final int MAX_BUTTON = 2 + 3 * (32 * 32);
+
+    /** A strike from the client: quality + 3 × spot (see the class comment). */
     @Override
-    public boolean clickMenuButton(Player player, int buttonId) {
-        if (anvil == null || buttonId < 0 || buttonId > 2 || !(player.level() instanceof ServerLevel level)) {
-            return buttonId >= 0 && buttonId <= 2;
+    public boolean clickMenuButton(Player player, int button) {
+        if (anvil == null || button < 0 || button > MAX_BUTTON || !(player.level() instanceof ServerLevel level)) {
+            return button >= 0 && button <= MAX_BUTTON;
+        }
+        int buttonId = button % 3, spot = button / 3;
+        if (spot > 0) {
+            int cell = spot - 1;
+            net.minecraft.core.BlockPos pos = anvil.getBlockPos();
+            anvil.aimStrike(new net.minecraft.world.phys.Vec3(pos.getX() + (cell % 32 + 0.5) / 32.0, pos.getY() + 11.0 / 16.0 + 0.02, pos.getZ() + (cell / 32 + 0.5) / 32.0));
         }
         ItemStack hammer = player.getMainHandItem();
         if (!SmithHammerItem.isHammer(hammer)) return false;
@@ -122,7 +132,10 @@ public class ForgingMenu extends AbstractContainerMenu {
         }
         if (struck) {
             hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
+            // Others see the arm come down on the piece; the smith sees the hammer of the minigame instead.
+            player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         }
+        anvil.aimStrike(null);
         return true;
     }
 

@@ -1009,6 +1009,16 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** The minigame's button carries the strike and the spot it hit; anything past the last spot is refused. */
+    @GameTest
+    public void anvilStrikeButton(GameTestHelper helper) {
+        helper.assertTrue(com.metallurgia.forging.ForgingMenu.MAX_BUTTON == 2 + 3 * 1024, "32 × 32 spots, 3 kinds of strike");
+        var menu = new com.metallurgia.forging.ForgingMenu(0, helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL).getInventory());
+        helper.assertTrue(menu.clickMenuButton(helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL), 2 + 3 * 1024), "The last spot is a valid button");
+        helper.assertFalse(menu.clickMenuButton(helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL), 3 + 3 * 1024), "Past it is refused");
+        helper.succeed();
+    }
+
     /** From 75 purity on, a good strike gives nothing and a perfect one +3, whatever the hammer; below 75 it is still +8. */
     @GameTest(maxTicks = 40)
     public void anvilRefining(GameTestHelper helper) {

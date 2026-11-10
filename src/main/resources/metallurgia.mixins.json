@@ -20,7 +20,10 @@
     "client.InventoryScreenMixin",
     "client.PlayerArmorCoverageMixin",
     "client.IrisPackLoadMixin",
-    "client.MinecraftGrillPickMixin"
+    "client.MinecraftGrillPickMixin",
+    "client.AnvilCameraMixin",
+    "client.AnvilViewBobMixin",
+    "client.AnvilHammerStrikeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
