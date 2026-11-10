@@ -213,14 +213,16 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         // The blade lies across the wheel, the point it touches right on the stone.
-        float[] at = WorkFocus.project(contact, width, height), side = WorkFocus.project(contact.add(1, 0, 0), width, height);
-        if (at != null && side != null && !menu.blade().isEmpty()) {
-            float size = 0.95F * (float) Math.hypot(side[0] - at[0], side[1] - at[1]);
-            float t = touch();
+        // The real blade, 3D, lying on the wheel: its middle placed so that the touching point of its edge is on the stone.
+        if (!menu.blade().isEmpty()) {
+            net.minecraft.core.Direction upDir = net.minecraft.core.Direction.fromYRot(WorkFocus.yaw());
+            Vec3 up = Vec3.atLowerCornerOf(upDir.getUnitVec3i()), right = Vec3.atLowerCornerOf(upDir.getClockWise().getUnitVec3i());
+            float size = 0.95F;
             // Pressing, the blade rubs back and forth a little.
             float rub = pressing && !sent ? 0.012F * Mth.sin((ticks + partialTick) * 1.7F) : 0F;
-            float x = at[0] - (t + rub) * size, y = at[1] - (1 - t - rub) * size;
-            WorkFocus.item(graphics, menu.blade(), x, y, size);
+            double along = (touch() + rub - 0.5) * size;
+            Vec3 middle = contact.add(0, 0.03, 0).subtract(right.add(up).scale(along));
+            WorkItems.set(java.util.List.of(new WorkItems.Piece(menu.blade(), middle, size, up)));
         }
 
         graphics.centeredText(font, Component.translatable("gui.metallurgia.sharpen.help"), width / 2, 8, 0xFFFFE8C0);

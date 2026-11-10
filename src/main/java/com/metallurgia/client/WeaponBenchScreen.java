@@ -383,28 +383,23 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
                 float size = piece.size * px;
                 WorkFocus.silhouette(graphics, piece.shape, at[0] - size / 2, at[1] - size / 2, size, isNext ? 0xC0E0C080 : 0x90201008);
             }
-            for (Piece piece : pieces) {
-                float[] at = screen(piece.placed ? piece.target : piece.loose);
-                if (at == null) continue;
-                float size = piece.size * px;
-                if (piece == selected) {
-                    float lift = 3F;
-                    WorkFocus.silhouette(graphics, piece.shape, at[0] - size / 2 - 1, at[1] - size / 2 - lift - 1, size + 2, 0xFFFFE070);
-                    WorkFocus.item(graphics, piece.stack, at[0] - size / 2, at[1] - size / 2 - lift, size);
-                } else {
-                    WorkFocus.item(graphics, piece.stack, at[0] - size / 2, at[1] - size / 2, size);
-                }
+            // The parts themselves, real and 3D on the bench; the chosen one lifted, with a golden ring around it.
+            List<WorkItems.Piece> shown = new ArrayList<>();
+            for (int i = 0; i < pieces.size(); i++) {
+                Piece piece = pieces.get(i);
+                Vec3 where = (piece.placed ? piece.target : piece.loose).add(0, 0.01 + i * 0.003 + (piece == selected ? 0.08 : 0), 0);
+                shown.add(new WorkItems.Piece(piece.stack, where, piece.size, away));
+                float[] at = screen(where);
+                if (piece == selected && at != null) WorkFocus.ring(graphics, at[0], at[1], piece.size * px * 0.6F, 1.5F, 0xFFFFE070);
             }
+            WorkItems.set(shown);
         } else {
             help = armor() ? (mail() ? "gui.metallurgia.bench.rings" : "gui.metallurgia.bench.rivets")
                     : menu.station() == BenchStation.ARCHERY ? "gui.metallurgia.bench.tension" : "gui.metallurgia.bench.pins";
             // The real item now lies where the parts were.
-            float[] mid = screen(center);
-            float size = resultSize();
-            if (mid != null) {
-                float grow = fittedAt < 0 ? 1F : Mth.clamp((now - fittedAt) / 250F, 0F, 1F);
-                WorkFocus.item(graphics, menu.result(), mid[0] - size / 2 * grow, mid[1] - size / 2 * grow, size * grow);
-            }
+            float grow = fittedAt < 0 ? 1F : Mth.clamp((now - fittedAt) / 250F, 0F, 1F);
+            boolean wide = twoBlocks && menu.station() != BenchStation.ARMOR;
+            WorkItems.set(List.of(new WorkItems.Piece(menu.result(), center.add(0, 0.012, 0), (wide ? 0.85F : 0.62F) * Math.max(0.05F, grow), away)));
             float[] at = circleOnScreen();
             if (at != null && !sent) {
                 float good = goodBand(), perfect = perfectBand();

@@ -75,6 +75,7 @@ public final class WorkFocus {
         if (target == null) return;
         target = null;
         hiddenBench = null;
+        WorkItems.clear();
         strikeAt = -1;
         if (previous != null) Minecraft.getInstance().options.setCameraType(previous);
         previous = null;
