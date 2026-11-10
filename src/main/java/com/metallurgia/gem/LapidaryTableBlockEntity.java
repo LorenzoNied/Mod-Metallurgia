@@ -158,7 +158,7 @@ public class LapidaryTableBlockEntity extends BlockEntity {
         return deliver(level, player);
     }
 
-    /** The stone's life ran out: it breaks, and only half the rough stones of the cut come back. */
+    /** The stone's life ran out: it breaks, and only half the rough stones of the cut come back. Mistakes still teach a little. */
     public Component breakCut(ServerLevel level, Player player) {
         if (!ready(level.registryAccess())) return Component.translatable("lapidary.metallurgia.empty");
         int cost = Gems.cost(level.registryAccess(), cutId()), back = cost / 2;
@@ -169,6 +169,7 @@ public class LapidaryTableBlockEntity extends BlockEntity {
         level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 0.6F);
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Gems.rough(kind)), worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
                 worldPosition.getZ() + 0.5, 16, 0.2, 0.05, 0.2, 0.12);
+        com.metallurgia.forging.SmithSkill.addXp(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY, 1);
         resetCut();
         changed();
         return Component.translatable("lapidary.metallurgia.broke", back).withStyle(net.minecraft.ChatFormatting.RED);

@@ -1041,8 +1041,9 @@ public class ModGameTests {
         helper.assertTrue(table.finishCut(helper.getLevel(), player, 100, 100) != null && table.gems() == before - cost, "A clean cut uses the stones");
         helper.assertTrue(com.metallurgia.forging.SmithSkill.xp(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY) > 0, "The lapidary learns");
         if (table.ready(helper.getLevel().registryAccess())) {
-            int left = table.gems();
+            int left = table.gems(), xp = com.metallurgia.forging.SmithSkill.xp(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY);
             table.breakCut(helper.getLevel(), player);
+            helper.assertTrue(com.metallurgia.forging.SmithSkill.xp(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY) == xp + 1, "A broken stone still teaches a little");
             helper.assertTrue(table.gems() == left - cost, "A broken stone takes the cut's stones");
             int back = 0;
             for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
