@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:grindstone"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.sharpener_10.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.sharpener_10.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

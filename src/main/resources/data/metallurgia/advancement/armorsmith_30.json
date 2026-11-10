@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:armorsmith_20",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.armorsmith_30.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.armorsmith_30.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1009,6 +1009,23 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** The Grand Smith: every craft at 30, a full armor of every metal, every kind of weapon. */
+    @GameTest
+    public void grandSmith(GameTestHelper helper) {
+        var levels = new java.util.EnumMap<com.metallurgia.forging.SmithSkill.Craft, Integer>(com.metallurgia.forging.SmithSkill.Craft.class);
+        for (var craft : com.metallurgia.forging.SmithSkill.Craft.values()) levels.put(craft, 30);
+        List<String> forged = new java.util.ArrayList<>();
+        helper.assertTrue(com.metallurgia.forging.Achievements.missing(forged, levels) > 0, "Nothing forged: not yet");
+        for (Metal metal : com.metallurgia.forging.Achievements.armorMetals()) {
+            for (String kind : List.of("HELMET", "CHESTPLATE", "LEGGINGS", "BOOTS")) forged.add(kind + ":" + metal.id());
+        }
+        for (String weapon : com.metallurgia.forging.Achievements.WEAPONS) forged.add(weapon + ":iron");
+        helper.assertTrue(com.metallurgia.forging.Achievements.missing(forged, levels) == 0, "Everything made: a Grand Smith");
+        levels.put(com.metallurgia.forging.SmithSkill.Craft.LAPIDARY, 29);
+        helper.assertTrue(com.metallurgia.forging.Achievements.missing(forged, levels) == 1, "One craft below 30: one thing missing");
+        helper.succeed();
+    }
+
     /** The cutting minigame's end: a clean cut drops a fine piece and teaches the lapidary; a broken stone gives half back. */
     @GameTest
     public void lapidaryMinigame(GameTestHelper helper) {

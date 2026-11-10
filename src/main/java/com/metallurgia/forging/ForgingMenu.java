@@ -140,6 +140,9 @@ public class ForgingMenu extends AbstractContainerMenu {
                 default -> {}
             }
         }
+        if (struck && anvil.lastEvent() == ForgingAnvilBlockEntity.StrikeEvent.FORGED && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            Achievements.award(serverPlayer, "forged");
+        }
         if (struck) {
             hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
             // Others see the arm come down on the piece; the smith sees the hammer of the minigame instead.

@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.lapidary_10.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.lapidary_10.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

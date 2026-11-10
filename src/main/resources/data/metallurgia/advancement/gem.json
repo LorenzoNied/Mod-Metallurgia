@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "metallurgia:chisel"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.gem.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.gem.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -55,6 +55,7 @@ public class Metallurgia implements ModInitializer {
         GuideEvents.register();
         com.metallurgia.guide.GuideProgress.register(); // the manual grows: found materials, read chapters
         ForgedEvents.register();
+        com.metallurgia.forging.Achievements.register(); // achievements (mined ores) and the Grand Smith title
         com.metallurgia.accessory.Accessories.register(); // the 3 look slots: hair, cape and wings (the wings glide)
         com.metallurgia.skill.ToolSkills.register(); // area mining, tree felling, harvest
         com.metallurgia.skill.WeaponSkills.register(); // weapon skills (hold the attack button)

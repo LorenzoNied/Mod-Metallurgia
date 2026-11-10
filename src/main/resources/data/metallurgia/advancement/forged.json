@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:ore",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "metallurgia:smith_hammer"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.forged.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.forged.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

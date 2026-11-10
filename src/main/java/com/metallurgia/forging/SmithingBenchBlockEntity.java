@@ -168,6 +168,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         }
         parts.clear();
         restart();
+        if (smith instanceof net.minecraft.server.level.ServerPlayer serverPlayer) Achievements.onAssembled(serverPlayer, item);
         smith.getInventory().placeItemBackInInventory(item, Prediction.SERVER_ONLY);
         level.playSound(null, worldPosition, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.1);

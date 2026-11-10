@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:assembled",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:bow"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.bowyer.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.bowyer.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

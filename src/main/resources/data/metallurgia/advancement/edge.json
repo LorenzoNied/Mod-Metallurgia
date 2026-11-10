@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:grindstone"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.edge.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.edge.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

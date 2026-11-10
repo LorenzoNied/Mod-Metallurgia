@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:assembled",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.legendary.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.legendary.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

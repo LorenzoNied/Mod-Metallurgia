@@ -12,7 +12,9 @@
     "PlayerMixin",
     "RepairItemRecipeMixin",
     "ServerGamePacketListenerMixin",
-    "SlotAccessor"
+    "SlotAccessor",
+    "GrandSmithTitleMixin",
+    "GrandSmithTabNameMixin"
   ],
   "client": [
     "client.AbstractContainerScreenAccessor",

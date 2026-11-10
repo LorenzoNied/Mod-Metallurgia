@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "metallurgia:tin_ore"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.ore.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.ore.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

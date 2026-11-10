@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:gem",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.flawless.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.flawless.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

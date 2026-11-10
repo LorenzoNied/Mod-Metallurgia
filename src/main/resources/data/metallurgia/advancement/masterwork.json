@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:assembled",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.masterwork.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.masterwork.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

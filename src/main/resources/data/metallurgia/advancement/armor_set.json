@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:assembled",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.armor_set.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.armor_set.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

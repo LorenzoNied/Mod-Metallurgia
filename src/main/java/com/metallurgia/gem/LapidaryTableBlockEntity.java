@@ -137,6 +137,10 @@ public class LapidaryTableBlockEntity extends BlockEntity {
         level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 1.2F);
         Component done = Component.translatable("lapidary.metallurgia.done", cutName(), purity);
         com.metallurgia.forging.SmithSkill.addXp(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY, 2 + purity / 10);
+        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            com.metallurgia.forging.Achievements.award(serverPlayer, "gem");
+            if (purity >= 95) com.metallurgia.forging.Achievements.award(serverPlayer, "flawless");
+        }
         gems -= cost;
         if (gems == 0) gem = null;
         resetCut();

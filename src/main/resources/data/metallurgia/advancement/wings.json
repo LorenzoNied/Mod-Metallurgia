@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:assembled",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:elytra"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.wings.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.wings.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

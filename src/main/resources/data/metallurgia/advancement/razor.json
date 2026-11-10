@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:edge",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.razor.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.razor.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

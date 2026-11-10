@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:forged",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "metallurgia:smithing_bench"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.assembled.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.assembled.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

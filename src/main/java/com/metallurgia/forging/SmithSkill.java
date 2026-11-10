@@ -160,6 +160,7 @@ public final class SmithSkill {
         if (after > before && player instanceof ServerPlayer serverPlayer) {
             serverPlayer.sendSystemMessage(Component.translatable("metallurgia.skill.level_up", craft.displayName(), after).withStyle(ChatFormatting.GOLD));
             if (after % 10 == 0 && craft.smithing()) serverPlayer.sendSystemMessage(Component.translatable("metallurgia.skill.perk." + after).withStyle(ChatFormatting.YELLOW));
+            Achievements.onLevel(serverPlayer, craft, after);
             serverPlayer.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.4F);
         }
     }

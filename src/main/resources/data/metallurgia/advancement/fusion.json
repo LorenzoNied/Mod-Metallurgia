@@ -1,0 +1,25 @@
+{
+  "parent": "metallurgia:legendary",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_breath"
+    },
+    "title": {
+      "translate": "advancements.metallurgia.fusion.title"
+    },
+    "description": {
+      "translate": "advancements.metallurgia.fusion.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
