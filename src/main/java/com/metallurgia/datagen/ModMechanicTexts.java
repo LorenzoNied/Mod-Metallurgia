@@ -123,7 +123,6 @@ public final class ModMechanicTexts {
                 "3. Ganha um nome lendário!", "3. It gets a legendary name!");
 
         // ---- smith skill ----
-        k("gui.metallurgia.forging.skill", "Ferreiro nível %s", "Smith level %s");
         k("gui.metallurgia.forging.craft_skill", "%s nível %s", "%s level %s");
         k("metallurgia.craft.weaponsmith", "Armeiro de Armas", "Weaponsmith");
         k("metallurgia.craft.armorsmith", "Armeiro de Armaduras", "Armorsmith");
@@ -305,8 +304,6 @@ public final class ModMechanicTexts {
         k("gui.metallurgia.lapidary.progress", "Lapidação %s%%", "Cut %s%%");
         k("gui.metallurgia.lapidary.life", "Vida da pedra %s%%", "Stone's life %s%%");
         k("lapidary.metallurgia.need", "Precisa de %s pedras para: %s", "Needs %s gems for: %s");
-        k("lapidary.metallurgia.clean", "Corte limpo! (%s/%s)", "Clean cut! (%s/%s)");
-        k("lapidary.metallurgia.chip", "A pedra lascou... (%s/%s)", "The stone chipped... (%s/%s)");
         k("lapidary.metallurgia.done", "%s lapidada! Qualidade do corte: %s", "%s cut! Cut quality: %s");
         k("lapidary.metallurgia.gems", "Pedras: %s (o corte precisa de %s) · %s", "Gems: %s (the cut needs %s) · %s");
         k("lapidary.metallurgia.full", "A mesa só aceita até 9 pedras de um tipo", "The table only takes up to 9 gems of one kind");
@@ -348,8 +345,6 @@ public final class ModMechanicTexts {
         // ---- interactive smithing bench ----
         k("metallurgia.bench.ready", "Pronto para montar: %s. Clique com o martelo!", "Ready to assemble: %s. Click with the hammer!");
         k("metallurgia.bench.not_ready", "Essas peças ainda não formam nada.", "These parts do not make anything yet.");
-        k("metallurgia.bench.rivet_perfect", "Rebite %s/%s: perfeito!", "Rivet %s/%s: perfect!");
-        k("metallurgia.bench.rivet_loose", "Rebite %s/%s: frouxo...", "Rivet %s/%s: loose...");
         steps("anim_bench",
                 "1. Lâmina na bancada", "1. Blade on the bench",
                 "2. Guarda e couro junto", "2. Guard and leather with it",
@@ -460,7 +455,6 @@ public final class ModMechanicTexts {
         k("metallurgia.sharpen.overheated", "Esquentou demais: perdeu a têmpera.", "It got too hot: the temper is lost.");
         k("container.metallurgia.sharpening", "Rebolo", "Grindstone");
         k("gui.metallurgia.sharpen.help", "Segure o clique e siga a faixa verde com o mouse", "Hold the click and follow the green band with the mouse");
-        k("gui.metallurgia.sharpen.angle", "Ângulo", "Angle");
         k("gui.metallurgia.sharpen.edge", "Fio %s%%", "Edge %s%%");
         k("gui.metallurgia.sharpen.heat", "Calor", "Heat");
         k("gui.metallurgia.sharpen.overheated", "Superaqueceu! Solte para esfriar", "Overheated! Let go to cool it");

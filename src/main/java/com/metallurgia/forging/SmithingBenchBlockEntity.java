@@ -3,16 +3,13 @@ package com.metallurgia.forging;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModDataComponents;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -23,7 +20,6 @@ import net.minecraft.util.Prediction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -32,20 +28,17 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The parts on a bench. Parts are laid on it one by one (right-click). With the hammer, every bench (weapons and tools,
- * armor, archery) puts them together in the assembly minigame ({@link #assemble}). The old rhythm of rivets
- * ({@link #strike}) is no longer used by the blocks.
+ * armor, archery) puts them together in the assembly minigame ({@link #assemble}).
  * Then the finished item pops out with the smith's mark and experience.
  */
 public class SmithingBenchBlockEntity extends BlockEntity {
-    public static final int MAX_PARTS = 9, RIVETS = 3, BEAT = 16, WINDOW = 4;
+    public static final int MAX_PARTS = 9;
     /** Purity a perfect assembly minigame adds to the parts (Weapon and Tool Bench). */
     public static final int MAX_FIT_PURITY = 4;
 
     private final List<ItemStack> parts = new ArrayList<>();
-    private int rivets;          // rivets struck so far
-    private int bonusPurity;     // from perfect strikes
-    private int loose;           // loose rivets
-    private long beatStart = -1; // game time the rhythm started (when the parts first matched)
+    private int bonusPurity;     // from a good assembly
+    private int loose;           // loose parts from a sloppy one
 
     public SmithingBenchBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SMITHING_BENCH.get(), pos, state);
@@ -103,36 +96,6 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         return AssemblyRecipe.otherStation(parts, level.registryAccess(), station());
     }
 
-    /** Ticks until the next spark, 0 = on the beat now. */
-    public boolean onBeat(long now, int window) {
-        if (beatStart < 0) return false;
-        long t = (now - beatStart) % BEAT;
-        return t <= window || t >= BEAT - window;
-    }
-
-    /** One hammer strike. Returns a message for the player, or null if nothing is ready. */
-    public @Nullable Component strike(ServerLevel level, Player smith) {
-        ItemStack preview = result(smith);
-        if (preview == null) return Component.translatable("metallurgia.bench.not_ready").withStyle(ChatFormatting.RED);
-        Metal metal = preview.get(ModDataComponents.CAST_METAL.get());
-        if (!SmithSkill.canWork(smith, SmithSkill.Craft.of(station()), metal)) return Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(metal)).withStyle(ChatFormatting.RED);
-        if (beatStart < 0) beatStart = level.getGameTime();
-        // A better smith and a better hammer have longer to hit the beat (at most about four fifths of it).
-        int window = Math.min(BEAT * 3 / 8, Math.round(WINDOW * SmithSkill.benchZone(SmithSkill.level(smith, SmithSkill.Craft.of(station())), SmithHammerItem.bonus(smith.getMainHandItem(), level.registryAccess()))));
-        boolean perfect = onBeat(level.getGameTime(), window);
-        rivets++;
-        if (perfect) bonusPurity += 2;
-        else loose++;
-        level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.4F, perfect ? 1.6F : 0.8F);
-        level.sendParticles(perfect ? ParticleTypes.CRIT : ParticleTypes.SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05,
-                worldPosition.getZ() + 0.5, perfect ? 8 : 4, 0.2, 0.05, 0.2, 0.05);
-        Component message = Component.translatable(perfect ? "metallurgia.bench.rivet_perfect" : "metallurgia.bench.rivet_loose", rivets, RIVETS)
-                .withStyle(perfect ? ChatFormatting.GREEN : ChatFormatting.GOLD);
-        if (rivets >= RIVETS) finish(level, smith);
-        else changed();
-        return message;
-    }
-
     /**
      * The Weapon and Tool Bench minigame is over: score 0-100 (how well the parts were fitted and the pins driven).
      * A good job adds up to +{@link #MAX_FIT_PURITY} purity; a sloppy one leaves the parts loose (-5% durability each).
@@ -176,24 +139,9 @@ public class SmithingBenchBlockEntity extends BlockEntity {
     }
 
     private void restart() {
-        rivets = 0;
         bonusPurity = 0;
         loose = 0;
-        beatStart = -1;
         changed();
-    }
-
-    /** While the parts make something, a spark marks the beat (server side, so everyone sees it). */
-    public static void serverTick(Level level, BlockPos pos, BlockState state, SmithingBenchBlockEntity bench) {
-        if (bench.parts.isEmpty() || !(level instanceof ServerLevel server)) return;
-        if (level.getGameTime() % 20 == 0 && bench.beatStart < 0) {
-            // Start the rhythm as soon as the parts match a recipe (any smith: the skill only changes stats).
-            if (AssemblyRecipe.find(bench.parts, level.registryAccess(), 1, bench.station()) != null) bench.beatStart = level.getGameTime();
-        }
-        if (bench.beatStart >= 0 && (level.getGameTime() - bench.beatStart) % BEAT == 0) {
-            server.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 6, 0.15, 0.05, 0.15, 0.02);
-            server.playSound(null, pos, SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.BLOCKS, 0.4F, 1.6F);
-        }
     }
 
     @Override
@@ -211,7 +159,6 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         parts.clear();
         for (int i = 0; i < MAX_PARTS; i++) input.read("part" + i, ItemStack.CODEC).ifPresent(parts::add);
-        rivets = input.getIntOr("rivets", 0);
         bonusPurity = input.getIntOr("bonus_purity", 0);
         loose = input.getIntOr("loose", 0);
     }
@@ -220,7 +167,6 @@ public class SmithingBenchBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         for (int i = 0; i < parts.size(); i++) output.store("part" + i, ItemStack.CODEC, parts.get(i));
-        output.putInt("rivets", rivets);
         output.putInt("bonus_purity", bonusPurity);
         output.putInt("loose", loose);
     }

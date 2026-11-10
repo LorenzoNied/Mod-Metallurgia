@@ -1,6 +1,5 @@
 package com.metallurgia.forging;
 
-import com.metallurgia.registry.ModBlockEntities;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

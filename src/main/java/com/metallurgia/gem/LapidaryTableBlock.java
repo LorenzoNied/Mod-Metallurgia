@@ -1,6 +1,5 @@
 package com.metallurgia.gem;
 
-import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
@@ -9,7 +8,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;

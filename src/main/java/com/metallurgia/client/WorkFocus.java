@@ -214,14 +214,5 @@ public final class WorkFocus {
         }
     }
 
-    /** An item icon filling this square of the screen. */
-    public static void item(GuiGraphicsExtractor graphics, ItemStack stack, float x, float y, float size) {
-        graphics.pose().pushMatrix();
-        graphics.pose().translate(x, y);
-        graphics.pose().scale(size / 16F, size / 16F);
-        graphics.item(stack, 0, 0);
-        graphics.pose().popMatrix();
-    }
-
     private WorkFocus() {}
 }

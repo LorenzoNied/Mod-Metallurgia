@@ -1752,7 +1752,7 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Gems: cut on the Lapidary Table (2 rubies -> a ruby plate after 5 chisel strikes), assembled into armor, a full ruby set gives strength. */
+    /** Gems: cut on the Lapidary Table (2 rubies -> a ruby plate after the cutting minigame), assembled into armor, a full ruby set gives strength. */
     @GameTest
     public void gems(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
@@ -1766,7 +1766,7 @@ public class ModGameTests {
         helper.assertFalse(table.addGem(new ItemStack(Items.EMERALD)), "One kind of gem at a time");
         table.addGem(new ItemStack(ModItems.GEMS.get(Metal.RUBY).get()));
         var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
-        for (int i = 0; i < com.metallurgia.gem.LapidaryTableBlockEntity.CUTS; i++) table.strike(helper.getLevel(), player);
+        table.finishCut(helper.getLevel(), player, 100, 100);
         helper.assertTrue(table.gems() == 0, "The 2 rubies were used");
         var dropped = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(helper.absolutePos(pos)).inflate(2));
         helper.assertTrue(dropped.size() == 1 && dropped.getFirst().getItem().get(ModDataComponents.CAST_METAL.get()) == Metal.RUBY, "A ruby piece came out");
