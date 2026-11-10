@@ -33,8 +33,8 @@ public final class ModForgeTexts {
                 "Made with 4 netherite ingots, alone or as 9 blocks (all 9 must be netherite). It heats and melts 10 times faster. Out of fuel, it cools in about 3 minutes. It takes lava buckets, which light by themselves: 5,000 °C, 2 minutes a bucket, 12 times faster. Water ends the lava. Maximum: 3,750 °C on the 1x1, 5,000 °C on the bed and the grill.");
         g("bellows.mechanical", "Fole Mecânico: encoste na Ventaneira e ligue redstone. Com sinal, ele sopra sozinho uma vez por segundo.",
                 "Mechanical Bellows: put it against the Tuyere and give it redstone. With a signal, it blows by itself once a second.");
-        g("anvil.skill", "Do nível 25 de ferreiro em diante, cada nível engrossa a linha, deixa o círculo mais lento e dá mais tempo entre os círculos. No nível 50: linha cerca de 65% mais grossa e círculo 25% mais lento.",
-                "From smith level 25 on, each level thickens the ring, slows the circle and leaves more time between circles. At level 50: a ring about 65% thicker and a circle 25% slower.");
+        g("anvil.skill", "Do nível 25 de ferreiro em diante, cada nível engrossa a linha e deixa o círculo mais lento. No nível 50: linha cerca de 65% mais grossa e círculo 25% mais lento. Desde o nível 1, quanto maior o nível, mais seguidos vêm os círculos e mais devagar a peça esfria (no nível 50, metade).",
+                "From smith level 25 on, each level thickens the ring and slows the circle. At level 50: a ring about 65% thicker and a circle 25% slower. From level 1, the higher the level, the sooner the circles come and the slower the piece cools (at level 50, half).");
         k("block.metallurgia.forge_grill", "Grelha da Forja", "Forge Grill");
         k("block.metallurgia.forge_pulley", "Roldana", "Pulley");
         k("block.metallurgia.forge_crank", "Manivela", "Crank");

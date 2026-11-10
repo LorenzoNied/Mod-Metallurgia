@@ -9,7 +9,6 @@ import com.metallurgia.forging.Quality;
 import com.metallurgia.forging.SmithSkill;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Camera;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
@@ -25,15 +24,14 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The hammering minigame, played on the anvil itself: the camera zooms down on the piece (AnvilFocus)
+ * The hammering minigame, played on the anvil itself: the camera zooms down on the piece (WorkFocus)
  * and circles appear on the metal, one at a time, at random spots. Each circle closes towards a ring;
  * clicking it right on the ring is a perfect strike, close to it a good one, anywhere else (too early,
  * too late, or outside the circle) a miss. Harder metals close faster and leave less pause between
- * circles; the smith's level and the hammer slow the circle, thicken the ring and lengthen the pause.
+ * circles; the smith's level and the hammer slow the circle and thicken the ring, and a skilled smith gets the next circle sooner.
  * A piece that is too cold shows a warning and waits; Esc or Shift leaves.
  */
 public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
@@ -59,14 +57,14 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
         super.init();
         if (anvil == null) {
             anvil = findAnvil();
-            if (anvil != null) AnvilFocus.begin(anvil, minecraft.player.getYRot());
+            if (anvil != null) WorkFocus.beginAnvil(anvil, minecraft.player.getYRot());
             nextAt = Util.getMillis() + 700; // the zoom, then a short breath
         }
     }
 
     @Override
     public void removed() {
-        AnvilFocus.end();
+        WorkFocus.end();
         super.removed();
     }
 
@@ -118,9 +116,9 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
         return 1.6F / Math.max(0.1F, speed);
     }
 
-    /** Pause before the next circle: longer for a skilled smith, shorter for a hard metal. */
+    /** Pause before the next circle: shorter for a skilled smith (level 50: half) and for a hard metal. */
     private long pauseMillis() {
-        return Math.round(600F * (1F + 0.02F * (skill() - 1)) / (1F + 0.25F * (difficulty() - 1)));
+        return Math.round(600F * (1F - SmithSkill.ease(skill())) / (1F + 0.25F * (difficulty() - 1)));
     }
 
     /** Radius of the closing circle now, in GUI pixels. */
@@ -161,13 +159,13 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
                             && !contents.isTransparent(0, px, py - 1) && !contents.isTransparent(0, px, py + 1);
                     // The piece lies flat, scaled 0.6, turned like an item frame item (see ForgingAnvilRenderer).
                     double u = (px + 0.5) / w, v = 1 - (py + 0.5) / h;
-                    Vec3 at = new Vec3(anvil.getX() + 0.5 + 0.6 * (0.5 - u), anvil.getY() + AnvilFocus.PIECE_Y, anvil.getZ() + 0.5 + 0.6 * (v - 0.5));
+                    Vec3 at = new Vec3(anvil.getX() + 0.5 + 0.6 * (0.5 - u), anvil.getY() + WorkFocus.PIECE_Y, anvil.getZ() + 0.5 + 0.6 * (v - 0.5));
                     (inner ? spots : edge).add(at);
                 }
             }
         }
         if (spots.isEmpty()) spots.addAll(edge);
-        if (spots.isEmpty()) spots.add(new Vec3(anvil.getX() + 0.5, anvil.getY() + AnvilFocus.PIECE_Y, anvil.getZ() + 0.5));
+        if (spots.isEmpty()) spots.add(new Vec3(anvil.getX() + 0.5, anvil.getY() + WorkFocus.PIECE_Y, anvil.getZ() + 0.5));
     }
 
     private void newCircle(long now, @Nullable Vec3 previous) {
@@ -180,21 +178,6 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
         spotSince = now;
     }
 
-    /** Screen position (GUI pixels, then -1..1 each way) of a point in the world, as the camera sees it; null if behind it. */
-    private float @Nullable [] project(Vec3 point) {
-        Camera camera = minecraft.gameRenderer.mainCamera();
-        Vec3 d = point.subtract(camera.position());
-        Vector3fc forward = camera.forwardVector(), up = camera.upVector(), left = camera.leftVector();
-        double depth = d.x * forward.x() + d.y * forward.y() + d.z * forward.z();
-        if (depth < 0.05) return null;
-        double x = -(d.x * left.x() + d.y * left.y() + d.z * left.z());
-        double y = d.x * up.x() + d.y * up.y() + d.z * up.z();
-        double tan = Math.tan(Math.toRadians(camera.getFov() / 2.0));
-        var window = minecraft.getWindow();
-        double aspect = window.getHeight() == 0 ? 1 : (double) window.getWidth() / window.getHeight();
-        double ndcX = x / (depth * tan * aspect), ndcY = y / (depth * tan);
-        return new float[]{(float) ((ndcX + 1) / 2 * width), (float) ((1 - ndcY) / 2 * height), (float) ndcX, (float) ndcY};
-    }
 
     /** Which 1/32 of the block the strike landed on (0 = unknown), for the sparks the server shows. */
     private int cell(Vec3 at) {
@@ -208,7 +191,7 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     private void strike(double mouseX, double mouseY) {
         long now = Util.getMillis();
         if (spot == null || !hot()) return;
-        float[] screen = project(spot);
+        float[] screen = WorkFocus.project(spot, width, height);
         float r = radius(now);
         int quality;
         if (screen == null || Math.hypot(mouseX - screen[0], mouseY - screen[1]) > Math.max(r, RING) * 1.15F + 3) {
@@ -226,7 +209,7 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
         resultSince = now;
         resultX = screen == null ? width / 2F : screen[0];
         resultY = screen == null ? height / 2F : screen[1];
-        if (screen != null) AnvilFocus.strike(screen[2], screen[3]);
+        if (screen != null) WorkFocus.strike(screen[2], screen[3]);
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, quality + 3 * (spot == null ? 0 : cell(spot)));
         lastSpot = spot;
         spot = null;
@@ -259,9 +242,9 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
             nextAt = Math.max(nextAt, now + 400);
             return;
         }
-        if (spot == null && now >= nextAt && AnvilFocus.zoomedIn()) newCircle(now, lastSpot);
+        if (spot == null && now >= nextAt && WorkFocus.zoomedIn()) newCircle(now, lastSpot);
         // The circle closed past the ring without a click: a miss.
-        if (spot != null && radius(now) < RING * (1 - goodBand())) send(0, now, project(spot));
+        if (spot != null && radius(now) < RING * (1 - goodBand())) send(0, now, WorkFocus.project(spot, width, height));
     }
 
     // ---- drawing ----
@@ -270,13 +253,13 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         long now = Util.getMillis();
         // The circle on the piece: the ring (yellow = perfect, faint green = good) and the white circle closing on it.
-        float[] screen = spot == null ? null : project(spot);
+        float[] screen = spot == null ? null : WorkFocus.project(spot, width, height);
         if (screen != null) {
             float good = goodBand(), perfect = perfectBand();
-            ring(graphics, screen[0], screen[1], RING * (1 + good), 1F, 0x8060E060);
-            ring(graphics, screen[0], screen[1], RING * (1 - good), 1F, 0x8060E060);
-            ring(graphics, screen[0], screen[1], RING, Math.max(1.5F, 2 * perfect * RING), 0xFFFFD040);
-            ring(graphics, screen[0], screen[1], Math.max(1F, radius(now)), 2F, 0xFFFFFFFF);
+            WorkFocus.ring(graphics, screen[0], screen[1], RING * (1 + good), 1F, 0x8060E060);
+            WorkFocus.ring(graphics, screen[0], screen[1], RING * (1 - good), 1F, 0x8060E060);
+            WorkFocus.ring(graphics, screen[0], screen[1], RING, Math.max(1.5F, 2 * perfect * RING), 0xFFFFD040);
+            WorkFocus.ring(graphics, screen[0], screen[1], Math.max(1F, radius(now)), 2F, 0xFFFFFFFF);
         }
         if (!lastResult.isEmpty() && now - resultSince < 700) {
             int alpha = Math.max(16, 255 - (int) ((now - resultSince) * 255 / 700));
@@ -295,16 +278,6 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
         drawPanel(graphics);
     }
 
-    /** A circle outline made of small squares. */
-    private static void ring(GuiGraphicsExtractor graphics, float cx, float cy, float r, float thickness, int color) {
-        int size = Math.max(1, Math.round(thickness));
-        int points = Math.max(24, Math.round(r * 1.6F));
-        for (int i = 0; i < points; i++) {
-            double a = Math.PI * 2 * i / points;
-            int x = Math.round(cx + (float) Math.cos(a) * r - size / 2F), y = Math.round(cy + (float) Math.sin(a) * r - size / 2F);
-            graphics.fill(x, y, x + size, y + size, color);
-        }
-    }
 
     /** The strip above the hotbar: purity, heat, impurities and cracks, the smith's level (durability and nuggets when repairing). */
     private void drawPanel(GuiGraphicsExtractor graphics) {

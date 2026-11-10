@@ -30,6 +30,8 @@ public class SharpeningMenu extends AbstractContainerMenu {
     public static final int DATA_COUNT = 1;
     /** Added to the edge in the button id when the steel overheated. */
     public static final int OVERHEATED = 101;
+    /** Sent while the blade is pressed on the stone: the smith's arm moves and sparks fly, for everyone to see. */
+    public static final int GRIND = 250;
 
     private final @Nullable InteractionHand hand;
     private final @Nullable BlockPos grindstone;
@@ -96,6 +98,14 @@ public class SharpeningMenu extends AbstractContainerMenu {
     /** The finished minigame: button = edge 0-100 (+ OVERHEATED). */
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
+        if (buttonId == GRIND) {
+            if (grindstone != null && hand != null && player.level() instanceof net.minecraft.server.level.ServerLevel level) {
+                player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, grindstone.getX() + 0.5, grindstone.getY() + 1.02,
+                        grindstone.getZ() + 0.5, 3, 0.08, 0.02, 0.08, 0.1);
+            }
+            return true;
+        }
         if (buttonId < 0 || buttonId >= 2 * OVERHEATED) return false;
         if (hand == null || !(player instanceof ServerPlayer serverPlayer)) return true;
         boolean overheated = buttonId >= OVERHEATED;

@@ -141,20 +141,7 @@ public class WeaponBenchBlock extends SmithingBenchBlock {
         BlockPos main = main(state, pos);
         if (!(level.getBlockEntity(main) instanceof SmithingBenchBlockEntity bench)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (SmithHammerItem.isHammer(stack) && !bench.parts().isEmpty()) {
-            if (level instanceof ServerLevel) {
-                ItemStack preview = bench.result(player);
-                Component fusion = preview == null ? Fusions.benchProblem(bench.parts(), level.registryAccess()) : null;
-                if (fusion != null) {
-                    player.sendOverlayMessage(fusion.copy().withStyle(ChatFormatting.RED));
-                } else if (preview == null) {
-                    player.sendOverlayMessage(Component.translatable("metallurgia.bench.not_ready").withStyle(ChatFormatting.RED));
-                } else if (!SmithSkill.canWork(player, preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
-                    player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))).withStyle(ChatFormatting.RED));
-                } else {
-                    player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new WeaponBenchMenu(id, inventory, bench),
-                            Component.translatable(station() == BenchStation.ARMOR ? "container.metallurgia.armor_bench" : "container.metallurgia.smithing_bench")));
-                }
-            }
+            if (level instanceof ServerLevel server) openAssembly(server, player, bench, station());
             return InteractionResult.SUCCESS;
         }
         return super.useItemOn(stack, level.getBlockState(main), level, main, player, hand, hit);

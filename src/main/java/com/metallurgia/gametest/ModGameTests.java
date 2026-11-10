@@ -1009,6 +1009,27 @@ public class ModGameTests {
         helper.succeed();
     }
 
+    /** A skilled smith: a piece cools less on each strike and keeps its heat longer while being worked. */
+    @GameTest
+    public void smithKeepsHeat(GameTestHelper helper) {
+        helper.assertTrue(com.metallurgia.forging.SmithSkill.ease(1) == 0F && Math.abs(com.metallurgia.forging.SmithSkill.ease(50) - 0.5F) < 0.001F, "Level 1: no ease; level 50: half");
+        BlockPos pos = new BlockPos(0, 0, 0);
+        helper.setBlock(pos, ModBlocks.FORGING_ANVIL.get().defaultBlockState());
+        var anvil = helper.getBlockEntity(pos, ForgingAnvilBlockEntity.class);
+        ServerLevel level = helper.getLevel();
+        long now = level.getGameTime();
+        ItemStack hot = CastPieces.hot(Metal.IRON, ModRegistries.shapeKey("katana_blade"), new Heat(now - 100, 1538));
+        hot.set(ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.ROUGH);
+        anvil.setPiece(hot);
+        helper.assertTrue(anvil.strike(level, 2, 0, 0.5F), "Strike accepted");
+        long cast = anvil.piece().get(ModDataComponents.HEAT.get()).castTime();
+        helper.assertTrue(cast == now - 100 - Math.round(FurnaceConfig.STRIKE_COOLING_TICKS.get() * 0.5F), "Half the strike's cooling, got " + (now - 100 - cast));
+        anvil.holdHeat(0.5F);
+        anvil.holdHeat(0.5F);
+        helper.assertTrue(anvil.piece().get(ModDataComponents.HEAT.get()).castTime() == cast + 1, "Two half ticks held: one tick less cooling");
+        helper.succeed();
+    }
+
     /** The minigame's button carries the strike and the spot it hit; anything past the last spot is refused. */
     @GameTest
     public void anvilStrikeButton(GameTestHelper helper) {

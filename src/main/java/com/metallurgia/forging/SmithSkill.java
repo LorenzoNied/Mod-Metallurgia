@@ -43,6 +43,14 @@ public final class SmithSkill {
         return 1F - 0.01F * Math.max(0, level - ANVIL_EASE_FROM);
     }
 
+    /**
+     * How much a skilled smith is eased from level 1 on (0 at level 1, 0.5 at level 50): the pause before the next circle
+     * is that much shorter, and a piece on the anvil cools that much slower (each strike and while waiting).
+     */
+    public static float ease(int level) {
+        return 0.5F * (Math.max(1, Math.min(MAX_LEVEL, level)) - 1) / (MAX_LEVEL - 1);
+    }
+
     /** How much wider the good zone is when assembling: the smith's level and the hammer, as on the anvil. */
     public static float benchZone(int level, SmithHammerItem.Bonus hammer) {
         return anvilZone(level) * (1F + hammer.zone());

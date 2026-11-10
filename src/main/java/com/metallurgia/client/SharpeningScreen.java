@@ -1,49 +1,110 @@
 package com.metallurgia.client;
 
+import com.metallurgia.forging.ForgedItem;
 import com.metallurgia.forging.SharpeningMenu;
+import com.metallurgia.registry.ModDataComponents;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /**
- * The sharpening minigame at the grindstone. The mouse's height sets the blade's angle against the wheel; holding the
- * button presses it on. While pressed at the angle in the green band (which wanders, faster and narrower for harder
- * metals) the edge grows; at a wrong angle it is ground away. Pressing heats the steel: let go before the heat bar fills,
- * or the piece loses its temper. It ends with a full edge, when time runs out, or on Esc (keeping what was done).
+ * The sharpening minigame, played on the grindstone itself: the camera looks down at the wheel (WorkFocus) and the blade
+ * lies across it. On the right a bar: the green band wanders up and down, and the mouse's height is where the blade
+ * touches the stone - the blade slides along the wheel as the mouse moves, over its cutting part only (the whole blade
+ * of a sword, just the head of an axe, hoe or scythe). Holding the button presses it on: in the green the edge grows,
+ * out of it the edge is ground away. Pressing heats the steel: let go before the heat bar fills, or the piece loses its
+ * temper. It ends with a full edge, when time runs out, or on Esc or Shift (keeping what was done).
  */
 public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
-    private static final int W = 200, H = 162;
-    private static final int WHEEL_X = 62, WHEEL_Y = 74, WHEEL_R = 38;
-    private static final int GAUGE_X = 172, GAUGE_TOP = 24, GAUGE_H = 92, BAR_X = 14, BAR_W = 140;
-    /** The blade's angle on the wheel goes from 0 to this many degrees. */
-    private static final float MAX_ANGLE = 45F;
-    private static final int TIME = 400;
+    private static final int TIME = 400, GAUGE_W = 12;
 
-    private float angle = 20F;
+    /** Where the mouse is on the bar: 0 = bottom, 1 = top (towards the tip). */
+    private float position = 0.5F;
     private boolean pressing;
     private float edge, heat;
     private boolean overheated;
     private int ticks, flash;
-    private float wheel;
     private boolean sent;
+    private @Nullable BlockPos grindstone;
+    private Vec3 contact = Vec3.ZERO;
+    /** The cutting part of the blade, along its icon's diagonal (0 = bottom left, 1 = top right). */
+    private float edgeFrom = 0.4F, edgeTo = 0.95F;
 
     public SharpeningScreen(SharpeningMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, W, H);
+        super(menu, inventory, title, 200, 162);
     }
 
-    /** Previews and tests: a sharpening half done, pressing, at this distance from the band's middle. */
+    @Override
+    protected void init() {
+        super.init();
+        if (contact == Vec3.ZERO) {
+            grindstone = findGrindstone();
+            contact = grindstone == null ? minecraft.player.getEyePosition().add(minecraft.player.getLookAngle().scale(1.2))
+                    : new Vec3(grindstone.getX() + 0.5, grindstone.getY() + 1.0, grindstone.getZ() + 0.5);
+            WorkFocus.begin(contact, 0.85, Math.round(minecraft.player.getYRot() / 90F) * 90F, 50F, true);
+        }
+    }
+
+    @Override
+    public void removed() {
+        WorkFocus.end();
+        super.removed();
+    }
+
+    private @Nullable BlockPos findGrindstone() {
+        if (minecraft.hitResult instanceof BlockHitResult hit && minecraft.level.getBlockState(hit.getBlockPos()).is(Blocks.GRINDSTONE)) {
+            return hit.getBlockPos().immutable();
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(minecraft.player.blockPosition().offset(-4, -2, -4), minecraft.player.blockPosition().offset(4, 2, 4))) {
+            if (minecraft.level.getBlockState(pos).is(Blocks.GRINDSTONE)) return pos.immutable();
+        }
+        return null;
+    }
+
+    /** Previews and tests: a sharpening half done, pressing, this far (in degrees of the old gauge) from the band's middle. */
     public void preview(float edge, float heat, float offAngle) {
         this.edge = edge;
         this.heat = heat;
         this.ticks = 60;
-        this.angle = bandCenter(0) + offAngle;
+        this.position = Mth.clamp(bandCenter(0) + offAngle / 45F, 0F, 1F);
         this.pressing = true;
+    }
+
+    // ---- the blade ----
+
+    /** Long blades are sharp along most of their length; axes, hoes, scythes and polearms only at the head. */
+    private void cuttingPart(ItemStack blade) {
+        if (blade.getItem() instanceof ForgedItem forged) {
+            switch (forged.kind()) {
+                case LONGSWORD, KATANA, RAPIER, GREATSWORD, DAGGER, STILETTO, DOUBLE_BLADE -> { edgeFrom = 0.42F; edgeTo = 0.95F; }
+                case CLEAVER -> { edgeFrom = 0.5F; edgeTo = 0.92F; }
+                default -> { edgeFrom = 0.74F; edgeTo = 0.95F; }
+            }
+            return;
+        }
+        var shape = blade.get(ModDataComponents.MOLD_SHAPE.get());
+        boolean longBlade = shape != null && shape.identifier().getPath().endsWith("_blade");
+        edgeFrom = longBlade ? 0.15F : 0.3F;
+        edgeTo = longBlade ? 0.9F : 0.8F;
+    }
+
+    /** Where on the blade it touches the stone now. */
+    private float touch() {
+        return Mth.lerp(position, edgeFrom, edgeTo);
     }
 
     // ---- the band ----
@@ -51,22 +112,30 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
     private float bandCenter(float partialTick) {
         float speed = 1F + 0.25F * (menu.difficulty() - 1);
         float t = (ticks + partialTick) * speed;
-        return 22F + 11F * Mth.sin(t * 0.045F) + 5F * Mth.sin(t * 0.13F + 1F);
+        return Mth.clamp(0.5F + 0.24F * Mth.sin(t * 0.045F) + 0.11F * Mth.sin(t * 0.13F + 1F), 0.05F, 0.95F);
     }
 
     private float bandHalf() {
-        return Math.max(3F, 8.5F - 1.1F * (menu.difficulty() - 1));
+        return Math.max(0.07F, 0.19F - 0.025F * (menu.difficulty() - 1));
     }
 
-    private int gaugeY(float degrees) {
-        return GAUGE_TOP + Math.round(degrees / MAX_ANGLE * GAUGE_H);
+    private int gaugeTop() {
+        return height / 4;
+    }
+
+    private int gaugeHeight() {
+        return height / 2;
+    }
+
+    private int gaugeX() {
+        return width - 40;
     }
 
     // ---- input ----
 
     @Override
     public void mouseMoved(double x, double y) {
-        angle = Mth.clamp((float) (y - topPos - GAUGE_TOP) / GAUGE_H * MAX_ANGLE, 0F, MAX_ANGLE);
+        position = Mth.clamp(1F - (float) (y - gaugeTop()) / gaugeHeight(), 0F, 1F);
     }
 
     @Override
@@ -82,22 +151,36 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
     }
 
     @Override
+    public boolean keyPressed(KeyEvent event) {
+        if (minecraft.options.keyShift.matches(event)) {
+            onClose();
+            return true;
+        }
+        return super.keyPressed(event);
+    }
+
+    @Override
     protected void containerTick() {
         super.containerTick();
         if (sent) return;
+        if (ticks == 0) cuttingPart(menu.blade());
         ticks++;
-        wheel += pressing ? 0.55F : 0.4F;
         if (flash > 0) flash--;
-        if (pressing) {
-            float off = Math.abs(angle - bandCenter(0));
-            if (off <= bandHalf()) edge += 1.6F * (1 - 0.4F * off / bandHalf());
+        if (pressing && WorkFocus.zoomedIn()) {
+            float off = Math.abs(position - bandCenter(0));
+            boolean good = off <= bandHalf();
+            if (good) edge += 1.6F * (1 - 0.4F * off / bandHalf());
             else edge -= 0.6F;
             edge = Mth.clamp(edge, 0F, 100F);
             heat += 1.8F;
+            // Sparks where the blade meets the stone.
+            var random = minecraft.level.getRandom();
+            minecraft.level.addParticle(good ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.SMOKE, contact.x + (random.nextDouble() - 0.5) * 0.15,
+                    contact.y + 0.02, contact.z + (random.nextDouble() - 0.5) * 0.15, (random.nextDouble() - 0.5) * 0.2, 0.08, (random.nextDouble() - 0.5) * 0.2);
             if (ticks % 6 == 0) {
-                minecraft.level.playLocalSound(minecraft.player.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.25F,
-                        off <= bandHalf() ? 1.4F : 0.8F, false);
+                minecraft.level.playLocalSound(minecraft.player.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.25F, good ? 1.4F : 0.8F, false);
             }
+            if (ticks % 8 == 0) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, SharpeningMenu.GRIND); // the arm moves, for everyone to see
             if (heat >= 100F) {
                 overheated = true;
                 heat = 70F;
@@ -116,7 +199,7 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, Math.round(edge) + (overheated ? SharpeningMenu.OVERHEATED : 0));
     }
 
-    /** Esc keeps what was done (if anything was). */
+    /** Esc (or Shift) keeps what was done (if anything was). */
     @Override
     public void onClose() {
         if (!sent && edge > 0) finish();
@@ -127,79 +210,48 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        int x = leftPos, y = topPos;
-        graphics.fill(x, y, x + W, y + H, 0xFF5A4630);
-        graphics.outline(x, y, W, H, 0xFF2E1F12);
-        graphics.text(font, title, x + 8, y + 6, 0xFFFFE8C0, false);
-        graphics.centeredText(font, Component.translatable("gui.metallurgia.sharpen.help"), x + W / 2, y + H - 12, 0xFFFFE8C0);
-
-        // The wheel: a sandstone disc, darker rim, marks going round.
-        int cx = x + WHEEL_X, cy = y + WHEEL_Y;
-        for (int dy = -WHEEL_R; dy <= WHEEL_R; dy++) {
-            int half = (int) Math.sqrt(WHEEL_R * WHEEL_R - dy * dy);
-            graphics.fill(cx - half, cy + dy, cx + half, cy + dy + 1, 0xFF8C8270);
-            int inner = (int) Math.sqrt(Math.max(0, (WHEEL_R - 3) * (WHEEL_R - 3) - dy * dy));
-            if (inner > 0) graphics.fill(cx - inner, cy + dy, cx + inner, cy + dy + 1, 0xFFB4A88E);
-        }
-        float turn = (wheel + (pressing && !sent ? 0.55F : 0.4F) * partialTick);
-        for (int k = 0; k < 8; k++) {
-            double a = turn + k * Math.PI / 4;
-            for (int r = 8; r < WHEEL_R - 4; r += 3) {
-                int px = cx + (int) Math.round(Math.cos(a) * r), py = cy + (int) Math.round(Math.sin(a) * r);
-                graphics.fill(px, py, px + 1, py + 1, 0xFF7A705E);
-            }
-        }
-        graphics.fill(cx - 3, cy - 3, cx + 3, cy + 3, 0xFF3A3028);
-
-        // The blade, its tip on the wheel's right side, tilted by the chosen angle (an item icon points to the top right:
-        // turned 135 degrees back it points left, at the wheel).
-        if (!menu.blade().isEmpty()) {
-            graphics.pose().pushMatrix();
-            graphics.pose().translate(cx + WHEEL_R + 26, cy + 2);
-            graphics.pose().rotate((float) Math.toRadians(-135 + (angle - 22) * 1.5F));
-            graphics.pose().scale(3F, 3F);
-            graphics.pose().translate(-8, -8);
-            graphics.item(menu.blade(), 0, 0);
-            graphics.pose().popMatrix();
-        }
-        // Sparks where it touches.
-        if (pressing && !sent) {
-            boolean good = Math.abs(angle - bandCenter(partialTick)) <= bandHalf();
-            for (int s = 0; s < 6; s++) {
-                int sx = cx + WHEEL_R - 4 - (ticks * 7 + s * 13) % 18, sy = cy + 2 + (ticks * 5 + s * 11) % 14;
-                graphics.fill(sx, sy, sx + 2, sy + 1, good ? 0xFFFFE070 : 0xFFFF7040);
-            }
+        // The blade lies across the wheel, the point it touches right on the stone.
+        float[] at = WorkFocus.project(contact, width, height), side = WorkFocus.project(contact.add(1, 0, 0), width, height);
+        if (at != null && side != null && !menu.blade().isEmpty()) {
+            float size = 0.95F * (float) Math.hypot(side[0] - at[0], side[1] - at[1]);
+            float t = touch();
+            // Pressing, the blade rubs back and forth a little.
+            float rub = pressing && !sent ? 0.012F * Mth.sin((ticks + partialTick) * 1.7F) : 0F;
+            float x = at[0] - (t + rub) * size, y = at[1] - (1 - t - rub) * size;
+            WorkFocus.item(graphics, menu.blade(), x, y, size);
         }
 
-        // The angle gauge: the green band wanders; the white line is the blade.
-        int gx = x + GAUGE_X;
-        graphics.fill(gx, y + GAUGE_TOP, gx + 12, y + GAUGE_TOP + GAUGE_H, 0xFF7A2A2A);
-        float center = bandCenter(partialTick);
-        graphics.fill(gx, y + gaugeY(center - bandHalf()), gx + 12, y + gaugeY(center + bandHalf()), 0xFF3A8A3A);
-        int line = y + gaugeY(angle);
-        graphics.fill(gx - 3, line, gx + 15, line + 2, 0xFFFFFFFF);
-        graphics.centeredText(font, Component.translatable("gui.metallurgia.sharpen.angle"), gx + 6, y + GAUGE_TOP - 10, 0xFFE0D0B0);
+        graphics.centeredText(font, Component.translatable("gui.metallurgia.sharpen.help"), width / 2, 8, 0xFFFFE8C0);
+        graphics.centeredText(font, Component.translatable("gui.metallurgia.leave"), width / 2, 20, 0xFFB0A890);
 
-        // Edge and heat.
-        int ey = y + 120, hy = y + 134;
-        graphics.fill(x + BAR_X, ey, x + BAR_X + BAR_W, ey + 6, 0xFF2A1A10);
-        graphics.fill(x + BAR_X, ey, x + BAR_X + Math.round(BAR_W * edge / 100F), ey + 6, 0xFFE0E8F0);
-        graphics.text(font, Component.translatable("gui.metallurgia.sharpen.edge", Math.round(edge)), x + BAR_X + BAR_W + 4, ey - 1, 0xFFE0D0B0, false);
-        graphics.fill(x + BAR_X, hy, x + BAR_X + BAR_W, hy + 6, 0xFF2A1A10);
+        // The bar on the right: the green band wanders; the white line is where the blade touches.
+        int gx = gaugeX(), top = gaugeTop(), h = gaugeHeight();
+        graphics.fill(gx - 1, top - 1, gx + GAUGE_W + 1, top + h + 1, 0xFF1A100A);
+        graphics.fill(gx, top, gx + GAUGE_W, top + h, 0xFF7A2A2A);
+        float center = bandCenter(partialTick), half = bandHalf();
+        int bandTop = top + Math.round((1 - Mth.clamp(center + half, 0F, 1F)) * h), bandBottom = top + Math.round((1 - Mth.clamp(center - half, 0F, 1F)) * h);
+        graphics.fill(gx, bandTop, gx + GAUGE_W, bandBottom, 0xFF3A8A3A);
+        int line = top + Math.round((1 - position) * h);
+        graphics.fill(gx - 4, line - 1, gx + GAUGE_W + 4, line + 1, 0xFFFFFFFF);
+        graphics.centeredText(font, Component.translatable("gui.metallurgia.sharpen.tip"), gx + GAUGE_W / 2, top - 12, 0xFFE0D0B0);
+
+        // Edge, heat and time, above the hotbar.
+        int bw = 160, bx = (width - bw) / 2, ey = height - 62, hy = height - 48;
+        graphics.fill(bx - 4, ey - 4, bx + bw + 60, hy + 10, 0xA0201C18);
+        graphics.fill(bx, ey, bx + bw, ey + 6, 0xFF2A1A10);
+        graphics.fill(bx, ey, bx + Math.round(bw * edge / 100F), ey + 6, 0xFFE0E8F0);
+        graphics.text(font, Component.translatable("gui.metallurgia.sharpen.edge", Math.round(edge)), bx + bw + 4, ey - 1, 0xFFE0D0B0, false);
+        graphics.fill(bx, hy, bx + bw, hy + 6, 0xFF2A1A10);
         int heatColor = heat < 60 ? 0xFFE0B040 : heat < 85 ? 0xFFE07030 : 0xFFFF3020;
-        graphics.fill(x + BAR_X, hy, x + BAR_X + Math.round(BAR_W * Math.min(100F, heat) / 100F), hy + 6, heatColor);
-        graphics.text(font, Component.translatable("gui.metallurgia.sharpen.heat"), x + BAR_X + BAR_W + 4, hy - 1, 0xFFE0D0B0, false);
-        int timeLeft = Math.max(0, (TIME - ticks) / 20);
-        graphics.text(font, timeLeft + "s", x + 16 + font.width(title), y + 6, 0xFFE0D0B0, false);
+        graphics.fill(bx, hy, bx + Math.round(bw * Math.min(100F, heat) / 100F), hy + 6, heatColor);
+        graphics.text(font, Component.translatable("gui.metallurgia.sharpen.heat"), bx + bw + 4, hy - 1, 0xFFE0D0B0, false);
+        graphics.text(font, Math.max(0, (TIME - ticks) / 20) + "s", bx, ey - 13, 0xFFE0D0B0, false);
         if (flash > 0 || overheated) {
-            graphics.text(font, Component.translatable("gui.metallurgia.sharpen.overheated"), x + BAR_X, y + 108,
-                    flash > 0 && flash % 6 < 3 ? 0xFFFFFFFF : 0xFFFF5040, false);
+            graphics.centeredText(font, Component.translatable("gui.metallurgia.sharpen.overheated"), width / 2, 34,
+                    flash > 0 && flash % 6 < 3 ? 0xFFFFFFFF : 0xFFFF5040);
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        // Everything is drawn with the background.
-    }
+    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
 }

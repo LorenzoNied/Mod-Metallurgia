@@ -124,6 +124,20 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
 
     private net.minecraft.world.phys.@org.jspecify.annotations.Nullable Vec3 strikeSpot;
 
+    private float heldHeat;
+
+    /** While a skilled smith works the piece it keeps its heat longer: it does not cool for this share of each tick (SmithSkill.ease). */
+    public void holdHeat(float share) {
+        Heat heat = piece.get(ModDataComponents.HEAT.get());
+        if (share <= 0 || heat == null || holdsForgedItem() || level == null) return;
+        heldHeat += share;
+        if (heldHeat < 1F) return;
+        int whole = (int) heldHeat;
+        heldHeat -= whole;
+        piece.set(ModDataComponents.HEAT.get(), new Heat(Math.min(level.getGameTime(), heat.castTime() + whole), heat.startTemperature()));
+        setChanged();
+    }
+
     /** Where the next strike lands (the circle the smith hit), for its sparks; null = the middle of the anvil. */
     public void aimStrike(net.minecraft.world.phys.@org.jspecify.annotations.Nullable Vec3 spot) {
         strikeSpot = spot;
@@ -147,6 +161,11 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
      * extraPurity is added on perfect strikes (better hammers). Returns false if the strike was refused (no hot piece, too cold, or too soon after the last one).
      */
     public boolean strike(ServerLevel level, int quality, int extraPurity) {
+        return strike(level, quality, extraPurity, 1F);
+    }
+
+    /** The same, cooling the piece by this share of a normal strike (a skilled smith: less, see SmithSkill.ease). */
+    public boolean strike(ServerLevel level, int quality, int extraPurity, float cooling) {
         long now = level.getGameTime();
         if (holdsForgedItem() || !canStrike(level) || now - lastStrike < 4) return false;
         lastStrike = now;
@@ -165,7 +184,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         // Cooling a strike's worth: move the "cast time" back, as if the piece had waited longer.
         Heat heat = piece.get(ModDataComponents.HEAT.get());
         if (heat != null) {
-            piece.set(ModDataComponents.HEAT.get(), new Heat(heat.castTime() - FurnaceConfig.STRIKE_COOLING_TICKS.get(), heat.startTemperature()));
+            piece.set(ModDataComponents.HEAT.get(), new Heat(heat.castTime() - Math.round(FurnaceConfig.STRIKE_COOLING_TICKS.get() * cooling), heat.startTemperature()));
         }
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, quality == 2 ? 1.4F : quality == 1 ? 1.1F : 0.7F);
         sparks(level, quality == 0 ? ParticleTypes.SMOKE : ParticleTypes.LAVA, quality == 2 ? 6 : 3);

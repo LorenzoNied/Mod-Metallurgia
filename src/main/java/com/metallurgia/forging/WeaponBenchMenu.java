@@ -30,6 +30,8 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
     public static final int DATA_STATION = 1;    // BenchStation ordinal: the Armor Bench rivets instead of pins
     public static final int DATA_ZONE = 2, DATA_SPEED = 3; // x1000: how the smith's level and hammer ease the minigame
     public static final int DATA_COUNT = 4;
+    /** Button sent on each pin, rivet or tension circle: the smith's arm comes down on the bench, for everyone to see. */
+    public static final int STRIKE = 200;
     /** The hidden slot after the parts: the item they make (the armor's silhouette). */
     private static final int RESULT = SmithingBenchBlockEntity.MAX_PARTS;
 
@@ -143,6 +145,13 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
     /** The finished minigame: button = score 0-100. */
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
+        if (buttonId == STRIKE) {
+            if (bench != null && player.level() instanceof ServerLevel level) {
+                player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
+                level.playSound(player, bench.getBlockPos(), net.minecraft.sounds.SoundEvents.ANVIL_USE, net.minecraft.sounds.SoundSource.BLOCKS, 0.3F, 1.4F);
+            }
+            return true;
+        }
         if (buttonId < 0 || buttonId > 100) return false;
         if (bench == null || !(player.level() instanceof ServerLevel level)) return true;
         ItemStack hammer = player.getMainHandItem();

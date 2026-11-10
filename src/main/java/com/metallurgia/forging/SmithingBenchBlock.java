@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * The smithing bench, now hands-on (see {@link SmithingBenchBlockEntity}):
  * - Right-click with a part (blade, guard, leather, sticks...): lays it on the bench.
- * - Right-click with the smith's hammer: strikes a rivet (on the spark = perfect).
+ * - Right-click with the smith's hammer: opens the assembly minigame, on the bench itself.
  * - Right-click with an empty hand: takes the last part back; sneaking: takes them all.
  */
 public class SmithingBenchBlock extends BaseEntityBlock {
@@ -50,6 +50,32 @@ public class SmithingBenchBlock extends BaseEntityBlock {
         return station;
     }
 
+    /** The hammer on a bench with parts: the assembly minigame (or what is missing). */
+    protected static void openAssembly(ServerLevel level, Player player, SmithingBenchBlockEntity bench, BenchStation station) {
+        ItemStack preview = bench.result(player);
+        net.minecraft.network.chat.Component fusion = preview == null ? Fusions.benchProblem(bench.parts(), level.registryAccess()) : null;
+        BenchStation other = preview == null ? bench.otherStation() : null;
+        if (fusion != null) {
+            player.sendOverlayMessage(fusion.copy().withStyle(net.minecraft.ChatFormatting.RED));
+        } else if (other != null) {
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.other_station",
+                    net.minecraft.network.chat.Component.translatable(other.blockKey())).withStyle(net.minecraft.ChatFormatting.YELLOW));
+        } else if (preview == null) {
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.not_ready").withStyle(net.minecraft.ChatFormatting.RED));
+        } else if (!SmithSkill.canWork(player, preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.skill.too_low",
+                    SmithSkill.requiredLevel(preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))).withStyle(net.minecraft.ChatFormatting.RED));
+        } else {
+            String title = switch (station) {
+                case WEAPONS -> "container.metallurgia.smithing_bench";
+                case ARMOR -> "container.metallurgia.armor_bench";
+                case ARCHERY -> "container.metallurgia.archery_bench";
+            };
+            player.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventory, p) -> new WeaponBenchMenu(id, inventory, bench),
+                    net.minecraft.network.chat.Component.translatable(title)));
+        }
+    }
+
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new SmithingBenchBlockEntity(pos, state);
@@ -57,7 +83,7 @@ public class SmithingBenchBlock extends BaseEntityBlock {
 
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide() ? null : createTickerHelper(type, ModBlockEntities.SMITHING_BENCH.get(), SmithingBenchBlockEntity::serverTick);
+        return null; // no rhythm any more: every bench assembles in the minigame
     }
 
     @Override
@@ -66,11 +92,7 @@ public class SmithingBenchBlock extends BaseEntityBlock {
         if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof SmithingBenchBlockEntity bench)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (level instanceof ServerLevel server) {
             if (SmithHammerItem.isHammer(stack) && !bench.parts().isEmpty()) {
-                var message = bench.strike(server, player);
-                if (message != null) {
-                    player.sendOverlayMessage(message);
-                    stack.hurtAndBreak(1, player, hand);
-                }
+                openAssembly(server, player, bench, station);
             } else {
                 boolean rough = stack.is(com.metallurgia.registry.ModItems.CAST_PIECE.get()) && !com.metallurgia.casting.CastPieces.isForged(stack);
                 if (bench.addPart(player.isCreative() ? stack.copy() : stack)) {

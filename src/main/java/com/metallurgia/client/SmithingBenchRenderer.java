@@ -43,7 +43,8 @@ public class SmithingBenchRenderer implements BlockEntityRenderer<SmithingBenchB
     public void extractRenderState(SmithingBenchBlockEntity bench, State state, float partialTicks, Vec3 cameraPosition,
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(bench, state, partialTicks, cameraPosition, breakProgress);
-        state.count = bench.parts().size();
+        // While the smith assembles on this bench, the minigame draws the parts itself.
+        state.count = WorkFocus.hidesBench(bench.getBlockPos()) ? 0 : bench.parts().size();
         for (int i = 0; i < state.count; i++) {
             itemModelResolver.updateForTopItem(state.items[i], bench.parts().get(i), ItemDisplayContext.FIXED, bench.getLevel(), null, i);
         }

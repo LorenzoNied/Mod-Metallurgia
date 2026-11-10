@@ -253,8 +253,8 @@ public final class ModMechanicTexts {
         k("accessory.metallurgia.slot.wings", "Slot de asas", "Wings slot");
         k("accessory.metallurgia.cosmetic", "Só visual: funciona com qualquer armadura", "Looks only: works with any armor");
         g("archery.title", "Arcos e Bestas", "Bows and Crossbows");
-        g("archery.1", "Funda 2 Braços de Arco. Na Bancada de Arqueiro, coloque as peças e bata os rebites com o martelo quando sair a faísca.",
-                "Cast 2 Bow Limbs. At the Archery Bench, place the pieces and strike the rivets with the hammer when the spark comes.");
+        g("archery.1", "Funda 2 Braços de Arco. Na Bancada de Arqueiro, coloque as peças e clique com o martelo: encaixe o corpo do arco, depois a corda, e clique nos círculos para esticá-la.",
+                "Cast 2 Bow Limbs. At the Archery Bench, place the pieces and click with the hammer: fit the bow's body, then the string, and click the circles to tension it.");
         g("archery.2", "Arco: 2 braços + linha (ou 1 arame) + couro. Besta: 1 braço + linha + gancho + 2 gravetos. Cada nível do metal: +8% de dano na flecha e +6% de velocidade ao puxar.",
                 "Bow: 2 limbs + string (or 1 wire) + leather. Crossbow: 1 limb + string + hook + 2 sticks. Each metal level: +8% arrow damage and +6% draw speed.");
         steps("anim_archery",
@@ -382,7 +382,7 @@ public final class ModMechanicTexts {
         k("metallurgia.sharpen.burnt", "Esquentou demais e não pegou fio: perdeu a têmpera.", "It got too hot and took no edge: the temper is lost.");
         k("metallurgia.sharpen.overheated", "Esquentou demais: perdeu a têmpera.", "It got too hot: the temper is lost.");
         k("container.metallurgia.sharpening", "Rebolo", "Grindstone");
-        k("gui.metallurgia.sharpen.help", "Segure o clique: ângulo no verde", "Hold the click: angle in the green");
+        k("gui.metallurgia.sharpen.help", "Segure o clique e siga a faixa verde com o mouse", "Hold the click and follow the green band with the mouse");
         k("gui.metallurgia.sharpen.angle", "Ângulo", "Angle");
         k("gui.metallurgia.sharpen.edge", "Fio %s%%", "Edge %s%%");
         k("gui.metallurgia.sharpen.heat", "Calor", "Heat");
@@ -392,8 +392,8 @@ public final class ModMechanicTexts {
         g("sharpening.title", "Afiar", "Sharpening");
         g("sharpening.1", "Agachado, clique num Rebolo segurando uma lâmina. Maças, martelos, picaretas e pás não têm fio. Dá para afiar a lâmina solta: o fio passa para a arma.",
                 "Sneak and click a Grindstone holding a blade. Maces, hammers, pickaxes and shovels have no edge. A loose blade can be sharpened: the edge passes to the weapon.");
-        g("sharpening.2", "Segure o clique e mova o mouse para cima e para baixo. Mantenha o ângulo na faixa verde. Ângulo errado gasta o fio.",
-                "Hold the click and move the mouse up and down. Keep the angle in the green band. A wrong angle wears the edge.");
+        g("sharpening.2", "A câmera desce até o rebolo e a lâmina deita sobre a pedra. Segure o clique e mova o mouse: a lâmina desliza pela pedra, só na parte que corta. Siga a faixa verde da barra à direita; fora dela o fio se gasta.",
+                "The camera comes down to the grindstone and the blade lies on the stone. Hold the click and move the mouse: the blade slides on the stone, only along its cutting part. Follow the green band of the bar on the right; out of it the edge wears away.");
         g("sharpening.3", "Pressionar esquenta o aço: solte antes de encher a barra, ou a peça perde a têmpera. Fio de 100%: +3 de dano por 40 golpes (80 no Damasco).",
                 "Pressing heats the steel: let go before the bar fills, or the piece loses its temper. 100% edge: +3 damage for 40 hits (80 on Damascus).");
 

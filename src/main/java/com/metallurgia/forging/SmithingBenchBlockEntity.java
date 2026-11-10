@@ -31,10 +31,9 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The parts on a bench. Parts are laid on it one by one (right-click). On the Archery Bench, when they
- * make an assembly recipe, a spark pulses every {@link #BEAT} ticks and the smith hammers {@link #RIVETS}
- * rivets: a strike on the spark is perfect (+2 purity), off the beat the rivet is loose (-5% durability).
- * On the Weapon and Tool Bench and the Armor Bench the parts are put together in a minigame instead ({@link #assemble}).
+ * The parts on a bench. Parts are laid on it one by one (right-click). With the hammer, every bench (weapons and tools,
+ * armor, archery) puts them together in the assembly minigame ({@link #assemble}). The old rhythm of rivets
+ * ({@link #strike}) is no longer used by the blocks.
  * Then the finished item pops out with the smith's mark and experience.
  */
 public class SmithingBenchBlockEntity extends BlockEntity {

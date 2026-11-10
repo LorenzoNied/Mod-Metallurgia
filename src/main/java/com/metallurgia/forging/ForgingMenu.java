@@ -37,12 +37,15 @@ public class ForgingMenu extends AbstractContainerMenu {
     public static final int DATA_COUNT = 15;
 
     private final @Nullable ForgingAnvilBlockEntity anvil;
+    /** The smith's level when the minigame opened (server side): a skilled smith's piece cools slower. */
+    private final int skill;
     private final ContainerData data;
 
     // Client side
     public ForgingMenu(int containerId, Inventory inventory) {
         super(ModMenus.FORGING.get(), containerId);
         this.anvil = null;
+        this.skill = 1;
         this.data = new SimpleContainerData(DATA_COUNT);
         addDataSlots(data);
     }
@@ -51,6 +54,7 @@ public class ForgingMenu extends AbstractContainerMenu {
     public ForgingMenu(int containerId, Inventory inventory, ForgingAnvilBlockEntity anvil, SmithHammerItem.Bonus hammer) {
         super(ModMenus.FORGING.get(), containerId);
         this.anvil = anvil;
+        this.skill = SmithSkill.level(inventory.player);
         ServerLevel level = (ServerLevel) anvil.getLevel();
         this.data = new ContainerData() {
             @Override
@@ -115,7 +119,7 @@ public class ForgingMenu extends AbstractContainerMenu {
         if (critical) extra += com.metallurgia.config.FurnaceConfig.PURITY_PERFECT.get();
         boolean struck = anvil.holdsForgedItem()
                 ? anvil.repairStrike(level, player, buttonId)
-                : anvil.strike(level, buttonId, extra);
+                : anvil.strike(level, buttonId, extra, 1F - SmithSkill.ease(skill));
         if (struck) {
             SmithSkill.addXp(player, buttonId); // good +1, perfect +2
             if (critical && !anvil.holdsForgedItem()) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.skill.critical"));
@@ -137,6 +141,13 @@ public class ForgingMenu extends AbstractContainerMenu {
         }
         anvil.aimStrike(null);
         return true;
+    }
+
+    /** Every tick while the smith works: a skilled one keeps the piece hot longer. */
+    @Override
+    public void broadcastChanges() {
+        if (anvil != null && !anvil.holdsForgedItem()) anvil.holdHeat(SmithSkill.ease(skill));
+        super.broadcastChanges();
     }
 
     @Override

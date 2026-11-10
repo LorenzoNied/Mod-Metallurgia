@@ -21,9 +21,9 @@
     "client.PlayerArmorCoverageMixin",
     "client.IrisPackLoadMixin",
     "client.MinecraftGrillPickMixin",
-    "client.AnvilCameraMixin",
-    "client.AnvilViewBobMixin",
-    "client.AnvilHammerStrikeMixin"
+    "client.WorkCameraMixin",
+    "client.WorkViewBobMixin",
+    "client.WorkHandMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -104,21 +104,21 @@ public final class ModGuideTexts {
                 "Each good strike removes impurities; a perfect one counts as 2. Bar empty: the piece is Forged. Only forged pieces go to the bench. Hard metals take more strikes.");
         t("anvil.3", "Pureza: Rústica abaixo de 20 · Comum 20 · Boa 50 · Excelente 75 · Obra-prima 95. Esfriou? Reaqueça na forja ou na grelha. A peça começa a esfriar assim que sai do fogo. Do 4º reaquecimento em diante, cada um tira 2 de pureza.",
                 "Purity: Rustic below 20 · Common 20 · Good 50 · Excellent 75 · Masterwork 95. Cold? Reheat it on the forge or the grill. The piece starts to cool as soon as it leaves the fire. From the 4th reheat on, each one takes 2 purity.");
-        t("anvil.4", "Martelo melhor: linha mais grossa e círculo mais lento. Metal duro: círculo rápido e pouca pausa. Fria demais? Aparece o aviso; reaqueça e volte. Esc ou Shift: sair. Perfeitos seguidos: +1% por golpe, até +15%.",
-                "A better hammer: thicker ring and slower circle. Hard metal: fast circle and short pause. Too cold? A warning shows; reheat and come back. Esc or Shift: leave. Perfect strikes in a row: +1% each, up to +15%.");
+        t("anvil.4", "Martelo melhor: linha mais grossa e círculo mais lento. Metal duro: círculo rápido e pouca pausa. Ferreiro de nível alto: círculos mais seguidos e a peça esfria mais devagar. Fria demais? Aparece o aviso; reaqueça e volte. Esc ou Shift: sair. Perfeitos seguidos: +1% por golpe, até +15%.",
+                "A better hammer: thicker ring and slower circle. Hard metal: fast circle and short pause. A high-level smith: circles come sooner and the piece cools slower. Too cold? A warning shows; reheat and come back. Esc or Shift: leave. Perfect strikes in a row: +1% each, up to +15%.");
 
         t("armor_bench.title", "Bancada de Armadura", "Armor Bench");
         t("armor_bench.1", "Aqui se montam armaduras, cota de malha, coroas, auréolas, chifres, asas, armadura e ferraduras de cavalo e acessórios. Ocupa 2 blocos. Ponha as partes em cima e clique com o martelo.",
                 "Armor, chainmail, crowns, halos, horns, wings, horse armor, horseshoes and accessories are assembled here. It takes 2 blocks. Put the parts on top and click with the hammer.");
-        t("armor_bench.2", "Encaixe as placas no contorno. Depois os rebites acendem em lugares e tempos imprevisíveis: clique antes de apagar. Rápido é perfeito. Na cota de malha, os anéis vão se ligando.",
-                "Fit the plates on the outline. Then the rivets light up at unpredictable places and times: click before they go out. Quick is perfect. In chainmail, the rings link one to the next.");
+        t("armor_bench.2", "A câmera desce sobre a bancada. Clique na placa principal e depois no contorno dela, e assim com as outras. Depois aparecem círculos sobre a armadura: são os rebites, clique quando tocarem a linha. Na cota de malha, os círculos ligam os anéis.",
+                "The camera comes down over the bench. Click the main plate, then its outline, and so on with the others. Then circles appear on the armor: they are the rivets, click when they touch the ring. In chainmail, the circles link the rings.");
         t("armor_bench.3", "Metais duros apagam os rebites mais rápido. Montagem perfeita: +4 de pureza. Malfeita: rebites frouxos, até −10% de durabilidade.",
                 "Hard metals put rivets out faster. Perfect assembly: +4 purity. Poor: loose rivets, up to −10% durability.");
         t("assembly.title", "Bancada de Armas e Ferramentas", "Weapon and Tool Bench");
         t("assembly.1", "A bancada ocupa 2 blocos. Clique nela com cada parte forjada. Com a mão vazia, você tira a última.",
                 "The bench takes 2 blocks. Click it with each forged part. An empty hand takes the last one back.");
-        t("assembly.2", "Com as partes certas, clique com o martelo. Arraste cada parte até o contorno e crave 3 pinos no amarelo. Perfeita: +4 de pureza. Malfeita: até −10% de durabilidade.",
-                "With the right parts, click with the hammer. Drag each part to its outline and drive 3 pins on the yellow. Perfect: +4 purity. Poor: up to −10% durability.");
+        t("assembly.2", "Com as partes certas, clique com o martelo. A câmera desce sobre a bancada: clique na peça e depois no contorno, na ordem cabo, guarda, lâmina. Peça fora de ordem conta como erro. Montada, a arma aparece e 3 círculos cravam os pinos. Perfeita: +4 de pureza. Malfeita: até −10% de durabilidade.",
+                "With the right parts, click with the hammer. The camera comes down over the bench: click a part, then its outline, in the order grip, guard, blade. A part out of order counts as a mistake. Once put together, the weapon shows and 3 circles drive the pins. Perfect: +4 purity. Poor: up to −10% durability.");
         t("assembly.3", "O metal da peça principal decide os números. A qualidade multiplica. Endurecer na água dá +10% de durabilidade. Somados, esses bônus param em ×1,6.", "The main part's metal sets the numbers. Quality multiplies them. Hardening in water gives +10% durability. Together, these bonuses stop at x1.6.");
 
         t("weapons.title", "Armas", "Weapons");
