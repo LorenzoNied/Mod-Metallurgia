@@ -149,6 +149,7 @@ public final class GuideProgress {
                 add(known, found, metal.id());
                 if (metal.isGem()) add(known, found, "flag:gem");
                 if (metal.isLegendary()) add(known, found, "flag:legendary");
+                if (metal.isNether()) add(known, found, "flag:nether");
             }
             // A piece out of a mold: its shape's recipes, in its metal.
             var shape = stack.get(ModDataComponents.MOLD_SHAPE.get());

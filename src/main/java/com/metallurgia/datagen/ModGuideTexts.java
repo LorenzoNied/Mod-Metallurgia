@@ -173,7 +173,7 @@ public final class ModGuideTexts {
         java.util.function.IntFunction<String> degrees = v -> String.format(locale, "%,d°", v);
         java.util.List<String> parts = new java.util.ArrayList<>();
         java.util.Arrays.stream(com.metallurgia.metal.Metal.values())
-                .filter(m -> !m.isLegendary() && !m.isGem() && ModMetalProperties.meltingPoint(m) > 0)
+                .filter(m -> !m.isLegendary() && !m.isNether() && !m.isGem() && ModMetalProperties.meltingPoint(m) > 0)
                 .filter(m -> ModMetalProperties.meltingPoint(m) > 1800 == refractory)
                 .sorted(java.util.Comparator.comparingInt(ModMetalProperties::meltingPoint))
                 .forEach(m -> parts.add((portuguese ? m.portugueseName() : m.englishName()) + " " + degrees.apply(ModMetalProperties.meltingPoint(m))));
@@ -184,6 +184,7 @@ public final class ModGuideTexts {
                         .mapToInt(ModMetalProperties::meltingPoint).summaryStatistics();
                 return name + " " + degrees.apply(s.getMin()) + (s.getMin() == s.getMax() ? "" : to + degrees.apply(s.getMax()));
             };
+            parts.add(range.apply(portuguese ? "Do Nether (só no Nether)" : "Nether (only in the Nether)", com.metallurgia.metal.Metal::isNether));
             parts.add(range.apply(portuguese ? "Lendários" : "Legendary", m -> m.isLegendary() && !m.isGem() && !com.metallurgia.forging.Fusions.isFusion(m)));
             parts.add(range.apply(portuguese ? "Cristais" : "Crystals", m -> m.isLegendary() && m.isGem()));
             parts.add(range.apply(portuguese ? "Fusões" : "Fusions", com.metallurgia.forging.Fusions::isFusion));

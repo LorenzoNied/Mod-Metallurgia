@@ -82,6 +82,7 @@ public final class GuideBook {
             java.util.Map.entry("orders", new Unlock(8, null)), java.util.Map.entry("tempering", new Unlock(10, null)),
             java.util.Map.entry("gems", new Unlock(10, "flag:gem")),
             java.util.Map.entry("damascus", new Unlock(20, null)), java.util.Map.entry("runes", new Unlock(20, null)),
+            java.util.Map.entry("nether_metals", new Unlock(15, "flag:nether")),
             java.util.Map.entry("legendary", new Unlock(30, "flag:legendary")), java.util.Map.entry("fusions", new Unlock(40, "flag:legendary")));
 
     /** Whether a chapter is open for a player with this smith level and these discoveries. */
@@ -131,7 +132,7 @@ public final class GuideBook {
     public static final List<Section> SECTIONS = List.of(
             new Section("history", List.of("history")),
             new Section("start", List.of("intro", "progress", "ores", "materials", "crushing")),
-            new Section("forge", List.of("forge", "heat", "crucible", "forges", "netherite_forge", "bellows", "alloys", "legendary", "fusions")),
+            new Section("forge", List.of("forge", "heat", "crucible", "forges", "netherite_forge", "bellows", "alloys", "nether_metals", "legendary", "fusions")),
             new Section("anvil", List.of("molds", "casting", "anvil", "tempering", "damascus", "sharpening", "repair")),
             new Section("assembly", List.of("parts", "assembly", "armor_bench", "chainmail", "skill", "crafts", "mark")),
             new Section("items", List.of("tools", "weapons", "armor", "gear", "arrows", "archery", "gems", "cosmetics", "runes", "combat", "skills")),
@@ -229,6 +230,9 @@ public final class GuideBook {
             chapter("damascus", () -> ModItems.INGOTS.get(Metal.DAMASCUS_STEEL).toStack(), text("damascus.1"), animation("anim_damascus", 4, 54, 56), text("damascus.2"), note("damascus", 22)),
             chapter("runes", () -> new ItemStack(Items.AMETHYST_SHARD), text("runes.1"), animation("anim_runes", 3, 49, 55), text("runes.2"), note("runes", 22)),
             chapter("orders", () -> new ItemStack(Items.EMERALD), text("orders.1"), new Diagram("order"), text("orders.2")),
+            chapter("nether_metals", () -> ModItems.INGOTS.get(Metal.MAGMARITE).toStack(),
+                    text("nether_metals.1"), text("nether_metals.2"), text("nether_metals.3"), text("nether_metals.4"),
+                    heading("nether_metals.skills"), text("nether_metals.5"), text("nether_metals.6")),
             chapter("legendary", () -> ModItems.INGOTS.get(Metal.SOLARITE).toStack(),
                     text("legendary.1"), animation("anim_legendary", 4, 94, 79), text("legendary.2"), note("legendary", 28),
                     new Recipes(GuideRecipes.kinds(GuideRecipes.Family.FANTASY))),
