@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "metallurgia:necrosite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallurgia:necrosite_ingot"
+  }
+}

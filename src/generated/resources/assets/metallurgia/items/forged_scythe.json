@@ -765,6 +765,76 @@
             "property": "metallurgia:visual_cycle"
           },
           "when": "spirit_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cindrite/scythe"
+          },
+          "when": "cindrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/basaltium/scythe"
+          },
+          "when": "basaltium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/magmarite/scythe"
+          },
+          "when": "magmarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/crimsonite/scythe"
+          },
+          "when": "crimsonite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/warpite/scythe"
+          },
+          "when": "warpite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lamentite/scythe"
+          },
+          "when": "lamentite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/pyrolite/scythe"
+          },
+          "when": "pyrolite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/necrosite/scythe"
+          },
+          "when": "necrosite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/spectrite/scythe"
+          },
+          "when": "spectrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tartarite/scythe"
+          },
+          "when": "tartarite"
         }
       ],
       "component": "metallurgia:cast_metal",

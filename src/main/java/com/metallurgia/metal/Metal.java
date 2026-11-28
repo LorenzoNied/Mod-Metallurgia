@@ -100,6 +100,19 @@ public enum Metal {
     GLACIAL_CRYSTAL(Kind.GEM, "glacial_crystal", "Glacial Crystal", "Cristal Glacial", 0xA8E8FF, MiningTier.LEGENDARY, OreBase.DEEPSLATE),
     SPIRIT_CRYSTAL(Kind.GEM, "spirit_crystal", "Spirit Crystal", "Cristal Espiritual", 0x7FE0D0, MiningTier.LEGENDARY, OreBase.NETHERRACK),
 
+    // ---- Nether metals: only in the Nether, and they only melt in a crucible in the Nether (see Crucibles).
+    // Above adamantite, below the legendary metals; each one a little better than the one before.
+    CINDRITE("cindrite", "Cindrite", "Cinzarita", 0x6B625C, MiningTier.ADAMANTITE, OreBase.NETHERRACK),     // ash: nether wastes
+    BASALTIUM("basaltium", "Basaltium", "Basáltio", 0x45434E, MiningTier.ADAMANTITE, OreBase.NETHERRACK),  // basalt deltas
+    MAGMARITE("magmarite", "Magmarite", "Magmarita", 0xE0561B, MiningTier.ADAMANTITE, OreBase.NETHERRACK), // low, by the lava sea
+    CRIMSONITE("crimsonite", "Crimsonite", "Carmesita", 0xB3123A, MiningTier.ADAMANTITE, OreBase.NETHERRACK), // crimson forest
+    WARPITE("warpite", "Warpite", "Distorcita", 0x169C8C, MiningTier.ADAMANTITE, OreBase.NETHERRACK),      // warped forest
+    LAMENTITE("lamentite", "Lamentite", "Lamentita", 0x5FC9D6, MiningTier.ASTRAL, OreBase.NETHERRACK),     // soul sand valley
+    PYROLITE("pyrolite", "Pyrolite", "Pirolita", 0xFF8A1E, MiningTier.ASTRAL, OreBase.NETHERRACK),         // anywhere, Y 20-40
+    NECROSITE("necrosite", "Necrosite", "Necrosita", 0x3B2A33, MiningTier.ASTRAL, OreBase.NETHERRACK),     // soul sand valley, deep
+    SPECTRITE("spectrite", "Spectrite", "Espectrita", 0xD8E6F0, MiningTier.ASTRAL, OreBase.NETHERRACK),    // the Nether's ceiling
+    TARTARITE("tartarite", "Tartarite", "Tartarita", 0x7A0F0F, MiningTier.ASTRAL, OreBase.NETHERRACK),     // just above the lava sea, very rare
+
     // ---- additives: go into the furnace tank to make alloys, but have no fluid or items of their own ----
     CARBON(Kind.ADDITIVE, "carbon", "Carbon", "Carbono", 0x2B2B2B);
 
@@ -182,6 +195,25 @@ public enum Metal {
 
     public static List<Metal> alloys() {
         return byKind(Kind.ALLOY);
+    }
+
+    /** The 10 Nether metals, weakest first. */
+    public static final List<Metal> NETHER_METALS = List.of(CINDRITE, BASALTIUM, MAGMARITE, CRIMSONITE, WARPITE,
+            LAMENTITE, PYROLITE, NECROSITE, SPECTRITE, TARTARITE);
+
+    /** A Nether metal: it only melts in a crucible that is in the Nether. */
+    public boolean isNether() {
+        return NETHER_METALS.contains(this);
+    }
+
+    /** Its place among the Nether metals, 1 (cindrite) to 10 (tartarite); 0 for any other metal. */
+    public int netherRank() {
+        return NETHER_METALS.indexOf(this) + 1;
+    }
+
+    /** Metals with powers of their own (a weapon skill, hit powers, a full-set bonus): the legendary and the Nether ones. */
+    public boolean hasPowers() {
+        return isLegendary() || isNether();
     }
 
     /** Legendary metals (elements, their alloys and feelings): only a level 30 smith can forge them. */

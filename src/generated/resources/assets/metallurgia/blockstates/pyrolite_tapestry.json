@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/pyrolite_tapestry",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/pyrolite_tapestry"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/pyrolite_tapestry",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/pyrolite_tapestry",
+      "y": 270
+    }
+  }
+}

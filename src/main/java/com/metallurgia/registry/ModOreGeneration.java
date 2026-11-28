@@ -50,6 +50,15 @@ public final class ModOreGeneration {
             , Map.entry(Metal.FULGURITE, BiomeSelectors.includeByKey(Biomes.END_HIGHLANDS))
             , Map.entry(Metal.ABYSSITE, OUTER_END), Map.entry(Metal.ESPERITE, OUTER_END)
             , Map.entry(Metal.RESOLVITE, BiomeSelectors.includeByKey(Biomes.THE_END))
+            // Nether metals.
+            , Map.entry(Metal.CINDRITE, BiomeSelectors.includeByKey(Biomes.NETHER_WASTES))
+            , Map.entry(Metal.BASALTIUM, BiomeSelectors.includeByKey(Biomes.BASALT_DELTAS))
+            , Map.entry(Metal.MAGMARITE, NETHER), Map.entry(Metal.PYROLITE, NETHER)
+            , Map.entry(Metal.CRIMSONITE, BiomeSelectors.includeByKey(Biomes.CRIMSON_FOREST))
+            , Map.entry(Metal.WARPITE, BiomeSelectors.includeByKey(Biomes.WARPED_FOREST))
+            , Map.entry(Metal.LAMENTITE, BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY))
+            , Map.entry(Metal.NECROSITE, BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY))
+            , Map.entry(Metal.SPECTRITE, NETHER), Map.entry(Metal.TARTARITE, NETHER)
             // Gems and crystals.
             , Map.entry(Metal.JADE, BiomeSelectors.tag(BiomeTags.IS_JUNGLE))
             , Map.entry(Metal.RUBY, BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS))

@@ -769,6 +769,76 @@
             "property": "metallurgia:visual_cycle"
           },
           "when": "spirit_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cindrite/longsword"
+          },
+          "when": "cindrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/basaltium/longsword"
+          },
+          "when": "basaltium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/magmarite/longsword"
+          },
+          "when": "magmarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/crimsonite/longsword"
+          },
+          "when": "crimsonite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/warpite/longsword"
+          },
+          "when": "warpite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lamentite/longsword"
+          },
+          "when": "lamentite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/pyrolite/longsword"
+          },
+          "when": "pyrolite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/necrosite/longsword"
+          },
+          "when": "necrosite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/spectrite/longsword"
+          },
+          "when": "spectrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tartarite/longsword"
+          },
+          "when": "tartarite"
         }
       ],
       "component": "metallurgia:cast_metal",

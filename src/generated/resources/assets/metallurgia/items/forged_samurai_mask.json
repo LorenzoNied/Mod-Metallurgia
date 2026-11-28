@@ -463,6 +463,76 @@
             "model": "metallurgia:item/voxel_v4/spirit_crystal/samurai_mask"
           },
           "when": "spirit_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/cindrite/samurai_mask"
+          },
+          "when": "cindrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/basaltium/samurai_mask"
+          },
+          "when": "basaltium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/magmarite/samurai_mask"
+          },
+          "when": "magmarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/crimsonite/samurai_mask"
+          },
+          "when": "crimsonite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/warpite/samurai_mask"
+          },
+          "when": "warpite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/lamentite/samurai_mask"
+          },
+          "when": "lamentite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/pyrolite/samurai_mask"
+          },
+          "when": "pyrolite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/necrosite/samurai_mask"
+          },
+          "when": "necrosite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/spectrite/samurai_mask"
+          },
+          "when": "spectrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tartarite/samurai_mask"
+          },
+          "when": "tartarite"
         }
       ],
       "component": "metallurgia:cast_metal",

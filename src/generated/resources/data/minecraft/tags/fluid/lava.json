@@ -99,6 +99,26 @@
     "metallurgia:molten_cataclysmite",
     "metallurgia:flowing_molten_cataclysmite",
     "metallurgia:molten_infernite",
-    "metallurgia:flowing_molten_infernite"
+    "metallurgia:flowing_molten_infernite",
+    "metallurgia:molten_cindrite",
+    "metallurgia:flowing_molten_cindrite",
+    "metallurgia:molten_basaltium",
+    "metallurgia:flowing_molten_basaltium",
+    "metallurgia:molten_magmarite",
+    "metallurgia:flowing_molten_magmarite",
+    "metallurgia:molten_crimsonite",
+    "metallurgia:flowing_molten_crimsonite",
+    "metallurgia:molten_warpite",
+    "metallurgia:flowing_molten_warpite",
+    "metallurgia:molten_lamentite",
+    "metallurgia:flowing_molten_lamentite",
+    "metallurgia:molten_pyrolite",
+    "metallurgia:flowing_molten_pyrolite",
+    "metallurgia:molten_necrosite",
+    "metallurgia:flowing_molten_necrosite",
+    "metallurgia:molten_spectrite",
+    "metallurgia:flowing_molten_spectrite",
+    "metallurgia:molten_tartarite",
+    "metallurgia:flowing_molten_tartarite"
   ]
 }

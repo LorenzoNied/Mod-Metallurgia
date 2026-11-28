@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_necrosite_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:necrosite_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:necrosite_ingot_from_nuggets"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_necrosite_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:necrosite_ingot_from_nuggets"
+    ]
+  }
+}

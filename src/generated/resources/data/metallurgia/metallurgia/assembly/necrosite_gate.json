@@ -1,0 +1,11 @@
+{
+  "extras": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "main_shape": "metallurgia:gate",
+  "metal": "necrosite",
+  "result": "metallurgia:necrosite_gate"
+}

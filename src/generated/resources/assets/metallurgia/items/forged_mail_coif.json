@@ -459,6 +459,76 @@
             "model": "metallurgia:item/voxel_v4/spirit_crystal/mail_coif"
           },
           "when": "spirit_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/cindrite/mail_coif"
+          },
+          "when": "cindrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/basaltium/mail_coif"
+          },
+          "when": "basaltium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/magmarite/mail_coif"
+          },
+          "when": "magmarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/crimsonite/mail_coif"
+          },
+          "when": "crimsonite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/warpite/mail_coif"
+          },
+          "when": "warpite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/lamentite/mail_coif"
+          },
+          "when": "lamentite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/pyrolite/mail_coif"
+          },
+          "when": "pyrolite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/necrosite/mail_coif"
+          },
+          "when": "necrosite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/spectrite/mail_coif"
+          },
+          "when": "spectrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tartarite/mail_coif"
+          },
+          "when": "tartarite"
         }
       ],
       "component": "metallurgia:cast_metal",

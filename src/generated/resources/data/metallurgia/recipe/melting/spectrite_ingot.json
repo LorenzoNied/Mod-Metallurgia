@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 90,
+  "ingredient": "metallurgia:spectrite_ingot",
+  "metal": "metallurgia:spectrite"
+}

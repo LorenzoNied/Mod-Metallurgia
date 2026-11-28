@@ -36,18 +36,18 @@ public enum Element {
         if (metal == null) return NONE;
         metal = com.metallurgia.forging.Fusions.primary(metal); // a fusion: the element of its first material
         return switch (metal) {
-            case BRASANIUM, IGNITE, RUBY, SOLAR_CRYSTAL -> FIRE;
+            case BRASANIUM, IGNITE, RUBY, SOLAR_CRYSTAL, MAGMARITE, PYROLITE -> FIRE;
             case GLACITE, GLACIAL_CRYSTAL -> ICE;
             case FULGURITE, TEMPESTITE, ELECTRUM, TOPAZ -> LIGHTNING;
             case SOLARITE, LUMINIUM, PLATINUM, QUARTZ -> LIGHT;
-            case UMBRITE, UMBRALIUM, ECLIPSITE, VOID_CRYSTAL -> SHADOW;
+            case UMBRITE, UMBRALIUM, ECLIPSITE, VOID_CRYSTAL, LAMENTITE, NECROSITE -> SHADOW;
             case ABYSSITE, ORICHALCUM, SAPPHIRE -> WATER;
-            case MITHRIL, VAPORITE, ETHEREAL_CRYSTAL -> WIND;
-            case TUNGSTEN, ADAMANTITE, TITANIUM, LEAD, TUNGSTEN_CARBIDE, NICKEL_STEEL -> EARTH;
+            case MITHRIL, VAPORITE, ETHEREAL_CRYSTAL, SPECTRITE -> WIND;
+            case TUNGSTEN, ADAMANTITE, TITANIUM, LEAD, TUNGSTEN_CARBIDE, NICKEL_STEEL, CINDRITE, BASALTIUM -> EARTH;
             case JADE, EMERALD, ESPERITE -> LIFE;
-            case BLOOD_CRYSTAL, FURORITE -> BLOOD;
-            case AMETHYST, AURORITE, ASTRALIUM -> ARCANE;
-            case RESOLVITE, COURAGITE, SPIRIT_CRYSTAL -> WILL;
+            case BLOOD_CRYSTAL, FURORITE, CRIMSONITE -> BLOOD;
+            case AMETHYST, AURORITE, ASTRALIUM, WARPITE -> ARCANE;
+            case RESOLVITE, COURAGITE, SPIRIT_CRYSTAL, TARTARITE -> WILL;
             default -> NONE;
         };
     }

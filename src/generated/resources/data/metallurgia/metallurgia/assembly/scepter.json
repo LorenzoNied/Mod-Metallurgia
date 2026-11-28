@@ -54,7 +54,17 @@
         "metallurgia:ascendite_nugget",
         "metallurgia:valorite_nugget",
         "metallurgia:cataclysmite_nugget",
-        "metallurgia:infernite_nugget"
+        "metallurgia:infernite_nugget",
+        "metallurgia:cindrite_nugget",
+        "metallurgia:basaltium_nugget",
+        "metallurgia:magmarite_nugget",
+        "metallurgia:crimsonite_nugget",
+        "metallurgia:warpite_nugget",
+        "metallurgia:lamentite_nugget",
+        "metallurgia:pyrolite_nugget",
+        "metallurgia:necrosite_nugget",
+        "metallurgia:spectrite_nugget",
+        "metallurgia:tartarite_nugget"
       ]
     }
   ],

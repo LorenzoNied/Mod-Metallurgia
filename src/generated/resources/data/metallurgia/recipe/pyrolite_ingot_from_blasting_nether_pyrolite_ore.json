@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:nether_pyrolite_ore",
+  "result": {
+    "id": "metallurgia:pyrolite_ingot"
+  }
+}

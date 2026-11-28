@@ -459,6 +459,76 @@
             "model": "metallurgia:item/voxel_v4/spirit_crystal/mail_boots"
           },
           "when": "spirit_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/cindrite/mail_boots"
+          },
+          "when": "cindrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/basaltium/mail_boots"
+          },
+          "when": "basaltium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/magmarite/mail_boots"
+          },
+          "when": "magmarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/crimsonite/mail_boots"
+          },
+          "when": "crimsonite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/warpite/mail_boots"
+          },
+          "when": "warpite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/lamentite/mail_boots"
+          },
+          "when": "lamentite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/pyrolite/mail_boots"
+          },
+          "when": "pyrolite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/necrosite/mail_boots"
+          },
+          "when": "necrosite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/spectrite/mail_boots"
+          },
+          "when": "spectrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tartarite/mail_boots"
+          },
+          "when": "tartarite"
         }
       ],
       "component": "metallurgia:cast_metal",

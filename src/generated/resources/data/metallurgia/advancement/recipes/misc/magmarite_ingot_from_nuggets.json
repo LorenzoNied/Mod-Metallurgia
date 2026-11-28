@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_magmarite_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:magmarite_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:magmarite_ingot_from_nuggets"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_magmarite_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:magmarite_ingot_from_nuggets"
+    ]
+  }
+}

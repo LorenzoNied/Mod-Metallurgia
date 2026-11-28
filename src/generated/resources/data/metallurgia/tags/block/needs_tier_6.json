@@ -29,6 +29,21 @@
     "metallurgia:furorite_block",
     "metallurgia:end_esperite_ore",
     "metallurgia:raw_esperite_block",
-    "metallurgia:esperite_block"
+    "metallurgia:esperite_block",
+    "metallurgia:nether_lamentite_ore",
+    "metallurgia:raw_lamentite_block",
+    "metallurgia:lamentite_block",
+    "metallurgia:nether_pyrolite_ore",
+    "metallurgia:raw_pyrolite_block",
+    "metallurgia:pyrolite_block",
+    "metallurgia:nether_necrosite_ore",
+    "metallurgia:raw_necrosite_block",
+    "metallurgia:necrosite_block",
+    "metallurgia:nether_spectrite_ore",
+    "metallurgia:raw_spectrite_block",
+    "metallurgia:spectrite_block",
+    "metallurgia:nether_tartarite_ore",
+    "metallurgia:raw_tartarite_block",
+    "metallurgia:tartarite_block"
   ]
 }

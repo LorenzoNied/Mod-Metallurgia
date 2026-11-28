@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/display/tapestry",
+  "textures": {
+    "cloth": "metallurgia:block/spectrite_tapestry",
+    "rod": "metallurgia:block/spectrite_block"
+  }
+}

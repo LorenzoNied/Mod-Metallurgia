@@ -46,6 +46,16 @@
     "metallurgia:ascendite_gate",
     "metallurgia:valorite_gate",
     "metallurgia:cataclysmite_gate",
-    "metallurgia:infernite_gate"
+    "metallurgia:infernite_gate",
+    "metallurgia:cindrite_gate",
+    "metallurgia:basaltium_gate",
+    "metallurgia:magmarite_gate",
+    "metallurgia:crimsonite_gate",
+    "metallurgia:warpite_gate",
+    "metallurgia:lamentite_gate",
+    "metallurgia:pyrolite_gate",
+    "metallurgia:necrosite_gate",
+    "metallurgia:spectrite_gate",
+    "metallurgia:tartarite_gate"
   ]
 }

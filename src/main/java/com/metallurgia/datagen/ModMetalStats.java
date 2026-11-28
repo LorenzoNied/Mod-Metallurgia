@@ -65,6 +65,17 @@ public final class ModMetalStats {
         add(context, Metal.STAINLESS_STEEL, 700, 7.0F, 3.0F, 12, L3, 3, 7, 6, 2, 1.0F, 0F, 27, 0F, 0F, 0, 1F, 0F, 0F);
         // Damascus steel (steel folded with nickel on the anvil): a sharpened edge lasts twice as long.
         add(context, Metal.DAMASCUS_STEEL, 1100, 8.0F, 4.0F, 14, L3, 3, 7, 6, 3, 1.5F, 0F, 32, 0F, 0F, 0, 1F, 0F, 0F);
+        // Nether metals: between adamantite and the legendary metals, each one a step above the one before (powers in LegendaryPowers / Signatures).
+        add(context, Metal.CINDRITE, 1850, 8.7F, 4.6F, 13, L5, 3, 8, 6, 3, 3.1F, 0.1F, 41, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.BASALTIUM, 1900, 8.8F, 4.75F, 14, L5, 3, 8, 6, 3, 3.2F, 0.15F, 41, -0.01F, 0F, 0, 1F, 0F, 0.2F);
+        add(context, Metal.MAGMARITE, 1960, 9.0F, 4.9F, 14, L5, 3, 8, 6, 3, 3.3F, 0.1F, 42, 0F, 0F, 4, 1F, 0F, 0F);
+        add(context, Metal.CRIMSONITE, 2010, 9.1F, 5.0F, 15, L6, 3, 8, 7, 3, 3.35F, 0.1F, 43, 0F, 0F, 0, 1F, 0.05F, 0F);
+        add(context, Metal.WARPITE, 2060, 9.2F, 5.15F, 16, L6, 3, 8, 7, 3, 3.45F, 0.1F, 43, 0.01F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.LAMENTITE, 2120, 9.4F, 5.3F, 17, L6, 3, 8, 7, 3, 3.55F, 0.1F, 44, 0F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.PYROLITE, 2170, 9.5F, 5.45F, 17, L6, 4, 8, 7, 3, 3.6F, 0.1F, 45, 0F, 0F, 5, 1F, 0F, 0F);
+        add(context, Metal.NECROSITE, 2220, 9.6F, 5.6F, 18, L6, 4, 8, 7, 3, 3.7F, 0.1F, 45, 0F, 0F, 0, 1F, 0.03F, 0F);
+        add(context, Metal.SPECTRITE, 2280, 9.8F, 5.75F, 19, L6, 4, 9, 7, 3, 3.8F, 0.05F, 46, 0.02F, 0F, 0, 1F, 0F, 0F);
+        add(context, Metal.TARTARITE, 2350, 9.9F, 5.9F, 20, L6, 4, 9, 7, 3, 3.9F, 0.15F, 47, 0F, 0F, 0, 1F, 0F, 0F);
         // Legendary metals: the strongest (their powers are in ForgedEvents / LegendaryPowers).
         add(context, Metal.IGNITE, 2400, 10.0F, 6.0F, 20, L7, 4, 9, 7, 4, 4.0F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);
         add(context, Metal.GLACITE, 2400, 10.0F, 6.0F, 20, L7, 4, 9, 7, 4, 4.0F, 0.1F, 48, 0F, 0F, 0, 1F, 0F, 0F);

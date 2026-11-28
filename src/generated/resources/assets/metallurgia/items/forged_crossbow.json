@@ -3527,6 +3527,556 @@
             "property": "minecraft:charge_type"
           },
           "when": "spirit_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/cindrite/crossbow_arrow"
+                },
+                "when": "arrow"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/cindrite/crossbow_firework"
+                },
+                "when": "rocket"
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/cindrite/crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/cindrite/crossbow_pulling_1"
+                    },
+                    "threshold": 0.58
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/cindrite/crossbow_pulling_2"
+                    },
+                    "threshold": 1.0
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/cindrite/crossbow_pulling_0"
+                },
+                "property": "minecraft:crossbow/pull"
+              },
+              "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+          },
+          "when": "cindrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/basaltium/crossbow_arrow"
+                },
+                "when": "arrow"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/basaltium/crossbow_firework"
+                },
+                "when": "rocket"
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/basaltium/crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/basaltium/crossbow_pulling_1"
+                    },
+                    "threshold": 0.58
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/basaltium/crossbow_pulling_2"
+                    },
+                    "threshold": 1.0
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/basaltium/crossbow_pulling_0"
+                },
+                "property": "minecraft:crossbow/pull"
+              },
+              "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+          },
+          "when": "basaltium"
+        },
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/magmarite/crossbow_arrow"
+                },
+                "when": "arrow"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/magmarite/crossbow_firework"
+                },
+                "when": "rocket"
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/magmarite/crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/magmarite/crossbow_pulling_1"
+                    },
+                    "threshold": 0.58
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/magmarite/crossbow_pulling_2"
+                    },
+                    "threshold": 1.0
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/magmarite/crossbow_pulling_0"
+                },
+                "property": "minecraft:crossbow/pull"
+              },
+              "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+          },
+          "when": "magmarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/crimsonite/crossbow_arrow"
+                },
+                "when": "arrow"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/crimsonite/crossbow_firework"
+                },
+                "when": "rocket"
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/crimsonite/crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/crimsonite/crossbow_pulling_1"
+                    },
+                    "threshold": 0.58
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/crimsonite/crossbow_pulling_2"
+                    },
+                    "threshold": 1.0
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/crimsonite/crossbow_pulling_0"
+                },
+                "property": "minecraft:crossbow/pull"
+              },
+              "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+          },
+          "when": "crimsonite"
+        },
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/warpite/crossbow_arrow"
+                },
+                "when": "arrow"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/warpite/crossbow_firework"
+                },
+                "when": "rocket"
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/warpite/crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/warpite/crossbow_pulling_1"
+                    },
+                    "threshold": 0.58
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/warpite/crossbow_pulling_2"
+                    },
+                    "threshold": 1.0
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/warpite/crossbow_pulling_0"
+                },
+                "property": "minecraft:crossbow/pull"
+              },
+              "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+          },
+          "when": "warpite"
+        },
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/lamentite/crossbow_arrow"
+                },
+                "when": "arrow"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/lamentite/crossbow_firework"
+                },
+                "when": "rocket"
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/lamentite/crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/lamentite/crossbow_pulling_1"
+                    },
+                    "threshold": 0.58
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/lamentite/crossbow_pulling_2"
+                    },
+                    "threshold": 1.0
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/lamentite/crossbow_pulling_0"
+                },
+                "property": "minecraft:crossbow/pull"
+              },
+              "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+          },
+          "when": "lamentite"
+        },
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/pyrolite/crossbow_arrow"
+                },
+                "when": "arrow"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/pyrolite/crossbow_firework"
+                },
+                "when": "rocket"
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/pyrolite/crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/pyrolite/crossbow_pulling_1"
+                    },
+                    "threshold": 0.58
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/pyrolite/crossbow_pulling_2"
+                    },
+                    "threshold": 1.0
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/pyrolite/crossbow_pulling_0"
+                },
+                "property": "minecraft:crossbow/pull"
+              },
+              "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+          },
+          "when": "pyrolite"
+        },
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/necrosite/crossbow_arrow"
+                },
+                "when": "arrow"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/necrosite/crossbow_firework"
+                },
+                "when": "rocket"
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/necrosite/crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/necrosite/crossbow_pulling_1"
+                    },
+                    "threshold": 0.58
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/necrosite/crossbow_pulling_2"
+                    },
+                    "threshold": 1.0
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/necrosite/crossbow_pulling_0"
+                },
+                "property": "minecraft:crossbow/pull"
+              },
+              "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+          },
+          "when": "necrosite"
+        },
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spectrite/crossbow_arrow"
+                },
+                "when": "arrow"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spectrite/crossbow_firework"
+                },
+                "when": "rocket"
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spectrite/crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/spectrite/crossbow_pulling_1"
+                    },
+                    "threshold": 0.58
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/spectrite/crossbow_pulling_2"
+                    },
+                    "threshold": 1.0
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spectrite/crossbow_pulling_0"
+                },
+                "property": "minecraft:crossbow/pull"
+              },
+              "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+          },
+          "when": "spectrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/tartarite/crossbow_arrow"
+                },
+                "when": "arrow"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/tartarite/crossbow_firework"
+                },
+                "when": "rocket"
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/tartarite/crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/tartarite/crossbow_pulling_1"
+                    },
+                    "threshold": 0.58
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/tartarite/crossbow_pulling_2"
+                    },
+                    "threshold": 1.0
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/tartarite/crossbow_pulling_0"
+                },
+                "property": "minecraft:crossbow/pull"
+              },
+              "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+          },
+          "when": "tartarite"
         }
       ],
       "component": "metallurgia:cast_metal",

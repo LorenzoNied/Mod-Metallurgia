@@ -47,6 +47,12 @@ public final class ModMetalProperties {
             Map.entry(Metal.AURORITE, new MetalProperties(3600, 5)),
             Map.entry(Metal.STAINLESS_STEEL, new MetalProperties(1510, 2)),
             Map.entry(Metal.DAMASCUS_STEEL, new MetalProperties(1450, 3)),
+            // Nether metals: a refractory crucible, and it must be in the Nether (where the forge gets hotter).
+            Map.entry(Metal.CINDRITE, new MetalProperties(2700, 4)), Map.entry(Metal.BASALTIUM, new MetalProperties(2780, 4)),
+            Map.entry(Metal.MAGMARITE, new MetalProperties(2870, 4)), Map.entry(Metal.CRIMSONITE, new MetalProperties(2950, 4)),
+            Map.entry(Metal.WARPITE, new MetalProperties(3030, 4)), Map.entry(Metal.LAMENTITE, new MetalProperties(3120, 5)),
+            Map.entry(Metal.PYROLITE, new MetalProperties(3200, 5)), Map.entry(Metal.NECROSITE, new MetalProperties(3280, 5)),
+            Map.entry(Metal.SPECTRITE, new MetalProperties(3370, 5)), Map.entry(Metal.TARTARITE, new MetalProperties(3450, 5)),
             // Legendary metals: only the level 5 furnace with a strong fire gets this hot (brasanium dust + blower + bellows + chimney).
             Map.entry(Metal.IGNITE, new MetalProperties(3550, 5)),
             Map.entry(Metal.GLACITE, new MetalProperties(3550, 5)),

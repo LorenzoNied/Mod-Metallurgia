@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/decor/cindrite_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/decor/cindrite_lantern_hanging"
+    }
+  }
+}

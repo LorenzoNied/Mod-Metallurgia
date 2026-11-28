@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crimsonite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:crimsonite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:crimsonite_nugget"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crimsonite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:crimsonite_nugget"
+    ]
+  }
+}

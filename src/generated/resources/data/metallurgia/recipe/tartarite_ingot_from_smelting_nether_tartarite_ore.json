@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:nether_tartarite_ore",
+  "result": {
+    "id": "metallurgia:tartarite_ingot"
+  }
+}

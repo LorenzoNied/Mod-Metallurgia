@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_pyrolite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:raw_pyrolite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:pyrolite_ingot_from_blasting_raw_pyrolite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_pyrolite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:pyrolite_ingot_from_blasting_raw_pyrolite"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cindrite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:cindrite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:cindrite_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cindrite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:cindrite_block"
+    ]
+  }
+}

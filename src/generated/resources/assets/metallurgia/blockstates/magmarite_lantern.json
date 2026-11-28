@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/decor/magmarite_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/decor/magmarite_lantern_hanging"
+    }
+  }
+}

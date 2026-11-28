@@ -2,6 +2,21 @@
   "values": [
     "metallurgia:end_astralium_ore",
     "metallurgia:raw_astralium_block",
-    "metallurgia:astralium_block"
+    "metallurgia:astralium_block",
+    "metallurgia:nether_cindrite_ore",
+    "metallurgia:raw_cindrite_block",
+    "metallurgia:cindrite_block",
+    "metallurgia:nether_basaltium_ore",
+    "metallurgia:raw_basaltium_block",
+    "metallurgia:basaltium_block",
+    "metallurgia:nether_magmarite_ore",
+    "metallurgia:raw_magmarite_block",
+    "metallurgia:magmarite_block",
+    "metallurgia:nether_crimsonite_ore",
+    "metallurgia:raw_crimsonite_block",
+    "metallurgia:crimsonite_block",
+    "metallurgia:nether_warpite_ore",
+    "metallurgia:raw_warpite_block",
+    "metallurgia:warpite_block"
   ]
 }

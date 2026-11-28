@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_nether_tartarite_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:nether_tartarite_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:tartarite_ingot_from_smelting_nether_tartarite_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_nether_tartarite_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:tartarite_ingot_from_smelting_nether_tartarite_ore"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_tartarite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:raw_tartarite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:tartarite_ingot_from_smelting_raw_tartarite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_tartarite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:tartarite_ingot_from_smelting_raw_tartarite"
+    ]
+  }
+}

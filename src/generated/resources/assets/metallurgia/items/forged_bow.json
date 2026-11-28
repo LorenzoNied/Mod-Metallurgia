@@ -4432,6 +4432,706 @@
             "property": "minecraft:using_item"
           },
           "when": "spirit_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/cindrite/bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/cindrite/bow_pulling_1"
+                  },
+                  "threshold": 0.14285715
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/cindrite/bow_pulling_2"
+                  },
+                  "threshold": 0.2857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/cindrite/bow_pulling_3"
+                  },
+                  "threshold": 0.42857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/cindrite/bow_pulling_4"
+                  },
+                  "threshold": 0.5714286
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/cindrite/bow_pulling_5"
+                  },
+                  "threshold": 0.71428573
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/cindrite/bow_pulling_6"
+                  },
+                  "threshold": 0.85714287
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/cindrite/bow_pulling_7"
+                  },
+                  "threshold": 1.0
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/cindrite/bow_pulling_0"
+              },
+              "property": "metallurgia:bow_draw"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": "cindrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/basaltium/bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/basaltium/bow_pulling_1"
+                  },
+                  "threshold": 0.14285715
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/basaltium/bow_pulling_2"
+                  },
+                  "threshold": 0.2857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/basaltium/bow_pulling_3"
+                  },
+                  "threshold": 0.42857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/basaltium/bow_pulling_4"
+                  },
+                  "threshold": 0.5714286
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/basaltium/bow_pulling_5"
+                  },
+                  "threshold": 0.71428573
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/basaltium/bow_pulling_6"
+                  },
+                  "threshold": 0.85714287
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/basaltium/bow_pulling_7"
+                  },
+                  "threshold": 1.0
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/basaltium/bow_pulling_0"
+              },
+              "property": "metallurgia:bow_draw"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": "basaltium"
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/magmarite/bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/magmarite/bow_pulling_1"
+                  },
+                  "threshold": 0.14285715
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/magmarite/bow_pulling_2"
+                  },
+                  "threshold": 0.2857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/magmarite/bow_pulling_3"
+                  },
+                  "threshold": 0.42857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/magmarite/bow_pulling_4"
+                  },
+                  "threshold": 0.5714286
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/magmarite/bow_pulling_5"
+                  },
+                  "threshold": 0.71428573
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/magmarite/bow_pulling_6"
+                  },
+                  "threshold": 0.85714287
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/magmarite/bow_pulling_7"
+                  },
+                  "threshold": 1.0
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/magmarite/bow_pulling_0"
+              },
+              "property": "metallurgia:bow_draw"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": "magmarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/crimsonite/bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/crimsonite/bow_pulling_1"
+                  },
+                  "threshold": 0.14285715
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/crimsonite/bow_pulling_2"
+                  },
+                  "threshold": 0.2857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/crimsonite/bow_pulling_3"
+                  },
+                  "threshold": 0.42857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/crimsonite/bow_pulling_4"
+                  },
+                  "threshold": 0.5714286
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/crimsonite/bow_pulling_5"
+                  },
+                  "threshold": 0.71428573
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/crimsonite/bow_pulling_6"
+                  },
+                  "threshold": 0.85714287
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/crimsonite/bow_pulling_7"
+                  },
+                  "threshold": 1.0
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/crimsonite/bow_pulling_0"
+              },
+              "property": "metallurgia:bow_draw"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": "crimsonite"
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/warpite/bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/warpite/bow_pulling_1"
+                  },
+                  "threshold": 0.14285715
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/warpite/bow_pulling_2"
+                  },
+                  "threshold": 0.2857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/warpite/bow_pulling_3"
+                  },
+                  "threshold": 0.42857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/warpite/bow_pulling_4"
+                  },
+                  "threshold": 0.5714286
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/warpite/bow_pulling_5"
+                  },
+                  "threshold": 0.71428573
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/warpite/bow_pulling_6"
+                  },
+                  "threshold": 0.85714287
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/warpite/bow_pulling_7"
+                  },
+                  "threshold": 1.0
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/warpite/bow_pulling_0"
+              },
+              "property": "metallurgia:bow_draw"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": "warpite"
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/lamentite/bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/lamentite/bow_pulling_1"
+                  },
+                  "threshold": 0.14285715
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/lamentite/bow_pulling_2"
+                  },
+                  "threshold": 0.2857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/lamentite/bow_pulling_3"
+                  },
+                  "threshold": 0.42857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/lamentite/bow_pulling_4"
+                  },
+                  "threshold": 0.5714286
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/lamentite/bow_pulling_5"
+                  },
+                  "threshold": 0.71428573
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/lamentite/bow_pulling_6"
+                  },
+                  "threshold": 0.85714287
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/lamentite/bow_pulling_7"
+                  },
+                  "threshold": 1.0
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/lamentite/bow_pulling_0"
+              },
+              "property": "metallurgia:bow_draw"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": "lamentite"
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/pyrolite/bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/pyrolite/bow_pulling_1"
+                  },
+                  "threshold": 0.14285715
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/pyrolite/bow_pulling_2"
+                  },
+                  "threshold": 0.2857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/pyrolite/bow_pulling_3"
+                  },
+                  "threshold": 0.42857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/pyrolite/bow_pulling_4"
+                  },
+                  "threshold": 0.5714286
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/pyrolite/bow_pulling_5"
+                  },
+                  "threshold": 0.71428573
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/pyrolite/bow_pulling_6"
+                  },
+                  "threshold": 0.85714287
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/pyrolite/bow_pulling_7"
+                  },
+                  "threshold": 1.0
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/pyrolite/bow_pulling_0"
+              },
+              "property": "metallurgia:bow_draw"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": "pyrolite"
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/necrosite/bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/necrosite/bow_pulling_1"
+                  },
+                  "threshold": 0.14285715
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/necrosite/bow_pulling_2"
+                  },
+                  "threshold": 0.2857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/necrosite/bow_pulling_3"
+                  },
+                  "threshold": 0.42857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/necrosite/bow_pulling_4"
+                  },
+                  "threshold": 0.5714286
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/necrosite/bow_pulling_5"
+                  },
+                  "threshold": 0.71428573
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/necrosite/bow_pulling_6"
+                  },
+                  "threshold": 0.85714287
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/necrosite/bow_pulling_7"
+                  },
+                  "threshold": 1.0
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/necrosite/bow_pulling_0"
+              },
+              "property": "metallurgia:bow_draw"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": "necrosite"
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/spectrite/bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/spectrite/bow_pulling_1"
+                  },
+                  "threshold": 0.14285715
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/spectrite/bow_pulling_2"
+                  },
+                  "threshold": 0.2857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/spectrite/bow_pulling_3"
+                  },
+                  "threshold": 0.42857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/spectrite/bow_pulling_4"
+                  },
+                  "threshold": 0.5714286
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/spectrite/bow_pulling_5"
+                  },
+                  "threshold": 0.71428573
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/spectrite/bow_pulling_6"
+                  },
+                  "threshold": 0.85714287
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/spectrite/bow_pulling_7"
+                  },
+                  "threshold": 1.0
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/spectrite/bow_pulling_0"
+              },
+              "property": "metallurgia:bow_draw"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": "spectrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/tartarite/bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/tartarite/bow_pulling_1"
+                  },
+                  "threshold": 0.14285715
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/tartarite/bow_pulling_2"
+                  },
+                  "threshold": 0.2857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/tartarite/bow_pulling_3"
+                  },
+                  "threshold": 0.42857143
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/tartarite/bow_pulling_4"
+                  },
+                  "threshold": 0.5714286
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/tartarite/bow_pulling_5"
+                  },
+                  "threshold": 0.71428573
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/tartarite/bow_pulling_6"
+                  },
+                  "threshold": 0.85714287
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "metallurgia:item/weapons/tartarite/bow_pulling_7"
+                  },
+                  "threshold": 1.0
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/weapons/tartarite/bow_pulling_0"
+              },
+              "property": "metallurgia:bow_draw"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": "tartarite"
         }
       ],
       "component": "metallurgia:cast_metal",

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:nether_spectrite_ore",
+  "result": {
+    "id": "metallurgia:spectrite_ingot"
+  }
+}

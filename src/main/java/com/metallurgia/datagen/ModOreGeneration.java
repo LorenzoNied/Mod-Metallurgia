@@ -105,6 +105,17 @@ public final class ModOreGeneration {
             ore(Metal.TUNGSTEN, 1, 4, -64, -48, OVERWORLD),
             // Level 5.
             ore(Metal.ASTRALIUM, 1, 3, 0, 96, OUTER_END),
+            // Nether metals (biomes in registry/ModOreGeneration): 1-5 in every chunk of their biome, 6-8 every 2 chunks, 9-10 every 3.
+            ore(Metal.CINDRITE, 2, 5, 10, 70, NETHER),         // nether wastes
+            ore(Metal.BASALTIUM, 2, 5, 10, 90, NETHER),        // basalt deltas
+            ore(Metal.MAGMARITE, 2, 5, 10, 32, NETHER),        // low, by the lava sea
+            ore(Metal.CRIMSONITE, 1, 5, 10, 90, NETHER),       // crimson forest
+            ore(Metal.WARPITE, 1, 5, 10, 90, NETHER),          // warped forest
+            rare(Metal.LAMENTITE, 2, 5, 20, 90, NETHER),       // soul sand valley
+            rare(Metal.PYROLITE, 2, 5, 20, 40, NETHER),
+            rare(Metal.NECROSITE, 2, 5, 10, 40, NETHER),       // soul sand valley, deep
+            rare(Metal.SPECTRITE, 3, 5, 100, 120, NETHER),     // the ceiling
+            rare(Metal.TARTARITE, 3, 5, 10, 20, NETHER),       // just above the lava sea
             // Level 6: legendary ores (Nether and End only), 1 vein every 2 chunks of their biome.
             rare(Metal.IGNITE, 2, 5, 10, 100, NETHER),
             rare(Metal.GLACITE, 2, 5, 10, 100, NETHER),

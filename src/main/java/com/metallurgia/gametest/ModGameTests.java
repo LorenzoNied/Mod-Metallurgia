@@ -838,7 +838,7 @@ public class ModGameTests {
         helper.assertBlockPresent(showcase, pos);
         helper.setBlock(pos.above(), Blocks.AIR.defaultBlockState());
         helper.assertBlockNotPresent(showcase, pos);
-        helper.assertTrue(com.metallurgia.registry.ModSpecimens.MINERALS.size() == 44, "44 minerals have specimens, got " + com.metallurgia.registry.ModSpecimens.MINERALS.size());
+        helper.assertTrue(com.metallurgia.registry.ModSpecimens.MINERALS.size() == 54, "54 minerals have specimens (with the 10 Nether metals), got " + com.metallurgia.registry.ModSpecimens.MINERALS.size());
         helper.succeed();
     }
 

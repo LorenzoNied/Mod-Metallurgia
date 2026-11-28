@@ -169,11 +169,13 @@ public final class SmithSkill {
     public static final int LEGENDARY_LEVEL = 30;
 
     public static boolean canWork(Player player, Craft craft, com.metallurgia.metal.Metal metal) {
-        return metal == null || !metal.isLegendary() || player.isCreative() || level(player, craft) >= requiredLevel(metal);
+        return metal == null || player.isCreative() || level(player, craft) >= requiredLevel(metal);
     }
 
-    /** Smith level a metal needs: legendary metals 30, fusions 40. */
+    /** Smith level a metal needs: Nether metals 15 (1-3), 20 (4-7) or 25 (8-10), legendary metals 30, fusions 40; 0 for the others. */
     public static int requiredLevel(com.metallurgia.metal.Metal metal) {
+        if (metal.isNether()) return metal.netherRank() <= 3 ? 15 : metal.netherRank() <= 7 ? 20 : 25;
+        if (!metal.isLegendary()) return 0;
         return Fusions.isFusion(metal) ? Fusions.SMITH_LEVEL : LEGENDARY_LEVEL;
     }
 

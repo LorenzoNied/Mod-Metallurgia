@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/crimsonite_tapestry",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/crimsonite_tapestry"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/crimsonite_tapestry",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/crimsonite_tapestry",
+      "y": 270
+    }
+  }
+}

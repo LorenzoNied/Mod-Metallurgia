@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_nether_necrosite_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:nether_necrosite_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:necrosite_ingot_from_blasting_nether_necrosite_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_nether_necrosite_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:necrosite_ingot_from_blasting_nether_necrosite_ore"
+    ]
+  }
+}
