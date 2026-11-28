@@ -72,7 +72,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     }
 
     private void tick(ServerLevel level, BlockState state) {
-        int ambient = FurnaceConfig.AMBIENT_TEMPERATURE.get();
+        int ambient = ForgeHeat.ambient(level); // hotter in the Nether
         if (Float.isNaN(temperature)) temperature = ambient;
         // The eight around the middle of a bed burn nothing themselves: they glow with the middle's heat.
         if (state.getValue(HearthBlock.PART).formed() && state.getValue(HearthBlock.PART) != BedPart.CENTER) {
@@ -111,7 +111,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         if (lit && burnTime > 0) burnTime--;
         if (bellows > 0) bellows = Math.max(0, bellows - FurnaceConfig.BELLOWS_DECAY.get().floatValue() / 20F);
 
-        float target = lit && burnTime > 0 ? burnTemperature * (1 + bellows) : ambient;
+        float target = lit && burnTime > 0 ? burnTemperature * (1 + bellows) * ForgeHeat.netherHeat(level) : ambient;
         boolean netherite = isNetherite();
         double perSecond = target > temperature
                 ? FurnaceConfig.HEATING_RATE.get() * Math.max(0.4, burnTemperature / 1600.0) * (bellows > 0 ? 1.5 : 1.0) * (netherite ? NETHERITE_HEATING : 1.0)
@@ -149,12 +149,17 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
 
     /** The heat a crucible on this hearth gets (the 1x1 forge). */
     public float singleHeat() {
-        return Math.min(isNetherite() ? FurnaceConfig.NETHERITE_SINGLE_MAX.get() : SINGLE_MAX, temperature() * SINGLE_SHARE);
+        return Math.min((isNetherite() ? FurnaceConfig.NETHERITE_SINGLE_MAX.get() : SINGLE_MAX) * netherHeat(), temperature() * SINGLE_SHARE);
     }
 
     /** The heat the crucible in the middle of a 3x3 bed gets. */
     public float bedHeat() {
-        return Math.min(isNetherite() ? FurnaceConfig.NETHERITE_BED_MAX.get() : BED_MAX, temperature());
+        return Math.min((isNetherite() ? FurnaceConfig.NETHERITE_BED_MAX.get() : BED_MAX) * netherHeat(), temperature());
+    }
+
+    /** In the Nether the forge's heat limits are higher. */
+    private float netherHeat() {
+        return level == null ? 1F : ForgeHeat.netherHeat(level);
     }
 
     /** Lava is on the fire right now. */

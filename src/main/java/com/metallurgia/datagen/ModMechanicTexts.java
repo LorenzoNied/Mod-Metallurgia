@@ -202,7 +202,13 @@ public final class ModMechanicTexts {
                 {"esperite", "Pulso de Esperança", "Pulse of Hope"}, {"vaporite", "Explosão de Vapor", "Steam Blast"}, {"eclipsite", "Eclipse", "Eclipse"},
                 {"tempestite", "Tempestade", "Storm"}, {"ethereal_crystal", "Fase Etérea", "Ethereal Phase"}, {"blood_crystal", "Nova de Sangue", "Blood Nova"},
                 {"void_crystal", "Fenda do Vazio", "Void Rift"}, {"solar_crystal", "Explosão Solar", "Sunburst"}, {"glacial_crystal", "Nevasca", "Blizzard"},
-                {"spirit_crystal", "Espíritos Guardiões", "Guardian Spirits"}};
+                {"spirit_crystal", "Espíritos Guardiões", "Guardian Spirits"},
+                // the Nether metals
+                {"cindrite", "Nuvem de Cinzas", "Ash Cloud"}, {"basaltium", "Pilares de Basalto", "Basalt Pillars"},
+                {"magmarite", "Erupção", "Eruption"}, {"crimsonite", "Florescer Carmesim", "Crimson Bloom"},
+                {"warpite", "Salto Distorcido", "Warp Strike"}, {"lamentite", "Lamento", "Lament"},
+                {"pyrolite", "Chuva de Brasas", "Ember Rain"}, {"necrosite", "Toque Necrótico", "Necrotic Touch"},
+                {"spectrite", "Grito Espectral", "Spectral Shriek"}, {"tartarite", "Juízo do Tártaro", "Tartarus' Judgment"}};
         for (String[] s : signatures) k("signature.metallurgia." + s[0], s[1], s[2]);
         g("combat.title", "Combate", "Combat");
         g("combat.1", "Clique para golpear. O golpe forte sai com a barra de ataque cheia. Acerto forte deixa rastro na cor do elemento.",

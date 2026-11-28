@@ -91,6 +91,7 @@ public final class ForgeInteractions {
         if (level instanceof ServerLevel server) {
             int put = 0;
             Crucibles.Insert result = Crucibles.Insert.OK;
+            Crucibles.Melt melt = Crucibles.meltOf(stack, server);
             // Sneaking: as many as fit.
             do {
                 result = Crucibles.insert(server, current, stack);
@@ -99,6 +100,7 @@ public final class ForgeInteractions {
             if (put > 0) {
                 holder.setCrucible(current);
                 level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.8F, 1.0F);
+                if (melt != null && !Crucibles.meltsHere(level, melt.metal())) tell(player, "metallurgia.crucible.nether_only");
             } else {
                 tell(player, result == Crucibles.Insert.FULL ? "metallurgia.crucible.full" : "metallurgia.crucible.not_meltable");
             }

@@ -23,7 +23,8 @@
     "fabric-gametest": [
       "com.metallurgia.gametest.ModGameTests",
       "com.metallurgia.gametest.SamuraiGameTests",
-      "com.metallurgia.gametest.LookGameTests"
+      "com.metallurgia.gametest.LookGameTests",
+      "com.metallurgia.gametest.NetherGameTests"
     ],
     "fabric-client-gametest": [
       "com.metallurgia.gametest.ModClientGameTests",

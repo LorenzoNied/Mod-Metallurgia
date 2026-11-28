@@ -50,6 +50,7 @@ public final class LegendaryPowers {
     public static float applyPowers(LivingEntity attacker, LivingEntity target, @org.jspecify.annotations.Nullable Metal metal, float amount) {
         if (metal == null) return amount;
         if (metal.isLegendary()) amount = onHit(attacker, target, metal, amount);
+        if (metal.isNether()) amount = NetherPowers.onHit(attacker, target, metal, amount);
         for (Metal power : Fusions.powers(metal)) {
             amount = power.isGem() ? com.metallurgia.gem.GemPowers.onHit(attacker, target, power, amount) : onHit(attacker, target, power, amount);
         }
@@ -173,6 +174,7 @@ public final class LegendaryPowers {
             effect(player, MobEffects.WATER_BREATHING, 0);
         }
         if (pieces(player, Metal.ESPERITE) >= 4) effect(player, MobEffects.REGENERATION, 0);
+        NetherPowers.armorTick(player); // the Nether metals' full sets
         ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
         if (head.getItem() instanceof ForgedItem forged) {
             if (forged.kind() == ForgedKind.HALO) effect(player, MobEffects.REGENERATION, 0);

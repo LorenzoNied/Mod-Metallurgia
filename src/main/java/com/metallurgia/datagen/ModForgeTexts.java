@@ -52,6 +52,8 @@ public final class ModForgeTexts {
         k("metallurgia.crucible.not_meltable", "Isso não vai no cadinho: só minério bruto, triturado, lingote, carvão e peças.",
                 "That does not go in a crucible: only raw ore, crushed ore, ingots, coal and pieces.");
         k("metallurgia.crucible.hot", "Está quente! Pegue com a Tenaz.", "It is hot! Take it with Tongs.");
+        k("metallurgia.crucible.nether_only", "Este metal só derrete no calor do Nether: leve o cadinho para uma forja de lá.",
+                "This metal only melts in the heat of the Nether: take the crucible to a forge there.");
         k("metallurgia.crucible.need_tongs", "Está quente! Tenha uma Tenaz no inventário para tirar a peça.", "It is hot! Keep Tongs in your inventory to take the piece out.");
         k("metallurgia.hearth.full", "Está cheio (8 peças num Chão da Forja, 64 num leito 3x3).", "It is full (8 pieces on a hearth, 64 on a 3x3 bed).");
         k("metallurgia.hearth.crucible_taken", "O leito já tem um cadinho no meio.", "The bed already has a crucible in its middle.");

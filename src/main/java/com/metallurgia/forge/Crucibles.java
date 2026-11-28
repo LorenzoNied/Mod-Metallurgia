@@ -107,6 +107,11 @@ public final class Crucibles {
     /** What a piece melts into. */
     public record Melt(Metal metal, int amount) {}
 
+    /** The Nether metals only melt in a crucible that is in the Nether; the others melt anywhere. */
+    public static boolean meltsHere(net.minecraft.world.level.Level level, Metal metal) {
+        return !metal.isNether() || ForgeHeat.nether(level);
+    }
+
     /**
      * What an item gives in a crucible, or null if it cannot go in: raw ore, crushed ore, ingots, coal
      * dust, cast pieces and forged items (recycling). Blocks never go in.
@@ -198,7 +203,7 @@ public final class Crucibles {
 
     /** A crucible set down on the ground: it loses heat fast while very hot, and with no fire under it what is solid stays solid. */
     public static boolean tickOnGround(ServerLevel level, BlockPos pos, ItemStack crucible) {
-        return tick(level, pos, crucible, FurnaceConfig.AMBIENT_TEMPERATURE.get(), 1, true);
+        return tick(level, pos, crucible, ForgeHeat.ambient(level), 1, true);
     }
 
     private static boolean tick(ServerLevel level, BlockPos pos, ItemStack crucible, float heat, int speed, boolean onGround) {
@@ -225,7 +230,7 @@ public final class Crucibles {
         // Melting, in a fire only: the first piece that is hot enough, one at a time.
         int meltable = -1;
         for (int i = 0; !onGround && i < solids.size(); i++) {
-            if (temperature >= meltingPoint(level.registryAccess(), solids.get(i).metal())) {
+            if (temperature >= meltingPoint(level.registryAccess(), solids.get(i).metal()) && meltsHere(level, solids.get(i).metal())) {
                 meltable = i;
                 break;
             }

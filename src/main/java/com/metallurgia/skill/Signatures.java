@@ -28,11 +28,15 @@ public final class Signatures {
 
     /** Name key of a material's exclusive power ("signature.metallurgia.ignite"), or null if it has none. */
     public static @Nullable String key(@Nullable Metal metal) {
-        return metal != null && metal.isLegendary() ? "signature.metallurgia." + com.metallurgia.forging.Fusions.primary(metal).id() : null;
+        return metal != null && metal.hasPowers() ? "signature.metallurgia." + com.metallurgia.forging.Fusions.primary(metal).id() : null;
     }
 
     public static void trigger(ServerLevel level, LivingEntity user, Vec3 at, @Nullable Metal material, float power) {
-        if (material == null || !material.isLegendary()) return;
+        if (material == null || !material.hasPowers()) return;
+        if (material.isNether()) { // the Nether metals' skills
+            com.metallurgia.forging.NetherPowers.signature(level, user, at, material, power);
+            return;
+        }
         Metal metal = com.metallurgia.forging.Fusions.primary(material); // a fusion uses the signature of its first material
         Element element = Element.of(metal);
         switch (metal) {

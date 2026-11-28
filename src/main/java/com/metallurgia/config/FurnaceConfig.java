@@ -68,6 +68,12 @@ public final class FurnaceConfig {
     public static final ModConfigSpec.DoubleValue NETHERITE_OUT_OF_FUEL_COOLING = BUILDER
             .comment("Share of its heat above the ambient that a netherite forge with no fuel loses per second (0.02 = 2%: very hot cools fast, then slower).")
             .defineInRange("netheriteOutOfFuelCooling", 0.02, 0.001, 1.0);
+    public static final ModConfigSpec.IntValue NETHER_AMBIENT_BONUS = BUILDER
+            .comment("How much hotter the air is in the Nether, in degrees Celsius: a forge there cools down to this, not to the normal ambient.")
+            .defineInRange("netherAmbientBonus", 400, 0, 10000);
+    public static final ModConfigSpec.DoubleValue NETHER_HEAT = BUILDER
+            .comment("In the Nether a forge burns this many times hotter, and its heat limits are this many times higher (1.25 = +25%). The Nether metals only melt there.")
+            .defineInRange("netherHeat", 1.25, 1.0, 10.0);
 
     public static final ModConfigSpec.DoubleValue VARIATION_SPREAD = BUILDER
             .comment("How far (up or down) the strength and durability of Excellent and Masterwork items vary when made (0.08 = 8%).")

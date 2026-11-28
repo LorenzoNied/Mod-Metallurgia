@@ -42,6 +42,7 @@ public final class ForgedEvents {
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
             updateTwoHanded(player);
             LegendaryPowers.shadowTick(player); // shadow sets: invisible only while sneaking
+            NetherPowers.tick(player); // magmarite set: lava under the feet turns to magma
                         if (server.getTickCount() % 20 == 0) metalEffects(player);
         }));
     }
@@ -53,7 +54,7 @@ public final class ForgedEvents {
     /** Changes the damage a living entity is about to take (called from LivingEntityMixin). */
         public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
         // Esperite armor may save the target from a deadly hit (after every other change).
-        return LegendaryPowers.onHurt(target, com.metallurgia.gem.GemPowers.onHurt(target, source, changeDamage(target, source, amount)));
+        return LegendaryPowers.onHurt(target, NetherPowers.onHurt(target, source, com.metallurgia.gem.GemPowers.onHurt(target, source, changeDamage(target, source, amount))));
     }
 
     private static float changeDamage(LivingEntity target, DamageSource source, float amount) {
