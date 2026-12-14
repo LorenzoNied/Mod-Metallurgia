@@ -3,14 +3,16 @@ package com.metallurgia.forging;
 import java.util.List;
 import java.util.Optional;
 
+import com.metallurgia.accessory.AccessoryItem;
+import com.metallurgia.casting.CastPieces;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRegistries;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -72,7 +74,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
      * Decorative blocks (recipes for one metal) and arrowheads are cast and used as they are.
      */
     private boolean forgedEnough(ItemStack stack) {
-        return metal.isPresent() || result instanceof ForgedArrowItem || !stack.is(ModItems.CAST_PIECE.get()) || com.metallurgia.casting.CastPieces.isForged(stack);
+        return metal.isPresent() || result instanceof ForgedArrowItem || !stack.is(ModItems.CAST_PIECE.get()) || CastPieces.isForged(stack);
     }
 
     /**
@@ -123,9 +125,9 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         if (metal == null || mainFound != mainCount) return null;
         if (this.metal.isPresent() && this.metal.get() != metal) return null;
         if (this.result instanceof ForgedItem forged && forged.kind().isFantasy() && !metal.isLegendary()) return null; // fantasy pieces: legendary metals only
-        if (this.result instanceof com.metallurgia.accessory.AccessoryItem && !metal.isLegendary()) return null; // wings too
+        if (this.result instanceof AccessoryItem && !metal.isLegendary()) return null; // wings too
         // Fusions: only their armor, weapons, scepter and shield, and their own wings (looks).
-        if (Fusions.isFusion(metal) && !(this.result instanceof com.metallurgia.accessory.AccessoryItem accessory && accessory.effect().armorMetal == metal
+        if (Fusions.isFusion(metal) && !(this.result instanceof AccessoryItem accessory && accessory.effect().armorMetal == metal
                 || this.result instanceof ForgedItem forged && Fusions.allows(metal, forged.kind()))) return null;
         for (int e = 0; e < extras.size(); e++) {
             if (extraFound[e] != extras.get(e).count()) return null;

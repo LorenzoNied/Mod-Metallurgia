@@ -2,6 +2,7 @@ package com.metallurgia.client;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -12,9 +13,10 @@ import com.metallurgia.forge.CrucibleSize;
 import com.metallurgia.forge.Crucibles;
 import com.metallurgia.forge.HeatColor;
 import com.metallurgia.metal.Metal;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -23,7 +25,9 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -49,7 +53,7 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
     /** Gap (pixels) kept between the chunks and the inside of the walls, so nothing ever pokes through. */
     private static final float WALL_GAP = 0.15F;
     /** Each item's own picture (textures/item/<id>.png), or ROCK when it has none; looked up once. */
-    private static final Map<net.minecraft.world.item.Item, Identifier> PICTURES = new java.util.HashMap<>();
+    private static final Map<Item, Identifier> PICTURES = new HashMap<>();
     private static final float P = ForgeDraw.P;
 
     /**
@@ -169,9 +173,9 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
     /** The item's own picture if it has one (raw ores, gems, ingots...), else the tinted rock. */
     private static Identifier picture(ItemStack stack) {
         return PICTURES.computeIfAbsent(stack.getItem(), item -> {
-            Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+            Identifier id = BuiltInRegistries.ITEM.getKey(item);
             Identifier png = Identifier.fromNamespaceAndPath(id.getNamespace(), "textures/item/" + id.getPath() + ".png");
-            return net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(png).isPresent() ? png : ROCK;
+            return Minecraft.getInstance().getResourceManager().getResource(png).isPresent() ? png : ROCK;
         });
     }
 

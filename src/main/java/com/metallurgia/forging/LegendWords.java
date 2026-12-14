@@ -1,6 +1,7 @@
 package com.metallurgia.forging;
 
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 /**
  * The word bank of the masterwork names, in Portuguese and English. Each entry is {portuguese, english}.
@@ -369,7 +370,7 @@ public final class LegendWords {
     }
 
     /** The word "ele/ela" with its ending in the slot of the plain ending (el + o would be "elo"). */
-    private static final java.util.regex.Pattern PRONOUN = java.util.regex.Pattern.compile("\\b([nd]?)el%1\\$s");
+    private static final Pattern PRONOUN = Pattern.compile("\\b([nd]?)el%1\\$s");
 
     /**
      * A line of a story. One that says "nele/dele/ele" uses a slot of its own, under a key of its own; its old key stays, with no

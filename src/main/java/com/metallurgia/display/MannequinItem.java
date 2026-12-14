@@ -1,6 +1,7 @@
 package com.metallurgia.display;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Rotations;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +31,7 @@ public class MannequinItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        if (context.getClickedFace() != net.minecraft.core.Direction.UP) return InteractionResult.FAIL;
+        if (context.getClickedFace() != Direction.UP) return InteractionResult.FAIL;
         BlockPos pos = context.getClickedPos().above();
         if (!(context.getLevel() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
         if (!level.getBlockState(pos).canBeReplaced() || !level.getBlockState(pos.above()).canBeReplaced()) return InteractionResult.FAIL;

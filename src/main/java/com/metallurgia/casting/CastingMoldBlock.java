@@ -1,9 +1,15 @@
 package com.metallurgia.casting;
 
+import com.metallurgia.forge.Crucibles;
+import com.metallurgia.forging.Fusions;
 import com.metallurgia.registry.ModBlockEntities;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -70,15 +76,15 @@ public class CastingMoldBlock extends BaseEntityBlock {
         ItemStack crucible = TongsItem.heldCrucible(stack);
         if (!crucible.isEmpty()) {
             if (level instanceof ServerLevel serverLevel) {
-                String problem = com.metallurgia.forge.Crucibles.pour(serverLevel, crucible, mold);
+                String problem = Crucibles.pour(serverLevel, crucible, mold);
                 if ("fusion_shape".equals(problem)) { // a fusion only makes its own pieces: say which
-                    player.sendOverlayMessage(com.metallurgia.forging.Fusions.onlyMessage(com.metallurgia.forge.Crucibles.pourMetal(crucible)).copy()
-                            .withStyle(net.minecraft.ChatFormatting.GOLD));
+                    player.sendOverlayMessage(Fusions.onlyMessage(Crucibles.pourMetal(crucible)).copy()
+                            .withStyle(ChatFormatting.GOLD));
                 } else if (problem != null) {
-                    player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.pour." + problem).withStyle(net.minecraft.ChatFormatting.GOLD));
+                    player.sendOverlayMessage(Component.translatable("metallurgia.pour." + problem).withStyle(ChatFormatting.GOLD));
                 } else {
                     TongsItem.setHeldCrucible(stack, crucible);
-                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_LAVA, net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 1.2F);
+                    level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 0.8F, 1.2F);
                 }
             }
             return InteractionResult.SUCCESS;

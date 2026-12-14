@@ -5,9 +5,9 @@ import java.util.List;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.registry.ModDataComponents;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
@@ -18,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -63,7 +64,7 @@ public final class VillagerOrders {
         }
         if (fulfills(order, held)) {
             held.shrink(1);
-            player.getInventory().placeItemBackInInventory(new ItemStack(Items.EMERALD, order.reward()), net.minecraft.util.Prediction.SERVER_ONLY);
+            player.getInventory().placeItemBackInInventory(new ItemStack(Items.EMERALD, order.reward()), Prediction.SERVER_ONLY);
             villager.removeAttached(ORDER);
             villager.playSound(SoundEvents.VILLAGER_YES, 1.0F, 1.0F);
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, villager.getX(), villager.getY(1.0), villager.getZ(), 10, 0.4, 0.4, 0.4, 0.1);

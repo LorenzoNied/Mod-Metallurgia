@@ -1,5 +1,7 @@
 package com.metallurgia.combat;
 
+import com.metallurgia.combat.api.Moveset;
+
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -28,8 +30,8 @@ public class TrailEntity extends Entity {
         noPhysics = true;
     }
 
-    public static void spawn(ServerLevel level, com.metallurgia.combat.api.Moveset.Trail shape, Vec3 pos, float yRot, float xRot, float size, float tilt, int color, int lifetime) {
-        if (shape == com.metallurgia.combat.api.Moveset.Trail.NONE) return;
+    public static void spawn(ServerLevel level, Moveset.Trail shape, Vec3 pos, float yRot, float xRot, float size, float tilt, int color, int lifetime) {
+        if (shape == Moveset.Trail.NONE) return;
         TrailEntity trail = new TrailEntity(MetallurgiaCombat.TRAIL, level);
         trail.entityData.set(SHAPE, shape.ordinal());
         trail.entityData.set(COLOR, color);
@@ -40,8 +42,8 @@ public class TrailEntity extends Entity {
         level.addFreshEntity(trail);
     }
 
-    public com.metallurgia.combat.api.Moveset.Trail shape() {
-        var shapes = com.metallurgia.combat.api.Moveset.Trail.values();
+    public Moveset.Trail shape() {
+        var shapes = Moveset.Trail.values();
         return shapes[Math.floorMod(entityData.get(SHAPE), shapes.length)];
     }
 

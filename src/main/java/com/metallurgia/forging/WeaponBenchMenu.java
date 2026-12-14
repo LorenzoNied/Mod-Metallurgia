@@ -8,6 +8,9 @@ import com.metallurgia.registry.ModMenus;
 import com.metallurgia.registry.ModRegistries;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,6 +20,8 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -149,8 +154,8 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player, int buttonId) {
         if (buttonId == STRIKE) {
             if (bench != null && guard.cosmetic() && player.level() instanceof ServerLevel level) {
-                player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
-                level.playSound(player, bench.getBlockPos(), net.minecraft.sounds.SoundEvents.ANVIL_USE, net.minecraft.sounds.SoundSource.BLOCKS, 0.3F, 1.4F);
+                player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
+                level.playSound(player, bench.getBlockPos(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.3F, 1.4F);
             }
             return true;
         }
@@ -160,7 +165,7 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
         ItemStack hammer = player.getMainHandItem();
         if (!SmithHammerItem.isHammer(hammer)) return false;
         if (bench.assemble(level, player, Math.min(buttonId, honestScoreCap()))) hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
-        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) serverPlayer.closeContainer();
+        if (player instanceof ServerPlayer serverPlayer) serverPlayer.closeContainer();
         return true;
     }
 
@@ -183,6 +188,6 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return bench == null || (!bench.isRemoved() && !bench.parts().isEmpty()
-                && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(bench.getBlockPos())) < 64);
+                && player.distanceToSqr(Vec3.atCenterOf(bench.getBlockPos())) < 64);
     }
 }

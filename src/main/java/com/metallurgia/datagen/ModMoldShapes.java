@@ -1,6 +1,7 @@
 package com.metallurgia.datagen;
 
 import java.util.List;
+import java.util.Set;
 
 import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModRegistries;
@@ -61,7 +62,7 @@ public final class ModMoldShapes {
     );
 
     /** Shapes made at the drawplate instead of in a mold. */
-    public static final java.util.Set<String> DRAWN = java.util.Set.of("wire", "rings");
+    public static final Set<String> DRAWN = Set.of("wire", "rings");
 
     public static void bootstrap(BootstrapContext<MoldShape> context) {
         for (int i = 0; i < SHAPES.size(); i++) {

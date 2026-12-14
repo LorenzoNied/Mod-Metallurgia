@@ -4,7 +4,9 @@ import java.util.Comparator;
 import java.util.List;
 
 import com.metallurgia.metal.Metal;
+import com.metallurgia.mixin.AbstractArrowAccessor;
 import com.metallurgia.skill.Element;
+import com.metallurgia.skill.ElementEffects;
 import com.metallurgia.skill.ToolSkills;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -92,7 +94,7 @@ public final class ArrowPowers {
         prepare(level, arrow);
         if (arrow.powerElement != Element.NONE) return;
         byte pierce = (byte) Math.max(arrow.getPierceLevel(), pierce(arrow.powerStrength));
-        ((com.metallurgia.mixin.AbstractArrowAccessor) arrow).metallurgia$setPierceLevel(pierce);
+        ((AbstractArrowAccessor) arrow).metallurgia$setPierceLevel(pierce);
     }
 
     /** Every tick in flight (server): the arcane arrow seeks, the will arrow splits as it leaves the bow. */
@@ -186,7 +188,7 @@ public final class ArrowPowers {
     }
 
     private static void lightning(ServerLevel level, ForgedArrowEntity arrow, Vec3 at, int strength) {
-        if (arrow.getRandom().nextFloat() < lightningChance(strength)) com.metallurgia.skill.ElementEffects.lightning(level, at, arrow.getOwner());
+        if (arrow.getRandom().nextFloat() < lightningChance(strength)) ElementEffects.lightning(level, at, arrow.getOwner());
     }
 
     /** Everything around is thrown away from the point, a little up. */

@@ -5,6 +5,8 @@ import java.util.Comparator;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModEntities;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -139,7 +141,7 @@ public class SkillProjectile extends ThrowableProjectile {
         };
         var hit = ElementEffects.burst(level, owner, at, radius, element, damage);
         switch (element) {
-            case FIRE -> level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+            case FIRE -> level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);
             case SHADOW -> WeaponSkills.blackHole(level, owner, at, 4.0, 60, damage * 0.15F);
             case WIND -> hit.forEach(e -> e.push(0, 1.2, 0));
             case WATER -> hit.forEach(e -> {
@@ -154,7 +156,7 @@ public class SkillProjectile extends ThrowableProjectile {
             default -> {
             }
         }
-        if (element == Element.FIRE) level.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
+        if (element == Element.FIRE) level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
         Signatures.trigger(level, owner, at, metal, damage);
         discard();
     }

@@ -1,5 +1,6 @@
 package com.metallurgia.forge;
 
+import com.metallurgia.accessory.AccessoryItem;
 import com.metallurgia.casting.HotPieceItem;
 import com.metallurgia.casting.TongsItem;
 import com.metallurgia.registry.ModDataComponents;
@@ -12,10 +13,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
@@ -141,7 +142,7 @@ public final class ForgeInteractions {
     /** Could this go into a crucible? (the client cannot check the melting recipes; the server checks again) */
     public static boolean mightMelt(ItemStack stack) {
         if (stack.isEmpty() || stack.getItem() instanceof BlockItem || Crucibles.isCrucible(stack)) return false;
-        if (stack.getItem() instanceof com.metallurgia.accessory.AccessoryItem) return false; // hair, capes and wings do not melt
+        if (stack.getItem() instanceof AccessoryItem) return false; // hair, capes and wings do not melt
         if (stack.has(ModDataComponents.CAST_METAL.get())) return true;
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         return path.startsWith("raw_") || path.startsWith("crushed_") || path.endsWith("_ingot") || stack.is(Items.COAL) || stack.is(Items.CHARCOAL)

@@ -1,5 +1,7 @@
 package com.metallurgia.client;
 
+import java.util.List;
+
 import com.metallurgia.forging.ForgedItem;
 import com.metallurgia.forging.MinigameTiming;
 import com.metallurgia.forging.SharpeningMenu;
@@ -10,6 +12,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -216,14 +219,14 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
         // The blade lies across the wheel, the point it touches right on the stone.
         // The real blade, 3D, lying on the wheel: its middle placed so that the touching point of its edge is on the stone.
         if (!menu.blade().isEmpty()) {
-            net.minecraft.core.Direction upDir = net.minecraft.core.Direction.fromYRot(WorkFocus.yaw());
+            Direction upDir = Direction.fromYRot(WorkFocus.yaw());
             Vec3 up = Vec3.atLowerCornerOf(upDir.getUnitVec3i()), right = Vec3.atLowerCornerOf(upDir.getClockWise().getUnitVec3i());
             float size = 0.95F;
             // Pressing, the blade rubs back and forth a little.
             float rub = pressing && !sent ? 0.012F * Mth.sin((ticks + partialTick) * 1.7F) : 0F;
             double along = (touch() + rub - 0.5) * size;
             Vec3 middle = contact.add(0, 0.03, 0).subtract(right.add(up).scale(along));
-            WorkItems.set(java.util.List.of(new WorkItems.Piece(menu.blade(), middle, size, up)));
+            WorkItems.set(List.of(new WorkItems.Piece(menu.blade(), middle, size, up)));
         }
 
         graphics.centeredText(font, Component.translatable("gui.metallurgia.sharpen.help"), width / 2, 8, 0xFFFFE8C0);

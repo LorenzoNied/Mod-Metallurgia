@@ -1,11 +1,15 @@
 package com.metallurgia.metal;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.config.StartupConfig;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 
 /**
@@ -60,7 +64,7 @@ public enum MiningTier {
     /** How hard an ore of this level is to break: deep = in deepslate or end stone. */
     public float oreHardness(boolean deep) {
         // Tables by level in config/metallurgia-startup.json (a shorter list: its last value for the higher levels).
-        var table = (deep ? com.metallurgia.config.StartupConfig.DEEP_ORE_HARDNESS : com.metallurgia.config.StartupConfig.ORE_HARDNESS).get();
+        var table = (deep ? StartupConfig.DEEP_ORE_HARDNESS : StartupConfig.ORE_HARDNESS).get();
         return table.isEmpty() ? 3.0F : table.get(Math.min(level, table.size()) - 1).floatValue();
     }
 
@@ -70,14 +74,14 @@ public enum MiningTier {
     }
 
     /** Experience from mining a metal ore of this level (gem ores give 3-7, like diamond). */
-    public net.minecraft.util.valueproviders.IntProvider oreExperience() {
+    public IntProvider oreExperience() {
         return switch (level) {
-            case 1 -> net.minecraft.util.valueproviders.ConstantInt.of(0);
-            case 2 -> net.minecraft.util.valueproviders.UniformInt.of(0, 1);
-            case 3 -> net.minecraft.util.valueproviders.UniformInt.of(1, 2);
-            case 4 -> net.minecraft.util.valueproviders.UniformInt.of(1, 3);
-            case 5 -> net.minecraft.util.valueproviders.UniformInt.of(2, 4);
-            default -> net.minecraft.util.valueproviders.UniformInt.of(3, 7);
+            case 1 -> ConstantInt.of(0);
+            case 2 -> UniformInt.of(0, 1);
+            case 3 -> UniformInt.of(1, 2);
+            case 4 -> UniformInt.of(1, 3);
+            case 5 -> UniformInt.of(2, 4);
+            default -> UniformInt.of(3, 7);
         };
     }
 

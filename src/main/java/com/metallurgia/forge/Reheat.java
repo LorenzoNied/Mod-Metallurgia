@@ -2,6 +2,7 @@ package com.metallurgia.forge;
 
 import com.metallurgia.casting.CastPieces;
 import com.metallurgia.casting.Heat;
+import com.metallurgia.casting.PieceStage;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
@@ -25,7 +26,7 @@ public final class Reheat {
 
     /** Cast pieces (hot or cold) can be reheated to be hammered again; a fresh cast must cool down (in water) first. */
     public static boolean canReheat(ItemStack stack) {
-        return (stack.is(ModItems.HOT_PIECE.get()) || stack.is(ModItems.CAST_PIECE.get())) && CastPieces.stage(stack) != com.metallurgia.casting.PieceStage.CAST;
+        return (stack.is(ModItems.HOT_PIECE.get()) || stack.is(ModItems.CAST_PIECE.get())) && CastPieces.stage(stack) != PieceStage.CAST;
     }
 
     /**

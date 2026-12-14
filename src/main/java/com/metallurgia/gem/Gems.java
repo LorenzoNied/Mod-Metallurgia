@@ -6,6 +6,7 @@ import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRegistries;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -49,7 +50,7 @@ public final class Gems {
     }
 
     /** How many rough gems a cut takes: one per 90 mB of the mold shape (a plate = 2, a long sword blade = 3). */
-    public static int cost(net.minecraft.core.HolderLookup.Provider registries, String cut) {
+    public static int cost(HolderLookup.Provider registries, String cut) {
         var shape = registries.lookupOrThrow(ModRegistries.MOLD_SHAPE).get(ModRegistries.shapeKey(cut));
         int amount = shape.map(h -> h.value().amount()).orElse(90);
         return Math.max(1, (amount + 89) / 90);

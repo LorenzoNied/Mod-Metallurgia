@@ -26,6 +26,8 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -146,7 +148,7 @@ public final class NetherPowers {
     }
 
     /** Adds or takes away an attribute modifier of a full set. */
-    private static void modifier(Player player, Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, Identifier id, double value,
+    private static void modifier(Player player, Holder<Attribute> attribute, Identifier id, double value,
                                  AttributeModifier.Operation operation, boolean on) {
         AttributeInstance instance = player.getAttribute(attribute);
         if (instance == null || (instance.getModifier(id) != null) == on) return;
@@ -260,6 +262,6 @@ public final class NetherPowers {
     }
 
     private static boolean enemy(LivingEntity user, LivingEntity e) {
-        return e != user && e.isAlive() && !(e instanceof Player) && !(e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame());
+        return e != user && e.isAlive() && !(e instanceof Player) && !(e instanceof TamableAnimal t && t.isTame());
     }
 }

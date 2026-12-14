@@ -3,6 +3,7 @@ package com.metallurgia.registry;
 import java.util.EnumMap;
 import java.util.Map;
 
+import com.metallurgia.display.TapestryBlock;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.platform.DeferredBlock;
 import com.metallurgia.platform.DeferredItem;
@@ -52,7 +53,7 @@ public final class ModDecor {
     public static final Map<Kind, Map<Metal, DeferredItem<BlockItem>>> ITEMS = new EnumMap<>(Kind.class);
 
     /** Wall banners (tapestries) with each metal's emblem, in its color. */
-    public static final Map<Metal, DeferredBlock<com.metallurgia.display.TapestryBlock>> TAPESTRIES = new EnumMap<>(Metal.class);
+    public static final Map<Metal, DeferredBlock<TapestryBlock>> TAPESTRIES = new EnumMap<>(Metal.class);
     public static final Map<Metal, DeferredItem<BlockItem>> TAPESTRY_ITEMS = new EnumMap<>(Metal.class);
 
     /** Called from ModBlocks / ModItems static init, so they are registered with the other blocks and items. */
@@ -69,7 +70,7 @@ public final class ModDecor {
 
     static void registerTapestries() {
         for (Metal metal : Metal.ingotMetals()) {
-            TAPESTRIES.put(metal, ModBlocks.BLOCKS.registerBlock(metal.id() + "_tapestry", com.metallurgia.display.TapestryBlock::new,
+            TAPESTRIES.put(metal, ModBlocks.BLOCKS.registerBlock(metal.id() + "_tapestry", TapestryBlock::new,
                     () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.8F).sound(SoundType.WOOL).noOcclusion().ignitedByLava()));
         }
     }

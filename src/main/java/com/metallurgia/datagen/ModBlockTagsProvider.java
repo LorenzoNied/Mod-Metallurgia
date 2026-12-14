@@ -1,19 +1,22 @@
 package com.metallurgia.datagen;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import com.metallurgia.metal.Metal;
+import com.metallurgia.metal.MiningTier;
+import com.metallurgia.platform.DeferredBlock;
 import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModDecor;
+import com.metallurgia.registry.ModDisplay;
+import com.metallurgia.registry.ModSpecimens;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.tags.BlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import com.metallurgia.metal.MiningTier;
-import java.util.List;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
-import com.metallurgia.platform.DeferredBlock;
 
 /**
  * Block tags are lists of blocks that Minecraft checks for game rules.
@@ -88,14 +91,14 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
         builder(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.ARCHERY_BENCH.key());
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FORGING_ANVIL.key()).add(ModBlocks.METALWORKING_TABLE.key());
         // Decorative metalwork: pickaxe; gates also join the fence gate tag (fences connect to them).
-        com.metallurgia.registry.ModDecor.BLOCKS.forEach((kind, map) -> map.values().forEach(block -> {
+        ModDecor.BLOCKS.forEach((kind, map) -> map.values().forEach(block -> {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.key());
-            if (kind == com.metallurgia.registry.ModDecor.Kind.GATE) builder(BlockTags.FENCE_GATES).add(block.key());
+            if (kind == ModDecor.Kind.GATE) builder(BlockTags.FENCE_GATES).add(block.key());
         }));
         // Display blocks: wooden ones with an axe, the case and the pedestal with a pickaxe.
-        com.metallurgia.registry.ModSpecimens.SMALL.values().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(block.key()));
-        com.metallurgia.registry.ModSpecimens.LARGE.values().forEach(block -> builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.key()));
-        com.metallurgia.registry.ModDisplay.BLOCKS.forEach((name, block) -> builder(com.metallurgia.registry.ModDisplay.MATERIALS.containsKey(name) ? BlockTags.MINEABLE_WITH_AXE : BlockTags.MINEABLE_WITH_PICKAXE).add(block.key()));
+        ModSpecimens.SMALL.values().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(block.key()));
+        ModSpecimens.LARGE.values().forEach(block -> builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.key()));
+        ModDisplay.BLOCKS.forEach((name, block) -> builder(ModDisplay.MATERIALS.containsKey(name) ? BlockTags.MINEABLE_WITH_AXE : BlockTags.MINEABLE_WITH_PICKAXE).add(block.key()));
         miningTiers();
     }
 }

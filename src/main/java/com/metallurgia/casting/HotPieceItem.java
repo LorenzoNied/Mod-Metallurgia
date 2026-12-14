@@ -1,26 +1,28 @@
 package com.metallurgia.casting;
 
 import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Prediction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -74,7 +76,7 @@ public class HotPieceItem extends CastPieceItem {
 
     /** Into water in the world (a river, a lake, a pool): right-click while looking at it. */
     @Override
-    public InteractionResult use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         if (hit.getType() != HitResult.Type.BLOCK || !level.getFluidState(hit.getBlockPos()).is(FluidTags.WATER)) {
             return InteractionResult.PASS;
@@ -95,7 +97,7 @@ public class HotPieceItem extends CastPieceItem {
         Heat heat = hot.get(ModDataComponents.HEAT.get());
         boolean forged = CastPieces.isForged(hot);
         ItemStack cooled = CastPieces.cooled(hot, true);
-        if (forged && heat != null && !heat.isCold(level.getGameTime()) && cooled.is(com.metallurgia.registry.ModItems.CAST_PIECE.get())) {
+        if (forged && heat != null && !heat.isCold(level.getGameTime()) && cooled.is(ModItems.CAST_PIECE.get())) {
             cooled.set(ModDataComponents.QUENCHED.get(), true);
             cooled.set(ModDataComponents.TEMPER_START.get(), level.getGameTime()); // now its temper color starts to change
         }

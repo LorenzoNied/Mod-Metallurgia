@@ -1,5 +1,6 @@
 package com.metallurgia.skill;
 
+import com.metallurgia.forging.Fusions;
 import com.metallurgia.metal.Metal;
 
 /**
@@ -34,7 +35,7 @@ public enum Element {
 
     public static Element of(Metal metal) {
         if (metal == null) return NONE;
-        metal = com.metallurgia.forging.Fusions.primary(metal); // a fusion: the element of its first material
+        metal = Fusions.primary(metal); // a fusion: the element of its first material
         return switch (metal) {
             case BRASANIUM, IGNITE, RUBY, SOLAR_CRYSTAL, MAGMARITE, PYROLITE -> FIRE;
             case GLACITE, GLACIAL_CRYSTAL -> ICE;

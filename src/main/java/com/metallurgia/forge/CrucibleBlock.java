@@ -3,6 +3,7 @@ package com.metallurgia.forge;
 import com.metallurgia.registry.ModBlockEntities;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
@@ -57,7 +58,7 @@ public class CrucibleBlock extends BaseEntityBlock {
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)
+        return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)
                 || level.getBlockState(pos.below()).getBlock() instanceof HearthBlock;
     }
 

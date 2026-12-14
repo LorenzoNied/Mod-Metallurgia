@@ -1,16 +1,18 @@
 package com.metallurgia.registry;
 
-import com.metallurgia.crafting.MetalworkingMenu;
 import com.metallurgia.Metallurgia;
+import com.metallurgia.crafting.MetalworkingMenu;
 import com.metallurgia.forging.ForgingMenu;
+import com.metallurgia.forging.SharpeningMenu;
 import com.metallurgia.forging.WeaponBenchMenu;
+import com.metallurgia.gem.LapidaryMenu;
 import com.metallurgia.mold.ShapingTableMenu;
+import com.metallurgia.platform.DeferredHolder;
+import com.metallurgia.platform.DeferredRegister;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import com.metallurgia.platform.DeferredHolder;
-import com.metallurgia.platform.DeferredRegister;
 
 /** Menu types: the link between a server-side menu and the client screen that draws it. */
 public final class ModMenus {
@@ -25,14 +27,14 @@ public final class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<WeaponBenchMenu>> SMITHING_BENCH =
             MENUS.register("smithing_bench", () -> new MenuType<>(WeaponBenchMenu::new, FeatureFlags.VANILLA_SET));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<com.metallurgia.forging.SharpeningMenu>> SHARPENING =
-            MENUS.register("sharpening", () -> new MenuType<>(com.metallurgia.forging.SharpeningMenu::new, FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<MenuType<?>, MenuType<SharpeningMenu>> SHARPENING =
+            MENUS.register("sharpening", () -> new MenuType<>(SharpeningMenu::new, FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<MetalworkingMenu>> METALWORKING =
             MENUS.register("metalworking", () -> new MenuType<>(MetalworkingMenu::new, FeatureFlags.VANILLA_SET));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<com.metallurgia.gem.LapidaryMenu>> LAPIDARY =
-            MENUS.register("lapidary", () -> new MenuType<>(com.metallurgia.gem.LapidaryMenu::new, FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<MenuType<?>, MenuType<LapidaryMenu>> LAPIDARY =
+            MENUS.register("lapidary", () -> new MenuType<>(LapidaryMenu::new, FeatureFlags.VANILLA_SET));
 
     private ModMenus() {}
 }

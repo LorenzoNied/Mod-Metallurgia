@@ -1,15 +1,28 @@
 package com.metallurgia.casting;
 
+import java.util.List;
+
+import com.metallurgia.forging.Temper;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldItem;
 import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModDataComponents;
-import com.metallurgia.forging.Temper;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A cold cast piece (blade, tool head, plate...). Metal and shape are stored on the
@@ -23,13 +36,13 @@ public class CastPieceItem extends Item {
 
     /** While tempering, the piece shows its current temper color (mixed with the metal color). */
     @Override
-    public void inventoryTick(ItemStack stack, net.minecraft.server.level.ServerLevel level, net.minecraft.world.entity.Entity owner,
-                              net.minecraft.world.entity.@org.jspecify.annotations.Nullable EquipmentSlot slot) {
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner,
+                              net.minecraft.world.entity.@Nullable EquipmentSlot slot) {
         Long start = stack.get(ModDataComponents.TEMPER_START.get());
         Metal metal = stack.get(ModDataComponents.CAST_METAL.get());
         if (start == null || metal == null || level.getGameTime() % 10 != 0) return;
         tint(stack, metal, Temper.at(start, level.getGameTime()));
-        if (owner instanceof net.minecraft.world.entity.player.Player player && player.isHolding(held -> held == stack)) { // the color keeps moving: say where it is and how long it has
+        if (owner instanceof Player player && player.isHolding(held -> held == stack)) { // the color keeps moving: say where it is and how long it has
             int next = Temper.secondsToNext(start, level.getGameTime());
             if (next > 0) player.sendOverlayMessage(Component.translatable("metallurgia.temper.progress", Temper.at(start, level.getGameTime()).displayName(), next));
             else if (Temper.justEnded(start, level.getGameTime())) player.sendOverlayMessage(Component.translatable("metallurgia.temper.last", Temper.at(start, level.getGameTime()).displayName()));
@@ -38,21 +51,21 @@ public class CastPieceItem extends Item {
 
     /** Right-click while tempering: locks the current color. */
     @Override
-    public net.minecraft.world.InteractionResult use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player,
-                                                     net.minecraft.world.InteractionHand hand) {
+    public InteractionResult use(Level level, Player player,
+                                                     InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         Long start = stack.get(ModDataComponents.TEMPER_START.get());
         Metal metal = stack.get(ModDataComponents.CAST_METAL.get());
-        if (start == null || metal == null) return net.minecraft.world.InteractionResult.PASS;
+        if (start == null || metal == null) return InteractionResult.PASS;
         if (!level.isClientSide()) {
             Temper temper = Temper.at(start, level.getGameTime());
             stack.remove(ModDataComponents.TEMPER_START.get());
             stack.set(ModDataComponents.TEMPER.get(), temper);
             tint(stack, metal, temper);
-            level.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.PLAYERS, 0.3F, 1.8F);
+            level.playSound(null, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.3F, 1.8F);
             player.sendOverlayMessage(Component.translatable("metallurgia.temper.locked", temper.displayName()));
         }
-        return net.minecraft.world.InteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     private static void tint(ItemStack stack, Metal metal, Temper temper) {
@@ -60,10 +73,10 @@ public class CastPieceItem extends Item {
         int g = (((metal.color() >> 8) & 0xFF) + ((temper.color() >> 8) & 0xFF) * 2) / 3;
         int b = ((metal.color() & 0xFF) + (temper.color() & 0xFF) * 2) / 3;
         int color = (r << 16) | (g << 8) | b;
-        var current = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
+        var current = stack.get(DataComponents.CUSTOM_MODEL_DATA);
         if (current != null && current.colors().size() == 1 && current.colors().getFirst() == color) return;
-        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA,
-                new net.minecraft.world.item.component.CustomModelData(java.util.List.of(), java.util.List.of(), java.util.List.of(), java.util.List.of(color)));
+        stack.set(DataComponents.CUSTOM_MODEL_DATA,
+                new CustomModelData(List.of(), List.of(), List.of(), List.of(color)));
     }
 
     @Override

@@ -1,5 +1,7 @@
 package com.metallurgia.accessory;
 
+import java.util.Arrays;
+
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +17,7 @@ public class AccessoryContainer implements Container {
 
     public AccessoryContainer(Player player) {
         this.player = player;
-        java.util.Arrays.fill(local,ItemStack.EMPTY);
+        Arrays.fill(local,ItemStack.EMPTY);
     }
 
     private boolean server() {

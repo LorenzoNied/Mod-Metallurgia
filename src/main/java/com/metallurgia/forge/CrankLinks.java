@@ -10,6 +10,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -51,7 +52,7 @@ public final class CrankLinks {
         }
         PENDING.remove(player.getUUID());
         // A crank linked before gives its old chain back.
-        if (crank.pulley() != null && !player.isCreative()) player.getInventory().placeItemBackInInventory(new ItemStack(Items.IRON_CHAIN), net.minecraft.util.Prediction.SERVER_ONLY);
+        if (crank.pulley() != null && !player.isCreative()) player.getInventory().placeItemBackInInventory(new ItemStack(Items.IRON_CHAIN), Prediction.SERVER_ONLY);
         if (!player.isCreative()) chain.shrink(1);
         crank.setPulley(pulley);
         level.playSound(null, pulley, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);

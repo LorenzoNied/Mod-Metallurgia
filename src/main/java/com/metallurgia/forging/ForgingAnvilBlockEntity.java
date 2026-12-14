@@ -12,8 +12,10 @@ import com.metallurgia.registry.ModRegistries;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -21,14 +23,16 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The forging anvil holds one cast piece. A fresh cast must first be cooled (in water) and reheated
@@ -122,7 +126,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         return lastEvent;
     }
 
-    private net.minecraft.world.phys.@org.jspecify.annotations.Nullable Vec3 strikeSpot;
+    private net.minecraft.world.phys.@Nullable Vec3 strikeSpot;
 
     private float heldHeat;
 
@@ -139,13 +143,13 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
     }
 
     /** Where the next strike lands (the circle the smith hit), for its sparks; null = the middle of the anvil. */
-    public void aimStrike(net.minecraft.world.phys.@org.jspecify.annotations.Nullable Vec3 spot) {
+    public void aimStrike(net.minecraft.world.phys.@Nullable Vec3 spot) {
         strikeSpot = spot;
     }
 
     /** The sparks (or smoke) of a strike, where it landed. */
-    private void sparks(ServerLevel level, net.minecraft.core.particles.ParticleOptions type, int count) {
-        var at = strikeSpot != null ? strikeSpot : new net.minecraft.world.phys.Vec3(worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5);
+    private void sparks(ServerLevel level, ParticleOptions type, int count) {
+        var at = strikeSpot != null ? strikeSpot : new Vec3(worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5);
         double spread = strikeSpot != null ? 0.03 : 0.15;
         level.sendParticles(type, at.x, at.y, at.z, count, spread, 0.03, spread, 0.03);
         if (strikeSpot != null) level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, count, spread, 0.05, spread, 0.15);
@@ -219,7 +223,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         int amount = shape == null ? 0 : level.registryAccess().lookupOrThrow(ModRegistries.MOLD_SHAPE).get(shape).map(h -> h.value().amount()).orElse(0);
         int nuggets = amount / 2 / 10;
         if (nugget != null && nuggets > 0) {
-            net.minecraft.world.level.block.Block.popResource(level, worldPosition.above(), new ItemStack(nugget, Math.min(64, nuggets)));
+            Block.popResource(level, worldPosition.above(), new ItemStack(nugget, Math.min(64, nuggets)));
         }
         lastEvent = StrikeEvent.BROKE;
         level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_SHATTER, SoundSource.BLOCKS, 0.8F, 1.2F);

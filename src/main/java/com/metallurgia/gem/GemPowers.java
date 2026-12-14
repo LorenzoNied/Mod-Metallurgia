@@ -2,9 +2,11 @@ package com.metallurgia.gem;
 
 import java.util.List;
 
+import com.metallurgia.forging.Fusions;
 import com.metallurgia.forging.LegendaryPowers;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.skill.PassiveEffects;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -41,8 +43,8 @@ public final class GemPowers {
         Metal gem = fullSet(entity);
         if (gem != null) return List.of(gem);
         Metal chest = entity.getItemBySlot(EquipmentSlot.CHEST).get(ModDataComponents.CAST_METAL.get());
-        if (!com.metallurgia.forging.Fusions.isFusion(chest) || LegendaryPowers.pieces(entity, chest) < 4) return List.of();
-        return com.metallurgia.forging.Fusions.powers(chest).stream().filter(Metal::isGem).toList();
+        if (!Fusions.isFusion(chest) || LegendaryPowers.pieces(entity, chest) < 4) return List.of();
+        return Fusions.powers(chest).stream().filter(Metal::isGem).toList();
     }
 
     /** Full-set effects, refreshed every second. */
@@ -74,7 +76,7 @@ public final class GemPowers {
     }
 
     private static void effect(Player player, Holder<MobEffect> effect, int amplifier) {
-        com.metallurgia.skill.PassiveEffects.keep(player, effect, effect == MobEffects.NIGHT_VISION ? 260 : 60, amplifier);
+        PassiveEffects.keep(player, effect, effect == MobEffects.NIGHT_VISION ? 260 : 60, amplifier);
     }
 
     /** A hit with a gem weapon. */

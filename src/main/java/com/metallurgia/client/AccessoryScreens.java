@@ -1,6 +1,8 @@
 package com.metallurgia.client;
 
+import com.metallurgia.accessory.Accessories;
 import com.metallurgia.accessory.AccessorySlot;
+import com.metallurgia.mixin.client.AbstractContainerScreenAccessor;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -16,12 +18,12 @@ public final class AccessoryScreens {
     public static int creativeX(int index){return 149+(index-2)%2*18;}
     public static int creativeY(int index){return 15+(index-2)/2*18;}
     public static void drawSlot(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen, Slot slot) {
-        var pos = (com.metallurgia.mixin.client.AbstractContainerScreenAccessor) screen;
+        var pos = (AbstractContainerScreenAccessor) screen;
         int x = pos.metallurgia$leftPos() + slot.x - 1, y = pos.metallurgia$topPos() + slot.y - 1;
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, x, y, 18, 18);
         if (!slot.hasItem()){
             int i=slot instanceof AccessorySlot?slot.getContainerSlot():creativeAccessoryIndex(slot);
-            var icon=Identifier.fromNamespaceAndPath("metallurgia","container/slot/"+switch(i){case com.metallurgia.accessory.Accessories.HAIR_SLOT->"hair";case com.metallurgia.accessory.Accessories.CAPE_SLOT->"cape";default->"wings";});
+            var icon=Identifier.fromNamespaceAndPath("metallurgia","container/slot/"+switch(i){case Accessories.HAIR_SLOT->"hair";case Accessories.CAPE_SLOT->"cape";default->"wings";});
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED,icon,x+1,y+1,16,16);
         }
     }

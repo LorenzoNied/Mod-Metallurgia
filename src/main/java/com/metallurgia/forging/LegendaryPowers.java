@@ -3,10 +3,14 @@ package com.metallurgia.forging;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import com.metallurgia.config.FurnaceConfig;
+import com.metallurgia.gem.GemPowers;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.skill.PassiveEffects;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -15,8 +19,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,6 +34,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Powers of the legendary metals.
@@ -47,12 +54,12 @@ public final class LegendaryPowers {
     private static final Map<LivingEntity, Long> LAST_HOPE = new WeakHashMap<>(); // esperite armor: last time it saved you
 
     /** All the hit powers of a weapon's metal: its own if legendary, and both materials' for a fusion. Returns the changed damage. */
-    public static float applyPowers(LivingEntity attacker, LivingEntity target, @org.jspecify.annotations.Nullable Metal metal, float amount) {
+    public static float applyPowers(LivingEntity attacker, LivingEntity target, @Nullable Metal metal, float amount) {
         if (metal == null) return amount;
         if (metal.isLegendary()) amount = onHit(attacker, target, metal, amount);
         if (metal.isNether()) amount = NetherPowers.onHit(attacker, target, metal, amount);
         for (Metal power : Fusions.powers(metal)) {
-            amount = power.isGem() ? com.metallurgia.gem.GemPowers.onHit(attacker, target, power, amount) : onHit(attacker, target, power, amount);
+            amount = power.isGem() ? GemPowers.onHit(attacker, target, power, amount) : onHit(attacker, target, power, amount);
         }
         return amount;
     }
@@ -138,7 +145,7 @@ public final class LegendaryPowers {
     public static void shadowTick(Player player) {
         boolean shadow = player.isShiftKeyDown() && (pieces(player, Metal.UMBRITE) >= 4 || pieces(player, Metal.ECLIPSITE) >= 4);
         if (shadow) {
-            com.metallurgia.skill.PassiveEffects.keep(player, MobEffects.INVISIBILITY, 60, 0);
+            PassiveEffects.keep(player, MobEffects.INVISIBILITY, 60, 0);
             return;
         }
         var current = player.getEffect(MobEffects.INVISIBILITY);
@@ -184,7 +191,7 @@ public final class LegendaryPowers {
     }
 
     /** The legendary metal of a complete 4-piece armor set, or null. */
-    public static @org.jspecify.annotations.Nullable Metal fullSet(LivingEntity entity) {
+    public static @Nullable Metal fullSet(LivingEntity entity) {
         ItemStack chest = entity.getItemBySlot(EquipmentSlot.CHEST);
         Metal metal = chest.get(ModDataComponents.CAST_METAL.get());
         return metal != null && metal.isLegendary() && pieces(entity, metal) >= 4 ? metal : null;
@@ -206,8 +213,8 @@ public final class LegendaryPowers {
             }
             if (hit != null && hit.getEntity() instanceof LivingEntity target) {
                 // Fusions about 30% stronger; the powers (a fusion: both of its materials) may raise the damage before it is dealt.
-                float damage = (Fusions.isFusion(metal) ? com.metallurgia.config.FurnaceConfig.FUSION_SCEPTER_DAMAGE
-                        : com.metallurgia.config.FurnaceConfig.SCEPTER_DAMAGE).get().floatValue();
+                float damage = (Fusions.isFusion(metal) ? FurnaceConfig.FUSION_SCEPTER_DAMAGE
+                        : FurnaceConfig.SCEPTER_DAMAGE).get().floatValue();
                 damage = applyPowers(player, target, metal, damage);
                 target.hurtServer(server, server.damageSources().indirectMagic(player, player), damage);
             }
@@ -240,12 +247,12 @@ public final class LegendaryPowers {
         return count;
     }
 
-    private static void effect(Player player, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect, int amplifier) {
-        com.metallurgia.skill.PassiveEffects.keep(player, effect, 260, amplifier);
+    private static void effect(Player player, Holder<MobEffect> effect, int amplifier) {
+        PassiveEffects.keep(player, effect, 260, amplifier);
     }
 
     private static void lightning(ServerLevel level, BlockPos pos) {
-        var bolt = EntityTypes.LIGHTNING_BOLT.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+        var bolt = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
         if (bolt != null) {
             bolt.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
             level.addFreshEntity(bolt);

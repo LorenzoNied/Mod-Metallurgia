@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -81,7 +82,7 @@ public final class GuideRecipes {
 
     /** The flag of a family in one metal ("family:tools:iron"). */
     public static String family(Family family, Metal metal) {
-        return "family:" + family.name().toLowerCase(java.util.Locale.ROOT) + ":" + metal.id();
+        return "family:" + family.name().toLowerCase(Locale.ROOT) + ":" + metal.id();
     }
 
     /** The flag of a cast piece of this shape in this metal ("cast:katana_blade:iron"). */

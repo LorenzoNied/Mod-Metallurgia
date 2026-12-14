@@ -7,6 +7,8 @@ import com.metallurgia.registry.ModRegistries;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The smith's hammer used on the forging anvil. The basic hammer has no bonus; forged hammers
@@ -22,10 +24,10 @@ public class SmithHammerItem extends Item {
 
     /** Used in a crafting recipe (book + hammer = Smith's Manual), the hammer comes back 1 point more worn. */
     @Override
-    public net.minecraft.world.item.@org.jspecify.annotations.Nullable ItemStackTemplate getCraftingRemainder(ItemStack stack) {
+    public net.minecraft.world.item.@Nullable ItemStackTemplate getCraftingRemainder(ItemStack stack) {
         ItemStack used = stack.copyWithCount(1);
         used.setDamageValue(used.getDamageValue() + 1);
-        return used.getDamageValue() >= used.getMaxDamage() ? null : net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(used);
+        return used.getDamageValue() >= used.getMaxDamage() ? null : ItemStackTemplate.fromNonEmptyStack(used);
     }
 
     /** What a hammer gives in the minigame. zone: +x of the zone width; speed: marker speed factor; extraPurity: on perfect. */

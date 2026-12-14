@@ -2,6 +2,7 @@ package com.metallurgia.skill;
 
 import java.util.List;
 
+import com.metallurgia.metal.Metal;
 import com.metallurgia.skill.SkillEffectEntity.Shape;
 
 import net.minecraft.core.particles.ParticleOptions;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -103,8 +105,8 @@ public final class ElementEffects {
     public static List<LivingEntity> beam(ServerLevel level, LivingEntity attacker, double length, Element element, float damage) {
         Vec3 start = attacker.getEyePosition(), dir = attacker.getLookAngle();
         Vec3 end = start.add(dir.scale(length));
-        var blockHit = level.clip(new net.minecraft.world.level.ClipContext(start, end, net.minecraft.world.level.ClipContext.Block.COLLIDER,
-                net.minecraft.world.level.ClipContext.Fluid.NONE, attacker));
+        var blockHit = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE, attacker));
         end = blockHit.getLocation();
         Vec3 finalEnd = end;
         List<LivingEntity> hit = level.getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(1),
@@ -117,12 +119,12 @@ public final class ElementEffects {
     }
 
     /** The fully charged bow shot of each element. */
-    public static void chargedShot(ServerLevel level, LivingEntity archer, Element element, float damage, com.metallurgia.metal.Metal metal) {
+    public static void chargedShot(ServerLevel level, LivingEntity archer, Element element, float damage, Metal metal) {
         switch (element) {
             case LIGHT -> beam(level, archer, 40, element, damage * 1.5F); // a laser
             case LIGHTNING -> { // a bolt where you look
-                var hit = level.clip(new net.minecraft.world.level.ClipContext(archer.getEyePosition(), archer.getEyePosition().add(archer.getLookAngle().scale(48)),
-                        net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, archer));
+                var hit = level.clip(new ClipContext(archer.getEyePosition(), archer.getEyePosition().add(archer.getLookAngle().scale(48)),
+                        ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, archer));
                 lightning(level, hit.getLocation(), archer);
                 burst(level, archer, hit.getLocation(), 3, element, damage);
                 Signatures.trigger(level, archer, hit.getLocation(), metal, damage);

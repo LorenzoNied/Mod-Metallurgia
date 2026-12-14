@@ -4,13 +4,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-import com.google.gson.JsonObject;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.furnace.FurnaceFuel;
+import com.metallurgia.registry.ModDataMaps;
 import com.metallurgia.registry.ModItems;
+
+import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
-
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
@@ -24,7 +25,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
 /**
- * Writes the forge fuel data map read by {@link com.metallurgia.registry.ModDataMaps}:
+ * Writes the forge fuel data map read by {@link ModDataMaps}:
  * data/metallurgia/data_maps/item/furnace_fuel.json.
  */
 public class ModDataMapProvider implements DataProvider {

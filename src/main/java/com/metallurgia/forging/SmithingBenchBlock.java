@@ -1,11 +1,20 @@
 package com.metallurgia.forging;
 
 
+import com.metallurgia.casting.CastPieces;
+import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModItems;
+
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -52,26 +61,26 @@ public class SmithingBenchBlock extends BaseEntityBlock {
     /** The hammer on a bench with parts: the assembly minigame (or what is missing). */
     protected static void openAssembly(ServerLevel level, Player player, SmithingBenchBlockEntity bench, BenchStation station) {
         ItemStack preview = bench.result(player);
-        net.minecraft.network.chat.Component fusion = preview == null ? Fusions.benchProblem(bench.parts(), level.registryAccess()) : null;
+        Component fusion = preview == null ? Fusions.benchProblem(bench.parts(), level.registryAccess()) : null;
         BenchStation other = preview == null ? bench.otherStation() : null;
         if (fusion != null) {
-            player.sendOverlayMessage(fusion.copy().withStyle(net.minecraft.ChatFormatting.RED));
+            player.sendOverlayMessage(fusion.copy().withStyle(ChatFormatting.RED));
         } else if (other != null) {
-            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.other_station",
-                    net.minecraft.network.chat.Component.translatable(other.blockKey())).withStyle(net.minecraft.ChatFormatting.YELLOW));
+            player.sendOverlayMessage(Component.translatable("metallurgia.bench.other_station",
+                    Component.translatable(other.blockKey())).withStyle(ChatFormatting.YELLOW));
         } else if (preview == null) {
-            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.not_ready").withStyle(net.minecraft.ChatFormatting.RED));
-        } else if (!SmithSkill.canWork(player, SmithSkill.Craft.of(station), preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
-            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.skill.too_low",
-                    SmithSkill.requiredLevel(preview.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))).withStyle(net.minecraft.ChatFormatting.RED));
+            player.sendOverlayMessage(Component.translatable("metallurgia.bench.not_ready").withStyle(ChatFormatting.RED));
+        } else if (!SmithSkill.canWork(player, SmithSkill.Craft.of(station), preview.get(ModDataComponents.CAST_METAL.get()))) {
+            player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low",
+                    SmithSkill.requiredLevel(preview.get(ModDataComponents.CAST_METAL.get()))).withStyle(ChatFormatting.RED));
         } else {
             String title = switch (station) {
                 case WEAPONS -> "container.metallurgia.smithing_bench";
                 case ARMOR -> "container.metallurgia.armor_bench";
                 case ARCHERY -> "container.metallurgia.archery_bench";
             };
-            player.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventory, p) -> new WeaponBenchMenu(id, inventory, bench),
-                    net.minecraft.network.chat.Component.translatable(title)));
+            player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new WeaponBenchMenu(id, inventory, bench),
+                    Component.translatable(title)));
         }
     }
 
@@ -93,18 +102,18 @@ public class SmithingBenchBlock extends BaseEntityBlock {
             if (SmithHammerItem.isHammer(stack) && !bench.parts().isEmpty()) {
                 openAssembly(server, player, bench, station);
             } else {
-                boolean rough = stack.is(com.metallurgia.registry.ModItems.CAST_PIECE.get()) && !com.metallurgia.casting.CastPieces.isForged(stack);
+                boolean rough = stack.is(ModItems.CAST_PIECE.get()) && !CastPieces.isForged(stack);
                 if (bench.addPart(player.isCreative() ? stack.copy() : stack)) {
-                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 1.2F);
+                    level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.8F, 1.2F);
                     ItemStack preview = bench.result(player);
                     BenchStation other = preview == null ? bench.otherStation() : null;
-                    if (preview != null) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.ready", preview.getHoverName()));
-                    else if (other != null) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.other_station",
-                            net.minecraft.network.chat.Component.translatable(other.blockKey())).withStyle(net.minecraft.ChatFormatting.YELLOW));
-                    else if (com.metallurgia.forging.Fusions.benchProblem(bench.parts(), server.registryAccess()) instanceof net.minecraft.network.chat.Component fusion)
-                        player.sendOverlayMessage(fusion.copy().withStyle(net.minecraft.ChatFormatting.YELLOW));
-                    else if (rough) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.bench.rough")
-                            .withStyle(net.minecraft.ChatFormatting.YELLOW));
+                    if (preview != null) player.sendOverlayMessage(Component.translatable("metallurgia.bench.ready", preview.getHoverName()));
+                    else if (other != null) player.sendOverlayMessage(Component.translatable("metallurgia.bench.other_station",
+                            Component.translatable(other.blockKey())).withStyle(ChatFormatting.YELLOW));
+                    else if (Fusions.benchProblem(bench.parts(), server.registryAccess()) instanceof Component fusion)
+                        player.sendOverlayMessage(fusion.copy().withStyle(ChatFormatting.YELLOW));
+                    else if (rough) player.sendOverlayMessage(Component.translatable("metallurgia.bench.rough")
+                            .withStyle(ChatFormatting.YELLOW));
                 }
             }
         }

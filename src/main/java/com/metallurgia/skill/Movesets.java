@@ -14,6 +14,7 @@ import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.registry.ModDataComponents;
 
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
@@ -52,7 +53,7 @@ public final class Movesets {
         });
     }
 
-    private static boolean skill(net.minecraft.server.level.ServerPlayer player, ItemStack weapon, boolean charged) {
+    private static boolean skill(ServerPlayer player, ItemStack weapon, boolean charged) {
         return WeaponSkills.use(player, charged ? WeaponSkills.CHARGED : WeaponSkills.HOLD);
     }
 

@@ -8,12 +8,14 @@ import com.metallurgia.registry.ModDataComponents;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
@@ -121,7 +123,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         }
         ItemStack item = AssemblyRecipe.find(boosted, level.registryAccess(), SmithSkill.level(smith, SmithSkill.Craft.of(station())), station());
         if (item == null) return false;
-        if (loose > 0 && item.has(net.minecraft.core.component.DataComponents.MAX_DAMAGE)) item.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,
+        if (loose > 0 && item.has(DataComponents.MAX_DAMAGE)) item.set(DataComponents.MAX_DAMAGE,
                 Math.max(1, Math.round(item.getMaxDamage() * (1 - 0.05F * loose))));
         ForgeVariation.apply(item, level.getRandom());
         MakersMark.apply(item, smith, level, worldPosition);
@@ -131,7 +133,7 @@ public class SmithingBenchBlockEntity extends BlockEntity {
         }
         parts.clear();
         restart();
-        if (smith instanceof net.minecraft.server.level.ServerPlayer serverPlayer) Achievements.onAssembled(serverPlayer, item);
+        if (smith instanceof ServerPlayer serverPlayer) Achievements.onAssembled(serverPlayer, item);
         smith.getInventory().placeItemBackInInventory(item, Prediction.SERVER_ONLY);
         level.playSound(null, worldPosition, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.1);

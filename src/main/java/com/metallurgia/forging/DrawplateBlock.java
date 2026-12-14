@@ -1,6 +1,7 @@
 package com.metallurgia.forging;
 
 import com.metallurgia.casting.CastPieces;
+import com.metallurgia.casting.PieceStage;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModItems;
@@ -65,7 +66,7 @@ public class DrawplateBlock extends Block {
     private static ItemStack piece(Metal metal, String shape, int count) {
         ItemStack piece = CastPieces.cold(metal, ModRegistries.shapeKey(shape)).copyWithCount(count);
         piece.set(ModDataComponents.PURITY.get(), PURITY);
-        piece.set(ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.FORGED); // drawing works the metal like the anvil does
+        piece.set(ModDataComponents.PIECE_STAGE.get(), PieceStage.FORGED); // drawing works the metal like the anvil does
         return piece;
     }
 

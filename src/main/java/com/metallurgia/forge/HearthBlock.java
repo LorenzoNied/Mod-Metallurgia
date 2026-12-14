@@ -1,9 +1,12 @@
 package com.metallurgia.forge;
 
+import com.metallurgia.casting.HotPieceItem;
+import com.metallurgia.casting.TongsItem;
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModDataMaps;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -17,6 +20,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -140,7 +144,7 @@ public class HearthBlock extends BaseEntityBlock {
         HearthBlockEntity hearth = clicked.master();
         pos = hearth.getBlockPos();
         GrillBlockEntity grill = grillFor(level, hearth, player);
-        if (grill != null && (Crucibles.isCrucible(stack) || com.metallurgia.casting.TongsItem.isTongs(stack) || ForgeInteractions.mightMelt(stack) && ModDataMaps.fuel(stack) == null // coal on the forge is fuel
+        if (grill != null && (Crucibles.isCrucible(stack) || TongsItem.isTongs(stack) || ForgeInteractions.mightMelt(stack) && ModDataMaps.fuel(stack) == null // coal on the forge is fuel
                 || Reheat.canReheat(stack) && grill.getBlockPos().getY() - pos.getY() <= 2 // higher up the grill gives no heat
                 || ForgeInteractions.isWater(stack) && grill.hasCrucible())) {
             return GrillBlock.interact(grill, stack, level, player, hand);
@@ -156,7 +160,7 @@ public class HearthBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        if (!hearth.pieces().isEmpty() && (Crucibles.isCrucible(stack) || com.metallurgia.casting.TongsItem.isTongs(stack) && !com.metallurgia.casting.TongsItem.heldCrucible(stack).isEmpty())) {
+        if (!hearth.pieces().isEmpty() && (Crucibles.isCrucible(stack) || TongsItem.isTongs(stack) && !TongsItem.heldCrucible(stack).isEmpty())) {
             ForgeInteractions.tell(player, "metallurgia.hearth.pieces_there");
             return InteractionResult.SUCCESS;
         }
@@ -164,7 +168,7 @@ public class HearthBlock extends BaseEntityBlock {
             if (!level.isClientSide()) {
                 if (!hearth.isNetherite()) ForgeInteractions.tell(player, "metallurgia.hearth.lava_netherite");
                 else if (hearth.addFuel(new ItemStack(Items.LAVA_BUCKET))) {
-                    if (!player.isCreative()) player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
+                    if (!player.isCreative()) player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
                     hearth.ignite();
                     level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 1.0F, 1.0F);
                 } else ForgeInteractions.tell(player, "metallurgia.hearth.full");
@@ -214,7 +218,7 @@ public class HearthBlock extends BaseEntityBlock {
             if (level instanceof ServerLevel server) {
                 hearth.extinguish(server);
                 ItemStack empty = new ItemStack(stack.is(Items.WATER_BUCKET) ? Items.BUCKET : Items.GLASS_BOTTLE);
-                player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(stack, player, empty));
+                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, empty));
             }
             return InteractionResult.SUCCESS;
         }
@@ -232,8 +236,8 @@ public class HearthBlock extends BaseEntityBlock {
         if (!hearth.pieces().isEmpty()) {
             if (!level.isClientSide()) {
                 ItemStack piece = hearth.takePiece(hearth.pieceAimed(player.getEyePosition(), player.getViewVector(1F)));
-                if (piece.getItem() instanceof com.metallurgia.casting.HotPieceItem && !player.isCreative() && !com.metallurgia.casting.TongsItem.hasTongs(player)) {
-                    com.metallurgia.casting.HotPieceItem.burn(player);
+                if (piece.getItem() instanceof HotPieceItem && !player.isCreative() && !TongsItem.hasTongs(player)) {
+                    HotPieceItem.burn(player);
                     Block.popResource(level, pos.above(), piece);
                 } else {
                     player.getInventory().placeItemBackInInventory(piece, Prediction.SERVER_ONLY);
@@ -289,7 +293,7 @@ public class HearthBlock extends BaseEntityBlock {
         // A bed's pile is heaped in its middle: the sparks rise higher there.
         if (state.getValue(PART) == BedPart.CENTER) y += 0.35;
         if (heat >= 1 && random.nextInt(Math.max(1, 4 - heat / 2)) == 0) {
-            level.addParticle(new net.minecraft.core.particles.DustParticleOptions(HeatColor.rgb(SPARK_TEMPERATURE[heat]), 0.6F + heat * 0.1F), x, y, z, 0, 0.04, 0);
+            level.addParticle(new DustParticleOptions(HeatColor.rgb(SPARK_TEMPERATURE[heat]), 0.6F + heat * 0.1F), x, y, z, 0, 0.04, 0);
         }
         if (state.getValue(LIT) && random.nextInt(3) == 0) level.addParticle(ParticleTypes.SMOKE, x, y + 0.1, z, 0, 0.03, 0);
         if (heat >= 1 && random.nextInt(5 - Math.min(4, heat / 2)) == 0) level.addParticle(ParticleTypes.SMALL_FLAME, x, y, z, 0, 0.01, 0);

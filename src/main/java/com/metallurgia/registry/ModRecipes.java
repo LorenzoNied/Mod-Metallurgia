@@ -4,12 +4,13 @@ import com.metallurgia.Metallurgia;
 import com.metallurgia.crafting.MetalworkingRecipe;
 import com.metallurgia.furnace.MeltingRecipe;
 import com.metallurgia.mold.MoldFiringRecipe;
-
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
 import com.metallurgia.platform.DeferredHolder;
 import com.metallurgia.platform.DeferredRegister;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 
 /**
  * Recipe types and serializers. A serializer tells the game how to read a recipe JSON
@@ -35,7 +36,7 @@ public final class ModRecipes {
             SERIALIZERS.register("metalworking", () -> MetalworkingRecipe.SERIALIZER);
 
     /** A recipe type is only a name the machines search by. */
-    private static <T extends net.minecraft.world.item.crafting.Recipe<?>> RecipeType<T> simpleType(String name) {
+    private static <T extends Recipe<?>> RecipeType<T> simpleType(String name) {
         String id = Metallurgia.MODID + ":" + name;
         return new RecipeType<>() {
             @Override

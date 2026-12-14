@@ -1,5 +1,6 @@
 package com.metallurgia.furnace;
 
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 import com.metallurgia.forge.ForgeInteractions;
@@ -19,14 +20,15 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Bellows: placed against a tuyere, which touches the forge hearths. Every right-click blows air into
@@ -72,7 +74,7 @@ public class BellowsBlock extends BaseEntityBlock {
     }
 
     /** One pump: air into every hearth behind the tuyeres it touches (by hand, or by redstone for the mechanical bellows). */
-    public static void blow(ServerLevel level, BlockPos pos, @org.jspecify.annotations.Nullable Player player) {
+    public static void blow(ServerLevel level, BlockPos pos, @Nullable Player player) {
         level.playSound(null, pos, SoundEvents.ENDER_DRAGON_FLAP, SoundSource.BLOCKS, 0.4F, 1.6F + level.getRandom().nextFloat() * 0.2F);
         level.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 3, 0.2, 0.1, 0.2, 0.01);
         if (level.getBlockEntity(pos) instanceof BellowsBlockEntity bellows) bellows.pump(level.getGameTime());
@@ -89,7 +91,7 @@ public class BellowsBlock extends BaseEntityBlock {
 
     /** The hearths these bellows blow into, through the tuyeres they touch. */
     public static Set<HearthBlockEntity> hearths(Level level, BlockPos bellows) {
-        Set<HearthBlockEntity> found = new java.util.LinkedHashSet<>();
+        Set<HearthBlockEntity> found = new LinkedHashSet<>();
         for (Direction dir : Direction.values()) {
             if (level.getBlockState(bellows.relative(dir)).getBlock() instanceof TuyereBlock) found.addAll(TuyereBlock.hearths(level, bellows.relative(dir)));
         }

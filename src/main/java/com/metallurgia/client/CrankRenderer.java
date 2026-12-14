@@ -1,11 +1,12 @@
 package com.metallurgia.client;
 
+import com.metallurgia.Metallurgia;
 import com.metallurgia.forge.CrankBlock;
 import com.metallurgia.forge.CrankBlockEntity;
 import com.metallurgia.registry.ModBlocks;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -25,8 +26,8 @@ import org.jspecify.annotations.Nullable;
  * when it is linked to a pulley, the chain from the crank up to the pulley.
  */
 public class CrankRenderer implements BlockEntityRenderer<CrankBlockEntity, CrankRenderer.State> {
-    private static final Identifier IRON = Identifier.fromNamespaceAndPath(com.metallurgia.Metallurgia.MODID, "textures/block/forge_iron.png");
-    private static final Identifier WOOD = Identifier.fromNamespaceAndPath(com.metallurgia.Metallurgia.MODID, "textures/block/forge_wood.png");
+    private static final Identifier IRON = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/forge_iron.png");
+    private static final Identifier WOOD = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/forge_wood.png");
     private static final float P = ForgeDraw.P;
 
     public static class State extends BlockEntityRenderState {

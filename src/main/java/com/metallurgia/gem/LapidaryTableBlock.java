@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -63,7 +64,7 @@ public class LapidaryTableBlock extends BaseEntityBlock {
                 } else if (!table.ready(server.registryAccess())) {
                     player.sendOverlayMessage(Component.translatable("lapidary.metallurgia.need", Gems.cost(server.registryAccess(), table.cutId()), table.cutName()));
                 } else {
-                    player.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventory, p) -> new LapidaryMenu(id, inventory, table),
+                    player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new LapidaryMenu(id, inventory, table),
                             Component.translatable("container.metallurgia.lapidary")));
                 }
             }

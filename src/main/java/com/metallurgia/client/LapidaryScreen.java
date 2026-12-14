@@ -1,5 +1,7 @@
 package com.metallurgia.client;
 
+import java.util.List;
+
 import com.metallurgia.forging.MinigameTiming;
 import com.metallurgia.gem.LapidaryMenu;
 import com.metallurgia.gem.LapidaryTableBlockEntity;
@@ -177,7 +179,7 @@ public class LapidaryScreen extends AbstractContainerScreen<LapidaryMenu> {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         if (!menu.stone().isEmpty()) {
             Direction upDir = Direction.fromYRot(WorkFocus.yaw());
-            WorkItems.set(java.util.List.of(new WorkItems.Piece(menu.stone(), stoneAt(partialTick), 0.4F, Vec3.atLowerCornerOf(upDir.getUnitVec3i()))));
+            WorkItems.set(List.of(new WorkItems.Piece(menu.stone(), stoneAt(partialTick), 0.4F, Vec3.atLowerCornerOf(upDir.getUnitVec3i()))));
         }
         graphics.centeredText(font, Component.translatable("gui.metallurgia.lapidary.help"), width / 2, 8, 0xFFFFE8C0);
         graphics.centeredText(font, Component.translatable("gui.metallurgia.leave"), width / 2, 20, 0xFFB0A890);

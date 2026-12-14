@@ -1,18 +1,29 @@
 package com.metallurgia.registry;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.Heat;
+import com.metallurgia.casting.PieceStage;
+import com.metallurgia.forge.CrucibleContents;
+import com.metallurgia.forge.Crucibles;
+import com.metallurgia.forging.ForgeTrait;
+import com.metallurgia.forging.ForgingAnvilBlockEntity;
 import com.metallurgia.forging.Rune;
+import com.metallurgia.forging.Temper;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
-import com.mojang.serialization.Codec;
+import com.metallurgia.platform.DeferredHolder;
+import com.metallurgia.platform.DeferredRegister;
+import com.metallurgia.skill.ToolSkills;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceKey;
-import com.metallurgia.platform.DeferredHolder;
-import com.metallurgia.platform.DeferredRegister;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Data Components: typed pieces of data stored on an ItemStack (the modern
@@ -72,10 +83,10 @@ public final class ModDataComponents {
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
 
     /** Cast, rough or forged: a piece must cool, be reheated and beaten on the anvil before it can be assembled. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.metallurgia.casting.PieceStage>> PIECE_STAGE =
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<PieceStage>> PIECE_STAGE =
             COMPONENTS.registerComponentType("piece_stage", builder -> builder
-                    .persistent(com.metallurgia.casting.PieceStage.CODEC)
-                    .networkSynchronized(com.metallurgia.casting.PieceStage.STREAM_CODEC));
+                    .persistent(PieceStage.CODEC)
+                    .networkSynchronized(PieceStage.STREAM_CODEC));
 
     /** Good anvil strikes a rough piece has taken (a perfect one counts twice); enough of them and it is forged. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WORK =
@@ -83,7 +94,7 @@ public final class ModDataComponents {
                     .persistent(Codec.intRange(0, 1000))
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
 
-    /** Cracks from missed anvil strikes; the piece breaks at {@link com.metallurgia.forging.ForgingAnvilBlockEntity#MAX_CRACKS}. */
+    /** Cracks from missed anvil strikes; the piece breaks at {@link ForgingAnvilBlockEntity#MAX_CRACKS}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CRACKS =
             COMPONENTS.registerComponentType("cracks", builder -> builder
                     .persistent(Codec.intRange(0, 100))
@@ -120,10 +131,10 @@ public final class ModDataComponents {
                     .networkSynchronized(ByteBufCodecs.VAR_LONG));
 
     /** The locked temper color of a piece or forged item. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.metallurgia.forging.Temper>> TEMPER =
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Temper>> TEMPER =
             COMPONENTS.registerComponentType("temper", builder -> builder
-                    .persistent(com.metallurgia.forging.Temper.CODEC)
-                    .networkSynchronized(com.metallurgia.forging.Temper.STREAM_CODEC));
+                    .persistent(Temper.CODEC)
+                    .networkSynchronized(Temper.STREAM_CODEC));
 
     /** The one Sun King's Rapier of a world (see LegendNames). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> SUN_KING =
@@ -132,10 +143,10 @@ public final class ModDataComponents {
                     .networkSynchronized(ByteBufCodecs.BOOL));
 
     /** What a masterwork was born good at (see ForgeVariation). */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.metallurgia.forging.ForgeTrait>> FORGE_TRAIT =
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ForgeTrait>> FORGE_TRAIT =
             COMPONENTS.registerComponentType("forge_trait", builder -> builder
-                    .persistent(com.metallurgia.forging.ForgeTrait.CODEC)
-                    .networkSynchronized(com.metallurgia.forging.ForgeTrait.STREAM_CODEC));
+                    .persistent(ForgeTrait.CODEC)
+                    .networkSynchronized(ForgeTrait.STREAM_CODEC));
 
     /** Name of the smith who assembled a forged item ("Forjada por ..."). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> FORGER =
@@ -143,31 +154,31 @@ public final class ModDataComponents {
                     .persistent(Codec.string(1, 64))
                     .networkSynchronized(ByteBufCodecs.STRING_UTF8));
 
-    /** What is inside a crucible: pieces, molten metal, temperature, cracks (see {@link com.metallurgia.forge.Crucibles}). */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.metallurgia.forge.CrucibleContents>> CRUCIBLE =
+    /** What is inside a crucible: pieces, molten metal, temperature, cracks (see {@link Crucibles}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CrucibleContents>> CRUCIBLE =
             COMPONENTS.registerComponentType("crucible", builder -> builder
-                    .persistent(com.metallurgia.forge.CrucibleContents.CODEC)
-                    .networkSynchronized(com.metallurgia.forge.CrucibleContents.STREAM_CODEC));
+                    .persistent(CrucibleContents.CODEC)
+                    .networkSynchronized(CrucibleContents.STREAM_CODEC));
 
     /** Fusion catalysts lying in a crucible (item id -> how many): used up when a fusion forms (see forging/Fusions). */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.Map<String, Integer>>> CRUCIBLE_CATALYSTS =
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Map<String, Integer>>> CRUCIBLE_CATALYSTS =
             COMPONENTS.registerComponentType("crucible_catalysts", builder -> builder
                     .persistent(Codec.unboundedMap(Codec.STRING, Codec.INT))
-                    .networkSynchronized(ByteBufCodecs.map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT)));
+                    .networkSynchronized(ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT)));
 
-    /** How sooty a crucible is, 0-100: it darkens a little for every while it spends in the fire (see {@link com.metallurgia.forge.Crucibles#tick}). */
+    /** How sooty a crucible is, 0-100: it darkens a little for every while it spends in the fire (see {@link Crucibles#tick}). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CRUCIBLE_SOOT =
             COMPONENTS.registerComponentType("crucible_soot", builder -> builder
-                    .persistent(Codec.intRange(0, com.metallurgia.forge.Crucibles.MAX_SOOT))
+                    .persistent(Codec.intRange(0, Crucibles.MAX_SOOT))
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
 
     /** The crucible a pair of tongs is holding (to pour it into molds). */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.ItemStack>> HELD_CRUCIBLE =
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemStack>> HELD_CRUCIBLE =
             COMPONENTS.registerComponentType("held_crucible", builder -> builder
-                    .persistent(net.minecraft.world.item.ItemStack.CODEC)
-                    .networkSynchronized(net.minecraft.world.item.ItemStack.STREAM_CODEC));
+                    .persistent(ItemStack.CODEC)
+                    .networkSynchronized(ItemStack.STREAM_CODEC));
 
-    /** Until which game tick a forged tool's active skill (right-click) lasts (see {@link com.metallurgia.skill.ToolSkills#activate}). */
+    /** Until which game tick a forged tool's active skill (right-click) lasts (see {@link ToolSkills#activate}). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> TOOL_SKILL_UNTIL =
             COMPONENTS.registerComponentType("tool_skill_until", builder -> builder
                     .persistent(Codec.LONG)

@@ -2,6 +2,7 @@ package com.metallurgia.forging;
 
 import com.metallurgia.casting.HotPieceItem;
 import com.metallurgia.casting.TongsItem;
+import com.metallurgia.registry.ModDataComponents;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -65,8 +66,8 @@ public class ForgingAnvilBlock extends BaseEntityBlock {
             if (level instanceof ServerLevel serverLevel) {
                 if (anvil.piece().isEmpty()) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.anvil.empty").withStyle(ChatFormatting.RED));
-                                } else if (!SmithSkill.canWork(player, SmithSkill.Craft.ofPiece(anvil.piece()), anvil.piece().get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))) {
-                    player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(anvil.piece().get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get()))).withStyle(ChatFormatting.RED));
+                                } else if (!SmithSkill.canWork(player, SmithSkill.Craft.ofPiece(anvil.piece()), anvil.piece().get(ModDataComponents.CAST_METAL.get()))) {
+                    player.sendOverlayMessage(Component.translatable("metallurgia.skill.too_low", SmithSkill.requiredLevel(anvil.piece().get(ModDataComponents.CAST_METAL.get()))).withStyle(ChatFormatting.RED));
                 } else if (anvil.needsQuench()) {
                     player.sendOverlayMessage(Component.translatable("metallurgia.anvil.needs_quench").withStyle(ChatFormatting.RED));
                 } else if (!anvil.canStrike(serverLevel)) {

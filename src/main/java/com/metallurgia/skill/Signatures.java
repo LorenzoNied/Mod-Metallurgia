@@ -2,9 +2,12 @@ package com.metallurgia.skill;
 
 import java.util.List;
 
+import com.metallurgia.forging.Fusions;
+import com.metallurgia.forging.NetherPowers;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.skill.SkillEffectEntity.Shape;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -14,6 +17,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -28,23 +32,23 @@ public final class Signatures {
 
     /** Name key of a material's exclusive power ("signature.metallurgia.ignite"), or null if it has none. */
     public static @Nullable String key(@Nullable Metal metal) {
-        return metal != null && metal.hasPowers() ? "signature.metallurgia." + com.metallurgia.forging.Fusions.primary(metal).id() : null;
+        return metal != null && metal.hasPowers() ? "signature.metallurgia." + Fusions.primary(metal).id() : null;
     }
 
     public static void trigger(ServerLevel level, LivingEntity user, Vec3 at, @Nullable Metal material, float power) {
         if (material == null || !material.hasPowers()) return;
         if (material.isNether()) { // the Nether metals' skills
-            com.metallurgia.forging.NetherPowers.signature(level, user, at, material, power);
+            NetherPowers.signature(level, user, at, material, power);
             return;
         }
-        Metal metal = com.metallurgia.forging.Fusions.primary(material); // a fusion uses the signature of its first material
+        Metal metal = Fusions.primary(material); // a fusion uses the signature of its first material
         Element element = Element.of(metal);
         switch (metal) {
             case IGNITE -> { // Meteor: a fireball falls from the sky
                 WeaponSkills.schedule(level, 15, () -> {
                     ElementEffects.burst(level, user, at, 4, Element.FIRE, power);
                     level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);
-                    level.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.2F, 0.8F);
+                    level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.2F, 0.8F);
                 });
                 for (int i = 0; i < 15; i++) level.sendParticles(ParticleTypes.LAVA, at.x, at.y + 15 - i, at.z, 3, 0.3, 0.3, 0.3, 0);
             }
@@ -166,6 +170,6 @@ public final class Signatures {
 
     private static List<LivingEntity> enemies(ServerLevel level, LivingEntity user, Vec3 at, double radius) {
         return level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(radius),
-                e -> e != user && e.isAlive() && !(e instanceof Player) && !(e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame()));
+                e -> e != user && e.isAlive() && !(e instanceof Player) && !(e instanceof TamableAnimal t && t.isTame()));
     }
 }

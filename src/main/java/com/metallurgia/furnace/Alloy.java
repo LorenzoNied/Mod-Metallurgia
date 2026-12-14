@@ -1,8 +1,10 @@
 package com.metallurgia.furnace;
 
 import java.util.List;
+import java.util.Map;
 
 import com.metallurgia.metal.Metal;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -27,7 +29,7 @@ public record Alloy(Metal result, List<Ingredient> ingredients) {
     /**
      * Total mB of this alloy's ingredients in the tank, or 0 if any ingredient is missing.
      */
-    public int ingredientTotal(java.util.Map<Metal, Integer> tank) {
+    public int ingredientTotal(Map<Metal, Integer> tank) {
         int total = 0;
         for (Ingredient ingredient : ingredients) {
             int amount = tank.getOrDefault(ingredient.metal(), 0);
@@ -38,7 +40,7 @@ public record Alloy(Metal result, List<Ingredient> ingredients) {
     }
 
     /** True when every ingredient is present and its share (among these ingredients) is in range. */
-    public boolean inProportion(java.util.Map<Metal, Integer> tank) {
+    public boolean inProportion(Map<Metal, Integer> tank) {
         int total = ingredientTotal(tank);
         if (total <= 0) return false;
         for (Ingredient ingredient : ingredients) {

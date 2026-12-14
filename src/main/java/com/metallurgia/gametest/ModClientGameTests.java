@@ -1,27 +1,84 @@
 package com.metallurgia.gametest;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
+import com.metallurgia.accessory.Accessories;
+import com.metallurgia.accessory.AccessoryEffect;
+import com.metallurgia.casting.CastPieces;
 import com.metallurgia.client.GuideScreen;
+import com.metallurgia.client.SharpeningScreen;
+import com.metallurgia.client.WeaponBenchScreen;
+import com.metallurgia.display.DisplayBlock;
+import com.metallurgia.display.DisplayBlockEntity;
+import com.metallurgia.display.MannequinItem;
+import com.metallurgia.display.ShowcaseBlock;
+import com.metallurgia.display.SpecimenBlock;
+import com.metallurgia.display.TapestryBlock;
+import com.metallurgia.forge.CrankBlock;
+import com.metallurgia.forge.CrankBlockEntity;
 import com.metallurgia.forge.CrucibleContents;
+import com.metallurgia.forge.CrucibleItem;
 import com.metallurgia.forge.CrucibleSize;
+import com.metallurgia.forge.Crucibles;
+import com.metallurgia.forge.ForgeBeds;
+import com.metallurgia.forge.GrillBlockEntity;
+import com.metallurgia.forge.Grills;
 import com.metallurgia.forge.HearthBlockEntity;
-import com.metallurgia.metal.Metal;
-import com.metallurgia.registry.ModDataComponents;
-import com.metallurgia.registry.ModItems;
+import com.metallurgia.forge.TuyereBlock;
+import com.metallurgia.forging.BenchStation;
+import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.forging.ForgedStats;
+import com.metallurgia.forging.LegendNames;
+import com.metallurgia.forging.LegendWords;
+import com.metallurgia.forging.SharpeningMenu;
+import com.metallurgia.forging.SmithingBenchBlockEntity;
+import com.metallurgia.forging.WeaponBenchBlock;
+import com.metallurgia.forging.WeaponBenchMenu;
+import com.metallurgia.furnace.BellowsBlock;
+import com.metallurgia.furnace.BellowsBlockEntity;
 import com.metallurgia.guide.GuideBookItem;
 import com.metallurgia.guide.OpenGuidePayload;
+import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModDecor;
+import com.metallurgia.registry.ModDisplay;
+import com.metallurgia.registry.ModItems;
+import com.metallurgia.registry.ModRegistries;
+import com.metallurgia.registry.ModSpecimens;
+import com.metallurgia.skill.Element;
+import com.metallurgia.skill.SkillEffectEntity;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /**
  * Client tests (./gradlew runClientGametest): the real game opens, makes a world, builds the three
@@ -40,33 +97,33 @@ public class ModClientGameTests implements FabricClientGameTest {
             player.getAbilities().mayfly = true;
             player.getAbilities().flying = y > 0;
             player.onUpdateAbilities();
-            player.teleportTo(server.overworld(), origin.getX() + x, origin.getY() + y, origin.getZ() + z, java.util.Set.of(), yaw, pitch, false);
+            player.teleportTo(server.overworld(), origin.getX() + x, origin.getY() + y, origin.getZ() + z, Set.of(), yaw, pitch, false);
         });
     }
 
     /** A lit hearth with some fuel, already at a given temperature. */
-    private static void hearth(ServerLevel level, BlockPos pos, net.minecraft.world.item.Item fuel, int count, int temperature) {
+    private static void hearth(ServerLevel level, BlockPos pos, Item fuel, int count, int temperature) {
         level.setBlockAndUpdate(pos, ModBlocks.FORGE_HEARTH.get().defaultBlockState());
         var hearth = (HearthBlockEntity) level.getBlockEntity(pos);
-        for (int i = 0; i < count; i++) hearth.addFuel(new net.minecraft.world.item.ItemStack(fuel));
+        for (int i = 0; i < count; i++) hearth.addFuel(new ItemStack(fuel));
         hearth.light(level);
         hearth.setTemperature(temperature);
     }
 
     /** The pile of a 3x3 bed (in its middle), lit, at a given temperature. */
-    private static void hearthFuel(ServerLevel level, BlockPos center, net.minecraft.world.item.Item fuel, int count, int temperature) {
+    private static void hearthFuel(ServerLevel level, BlockPos center, Item fuel, int count, int temperature) {
         var hearth = (HearthBlockEntity) level.getBlockEntity(center);
-        for (int i = 0; i < count; i++) hearth.addFuel(new net.minecraft.world.item.ItemStack(fuel));
+        for (int i = 0; i < count; i++) hearth.addFuel(new ItemStack(fuel));
         hearth.light(level);
         hearth.setTemperature(temperature);
     }
 
     /** A crucible item with these pieces, this much molten metal, at this temperature, with these cracks. */
-    private static net.minecraft.world.item.ItemStack crucible(ServerLevel level, CrucibleSize size, boolean refractory, List<net.minecraft.world.item.ItemStack> pieces,
+    private static ItemStack crucible(ServerLevel level, CrucibleSize size, boolean refractory, List<ItemStack> pieces,
                                                                Metal metal, int amount, int temperature, int cracks) {
         var stack = (refractory ? ModItems.REFRACTORY_CRUCIBLES : ModItems.CERAMIC_CRUCIBLES).get(size).toStack();
-        for (var piece : pieces) com.metallurgia.forge.Crucibles.insert(level, stack, piece.copy());
-        var c = com.metallurgia.forge.Crucibles.contents(stack);
+        for (var piece : pieces) Crucibles.insert(level, stack, piece.copy());
+        var c = Crucibles.contents(stack);
         var liquid = metal == null ? List.<CrucibleContents.Liquid>of() : List.of(new CrucibleContents.Liquid(metal, amount));
         stack.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(c.solids(), liquid, temperature, level.getGameTime(), cracks, 0, 0, 0));
         return stack;
@@ -96,44 +153,44 @@ public class ModClientGameTests implements FabricClientGameTest {
                 // Behind: a 3x3 bed without a grill, its heap of coal glowing orange and a large crucible of molten iron sunk into it.
                 BlockPos open = origin.offset(0, 0, -5);
                 for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) level.setBlockAndUpdate(open.offset(dx, 0, dz), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
-                com.metallurgia.forge.ForgeBeds.update(level, open);
-                hearthFuel(level, open, net.minecraft.world.item.Items.COAL, 48, 1250);
+                ForgeBeds.update(level, open);
+                hearthFuel(level, open, Items.COAL, 48, 1250);
                 ((HearthBlockEntity) level.getBlockEntity(open)).setCrucible(crucible(level, CrucibleSize.LARGE, true, List.of(), Metal.IRON, 900, 1250, 0));
                 // 1x1: coal, dark red, a small crucible of molten copper on the embers.
-                hearth(level, origin.offset(-6, 0, 0), net.minecraft.world.item.Items.COAL, 6, 800);
+                hearth(level, origin.offset(-6, 0, 0), Items.COAL, 6, 800);
                 ((HearthBlockEntity) level.getBlockEntity(origin.offset(-6, 0, 0))).setCrucible(crucible(level, CrucibleSize.SMALL, false, List.of(), Metal.COPPER, 270, 1150, 0));
                 // 1x1 with blaze rods, yellow: a cast iron blade lying on the embers to reheat.
                 BlockPos reheat = origin.offset(-2, 0, 0);
-                hearth(level, reheat, net.minecraft.world.item.Items.BLAZE_ROD, 5, 1700);
-                ((HearthBlockEntity) level.getBlockEntity(reheat)).addPiece(com.metallurgia.casting.CastPieces.cold(Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey("longsword_blade")));
+                hearth(level, reheat, Items.BLAZE_ROD, 5, 1700);
+                ((HearthBlockEntity) level.getBlockEntity(reheat)).addPiece(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("longsword_blade")));
                 // 3x3 with the grill: brasanium dust, blue-white; the grill 2 blocks up on its chain, a large crucible of molten gold.
                 BlockPos bed = origin.offset(4, 0, 0);
                 for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) level.setBlockAndUpdate(bed.offset(dx, 0, dz), ModBlocks.FORGE_HEARTH.get().defaultBlockState());
-                com.metallurgia.forge.ForgeBeds.update(level, bed);
+                ForgeBeds.update(level, bed);
                 hearthFuel(level, bed, ModItems.BRASANIUM_DUST.get(), 40, 3300);
                 level.setBlockAndUpdate(bed.above(5), ModBlocks.FORGE_PULLEY.get().defaultBlockState());
-                com.metallurgia.forge.Grills.hang(level, bed.above(5), Direction.Axis.X);
-                com.metallurgia.forge.Grills.move(level, bed.above(5), true);
-                com.metallurgia.forge.Grills.move(level, bed.above(5), true);
-                var grill = (com.metallurgia.forge.GrillBlockEntity) level.getBlockEntity(bed.above(2));
+                Grills.hang(level, bed.above(5), Direction.Axis.X);
+                Grills.move(level, bed.above(5), true);
+                Grills.move(level, bed.above(5), true);
+                var grill = (GrillBlockEntity) level.getBlockEntity(bed.above(2));
                 grill.addCrucible(crucible(level, CrucibleSize.MEDIUM, true, List.of(), Metal.GOLD, 400, 1300, 0));
                 grill.addCrucible(crucible(level, CrucibleSize.MEDIUM, true, List.of(), Metal.COPPER, 300, 1200, 0));
-                grill.addCrucible(crucible(level, CrucibleSize.MEDIUM, false, List.of(new net.minecraft.world.item.ItemStack(ModItems.RAW.get(Metal.TIN).get())), null, 0, 600, 0));
-                grill.addPiece(com.metallurgia.casting.CastPieces.cold(Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey("katana_blade")));
+                grill.addCrucible(crucible(level, CrucibleSize.MEDIUM, false, List.of(new ItemStack(ModItems.RAW.get(Metal.TIN).get())), null, 0, 600, 0));
+                grill.addPiece(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("katana_blade")));
                 // The crank low on a wall beside the forge, its chain up to the pulley.
                 level.setBlockAndUpdate(bed.offset(3, 1, 1), Blocks.STONE_BRICKS.defaultBlockState());
-                level.setBlockAndUpdate(bed.offset(3, 1, 0), ModBlocks.FORGE_CRANK.get().defaultBlockState().setValue(com.metallurgia.forge.CrankBlock.FACING, Direction.NORTH));
-                ((com.metallurgia.forge.CrankBlockEntity) level.getBlockEntity(bed.offset(3, 1, 0))).setPulley(bed.above(5));
-                level.setBlockAndUpdate(bed.east(2), ModBlocks.TUYERE.get().defaultBlockState().setValue(com.metallurgia.forge.TuyereBlock.FACING, Direction.WEST));
-                level.setBlockAndUpdate(bed.east(3), ModBlocks.BELLOWS.get().defaultBlockState().setValue(com.metallurgia.furnace.BellowsBlock.FACING, Direction.EAST));
+                level.setBlockAndUpdate(bed.offset(3, 1, 0), ModBlocks.FORGE_CRANK.get().defaultBlockState().setValue(CrankBlock.FACING, Direction.NORTH));
+                ((CrankBlockEntity) level.getBlockEntity(bed.offset(3, 1, 0))).setPulley(bed.above(5));
+                level.setBlockAndUpdate(bed.east(2), ModBlocks.TUYERE.get().defaultBlockState().setValue(TuyereBlock.FACING, Direction.WEST));
+                level.setBlockAndUpdate(bed.east(3), ModBlocks.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, Direction.EAST));
                 // On the ground in front: a cold crucible with ore inside, and a cracked one.
                 BlockPos ground = origin.offset(-6, 0, 3);
                 level.setBlockAndUpdate(ground.below(), Blocks.STONE.defaultBlockState());
-                com.metallurgia.forge.CrucibleItem.place(level, ground, crucible(level, CrucibleSize.MEDIUM, false,
-                        List.of(new net.minecraft.world.item.ItemStack(ModItems.RAW.get(Metal.TIN).get()), new net.minecraft.world.item.ItemStack(ModItems.CRUSHED.get(Metal.TIN).get()),
-                                new net.minecraft.world.item.ItemStack(ModItems.INGOTS.get(Metal.COBALT).get())), null, 0, 20, 0));
+                CrucibleItem.place(level, ground, crucible(level, CrucibleSize.MEDIUM, false,
+                        List.of(new ItemStack(ModItems.RAW.get(Metal.TIN).get()), new ItemStack(ModItems.CRUSHED.get(Metal.TIN).get()),
+                                new ItemStack(ModItems.INGOTS.get(Metal.COBALT).get())), null, 0, 20, 0));
                 level.setBlockAndUpdate(ground.east(2).below(), Blocks.STONE.defaultBlockState());
-                com.metallurgia.forge.CrucibleItem.place(level, ground.east(2), crucible(level, CrucibleSize.SMALL, false, List.of(), Metal.TIN, 180, 20, 2));
+                CrucibleItem.place(level, ground.east(2), crucible(level, CrucibleSize.SMALL, false, List.of(), Metal.TIN, 180, 20, 2));
                 // A row of the three shapes, ceramic and refractory: cold, sooty from use, and a large one of molten gold.
                 BlockPos row = origin.offset(-7, 0, -6);
                 CrucibleSize[] sizes = {CrucibleSize.SMALL, CrucibleSize.MEDIUM, CrucibleSize.LARGE};
@@ -142,12 +199,12 @@ public class ModClientGameTests implements FabricClientGameTest {
                         BlockPos at = row.offset(i * 2, 0, k * 2);
                         level.setBlockAndUpdate(at.below(), Blocks.STONE_BRICKS.defaultBlockState());
                         // The front ones hold ore (tin below, iron on top), more in the bigger ones: the pile rises inside.
-                        var ore = k == 1 ? List.<net.minecraft.world.item.ItemStack>of() : java.util.stream.Stream.concat(
-                                java.util.Collections.nCopies(1 + i * 3, new net.minecraft.world.item.ItemStack(ModItems.RAW.get(Metal.TIN).get())).stream(),
-                                java.util.Collections.nCopies(1 + i * 3, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON)).stream()).toList();
+                        var ore = k == 1 ? List.<ItemStack>of() : Stream.concat(
+                                Collections.nCopies(1 + i * 3, new ItemStack(ModItems.RAW.get(Metal.TIN).get())).stream(),
+                                Collections.nCopies(1 + i * 3, new ItemStack(Items.RAW_IRON)).stream()).toList();
                         var stack = crucible(level, sizes[i], k == 1, ore, i == 2 && k == 1 ? Metal.GOLD : null, i == 2 && k == 1 ? 900 : 0, i == 2 && k == 1 ? 1400 : 20, 0);
                         if (k == 0 && i > 0) stack.set(ModDataComponents.CRUCIBLE_SOOT.get(), i * 50);
-                        com.metallurgia.forge.CrucibleItem.place(level, at, stack);
+                        CrucibleItem.place(level, at, stack);
                     }
                 }
                 return origin;
@@ -191,7 +248,7 @@ public class ModClientGameTests implements FabricClientGameTest {
                 var level = server.overworld();
                 BlockPos at = server.getPlayerList().getPlayers().getFirst().blockPosition();
                 for (BlockPos p : BlockPos.betweenClosed(at.offset(-4, -3, -4), at.offset(4, 2, 4))) {
-                    if (level.getBlockEntity(p) instanceof com.metallurgia.furnace.BellowsBlockEntity bellows) bellows.pump(level.getGameTime());
+                    if (level.getBlockEntity(p) instanceof BellowsBlockEntity bellows) bellows.pump(level.getGameTime());
                 }
             });
             context.waitTicks(5);
@@ -211,16 +268,16 @@ public class ModClientGameTests implements FabricClientGameTest {
                     for (int i = 0; i < five.size(); i++) {
                         Metal metal = five.get(i);
                         int x = -7 + i * 3;
-                        var bars = com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.BARS).get(metal).get();
+                        var bars = ModDecor.BLOCKS.get(ModDecor.Kind.BARS).get(metal).get();
                         for (int y = 0; y < 2; y++) for (int dx = 0; dx < 2; dx++) level.setBlockAndUpdate(base.offset(x + dx, y, 0), bars.defaultBlockState());
-                        level.setBlockAndUpdate(base.offset(x, 0, 2), com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.GATE).get(metal).get().defaultBlockState());
+                        level.setBlockAndUpdate(base.offset(x, 0, 2), ModDecor.BLOCKS.get(ModDecor.Kind.GATE).get(metal).get().defaultBlockState());
                         level.setBlockAndUpdate(base.offset(x + 1, 3, 4), Blocks.STONE_BRICKS.defaultBlockState());
-                        var chain = com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.CHAIN).get(metal).get();
+                        var chain = ModDecor.BLOCKS.get(ModDecor.Kind.CHAIN).get(metal).get();
                         level.setBlockAndUpdate(base.offset(x + 1, 2, 4), chain.defaultBlockState());
                         level.setBlockAndUpdate(base.offset(x + 1, 1, 4), chain.defaultBlockState());
-                        var lantern = com.metallurgia.registry.ModDecor.BLOCKS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(metal).get();
+                        var lantern = ModDecor.BLOCKS.get(ModDecor.Kind.LANTERN).get(metal).get();
                         level.setBlockAndUpdate(base.offset(x, 0, 4), lantern.defaultBlockState());
-                        level.setBlockAndUpdate(base.offset(x + 1, 0, 4), lantern.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+                        level.setBlockAndUpdate(base.offset(x + 1, 0, 4), lantern.defaultBlockState().setValue(LanternBlock.HANGING, true));
                     }
                     return base;
                 });
@@ -229,7 +286,7 @@ public class ModClientGameTests implements FabricClientGameTest {
                 context.takeScreenshot("metallurgia_decor_" + group);
             }
             // The mineral specimens (front row) and showcases (behind), eleven minerals at a time.
-            List<Metal> minerals = com.metallurgia.registry.ModSpecimens.MINERALS;
+            List<Metal> minerals = ModSpecimens.MINERALS;
             for (int group = 0; group * 11 < minerals.size(); group++) {
                 List<Metal> eleven = minerals.subList(group * 11, Math.min(minerals.size(), group * 11 + 11));
                 BlockPos gallery = world.getServer().computeOnServer(server -> {
@@ -241,11 +298,11 @@ public class ModClientGameTests implements FabricClientGameTest {
                     for (int i = 0; i < eleven.size(); i++) {
                         Metal mineral = eleven.get(i);
                         int x = -10 + i * 2;
-                        level.setBlockAndUpdate(base.offset(x, 0, 4), com.metallurgia.registry.ModSpecimens.SMALL.get(mineral).get().defaultBlockState()
-                                .setValue(com.metallurgia.display.SpecimenBlock.FACING, Direction.SOUTH));
-                        var showcase = com.metallurgia.registry.ModSpecimens.LARGE.get(mineral).get().defaultBlockState().setValue(com.metallurgia.display.ShowcaseBlock.FACING, Direction.SOUTH);
+                        level.setBlockAndUpdate(base.offset(x, 0, 4), ModSpecimens.SMALL.get(mineral).get().defaultBlockState()
+                                .setValue(SpecimenBlock.FACING, Direction.SOUTH));
+                        var showcase = ModSpecimens.LARGE.get(mineral).get().defaultBlockState().setValue(ShowcaseBlock.FACING, Direction.SOUTH);
                         level.setBlockAndUpdate(base.offset(x, 0, 1), showcase);
-                        level.setBlockAndUpdate(base.offset(x, 1, 1), showcase.setValue(com.metallurgia.display.ShowcaseBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+                        level.setBlockAndUpdate(base.offset(x, 1, 1), showcase.setValue(ShowcaseBlock.HALF, DoubleBlockHalf.UPPER));
                     }
                     return base;
                 });
@@ -269,14 +326,14 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.waitTicks(10);
             world.getServer().computeOnServer(server -> {
                 ServerLevel level = server.overworld();
-                if (level.getBlockEntity(lavaBed) instanceof com.metallurgia.forge.HearthBlockEntity bed) {
-                    for (int i = 0; i < 4; i++) bed.addFuel(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
+                if (level.getBlockEntity(lavaBed) instanceof HearthBlockEntity bed) {
+                    for (int i = 0; i < 4; i++) bed.addFuel(new ItemStack(Items.LAVA_BUCKET));
                     bed.ignite();
-                    bed.setCrucible(ModItems.REFRACTORY_CRUCIBLES.get(com.metallurgia.forge.CrucibleSize.SMALL).toStack());
+                    bed.setCrucible(ModItems.REFRACTORY_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
                 }
-                if (level.getBlockEntity(lavaBed.offset(4, 0, 0)) instanceof com.metallurgia.forge.HearthBlockEntity single) {
-                    single.addFuel(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
-                    single.addFuel(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
+                if (level.getBlockEntity(lavaBed.offset(4, 0, 0)) instanceof HearthBlockEntity single) {
+                    single.addFuel(new ItemStack(Items.LAVA_BUCKET));
+                    single.addFuel(new ItemStack(Items.LAVA_BUCKET));
                     single.ignite();
                 }
                 return lavaBed;
@@ -287,23 +344,23 @@ public class ModClientGameTests implements FabricClientGameTest {
             // How the names read: a masterwork of a place, and the Sun King's Rapier with its frame.
             var legend = world.getServer().computeOnServer(server -> {
                 var registries = server.overworld().registryAccess();
-                net.minecraft.world.item.ItemStack boots = ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.BOOTS).toStack();
-                com.metallurgia.forging.ForgedStats.apply(boots, com.metallurgia.forging.ForgedKind.BOOTS, Metal.IRON, 100, false, registries);
-                com.metallurgia.forging.LegendNames.write(boots, com.metallurgia.forging.ForgedKind.BOOTS, com.metallurgia.forging.LegendWords.Region.CRIMSON, com.metallurgia.forging.LegendWords.Altitude.SURFACE, new com.metallurgia.forging.LegendNames.Picks(5, 3, 2, 4));
-                net.minecraft.world.item.ItemStack axe = ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.AXE).toStack();
-                com.metallurgia.forging.ForgedStats.apply(axe, com.metallurgia.forging.ForgedKind.AXE, Metal.IRON, 100, false, registries);
-                com.metallurgia.forging.LegendNames.write(axe, com.metallurgia.forging.ForgedKind.AXE, com.metallurgia.forging.LegendWords.Region.CAVES, com.metallurgia.forging.LegendWords.Altitude.ABYSS, new com.metallurgia.forging.LegendNames.Picks(1, 5, 2, 5));
-                net.minecraft.world.item.ItemStack rapier = ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.RAPIER).toStack();
-                com.metallurgia.forging.ForgedStats.apply(rapier, com.metallurgia.forging.ForgedKind.RAPIER, Metal.JADE, 100, false, registries);
-                com.metallurgia.forging.LegendNames.makeSunKing(rapier);
-                return java.util.List.of(boots, axe, rapier);
+                ItemStack boots = ModItems.FORGED.get(ForgedKind.BOOTS).toStack();
+                ForgedStats.apply(boots, ForgedKind.BOOTS, Metal.IRON, 100, false, registries);
+                LegendNames.write(boots, ForgedKind.BOOTS, LegendWords.Region.CRIMSON, LegendWords.Altitude.SURFACE, new LegendNames.Picks(5, 3, 2, 4));
+                ItemStack axe = ModItems.FORGED.get(ForgedKind.AXE).toStack();
+                ForgedStats.apply(axe, ForgedKind.AXE, Metal.IRON, 100, false, registries);
+                LegendNames.write(axe, ForgedKind.AXE, LegendWords.Region.CAVES, LegendWords.Altitude.ABYSS, new LegendNames.Picks(1, 5, 2, 5));
+                ItemStack rapier = ModItems.FORGED.get(ForgedKind.RAPIER).toStack();
+                ForgedStats.apply(rapier, ForgedKind.RAPIER, Metal.JADE, 100, false, registries);
+                LegendNames.makeSunKing(rapier);
+                return List.of(boots, axe, rapier);
             });
             String[] legendShots = {"metallurgia_name_boots", "metallurgia_name_axe", "metallurgia_name_sun_king"};
             for (int i = 0; i < legend.size(); i++) {
-                net.minecraft.world.item.ItemStack shown = legend.get(i);
-                context.setScreen(() -> new net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component.literal("names")) {
+                ItemStack shown = legend.get(i);
+                context.setScreen(() -> new Screen(Component.literal("names")) {
                     @Override
-                    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+                    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
                         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
                         graphics.setTooltipForNextFrame(font, shown, 40, 40);
                     }
@@ -322,16 +379,16 @@ public class ModClientGameTests implements FabricClientGameTest {
                 var row = List.of(ModBlocks.SMITHING_BENCH, ModBlocks.ARCHERY_BENCH, ModBlocks.METALWORKING_TABLE, ModBlocks.SHAPING_TABLE, ModBlocks.CRUSHER, ModBlocks.DRAWPLATE, ModBlocks.LAPIDARY_TABLE);
                 for (int i = 1; i < row.size(); i++) level.setBlockAndUpdate(base.offset(-6 + i * 2, 0, 2), row.get(i).get().defaultBlockState());
                 // The Weapon and Tool Bench is two blocks wide: its front to the camera, the right half to the east.
-                BlockState bench = ModBlocks.SMITHING_BENCH.get().defaultBlockState().setValue(com.metallurgia.forging.WeaponBenchBlock.FACING, Direction.SOUTH);
+                BlockState bench = ModBlocks.SMITHING_BENCH.get().defaultBlockState().setValue(WeaponBenchBlock.FACING, Direction.SOUTH);
                 level.setBlockAndUpdate(base.offset(-7, 0, 2), bench);
-                level.setBlockAndUpdate(base.offset(-6, 0, 2), bench.setValue(com.metallurgia.forging.WeaponBenchBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+                level.setBlockAndUpdate(base.offset(-6, 0, 2), bench.setValue(WeaponBenchBlock.PART, BedPart.HEAD));
                 // The Armor Bench beside it, with a chestplate's plates on it.
-                BlockState armorBench = ModBlocks.ARMOR_BENCH.get().defaultBlockState().setValue(com.metallurgia.forging.WeaponBenchBlock.FACING, Direction.SOUTH);
+                BlockState armorBench = ModBlocks.ARMOR_BENCH.get().defaultBlockState().setValue(WeaponBenchBlock.FACING, Direction.SOUTH);
                 level.setBlockAndUpdate(base.offset(-10, 0, 2), armorBench);
-                level.setBlockAndUpdate(base.offset(-9, 0, 2), armorBench.setValue(com.metallurgia.forging.WeaponBenchBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
-                if (level.getBlockEntity(base.offset(-10, 0, 2)) instanceof com.metallurgia.forging.SmithingBenchBlockEntity armorParts) {
-                    armorParts.addPart(com.metallurgia.casting.CastPieces.cold(Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey("plate")));
-                    armorParts.addPart(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER));
+                level.setBlockAndUpdate(base.offset(-9, 0, 2), armorBench.setValue(WeaponBenchBlock.PART, BedPart.HEAD));
+                if (level.getBlockEntity(base.offset(-10, 0, 2)) instanceof SmithingBenchBlockEntity armorParts) {
+                    armorParts.addPart(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("plate")));
+                    armorParts.addPart(new ItemStack(Items.LEATHER));
                 }
                 return base;
             });
@@ -346,43 +403,43 @@ public class ModClientGameTests implements FabricClientGameTest {
             context.takeScreenshot("metallurgia_armor_bench");
             // The assembly minigame of the Weapon and Tool Bench, with a longsword's parts lying loose.
             context.setScreen(() -> {
-                var mc = net.minecraft.client.Minecraft.getInstance();
-                var menu = new com.metallurgia.forging.WeaponBenchMenu(0, mc.player.getInventory());
-                var blade = com.metallurgia.casting.CastPieces.cold(Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey("longsword_blade"));
-                var guard = com.metallurgia.casting.CastPieces.cold(Metal.COPPER, com.metallurgia.registry.ModRegistries.shapeKey("guard"));
+                var mc = Minecraft.getInstance();
+                var menu = new WeaponBenchMenu(0, mc.player.getInventory());
+                var blade = CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("longsword_blade"));
+                var guard = CastPieces.cold(Metal.COPPER, ModRegistries.shapeKey("guard"));
                 menu.getSlot(0).set(blade);
                 menu.getSlot(1).set(guard);
                 menu.getSlot(2).set(ModItems.LEATHER_GRIP.toStack());
-                return new com.metallurgia.client.WeaponBenchScreen(menu, mc.player.getInventory(), net.minecraft.network.chat.Component.translatable("container.metallurgia.smithing_bench"));
+                return new WeaponBenchScreen(menu, mc.player.getInventory(), Component.translatable("container.metallurgia.smithing_bench"));
             });
             context.waitTicks(5);
             context.takeScreenshot("metallurgia_weapon_bench_minigame");
             // The sharpening minigame: a katana on the wheel, half sharpened, a little off the green and getting hot.
             context.setScreen(() -> {
-                var mc = net.minecraft.client.Minecraft.getInstance();
-                var menu = new com.metallurgia.forging.SharpeningMenu(0, mc.player.getInventory());
-                menu.getSlot(0).set(ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.KATANA).toStack());
-                var screen = new com.metallurgia.client.SharpeningScreen(menu, mc.player.getInventory(), net.minecraft.network.chat.Component.translatable("container.metallurgia.sharpening"));
+                var mc = Minecraft.getInstance();
+                var menu = new SharpeningMenu(0, mc.player.getInventory());
+                menu.getSlot(0).set(ModItems.FORGED.get(ForgedKind.KATANA).toStack());
+                var screen = new SharpeningScreen(menu, mc.player.getInventory(), Component.translatable("container.metallurgia.sharpening"));
                 screen.preview(55F, 72F, 2F);
                 return screen;
             });
             context.waitTicks(3);
             context.takeScreenshot("metallurgia_sharpening_minigame");
             // The Armor Bench's rivets on a chestplate, and the rings of a mail shirt (the plates already fitted).
-            for (var kind : List.of(com.metallurgia.forging.ForgedKind.CHESTPLATE, com.metallurgia.forging.ForgedKind.MAIL_SHIRT)) {
+            for (var kind : List.of(ForgedKind.CHESTPLATE, ForgedKind.MAIL_SHIRT)) {
                 context.setScreen(() -> {
-                    var mc = net.minecraft.client.Minecraft.getInstance();
-                    var menu = new com.metallurgia.forging.WeaponBenchMenu(0, mc.player.getInventory());
-                    menu.getSlot(0).set(com.metallurgia.casting.CastPieces.cold(Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey(kind == com.metallurgia.forging.ForgedKind.CHESTPLATE ? "plate" : "rings")));
-                    menu.getSlot(1).set(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER));
-                    menu.getSlot(com.metallurgia.forging.SmithingBenchBlockEntity.MAX_PARTS).set(ModItems.FORGED.get(kind).toStack());
-                    menu.setData(com.metallurgia.forging.WeaponBenchMenu.DATA_STATION, com.metallurgia.forging.BenchStation.ARMOR.ordinal());
-                    var screen = new com.metallurgia.client.WeaponBenchScreen(menu, mc.player.getInventory(), net.minecraft.network.chat.Component.translatable("container.metallurgia.armor_bench"));
+                    var mc = Minecraft.getInstance();
+                    var menu = new WeaponBenchMenu(0, mc.player.getInventory());
+                    menu.getSlot(0).set(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey(kind == ForgedKind.CHESTPLATE ? "plate" : "rings")));
+                    menu.getSlot(1).set(new ItemStack(Items.LEATHER));
+                    menu.getSlot(SmithingBenchBlockEntity.MAX_PARTS).set(ModItems.FORGED.get(kind).toStack());
+                    menu.setData(WeaponBenchMenu.DATA_STATION, BenchStation.ARMOR.ordinal());
+                    var screen = new WeaponBenchScreen(menu, mc.player.getInventory(), Component.translatable("container.metallurgia.armor_bench"));
                     screen.previewRivets(3);
                     return screen;
                 });
                 context.waitTicks(8);
-                context.takeScreenshot("metallurgia_armor_bench_" + (kind == com.metallurgia.forging.ForgedKind.CHESTPLATE ? "rivets" : "rings"));
+                context.takeScreenshot("metallurgia_armor_bench_" + (kind == ForgedKind.CHESTPLATE ? "rivets" : "rings"));
             }
             context.setScreen(() -> null);
             look(world, forge, 0.5, 0, 8.5, 180, 0);
@@ -396,50 +453,50 @@ public class ModClientGameTests implements FabricClientGameTest {
                 // Shield mount and a dressed mannequin next to them.
                 BlockPos shieldPos = start.east(10);
                 level.setBlockAndUpdate(shieldPos.north(), Blocks.STONE_BRICKS.defaultBlockState());
-                level.setBlockAndUpdate(shieldPos, com.metallurgia.registry.ModDisplay.BLOCKS.get("oak_shield_mount").get().defaultBlockState()
-                        .setValue(com.metallurgia.display.DisplayBlock.FACING, Direction.SOUTH));
-                if (level.getBlockEntity(shieldPos) instanceof com.metallurgia.display.DisplayBlockEntity display) display.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHIELD));
+                level.setBlockAndUpdate(shieldPos, ModDisplay.BLOCKS.get("oak_shield_mount").get().defaultBlockState()
+                        .setValue(DisplayBlock.FACING, Direction.SOUTH));
+                if (level.getBlockEntity(shieldPos) instanceof DisplayBlockEntity display) display.setItem(0, new ItemStack(Items.SHIELD));
                 // Three wall banners (cobalt, ignite, solarite) to the left of the shield mount.
-                com.metallurgia.metal.Metal[] banners = {com.metallurgia.metal.Metal.COBALT, com.metallurgia.metal.Metal.IGNITE, com.metallurgia.metal.Metal.SOLARITE};
+                Metal[] banners = {Metal.COBALT, Metal.IGNITE, Metal.SOLARITE};
                 for (int b = 0; b < banners.length; b++) {
                     BlockPos bannerPos = shieldPos.west(b + 1);
                     level.setBlockAndUpdate(bannerPos.north(), Blocks.STONE_BRICKS.defaultBlockState());
-                    level.setBlockAndUpdate(bannerPos, com.metallurgia.registry.ModDecor.TAPESTRIES.get(banners[b]).get().defaultBlockState()
-                            .setValue(com.metallurgia.display.TapestryBlock.FACING, Direction.SOUTH));
+                    level.setBlockAndUpdate(bannerPos, ModDecor.TAPESTRIES.get(banners[b]).get().defaultBlockState()
+                            .setValue(TapestryBlock.FACING, Direction.SOUTH));
                 }
                 // The interactive bench with a blade, a guard and leather on it, next to the shield mount.
                 BlockPos benchPos = shieldPos.east(2);
                 level.setBlockAndUpdate(benchPos, ModBlocks.SMITHING_BENCH.get().defaultBlockState());
-                if (level.getBlockEntity(benchPos) instanceof com.metallurgia.forging.SmithingBenchBlockEntity bench) {
-                    bench.addPart(com.metallurgia.casting.CastPieces.cold(com.metallurgia.metal.Metal.IRON, com.metallurgia.registry.ModRegistries.shapeKey("longsword_blade")));
-                    bench.addPart(com.metallurgia.casting.CastPieces.cold(com.metallurgia.metal.Metal.COPPER, com.metallurgia.registry.ModRegistries.shapeKey("guard")));
-                    bench.addPart(com.metallurgia.registry.ModItems.LEATHER_GRIP.toStack());
+                if (level.getBlockEntity(benchPos) instanceof SmithingBenchBlockEntity bench) {
+                    bench.addPart(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("longsword_blade")));
+                    bench.addPart(CastPieces.cold(Metal.COPPER, ModRegistries.shapeKey("guard")));
+                    bench.addPart(ModItems.LEATHER_GRIP.toStack());
                 }
                 // An ingot shelf with 13 mixed ingots (the top board half full), past the bench.
                 BlockPos shelfPos = shieldPos.east(4);
-                level.setBlockAndUpdate(shelfPos, com.metallurgia.registry.ModDisplay.BLOCKS.get("oak_ingot_shelf").get().defaultBlockState()
-                        .setValue(com.metallurgia.display.DisplayBlock.FACING, Direction.SOUTH));
-                if (level.getBlockEntity(shelfPos) instanceof com.metallurgia.display.DisplayBlockEntity shelf) {
-                    com.metallurgia.metal.Metal[] ingots = {com.metallurgia.metal.Metal.COBALT, com.metallurgia.metal.Metal.IGNITE, com.metallurgia.metal.Metal.SILVER, com.metallurgia.metal.Metal.BRONZE};
-                    for (int s = 0; s < 13; s++) shelf.setItem(s, new net.minecraft.world.item.ItemStack(com.metallurgia.registry.ModItems.INGOTS.get(ingots[s % ingots.length]).get()));
+                level.setBlockAndUpdate(shelfPos, ModDisplay.BLOCKS.get("oak_ingot_shelf").get().defaultBlockState()
+                        .setValue(DisplayBlock.FACING, Direction.SOUTH));
+                if (level.getBlockEntity(shelfPos) instanceof DisplayBlockEntity shelf) {
+                    Metal[] ingots = {Metal.COBALT, Metal.IGNITE, Metal.SILVER, Metal.BRONZE};
+                    for (int s = 0; s < 13; s++) shelf.setItem(s, new ItemStack(ModItems.INGOTS.get(ingots[s % ingots.length]).get()));
                 }
-                var stand = net.minecraft.world.entity.EntityTypes.ARMOR_STAND.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                var stand = EntityTypes.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
                 stand.snapTo(start.getX() - 1.5, start.getY(), start.getZ() + 0.5, 0, 0); // faces south, towards the camera
                 stand.setShowArms(true);
-                stand.setRightArmPose(com.metallurgia.display.MannequinItem.RIGHT_ARM);
-                stand.setLeftArmPose(com.metallurgia.display.MannequinItem.LEFT_ARM);
-                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
-                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE));
-                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_LEGGINGS));
-                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+                stand.setRightArmPose(MannequinItem.RIGHT_ARM);
+                stand.setLeftArmPose(MannequinItem.LEFT_ARM);
+                stand.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+                stand.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+                stand.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.IRON_LEGGINGS));
+                stand.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
                 level.addFreshEntity(stand);
                 for (int i = 0; i < names.length; i++) {
                     BlockPos p = start.east(i * 2);
-                    var block = com.metallurgia.registry.ModDisplay.BLOCKS.get(names[i]).get();
+                    var block = ModDisplay.BLOCKS.get(names[i]).get();
                     if (i == 0) level.setBlockAndUpdate(p.north(), Blocks.STONE_BRICKS.defaultBlockState());
-                    level.setBlockAndUpdate(p, block.defaultBlockState().setValue(com.metallurgia.display.DisplayBlock.FACING, Direction.SOUTH));
-                    if (level.getBlockEntity(p) instanceof com.metallurgia.display.DisplayBlockEntity display) {
-                        for (int s = 0; s < display.type().slots; s++) display.setItem(s, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+                    level.setBlockAndUpdate(p, block.defaultBlockState().setValue(DisplayBlock.FACING, Direction.SOUTH));
+                    if (level.getBlockEntity(p) instanceof DisplayBlockEntity display) {
+                        for (int s = 0; s < display.type().slots; s++) display.setItem(s, new ItemStack(Items.IRON_SWORD));
                     }
                 }
             });
@@ -453,26 +510,26 @@ public class ModClientGameTests implements FabricClientGameTest {
                 var level = server.overworld();
                 var look = player.getLookAngle();
                 var base = player.position().add(look.x * 5, 0, look.z * 5);
-                com.metallurgia.skill.SkillEffectEntity.spawn(level, com.metallurgia.skill.SkillEffectEntity.Shape.CIRCLE, base.add(-1.5, 2, 0), player.getYRot() + 180, 0, 2.5F, 0, com.metallurgia.skill.Element.FIRE.color, 200);
-                com.metallurgia.skill.SkillEffectEntity.spawn(level, com.metallurgia.skill.SkillEffectEntity.Shape.RING, base.add(1.5, 0.1, 0), 0, 0, 4F, 0, com.metallurgia.skill.Element.EARTH.color, 400);
-                com.metallurgia.skill.SkillEffectEntity.spawn(level, com.metallurgia.skill.SkillEffectEntity.Shape.BEAM, base.add(-4, 1, 0), player.getYRot() + 90, 0, 0.6F, 8, com.metallurgia.skill.Element.LIGHT.color, 400);
-                com.metallurgia.skill.SkillEffectEntity.spawn(level, com.metallurgia.skill.SkillEffectEntity.Shape.ORB, base.add(2.5, 2.2, 0), 0, 0, 1.5F, 0, com.metallurgia.skill.Element.SHADOW.color, 400);
+                SkillEffectEntity.spawn(level, SkillEffectEntity.Shape.CIRCLE, base.add(-1.5, 2, 0), player.getYRot() + 180, 0, 2.5F, 0, Element.FIRE.color, 200);
+                SkillEffectEntity.spawn(level, SkillEffectEntity.Shape.RING, base.add(1.5, 0.1, 0), 0, 0, 4F, 0, Element.EARTH.color, 400);
+                SkillEffectEntity.spawn(level, SkillEffectEntity.Shape.BEAM, base.add(-4, 1, 0), player.getYRot() + 90, 0, 0.6F, 8, Element.LIGHT.color, 400);
+                SkillEffectEntity.spawn(level, SkillEffectEntity.Shape.ORB, base.add(2.5, 2.2, 0), 0, 0, 1.5F, 0, Element.SHADOW.color, 400);
             });
             context.waitTicks(10);
             context.takeScreenshot("metallurgia_skill_effects");
             // Holding a forged sword, seen from the front: the pose is Minecraft's own.
             world.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
-                var sword = com.metallurgia.registry.ModItems.FORGED.get(com.metallurgia.forging.ForgedKind.LONGSWORD).toStack();
-                com.metallurgia.forging.ForgedStats.apply(sword, com.metallurgia.forging.ForgedKind.LONGSWORD, com.metallurgia.metal.Metal.IRON, 30, false, server.registryAccess());
-                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword);
-                player.teleportTo(server.overworld(), player.getX(), player.getY(), player.getZ() + 30, java.util.Set.of(), 0, 0, false);
+                var sword = ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack();
+                ForgedStats.apply(sword, ForgedKind.LONGSWORD, Metal.IRON, 30, false, server.registryAccess());
+                player.setItemSlot(EquipmentSlot.MAINHAND, sword);
+                player.teleportTo(server.overworld(), player.getX(), player.getY(), player.getZ() + 30, Set.of(), 0, 0, false);
             });
-            context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
             context.waitTicks(20);
             context.takeScreenshot("metallurgia_vanilla_hold"); // Minecraft's own pose: no combat animations
             // Hold the attack button: the charge bar fills (cyan, then pink), letting go uses the skill.
-            context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            context.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
             context.getInput().holdKey(options -> options.keyAttack);
             context.waitTicks(30);
             context.takeScreenshot("metallurgia_charge_bar_hold");
@@ -490,55 +547,55 @@ public class ModClientGameTests implements FabricClientGameTest {
             // Full ignite armor, seen from behind: the fire aura should show.
             world.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
-                var kinds = new com.metallurgia.forging.ForgedKind[]{com.metallurgia.forging.ForgedKind.HELMET, com.metallurgia.forging.ForgedKind.CHESTPLATE,
-                        com.metallurgia.forging.ForgedKind.LEGGINGS, com.metallurgia.forging.ForgedKind.BOOTS};
-                var slots = new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
-                        net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+                var kinds = new ForgedKind[]{ForgedKind.HELMET, ForgedKind.CHESTPLATE,
+                        ForgedKind.LEGGINGS, ForgedKind.BOOTS};
+                var slots = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST,
+                        EquipmentSlot.LEGS, EquipmentSlot.FEET};
                 for (int i = 0; i < 4; i++) {
-                    var piece = com.metallurgia.registry.ModItems.FORGED.get(kinds[i]).toStack();
-                    com.metallurgia.forging.ForgedStats.apply(piece, kinds[i], com.metallurgia.metal.Metal.IGNITE, 30, false, server.registryAccess());
+                    var piece = ModItems.FORGED.get(kinds[i]).toStack();
+                    ForgedStats.apply(piece, kinds[i], Metal.IGNITE, 30, false, server.registryAccess());
                     player.setItemSlot(slots[i], piece);
                 }
             });
-            context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+            context.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
             context.waitTicks(40);
             context.takeScreenshot("metallurgia_ignite_aura");
             // The looks (hair, capes and wings), one at a time in its own slot, seen from behind with the ignite armor on.
-            var effects = com.metallurgia.accessory.AccessoryEffect.values();
+            var effects = AccessoryEffect.values();
             world.getServer().runOnServer(server -> { // out on the open grass, facing away from the display blocks
                 var player = server.getPlayerList().getPlayers().getFirst();
-                player.teleportTo(server.overworld(), player.getX(), player.getY(), player.getZ() + 14, java.util.Set.of(), 0, 8, false);
+                player.teleportTo(server.overworld(), player.getX(), player.getY(), player.getZ() + 14, Set.of(), 0, 8, false);
             });
             for (var look : effects) {
                 world.getServer().runOnServer(server -> {
                     var player = server.getPlayerList().getPlayers().getFirst();
-                    for (int slot : com.metallurgia.accessory.Accessories.LOOK_SLOTS) com.metallurgia.accessory.Accessories.setWorn(player, slot, net.minecraft.world.item.ItemStack.EMPTY);
-                    com.metallurgia.accessory.Accessories.setWorn(player, look.cosmeticSlotIndex(), com.metallurgia.registry.ModItems.ACCESSORIES.get(look).toStack());
+                    for (int slot : Accessories.LOOK_SLOTS) Accessories.setWorn(player, slot, ItemStack.EMPTY);
+                    Accessories.setWorn(player, look.cosmeticSlotIndex(), ModItems.ACCESSORIES.get(look).toStack());
                 });
                 context.waitTicks(25);
                 context.takeScreenshot("metallurgia_accessory_" + look.id);
             }
-            context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-            context.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
+            context.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+            context.setScreen(() -> new InventoryScreen(Minecraft.getInstance().player));
             context.waitTicks(10);
             context.takeScreenshot("metallurgia_accessory_slots");
             context.setScreen(() -> null);
-            context.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            context.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
 
             // Creative inventory: putting a look in its slot must reach the server (menu slot 46: the hair).
             world.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
-                for (int slot : com.metallurgia.accessory.Accessories.LOOK_SLOTS) com.metallurgia.accessory.Accessories.setWorn(player, slot, net.minecraft.world.item.ItemStack.EMPTY);
-                player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                for (int slot : Accessories.LOOK_SLOTS) Accessories.setWorn(player, slot, ItemStack.EMPTY);
+                player.setGameMode(GameType.CREATIVE);
             });
             context.waitTicks(5);
-            var ring = com.metallurgia.registry.ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ARMOR_HAIR_JADE).toStack();
-            context.runOnClient(mc -> mc.getConnection().send(new net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket(46, ring)));
+            var ring = ModItems.ACCESSORIES.get(AccessoryEffect.ARMOR_HAIR_JADE).toStack();
+            context.runOnClient(mc -> mc.getConnection().send(new ServerboundSetCreativeModeSlotPacket(46, ring)));
             context.waitTicks(5);
             boolean saved = world.getServer().computeOnServer(server ->
-                    com.metallurgia.accessory.Accessories.worn(server.getPlayerList().getPlayers().getFirst(), com.metallurgia.accessory.Accessories.HAIR_SLOT).is(ring.getItem()));
+                    Accessories.worn(server.getPlayerList().getPlayers().getFirst(), Accessories.HAIR_SLOT).is(ring.getItem()));
             if (!saved) throw new AssertionError("A look put in its slot in the creative inventory did not reach the server");
-            boolean seen = context.computeOnClient(mc -> com.metallurgia.accessory.Accessories.worn(mc.player, com.metallurgia.accessory.Accessories.HAIR_SLOT).is(ring.getItem()));
+            boolean seen = context.computeOnClient(mc -> Accessories.worn(mc.player, Accessories.HAIR_SLOT).is(ring.getItem()));
             if (!seen) throw new AssertionError("The worn look was not synced back to the client");
 
             OpenGuidePayload payload = world.getServer().computeOnServer(server -> GuideBookItem.createPayload(server.overworld(), null));
@@ -571,8 +628,8 @@ public class ModClientGameTests implements FabricClientGameTest {
             // a longsword blade cast and a pickaxe made; chapters locked, "NEW" tags, recipes known and "???".
             OpenGuidePayload smith = new OpenGuidePayload(payload.recipes(), 5, false,
                     List.of("tin", "iron", "copper", "bronze", "flag:melted", "flag:cast", "cast:longsword_blade:iron", "made:pickaxe:iron", "family:tools:iron", "family:tools:bronze"), List.of("m:tin"),
-                    java.util.Map.of("tin", "minecraft:overworld|minecraft:plains|34", "iron", "minecraft:overworld|minecraft:dripstone_caves|-12"),
-                    java.util.Map.of("tin", "Derreteu cedo, ainda vermelho escuro. Achei perto do rio."));
+                    Map.of("tin", "minecraft:overworld|minecraft:plains|34", "iron", "minecraft:overworld|minecraft:dripstone_caves|-12"),
+                    Map.of("tin", "Derreteu cedo, ainda vermelho escuro. Achei perto do rio."));
             context.setScreen(() -> new GuideScreen(smith));
             context.waitForScreen(GuideScreen.class);
             for (String chapter : List.of("progress", "material:tin", "material:iron", "alloys", "tools", "weapons", "armor", "damascus")) {

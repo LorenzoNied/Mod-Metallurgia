@@ -2,7 +2,11 @@ package com.metallurgia.guide;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
+import com.metallurgia.forging.SmithSkill;
+
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -13,7 +17,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The Smith's Manual. Right-click: the server gathers the recipes the book shows and
@@ -32,7 +36,7 @@ public class GuideBookItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
-    public static OpenGuidePayload createPayload(ServerLevel level, @org.jspecify.annotations.Nullable ServerPlayer player) {
+    public static OpenGuidePayload createPayload(ServerLevel level, @Nullable ServerPlayer player) {
         List<OpenGuidePayload.Entry> entries = new ArrayList<>();
         for (Identifier id : GuideBook.recipeIds()) {
             level.recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, id)).ifPresent(holder -> {
@@ -42,9 +46,9 @@ public class GuideBookItem extends Item {
                 }
             });
         }
-        if (player == null) return new OpenGuidePayload(entries, 99, true, List.of(), List.of(), java.util.Map.of(), java.util.Map.of());
-        return new OpenGuidePayload(entries, com.metallurgia.forging.SmithSkill.highest(player), player.isCreative(),
+        if (player == null) return new OpenGuidePayload(entries, 99, true, List.of(), List.of(), Map.of(), Map.of());
+        return new OpenGuidePayload(entries, SmithSkill.highest(player), player.isCreative(),
                 GuideProgress.discovered(player), GuideProgress.seen(player),
-                player.getAttachedOrElse(GuideProgress.FOUND_AT, java.util.Map.of()), player.getAttachedOrElse(GuideProgress.NOTES, java.util.Map.of()));
+                player.getAttachedOrElse(GuideProgress.FOUND_AT, Map.of()), player.getAttachedOrElse(GuideProgress.NOTES, Map.of()));
     }
 }

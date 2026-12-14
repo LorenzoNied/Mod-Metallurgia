@@ -1,6 +1,7 @@
 package com.metallurgia.forging;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -12,8 +13,8 @@ import java.util.Set;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
-import com.mojang.serialization.Codec;
 
+import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -118,7 +119,7 @@ public final class Achievements {
 
     /** The metals a full armor must be made of (every metal but the additives). */
     public static List<Metal> armorMetals() {
-        return java.util.Arrays.stream(Metal.values()).filter(m -> m.kind() != Metal.Kind.ADDITIVE).toList();
+        return Arrays.stream(Metal.values()).filter(m -> m.kind() != Metal.Kind.ADDITIVE).toList();
     }
 
     /** How many things a player is still missing to be a Grand Smith (0 = a Grand Smith). */

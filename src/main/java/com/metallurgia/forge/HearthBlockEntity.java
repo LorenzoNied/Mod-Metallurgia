@@ -3,6 +3,7 @@ package com.metallurgia.forge;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -23,11 +24,14 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * A forge hearth: the fuel piled on it (bottom piece first), the piece burning now, its temperature
@@ -90,12 +94,12 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         // Burning: one piece after the other while lit.
         if (lit && burnTime <= 0) {
             if (!burning.isEmpty()) {
-                if (!burning.is(net.minecraft.world.item.Items.LAVA_BUCKET)) ash = Math.min(MAX_ASH, ash + 1); // lava leaves no ash
+                if (!burning.is(Items.LAVA_BUCKET)) ash = Math.min(MAX_ASH, ash + 1); // lava leaves no ash
                 burning = ItemStack.EMPTY;
             }
             // Lava only burns in a netherite forge: in any other (a mixed bed took it in) the bucket comes back out.
-            while (!fuel.isEmpty() && fuel.get(0).is(net.minecraft.world.item.Items.LAVA_BUCKET) && !isNetherite()) {
-                net.minecraft.world.level.block.Block.popResource(level, worldPosition.above(), fuel.remove(0));
+            while (!fuel.isEmpty() && fuel.get(0).is(Items.LAVA_BUCKET) && !isNetherite()) {
+                Block.popResource(level, worldPosition.above(), fuel.remove(0));
             }
             FurnaceFuel next = fuel.isEmpty() ? null : ModDataMaps.fuel(fuel.get(0));
             if (next == null) {
@@ -107,7 +111,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
                 burnTemperature = next.temperature();
             }
         }
-        if (burning.is(net.minecraft.world.item.Items.LAVA_BUCKET) && burnTime > 0 && !isNetherite()) burnTime = 0; // no longer a netherite forge: the lava goes out
+        if (burning.is(Items.LAVA_BUCKET) && burnTime > 0 && !isNetherite()) burnTime = 0; // no longer a netherite forge: the lava goes out
         if (lit && burnTime > 0) burnTime--;
         if (bellows > 0) bellows = Math.max(0, bellows - FurnaceConfig.BELLOWS_DECAY.get().floatValue() / 20F);
 
@@ -140,7 +144,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         setChanged();
         int look = fuel.size() * 7 + (burning.isEmpty() ? 0 : 3) + ash * 101 + Math.round(HeatColor.strength(temperature) * 16) * 1009
                 + Math.round(temperature / 100) * 10007 + CrucibleBlockEntity.look(level, crucible) * 31 + pieces.size() * 7919
-                + (burning.is(net.minecraft.world.item.Items.LAVA_BUCKET) ? Math.round(burnLeft() * 16) * 104729 : 0); // the layer of lava goes down as it burns
+                + (burning.is(Items.LAVA_BUCKET) ? Math.round(burnLeft() * 16) * 104729 : 0); // the layer of lava goes down as it burns
         if (look != lastLook) {
             lastLook = look;
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -164,7 +168,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
 
     /** Lava is on the fire right now. */
     public boolean burningLava() {
-        return lit && burnTime > 0 && burning.is(net.minecraft.world.item.Items.LAVA_BUCKET);
+        return lit && burnTime > 0 && burning.is(Items.LAVA_BUCKET);
     }
 
     /** How many times faster than a stone forge this one heats its crucibles and melts what is in them. */
@@ -291,7 +295,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     }
 
     /** The piece drawn closest to this line of sight (see HearthRenderer: three around the middle of a bed), 0 if there is only one. */
-    public int pieceAimed(net.minecraft.world.phys.Vec3 eye, net.minecraft.world.phys.Vec3 look) {
+    public int pieceAimed(Vec3 eye, Vec3 look) {
         int best = 0;
         double bestOff = Double.MAX_VALUE, y = worldPosition.getY() + pieceHeight();
         for (int i = 0; i < pieces.size() && pieces.size() > 1; i++) {
@@ -307,8 +311,8 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
 
     /** How high over a bed's block its pieces lie, in blocks: on the heap, or floating on the lava (where HearthRenderer draws them). */
     private double pieceHeight() {
-        int lava = (int) fuel.stream().filter(piece -> piece.is(net.minecraft.world.item.Items.LAVA_BUCKET)).count();
-        boolean burningLava = burning.is(net.minecraft.world.item.Items.LAVA_BUCKET);
+        int lava = (int) fuel.stream().filter(piece -> piece.is(Items.LAVA_BUCKET)).count();
+        boolean burningLava = burning.is(Items.LAVA_BUCKET);
         int heap = fuel.size() - lava + (burning.isEmpty() || burningLava ? 0 : 1);
         float onHeap = 9 + ash * 0.12F + heapHeight(heap) * 16 * 0.8F + 0.3F, onLava = bedLavaTop(lava + (burningLava ? burnLeft() : 0)) + 0.14F;
         return Math.max(onHeap, onLava) / 16.0;
@@ -349,7 +353,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     /** Lights this hearth and every hearth touching it (that has fuel; a bed burns in its middle). Returns false if there is nothing to burn. */
     public boolean light(ServerLevel level) {
         boolean any = false;
-        Set<HearthBlockEntity> burners = new java.util.LinkedHashSet<>();
+        Set<HearthBlockEntity> burners = new LinkedHashSet<>();
         for (HearthBlockEntity hearth : connected(level, worldPosition)) burners.add(hearth.master());
         for (HearthBlockEntity hearth : burners) {
             if (hearth.lit || hearth.fuel.isEmpty() && hearth.burnTime <= 0) continue;
@@ -368,7 +372,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     }
 
     public void extinguish(ServerLevel level) {
-        fuel.removeIf(piece -> piece.is(net.minecraft.world.item.Items.LAVA_BUCKET)); // water turns the lava to stone: it is gone
+        fuel.removeIf(piece -> piece.is(Items.LAVA_BUCKET)); // water turns the lava to stone: it is gone
         lit = false;
         burnTime = 0;
         burning = ItemStack.EMPTY;

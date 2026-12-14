@@ -7,6 +7,8 @@ import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModMenus;
 import com.metallurgia.registry.ModRegistries;
 
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -18,6 +20,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -102,9 +105,9 @@ public class LapidaryMenu extends AbstractContainerMenu {
         if (table == null || !(player.level() instanceof ServerLevel level)) return true;
         if (buttonId == CHIP) {
             if (!guard.cosmetic()) return true;
-            player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
+            player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
             Vec3 top = Vec3.atCenterOf(table.getBlockPos()).add(0, 0.55, 0);
-            if (!stone().isEmpty()) level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(net.minecraft.core.particles.ParticleTypes.ITEM, stone().getItem()),
+            if (!stone().isEmpty()) level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, stone().getItem()),
                     top.x, top.y, top.z, 2, 0.1, 0.02, 0.1, 0.05);
             return true;
         }

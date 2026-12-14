@@ -1,5 +1,7 @@
 package com.metallurgia.forging;
 
+import com.metallurgia.accessory.AccessoryItem;
+
 import net.minecraft.world.item.Item;
 
 /**
@@ -13,7 +15,7 @@ public enum BenchStation {
     /** The bench that makes this item. */
     public static BenchStation of(Item result) {
         if (result instanceof ForgedBowItem || result instanceof ForgedCrossbowItem) return ARCHERY;
-        if (result instanceof com.metallurgia.accessory.AccessoryItem) return ARMOR; // wings
+        if (result instanceof AccessoryItem) return ARMOR; // wings
         if (result instanceof ForgedItem forged) {
             ForgedKind kind = forged.kind();
             if (kind.slot != null || kind == ForgedKind.HORSE_ARMOR || kind == ForgedKind.HORSESHOES) return ARMOR;

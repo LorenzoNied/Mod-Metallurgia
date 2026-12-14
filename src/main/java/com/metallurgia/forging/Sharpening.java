@@ -3,6 +3,7 @@ package com.metallurgia.forging;
 import java.util.EnumSet;
 import java.util.Set;
 
+import com.metallurgia.casting.CastPieces;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModItems;
@@ -63,7 +64,7 @@ public final class Sharpening {
 
     /** A loose blade or head, beaten on the anvil, can be sharpened before it is assembled. */
     public static boolean sharpenablePiece(ItemStack stack) {
-        if (!stack.is(ModItems.CAST_PIECE.get()) || !com.metallurgia.casting.CastPieces.isForged(stack)) return false;
+        if (!stack.is(ModItems.CAST_PIECE.get()) || !CastPieces.isForged(stack)) return false;
         var shape = stack.get(ModDataComponents.MOLD_SHAPE.get());
         return shape != null && SHAPES.contains(shape.identifier().getPath());
     }
@@ -91,7 +92,7 @@ public final class Sharpening {
     public static Component apply(ItemStack stack, int edge, boolean overheated, Player smith, InteractionHand hand) {
         edge = Math.max(0, Math.min(100, edge));
         SmithSkill.addXp(smith, SmithSkill.Craft.SHARPENING, 1 + edge / 10); // the sharpener learns, even from a try that left no edge
-        if (edge >= MIN_EDGE && smith instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+        if (edge >= MIN_EDGE && smith instanceof ServerPlayer serverPlayer) {
             Achievements.award(serverPlayer, "edge");
             if (edge >= 100) Achievements.award(serverPlayer, "razor");
         }

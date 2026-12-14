@@ -1,5 +1,7 @@
 package com.metallurgia.datagen;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
@@ -15,7 +17,7 @@ import net.minecraft.world.level.block.Block;
  */
 public abstract class LanguageProvider extends FabricLanguageProvider {
     private TranslationBuilder builder;
-    private final java.util.Set<String> keys = new java.util.HashSet<>();
+    private final Set<String> keys = new HashSet<>();
 
     protected LanguageProvider(FabricPackOutput output, String locale, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, locale, registries);

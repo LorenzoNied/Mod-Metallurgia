@@ -5,7 +5,12 @@ import com.metallurgia.registry.ModMenus;
 import com.metallurgia.registry.ModRegistries;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -15,6 +20,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -108,9 +114,9 @@ public class SharpeningMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
         if (buttonId == GRIND) {
-            if (grindstone != null && hand != null && guard.cosmetic() && player.level() instanceof net.minecraft.server.level.ServerLevel level) {
-                player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
-                level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, grindstone.getX() + 0.5, grindstone.getY() + 1.02,
+            if (grindstone != null && hand != null && guard.cosmetic() && player.level() instanceof ServerLevel level) {
+                player.swing(hand, SwingAnimation.DEFAULT, false);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, grindstone.getX() + 0.5, grindstone.getY() + 1.02,
                         grindstone.getZ() + 0.5, 3, 0.08, 0.02, 0.08, 0.1);
             }
             return true;
@@ -127,8 +133,8 @@ public class SharpeningMenu extends AbstractContainerMenu {
             ItemStack target = blade;
             if (blade.getCount() > 1) target = blade.split(1);
             player.sendOverlayMessage(Sharpening.apply(target, edge, overheated, player, hand));
-            if (target != blade) player.getInventory().placeItemBackInInventory(target, net.minecraft.util.Prediction.SERVER_ONLY);
-            player.level().playSound(null, grindstone, net.minecraft.sounds.SoundEvents.GRINDSTONE_USE, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.2F);
+            if (target != blade) player.getInventory().placeItemBackInInventory(target, Prediction.SERVER_ONLY);
+            player.level().playSound(null, grindstone, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 1.0F, 1.2F);
         }
         serverPlayer.closeContainer();
         return true;

@@ -1,8 +1,12 @@
 package com.metallurgia.datagen;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.forge.BedPart;
 import com.metallurgia.forge.CrankBlock;
 import com.metallurgia.forge.CrucibleSize;
+import com.metallurgia.forge.HearthBlock;
+import com.metallurgia.forge.TuyereBlock;
+import com.metallurgia.furnace.BellowsBlock;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModItems;
 
@@ -29,15 +33,15 @@ public final class ModForgeModels {
 
     public static void register(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         // The hearth: alone, or one of the nine parts of a 3x3 bed (block/forge_bed_<part>).
-        var hearth = PropertyDispatch.initial(com.metallurgia.forge.HearthBlock.PART);
-        for (com.metallurgia.forge.BedPart part : com.metallurgia.forge.BedPart.values()) {
+        var hearth = PropertyDispatch.initial(HearthBlock.PART);
+        for (BedPart part : BedPart.values()) {
             hearth.select(part, BlockModelGenerators.plainVariant(id(part.formed() ? "block/forge_bed_" + part.getSerializedName() : "block/forge_hearth")));
         }
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FORGE_HEARTH.get()).with(hearth));
         itemModels.itemModelOutput.accept(ModItems.FORGE_HEARTH.get(), ItemModelUtils.plainModel(id("block/forge_hearth")));
         // The netherite hearth: the same shapes in netherite (block/netherite_forge_*), lava cracks in the joints.
-        var netherite = PropertyDispatch.initial(com.metallurgia.forge.HearthBlock.PART);
-        for (com.metallurgia.forge.BedPart part : com.metallurgia.forge.BedPart.values()) {
+        var netherite = PropertyDispatch.initial(HearthBlock.PART);
+        for (BedPart part : BedPart.values()) {
             netherite.select(part, BlockModelGenerators.plainVariant(id(part.formed() ? "block/netherite_forge_bed_" + part.getSerializedName() : "block/netherite_forge_hearth")));
         }
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.NETHERITE_HEARTH.get()).with(netherite));
@@ -58,7 +62,7 @@ public final class ModForgeModels {
         // The bellows: the fixed part (the top board and leather move in BellowsRenderer), nozzle away from FACING; the whole bellows in the hand.
         Identifier bellows = id("block/forge_bellows");
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.BELLOWS.get()).with(
-                PropertyDispatch.initial(com.metallurgia.furnace.BellowsBlock.FACING)
+                PropertyDispatch.initial(BellowsBlock.FACING)
                         .select(Direction.SOUTH, BlockModelGenerators.plainVariant(bellows))
                         .select(Direction.WEST, BlockModelGenerators.plainVariant(bellows).with(BlockModelGenerators.Y_ROT_90))
                         .select(Direction.NORTH, BlockModelGenerators.plainVariant(bellows).with(BlockModelGenerators.Y_ROT_180))
@@ -67,7 +71,7 @@ public final class ModForgeModels {
         // The mechanical bellows: the same bellows with iron boards.
         Identifier mechanical = id("block/mechanical_bellows");
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.MECHANICAL_BELLOWS.get()).with(
-                PropertyDispatch.initial(com.metallurgia.furnace.BellowsBlock.FACING)
+                PropertyDispatch.initial(BellowsBlock.FACING)
                         .select(Direction.SOUTH, BlockModelGenerators.plainVariant(mechanical))
                         .select(Direction.WEST, BlockModelGenerators.plainVariant(mechanical).with(BlockModelGenerators.Y_ROT_90))
                         .select(Direction.NORTH, BlockModelGenerators.plainVariant(mechanical).with(BlockModelGenerators.Y_ROT_180))
@@ -77,7 +81,7 @@ public final class ModForgeModels {
         // The tuyere: masonry with a clay nozzle on the front (hand-made model, front to the north), turned by facing.
         Identifier tuyere = id("block/forge_tuyere");
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.TUYERE.get()).with(
-                PropertyDispatch.initial(com.metallurgia.forge.TuyereBlock.FACING)
+                PropertyDispatch.initial(TuyereBlock.FACING)
                         .select(Direction.NORTH, BlockModelGenerators.plainVariant(tuyere))
                         .select(Direction.EAST, BlockModelGenerators.plainVariant(tuyere).with(BlockModelGenerators.Y_ROT_90))
                         .select(Direction.SOUTH, BlockModelGenerators.plainVariant(tuyere).with(BlockModelGenerators.Y_ROT_180))

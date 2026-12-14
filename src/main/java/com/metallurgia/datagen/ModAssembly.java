@@ -5,10 +5,14 @@ import java.util.List;
 import java.util.Optional;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.accessory.Accessories;
+import com.metallurgia.accessory.AccessoryEffect;
 import com.metallurgia.forging.AssemblyRecipe;
 import com.metallurgia.forging.AssemblyRecipe.Extra;
 import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.gem.Gems;
 import com.metallurgia.metal.Metal;
+import com.metallurgia.registry.ModDecor;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRegistries;
 
@@ -80,8 +84,8 @@ public final class ModAssembly {
         add(context, ForgedKind.HORSE_ARMOR, "plate", 5, rivets(4), item(Items.LEATHER, 3));
         add(context, ForgedKind.HORSESHOES, "plate", 1, rivets(4));
         // Decorative metalwork: one recipe per metal (the result is the block of that metal).
-        for (var kind : com.metallurgia.registry.ModDecor.Kind.values()) {
-            for (var entry : com.metallurgia.registry.ModDecor.ITEMS.get(kind).entrySet()) {
+        for (var kind : ModDecor.Kind.values()) {
+            for (var entry : ModDecor.ITEMS.get(kind).entrySet()) {
                 List<Extra> extras = switch (kind) {
                     case LANTERN -> List.of(item(Items.TORCH, 1));
                     case GATE -> List.of(item(Items.STICK, 2));
@@ -98,11 +102,11 @@ public final class ModAssembly {
         add(context, ForgedKind.SCEPTER, "handle", 1, item(Items.GOLD_INGOT, 1), rivets(1));
         // Adornment wings, at the Armor Bench: 2 plates of their metal, the membranes and 4 rivets. Crystals cannot be cast
         // alone, so crystal wings take plates of any legendary metal and 2 of the rough crystal.
-        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
-            if (effect.cosmeticSlotIndex() != com.metallurgia.accessory.Accessories.WINGS_SLOT) continue;
+        for (var effect : AccessoryEffect.values()) {
+            if (effect.cosmeticSlotIndex() != Accessories.WINGS_SLOT) continue;
             Metal metal = effect.armorMetal;
             List<Extra> extras = new ArrayList<>(List.of(item(effect.extra, 2), rivets(4)));
-            if (metal.isGem()) extras.add(item(com.metallurgia.gem.Gems.rough(metal), 2));
+            if (metal.isGem()) extras.add(item(Gems.rough(metal), 2));
             context.register(ResourceKey.create(ModRegistries.ASSEMBLY, Identifier.fromNamespaceAndPath(Metallurgia.MODID, effect.itemId())),
                     new AssemblyRecipe(ModRegistries.shapeKey("plate"), 2, extras, ModItems.ACCESSORIES.get(effect).get(), 1,
                             metal.isGem() ? Optional.empty() : Optional.of(metal)));

@@ -6,24 +6,27 @@ import java.util.List;
 import java.util.Set;
 
 import com.metallurgia.Metallurgia;
+
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
-
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 /**
  * The looks a player wears: hair, cape and wings, each in its own inventory slot. They always show (no armor needed)
@@ -69,10 +72,10 @@ public final class Accessories {
 
     public static void register() {
         // Fabric owns custom gliding on both sides, retaining vanilla jump input and flight physics.
-        net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents.CUSTOM.register((entity, tick) -> {
+        EntityElytraEvents.CUSTOM.register((entity, tick) -> {
             if (!(entity instanceof Player player) || !canUseWingSlot(player)) return false;
             if (tick && !player.level().isClientSide() && player.getFallFlyingTicks() % 10 == 0)
-                player.gameEvent(net.minecraft.world.level.gameevent.GameEvent.ELYTRA_GLIDE);
+                player.gameEvent(GameEvent.ELYTRA_GLIDE);
             return true;
         });
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> cleanUpOldSave(handler.player));
@@ -137,7 +140,7 @@ public final class Accessories {
                 changed = true;
                 int slot = stack.getItem() instanceof AccessoryItem item ? item.effect().cosmeticSlotIndex() : -1;
                 if (slot >= 0 && looks.get(slot).isEmpty()) looks.set(slot, stack);
-                else player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
+                else player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
             }
             if (changed) player.setAttached(WORN, List.copyOf(looks));
         }

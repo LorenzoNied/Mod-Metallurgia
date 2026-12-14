@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Predicate;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.forging.ForgedItem;
@@ -19,9 +20,9 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -33,6 +34,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -236,7 +238,7 @@ public final class ToolSkills {
      * Every tick for a tool in an inventory (ForgedItem.inventoryTick): when the 20 seconds are up the glint goes, and
      * after the rest the skill is ready again.
      */
-    public static void expire(ServerLevel level, net.minecraft.world.entity.Entity owner, ItemStack tool) {
+    public static void expire(ServerLevel level, Entity owner, ItemStack tool) {
         Long until = tool.get(ModDataComponents.TOOL_SKILL_UNTIL.get());
         if (until == null || level.getGameTime() < until) return;
         if (tool.has(DataComponents.ENCHANTMENT_GLINT_OVERRIDE)) {
@@ -334,7 +336,7 @@ public final class ToolSkills {
     }
 
     /** The square around pos facing the player (the face they are looking at), this many blocks deep. */
-    private static List<BlockPos> area(ServerLevel level, Player player, BlockPos pos, int radius, int depth, java.util.function.Predicate<BlockState> ok) {
+    private static List<BlockPos> area(ServerLevel level, Player player, BlockPos pos, int radius, int depth, Predicate<BlockState> ok) {
         HitResult hit = player.pick(player.blockInteractionRange(), 0, false);
         Direction face = hit instanceof BlockHitResult block ? block.getDirection() : player.getDirection().getOpposite();
         Direction.Axis axis = face.getAxis();
@@ -359,7 +361,7 @@ public final class ToolSkills {
     }
 
     /** Blocks touching each other (also diagonally) that match, up to max. */
-    private static List<BlockPos> connected(ServerLevel level, BlockPos start, java.util.function.Predicate<BlockState> ok, int max) {
+    private static List<BlockPos> connected(ServerLevel level, BlockPos start, Predicate<BlockState> ok, int max) {
         List<BlockPos> out = new ArrayList<>(List.of(start));
         Set<BlockPos> seen = new HashSet<>(out);
         ArrayDeque<BlockPos> queue = new ArrayDeque<>(out);

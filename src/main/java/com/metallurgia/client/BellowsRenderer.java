@@ -3,10 +3,11 @@ package com.metallurgia.client;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.furnace.BellowsBlock;
 import com.metallurgia.furnace.BellowsBlockEntity;
+import com.metallurgia.furnace.MechanicalBellowsBlock;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -51,7 +52,7 @@ public class BellowsRenderer implements BlockEntityRenderer<BellowsBlockEntity, 
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(bellows, state, partialTicks, cameraPosition, breakProgress);
         state.facing = bellows.getBlockState().getValue(BellowsBlock.FACING);
-        state.mechanical = bellows.getBlockState().getBlock() instanceof com.metallurgia.furnace.MechanicalBellowsBlock;
+        state.mechanical = bellows.getBlockState().getBlock() instanceof MechanicalBellowsBlock;
         state.opening = bellows.getLevel() == null ? BellowsBlockEntity.OPEN : bellows.opening(bellows.getLevel().getGameTime(), partialTicks);
     }
 

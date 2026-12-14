@@ -1,5 +1,6 @@
 package com.metallurgia.casting;
 
+import com.metallurgia.client.CastingMoldRenderer;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
@@ -8,6 +9,7 @@ import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRegistries;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -19,10 +21,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -34,7 +36,7 @@ import org.jspecify.annotations.Nullable;
  * EMPTY -> FILLING (metal arrives) -> SOLIDIFYING (full, a few seconds) -> HOT (piece ready,
  * take it with tongs) -> COLD (nobody took it in time; no longer hot enough to hammer).
  * Taking the piece costs one use of the mold. The client gets a copy of the state to draw
- * the metal level and the pouring stream ({@link com.metallurgia.client.CastingMoldRenderer}).
+ * the metal level and the pouring stream ({@link CastingMoldRenderer}).
  */
 public class CastingMoldBlockEntity extends BlockEntity {
     public enum Phase { EMPTY, FILLING, SOLIDIFYING, HOT, COLD }
@@ -246,8 +248,8 @@ public class CastingMoldBlockEntity extends BlockEntity {
         amount = input.getIntOr("amount", 0);
         capacity = input.getIntOr("capacity", 0);
         partial = input.getBooleanOr("partial", false);
-        phaseStart = input.read("phase_start", com.mojang.serialization.Codec.LONG).orElse(0L);
-        lastPour = input.read("last_pour", com.mojang.serialization.Codec.LONG).orElse(-100L);
+        phaseStart = input.read("phase_start", Codec.LONG).orElse(0L);
+        lastPour = input.read("last_pour", Codec.LONG).orElse(-100L);
     }
 
     @Override
@@ -259,8 +261,8 @@ public class CastingMoldBlockEntity extends BlockEntity {
         output.putInt("amount", amount);
         output.putInt("capacity", capacity);
         output.putBoolean("partial", partial);
-        output.store("phase_start", com.mojang.serialization.Codec.LONG, phaseStart);
-        output.store("last_pour", com.mojang.serialization.Codec.LONG, lastPour);
+        output.store("phase_start", Codec.LONG, phaseStart);
+        output.store("last_pour", Codec.LONG, lastPour);
     }
 
     // These two send the block entity's data to clients so the renderer can draw it.

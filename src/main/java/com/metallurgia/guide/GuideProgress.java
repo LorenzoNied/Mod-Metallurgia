@@ -2,6 +2,7 @@ package com.metallurgia.guide;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -14,8 +15,8 @@ import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModItems;
-import com.mojang.serialization.Codec;
 
+import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -143,7 +144,7 @@ public final class GuideProgress {
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);
             if (stack.isEmpty()) continue;
-            if (stack.is(net.minecraft.world.item.Items.NETHERITE_SCRAP)) add(known, found, "flag:netherite_scrap"); // opens the Netherite Forge
+            if (stack.is(Items.NETHERITE_SCRAP)) add(known, found, "flag:netherite_scrap"); // opens the Netherite Forge
             Metal metal = materialOf(stack);
             if (metal != null) {
                 add(known, found, metal.id());
@@ -186,7 +187,7 @@ public final class GuideProgress {
         }
         player.setAttached(FOUND_AT, Map.copyOf(foundAt));
         // New recipes: one toast for a single one ("KATANA:iron"), one per metal for several ("7:iron").
-        Map<String, List<String>> newByMetal = new java.util.LinkedHashMap<>();
+        Map<String, List<String>> newByMetal = new LinkedHashMap<>();
         for (String recipe : GuideRecipes.known(player.level().registryAccess(), all)) {
             if (!recipesBefore.contains(recipe)) newByMetal.computeIfAbsent(recipe.contains(":") ? recipe.substring(recipe.indexOf(':') + 1) : "", k -> new ArrayList<>()).add(recipe);
         }

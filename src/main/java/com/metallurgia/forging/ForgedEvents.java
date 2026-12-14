@@ -1,12 +1,19 @@
 package com.metallurgia.forging;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.gem.GemPowers;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MetalStats;
 import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.skill.PassiveEffects;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -17,10 +24,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 
 /**
  * Combat rules of forged weapons and armor (phase 11 and 12), done with game events:
@@ -38,7 +41,7 @@ public final class ForgedEvents {
         Bleeding.register();
         // Damage changes are applied by LivingEntityMixin, which calls modifyDamage.
         FusionArmor.register(); // fusion armor answering a hit, once the damage is taken
-        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register(com.metallurgia.gem.GemPowers::afterDamage);
+        ServerLivingEntityEvents.AFTER_DAMAGE.register(GemPowers::afterDamage);
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
             updateTwoHanded(player);
             LegendaryPowers.shadowTick(player); // shadow sets: invisible only while sneaking
@@ -54,7 +57,7 @@ public final class ForgedEvents {
     /** Changes the damage a living entity is about to take (called from LivingEntityMixin). */
         public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
         // Esperite armor may save the target from a deadly hit (after every other change).
-        return LegendaryPowers.onHurt(target, NetherPowers.onHurt(target, source, com.metallurgia.gem.GemPowers.onHurt(target, source, changeDamage(target, source, amount))));
+        return LegendaryPowers.onHurt(target, NetherPowers.onHurt(target, source, GemPowers.onHurt(target, source, changeDamage(target, source, amount))));
     }
 
     private static float changeDamage(LivingEntity target, DamageSource source, float amount) {
@@ -127,8 +130,8 @@ public final class ForgedEvents {
             amount += Sharpening.useEdge(weapon);
             Runes.onHit(weapon, target);
             amount = LegendaryPowers.applyPowers(attacker, target, weapon.get(ModDataComponents.CAST_METAL.get()), amount);
-            Metal gem = com.metallurgia.gem.GemPowers.gemOf(weapon);
-            if (gem != null) amount = com.metallurgia.gem.GemPowers.onHit(attacker, target, gem, amount); // gem weapons
+            Metal gem = GemPowers.gemOf(weapon);
+            if (gem != null) amount = GemPowers.onHit(attacker, target, gem, amount); // gem weapons
         }
         // Stiletto in the off hand adds a quick extra stab to every main-hand hit.
         if (kindOf(attacker.getOffhandItem()) == ForgedKind.STILETTO && kind != ForgedKind.STILETTO) {
@@ -150,7 +153,7 @@ public final class ForgedEvents {
      */
     private static void metalEffects(Player player) {
         LegendaryPowers.armorTick(player);
-        com.metallurgia.gem.GemPowers.armorTick(player); // full gem armor sets
+        GemPowers.armorTick(player); // full gem armor sets
         int orichalcum = 0;
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             ItemStack armor = player.getItemBySlot(slot);
@@ -158,10 +161,10 @@ public final class ForgedEvents {
                 orichalcum += slot == EquipmentSlot.HEAD ? 2 : 1;
             }
         }
-        if (orichalcum >= 2) com.metallurgia.skill.PassiveEffects.keep(player, MobEffects.WATER_BREATHING, 60, 0);
+        if (orichalcum >= 2) PassiveEffects.keep(player, MobEffects.WATER_BREATHING, 60, 0);
         for (ItemStack held : new ItemStack[]{player.getMainHandItem(), player.getOffhandItem()}) {
             if (held.getItem() instanceof ForgedItem && held.get(ModDataComponents.CAST_METAL.get()) == Metal.LUMINIUM) {
-                com.metallurgia.skill.PassiveEffects.keep(player, MobEffects.NIGHT_VISION, 260, 0);
+                PassiveEffects.keep(player, MobEffects.NIGHT_VISION, 260, 0);
                 break;
             }
         }

@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -41,8 +42,8 @@ public class GrillBlock extends BaseEntityBlock {
     /** How the grill is turned (to face the player who hung it). */
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
     /** How hot it glows ({@link HeatColor#step}), set by the grill entity: a glowing grill gives light. */
-    public static final net.minecraft.world.level.block.state.properties.IntegerProperty HEAT =
-            net.minecraft.world.level.block.state.properties.IntegerProperty.create("heat", 0, 6);
+    public static final IntegerProperty HEAT =
+            IntegerProperty.create("heat", 0, 6);
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
     private static final int[] LIGHT = {0, 4, 6, 8, 10, 12, 13};
 

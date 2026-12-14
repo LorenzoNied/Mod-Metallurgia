@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.metallurgia.registry.ModBlockEntities;
+import com.metallurgia.registry.ModBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -63,7 +64,7 @@ public class GrillBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, GrillBlockEntity grill) {
         ServerLevel server = (ServerLevel) level;
         // Without its pulley the grill falls.
-        if (level.getGameTime() % 20 == 0 && (grill.pulley == null || !level.getBlockState(grill.pulley).is(com.metallurgia.registry.ModBlocks.FORGE_PULLEY.get()))) {
+        if (level.getGameTime() % 20 == 0 && (grill.pulley == null || !level.getBlockState(grill.pulley).is(ModBlocks.FORGE_PULLEY.get()))) {
             level.destroyBlock(pos, true);
             return;
         }

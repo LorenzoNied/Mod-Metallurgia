@@ -1,8 +1,15 @@
 package com.metallurgia.forging;
 
+import com.metallurgia.casting.CastPieces;
+import com.metallurgia.config.FurnaceConfig;
+import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModMenus;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -10,6 +17,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -73,22 +82,22 @@ public class ForgingMenu extends AbstractContainerMenu {
                 ItemStack piece = anvil.piece();
                 return switch (index) {
                     // Repair mode (a finished forged item): purity shows durability %, temperature the nuggets carried.
-                    case DATA_PURITY -> anvil.holdsForgedItem() ? anvil.durabilityPercent() : piece.getOrDefault(com.metallurgia.registry.ModDataComponents.PURITY.get(), 0);
+                    case DATA_PURITY -> anvil.holdsForgedItem() ? anvil.durabilityPercent() : piece.getOrDefault(ModDataComponents.PURITY.get(), 0);
                     case DATA_TEMPERATURE -> anvil.holdsForgedItem() ? anvil.repairNuggets(inventory.player) : anvil.temperature(level);
                     case DATA_WORK_TEMPERATURE -> anvil.workTemperature(level);
                     case DATA_MELTING_POINT -> anvil.meltingPoint(level);
                     case DATA_DIFFICULTY -> anvil.difficulty(level);
                     case DATA_HAMMER_BONUS -> Math.round(hammer.zone() * 1000);
                     case DATA_HAMMER_SPEED -> Math.round(hammer.speed() * 1000);
-                    case DATA_STREAK -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.STREAK.get(), 0);
+                    case DATA_STREAK -> piece.getOrDefault(ModDataComponents.STREAK.get(), 0);
                     case DATA_SKILL_LEVEL -> SmithSkill.level(inventory.player, craft);
                     case DATA_SKILL_PROGRESS -> SmithSkill.progress(inventory.player, craft);
                     case DATA_CRAFT -> craft.ordinal();
                     case DATA_HAS_PIECE -> piece.isEmpty() ? 0 : anvil.holdsForgedItem() ? 2 : 1;
-                    case DATA_WORK -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.WORK.get(), 0);
+                    case DATA_WORK -> piece.getOrDefault(ModDataComponents.WORK.get(), 0);
                     case DATA_WORK_NEEDED -> ForgingAnvilBlockEntity.workNeeded(anvil.difficulty(level));
-                    case DATA_CRACKS -> piece.getOrDefault(com.metallurgia.registry.ModDataComponents.CRACKS.get(), 0);
-                    case DATA_FORGED -> com.metallurgia.casting.CastPieces.isForged(piece) ? 1 : 0;
+                    case DATA_CRACKS -> piece.getOrDefault(ModDataComponents.CRACKS.get(), 0);
+                    case DATA_FORGED -> CastPieces.isForged(piece) ? 1 : 0;
                     default -> 0;
                 };
             }
@@ -129,36 +138,36 @@ public class ForgingMenu extends AbstractContainerMenu {
         int spot = button / 3;
         if (spot > 0) {
             int cell = spot - 1;
-            net.minecraft.core.BlockPos pos = anvil.getBlockPos();
-            anvil.aimStrike(new net.minecraft.world.phys.Vec3(pos.getX() + (cell % 32 + 0.5) / 32.0, pos.getY() + 11.0 / 16.0 + 0.02, pos.getZ() + (cell / 32 + 0.5) / 32.0));
+            BlockPos pos = anvil.getBlockPos();
+            anvil.aimStrike(new Vec3(pos.getX() + (cell % 32 + 0.5) / 32.0, pos.getY() + 11.0 / 16.0 + 0.02, pos.getZ() + (cell / 32 + 0.5) / 32.0));
         }
         int extra = SmithHammerItem.bonus(hammer, level.registryAccess()).extraPurity() + SmithSkill.perfectBonus(skill);
         boolean critical = buttonId == 2 && skill >= 30 && !anvil.refining() && level.getRandom().nextFloat() < 0.15F; // skill level 30 perk
-        if (critical) extra += com.metallurgia.config.FurnaceConfig.PURITY_PERFECT.get();
+        if (critical) extra += FurnaceConfig.PURITY_PERFECT.get();
         boolean struck = anvil.holdsForgedItem()
                 ? anvil.repairStrike(level, player, buttonId)
                 : anvil.strike(level, buttonId, extra, 1F - SmithSkill.ease(skill));
         if (struck) {
             SmithSkill.addXp(player, craft, buttonId + 1); // miss +1, good +2, perfect +3: even a mistake (or a piece that breaks) teaches a little
-            if (critical && !anvil.holdsForgedItem()) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.skill.critical"));
+            if (critical && !anvil.holdsForgedItem()) player.sendOverlayMessage(Component.translatable("metallurgia.skill.critical"));
             switch (anvil.lastEvent()) {
-                case FORGED -> player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.anvil.forged")
-                        .withStyle(net.minecraft.ChatFormatting.GOLD));
-                case CRACKED -> player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.anvil.cracked",
-                        anvil.piece().getOrDefault(com.metallurgia.registry.ModDataComponents.CRACKS.get(), 0), ForgingAnvilBlockEntity.MAX_CRACKS)
-                        .withStyle(net.minecraft.ChatFormatting.RED));
-                case BROKE -> player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("metallurgia.anvil.broke")
-                        .withStyle(net.minecraft.ChatFormatting.DARK_RED));
+                case FORGED -> player.sendOverlayMessage(Component.translatable("metallurgia.anvil.forged")
+                        .withStyle(ChatFormatting.GOLD));
+                case CRACKED -> player.sendOverlayMessage(Component.translatable("metallurgia.anvil.cracked",
+                        anvil.piece().getOrDefault(ModDataComponents.CRACKS.get(), 0), ForgingAnvilBlockEntity.MAX_CRACKS)
+                        .withStyle(ChatFormatting.RED));
+                case BROKE -> player.sendOverlayMessage(Component.translatable("metallurgia.anvil.broke")
+                        .withStyle(ChatFormatting.DARK_RED));
                 default -> {}
             }
         }
-        if (struck && anvil.lastEvent() == ForgingAnvilBlockEntity.StrikeEvent.FORGED && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+        if (struck && anvil.lastEvent() == ForgingAnvilBlockEntity.StrikeEvent.FORGED && player instanceof ServerPlayer serverPlayer) {
             Achievements.award(serverPlayer, "forged");
         }
         if (struck) {
             hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
             // Others see the arm come down on the piece; the smith sees the hammer of the minigame instead.
-            player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
+            player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
         }
         anvil.aimStrike(null);
         return true;
@@ -178,7 +187,7 @@ public class ForgingMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return anvil == null || (!anvil.isRemoved() && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(anvil.getBlockPos())) < 64
+        return anvil == null || (!anvil.isRemoved() && player.distanceToSqr(Vec3.atCenterOf(anvil.getBlockPos())) < 64
                 && SmithHammerItem.isHammer(player.getMainHandItem()));
     }
 }

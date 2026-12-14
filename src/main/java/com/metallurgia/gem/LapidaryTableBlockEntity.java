@@ -1,11 +1,15 @@
 package com.metallurgia.gem;
 
 import com.metallurgia.casting.CastPieces;
+import com.metallurgia.casting.PieceStage;
+import com.metallurgia.forging.Achievements;
+import com.metallurgia.forging.SmithSkill;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModRegistries;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -16,8 +20,10 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -99,17 +105,17 @@ public class LapidaryTableBlockEntity extends BlockEntity {
     private Component deliver(ServerLevel level, Player player) {
         int cost = Gems.cost(level.registryAccess(), cutId());
         double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 1.05, z = worldPosition.getZ() + 0.5;
-        purity = Gems.cutPurity(purity, com.metallurgia.forging.SmithSkill.level(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY));
+        purity = Gems.cutPurity(purity, SmithSkill.level(player, SmithSkill.Craft.LAPIDARY));
         ItemStack piece = CastPieces.cold(gem, ModRegistries.shapeKey(cutId()));
         piece.set(ModDataComponents.PURITY.get(), purity);
-        piece.set(ModDataComponents.PIECE_STAGE.get(), com.metallurgia.casting.PieceStage.FORGED); // cutting works a gem like the anvil works metal
+        piece.set(ModDataComponents.PIECE_STAGE.get(), PieceStage.FORGED); // cutting works a gem like the anvil works metal
         Containers.dropItemStack(level, x, y, z, piece);
         level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 1.2F);
         Component done = Component.translatable("lapidary.metallurgia.done", cutName(), purity);
-        com.metallurgia.forging.SmithSkill.addXp(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY, 2 + purity / 10);
-        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-            com.metallurgia.forging.Achievements.award(serverPlayer, "gem");
-            if (purity >= 95) com.metallurgia.forging.Achievements.award(serverPlayer, "flawless");
+        SmithSkill.addXp(player, SmithSkill.Craft.LAPIDARY, 2 + purity / 10);
+        if (player instanceof ServerPlayer serverPlayer) {
+            Achievements.award(serverPlayer, "gem");
+            if (purity >= 95) Achievements.award(serverPlayer, "flawless");
         }
         gems -= cost;
         if (gems == 0) gem = null;
@@ -135,14 +141,14 @@ public class LapidaryTableBlockEntity extends BlockEntity {
         Metal kind = gem;
         gems -= cost;
         if (gems == 0) gem = null;
-        if (back > 0) player.getInventory().placeItemBackInInventory(new ItemStack(Gems.rough(kind), back), net.minecraft.util.Prediction.SERVER_ONLY);
+        if (back > 0) player.getInventory().placeItemBackInInventory(new ItemStack(Gems.rough(kind), back), Prediction.SERVER_ONLY);
         level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 0.6F);
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Gems.rough(kind)), worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
                 worldPosition.getZ() + 0.5, 16, 0.2, 0.05, 0.2, 0.12);
-        com.metallurgia.forging.SmithSkill.addXp(player, com.metallurgia.forging.SmithSkill.Craft.LAPIDARY, 1);
+        SmithSkill.addXp(player, SmithSkill.Craft.LAPIDARY, 1);
         resetCut();
         changed();
-        return Component.translatable("lapidary.metallurgia.broke", back).withStyle(net.minecraft.ChatFormatting.RED);
+        return Component.translatable("lapidary.metallurgia.broke", back).withStyle(ChatFormatting.RED);
     }
 
     @Override
