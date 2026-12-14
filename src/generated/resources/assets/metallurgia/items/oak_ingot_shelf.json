@@ -1,19 +1,19 @@
 {
   "model": {
     "type": "minecraft:select",
-    "property": "minecraft:display_context",
     "cases": [
       {
-        "when": "gui",
         "model": {
           "type": "minecraft:model",
           "model": "metallurgia:item/display_icons_v70/oak_ingot_shelf"
-        }
+        },
+        "when": "gui"
       }
     ],
     "fallback": {
       "type": "minecraft:model",
       "model": "metallurgia:block/oak_ingot_shelf"
-    }
+    },
+    "property": "minecraft:display_context"
   }
 }

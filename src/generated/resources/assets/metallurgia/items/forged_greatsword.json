@@ -1,1 +1,853 @@
-{"model":{"type":"minecraft:select","cases":[{"model":{"type":"minecraft:model","model":"metallurgia:item/forged/greatsword_icon","tints":[{"type":"minecraft:constant","value":-1},{"type":"minecraft:custom_model_data","default":10526880}]},"when":"gui"}],"fallback":{"type":"minecraft:select","cases":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tin/greatsword"},"when":"tin"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/lead/greatsword"},"when":"lead"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/zinc/greatsword"},"when":"zinc"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/silver/greatsword"},"when":"silver"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/nickel/greatsword"},"when":"nickel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/cobalt/greatsword"},"when":"cobalt"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/titanium/greatsword"},"when":"titanium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/platinum/greatsword"},"when":"platinum"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/brasanium/greatsword"},"when":"brasanium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/umbralium/greatsword"},"when":"umbralium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tungsten/greatsword"},"when":"tungsten"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astralium/greatsword"},"when":"astralium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/chromium/greatsword"},"when":"chromium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/bismuth/greatsword"},"when":"bismuth"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/orichalcum/greatsword"},"when":"orichalcum"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/mithril/greatsword"},"when":"mithril"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/adamantite/greatsword"},"when":"adamantite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/luminium/greatsword"},"when":"luminium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ignite/greatsword"},"when":"ignite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacite/greatsword"},"when":"glacite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/umbrite/greatsword"},"when":"umbrite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solarite/greatsword"},"when":"solarite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/fulgurite/greatsword"},"when":"fulgurite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/abyssite/greatsword"},"when":"abyssite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/resolvite/greatsword"},"when":"resolvite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/couragite/greatsword"},"when":"couragite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/furorite/greatsword"},"when":"furorite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/esperite/greatsword"},"when":"esperite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/gold/greatsword"},"when":"gold"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/copper/greatsword"},"when":"copper"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/greatsword"},"when":"iron"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/bronze/greatsword"},"when":"bronze"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/brass/greatsword"},"when":"brass"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/electrum/greatsword"},"when":"electrum"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/steel/greatsword"},"when":"steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/nickel_steel/greatsword"},"when":"nickel_steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tungsten_carbide/greatsword"},"when":"tungsten_carbide"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/aurorite/greatsword"},"when":"aurorite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/stainless_steel/greatsword"},"when":"stainless_steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/damascus_steel/greatsword"},"when":"damascus_steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/vaporite/greatsword"},"when":"vaporite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/eclipsite/greatsword"},"when":"eclipsite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tempestite/greatsword"},"when":"tempestite"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astral_crystal/greatsword_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astral_crystal/greatsword_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astral_crystal/greatsword_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astral_crystal/greatsword_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/astral_crystal/greatsword"},"property":"metallurgia:visual_cycle"},"when":"astral_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/animic_crystal/greatsword_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/animic_crystal/greatsword_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/animic_crystal/greatsword_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/animic_crystal/greatsword_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/animic_crystal/greatsword"},"property":"metallurgia:visual_cycle"},"when":"animic_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/prismatic_crystal/greatsword_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/prismatic_crystal/greatsword_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/prismatic_crystal/greatsword_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/prismatic_crystal/greatsword_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/prismatic_crystal/greatsword"},"property":"metallurgia:visual_cycle"},"when":"prismatic_crystal"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ascendite/greatsword"},"when":"ascendite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/valorite/greatsword"},"when":"valorite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/cataclysmite/greatsword"},"when":"cataclysmite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/infernite/greatsword"},"when":"infernite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/jade/greatsword"},"when":"jade"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ruby/greatsword"},"when":"ruby"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/sapphire/greatsword"},"when":"sapphire"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/topaz/greatsword"},"when":"topaz"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/emerald/greatsword"},"when":"emerald"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/amethyst/greatsword"},"when":"amethyst"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/quartz/greatsword"},"when":"quartz"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/greatsword_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/greatsword_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/greatsword_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/greatsword_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/greatsword"},"property":"metallurgia:visual_cycle"},"when":"ethereal_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/greatsword_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/greatsword_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/greatsword_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/greatsword_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/greatsword"},"property":"metallurgia:visual_cycle"},"when":"blood_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/greatsword_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/greatsword_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/greatsword_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/greatsword_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/greatsword"},"property":"metallurgia:visual_cycle"},"when":"void_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/greatsword_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/greatsword_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/greatsword_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/greatsword_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/greatsword"},"property":"metallurgia:visual_cycle"},"when":"solar_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/greatsword_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/greatsword_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/greatsword_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/greatsword_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/greatsword"},"property":"metallurgia:visual_cycle"},"when":"glacial_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/greatsword_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/greatsword_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/greatsword_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/greatsword_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/greatsword"},"property":"metallurgia:visual_cycle"},"when":"spirit_crystal"},{"when":"cindrite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/cindrite/greatsword"}},{"when":"basaltium","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/basaltium/greatsword"}},{"when":"magmarite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/magmarite/greatsword"}},{"when":"crimsonite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/crimsonite/greatsword"}},{"when":"warpite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/warpite/greatsword"}},{"when":"lamentite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/lamentite/greatsword"}},{"when":"pyrolite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/pyrolite/greatsword"}},{"when":"necrosite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/necrosite/greatsword"}},{"when":"spectrite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spectrite/greatsword"}},{"when":"tartarite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tartarite/greatsword"}}],"component":"metallurgia:cast_metal","fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/greatsword"},"property":"minecraft:component"},"property":"minecraft:display_context"}}
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged/greatsword_icon",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": 10526880
+            }
+          ]
+        },
+        "when": "gui"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tin/greatsword"
+          },
+          "when": "tin"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lead/greatsword"
+          },
+          "when": "lead"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/zinc/greatsword"
+          },
+          "when": "zinc"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/silver/greatsword"
+          },
+          "when": "silver"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel/greatsword"
+          },
+          "when": "nickel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cobalt/greatsword"
+          },
+          "when": "cobalt"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/titanium/greatsword"
+          },
+          "when": "titanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/platinum/greatsword"
+          },
+          "when": "platinum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brasanium/greatsword"
+          },
+          "when": "brasanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbralium/greatsword"
+          },
+          "when": "umbralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten/greatsword"
+          },
+          "when": "tungsten"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/astralium/greatsword"
+          },
+          "when": "astralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chromium/greatsword"
+          },
+          "when": "chromium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bismuth/greatsword"
+          },
+          "when": "bismuth"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/orichalcum/greatsword"
+          },
+          "when": "orichalcum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/mithril/greatsword"
+          },
+          "when": "mithril"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/adamantite/greatsword"
+          },
+          "when": "adamantite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/luminium/greatsword"
+          },
+          "when": "luminium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ignite/greatsword"
+          },
+          "when": "ignite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacite/greatsword"
+          },
+          "when": "glacite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbrite/greatsword"
+          },
+          "when": "umbrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solarite/greatsword"
+          },
+          "when": "solarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/fulgurite/greatsword"
+          },
+          "when": "fulgurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/abyssite/greatsword"
+          },
+          "when": "abyssite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/resolvite/greatsword"
+          },
+          "when": "resolvite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/couragite/greatsword"
+          },
+          "when": "couragite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/furorite/greatsword"
+          },
+          "when": "furorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/esperite/greatsword"
+          },
+          "when": "esperite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gold/greatsword"
+          },
+          "when": "gold"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/copper/greatsword"
+          },
+          "when": "copper"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/greatsword"
+          },
+          "when": "iron"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bronze/greatsword"
+          },
+          "when": "bronze"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brass/greatsword"
+          },
+          "when": "brass"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/electrum/greatsword"
+          },
+          "when": "electrum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/steel/greatsword"
+          },
+          "when": "steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel_steel/greatsword"
+          },
+          "when": "nickel_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten_carbide/greatsword"
+          },
+          "when": "tungsten_carbide"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/aurorite/greatsword"
+          },
+          "when": "aurorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stainless_steel/greatsword"
+          },
+          "when": "stainless_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/damascus_steel/greatsword"
+          },
+          "when": "damascus_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/vaporite/greatsword"
+          },
+          "when": "vaporite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/eclipsite/greatsword"
+          },
+          "when": "eclipsite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tempestite/greatsword"
+          },
+          "when": "tempestite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/greatsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/greatsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/greatsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/greatsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/astral_crystal/greatsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "astral_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/greatsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/greatsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/greatsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/greatsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/animic_crystal/greatsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "animic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/greatsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/greatsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/greatsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/greatsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/prismatic_crystal/greatsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "prismatic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ascendite/greatsword"
+          },
+          "when": "ascendite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/valorite/greatsword"
+          },
+          "when": "valorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cataclysmite/greatsword"
+          },
+          "when": "cataclysmite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/infernite/greatsword"
+          },
+          "when": "infernite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/jade/greatsword"
+          },
+          "when": "jade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ruby/greatsword"
+          },
+          "when": "ruby"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/sapphire/greatsword"
+          },
+          "when": "sapphire"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/topaz/greatsword"
+          },
+          "when": "topaz"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/emerald/greatsword"
+          },
+          "when": "emerald"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/amethyst/greatsword"
+          },
+          "when": "amethyst"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/quartz/greatsword"
+          },
+          "when": "quartz"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/greatsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/greatsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/greatsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/greatsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/ethereal_crystal/greatsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "ethereal_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/greatsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/greatsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/greatsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/greatsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/blood_crystal/greatsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "blood_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/greatsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/greatsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/greatsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/greatsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/void_crystal/greatsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "void_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/greatsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/greatsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/greatsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/greatsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/solar_crystal/greatsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "solar_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/greatsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/greatsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/greatsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/greatsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/glacial_crystal/greatsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "glacial_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/greatsword_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/greatsword_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/greatsword_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/greatsword_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/spirit_crystal/greatsword"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "spirit_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cindrite/greatsword"
+          },
+          "when": "cindrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/basaltium/greatsword"
+          },
+          "when": "basaltium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/magmarite/greatsword"
+          },
+          "when": "magmarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/crimsonite/greatsword"
+          },
+          "when": "crimsonite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/warpite/greatsword"
+          },
+          "when": "warpite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lamentite/greatsword"
+          },
+          "when": "lamentite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/pyrolite/greatsword"
+          },
+          "when": "pyrolite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/necrosite/greatsword"
+          },
+          "when": "necrosite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/spectrite/greatsword"
+          },
+          "when": "spectrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tartarite/greatsword"
+          },
+          "when": "tartarite"
+        }
+      ],
+      "component": "metallurgia:cast_metal",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/weapons/iron/greatsword"
+      },
+      "property": "minecraft:component"
+    },
+    "property": "minecraft:display_context"
+  }
+}

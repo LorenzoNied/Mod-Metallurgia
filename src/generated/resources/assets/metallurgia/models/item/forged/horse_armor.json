@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "metallurgia:item/forged/horse_armor"
-  }
-}

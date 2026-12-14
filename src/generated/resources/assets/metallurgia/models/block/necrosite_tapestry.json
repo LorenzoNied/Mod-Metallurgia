@@ -1,7 +1,7 @@
 {
-  "parent": "metallurgia:block/display/tapestry",
+  "parent": "metallurgia:block/mineral_v51/tapestry_6",
   "textures": {
-    "cloth": "metallurgia:block/necrosite_tapestry",
-    "rod": "metallurgia:block/necrosite_block"
+    "cloth": "metallurgia:block/mineral_v51/banners/necrosite",
+    "rod": "metallurgia:block/mineral_v51/storage/necrosite"
   }
 }

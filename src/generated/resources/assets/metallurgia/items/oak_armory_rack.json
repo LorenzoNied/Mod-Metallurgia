@@ -1,19 +1,19 @@
 {
   "model": {
     "type": "minecraft:select",
-    "property": "minecraft:display_context",
     "cases": [
       {
-        "when": "gui",
         "model": {
           "type": "minecraft:model",
           "model": "metallurgia:item/display_icons_v71/oak_armory_rack"
-        }
+        },
+        "when": "gui"
       }
     ],
     "fallback": {
       "type": "minecraft:model",
       "model": "metallurgia:block/oak_armory_rack"
-    }
+    },
+    "property": "minecraft:display_context"
   }
 }

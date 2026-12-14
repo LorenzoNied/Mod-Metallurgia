@@ -1,1 +1,751 @@
-{"model":{"type":"minecraft:select","cases":[{"model":{"type":"minecraft:model","model":"metallurgia:item/forged/axe_icon","tints":[{"type":"minecraft:constant","value":-1},{"type":"minecraft:custom_model_data","default":10526880}]},"when":"gui"}],"fallback":{"type":"minecraft:select","cases":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tin/axe"},"when":"tin"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/lead/axe"},"when":"lead"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/zinc/axe"},"when":"zinc"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/silver/axe"},"when":"silver"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/nickel/axe"},"when":"nickel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/cobalt/axe"},"when":"cobalt"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/titanium/axe"},"when":"titanium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/platinum/axe"},"when":"platinum"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/brasanium/axe"},"when":"brasanium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/umbralium/axe"},"when":"umbralium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tungsten/axe"},"when":"tungsten"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astralium/axe"},"when":"astralium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/chromium/axe"},"when":"chromium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/bismuth/axe"},"when":"bismuth"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/orichalcum/axe"},"when":"orichalcum"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/mithril/axe"},"when":"mithril"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/adamantite/axe"},"when":"adamantite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/luminium/axe"},"when":"luminium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ignite/axe"},"when":"ignite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacite/axe"},"when":"glacite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/umbrite/axe"},"when":"umbrite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solarite/axe"},"when":"solarite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/fulgurite/axe"},"when":"fulgurite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/abyssite/axe"},"when":"abyssite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/resolvite/axe"},"when":"resolvite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/couragite/axe"},"when":"couragite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/furorite/axe"},"when":"furorite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/esperite/axe"},"when":"esperite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/gold/axe"},"when":"gold"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/copper/axe"},"when":"copper"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/axe"},"when":"iron"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/bronze/axe"},"when":"bronze"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/brass/axe"},"when":"brass"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/electrum/axe"},"when":"electrum"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/steel/axe"},"when":"steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/nickel_steel/axe"},"when":"nickel_steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tungsten_carbide/axe"},"when":"tungsten_carbide"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/aurorite/axe"},"when":"aurorite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/stainless_steel/axe"},"when":"stainless_steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/damascus_steel/axe"},"when":"damascus_steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/vaporite/axe"},"when":"vaporite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/eclipsite/axe"},"when":"eclipsite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tempestite/axe"},"when":"tempestite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/axe"},"when":"astral_crystal"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/axe"},"when":"animic_crystal"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/axe"},"when":"prismatic_crystal"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/axe"},"when":"ascendite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/axe"},"when":"valorite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/axe"},"when":"cataclysmite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/axe"},"when":"infernite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/jade/axe"},"when":"jade"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ruby/axe"},"when":"ruby"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/sapphire/axe"},"when":"sapphire"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/topaz/axe"},"when":"topaz"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/emerald/axe"},"when":"emerald"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/amethyst/axe"},"when":"amethyst"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/quartz/axe"},"when":"quartz"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/axe_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/axe_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/axe_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/axe_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/axe"},"property":"metallurgia:visual_cycle"},"when":"ethereal_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/axe_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/axe_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/axe_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/axe_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/axe"},"property":"metallurgia:visual_cycle"},"when":"blood_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/axe_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/axe_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/axe_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/axe_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/axe"},"property":"metallurgia:visual_cycle"},"when":"void_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/axe_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/axe_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/axe_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/axe_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/axe"},"property":"metallurgia:visual_cycle"},"when":"solar_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/axe_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/axe_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/axe_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/axe_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/axe"},"property":"metallurgia:visual_cycle"},"when":"glacial_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/axe_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/axe_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/axe_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/axe_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/axe"},"property":"metallurgia:visual_cycle"},"when":"spirit_crystal"},{"when":"cindrite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/cindrite/axe"}},{"when":"basaltium","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/basaltium/axe"}},{"when":"magmarite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/magmarite/axe"}},{"when":"crimsonite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/crimsonite/axe"}},{"when":"warpite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/warpite/axe"}},{"when":"lamentite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/lamentite/axe"}},{"when":"pyrolite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/pyrolite/axe"}},{"when":"necrosite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/necrosite/axe"}},{"when":"spectrite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spectrite/axe"}},{"when":"tartarite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tartarite/axe"}}],"component":"metallurgia:cast_metal","fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/axe"},"property":"minecraft:component"},"property":"minecraft:display_context"}}
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged/axe_icon",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": 10526880
+            }
+          ]
+        },
+        "when": "gui"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tin/axe"
+          },
+          "when": "tin"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lead/axe"
+          },
+          "when": "lead"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/zinc/axe"
+          },
+          "when": "zinc"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/silver/axe"
+          },
+          "when": "silver"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel/axe"
+          },
+          "when": "nickel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cobalt/axe"
+          },
+          "when": "cobalt"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/titanium/axe"
+          },
+          "when": "titanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/platinum/axe"
+          },
+          "when": "platinum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brasanium/axe"
+          },
+          "when": "brasanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbralium/axe"
+          },
+          "when": "umbralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten/axe"
+          },
+          "when": "tungsten"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/astralium/axe"
+          },
+          "when": "astralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chromium/axe"
+          },
+          "when": "chromium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bismuth/axe"
+          },
+          "when": "bismuth"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/orichalcum/axe"
+          },
+          "when": "orichalcum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/mithril/axe"
+          },
+          "when": "mithril"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/adamantite/axe"
+          },
+          "when": "adamantite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/luminium/axe"
+          },
+          "when": "luminium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ignite/axe"
+          },
+          "when": "ignite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacite/axe"
+          },
+          "when": "glacite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbrite/axe"
+          },
+          "when": "umbrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solarite/axe"
+          },
+          "when": "solarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/fulgurite/axe"
+          },
+          "when": "fulgurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/abyssite/axe"
+          },
+          "when": "abyssite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/resolvite/axe"
+          },
+          "when": "resolvite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/couragite/axe"
+          },
+          "when": "couragite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/furorite/axe"
+          },
+          "when": "furorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/esperite/axe"
+          },
+          "when": "esperite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gold/axe"
+          },
+          "when": "gold"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/copper/axe"
+          },
+          "when": "copper"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/axe"
+          },
+          "when": "iron"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bronze/axe"
+          },
+          "when": "bronze"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brass/axe"
+          },
+          "when": "brass"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/electrum/axe"
+          },
+          "when": "electrum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/steel/axe"
+          },
+          "when": "steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel_steel/axe"
+          },
+          "when": "nickel_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten_carbide/axe"
+          },
+          "when": "tungsten_carbide"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/aurorite/axe"
+          },
+          "when": "aurorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stainless_steel/axe"
+          },
+          "when": "stainless_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/damascus_steel/axe"
+          },
+          "when": "damascus_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/vaporite/axe"
+          },
+          "when": "vaporite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/eclipsite/axe"
+          },
+          "when": "eclipsite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tempestite/axe"
+          },
+          "when": "tempestite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/axe"
+          },
+          "when": "astral_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/axe"
+          },
+          "when": "animic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/axe"
+          },
+          "when": "prismatic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/axe"
+          },
+          "when": "ascendite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/axe"
+          },
+          "when": "valorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/axe"
+          },
+          "when": "cataclysmite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/axe"
+          },
+          "when": "infernite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/jade/axe"
+          },
+          "when": "jade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ruby/axe"
+          },
+          "when": "ruby"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/sapphire/axe"
+          },
+          "when": "sapphire"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/topaz/axe"
+          },
+          "when": "topaz"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/emerald/axe"
+          },
+          "when": "emerald"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/amethyst/axe"
+          },
+          "when": "amethyst"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/quartz/axe"
+          },
+          "when": "quartz"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/axe_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/axe_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/axe_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/axe_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/ethereal_crystal/axe"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "ethereal_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/axe_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/axe_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/axe_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/axe_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/blood_crystal/axe"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "blood_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/axe_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/axe_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/axe_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/axe_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/void_crystal/axe"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "void_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/axe_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/axe_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/axe_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/axe_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/solar_crystal/axe"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "solar_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/axe_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/axe_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/axe_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/axe_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/glacial_crystal/axe"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "glacial_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/axe_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/axe_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/axe_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/axe_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/spirit_crystal/axe"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "spirit_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cindrite/axe"
+          },
+          "when": "cindrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/basaltium/axe"
+          },
+          "when": "basaltium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/magmarite/axe"
+          },
+          "when": "magmarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/crimsonite/axe"
+          },
+          "when": "crimsonite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/warpite/axe"
+          },
+          "when": "warpite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lamentite/axe"
+          },
+          "when": "lamentite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/pyrolite/axe"
+          },
+          "when": "pyrolite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/necrosite/axe"
+          },
+          "when": "necrosite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/spectrite/axe"
+          },
+          "when": "spectrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tartarite/axe"
+          },
+          "when": "tartarite"
+        }
+      ],
+      "component": "metallurgia:cast_metal",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/weapons/iron/axe"
+      },
+      "property": "minecraft:component"
+    },
+    "property": "minecraft:display_context"
+  }
+}

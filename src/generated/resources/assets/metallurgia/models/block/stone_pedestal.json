@@ -2,8 +2,6 @@
   "parent": "metallurgia:block/display/pedestal",
   "textures": {
     "stone": "metallurgia:block/display_v70/stone",
-    "top": "metallurgia:block/display_v70/stone",
-    "base": "metallurgia:block/display_v70/stone",
-    "glass": "metallurgia:block/display_v70/glass"
+    "top": "metallurgia:block/display_v70/stone"
   }
 }

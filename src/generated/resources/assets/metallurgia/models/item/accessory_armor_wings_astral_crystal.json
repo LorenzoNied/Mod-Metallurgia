@@ -1,1 +1,6 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"metallurgia:item/accessory_armor_wings_astral_crystal"}}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "metallurgia:item/accessory_armor_wings_astral_crystal"
+  }
+}

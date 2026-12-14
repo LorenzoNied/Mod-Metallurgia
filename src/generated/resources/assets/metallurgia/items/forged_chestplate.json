@@ -4,6 +4,80 @@
     "cases": [
       {
         "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/cindrite/chestplate"
+              },
+              "when": "cindrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/basaltium/chestplate"
+              },
+              "when": "basaltium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/magmarite/chestplate"
+              },
+              "when": "magmarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/crimsonite/chestplate"
+              },
+              "when": "crimsonite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/warpite/chestplate"
+              },
+              "when": "warpite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/lamentite/chestplate"
+              },
+              "when": "lamentite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/pyrolite/chestplate"
+              },
+              "when": "pyrolite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/necrosite/chestplate"
+              },
+              "when": "necrosite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/spectrite/chestplate"
+              },
+              "when": "spectrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/tartarite/chestplate"
+              },
+              "when": "tartarite"
+            }
+          ],
+          "component": "metallurgia:cast_metal",
           "fallback": {
             "type": "minecraft:model",
             "model": "metallurgia:item/forged/chestplate_icon",
@@ -18,81 +92,7 @@
               }
             ]
           },
-          "property": "minecraft:component",
-          "component": "metallurgia:cast_metal",
-          "cases": [
-            {
-              "when": "cindrite",
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/voxel_v4/cindrite/chestplate"
-              }
-            },
-            {
-              "when": "basaltium",
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/voxel_v4/basaltium/chestplate"
-              }
-            },
-            {
-              "when": "magmarite",
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/voxel_v4/magmarite/chestplate"
-              }
-            },
-            {
-              "when": "crimsonite",
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/voxel_v4/crimsonite/chestplate"
-              }
-            },
-            {
-              "when": "warpite",
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/voxel_v4/warpite/chestplate"
-              }
-            },
-            {
-              "when": "lamentite",
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/voxel_v4/lamentite/chestplate"
-              }
-            },
-            {
-              "when": "pyrolite",
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/voxel_v4/pyrolite/chestplate"
-              }
-            },
-            {
-              "when": "necrosite",
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/voxel_v4/necrosite/chestplate"
-              }
-            },
-            {
-              "when": "spectrite",
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/voxel_v4/spectrite/chestplate"
-              }
-            },
-            {
-              "when": "tartarite",
-              "model": {
-                "type": "minecraft:model",
-                "model": "metallurgia:item/voxel_v4/tartarite/chestplate"
-              }
-            }
-          ],
-          "type": "minecraft:select"
+          "property": "minecraft:component"
         },
         "when": "gui"
       }

@@ -190,6 +190,8 @@ public class ModRecipeProvider extends RecipeProvider {
         metalworking(ModItems.CRUSHER.get(), 1).row("SFFS").row("SIIS").row("SSSS")
                 .key('S', Items.COBBLESTONE).key('F', Items.FLINT).key('I', Items.IRON_INGOT).save("crusher");
         metalworking(ModItems.BRASANIUM_DUST.get(), 2).add(ModItems.RAW.get(Metal.BRASANIUM).get(), 1).save("brasanium_dust");
+        metalworking(ModItems.COAL_DUST.get(), 2).add(Items.COAL, 1).save("coal_dust_from_coal");
+        metalworking(ModItems.COAL_DUST.get(), 2).add(Items.CHARCOAL, 1).save("coal_dust_from_charcoal");
 
         // Air for the fire.
         metalworking(ModItems.BELLOWS.get(), 1).row("PPPP").row("LLLL").row("PPPP")
@@ -349,6 +351,7 @@ public class ModRecipeProvider extends RecipeProvider {
         // Carbon for steel and tungsten carbide: 1 coal or charcoal = 10 mB.
         melting("coal", Items.COAL, Metal.CARBON, 10);
         melting("charcoal", Items.CHARCOAL, Metal.CARBON, 10);
+        melting("coal_dust", ModItems.COAL_DUST.get(), Metal.CARBON, 10);
         vanillaMelting(Metal.IRON, Items.IRON_INGOT, Items.RAW_IRON);
         vanillaMelting(Metal.GOLD, Items.GOLD_INGOT, Items.RAW_GOLD);
         vanillaMelting(Metal.COPPER, Items.COPPER_INGOT, Items.RAW_COPPER);

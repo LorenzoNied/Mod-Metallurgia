@@ -1,1 +1,853 @@
-{"model":{"type":"minecraft:select","cases":[{"model":{"type":"minecraft:model","model":"metallurgia:item/forged/dagger_icon","tints":[{"type":"minecraft:constant","value":-1},{"type":"minecraft:custom_model_data","default":10526880}]},"when":"gui"}],"fallback":{"type":"minecraft:select","cases":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tin/dagger"},"when":"tin"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/lead/dagger"},"when":"lead"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/zinc/dagger"},"when":"zinc"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/silver/dagger"},"when":"silver"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/nickel/dagger"},"when":"nickel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/cobalt/dagger"},"when":"cobalt"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/titanium/dagger"},"when":"titanium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/platinum/dagger"},"when":"platinum"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/brasanium/dagger"},"when":"brasanium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/umbralium/dagger"},"when":"umbralium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tungsten/dagger"},"when":"tungsten"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astralium/dagger"},"when":"astralium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/chromium/dagger"},"when":"chromium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/bismuth/dagger"},"when":"bismuth"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/orichalcum/dagger"},"when":"orichalcum"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/mithril/dagger"},"when":"mithril"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/adamantite/dagger"},"when":"adamantite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/luminium/dagger"},"when":"luminium"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ignite/dagger"},"when":"ignite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacite/dagger"},"when":"glacite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/umbrite/dagger"},"when":"umbrite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solarite/dagger"},"when":"solarite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/fulgurite/dagger"},"when":"fulgurite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/abyssite/dagger"},"when":"abyssite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/resolvite/dagger"},"when":"resolvite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/couragite/dagger"},"when":"couragite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/furorite/dagger"},"when":"furorite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/esperite/dagger"},"when":"esperite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/gold/dagger"},"when":"gold"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/copper/dagger"},"when":"copper"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/dagger"},"when":"iron"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/bronze/dagger"},"when":"bronze"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/brass/dagger"},"when":"brass"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/electrum/dagger"},"when":"electrum"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/steel/dagger"},"when":"steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/nickel_steel/dagger"},"when":"nickel_steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tungsten_carbide/dagger"},"when":"tungsten_carbide"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/aurorite/dagger"},"when":"aurorite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/stainless_steel/dagger"},"when":"stainless_steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/damascus_steel/dagger"},"when":"damascus_steel"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/vaporite/dagger"},"when":"vaporite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/eclipsite/dagger"},"when":"eclipsite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tempestite/dagger"},"when":"tempestite"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astral_crystal/dagger_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astral_crystal/dagger_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astral_crystal/dagger_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/astral_crystal/dagger_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/astral_crystal/dagger"},"property":"metallurgia:visual_cycle"},"when":"astral_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/animic_crystal/dagger_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/animic_crystal/dagger_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/animic_crystal/dagger_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/animic_crystal/dagger_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/animic_crystal/dagger"},"property":"metallurgia:visual_cycle"},"when":"animic_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/prismatic_crystal/dagger_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/prismatic_crystal/dagger_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/prismatic_crystal/dagger_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/prismatic_crystal/dagger_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/prismatic_crystal/dagger"},"property":"metallurgia:visual_cycle"},"when":"prismatic_crystal"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ascendite/dagger"},"when":"ascendite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/valorite/dagger"},"when":"valorite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/cataclysmite/dagger"},"when":"cataclysmite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/infernite/dagger"},"when":"infernite"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/jade/dagger"},"when":"jade"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ruby/dagger"},"when":"ruby"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/sapphire/dagger"},"when":"sapphire"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/topaz/dagger"},"when":"topaz"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/emerald/dagger"},"when":"emerald"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/amethyst/dagger"},"when":"amethyst"},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/quartz/dagger"},"when":"quartz"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/dagger_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/dagger_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/dagger_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/dagger_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/ethereal_crystal/dagger"},"property":"metallurgia:visual_cycle"},"when":"ethereal_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/dagger_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/dagger_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/dagger_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/dagger_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/blood_crystal/dagger"},"property":"metallurgia:visual_cycle"},"when":"blood_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/dagger_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/dagger_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/dagger_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/dagger_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/void_crystal/dagger"},"property":"metallurgia:visual_cycle"},"when":"void_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/dagger_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/dagger_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/dagger_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/dagger_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/solar_crystal/dagger"},"property":"metallurgia:visual_cycle"},"when":"solar_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/dagger_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/dagger_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/dagger_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/dagger_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/glacial_crystal/dagger"},"property":"metallurgia:visual_cycle"},"when":"glacial_crystal"},{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/dagger_phase0"},"threshold":0.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/dagger_phase1"},"threshold":4.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/dagger_phase2"},"threshold":8.0},{"model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/dagger_phase3"},"threshold":12.0}],"fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/spirit_crystal/dagger"},"property":"metallurgia:visual_cycle"},"when":"spirit_crystal"},{"when":"cindrite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/cindrite/dagger"}},{"when":"basaltium","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/basaltium/dagger"}},{"when":"magmarite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/magmarite/dagger"}},{"when":"crimsonite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/crimsonite/dagger"}},{"when":"warpite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/warpite/dagger"}},{"when":"lamentite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/lamentite/dagger"}},{"when":"pyrolite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/pyrolite/dagger"}},{"when":"necrosite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/necrosite/dagger"}},{"when":"spectrite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/spectrite/dagger"}},{"when":"tartarite","model":{"type":"minecraft:model","model":"metallurgia:item/weapons/tartarite/dagger"}}],"component":"metallurgia:cast_metal","fallback":{"type":"minecraft:model","model":"metallurgia:item/weapons/iron/dagger"},"property":"minecraft:component"},"property":"minecraft:display_context"}}
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/forged/dagger_icon",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": 10526880
+            }
+          ]
+        },
+        "when": "gui"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tin/dagger"
+          },
+          "when": "tin"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lead/dagger"
+          },
+          "when": "lead"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/zinc/dagger"
+          },
+          "when": "zinc"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/silver/dagger"
+          },
+          "when": "silver"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel/dagger"
+          },
+          "when": "nickel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cobalt/dagger"
+          },
+          "when": "cobalt"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/titanium/dagger"
+          },
+          "when": "titanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/platinum/dagger"
+          },
+          "when": "platinum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brasanium/dagger"
+          },
+          "when": "brasanium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbralium/dagger"
+          },
+          "when": "umbralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten/dagger"
+          },
+          "when": "tungsten"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/astralium/dagger"
+          },
+          "when": "astralium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chromium/dagger"
+          },
+          "when": "chromium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bismuth/dagger"
+          },
+          "when": "bismuth"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/orichalcum/dagger"
+          },
+          "when": "orichalcum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/mithril/dagger"
+          },
+          "when": "mithril"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/adamantite/dagger"
+          },
+          "when": "adamantite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/luminium/dagger"
+          },
+          "when": "luminium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ignite/dagger"
+          },
+          "when": "ignite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/glacite/dagger"
+          },
+          "when": "glacite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/umbrite/dagger"
+          },
+          "when": "umbrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/solarite/dagger"
+          },
+          "when": "solarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/fulgurite/dagger"
+          },
+          "when": "fulgurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/abyssite/dagger"
+          },
+          "when": "abyssite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/resolvite/dagger"
+          },
+          "when": "resolvite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/couragite/dagger"
+          },
+          "when": "couragite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/furorite/dagger"
+          },
+          "when": "furorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/esperite/dagger"
+          },
+          "when": "esperite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gold/dagger"
+          },
+          "when": "gold"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/copper/dagger"
+          },
+          "when": "copper"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/iron/dagger"
+          },
+          "when": "iron"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/bronze/dagger"
+          },
+          "when": "bronze"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/brass/dagger"
+          },
+          "when": "brass"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/electrum/dagger"
+          },
+          "when": "electrum"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/steel/dagger"
+          },
+          "when": "steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nickel_steel/dagger"
+          },
+          "when": "nickel_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tungsten_carbide/dagger"
+          },
+          "when": "tungsten_carbide"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/aurorite/dagger"
+          },
+          "when": "aurorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stainless_steel/dagger"
+          },
+          "when": "stainless_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/damascus_steel/dagger"
+          },
+          "when": "damascus_steel"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/vaporite/dagger"
+          },
+          "when": "vaporite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/eclipsite/dagger"
+          },
+          "when": "eclipsite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tempestite/dagger"
+          },
+          "when": "tempestite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/dagger_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/dagger_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/dagger_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/astral_crystal/dagger_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/astral_crystal/dagger"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "astral_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/dagger_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/dagger_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/dagger_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/animic_crystal/dagger_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/animic_crystal/dagger"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "animic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/dagger_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/dagger_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/dagger_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/prismatic_crystal/dagger_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/prismatic_crystal/dagger"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "prismatic_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ascendite/dagger"
+          },
+          "when": "ascendite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/valorite/dagger"
+          },
+          "when": "valorite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cataclysmite/dagger"
+          },
+          "when": "cataclysmite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/infernite/dagger"
+          },
+          "when": "infernite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/jade/dagger"
+          },
+          "when": "jade"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/ruby/dagger"
+          },
+          "when": "ruby"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/sapphire/dagger"
+          },
+          "when": "sapphire"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/topaz/dagger"
+          },
+          "when": "topaz"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/emerald/dagger"
+          },
+          "when": "emerald"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/amethyst/dagger"
+          },
+          "when": "amethyst"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/quartz/dagger"
+          },
+          "when": "quartz"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/dagger_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/dagger_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/dagger_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/ethereal_crystal/dagger_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/ethereal_crystal/dagger"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "ethereal_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/dagger_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/dagger_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/dagger_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/blood_crystal/dagger_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/blood_crystal/dagger"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "blood_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/dagger_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/dagger_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/dagger_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/void_crystal/dagger_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/void_crystal/dagger"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "void_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/dagger_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/dagger_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/dagger_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/solar_crystal/dagger_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/solar_crystal/dagger"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "solar_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/dagger_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/dagger_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/dagger_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/glacial_crystal/dagger_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/glacial_crystal/dagger"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "glacial_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/dagger_phase0"
+                },
+                "threshold": 0.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/dagger_phase1"
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/dagger_phase2"
+                },
+                "threshold": 8.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/weapons/spirit_crystal/dagger_phase3"
+                },
+                "threshold": 12.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/spirit_crystal/dagger"
+            },
+            "property": "metallurgia:visual_cycle"
+          },
+          "when": "spirit_crystal"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/cindrite/dagger"
+          },
+          "when": "cindrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/basaltium/dagger"
+          },
+          "when": "basaltium"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/magmarite/dagger"
+          },
+          "when": "magmarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/crimsonite/dagger"
+          },
+          "when": "crimsonite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/warpite/dagger"
+          },
+          "when": "warpite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/lamentite/dagger"
+          },
+          "when": "lamentite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/pyrolite/dagger"
+          },
+          "when": "pyrolite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/necrosite/dagger"
+          },
+          "when": "necrosite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/spectrite/dagger"
+          },
+          "when": "spectrite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/tartarite/dagger"
+          },
+          "when": "tartarite"
+        }
+      ],
+      "component": "metallurgia:cast_metal",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/weapons/iron/dagger"
+      },
+      "property": "minecraft:component"
+    },
+    "property": "minecraft:display_context"
+  }
+}

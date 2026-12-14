@@ -1,19 +1,19 @@
 {
   "model": {
     "type": "minecraft:select",
-    "property": "minecraft:display_context",
     "cases": [
       {
-        "when": "gui",
         "model": {
           "type": "minecraft:model",
           "model": "metallurgia:item/display_icons_v70/spruce_katana_rack"
-        }
+        },
+        "when": "gui"
       }
     ],
     "fallback": {
       "type": "minecraft:model",
       "model": "metallurgia:block/spruce_katana_rack"
-    }
+    },
+    "property": "minecraft:display_context"
   }
 }

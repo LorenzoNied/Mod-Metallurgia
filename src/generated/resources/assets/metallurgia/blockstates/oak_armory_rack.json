@@ -1,22 +1,22 @@
 {
   "variants": {
+    "facing=east,linked=false,rack_part=center": {
+      "model": "metallurgia:block/display/oak_armory_unlinked_v71",
+      "y": 90
+    },
     "facing=east,linked=false,rack_part=left": {
       "model": "metallurgia:block/display/empty_v71",
       "y": 90
     },
-    "facing=east,linked=true,rack_part=left": {
+    "facing=east,linked=false,rack_part=right": {
       "model": "metallurgia:block/display/empty_v71",
-      "y": 90
-    },
-    "facing=east,linked=false,rack_part=center": {
-      "model": "metallurgia:block/display/oak_armory_unlinked_v71",
       "y": 90
     },
     "facing=east,linked=true,rack_part=center": {
       "model": "metallurgia:block/oak_armory_rack",
       "y": 90
     },
-    "facing=east,linked=false,rack_part=right": {
+    "facing=east,linked=true,rack_part=left": {
       "model": "metallurgia:block/display/empty_v71",
       "y": 90
     },
@@ -24,41 +24,41 @@
       "model": "metallurgia:block/display/empty_v71",
       "y": 90
     },
+    "facing=north,linked=false,rack_part=center": {
+      "model": "metallurgia:block/display/oak_armory_unlinked_v71"
+    },
     "facing=north,linked=false,rack_part=left": {
       "model": "metallurgia:block/display/empty_v71"
     },
-    "facing=north,linked=true,rack_part=left": {
+    "facing=north,linked=false,rack_part=right": {
       "model": "metallurgia:block/display/empty_v71"
-    },
-    "facing=north,linked=false,rack_part=center": {
-      "model": "metallurgia:block/display/oak_armory_unlinked_v71"
     },
     "facing=north,linked=true,rack_part=center": {
       "model": "metallurgia:block/oak_armory_rack"
     },
-    "facing=north,linked=false,rack_part=right": {
+    "facing=north,linked=true,rack_part=left": {
       "model": "metallurgia:block/display/empty_v71"
     },
     "facing=north,linked=true,rack_part=right": {
       "model": "metallurgia:block/display/empty_v71"
     },
+    "facing=south,linked=false,rack_part=center": {
+      "model": "metallurgia:block/display/oak_armory_unlinked_v71",
+      "y": 180
+    },
     "facing=south,linked=false,rack_part=left": {
       "model": "metallurgia:block/display/empty_v71",
       "y": 180
     },
-    "facing=south,linked=true,rack_part=left": {
+    "facing=south,linked=false,rack_part=right": {
       "model": "metallurgia:block/display/empty_v71",
-      "y": 180
-    },
-    "facing=south,linked=false,rack_part=center": {
-      "model": "metallurgia:block/display/oak_armory_unlinked_v71",
       "y": 180
     },
     "facing=south,linked=true,rack_part=center": {
       "model": "metallurgia:block/oak_armory_rack",
       "y": 180
     },
-    "facing=south,linked=false,rack_part=right": {
+    "facing=south,linked=true,rack_part=left": {
       "model": "metallurgia:block/display/empty_v71",
       "y": 180
     },
@@ -66,23 +66,23 @@
       "model": "metallurgia:block/display/empty_v71",
       "y": 180
     },
+    "facing=west,linked=false,rack_part=center": {
+      "model": "metallurgia:block/display/oak_armory_unlinked_v71",
+      "y": 270
+    },
     "facing=west,linked=false,rack_part=left": {
       "model": "metallurgia:block/display/empty_v71",
       "y": 270
     },
-    "facing=west,linked=true,rack_part=left": {
+    "facing=west,linked=false,rack_part=right": {
       "model": "metallurgia:block/display/empty_v71",
-      "y": 270
-    },
-    "facing=west,linked=false,rack_part=center": {
-      "model": "metallurgia:block/display/oak_armory_unlinked_v71",
       "y": 270
     },
     "facing=west,linked=true,rack_part=center": {
       "model": "metallurgia:block/oak_armory_rack",
       "y": 270
     },
-    "facing=west,linked=false,rack_part=right": {
+    "facing=west,linked=true,rack_part=left": {
       "model": "metallurgia:block/display/empty_v71",
       "y": 270
     },
