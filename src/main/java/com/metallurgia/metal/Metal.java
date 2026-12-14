@@ -116,13 +116,13 @@ public enum Metal {
     // ---- End metals: only in the End, and they only melt in a crucible in the End (see Crucibles).
     // Above the Nether metals, below the legendary metals; each one a little better than the one before.
     PURPURITE("purpurite", "Purpurite", "Purpurita", 0xA66CC2, MiningTier.ASTRAL, OreBase.END_STONE),          // outer End, where the cities are
-    CHORUSITE("chorusite", "Chorusite", "Corusita", 0xD39AD6, MiningTier.ASTRAL, OreBase.END_STONE),           // chorus forests (End highlands)
-    LEVITITE("levitite", "Levitite", "Levitita", 0xE6DFC0, MiningTier.ASTRAL, OreBase.END_STONE),              // outer End, high up
+    CHORUSITE("chorusite", "Chorusite", "Corusita", 0xE59AC0, MiningTier.ASTRAL, OreBase.END_STONE),           // chorus forests (End highlands)
+    LEVITITE("levitite", "Levitite", "Levitita", 0xBFE6EE, MiningTier.ASTRAL, OreBase.END_STONE),              // outer End, high up
     NEBULITE("nebulite", "Nebulite", "Nebulita", 0x5546B0, MiningTier.ASTRAL, OreBase.END_STONE),              // End midlands
     GRAVITITE("gravitite", "Gravitite", "Gravitita", 0x26223A, MiningTier.LEGENDARY, OreBase.END_STONE),       // End barrens, under the islands
     STELLARITE("stellarite", "Stellarite", "Estelarita", 0xF5DE86, MiningTier.LEGENDARY, OreBase.END_STONE),   // small islands and island tops
     CHRONITE("chronite", "Chronite", "Cronita", 0x3FBFAE, MiningTier.LEGENDARY, OreBase.END_STONE),            // outer End, very rare
-    DRACONITE("draconite", "Draconite", "Draconita", 0xC93FC6, MiningTier.LEGENDARY, OreBase.END_STONE),       // the main island, sealed until the dragon dies
+    DRACONITE("draconite", "Draconite", "Draconita", 0x3A1640, MiningTier.LEGENDARY, OreBase.END_STONE),       // the main island, sealed until the dragon dies
 
     // ---- additives: go into the furnace tank to make alloys, but have no fluid or items of their own ----
     CARBON(Kind.ADDITIVE, "carbon", "Carbon", "Carbono", 0x2B2B2B);

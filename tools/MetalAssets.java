@@ -7,16 +7,16 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 /**
- * Recolors couragite's assets for the 10 Nether metals (gradient map by brightness).
- * Ranks 6-10 keep couragite's shimmer animation and get their accent color in the highlights.
- * Banners come from each metal's reference family (tools/nether_weapon_profiles.py) so the emblems differ.
- * Run: java tools/NetherAssets.java src/main/resources/assets/metallurgia <output dir> <dir with vanilla netherrack.png, basalt_side.png, blackstone.png> <preview png>
- * (then copy the output over src/main/resources/assets/metallurgia).
+ * Recolors couragite's assets for a group of metals (gradient map by brightness): the 10 Nether metals or the 8 End metals.
+ * The strongest of each group keep couragite's shimmer animation and get their accent color in the highlights.
+ * Banners come from another metal's banner so the emblems differ.
+ * Run: java tools/MetalAssets.java <nether|end> src/main/resources/assets/metallurgia <output dir> <dir with vanilla netherrack.png,
+ * basalt_side.png, blackstone.png, end_stone.png> <preview png>   (then copy the output over src/main/resources/assets/metallurgia).
  */
-public class NetherAssets {
+public class MetalAssets {
     record M(String id, int color, int accent, boolean strong, String bannerFrom, String name) {}
 
-    static final List<M> METALS = List.of(
+    static final List<M> NETHER = List.of(
             new M("cindrite", 0x6B625C, 0xFFC780, false, "damascus_steel", "Cinzarita"),
             new M("basaltium", 0x45434E, 0xB4C5EC, false, "tungsten_carbide", "Basaltio"),
             new M("magmarite", 0xE0561B, 0xFFAD38, false, "ignite", "Magmarita"),
@@ -28,12 +28,27 @@ public class NetherAssets {
             new M("spectrite", 0xD8E6F0, 0xC1F8FF, true, "glacite", "Espectrita"),
             new M("tartarite", 0x7A0F0F, 0xFF7860, true, "couragite", "Tartarita"));
 
+    static final List<M> END = List.of(
+            new M("purpurite", 0xA66CC2, 0xE7B8FF, false, "aurorite", "Purpurita"),
+            new M("chorusite", 0xE59AC0, 0xFFD8EC, false, "esperite", "Corusita"),
+            new M("levitite", 0xBFE6EE, 0xF2FFFF, false, "mithril", "Levitita"),
+            new M("nebulite", 0x5546B0, 0xB8A8FF, false, "eclipsite", "Nebulita"),
+            new M("gravitite", 0x26223A, 0x8C7CFF, true, "adamantite", "Gravitita"),
+            new M("stellarite", 0xF5DE86, 0xFFFBE0, true, "fulgurite", "Estelarita"),
+            new M("chronite", 0x3FBFAE, 0xB8FFF2, true, "tempestite", "Cronita"),
+            new M("draconite", 0x3A1640, 0xFF6BF0, true, "infernite", "Draconita"));
+
+    static List<M> METALS;
+
     static Path src, out;
 
     public static void main(String[] a) throws Exception {
-        src = Path.of(a[0]);
-        out = Path.of(a[1]);
-        Path vanilla = Path.of(a[2]);
+        boolean end = a[0].equals("end");
+        METALS = end ? END : NETHER;
+        src = Path.of(a[1]);
+        out = Path.of(a[2]);
+        Path vanilla = Path.of(a[3]);
+        BufferedImage rock = read(vanilla.resolve(end ? "end_stone.png" : "netherrack.png"));
         List<BufferedImage[]> rows = new ArrayList<>();
         for (M m : METALS) {
             List<BufferedImage> cells = new ArrayList<>();
@@ -47,8 +62,10 @@ public class NetherAssets {
             cells.add(tex("block/mineral_v51/storage/couragite", "block/mineral_v51/storage/" + m.id, m, m.strong));
             copyMap("block/mineral_v51/storage/couragite_n", "block/mineral_v51/storage/" + m.id + "_n", m.strong);
             copyMap("block/mineral_v51/storage/couragite_s", "block/mineral_v51/storage/" + m.id + "_s", m.strong);
-            BufferedImage overlay = tex("block/mineral_v51/ores/couragite", "block/mineral_v51/ores/" + m.id, m, m.strong);
-            cells.add(over(read(vanilla.resolve("netherrack.png")), overlay));
+            // End stone is pale: a pale metal gets a darker vein there, or it would vanish.
+            M vein = end && luma(m.color) > 0.55 ? new M(m.id, mix(m.color, 0x2A2238, 0.55), mix(m.accent, 0x2A2238, 0.3), m.strong, m.bannerFrom, m.name) : m;
+            BufferedImage overlay = tex("block/mineral_v51/ores/couragite", "block/mineral_v51/ores/" + m.id, vein, m.strong);
+            cells.add(over(rock, overlay));
             cells.add(tex("block/mineral_v51/banners/" + m.bannerFrom, "block/mineral_v51/banners/" + m.id, m, false));
             cells.add(tex("block/decor/couragite", "block/decor/" + m.id, m, false));
             cells.add(tex("block/decor/couragite_glow", "block/decor/" + m.id + "_glow", m, false));
@@ -60,7 +77,7 @@ public class NetherAssets {
             models(m);
             rows.add(cells.toArray(new BufferedImage[0]));
         }
-        preview(rows, Path.of(a[3]));
+        preview(rows, Path.of(a[4]));
         System.out.println("OK " + METALS.size() + " metals -> " + out);
     }
 
