@@ -5,6 +5,12 @@ import java.util.Optional;
 
 import com.metallurgia.accessory.AccessoryItem;
 import com.metallurgia.casting.CastPieces;
+import com.metallurgia.forging.item.ForgedArrowItem;
+import com.metallurgia.forging.item.ForgedBowItem;
+import com.metallurgia.forging.item.ForgedBows;
+import com.metallurgia.forging.item.ForgedCrossbowItem;
+import com.metallurgia.forging.item.ForgedItem;
+import com.metallurgia.forging.station.BenchStation;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModDataComponents;

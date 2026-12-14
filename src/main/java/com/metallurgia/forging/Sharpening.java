@@ -4,6 +4,8 @@ import java.util.EnumSet;
 import java.util.Set;
 
 import com.metallurgia.casting.CastPieces;
+import com.metallurgia.forging.item.ForgedItem;
+import com.metallurgia.forging.station.SharpeningMenu;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModItems;

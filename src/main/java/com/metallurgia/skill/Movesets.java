@@ -7,9 +7,9 @@ import com.metallurgia.combat.api.CombatApi;
 import com.metallurgia.combat.api.Moveset;
 import com.metallurgia.combat.api.Moveset.Trail;
 import com.metallurgia.combat.api.Moveset.Weight;
-import com.metallurgia.forging.ForgedBowItem;
-import com.metallurgia.forging.ForgedCrossbowItem;
-import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.item.ForgedBowItem;
+import com.metallurgia.forging.item.ForgedCrossbowItem;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.registry.ModDataComponents;
 

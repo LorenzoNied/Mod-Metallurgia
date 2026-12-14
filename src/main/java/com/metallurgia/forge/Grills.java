@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -38,7 +39,7 @@ public final class Grills {
      * The grill with something on it that this line of sight crosses first, if any. Only the middle of a grill is a block, so
      * its corners cannot be hit like one: the place returned is inside the block, as the server wants a click to be.
      */
-    public static net.minecraft.world.phys.@Nullable BlockHitResult pick(Level level, Vec3 eye, Vec3 look, double reach) {
+    public static @Nullable BlockHitResult pick(Level level, Vec3 eye, Vec3 look, double reach) {
         Vec3 end = eye.add(look.scale(reach));
         BlockHitResult best = null;
         double nearest = Double.MAX_VALUE, side = GrillBlockEntity.HALF / 16.0;

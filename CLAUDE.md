@@ -335,5 +335,5 @@ Resumo dos pacotes (`src/main/java/com/metallurgia/`):
 - `client/`, `mixin/client/` — só cliente. `datagen/` — gera os JSONs. `gametest/` — testes.
 - `combat/` (módulo à parte) — golpe especial segurando o ataque.
 
-Segurança: todo número vindo do cliente (pacote ou botão de menu) é conferido no servidor. Os minigames passam pelo `forging/MinigameGuard`, e as fórmulas de ritmo ficam em `forging/MinigameTiming`, compartilhadas pela tela e pelo servidor.
+Segurança: todo número vindo do cliente (pacote ou botão de menu) é conferido no servidor. Os minigames passam pelo `forging/station/MinigameGuard`, e as fórmulas de ritmo ficam em `forging/station/MinigameTiming`, compartilhadas pela tela e pelo servidor.
 - `tools/GenerateTextures.java` — texturas provisórias: `java tools/GenerateTextures.java`.

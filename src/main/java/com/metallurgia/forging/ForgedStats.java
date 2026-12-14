@@ -4,14 +4,17 @@ import java.util.List;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.config.FurnaceConfig;
+import com.metallurgia.forging.item.NativeLance;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MetalStats;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModRegistries;
+import com.metallurgia.skill.Element;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
@@ -23,13 +26,14 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.Weapon;
-import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.enchantment.Enchantable;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
@@ -103,7 +107,7 @@ public final class ForgedStats {
                 stack.set(DataComponents.MAX_DAMAGE, (int) Math.max(1, Math.round(stats.durability() * kind.durabilityFactor * durability)));
                 if (kind.mineable != null) {
                     float speed = (float) (stats.miningSpeed() * bonus + 2 * master);
-                    if (com.metallurgia.skill.Element.of(metal) == com.metallurgia.skill.Element.EARTH) speed *= 1.3F; // earth metals dig faster
+                    if (Element.of(metal) == Element.EARTH) speed *= 1.3F; // earth metals dig faster
                     stack.set(DataComponents.TOOL, new Tool(List.of(
                             Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(stats.incorrectBlocks())),
                             Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(kind.mineable), speed)), 1.0F, 1, true));
@@ -113,10 +117,10 @@ public final class ForgedStats {
                 attributes.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, kind.attackSpeed, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
                 stack.set(DataComponents.WEAPON, new Weapon(2, kind == ForgedKind.AXE ? 5.0F : 0.0F));
                 // Right-click actions (strip logs, till dirt, make paths) are a component in 26.x: copy the vanilla one.
-                net.minecraft.world.item.Item vanilla = switch (kind) {
-                    case AXE -> net.minecraft.world.item.Items.IRON_AXE;
-                    case SHOVEL -> net.minecraft.world.item.Items.IRON_SHOVEL;
-                    case HOE -> net.minecraft.world.item.Items.IRON_HOE;
+                Item vanilla = switch (kind) {
+                    case AXE -> Items.IRON_AXE;
+                    case SHOVEL -> Items.IRON_SHOVEL;
+                    case HOE -> Items.IRON_HOE;
                     default -> null;
                 };
                 if (vanilla != null) {
@@ -144,8 +148,8 @@ public final class ForgedStats {
                 }
                 stack.set(DataComponents.WEAPON, new Weapon(1, kind.special == ForgedKind.Special.SHIELD_BREAKER ? 5.0F : 0.0F));
                 if (kind == ForgedKind.FORGED_TRIDENT) { // comes back like a trident with Loyalty
-                    registries.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
-                            .get(net.minecraft.world.item.enchantment.Enchantments.LOYALTY).ifPresent(loyalty -> stack.enchant(loyalty, 1));
+                    registries.lookupOrThrow(Registries.ENCHANTMENT)
+                            .get(Enchantments.LOYALTY).ifPresent(loyalty -> stack.enchant(loyalty, 1));
                 }
             }
             case ARMOR -> {

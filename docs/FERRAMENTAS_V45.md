@@ -29,7 +29,7 @@ Os itens básicos `tongs` e `smith_hammer` também recebem os modelos novos em c
 
 - Geometria compartilhada: `tools/tool_fantasy_v45.py` e módulos `tools/tool_<família>_v45.py`.
 - Referências nativas: `tools/tool_native_v45.json`.
-- Seleção do recipiente: `client/TongsHeldCrucible.java`.
+- Seleção do recipiente: `client/property/TongsHeldCrucible.java`.
 - Geração nativa de seletores: `datagen/HeldTongsModels.java` e `ModWeaponModels.java`.
 - Recursos principais: `models/item/weapons/<material>`, `textures/item/weapons/<material>` e `models/item/tool_accessories`.
 

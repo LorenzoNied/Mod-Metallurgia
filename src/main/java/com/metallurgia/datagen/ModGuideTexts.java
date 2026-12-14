@@ -1,6 +1,18 @@
 package com.metallurgia.datagen;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.IntSummaryStatistics;
+import java.util.List;
+import java.util.Locale;
 import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.IntFunction;
+import java.util.function.Predicate;
+
+import com.metallurgia.forging.Fusions;
+import com.metallurgia.metal.Metal;
 
 /**
  * Text of the Smith's Manual, in Portuguese and English (keys "guide.metallurgia.*").
@@ -171,25 +183,25 @@ public final class ModGuideTexts {
      * (refractory); after the refractory ones, the legendary metals, crystals and fusions as ranges.
      */
     private static String melting(boolean portuguese, boolean refractory) {
-        java.util.Locale locale = portuguese ? java.util.Locale.forLanguageTag("pt-BR") : java.util.Locale.US;
-        java.util.function.IntFunction<String> degrees = v -> String.format(locale, "%,d°", v);
-        java.util.List<String> parts = new java.util.ArrayList<>();
-        java.util.Arrays.stream(com.metallurgia.metal.Metal.values())
+        Locale locale = portuguese ? Locale.forLanguageTag("pt-BR") : Locale.US;
+        IntFunction<String> degrees = v -> String.format(locale, "%,d°", v);
+        List<String> parts = new ArrayList<>();
+        Arrays.stream(Metal.values())
                 .filter(m -> !m.isLegendary() && !m.isNether() && !m.isGem() && ModMetalProperties.meltingPoint(m) > 0)
                 .filter(m -> ModMetalProperties.meltingPoint(m) > 1800 == refractory)
-                .sorted(java.util.Comparator.comparingInt(ModMetalProperties::meltingPoint))
+                .sorted(Comparator.comparingInt(ModMetalProperties::meltingPoint))
                 .forEach(m -> parts.add((portuguese ? m.portugueseName() : m.englishName()) + " " + degrees.apply(ModMetalProperties.meltingPoint(m))));
         if (refractory) {
             String to = portuguese ? " a " : " to ";
-            java.util.function.BiFunction<String, java.util.function.Predicate<com.metallurgia.metal.Metal>, String> range = (name, group) -> {
-                java.util.IntSummaryStatistics s = java.util.Arrays.stream(com.metallurgia.metal.Metal.values()).filter(group)
+            BiFunction<String, Predicate<Metal>, String> range = (name, group) -> {
+                IntSummaryStatistics s = Arrays.stream(Metal.values()).filter(group)
                         .mapToInt(ModMetalProperties::meltingPoint).summaryStatistics();
                 return name + " " + degrees.apply(s.getMin()) + (s.getMin() == s.getMax() ? "" : to + degrees.apply(s.getMax()));
             };
-            parts.add(range.apply(portuguese ? "Do Nether (só no Nether)" : "Nether (only in the Nether)", com.metallurgia.metal.Metal::isNether));
-            parts.add(range.apply(portuguese ? "Lendários" : "Legendary", m -> m.isLegendary() && !m.isGem() && !com.metallurgia.forging.Fusions.isFusion(m)));
+            parts.add(range.apply(portuguese ? "Do Nether (só no Nether)" : "Nether (only in the Nether)", Metal::isNether));
+            parts.add(range.apply(portuguese ? "Lendários" : "Legendary", m -> m.isLegendary() && !m.isGem() && !Fusions.isFusion(m)));
             parts.add(range.apply(portuguese ? "Cristais" : "Crystals", m -> m.isLegendary() && m.isGem()));
-            parts.add(range.apply(portuguese ? "Fusões" : "Fusions", com.metallurgia.forging.Fusions::isFusion));
+            parts.add(range.apply(portuguese ? "Fusões" : "Fusions", Fusions::isFusion));
         }
         return String.join(" · ", parts);
     }

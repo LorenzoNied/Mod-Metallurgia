@@ -1,14 +1,43 @@
 package com.metallurgia.client;
 
+import com.metallurgia.client.render.AccessoryLayer;
+import com.metallurgia.client.render.DisplayRenderer;
+import com.metallurgia.client.render.ForgedArrowRenderer;
+import com.metallurgia.client.render.ForgedTridentRenderer;
+import com.metallurgia.client.render.SkillEffectRenderer;
+import com.metallurgia.client.render.SmithingBenchRenderer;
+import com.metallurgia.client.render.StandAccessoryLayer;
+import com.metallurgia.client.render.WeaponCarryLayer;
+import com.metallurgia.client.screen.DisplayHud;
+import com.metallurgia.client.screen.GuideToasts;
+import com.metallurgia.client.screen.SunKingTooltip;
+import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.forging.Temper;
+import com.metallurgia.forging.item.ForgedBowItem;
+import com.metallurgia.forging.item.ForgedCrossbowItem;
+import com.metallurgia.forging.item.ForgedItem;
+import com.metallurgia.guide.GuideProgress;
+import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModEntities;
+import com.metallurgia.skill.Element;
+import com.metallurgia.skill.Signatures;
+import com.metallurgia.skill.ToolSkills;
+import com.metallurgia.skill.WeaponSkills;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.entity.ArmorStandRenderer;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.network.chat.Component;
 
 /** Client setup of the later smithing mechanics (forged arrows, temper colors...). A second "client" entrypoint next to MetallurgiaClient. */
@@ -17,10 +46,10 @@ public class MechanicsClient implements ClientModInitializer {
     public void onInitializeClient() {
         EntityRenderers.register(ModEntities.FORGED_ARROW.get(), ForgedArrowRenderer::new);
         EntityRenderers.register(ModEntities.FORGED_TRIDENT.get(), ForgedTridentRenderer::new);
-        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.metallurgia.registry.ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
         DisplayHud.register();
         // Smith's Manual: a toast when a material gets its page.
-        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(com.metallurgia.guide.GuideProgress.ToastPayload.TYPE, (payload, context) -> {
+        ClientPlayNetworking.registerGlobalReceiver(GuideProgress.ToastPayload.TYPE, (payload, context) -> {
             GuideToasts.show(context.client(), payload); // a new material, recipe or step in the Smith's Manual
         });
         ArmorParticleVisuals.register();
@@ -28,18 +57,18 @@ public class MechanicsClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
         ForgeClient.register(); // the forge: hearths with their embers, crucibles, the grill
         // The looks (hair, capes and wings) are drawn on every player and on armor stands.
-        net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
-            if (renderer instanceof net.minecraft.client.renderer.entity.ArmorStandRenderer stand) {
+        LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+            if (renderer instanceof ArmorStandRenderer stand) {
                 helper.register(new StandAccessoryLayer(stand));
             }
-            if (renderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> avatar) {
+            if (renderer instanceof AvatarRenderer<?> avatar) {
                 @SuppressWarnings("unchecked") // every avatar renderer draws an AvatarRenderState with a PlayerModel
-                var parent = (net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) avatar;
+                var parent = (RenderLayerParent<AvatarRenderState, PlayerModel>) (Object) avatar;
                 helper.register(new AccessoryLayer(parent));
                 helper.register(new WeaponCarryLayer(parent, context));
             }
         });
-        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.metallurgia.registry.ModBlockEntities.SMITHING_BENCH.get(), SmithingBenchRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.SMITHING_BENCH.get(), SmithingBenchRenderer::new);
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             // Temper: changing color (with a hint to lock it), or the locked color and what it does.
             Long start = stack.get(ModDataComponents.TEMPER_START.get());
@@ -52,26 +81,26 @@ public class MechanicsClient implements ClientModInitializer {
             if (forger != null) lines.add(Component.translatable("tooltip.metallurgia.forger", forger).withStyle(ChatFormatting.GRAY));
             // Weapon skills, the bow's charged shot, the tools' area mining and the exclusive power of magic materials.
             var metal = stack.get(ModDataComponents.CAST_METAL.get());
-            var element = com.metallurgia.skill.Element.of(metal);
+            var element = Element.of(metal);
             Component elementName = Component.translatable("element.metallurgia." + element.id);
-            if (stack.getItem() instanceof com.metallurgia.forging.ForgedItem forged) {
+            if (stack.getItem() instanceof ForgedItem forged) {
                 var kind = forged.kind();
-                if (com.metallurgia.skill.WeaponSkills.hasSkill(kind) && kind != com.metallurgia.forging.ForgedKind.SCEPTER) {
+                if (WeaponSkills.hasSkill(kind) && kind != ForgedKind.SCEPTER) {
                     lines.add(Component.translatable("tooltip.metallurgia.skill",
-                            Component.translatable(com.metallurgia.skill.WeaponSkills.skillKey(kind)), elementName).withStyle(ChatFormatting.AQUA));
+                            Component.translatable(WeaponSkills.skillKey(kind)), elementName).withStyle(ChatFormatting.AQUA));
                 }
-                Component area = level == null ? null : com.metallurgia.skill.ToolSkills.areaTooltip(level, stack, kind);
+                Component area = level == null ? null : ToolSkills.areaTooltip(level, stack, kind);
                 if (area != null) lines.add(area.copy().withStyle(ChatFormatting.AQUA));
             }
-            if (stack.getItem() instanceof com.metallurgia.forging.ForgedBowItem) {
+            if (stack.getItem() instanceof ForgedBowItem) {
                 lines.add(Component.translatable("tooltip.metallurgia.bow_charge", elementName).withStyle(ChatFormatting.AQUA));
             }
-            if (stack.getItem() instanceof com.metallurgia.forging.ForgedCrossbowItem) {
+            if (stack.getItem() instanceof ForgedCrossbowItem) {
                 lines.add(Component.translatable("tooltip.metallurgia.skill", Component.translatable("skill.metallurgia.crossbow"), elementName).withStyle(ChatFormatting.AQUA));
             }
-            String signature = com.metallurgia.skill.Signatures.key(metal);
-            if (signature != null && (stack.getItem() instanceof com.metallurgia.forging.ForgedItem f && f.kind().category != com.metallurgia.forging.ForgedKind.Category.ARMOR
-                    || stack.getItem() instanceof com.metallurgia.forging.ForgedBowItem)) {
+            String signature = Signatures.key(metal);
+            if (signature != null && (stack.getItem() instanceof ForgedItem f && f.kind().category != ForgedKind.Category.ARMOR
+                    || stack.getItem() instanceof ForgedBowItem)) {
                 lines.add(Component.translatable("tooltip.metallurgia.signature", Component.translatable(signature)).withStyle(ChatFormatting.LIGHT_PURPLE));
             }
             if (Boolean.TRUE.equals(stack.get(ModDataComponents.SUN_KING.get()))) SunKingTooltip.animate(lines);

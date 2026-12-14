@@ -1,11 +1,16 @@
 package com.metallurgia;
 
-import org.slf4j.Logger;
-
+import com.metallurgia.accessory.Accessories;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.config.StartupConfig;
+import com.metallurgia.forge.CrankLinks;
+import com.metallurgia.forging.Achievements;
 import com.metallurgia.forging.ForgedEvents;
+import com.metallurgia.forging.WeaponCarry;
 import com.metallurgia.guide.GuideEvents;
+import com.metallurgia.guide.GuideProgress;
+import com.metallurgia.processing.Crushing;
+import com.metallurgia.registry.ModArmorParticles;
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModCreativeTabs;
@@ -18,9 +23,14 @@ import com.metallurgia.registry.ModMenus;
 import com.metallurgia.registry.ModOreGeneration;
 import com.metallurgia.registry.ModRecipes;
 import com.metallurgia.registry.ModRegistries;
+import com.metallurgia.skill.Movesets;
+import com.metallurgia.skill.ToolSkills;
+import com.metallurgia.skill.WeaponSkills;
 import com.mojang.logging.LogUtils;
 
 import net.fabricmc.api.ModInitializer;
+
+import org.slf4j.Logger;
 
 /**
  * Main mod class. Fabric finds it through "entrypoints.main" in fabric.mod.json and calls
@@ -50,18 +60,18 @@ public class Metallurgia implements ModInitializer {
         ModCreativeTabs.TABS.register();
         ModRegistries.register();
         ModDataMaps.register();
-        com.metallurgia.registry.ModArmorParticles.register();
+        ModArmorParticles.register();
         ModOreGeneration.register();
         GuideEvents.register();
-        com.metallurgia.guide.GuideProgress.register(); // the manual grows: found materials, read chapters
+        GuideProgress.register(); // the manual grows: found materials, read chapters
         ForgedEvents.register();
-        com.metallurgia.forging.Achievements.register(); // achievements (mined ores) and the Grand Smith title
-        com.metallurgia.forging.WeaponCarry.register();
-        com.metallurgia.accessory.Accessories.register(); // the 3 look slots: hair, cape and wings (the wings glide)
-        com.metallurgia.skill.ToolSkills.register(); // area mining, tree felling, harvest
-        com.metallurgia.skill.WeaponSkills.register(); // weapon skills (hold the attack button)
-        com.metallurgia.forge.CrankLinks.register();
-        com.metallurgia.skill.Movesets.register(); // move sets of forged weapons (Metallurgia Combat)
-        com.metallurgia.processing.Crushing.register();
+        Achievements.register(); // achievements (mined ores) and the Grand Smith title
+        WeaponCarry.register();
+        Accessories.register(); // the 3 look slots: hair, cape and wings (the wings glide)
+        ToolSkills.register(); // area mining, tree felling, harvest
+        WeaponSkills.register(); // weapon skills (hold the attack button)
+        CrankLinks.register();
+        Movesets.register(); // move sets of forged weapons (Metallurgia Combat)
+        Crushing.register();
     }
 }

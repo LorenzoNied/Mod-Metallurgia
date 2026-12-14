@@ -1,6 +1,7 @@
 package com.metallurgia.forge;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,7 +10,8 @@ import java.util.Optional;
 import com.metallurgia.casting.CastingMoldBlockEntity;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.forging.AssemblyRecipe;
-import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.Fusions;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.furnace.Alloy;
 import com.metallurgia.furnace.MeltingRecipe;
 import com.metallurgia.metal.Metal;
@@ -19,19 +21,23 @@ import com.metallurgia.registry.ModRecipes;
 import com.metallurgia.registry.ModRegistries;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
+
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -108,7 +114,7 @@ public final class Crucibles {
     public record Melt(Metal metal, int amount) {}
 
     /** The Nether metals only melt in a crucible that is in the Nether; the others melt anywhere. */
-    public static boolean meltsHere(net.minecraft.world.level.Level level, Metal metal) {
+    public static boolean meltsHere(Level level, Metal metal) {
         return !metal.isNether() || ForgeHeat.nether(level);
     }
 
@@ -120,12 +126,12 @@ public final class Crucibles {
         if (stack.isEmpty() || stack.getItem() instanceof BlockItem || isCrucible(stack)) return null;
         Melt component = componentMelting(stack, level.registryAccess());
         if (component != null) return component;
-        var mix = com.metallurgia.forging.Fusions.mixOf(stack); // a fusion mix: both materials, melting at the fusion's heat
-        if (mix != null) return new Melt(mix.result(), com.metallurgia.forging.Fusions.MIX_SHARE * 2);
-        Metal crystal = com.metallurgia.forging.Fusions.crystalOf(stack);
+        var mix = Fusions.mixOf(stack); // a fusion mix: both materials, melting at the fusion's heat
+        if (mix != null) return new Melt(mix.result(), Fusions.MIX_SHARE * 2);
+        Metal crystal = Fusions.crystalOf(stack);
         if (crystal != null) return new Melt(crystal, 90); // the six crystals: only for a fusion
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        boolean allowed = path.startsWith("raw_") || path.startsWith("crushed_") || path.endsWith("_ingot") || stack.is(net.minecraft.world.item.Items.COAL) || stack.is(net.minecraft.world.item.Items.CHARCOAL)
+        boolean allowed = path.startsWith("raw_") || path.startsWith("crushed_") || path.endsWith("_ingot") || stack.is(Items.COAL) || stack.is(Items.CHARCOAL)
                 || stack.isDamageableItem(); // vanilla tools and armor: recycling
         if (!allowed) return null;
         Optional<RecipeHolder<MeltingRecipe>> recipe = MELTING.getRecipeFor(new SingleRecipeInput(stack), level);
@@ -157,8 +163,8 @@ public final class Crucibles {
 
     /** Puts one piece of the stack in (the stack shrinks). */
     public static Insert insert(ServerLevel level, ItemStack crucible, ItemStack material) {
-        if (com.metallurgia.forging.Fusions.isCatalyst(material)) { // a fusion catalyst lies in the crucible, it does not melt
-            java.util.Map<String, Integer> catalysts = new java.util.HashMap<>(crucible.getOrDefault(ModDataComponents.CRUCIBLE_CATALYSTS.get(), java.util.Map.of()));
+        if (Fusions.isCatalyst(material)) { // a fusion catalyst lies in the crucible, it does not melt
+            Map<String, Integer> catalysts = new HashMap<>(crucible.getOrDefault(ModDataComponents.CRUCIBLE_CATALYSTS.get(), Map.of()));
             catalysts.merge(BuiltInRegistries.ITEM.getKey(material.getItem()).toString(), 1, Integer::sum);
             crucible.set(ModDataComponents.CRUCIBLE_CATALYSTS.get(), catalysts);
             material.shrink(1);
@@ -246,7 +252,7 @@ public final class Crucibles {
             if (progress >= meltTicks(solid.amount(), above)) {
                 progress = 0;
                 solids.remove(meltable);
-                var mix = com.metallurgia.forging.Fusions.mixOf(solid.stack());
+                var mix = Fusions.mixOf(solid.stack());
                 if (mix != null) { // a fusion mix turns into its two materials, half and half; mixAlloys makes the fusion
                     liquid.merge(mix.a(), solid.amount() / 2, Integer::sum);
                     liquid.merge(mix.b(), solid.amount() - solid.amount() / 2, Integer::sum);
@@ -310,10 +316,10 @@ public final class Crucibles {
             Alloy alloy = holder.value();
             int total = alloy.ingredientTotal(liquid);
             if (total <= 0 || !alloy.inProportion(liquid) || temperature < meltingPoint(level.registryAccess(), alloy.result())) continue;
-            var fusion = com.metallurgia.forging.Fusions.of(alloy.result());
+            var fusion = Fusions.of(alloy.result());
             if (fusion != null) {
                 String catalyst = BuiltInRegistries.ITEM.getKey(fusion.catalyst()).toString();
-                java.util.Map<String, Integer> catalysts = new java.util.HashMap<>(crucible.getOrDefault(ModDataComponents.CRUCIBLE_CATALYSTS.get(), java.util.Map.of()));
+                Map<String, Integer> catalysts = new HashMap<>(crucible.getOrDefault(ModDataComponents.CRUCIBLE_CATALYSTS.get(), Map.of()));
                 if (catalysts.getOrDefault(catalyst, 0) <= 0) continue;
                 if (catalysts.merge(catalyst, -1, Integer::sum) <= 0) catalysts.remove(catalyst);
                 crucible.set(ModDataComponents.CRUCIBLE_CATALYSTS.get(), catalysts);
@@ -336,7 +342,7 @@ public final class Crucibles {
         int fires = amount <= 0 ? 0 : 1 + amount / 180;
         for (int i = 0; i < fires * 3 && fires > 0; i++) {
             BlockPos at = pos.offset(level.getRandom().nextInt(5) - 2, level.getRandom().nextInt(2), level.getRandom().nextInt(5) - 2);
-            if (level.getBlockState(at).isAir() && BaseFireBlock.canBePlacedAt(level, at, net.minecraft.core.Direction.UP)) {
+            if (level.getBlockState(at).isAir() && BaseFireBlock.canBePlacedAt(level, at, Direction.UP)) {
                 level.setBlockAndUpdate(at, BaseFireBlock.getState(level, at));
                 if (--fires <= 0) break;
             }
@@ -387,7 +393,7 @@ public final class Crucibles {
         if (!isMolten(level, crucible)) return "solid";
         if (metal.isGem()) return "crystal_alone";
         if (!mold.accepts(metal)) return "mold_busy";
-        if (mold.shape() != null && !com.metallurgia.forging.Fusions.allowsShape(metal, mold.shape(), level.registryAccess())) return "fusion_shape";
+        if (mold.shape() != null && !Fusions.allowsShape(metal, mold.shape(), level.registryAccess())) return "fusion_shape";
         if (meltingPoint(level.registryAccess(), metal) > 2000 && !mold.isRefractory()) return "needs_refractory";
         CrucibleContents c = contents(crucible);
         int available = c.liquid().stream().filter(l -> l.metal() == metal).mapToInt(CrucibleContents.Liquid::amount).sum();

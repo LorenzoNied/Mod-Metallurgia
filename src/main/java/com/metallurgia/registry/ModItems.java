@@ -4,21 +4,34 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.accessory.AccessoryEffect;
+import com.metallurgia.accessory.AccessoryItem;
 import com.metallurgia.casting.CastPieceItem;
 import com.metallurgia.casting.HotPieceItem;
 import com.metallurgia.casting.TongsItem;
 import com.metallurgia.config.StartupConfig;
-import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.display.MannequinItem;
+import com.metallurgia.forge.CrucibleItem;
+import com.metallurgia.forge.CrucibleSize;
 import com.metallurgia.forging.ForgedKind;
-import com.metallurgia.forging.SmithHammerItem;
+import com.metallurgia.forging.Fusions;
+import com.metallurgia.forging.item.ForgedArrowItem;
+import com.metallurgia.forging.item.ForgedBowItem;
+import com.metallurgia.forging.item.ForgedCrossbowItem;
+import com.metallurgia.forging.item.ForgedItem;
+import com.metallurgia.forging.item.ForgedTridentItem;
+import com.metallurgia.forging.item.SmithHammerItem;
 import com.metallurgia.guide.GuideBookItem;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldItem;
-
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import com.metallurgia.platform.DeferredItem;
 import com.metallurgia.platform.DeferredRegister;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.component.ChargedProjectiles;
 
 /**
  * Items of the new metals: raw ore, nugget and ingot, plus one "block item"
@@ -89,14 +102,14 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FORGE_CRANK = ITEMS.registerSimpleBlockItem(ModBlocks.FORGE_CRANK);
     public static final DeferredItem<BlockItem> TUYERE = ITEMS.registerSimpleBlockItem(ModBlocks.TUYERE);
     /** Crucibles: 3 sizes, ceramic or refractory. They place a crucible block; what is inside travels with the item. */
-    public static final Map<com.metallurgia.forge.CrucibleSize, DeferredItem<com.metallurgia.forge.CrucibleItem>> CERAMIC_CRUCIBLES = crucibles(false);
-    public static final Map<com.metallurgia.forge.CrucibleSize, DeferredItem<com.metallurgia.forge.CrucibleItem>> REFRACTORY_CRUCIBLES = crucibles(true);
+    public static final Map<CrucibleSize, DeferredItem<CrucibleItem>> CERAMIC_CRUCIBLES = crucibles(false);
+    public static final Map<CrucibleSize, DeferredItem<CrucibleItem>> REFRACTORY_CRUCIBLES = crucibles(true);
 
-    private static Map<com.metallurgia.forge.CrucibleSize, DeferredItem<com.metallurgia.forge.CrucibleItem>> crucibles(boolean refractory) {
-        Map<com.metallurgia.forge.CrucibleSize, DeferredItem<com.metallurgia.forge.CrucibleItem>> map = new EnumMap<>(com.metallurgia.forge.CrucibleSize.class);
-        for (var size : com.metallurgia.forge.CrucibleSize.values()) {
+    private static Map<CrucibleSize, DeferredItem<CrucibleItem>> crucibles(boolean refractory) {
+        Map<CrucibleSize, DeferredItem<CrucibleItem>> map = new EnumMap<>(CrucibleSize.class);
+        for (var size : CrucibleSize.values()) {
             map.put(size, ITEMS.registerItem(size.id + (refractory ? "_refractory_crucible" : "_ceramic_crucible"),
-                    p -> new com.metallurgia.forge.CrucibleItem(p, size, refractory), p -> p.stacksTo(1)));
+                    p -> new CrucibleItem(p, size, refractory), p -> p.stacksTo(1)));
         }
         return map;
     }
@@ -139,7 +152,7 @@ public final class ModItems {
     static {
         for (ForgedKind kind : ForgedKind.values()) {
                         if (kind == ForgedKind.FORGED_TRIDENT) {
-                FORGED.put(kind, ITEMS.registerItem(kind.itemId(), com.metallurgia.forging.ForgedTridentItem::new, p -> p.stacksTo(1)));
+                FORGED.put(kind, ITEMS.registerItem(kind.itemId(), ForgedTridentItem::new, p -> p.stacksTo(1)));
             } else {
                 FORGED.put(kind, ITEMS.registerItem(kind.itemId(), p -> new ForgedItem(p, kind), p -> p.stacksTo(1)));
             }
@@ -164,7 +177,7 @@ public final class ModItems {
 
     // ---- forged arrows (head of any metal + stick + feather) ----
 
-    public static final DeferredItem<com.metallurgia.forging.ForgedArrowItem> FORGED_ARROW = ITEMS.registerItem("forged_arrow", com.metallurgia.forging.ForgedArrowItem::new, p -> p);
+    public static final DeferredItem<ForgedArrowItem> FORGED_ARROW = ITEMS.registerItem("forged_arrow", ForgedArrowItem::new, p -> p);
 
 
     static {
@@ -174,23 +187,23 @@ public final class ModItems {
     }
 
     // Smith's mannequin: a posed armor stand holding a sword in front of it.
-    public static final DeferredItem<com.metallurgia.display.MannequinItem> MANNEQUIN = ITEMS.registerItem("mannequin", com.metallurgia.display.MannequinItem::new, p -> p.stacksTo(16));
+    public static final DeferredItem<MannequinItem> MANNEQUIN = ITEMS.registerItem("mannequin", MannequinItem::new, p -> p.stacksTo(16));
     /** The looks (hair, capes and wings, in their 3 inventory slots): one item each. */
-    public static final Map<com.metallurgia.accessory.AccessoryEffect, DeferredItem<com.metallurgia.accessory.AccessoryItem>> ACCESSORIES = registerAccessories();
+    public static final Map<AccessoryEffect, DeferredItem<AccessoryItem>> ACCESSORIES = registerAccessories();
 
-    private static Map<com.metallurgia.accessory.AccessoryEffect, DeferredItem<com.metallurgia.accessory.AccessoryItem>> registerAccessories() {
-        Map<com.metallurgia.accessory.AccessoryEffect, DeferredItem<com.metallurgia.accessory.AccessoryItem>> map = new java.util.EnumMap<>(com.metallurgia.accessory.AccessoryEffect.class);
-        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
-            map.put(effect, ITEMS.registerItem(effect.itemId(), p -> new com.metallurgia.accessory.AccessoryItem(p, effect), p -> p.rarity(net.minecraft.world.item.Rarity.EPIC)));
+    private static Map<AccessoryEffect, DeferredItem<AccessoryItem>> registerAccessories() {
+        Map<AccessoryEffect, DeferredItem<AccessoryItem>> map = new EnumMap<>(AccessoryEffect.class);
+        for (var effect : AccessoryEffect.values()) {
+            map.put(effect, ITEMS.registerItem(effect.itemId(), p -> new AccessoryItem(p, effect), p -> p.rarity(Rarity.EPIC)));
         }
         return map;
     }
 
     // Archery: the bench, forged bows and crossbows (metal in components).
     public static final DeferredItem<BlockItem> ARCHERY_BENCH = ITEMS.registerSimpleBlockItem(ModBlocks.ARCHERY_BENCH);
-    public static final DeferredItem<com.metallurgia.forging.ForgedBowItem> FORGED_BOW = ITEMS.registerItem("forged_bow", com.metallurgia.forging.ForgedBowItem::new, p -> p.durability(384));
-    public static final DeferredItem<com.metallurgia.forging.ForgedCrossbowItem> FORGED_CROSSBOW = ITEMS.registerItem("forged_crossbow", com.metallurgia.forging.ForgedCrossbowItem::new,
-            p -> p.durability(465).component(net.minecraft.core.component.DataComponents.CHARGED_PROJECTILES, net.minecraft.world.item.component.ChargedProjectiles.EMPTY));
+    public static final DeferredItem<ForgedBowItem> FORGED_BOW = ITEMS.registerItem("forged_bow", ForgedBowItem::new, p -> p.durability(384));
+    public static final DeferredItem<ForgedCrossbowItem> FORGED_CROSSBOW = ITEMS.registerItem("forged_crossbow", ForgedCrossbowItem::new,
+            p -> p.durability(465).component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY));
 
     /**
      * Fusion mixes ("Mistura de Infernita"): one ingot (or rough crystal) of each material of a fusion, mixed on the
@@ -202,7 +215,7 @@ public final class ModItems {
     private static Map<Metal, DeferredItem<Item>> registerFusionMixes() {
         Map<Metal, DeferredItem<Item>> map = new EnumMap<>(Metal.class);
         for (Metal metal : Metal.alloys()) {
-            if (com.metallurgia.forging.Fusions.isFusion(metal)) map.put(metal, ITEMS.registerSimpleItem(metal.id() + "_mix"));
+            if (Fusions.isFusion(metal)) map.put(metal, ITEMS.registerSimpleItem(metal.id() + "_mix"));
         }
         return map;
     }

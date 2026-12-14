@@ -3,7 +3,9 @@ package com.metallurgia.datagen;
 import com.google.gson.JsonObject;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
+
 import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 
@@ -42,7 +44,7 @@ public final class MineralDecorModels {
 
     public static void storage(BlockModelGenerators output, Block block, Metal metal) {
         Identifier model = write(output, metal.id() + "_block", storage(metal));
-        output.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiVariantGenerator.dispatch(
+        output.blockStateOutput.accept(MultiVariantGenerator.dispatch(
                 block, BlockModelGenerators.plainVariant(model)));
         output.registerSimpleItemModel(block, model);
     }

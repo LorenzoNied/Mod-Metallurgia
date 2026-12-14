@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.config.FurnaceConfig;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.registry.ModDataComponents;
 
 import net.minecraft.core.Holder;

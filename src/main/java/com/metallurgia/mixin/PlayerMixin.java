@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.forging.ForgedKind;
 
 import net.minecraft.world.InteractionHand;

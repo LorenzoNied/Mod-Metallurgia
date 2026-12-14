@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.metallurgia.client.AccessoryScreens;
+import com.metallurgia.client.screen.AccessoryScreens;
 import com.metallurgia.mixin.SlotAccessor;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;

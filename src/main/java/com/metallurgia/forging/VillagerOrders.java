@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.registry.ModDataComponents;
 
 import com.mojang.serialization.Codec;

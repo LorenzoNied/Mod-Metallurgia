@@ -1,7 +1,7 @@
 package com.metallurgia.mixin.client;
 
 import com.metallurgia.client.HorseArmorVisuals;
-import com.metallurgia.client.HorseArmorRelief;
+import com.metallurgia.client.mesh.HorseArmorRelief;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;

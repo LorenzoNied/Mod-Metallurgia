@@ -1,5 +1,5 @@
 package com.metallurgia.mixin.client;
-import com.metallurgia.client.ArmorSkinCoverage;
+import com.metallurgia.client.mesh.ArmorSkinCoverage;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import org.spongepowered.asm.mixin.Mixin;

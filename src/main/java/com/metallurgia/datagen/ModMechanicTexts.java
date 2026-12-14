@@ -2,6 +2,12 @@ package com.metallurgia.datagen;
 
 import java.util.function.BiConsumer;
 
+import com.metallurgia.accessory.AccessoryEffect;
+import com.metallurgia.registry.ModDecor;
+import com.metallurgia.registry.ModDisplay;
+import com.metallurgia.registry.ModItems;
+import com.metallurgia.skill.Element;
+
 /**
  * Names, messages and manual chapters of the smithing mechanics: repair, sharpening, Damascus
  * steel, runes, shields, horse gear, villager orders and the chimney. Portuguese and English.
@@ -17,7 +23,7 @@ public final class ModMechanicTexts {
 
         // ---- ore processing: crusher and washing ----
         k("block.metallurgia.crusher", "Triturador", "Crusher");
-        for (var entry : com.metallurgia.registry.ModItems.CRUSHED.keySet()) {
+        for (var entry : ModItems.CRUSHED.keySet()) {
             k("item.metallurgia.crushed_" + entry.id(), "Minério de " + entry.portugueseName() + " Triturado", "Crushed " + entry.englishName() + " Ore");
         }
         k("metallurgia.crusher.empty", "Ponha minério bruto no triturador primeiro.", "Put raw ore in the crusher first.");
@@ -147,12 +153,12 @@ public final class ModMechanicTexts {
                 "3. Suas peças saem melhores", "3. Your items come out better");
 
         // ---- decorative metalwork ----
-        for (var kind : com.metallurgia.registry.ModDecor.Kind.values()) {
-            for (var metal : com.metallurgia.registry.ModDecor.BLOCKS.get(kind).keySet()) {
+        for (var kind : ModDecor.Kind.values()) {
+            for (var metal : ModDecor.BLOCKS.get(kind).keySet()) {
                 k("block.metallurgia." + kind.blockId(metal), String.format(kind.portuguese, metal.portugueseName()), String.format(kind.english, metal.englishName()));
             }
         }
-        for (var metal : com.metallurgia.registry.ModDecor.TAPESTRIES.keySet()) {
+        for (var metal : ModDecor.TAPESTRIES.keySet()) {
             k("block.metallurgia." + metal.id() + "_tapestry", "Estandarte de " + metal.portugueseName(), metal.englishName() + " Banner");
         }
         g("decor.3", "Estandartes: 5 lãs + 1 pepita do metal = 2 estandartes com o símbolo do metal, na cor dele. Pendure numa parede.",
@@ -185,7 +191,7 @@ public final class ModMechanicTexts {
                 {"scythe", "Círculo Ceifador", "Reaping Circle"}, {"trident", "Chamado da Tempestade", "Call of the Storm"},
                 {"shield", "Investida com Escudo", "Shield Bash"}};
         for (String[] s : skills) k("skill.metallurgia." + s[0], s[1], s[2]);
-        for (var element : com.metallurgia.skill.Element.values()) k("element.metallurgia." + element.id, element.portuguese, element.english);
+        for (var element : Element.values()) k("element.metallurgia." + element.id, element.portuguese, element.english);
         k("tooltip.metallurgia.skill", "Segure o clique esquerdo: %s · %s", "Hold left-click: %s · %s");
         k("skill.metallurgia.crossbow", "Virote Explosivo", "Exploding Bolt");
         k("tooltip.metallurgia.signature", "Poder exclusivo: %s", "Exclusive power: %s");
@@ -323,7 +329,7 @@ public final class ModMechanicTexts {
 
 
         // ---- looks (hair, capes and wings) ----
-        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
+        for (var effect : AccessoryEffect.values()) {
             k("item.metallurgia." + effect.itemId(), effect.portuguese, effect.english);
             k("accessory.metallurgia." + effect.id + ".desc", effect.portugueseDescription, effect.englishDescription);
         }
@@ -413,9 +419,9 @@ public final class ModMechanicTexts {
                 "4. Armas com poderes, asas e coroa!", "4. Weapons with powers, wings and crown!");
 
         // ---- display blocks ----
-        com.metallurgia.registry.ModDisplay.BLOCKS.keySet().forEach(name -> {
-            var type = com.metallurgia.registry.ModDisplay.TYPES.get(name);
-            var wood = com.metallurgia.registry.ModDisplay.MATERIALS.get(name);
+        ModDisplay.BLOCKS.keySet().forEach(name -> {
+            var type = ModDisplay.TYPES.get(name);
+            var wood = ModDisplay.MATERIALS.get(name);
             String pt = switch (type) {
                                 case WALL_MOUNT -> "Suporte de Parede de " + wood.portuguese();
                 case SHIELD_MOUNT -> "Suporte de Escudo de " + wood.portuguese();

@@ -1,14 +1,24 @@
 package com.metallurgia.guide;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.accessory.AccessoryEffect;
+import com.metallurgia.forge.CrucibleSize;
 import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.forging.Fusions;
 import com.metallurgia.metal.Metal;
+import com.metallurgia.metal.OreBase;
+import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModDecor;
+import com.metallurgia.registry.ModDisplay;
 import com.metallurgia.registry.ModItems;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -75,25 +85,25 @@ public final class GuideBook {
 
     public static final int FLAG_ONLY = 999;
 
-    public static final java.util.Map<String, Unlock> UNLOCKS = java.util.Map.ofEntries(
-            java.util.Map.entry("bellows", new Unlock(2, null)), java.util.Map.entry("display", new Unlock(2, null)),
-            java.util.Map.entry("decor", new Unlock(3, null)), java.util.Map.entry("forges", new Unlock(3, null)),
-            java.util.Map.entry("arrows", new Unlock(3, null)), java.util.Map.entry("skills", new Unlock(4, null)),
+    public static final Map<String, Unlock> UNLOCKS = Map.ofEntries(
+            Map.entry("bellows", new Unlock(2, null)), Map.entry("display", new Unlock(2, null)),
+            Map.entry("decor", new Unlock(3, null)), Map.entry("forges", new Unlock(3, null)),
+            Map.entry("arrows", new Unlock(3, null)), Map.entry("skills", new Unlock(4, null)),
             // The forging steps open as the player gets there: molds after the first metal melts, recipes after the first cast piece.
-            java.util.Map.entry("molds", new Unlock(FLAG_ONLY, "flag:melted")), java.util.Map.entry("casting", new Unlock(FLAG_ONLY, "flag:melted")),
-            java.util.Map.entry("parts", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("assembly", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("armor_bench", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("cosmetics", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("tools", new Unlock(FLAG_ONLY, "flag:cast")),
-            java.util.Map.entry("weapons", new Unlock(FLAG_ONLY, "flag:cast")), java.util.Map.entry("armor", new Unlock(FLAG_ONLY, "flag:cast")),
-            java.util.Map.entry("gear", new Unlock(FLAG_ONLY, "flag:cast")),
-            java.util.Map.entry("netherite_forge", new Unlock(FLAG_ONLY, "flag:netherite_scrap")),
-            java.util.Map.entry("alloys", new Unlock(5, null)), java.util.Map.entry("archery", new Unlock(5, null)),
-            java.util.Map.entry("repair", new Unlock(5, null)), java.util.Map.entry("recycling", new Unlock(5, null)),
-            java.util.Map.entry("chainmail", new Unlock(6, null)),
-            java.util.Map.entry("sharpening", new Unlock(7, null)), java.util.Map.entry("mark", new Unlock(8, null)),
-            java.util.Map.entry("orders", new Unlock(8, null)), java.util.Map.entry("tempering", new Unlock(10, null)),
-            java.util.Map.entry("gems", new Unlock(10, "flag:gem")),
-            java.util.Map.entry("damascus", new Unlock(20, null)), java.util.Map.entry("runes", new Unlock(20, null)),
-            java.util.Map.entry("nether_metals", new Unlock(15, "flag:nether")),
-            java.util.Map.entry("legendary", new Unlock(30, "flag:legendary")), java.util.Map.entry("fusions", new Unlock(40, "flag:legendary")));
+            Map.entry("molds", new Unlock(FLAG_ONLY, "flag:melted")), Map.entry("casting", new Unlock(FLAG_ONLY, "flag:melted")),
+            Map.entry("parts", new Unlock(FLAG_ONLY, "flag:cast")), Map.entry("assembly", new Unlock(FLAG_ONLY, "flag:cast")), Map.entry("armor_bench", new Unlock(FLAG_ONLY, "flag:cast")), Map.entry("cosmetics", new Unlock(FLAG_ONLY, "flag:cast")), Map.entry("tools", new Unlock(FLAG_ONLY, "flag:cast")),
+            Map.entry("weapons", new Unlock(FLAG_ONLY, "flag:cast")), Map.entry("armor", new Unlock(FLAG_ONLY, "flag:cast")),
+            Map.entry("gear", new Unlock(FLAG_ONLY, "flag:cast")),
+            Map.entry("netherite_forge", new Unlock(FLAG_ONLY, "flag:netherite_scrap")),
+            Map.entry("alloys", new Unlock(5, null)), Map.entry("archery", new Unlock(5, null)),
+            Map.entry("repair", new Unlock(5, null)), Map.entry("recycling", new Unlock(5, null)),
+            Map.entry("chainmail", new Unlock(6, null)),
+            Map.entry("sharpening", new Unlock(7, null)), Map.entry("mark", new Unlock(8, null)),
+            Map.entry("orders", new Unlock(8, null)), Map.entry("tempering", new Unlock(10, null)),
+            Map.entry("gems", new Unlock(10, "flag:gem")),
+            Map.entry("damascus", new Unlock(20, null)), Map.entry("runes", new Unlock(20, null)),
+            Map.entry("nether_metals", new Unlock(15, "flag:nether")),
+            Map.entry("legendary", new Unlock(30, "flag:legendary")), Map.entry("fusions", new Unlock(40, "flag:legendary")));
 
     /** Whether a chapter is open for a player with this smith level and these discoveries. */
     public static boolean unlocked(String chapter, int level, List<String> discovered, boolean creative) {
@@ -159,7 +169,7 @@ public final class GuideBook {
 
     private static List<Chapter> ordered(List<Chapter> chapters) {
         List<Chapter> sorted = new ArrayList<>(chapters);
-        sorted.sort(java.util.Comparator.comparingInt((Chapter chapter) -> sectionOf(chapter.id()))
+        sorted.sort(Comparator.comparingInt((Chapter chapter) -> sectionOf(chapter.id()))
                 .thenComparingInt(chapter -> SECTIONS.get(sectionOf(chapter.id())).chapters().indexOf(chapter.id())));
         return List.copyOf(sorted);
     }
@@ -169,7 +179,7 @@ public final class GuideBook {
             chapter("intro", () -> ModItems.GUIDE_BOOK.toStack(),
                     text("intro.1"), text("intro.2"), text("intro.3"), recipe("metalworking_table"), text("intro.book"), recipe("guide_book")),
             chapter("progress", () -> new ItemStack(Items.WRITABLE_BOOK), text("progress.1"), new Progress()),
-            chapter("ores", () -> new ItemStack(com.metallurgia.registry.ModBlocks.ORES.get(Metal.COBALT).get(com.metallurgia.metal.OreBase.DEEPSLATE).get()),
+            chapter("ores", () -> new ItemStack(ModBlocks.ORES.get(Metal.COBALT).get(OreBase.DEEPSLATE).get()),
                     text("ores.1"), text("ores.2"), text("ores.3"), text("ores.4"), text("ores.5")),
             // The pages of the materials found come right after this one.
             chapter("materials", () -> new ItemStack(Items.RAW_IRON), text("materials.1"), text("materials.2")),
@@ -180,7 +190,7 @@ public final class GuideBook {
                     text("forge.4"), note("forge", 3)),
             chapter("heat", () -> new ItemStack(Items.BLAZE_ROD), text("heat.1"), new Diagram("heat_colors"), text("heat.2"),
                     heading("melting_table.title"), text("melting_table.1"), text("melting_table.2")),
-            chapter("crucible", () -> ModItems.CERAMIC_CRUCIBLES.get(com.metallurgia.forge.CrucibleSize.MEDIUM).toStack(),
+            chapter("crucible", () -> ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.MEDIUM).toStack(),
                     text("crucible.1"), recipe("small_ceramic_crucible"), recipe("medium_ceramic_crucible"), recipe("large_ceramic_crucible"),
                     recipe("refractory_brick_from_smelting_refractory_clay_ball"), recipe("small_refractory_crucible"),
                     text("crucible.2"), text("crucible.3"), text("crucible.4"), recipe("tongs"), text("crucible.5")),
@@ -237,7 +247,7 @@ public final class GuideBook {
                     new BenchRecipes(List.of(() -> ModItems.FORGED_BOW.get(), () -> ModItems.FORGED_CROSSBOW.get()))),
             chapter("chainmail", () -> ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).toStack(), text("chainmail.1"),
                     text("chainmail.2")),
-            chapter("gems", () -> ModItems.GEMS.get(com.metallurgia.metal.Metal.RUBY).toStack(), text("gems.0"), text("gems.1"), recipe("lapidary_table"), recipe("chisel"),
+            chapter("gems", () -> ModItems.GEMS.get(Metal.RUBY).toStack(), text("gems.0"), text("gems.1"), recipe("lapidary_table"), recipe("chisel"),
                     text("gems.2"), new GemRecipes(), note("gems", 12)),
             chapter("damascus", () -> ModItems.INGOTS.get(Metal.DAMASCUS_STEEL).toStack(), text("damascus.1"), animation("anim_damascus", 4, 54, 56), text("damascus.2"), note("damascus", 22)),
             chapter("runes", () -> new ItemStack(Items.AMETHYST_SHARD), text("runes.1"), animation("anim_runes", 3, 49, 55), text("runes.2"), note("runes", 22)),
@@ -252,14 +262,14 @@ public final class GuideBook {
             chapter("fusions", () -> ModItems.INGOTS.get(Metal.CATACLYSMITE).toStack(),
                     text("fusions.1"), text("fusions.2"), text("fusions.3"), text("fusions.4"), text("fusions.5"), text("fusions.6"), text("fusions.armor"), text("fusions.armor.2"), text("fusions.gear"),
                     text("fusions.mix"), new FusionRecipes()),
-            chapter("cosmetics", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ARMOR_CAPE_GOLD).toStack(),
+            chapter("cosmetics", () -> ModItems.ACCESSORIES.get(AccessoryEffect.ARMOR_CAPE_GOLD).toStack(),
                     text("cosmetics.1"), text("cosmetics.2"), recipe("accessory_armor_hair_cobalt"), recipe("accessory_armor_cape_gold"),
                     text("cosmetics.3"), text("cosmetics.4"), new WingRecipes(),
                     text("cosmetics.fusions"), recipe("accessory_armor_cape_infernite")),
-            chapter("decor", () -> com.metallurgia.registry.ModDecor.ITEMS.get(com.metallurgia.registry.ModDecor.Kind.LANTERN).get(Metal.COBALT).toStack(),
+            chapter("decor", () -> ModDecor.ITEMS.get(ModDecor.Kind.LANTERN).get(Metal.COBALT).toStack(),
                                         text("decor.1"), animation("anim_decor", 4, 61, 63), text("decor.2"), text("decor.3"), recipe("cobalt_tapestry"),
                     text("decor.specimens"), recipe("amethyst_specimen"), recipe("amethyst_showcase")),
-            chapter("display", () -> com.metallurgia.registry.ModDisplay.ITEMS.get("oak_katana_rack").toStack(),
+            chapter("display", () -> ModDisplay.ITEMS.get("oak_katana_rack").toStack(),
                     text("display.1"), animation("anim_display", 5, 72, 72), text("display.2"), text("display.3"), recipe("mannequin"), text("display.4"), recipe("oak_ingot_shelf"),
                     recipe("oak_wall_mount"), recipe("oak_katana_rack"), recipe("oak_armory_rack"), recipe("display_case"), recipe("horizontal_display_case"), recipe("stone_pedestal")),
             chapter("recycling", () -> new ItemStack(Items.IRON_PICKAXE), text("recycling.1")),
@@ -278,13 +288,13 @@ public final class GuideBook {
     public static List<Identifier> recipeIds() {
         List<Identifier> ids = new ArrayList<>();
         for (var entry : ModItems.ACCESSORIES.entrySet()) { // every hair and cape: too many for the pages, but the search finds them
-            if (entry.getKey().isDyeableCosmetic()) ids.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(entry.getValue().get()));
+            if (entry.getKey().isDyeableCosmetic()) ids.add(BuiltInRegistries.ITEM.getKey(entry.getValue().get()));
         }
         for (Chapter chapter : CHAPTERS) {
             for (Block block : chapter.blocks()) {
                 if (block instanceof Recipe recipe && !ids.contains(recipe.id())) ids.add(recipe.id());
                 if (block instanceof FusionRecipes) { // the mix of each fusion (Metalworking Table)
-                    for (var fusion : com.metallurgia.forging.Fusions.all()) {
+                    for (var fusion : Fusions.all()) {
                         Identifier id = mixRecipe(fusion.result());
                         if (!ids.contains(id)) ids.add(id);
                     }

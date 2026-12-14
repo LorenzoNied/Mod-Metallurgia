@@ -1,19 +1,23 @@
 package com.metallurgia.datagen;
 
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Optional;
+
 import com.google.gson.JsonParser;
-import com.metallurgia.client.ForgedBowAmmo;
-import com.metallurgia.forging.ArrowAppearance;
+import com.metallurgia.client.property.ForgedBowAmmo;
+import com.metallurgia.forging.item.ArrowAppearance;
 import com.metallurgia.metal.Metal;
 import com.mojang.math.Transformation;
+
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.renderer.item.EmptyModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.RangeSelectItemModel;
 import net.minecraft.resources.Identifier;
+
 import org.joml.Vector3f;
 
 /** Generates composited bow bodies and independently selected ammunition. */
@@ -26,7 +30,7 @@ final class BowAmmunitionModels {
             if (stream==null) throw new IllegalStateException("Missing bow model "+path);
             var model=JsonParser.parseReader(new InputStreamReader(stream,StandardCharsets.UTF_8)).getAsJsonObject();
             dx=(model.getAsJsonArray("metallurgia:bow_nock_anchor").get(0).getAsFloat()-8)/16F;
-        } catch (java.io.IOException e) { throw new IllegalStateException("Reading bow nock "+path,e); }
+        } catch (IOException e) { throw new IllegalStateException("Reading bow nock "+path,e); }
         var entries=new ArrayList<RangeSelectItemModel.Entry>();
         for (int code=1;code<=3;code++) {
             String name=code==1 ? "vanilla" : code==2 ? "tipped" : "spectral";

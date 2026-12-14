@@ -1,6 +1,6 @@
 package com.metallurgia.casting;
 
-import com.metallurgia.client.CastingMoldRenderer;
+import com.metallurgia.client.render.CastingMoldRenderer;
 import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;

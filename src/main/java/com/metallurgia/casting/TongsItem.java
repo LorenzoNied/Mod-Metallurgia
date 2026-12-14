@@ -4,7 +4,7 @@ import java.util.function.Consumer;
 
 import com.metallurgia.forge.CrucibleItem;
 import com.metallurgia.forge.Crucibles;
-import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.registry.ModDataComponents;
 

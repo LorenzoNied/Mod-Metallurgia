@@ -10,7 +10,7 @@ import java.util.Set;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.TongsItem;
 import com.metallurgia.forge.Crucibles;
-import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModDataComponents;

@@ -2,9 +2,9 @@ package com.metallurgia.registry;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.crafting.MetalworkingMenu;
-import com.metallurgia.forging.ForgingMenu;
-import com.metallurgia.forging.SharpeningMenu;
-import com.metallurgia.forging.WeaponBenchMenu;
+import com.metallurgia.forging.station.ForgingMenu;
+import com.metallurgia.forging.station.SharpeningMenu;
+import com.metallurgia.forging.station.WeaponBenchMenu;
 import com.metallurgia.gem.LapidaryMenu;
 import com.metallurgia.mold.ShapingTableMenu;
 import com.metallurgia.platform.DeferredHolder;

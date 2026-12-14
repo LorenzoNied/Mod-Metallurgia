@@ -1,7 +1,7 @@
 package com.metallurgia.gem;
 
-import com.metallurgia.forging.MinigameGuard;
-import com.metallurgia.forging.MinigameTiming;
+import com.metallurgia.forging.station.MinigameGuard;
+import com.metallurgia.forging.station.MinigameTiming;
 import com.metallurgia.forging.SmithSkill;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModMenus;

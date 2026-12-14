@@ -1,5 +1,10 @@
 package com.metallurgia.client;
 
+import com.metallurgia.client.render.BellowsRenderer;
+import com.metallurgia.client.render.CrankRenderer;
+import com.metallurgia.client.render.CrucibleRenderer;
+import com.metallurgia.client.render.GrillRenderer;
+import com.metallurgia.client.render.HearthRenderer;
 import com.metallurgia.registry.ModBlockEntities;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;

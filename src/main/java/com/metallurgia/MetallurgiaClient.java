@@ -1,38 +1,54 @@
 package com.metallurgia;
 
+import java.util.List;
+
+import com.metallurgia.casting.CastPieces;
 import com.metallurgia.casting.Heat;
-import com.metallurgia.client.CastingMoldRenderer;
-import com.metallurgia.client.MetalworkingScreen;
-import com.metallurgia.client.ForgingAnvilRenderer;
-import com.metallurgia.client.ForgingScreen;
-import com.metallurgia.client.GuideScreen;
-import com.metallurgia.client.ShapingTableScreen;
-import com.metallurgia.client.WeaponBenchScreen;
+import com.metallurgia.casting.PieceStage;
+import com.metallurgia.client.ShaderDefaults;
+import com.metallurgia.client.mesh.WeaponMeshModel;
+import com.metallurgia.client.property.ForgedBowAmmo;
+import com.metallurgia.client.property.ForgedBowDraw;
+import com.metallurgia.client.property.ForgedCrossbowAmmo;
+import com.metallurgia.client.property.TongsHeldCrucible;
+import com.metallurgia.client.render.CastingMoldRenderer;
+import com.metallurgia.client.render.ForgedArmorRenderer;
+import com.metallurgia.client.render.ForgingAnvilRenderer;
+import com.metallurgia.client.screen.ForgingScreen;
+import com.metallurgia.client.screen.GuideScreen;
+import com.metallurgia.client.screen.LapidaryScreen;
+import com.metallurgia.client.screen.MetalworkingScreen;
+import com.metallurgia.client.screen.ShapingTableScreen;
+import com.metallurgia.client.screen.SharpeningScreen;
+import com.metallurgia.client.screen.WeaponBenchScreen;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.forging.Quality;
+import com.metallurgia.forging.Sharpening;
+import com.metallurgia.forging.item.ForgedItem;
+import com.metallurgia.forging.item.SmithHammerItem;
+import com.metallurgia.forging.power.Rune;
+import com.metallurgia.forging.station.ForgingAnvilBlockEntity;
 import com.metallurgia.guide.OpenGuidePayload;
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModDataComponents;
-import com.metallurgia.registry.ModFluids;
-import com.metallurgia.registry.ModMenus;
-
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import java.util.List;
-
 import com.metallurgia.registry.ModDataMaps;
+import com.metallurgia.registry.ModFluids;
+import com.metallurgia.registry.ModItems;
+import com.metallurgia.registry.ModMenus;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -47,16 +63,16 @@ public class MetallurgiaClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        com.metallurgia.client.ShaderDefaults.apply(); // Complementary reads the mod's reflection maps only in labPBR mode
-        com.metallurgia.client.WeaponMeshModel.register();
-        com.metallurgia.client.ForgedBowDraw.register();
-        com.metallurgia.client.ForgedBowAmmo.register();
-        com.metallurgia.client.ForgedCrossbowAmmo.register();
-        com.metallurgia.client.TongsHeldCrucible.register();
+        ShaderDefaults.apply(); // Complementary reads the mod's reflection maps only in labPBR mode
+        WeaponMeshModel.register();
+        ForgedBowDraw.register();
+        ForgedBowAmmo.register();
+        ForgedCrossbowAmmo.register();
+        TongsHeldCrucible.register();
         registerFluidModels();
         registerScreens();
         registerRenderers();
-        com.metallurgia.client.ForgedArmorRenderer.register();
+        ForgedArmorRenderer.register();
         // When the server says "open the manual", open the book screen.
         ClientPlayNetworking.registerGlobalReceiver(OpenGuidePayload.TYPE,
                 (payload, context) -> context.client().execute(() -> Minecraft.getInstance().gui.setScreen(new GuideScreen(payload))));
@@ -80,13 +96,13 @@ public class MetallurgiaClient implements ClientModInitializer {
             lines.add(Component.translatable("tooltip.metallurgia.temperature", temperature).withStyle(ChatFormatting.GOLD));
         }
         // Metal pieces: fresh cast (to the water), rough (to the anvil) or forged (to the bench), and their cracks.
-        if (stack.is(com.metallurgia.registry.ModItems.CAST_PIECE.get()) || stack.is(com.metallurgia.registry.ModItems.HOT_PIECE.get())) {
-            var stage = com.metallurgia.casting.CastPieces.stage(stack);
+        if (stack.is(ModItems.CAST_PIECE.get()) || stack.is(ModItems.HOT_PIECE.get())) {
+            var stage = CastPieces.stage(stack);
             lines.add(Component.translatable("tooltip.metallurgia.stage." + stage.getSerializedName())
-                    .withStyle(stage == com.metallurgia.casting.PieceStage.FORGED ? ChatFormatting.GREEN : ChatFormatting.AQUA));
+                    .withStyle(stage == PieceStage.FORGED ? ChatFormatting.GREEN : ChatFormatting.AQUA));
             int cracks = stack.getOrDefault(ModDataComponents.CRACKS.get(), 0);
             if (cracks > 0) {
-                lines.add(Component.translatable("tooltip.metallurgia.cracks", cracks, com.metallurgia.forging.ForgingAnvilBlockEntity.MAX_CRACKS).withStyle(ChatFormatting.RED));
+                lines.add(Component.translatable("tooltip.metallurgia.cracks", cracks, ForgingAnvilBlockEntity.MAX_CRACKS).withStyle(ChatFormatting.RED));
             }
             int reheats = stack.getOrDefault(ModDataComponents.REHEATS.get(), 0);
             if (reheats > 0) lines.add(Component.translatable("tooltip.metallurgia.reheats", reheats).withStyle(ChatFormatting.GRAY));
@@ -103,28 +119,28 @@ public class MetallurgiaClient implements ClientModInitializer {
         if (streak != null && streak > 0) {
             lines.add(Component.translatable("tooltip.metallurgia.streak", streak, Math.min(15, streak)).withStyle(ChatFormatting.YELLOW));
         }
-        if (purity != null && Quality.of(purity) == Quality.MASTERWORK && stack.getItem() instanceof com.metallurgia.forging.ForgedItem) {
+        if (purity != null && Quality.of(purity) == Quality.MASTERWORK && stack.getItem() instanceof ForgedItem) {
             lines.add(Component.translatable("tooltip.metallurgia.masterwork").withStyle(ChatFormatting.LIGHT_PURPLE));
         }
         // Sharpened edge, folds on the way to Damascus steel, and the engraved rune.
         Integer sharp = stack.get(ModDataComponents.SHARPNESS.get());
         if (sharp != null && sharp > 0) {
-            lines.add(Component.translatable("tooltip.metallurgia.sharpness", String.format("%.1f", com.metallurgia.forging.Sharpening.bonus(stack)), sharp).withStyle(ChatFormatting.WHITE));
+            lines.add(Component.translatable("tooltip.metallurgia.sharpness", String.format("%.1f", Sharpening.bonus(stack)), sharp).withStyle(ChatFormatting.WHITE));
         } else if (stack.has(ModDataComponents.EDGE.get())) {
             lines.add(Component.translatable("tooltip.metallurgia.edge", stack.get(ModDataComponents.EDGE.get())).withStyle(ChatFormatting.WHITE)); // a loose blade
         }
         Integer folds = stack.get(ModDataComponents.FOLDS.get());
         if (folds != null && folds > 0) {
-            lines.add(Component.translatable("tooltip.metallurgia.folds", folds, com.metallurgia.forging.ForgingAnvilBlockEntity.DAMASCUS_FOLDS).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("tooltip.metallurgia.folds", folds, ForgingAnvilBlockEntity.DAMASCUS_FOLDS).withStyle(ChatFormatting.GRAY));
         }
-        com.metallurgia.forging.Rune rune = stack.get(ModDataComponents.RUNE.get());
+        Rune rune = stack.get(ModDataComponents.RUNE.get());
         if (rune != null) {
             lines.add(Component.translatable("tooltip.metallurgia.rune", rune.displayName()));
             lines.add(Component.translatable("tooltip.metallurgia.rune." + rune.getSerializedName()).withStyle(ChatFormatting.DARK_GRAY));
         }
         // Hammers: what they do on the anvil.
-        if (player != null && com.metallurgia.forging.SmithHammerItem.isHammer(stack)) {
-            var bonus = com.metallurgia.forging.SmithHammerItem.bonus(stack, player.level().registryAccess());
+        if (player != null && SmithHammerItem.isHammer(stack)) {
+            var bonus = SmithHammerItem.bonus(stack, player.level().registryAccess());
             lines.add(Component.translatable("tooltip.metallurgia.hammer", Math.round(bonus.zone() * 100),
                     Math.round((1 - bonus.speed()) * 100), bonus.extraPurity()).withStyle(ChatFormatting.DARK_AQUA));
         }
@@ -135,8 +151,8 @@ public class MetallurgiaClient implements ClientModInitializer {
         MenuScreens.register(ModMenus.SHAPING_TABLE.get(), ShapingTableScreen::new);
         MenuScreens.register(ModMenus.FORGING.get(), ForgingScreen::new);
         MenuScreens.register(ModMenus.SMITHING_BENCH.get(), WeaponBenchScreen::new);
-        MenuScreens.register(ModMenus.SHARPENING.get(), com.metallurgia.client.SharpeningScreen::new);
-        MenuScreens.register(ModMenus.LAPIDARY.get(), com.metallurgia.client.LapidaryScreen::new);
+        MenuScreens.register(ModMenus.SHARPENING.get(), SharpeningScreen::new);
+        MenuScreens.register(ModMenus.LAPIDARY.get(), LapidaryScreen::new);
         MenuScreens.register(ModMenus.METALWORKING.get(), MetalworkingScreen::new);
     }
 

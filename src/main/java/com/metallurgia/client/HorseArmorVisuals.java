@@ -4,7 +4,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Optional;
 
-import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;

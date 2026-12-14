@@ -28,9 +28,9 @@ Monte na bancada de armaduras usando **2 placas da fusão correspondente, 2 memb
 
 ## Implementação
 
-- `client/WingPanelMesh.java`: triangula contornos côncavos e extruda os painéis finos; preserva a malha no caminho de renderização compatível com Sodium.
-- `client/FusionWingPose.java`: recolhimento, abertura e batida, com transição compartilhada entre passes.
-- `client/ForgedArmorRenderer.java`: lê `wing_outline` e encaminha exclusivamente os novos modelos `wing66_` à animação própria.
+- `client/mesh/WingPanelMesh.java`: triangula contornos côncavos e extruda os painéis finos; preserva a malha no caminho de renderização compatível com Sodium.
+- `client/pose/FusionWingPose.java`: recolhimento, abertura e batida, com transição compartilhada entre passes.
+- `client/render/ForgedArmorRenderer.java`: lê `wing_outline` e encaminha exclusivamente os novos modelos `wing66_` à animação própria.
 - `tools/fusion_wings_v66.py`: gera os desenhos, atlas, PBR, quadros luminosos e ícones, exportando primeiro para `work/wings_v66/stage`.
 - `armor_adornments/armor_wings_<material>.json`: modelos equipados; `textures/entity/wings_v66`: texturas e quadros.
 

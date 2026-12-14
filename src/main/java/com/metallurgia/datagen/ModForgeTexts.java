@@ -2,8 +2,8 @@ package com.metallurgia.datagen;
 
 import java.util.function.BiConsumer;
 
-import com.metallurgia.forging.LegendNames;
-import com.metallurgia.forging.LegendWords;
+import com.metallurgia.forging.legend.LegendNames;
+import com.metallurgia.forging.legend.LegendWords;
 
 /**
  * Texts of the forge (hearth, crucibles, the three forges, grill, tuyere): names, messages, tooltips

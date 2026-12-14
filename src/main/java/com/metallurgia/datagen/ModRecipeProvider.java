@@ -6,14 +6,24 @@ import java.util.List;
 import java.util.Map;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.accessory.Accessories;
+import com.metallurgia.accessory.AccessoryEffect;
 import com.metallurgia.crafting.MetalworkingRecipe;
+import com.metallurgia.forge.CrucibleSize;
+import com.metallurgia.forging.Fusions;
 import com.metallurgia.furnace.MeltingRecipe;
+import com.metallurgia.gem.Gems;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldFiringRecipe;
 import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModDecor;
+import com.metallurgia.registry.ModDisplay;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRegistries;
+import com.metallurgia.registry.ModSpecimens;
 
+import net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -84,10 +94,10 @@ public class ModRecipeProvider extends RecipeProvider {
                     id(m + "_block"), null, id(m + "_ingot_from_block"), null);
         }
         // Fusion mixes: one ingot (or rough crystal) of each material, on the Metalworking Table.
-        for (var fusion : com.metallurgia.forging.Fusions.all()) {
+        for (var fusion : Fusions.all()) {
             metalworking(ModItems.FUSION_MIXES.get(fusion.result()).get(), 1)
-                    .add(com.metallurgia.forging.Fusions.materialItem(fusion.a()), 1)
-                    .add(com.metallurgia.forging.Fusions.materialItem(fusion.b()), 1)
+                    .add(Fusions.materialItem(fusion.a()), 1)
+                    .add(Fusions.materialItem(fusion.b()), 1)
                     .save(fusion.result().id() + "_mix");
         }
 
@@ -108,14 +118,14 @@ public class ModRecipeProvider extends RecipeProvider {
      */
     private void armorAdornmentRecipes() {
         Ingredient rings = forgedDetail("rings"), clasp = forgedDetail("clasp");
-        for (var effect : com.metallurgia.accessory.AccessoryEffect.values()) {
+        for (var effect : AccessoryEffect.values()) {
             int slot = effect.cosmeticSlotIndex();
-            if (slot == com.metallurgia.accessory.Accessories.WINGS_SLOT) continue;
+            if (slot == Accessories.WINGS_SLOT) continue;
             Metal metal = effect.armorMetal;
-            Item material = switch(metal){case IRON->Items.IRON_INGOT;case GOLD->Items.GOLD_INGOT;case COPPER->Items.COPPER_INGOT;default->metal.isGem()?com.metallurgia.gem.Gems.rough(metal):ModItems.INGOTS.get(metal).get();};
+            Item material = switch(metal){case IRON->Items.IRON_INGOT;case GOLD->Items.GOLD_INGOT;case COPPER->Items.COPPER_INGOT;default->metal.isGem()?Gems.rough(metal):ModItems.INGOTS.get(metal).get();};
             var recipe = shaped(RecipeCategory.MISC, ModItems.ACCESSORIES.get(effect).get())
                     .define('M', material).define('A', effect.extra).define('C', Items.AMETHYST_SHARD);
-            if (slot == com.metallurgia.accessory.Accessories.HAIR_SLOT) {
+            if (slot == Accessories.HAIR_SLOT) {
                 recipe.define('S', Items.STRING).define('R', rings).pattern("SMS").pattern("ACA").pattern("RMR");
             } else {
                 recipe.define('W', Items.WOOL.white()).define('K', clasp).pattern("WMW").pattern("ACA").pattern("WKW");
@@ -127,8 +137,8 @@ public class ModRecipeProvider extends RecipeProvider {
 
     /** A small cast piece of this shape, of any metal. */
     private static Ingredient forgedDetail(String shape) {
-        return net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients.components(Ingredient.of(ModItems.CAST_PIECE.get()),
-                builder -> builder.set(com.metallurgia.registry.ModDataComponents.MOLD_SHAPE.get(), ModRegistries.shapeKey(shape)));
+        return DefaultCustomIngredients.components(Ingredient.of(ModItems.CAST_PIECE.get()),
+                builder -> builder.set(ModDataComponents.MOLD_SHAPE.get(), ModRegistries.shapeKey(shape)));
     }
 
     /** The only mod recipes in the vanilla crafting table: the Metalworking Table itself and the manual. */
@@ -182,7 +192,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 displayRecipes();
         mannequinRecipe();
         // Tapestries: 5 wool + 1 nugget of the metal = 2 wall banners with its emblem.
-        com.metallurgia.registry.ModDecor.TAPESTRY_ITEMS.forEach((metal, item) -> metalworking(item.get(), 2).row("WNW").row("WWW")
+        ModDecor.TAPESTRY_ITEMS.forEach((metal, item) -> metalworking(item.get(), 2).row("WNW").row("WWW")
                 .key('W', tag(ItemTags.WOOL)).key('N', ModItems.NUGGETS.get(metal).get()).save(metal.id() + "_tapestry"));
         metalworking(ModItems.ARCHERY_BENCH.get(), 1).row("FSSF").row("PPPP").row("P  P").key('F', Items.FLINT).key('S', Items.STRING)
                 .key('P', tag(ItemTags.PLANKS)).save("archery_bench");
@@ -282,11 +292,11 @@ public class ModRecipeProvider extends RecipeProvider {
             var bricks = refractory ? ModItems.REFRACTORY_BRICK.get() : Items.BRICK;
             var crucibles = refractory ? ModItems.REFRACTORY_CRUCIBLES : ModItems.CERAMIC_CRUCIBLES;
             String kind = refractory ? "_refractory_crucible" : "_ceramic_crucible";
-            metalworking(crucibles.get(com.metallurgia.forge.CrucibleSize.SMALL).get(), 1).row("B B").row("BBB")
+            metalworking(crucibles.get(CrucibleSize.SMALL).get(), 1).row("B B").row("BBB")
                     .key('B', bricks).save("small" + kind);
-            metalworking(crucibles.get(com.metallurgia.forge.CrucibleSize.MEDIUM).get(), 1).row("B  B").row("B  B").row("BBBB")
+            metalworking(crucibles.get(CrucibleSize.MEDIUM).get(), 1).row("B  B").row("B  B").row("BBBB")
                     .key('B', bricks).save("medium" + kind);
-            metalworking(crucibles.get(com.metallurgia.forge.CrucibleSize.LARGE).get(), 1).row("B  B").row("B  B").row("B  B").row("BBBB")
+            metalworking(crucibles.get(CrucibleSize.LARGE).get(), 1).row("B  B").row("B  B").row("B  B").row("BBBB")
                     .key('B', bricks).save("large" + kind);
         }
         metalworking(ModItems.FORGE_GRILL.get(), 1).row("IBBI").row("BBBB").row("IBBI")
@@ -305,10 +315,10 @@ public class ModRecipeProvider extends RecipeProvider {
 
     /** Display blocks (Metalworking Table): wooden ones from planks, sticks and logs; the case from glass; the pedestal from stone bricks. */
     private void displayRecipes() {
-        com.metallurgia.registry.ModDisplay.BLOCKS.forEach((name, block) -> {
-            var wood = com.metallurgia.registry.ModDisplay.MATERIALS.get(name);
-            var item = com.metallurgia.registry.ModDisplay.ITEMS.get(name).get();
-            switch (com.metallurgia.registry.ModDisplay.TYPES.get(name)) {
+        ModDisplay.BLOCKS.forEach((name, block) -> {
+            var wood = ModDisplay.MATERIALS.get(name);
+            var item = ModDisplay.ITEMS.get(name).get();
+            switch (ModDisplay.TYPES.get(name)) {
                                 case WALL_MOUNT -> metalworking(item, 1).row("PPPP").row(" LL ").key('P', wood.planks()).key('L', wood.log()).save(name);
                 case SHIELD_MOUNT -> metalworking(item, 1).row(" PP ").row("PLLP").row(" PP ").key('P', wood.planks()).key('L', wood.log()).save(name);
                 case KATANA_RACK -> metalworking(item, 1).row("L  L").row("L  L").row("PPPP").key('P', wood.planks()).key('L', wood.log()).save(name);
@@ -321,11 +331,11 @@ public class ModRecipeProvider extends RecipeProvider {
             }
         });
         // Mineral specimens: the raw mineral on a plinth of dark oak; the showcase on a pedestal of polished deepslate.
-        com.metallurgia.registry.ModSpecimens.MINERALS.forEach(metal -> {
-            var mineral = com.metallurgia.registry.ModSpecimens.mineral(metal);
-            metalworking(com.metallurgia.registry.ModSpecimens.SMALL_ITEMS.get(metal).get(), 1).row(" MM ").row("SSSS")
+        ModSpecimens.MINERALS.forEach(metal -> {
+            var mineral = ModSpecimens.mineral(metal);
+            metalworking(ModSpecimens.SMALL_ITEMS.get(metal).get(), 1).row(" MM ").row("SSSS")
                     .key('M', mineral).key('S', Items.DARK_OAK_SLAB).save(metal.id() + "_specimen");
-            metalworking(com.metallurgia.registry.ModSpecimens.LARGE_ITEMS.get(metal).get(), 1).row(" MM ").row("MMMM").row(" BB ").row("BBBB")
+            metalworking(ModSpecimens.LARGE_ITEMS.get(metal).get(), 1).row(" MM ").row("MMMM").row(" BB ").row("BBBB")
                     .key('M', mineral).key('B', Items.POLISHED_DEEPSLATE).save(metal.id() + "_showcase");
         });
     }

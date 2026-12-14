@@ -2,15 +2,27 @@ package com.metallurgia.forging;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.gem.Gems;
 import com.metallurgia.metal.Metal;
+import com.metallurgia.mold.MoldShape;
+import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModItems;
+import com.metallurgia.registry.ModRegistries;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -110,12 +122,12 @@ public final class Fusions {
 
     /** The item a fusion material goes into the mix as: the rough crystal, or the ingot of a mineral / alloy. */
     public static Item materialItem(Metal material) {
-        return material.isGem() ? Gems.rough(material) : com.metallurgia.registry.ModItems.INGOTS.get(material).get();
+        return material.isGem() ? Gems.rough(material) : ModItems.INGOTS.get(material).get();
     }
 
     /** The fusion whose mix this is ("Mistura de Infernita"), or null. */
     public static @Nullable Fusion mixOf(ItemStack stack) {
-        for (var entry : com.metallurgia.registry.ModItems.FUSION_MIXES.entrySet()) {
+        for (var entry : ModItems.FUSION_MIXES.entrySet()) {
             if (stack.is(entry.getValue().get())) return FUSIONS.get(entry.getKey());
         }
         return null;
@@ -128,25 +140,25 @@ public final class Fusions {
      * Whether a fusion can be cast into this shape. Only the main parts of forged items are restricted (to its armor,
      * weapons, scepter and shield); ingots, nuggets, decor and parts any metal takes (a guard) are always fine.
      */
-    public static boolean allowsShape(Metal metal, net.minecraft.resources.ResourceKey<com.metallurgia.mold.MoldShape> shape,
-                                      net.minecraft.core.HolderLookup.Provider registries) {
+    public static boolean allowsShape(Metal metal, ResourceKey<MoldShape> shape,
+                                      HolderLookup.Provider registries) {
         if (!isFusion(metal)) return true;
-        java.util.Set<ForgedKind> kinds = forgedMains(registries).get(shape);
+        Set<ForgedKind> kinds = forgedMains(registries).get(shape);
         return kinds == null || kinds.stream().anyMatch(kind -> allows(metal, kind));
     }
 
     /** For each shape that is the main part of a forged item, the items it makes (built once per set of registries). */
-    private static java.util.Map<net.minecraft.resources.ResourceKey<com.metallurgia.mold.MoldShape>, java.util.Set<ForgedKind>> forgedMains = java.util.Map.of();
+    private static Map<ResourceKey<MoldShape>, Set<ForgedKind>> forgedMains = Map.of();
     private static @Nullable Object forgedMainsFor;
 
-    private static java.util.Map<net.minecraft.resources.ResourceKey<com.metallurgia.mold.MoldShape>, java.util.Set<ForgedKind>> forgedMains(
-            net.minecraft.core.HolderLookup.Provider registries) {
+    private static Map<ResourceKey<MoldShape>, Set<ForgedKind>> forgedMains(
+            HolderLookup.Provider registries) {
         if (forgedMainsFor != registries) {
-            java.util.Map<net.minecraft.resources.ResourceKey<com.metallurgia.mold.MoldShape>, java.util.Set<ForgedKind>> mains = new java.util.HashMap<>();
-            for (var holder : registries.lookupOrThrow(com.metallurgia.registry.ModRegistries.ASSEMBLY).listElements().toList()) {
+            Map<ResourceKey<MoldShape>, Set<ForgedKind>> mains = new HashMap<>();
+            for (var holder : registries.lookupOrThrow(ModRegistries.ASSEMBLY).listElements().toList()) {
                 AssemblyRecipe recipe = holder.value();
                 if (recipe.metal().isEmpty() && recipe.result() instanceof ForgedItem forged) {
-                    mains.computeIfAbsent(recipe.mainShape(), k -> java.util.EnumSet.noneOf(ForgedKind.class)).add(forged.kind());
+                    mains.computeIfAbsent(recipe.mainShape(), k -> EnumSet.noneOf(ForgedKind.class)).add(forged.kind());
                 }
             }
             forgedMains = mains;
@@ -158,12 +170,12 @@ public final class Fusions {
     /** "Valorite only makes armor, a scepter, a shield and: Forged Halberd, Forged Scythe." */
     public static net.minecraft.network.chat.Component onlyMessage(Metal metal) {
         Fusion fusion = of(metal);
-        net.minecraft.network.chat.MutableComponent weapons = net.minecraft.network.chat.Component.empty();
+        MutableComponent weapons = net.minecraft.network.chat.Component.empty();
         if (fusion != null) {
             for (int i = 0; i < fusion.weapons().size(); i++) {
                 if (i > 0) weapons.append(", ");
                 weapons.append(net.minecraft.network.chat.Component.translatable(
-                        com.metallurgia.registry.ModItems.FORGED.get(fusion.weapons().get(i)).get().getDescriptionId()));
+                        ModItems.FORGED.get(fusion.weapons().get(i)).get().getDescriptionId()));
             }
         }
         return net.minecraft.network.chat.Component.translatable("metallurgia.fusion.only",
@@ -171,11 +183,11 @@ public final class Fusions {
     }
 
     /** The message for a fusion piece on a bench that it cannot make anything with, or null. */
-    public static net.minecraft.network.chat.@Nullable Component benchProblem(java.util.List<ItemStack> parts, net.minecraft.core.HolderLookup.Provider registries) {
+    public static net.minecraft.network.chat.@Nullable Component benchProblem(List<ItemStack> parts, HolderLookup.Provider registries) {
         for (ItemStack part : parts) {
-            Metal metal = part.get(com.metallurgia.registry.ModDataComponents.CAST_METAL.get());
-            var shape = part.get(com.metallurgia.registry.ModDataComponents.MOLD_SHAPE.get());
-            if (metal != null && shape != null && part.is(com.metallurgia.registry.ModItems.CAST_PIECE.get()) && !allowsShape(metal, shape, registries)) {
+            Metal metal = part.get(ModDataComponents.CAST_METAL.get());
+            var shape = part.get(ModDataComponents.MOLD_SHAPE.get());
+            if (metal != null && shape != null && part.is(ModItems.CAST_PIECE.get()) && !allowsShape(metal, shape, registries)) {
                 return onlyMessage(metal);
             }
         }

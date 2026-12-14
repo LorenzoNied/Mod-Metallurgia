@@ -3,7 +3,7 @@ package com.metallurgia.gem;
 import java.util.List;
 
 import com.metallurgia.forging.Fusions;
-import com.metallurgia.forging.LegendaryPowers;
+import com.metallurgia.forging.power.LegendaryPowers;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.skill.PassiveEffects;

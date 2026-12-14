@@ -1,6 +1,9 @@
 package com.metallurgia.client;
 
+import java.awt.Color;
+
 import com.metallurgia.accessory.AccessoryEffect;
+import com.metallurgia.client.render.ForgedArmorRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -16,7 +19,7 @@ public final class AccessoryVisuals {
 
     /** A metal's color, bright and a little less saturated (for glows and particles). */
     public static int brighten(int rgb) {
-        float[] hsb = java.awt.Color.RGBtoHSB((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, null);
-        return java.awt.Color.HSBtoRGB(hsb[0], Math.min(hsb[1], .7F), 1) & 0xFFFFFF;
+        float[] hsb = Color.RGBtoHSB((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, null);
+        return Color.HSBtoRGB(hsb[0], Math.min(hsb[1], .7F), 1) & 0xFFFFFF;
     }
 }

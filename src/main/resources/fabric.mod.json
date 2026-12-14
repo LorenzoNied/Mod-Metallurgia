@@ -21,7 +21,11 @@
       "com.metallurgia.datagen.ModDataGenerators"
     ],
     "fabric-gametest": [
-      "com.metallurgia.gametest.ModGameTests",
+      "com.metallurgia.gametest.OreGameTests",
+      "com.metallurgia.gametest.ForgeGameTests",
+      "com.metallurgia.gametest.SmithingGameTests",
+      "com.metallurgia.gametest.PowerGameTests",
+      "com.metallurgia.gametest.DecorGameTests",
       "com.metallurgia.gametest.SamuraiGameTests",
       "com.metallurgia.gametest.LookGameTests",
       "com.metallurgia.gametest.NetherGameTests",

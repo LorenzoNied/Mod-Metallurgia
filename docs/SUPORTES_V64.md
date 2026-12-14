@@ -27,9 +27,9 @@ As ampliações pertencem à apresentação visual do móvel. O bloco de invent�
 
 ## Arquivos
 
-- `client/DisplayRenderer.java`: resolução dos itens, seleção da pose e submissão dos móveis e das armas.
-- `client/DisplayItemPose.java`: medição, escala, folgas e disposição dos suportes.
-- `client/DisplayCaseGeometry.java`: peças da vitrine dimensionadas conforme o item.
+- `client/render/DisplayRenderer.java`: resolução dos itens, seleção da pose e submissão dos móveis e das armas.
+- `client/pose/DisplayItemPose.java`: medição, escala, folgas e disposição dos suportes.
+- `client/mesh/DisplayCaseGeometry.java`: peças da vitrine dimensionadas conforme o item.
 - `tools/display_assets_v64.py`: geração dos materiais, modelos de mobília e referências persistentes do datagen.
 - `models/block/display/`, `models/item/display_case_v64.json` e `textures/block/display_v64/`: recursos visuais.
 - `datagen/ModModelProvider.java`: mantém as novas referências ao regenerar os recursos, incluindo as gemas 3D da V63.

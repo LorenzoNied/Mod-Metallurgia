@@ -2,8 +2,8 @@ package com.metallurgia.datagen;
 
 import java.util.ArrayList;
 import java.util.Optional;
-import com.metallurgia.client.ForgedCrossbowAmmo;
-import com.metallurgia.forging.ArrowAppearance;
+import com.metallurgia.client.property.ForgedCrossbowAmmo;
+import com.metallurgia.forging.item.ArrowAppearance;
 import com.metallurgia.metal.Metal;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.renderer.item.*;

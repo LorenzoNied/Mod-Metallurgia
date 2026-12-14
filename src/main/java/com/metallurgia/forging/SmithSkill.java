@@ -5,6 +5,11 @@ import java.util.Map;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.accessory.AccessoryItem;
+import com.metallurgia.forging.item.ForgedBowItem;
+import com.metallurgia.forging.item.ForgedCrossbowItem;
+import com.metallurgia.forging.item.ForgedItem;
+import com.metallurgia.forging.item.SmithHammerItem;
+import com.metallurgia.forging.station.BenchStation;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 

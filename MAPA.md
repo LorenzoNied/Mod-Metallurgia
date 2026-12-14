@@ -21,10 +21,10 @@ flowchart LR
   CLAY[Mesa de moldar<br/>mold/ShapingTableMenu] --> MOLD[Molde no chão<br/>casting/CastingMoldBlockEntity]
   CRU -->|tenaz despeja| MOLD
   MOLD --> HOT[Peça quente<br/>casting/HotPieceItem + casting/Heat]
-  HOT --> ANVIL[Bigorna: minigame<br/>forging/ForgingAnvilBlockEntity + ForgingMenu]
+  HOT --> ANVIL[Bigorna: minigame<br/>forging/station/ForgingAnvilBlockEntity + ForgingMenu]
   ANVIL --> QUENCH[Têmpera no caldeirão<br/>forging/Temper]
-  QUENCH --> BENCH[Bancada: montagem<br/>forging/SmithingBenchBlockEntity + WeaponBenchMenu]
-  BENCH --> ITEM[Item forjado<br/>forging/ForgedItem + ForgedStats]
+  QUENCH --> BENCH[Bancada: montagem<br/>forging/station/SmithingBenchBlockEntity + WeaponBenchMenu]
+  BENCH --> ITEM[Item forjado<br/>forging/item/ForgedItem + ForgedStats]
   ITEM --> SHARP[Afiação no rebolo<br/>forging/Sharpening + SharpeningMenu]
   GEM[Gema bruta] --> LAPI[Mesa de lapidação<br/>gem/LapidaryTableBlockEntity + LapidaryMenu] --> BENCH
 ```
@@ -47,7 +47,11 @@ O item final carrega **metal, qualidade e pureza** em Data Components (`registry
 | `fluid` | Metal derretido no mundo | `MoltenMetal`, `MoltenMetalFluid` |
 | `mold` | Moldes de argila | `ShapingTableMenu`, `MoldItem`, `MoldShape` |
 | `casting` | Despejar, peça quente, tenaz | `CastingMoldBlockEntity`, `HotPieceItem`, `Heat`, `TongsItem` |
-| `forging` | Bigorna, bancadas, item forjado, poderes, afiação, ferreiro | `ForgingAnvilBlockEntity`, `SmithingBenchBlockEntity`, `ForgedItem`, `ForgedKind`, `ForgedStats`, `SmithSkill`, `LegendaryPowers`, `NetherPowers`, `Fusions`, `MinigameGuard`, `MinigameTiming` |
+| `forging` | Regras do ferreiro: tipos de peça, atributos, têmpera, afiação, fusões, nível de ferreiro | `ForgedKind`, `ForgedStats`, `SmithSkill`, `Fusions`, `Sharpening`, `Temper` |
+| `forging/station` | Bigorna, bancadas e os menus dos minigames | `ForgingAnvilBlockEntity`, `SmithingBenchBlockEntity`, `WeaponBenchMenu`, `MinigameGuard`, `MinigameTiming` |
+| `forging/item` | Itens e entidades forjados: armas, arcos, flechas, tridente, martelo | `ForgedItem`, `ForgedBowItem`, `ForgedArrowEntity`, `ForgedTridentEntity` |
+| `forging/power` | Poderes ao acertar e de conjunto, sangramento, runas | `LegendaryPowers`, `NetherPowers`, `ArrowPowers`, `FusionArmor`, `Runes` |
+| `forging/legend` | Nomes e histórias das obras-primas, marca do ferreiro | `LegendNames`, `LegendWords`, `LegendLedger`, `MakersMark` |
 | `gem` | Gemas e lapidação | `Gems`, `GemPowers`, `LapidaryTableBlockEntity` |
 | `skill` | Habilidades de arma e ferramenta, elementos | `WeaponSkills`, `ToolSkills`, `Signatures`, `Element`, `Movesets` |
 | `processing` | Britador e lavagem | `CrusherBlockEntity`, `Crushing` |
@@ -55,17 +59,22 @@ O item final carrega **metal, qualidade e pureza** em Data Components (`registry
 | `display` | Expositores, espécimes, tapeçarias | `DisplayBlock`, `DisplayType`, `SpecimenBlock` |
 | `accessory` | Cabelo, capa e asas (3 slots de visual) | `Accessories`, `AccessoryEffect`, `AccessorySlot` |
 | `guide` | O Manual do Ferreiro (livro) | `GuideBook` (conteúdo), `GuideProgress` (o que o jogador descobriu), `GuideRecipes` |
-| `client` | Só cliente: telas, renderizadores, malhas 3D, poses | `*Screen`, `*Renderer`, `WeaponMesh`, `WorkFocus` (câmera dos minigames) |
+| `client` | Só cliente: entrada, foco da câmera, visuais de acessórios | `MechanicsClient`, `WorkFocus` (câmera dos minigames), `AccessoryVisuals` |
+| `client/screen` | Telas: minigames, livro, avisos | `ForgingScreen`, `SharpeningScreen`, `GuideScreen`, `GuideToasts` |
+| `client/render` | Renderizadores de blocos e entidades, camadas no jogador | `CrucibleRenderer`, `HearthRenderer`, `ForgedArmorRenderer`, `WeaponCarryLayer` |
+| `client/mesh` | Malhas 3D e geometria | `WeaponMesh`, `WingPanelMesh`, `HorizontalCaseGeometry` |
+| `client/pose` | Poses e animações de peças | `CosmeticFitPose`, `DisplayItemPose`, `WeaponCarryPose`, `MotionAnimator` |
+| `client/property` | Propriedades de modelo de item (arco puxado, munição, ciclo de metal) | `ForgedBowDraw`, `ForgedCrossbowAmmo`, `ForgedVisualCycle` |
 | `datagen` | Gera os JSONs (modelos, receitas, tags, textos PT/EN) | `ModDataGenerators`, `ModRecipeProvider`, `ModModelProvider`, `ModMetalStats`, `ModMetalProperties`, `ModMechanicTexts` |
 | `mixin` | Alterações em classes do Minecraft | `mixin/*` (servidor e comum), `mixin/client/*` (só cliente) |
-| `gametest` | Testes automáticos | `ModGameTests`, `NetherGameTests`, `SecurityGameTests`, `LookGameTests`, `SamuraiGameTests` |
+| `gametest` | Testes automáticos | Por assunto: `OreGameTests`, `ForgeGameTests`, `SmithingGameTests`, `PowerGameTests`, `DecorGameTests`, `NetherGameTests`, `SecurityGameTests`, `LookGameTests`, `SamuraiGameTests`; ajudas comuns em `GameTestSupport` |
 | `combat` (módulo) | Golpe especial (segurar o ataque), rastro, tremor de tela | `CombatServer`, `api/CombatApi`, `api/Moveset` |
 
 ---
 
 ## 3. Servidor x cliente
 
-- **Regra de ouro:** a lógica e os itens vivem no **servidor**. O cliente só desenha e manda cliques. Nada em `client/` ou `mixin/client/` pode ser chamado por código comum, porque não existe num servidor dedicado.
+- **Regra de ouro:** a lógica e os itens vivem no **servidor**. O cliente só desenha e manda cliques. Nada em `client/` (e subpastas) ou `mixin/client/` pode ser chamado por código comum, porque não existe num servidor dedicado.
 - **Sincronização:** os números da tela chegam pelo `ContainerData` do menu (ex.: `ForgingMenu.DATA_*`). Os itens mostrados chegam por slots escondidos (ex.: `SharpeningMenu.shown`).
 - **Pacotes de rede próprios:**
 
@@ -76,11 +85,11 @@ O item final carrega **metal, qualidade e pureza** em Data Components (`registry
 | `CombatPayloads.Release` | cliente → servidor | `CombatServer.register` | `honestHold`: o "tempo segurado" não passa do tempo real desde a soltura anterior |
 | `OpenGuidePayload`, `ToastPayload`, `FuelSync`, `Feedback` | servidor → cliente | `MetallurgiaClient`, `MechanicsClient`, `CombatClient` | — |
 
-- **Botões de menu** (`clickMenuButton`): o cliente manda um número, e o servidor **sempre** confere faixa, `stillValid` e o ritmo. Os minigames (bigorna, afiação, lapidação, bancadas) passam pelo `forging/MinigameGuard`:
+- **Botões de menu** (`clickMenuButton`): o cliente manda um número, e o servidor **sempre** confere faixa, `stillValid` e o ritmo. Os minigames (bigorna, afiação, lapidação, bancadas) passam pelo `forging/station/MinigameGuard`:
   - resultado mais rápido que o jogo permite → cortado;
   - botões de faísca/braço → no máximo 1 a cada 150 ms.
 
-  As fórmulas de ritmo ficam no `forging/MinigameTiming`, usado pela tela e pelo servidor: **mude ali, nunca só na tela.**
+  As fórmulas de ritmo ficam no `forging/station/MinigameTiming`, usado pela tela e pelo servidor: **mude ali, nunca só na tela.**
 
 ---
 
@@ -94,13 +103,13 @@ O item final carrega **metal, qualidade e pureza** em Data Components (`registry
 | Onde e quanto o minério nasce | `datagen/ModOreGeneration` (veios, altura) + `registry/ModOreGeneration` (bioma) |
 | Calor da forja, fole, Nether | `forge/HearthBlockEntity.tick`, `forge/ForgeHeat`, `config/FurnaceConfig` |
 | Quando um metal derrete no cadinho | `forge/Crucibles.tick` / `Crucibles.meltsHere` |
-| Pureza ganha por golpe na bigorna | `config/FurnaceConfig` (`PURITY_*`) + `forging/ForgingAnvilBlockEntity.strike` |
-| Velocidade/dificuldade dos círculos (bigorna, bancadas) | `forging/MinigameTiming` |
+| Pureza ganha por golpe na bigorna | `config/FurnaceConfig` (`PURITY_*`) + `forging/station/ForgingAnvilBlockEntity.strike` |
+| Velocidade/dificuldade dos círculos (bigorna, bancadas) | `forging/station/MinigameTiming` |
 | Afiação (fio, bônus, quantos golpes) | `forging/Sharpening` + `MinigameTiming.SHARPEN_EDGE_PER_TICK` |
 | Arma/ferramenta nova (tipo) | `forging/ForgedKind` + `datagen/ModAssembly` (receita) + `datagen/ModWeaponModels` + `datagen/ModMoldShapes` |
 | Receita de montagem na bancada | `datagen/ModAssembly` (gera `metallurgia/assembly/`) |
-| Poder de metal lendário | `forging/LegendaryPowers` (golpe e conjunto) + `skill/Signatures` (habilidade) |
-| Poder de metal do Nether | `forging/NetherPowers` |
+| Poder de metal lendário | `forging/power/LegendaryPowers` (golpe e conjunto) + `skill/Signatures` (habilidade) |
+| Poder de metal do Nether | `forging/power/NetherPowers` |
 | Nível de ferreiro, XP, bônus por nível | `forging/SmithSkill` |
 | Habilidades de arma (segurar ataque) | `skill/WeaponSkills` + `skill/Movesets` |
 | Habilidades de ferramenta (área, árvore) | `skill/ToolSkills` |
@@ -110,9 +119,9 @@ O item final carrega **metal, qualidade e pureza** em Data Components (`registry
 | Textos do jogo (PT/EN) | `datagen/ModLanguageProvider` e os `datagen/Mod*Texts` |
 | Conquistas | `forging/Achievements` + `src/main/resources/data/metallurgia/advancement/` |
 | Encomendas dos aldeões | `forging/VillagerOrders` |
-| Tela de um minigame (desenho) | `client/ForgingScreen`, `SharpeningScreen`, `LapidaryScreen`, `WeaponBenchScreen` |
-| Visual 3D de armas | `client/WeaponMesh` + `datagen/ModWeaponModels` |
-| Visual de armadura no corpo | `client/ForgedArmorRenderer` |
+| Tela de um minigame (desenho) | `client/screen/ForgingScreen`, `SharpeningScreen`, `LapidaryScreen`, `WeaponBenchScreen` |
+| Visual 3D de armas | `client/mesh/WeaponMesh` + `datagen/ModWeaponModels` |
+| Visual de armadura no corpo | `client/render/ForgedArmorRenderer` |
 
 ---
 

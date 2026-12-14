@@ -1,6 +1,13 @@
 package com.metallurgia.forging;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.forging.item.ForgedArrowEntity;
+import com.metallurgia.forging.item.ForgedItem;
+import com.metallurgia.forging.power.Bleeding;
+import com.metallurgia.forging.power.FusionArmor;
+import com.metallurgia.forging.power.LegendaryPowers;
+import com.metallurgia.forging.power.NetherPowers;
+import com.metallurgia.forging.power.Runes;
 import com.metallurgia.gem.GemPowers;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.MetalStats;

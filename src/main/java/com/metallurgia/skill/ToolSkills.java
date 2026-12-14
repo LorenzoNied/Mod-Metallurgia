@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 import com.metallurgia.Metallurgia;
-import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.forging.ForgedStats;
 import com.metallurgia.metal.Metal;

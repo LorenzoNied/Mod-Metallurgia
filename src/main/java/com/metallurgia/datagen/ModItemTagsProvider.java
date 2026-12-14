@@ -2,16 +2,17 @@ package com.metallurgia.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.metallurgia.accessory.AccessoryEffect;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.registry.ModItems;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
-import net.minecraft.core.registries.Registries;
 
 /**
  * Item tags: forged tools, weapons and armor join the vanilla tags (pickaxes, swords, head_armor...)
@@ -24,7 +25,7 @@ public class ModItemTagsProvider extends FabricTagsProvider<Item> {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        for(var effect:com.metallurgia.accessory.AccessoryEffect.values())if(effect.isDyeableCosmetic())builder(ItemTags.CAULDRON_CAN_REMOVE_DYE).add(ModItems.ACCESSORIES.get(effect).key());
+        for(var effect:AccessoryEffect.values())if(effect.isDyeableCosmetic())builder(ItemTags.CAULDRON_CAN_REMOVE_DYE).add(ModItems.ACCESSORIES.get(effect).key());
         for (ForgedKind kind : ForgedKind.values()) {
             TagKey<Item> tag = switch (kind) {
                 case PICKAXE, HAMMER -> ItemTags.PICKAXES;

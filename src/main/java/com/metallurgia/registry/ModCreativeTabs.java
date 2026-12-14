@@ -6,18 +6,21 @@ import java.util.List;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.forging.ForgedStats;
+import com.metallurgia.forging.Fusions;
+import com.metallurgia.forging.item.ForgedArrowItem;
+import com.metallurgia.forging.item.ForgedBows;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.mold.MoldShape;
+import com.metallurgia.platform.DeferredHolder;
+import com.metallurgia.platform.DeferredRegister;
 
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import com.metallurgia.platform.DeferredHolder;
-import com.metallurgia.platform.DeferredRegister;
 
 /**
  * Four tabs in the creative inventory:
@@ -136,14 +139,14 @@ public final class ModCreativeTabs {
                     if (parameters.holders().lookup(ModRegistries.METAL_STATS).isEmpty() || ForgedStats.stats(parameters.holders(), metal) == null) continue;
                     for (var item : List.of(ModItems.FORGED_BOW.get(), ModItems.FORGED_CROSSBOW.get())) {
                         ItemStack stack = new ItemStack(item);
-                        com.metallurgia.forging.ForgedBows.apply(stack, metal, CREATIVE_PURITY, parameters.holders());
+                        ForgedBows.apply(stack, metal, CREATIVE_PURITY, parameters.holders());
                         output.accept(stack);
                     }
                 }
                 for (Metal metal : Metal.values()) { // forged arrows in every metal with stats
                     if (parameters.holders().lookup(ModRegistries.METAL_STATS).isEmpty() || ForgedStats.stats(parameters.holders(), metal) == null) continue;
                     ItemStack arrows = new ItemStack(ModItems.FORGED_ARROW.get()); // creative tabs only take single items
-                    com.metallurgia.forging.ForgedArrowItem.setMetal(arrows, metal);
+                    ForgedArrowItem.setMetal(arrows, metal);
                     output.accept(arrows);
                 }
             })
@@ -157,7 +160,7 @@ public final class ModCreativeTabs {
             for (Metal metal : Metal.values()) {
                 if (ForgedStats.stats(registries, metal) == null) continue;
                 if (kind.isFantasy() && !metal.isLegendary()) continue; // fantasy pieces: legendary metals only
-                if (!com.metallurgia.forging.Fusions.allows(metal, kind)) continue; // fusions: their armor and 3 weapons
+                if (!Fusions.allows(metal, kind)) continue; // fusions: their armor and 3 weapons
                 ItemStack stack = ModItems.FORGED.get(kind).toStack();
                 ForgedStats.apply(stack, kind, metal, CREATIVE_PURITY, false, registries);
                 output.accept(stack);

@@ -11,6 +11,9 @@ import java.util.Map;
 import java.util.Set;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.forging.item.ForgedBowItem;
+import com.metallurgia.forging.item.ForgedCrossbowItem;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 

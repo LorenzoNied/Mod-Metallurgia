@@ -4,24 +4,29 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import com.metallurgia.forging.Bleeding;
-import com.metallurgia.forging.ForgedItem;
 import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.forging.item.ForgedBows;
+import com.metallurgia.forging.item.ForgedCrossbowItem;
+import com.metallurgia.forging.item.ForgedItem;
+import com.metallurgia.forging.power.Bleeding;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.skill.SkillEffectEntity.Shape;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -87,11 +92,11 @@ public final class WeaponSkills {
     /** Uses the skill of the weapon in hand; true if it was done (false if resting or nothing to hit). */
     public static boolean use(ServerPlayer player, int charge) {
         ItemStack weapon = player.getMainHandItem();
-        if (weapon.getItem() instanceof com.metallurgia.forging.ForgedCrossbowItem && !player.getCooldowns().isOnCooldown(weapon)) {
+        if (weapon.getItem() instanceof ForgedCrossbowItem && !player.getCooldowns().isOnCooldown(weapon)) {
             // Crossbow: an exploding bolt of its element.
             Metal metal = weapon.get(ModDataComponents.CAST_METAL.get());
             Element element = Element.of(metal);
-            float damage = 7 * com.metallurgia.forging.ForgedBows.power(weapon, player.level());
+            float damage = 7 * ForgedBows.power(weapon, player.level());
             SkillProjectile.shoot(player.level(), player, element == Element.NONE ? Element.FIRE : element, metal, damage, 0, 3.2F, 1.0F);
             player.getCooldowns().addCooldown(weapon, 160);
             return true;
@@ -178,8 +183,8 @@ public final class WeaponSkills {
                 yield player.position();
             }
             case FORGED_TRIDENT -> { // Call of the Storm: lightning where you look (and a wave)
-                var hit = level.clip(new net.minecraft.world.level.ClipContext(player.getEyePosition(), player.getEyePosition().add(look.scale(24)),
-                        net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, player));
+                var hit = level.clip(new ClipContext(player.getEyePosition(), player.getEyePosition().add(look.scale(24)),
+                        ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
                 ElementEffects.lightning(level, hit.getLocation(), player);
                 ElementEffects.burst(level, player, hit.getLocation(), 3.5, element == Element.NONE ? Element.WATER : element, power * 1.3F);
                 yield hit.getLocation();
@@ -230,7 +235,7 @@ public final class WeaponSkills {
         }
         for (int i = 0; i < 24; i++) {
             double angle = Math.PI * 2 * i / 24;
-            level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(player.blockPosition().below())),
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(player.blockPosition().below())),
                     center.x + Math.cos(angle) * radius * 0.8, center.y + 0.1, center.z + Math.sin(angle) * radius * 0.8, 6, 0.3, 0.1, 0.3, 0.1);
         }
         level.playSound(null, player.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.8F, 0.6F);
@@ -277,7 +282,7 @@ public final class WeaponSkills {
         });
     }
 
-    private static void sound(ServerLevel level, Player player, net.minecraft.sounds.SoundEvent sound, float pitch) {
+    private static void sound(ServerLevel level, Player player, SoundEvent sound, float pitch) {
         level.playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, 1.0F, pitch);
     }
 

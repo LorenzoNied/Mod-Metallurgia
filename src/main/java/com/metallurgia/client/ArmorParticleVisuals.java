@@ -1,4 +1,5 @@
 package com.metallurgia.client;
+import com.metallurgia.client.render.ArmorAuraParticle;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModArmorParticles;
 import com.metallurgia.registry.ModDataComponents;

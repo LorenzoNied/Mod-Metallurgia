@@ -3,7 +3,7 @@ package com.metallurgia.skill;
 import java.util.List;
 
 import com.metallurgia.forging.Fusions;
-import com.metallurgia.forging.NetherPowers;
+import com.metallurgia.forging.power.NetherPowers;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.skill.SkillEffectEntity.Shape;
 

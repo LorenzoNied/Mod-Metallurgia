@@ -8,23 +8,30 @@ import java.util.Optional;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastingMoldBlock;
+import com.metallurgia.display.DisplayBlock;
+import com.metallurgia.display.DisplayPart;
+import com.metallurgia.display.DisplayType;
 import com.metallurgia.fluid.MoltenMetal;
 import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.forging.Fusions;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.metal.OreBase;
 import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModDecor;
+import com.metallurgia.registry.ModDisplay;
 import com.metallurgia.registry.ModFluids;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModRegistries;
 
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.color.item.CustomModelDataSource;
+import net.minecraft.client.color.item.Dye;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -34,11 +41,13 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
+import net.minecraft.client.renderer.item.properties.select.Charge;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 
@@ -84,7 +93,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         for (Metal metal : Metal.alloys()) {
             MineralDecorModels.storage(blockModels, ModBlocks.STORAGE_BLOCKS.get(metal).get(), metal);
-            if (com.metallurgia.forging.Fusions.isFusion(metal)) {
+            if (Fusions.isFusion(metal)) {
                 // Fusions: their own ingot and nugget, and the mix (tools/generate_fusion_textures.py).
                 itemModels.generateFlatItem(ModItems.FUSION_MIXES.get(metal).get(), ModelTemplates.FLAT_ITEM);
             }
@@ -203,12 +212,12 @@ public class ModModelProvider extends FabricModelProvider {
     private void displayModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         TextureSlot trim = TextureSlot.create("trim"), planks = TextureSlot.create("planks"), log = TextureSlot.create("log"), base = TextureSlot.create("base"),
                 glass = TextureSlot.create("glass"), stone = TextureSlot.create("stone"), top = TextureSlot.create("top");
-        com.metallurgia.registry.ModDisplay.BLOCKS.forEach((name, block) -> {
-            var type = com.metallurgia.registry.ModDisplay.TYPES.get(name);
-            var wood = com.metallurgia.registry.ModDisplay.MATERIALS.get(name);
+        ModDisplay.BLOCKS.forEach((name, block) -> {
+            var type = ModDisplay.TYPES.get(name);
+            var wood = ModDisplay.MATERIALS.get(name);
             boolean oakWide = name.equals("oak_armory_rack");
-            boolean horizontal = type == com.metallurgia.display.DisplayType.HORIZONTAL_CASE;
-            String parent = oakWide ? "oak_armory_v71" : type == com.metallurgia.display.DisplayType.PEDESTAL ? "pedestal" : type.id;
+            boolean horizontal = type == DisplayType.HORIZONTAL_CASE;
+            String parent = oakWide ? "oak_armory_v71" : type == DisplayType.PEDESTAL ? "pedestal" : type.id;
             TextureMapping textures = new TextureMapping();
             ModelTemplate template;
             if (wood != null) {
@@ -216,7 +225,7 @@ public class ModModelProvider extends FabricModelProvider {
                         .put(log, new Material(id("block/display_v70/"+wood.id()+"_log")))
                         .put(trim, new Material(id("block/display_v70/"+(wood.id().equals("spruce")?"iron":"brass"))));
                 template = new ModelTemplate(Optional.of(id("block/display/" + parent)), Optional.empty(), planks, log, trim);
-            } else if (type == com.metallurgia.display.DisplayType.DISPLAY_CASE || horizontal) {
+            } else if (type == DisplayType.DISPLAY_CASE || horizontal) {
                 textures.put(base, new Material(id("block/display_v70/stone"))).put(glass, new Material(id("block/display_v70/glass")));
                 template = new ModelTemplate(Optional.of(id("block/display/" + parent)), Optional.empty(), base, glass);
             } else {
@@ -225,14 +234,14 @@ public class ModModelProvider extends FabricModelProvider {
             }
             Identifier model = template.create(block.get(), textures, blockModels.modelOutput);
             var states = oakWide ? MultiVariantGenerator.dispatch(block.get()).with(
-                    net.minecraft.client.data.models.blockstates.PropertyDispatch.initial(com.metallurgia.display.DisplayBlock.PART,
-                            com.metallurgia.display.DisplayBlock.LINKED).generate((part, linked) ->
-                            BlockModelGenerators.plainVariant(part != com.metallurgia.display.DisplayPart.CENTER ? id("block/display/empty_v71") :
+                    PropertyDispatch.initial(DisplayBlock.PART,
+                            DisplayBlock.LINKED).generate((part, linked) ->
+                            BlockModelGenerators.plainVariant(part != DisplayPart.CENTER ? id("block/display/empty_v71") :
                                     linked ? model : id("block/display/oak_armory_unlinked_v71"))))
                     : MultiVariantGenerator.dispatch(block.get(), BlockModelGenerators.plainVariant(model));
             blockModels.blockStateOutput.accept(states.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
             Identifier fallback = horizontal ? id("item/horizontal_display_case_v71") :
-                    type == com.metallurgia.display.DisplayType.DISPLAY_CASE ? id("item/display_case_v70") : model;
+                    type == DisplayType.DISPLAY_CASE ? id("item/display_case_v70") : model;
             Identifier icon = id("item/display_icons_" + (oakWide || horizontal ? "v71/" : "v70/") + name);
             ModelTemplates.FLAT_ITEM.create(icon, TextureMapping.layer0(new Material(icon)), itemModels.modelOutput);
             itemModels.itemModelOutput.accept(block.get().asItem(), ItemModelUtils.select(new DisplayContext(),
@@ -316,10 +325,10 @@ public class ModModelProvider extends FabricModelProvider {
             if(!effect.isDyeableCosmetic()){itemModels.generateFlatItem(entry.get(),ModelTemplates.FLAT_ITEM);return;}
             var model=id("item/"+effect.itemId());
             ModelTemplates.TWO_LAYERED_ITEM.create(model,TextureMapping.layered(new Material(model),new Material(id("item/"+effect.itemId()+"_hardware"))),itemModels.modelOutput);
-            itemModels.itemModelOutput.accept(entry.get(),ItemModelUtils.tintedModel(model,new net.minecraft.client.color.item.Dye(effect.defaultDyeColor()),ItemModelUtils.constantTint(0xFFFFFF)));
+            itemModels.itemModelOutput.accept(entry.get(),ItemModelUtils.tintedModel(model,new Dye(effect.defaultDyeColor()),ItemModelUtils.constantTint(0xFFFFFF)));
         });
         // Tapestries: a cloth panel with the metal's emblem, hung on a rod of the metal block.
-        com.metallurgia.registry.ModDecor.TAPESTRIES.forEach((metal, block) -> {
+        ModDecor.TAPESTRIES.forEach((metal, block) -> {
             Identifier model = MineralDecorModels.write(blockModels, metal.id() + "_tapestry", MineralDecorModels.tapestry(metal));
             blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block.get(), BlockModelGenerators.plainVariant(model))
                     .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
@@ -330,9 +339,9 @@ public class ModModelProvider extends FabricModelProvider {
         ModelTemplates.CROSSBOW.create(ModItems.FORGED_CROSSBOW.get(), TextureMapping.layer0(new Material(id("item/forged_crossbow_standby"))), itemModels.modelOutput);
         // In the inventory a loaded crossbow shows what it holds: an arrow or a firework.
         itemModels.itemModelOutput.accept(ModItems.FORGED_CROSSBOW.get(), ModWeaponModels.inGui(ModWeaponModels.create("crossbow"),
-                ItemModelUtils.select(new net.minecraft.client.renderer.item.properties.select.Charge(), ModWeaponModels.flatIcon("crossbow", itemModels, METAL_TINT),
-                        ItemModelUtils.when(net.minecraft.world.item.CrossbowItem.ChargeType.ARROW, ModWeaponModels.flatIcon("crossbow_loaded", itemModels, METAL_TINT)),
-                        ItemModelUtils.when(net.minecraft.world.item.CrossbowItem.ChargeType.ROCKET, ModWeaponModels.flatIcon("crossbow_firework", itemModels, METAL_TINT)))));
+                ItemModelUtils.select(new Charge(), ModWeaponModels.flatIcon("crossbow", itemModels, METAL_TINT),
+                        ItemModelUtils.when(CrossbowItem.ChargeType.ARROW, ModWeaponModels.flatIcon("crossbow_loaded", itemModels, METAL_TINT)),
+                        ItemModelUtils.when(CrossbowItem.ChargeType.ROCKET, ModWeaponModels.flatIcon("crossbow_firework", itemModels, METAL_TINT)))));
         // Mannequin: the vanilla armor stand picture.
         itemModels.itemModelOutput.accept(ModItems.MANNEQUIN.get(), ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(id("item/mannequin"),
                 TextureMapping.layer0(new Material(Identifier.withDefaultNamespace("item/armor_stand"))), itemModels.modelOutput)));

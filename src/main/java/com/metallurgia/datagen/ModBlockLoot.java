@@ -3,7 +3,7 @@ package com.metallurgia.datagen;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-import com.metallurgia.forging.WeaponBenchBlock;
+import com.metallurgia.forging.station.WeaponBenchBlock;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModDecor;

@@ -1,6 +1,7 @@
 package com.metallurgia.forging;
 
 import com.metallurgia.Metallurgia;
+import com.metallurgia.forging.item.ForgedItem;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;

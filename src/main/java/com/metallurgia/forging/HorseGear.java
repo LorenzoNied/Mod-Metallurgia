@@ -2,6 +2,7 @@ package com.metallurgia.forging;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.CastPieces;
+import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 

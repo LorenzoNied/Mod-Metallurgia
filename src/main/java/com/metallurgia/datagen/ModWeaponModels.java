@@ -1,12 +1,19 @@
 package com.metallurgia.datagen;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
-import com.metallurgia.client.ForgedVisualCycle;
-import com.metallurgia.client.ForgedBowDraw;
+import java.util.WeakHashMap;
+
+import com.metallurgia.client.property.ForgedBowDraw;
+import com.metallurgia.client.property.ForgedVisualCycle;
+import com.metallurgia.forging.Fusions;
+import com.metallurgia.forging.item.ArrowAppearance;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
+
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -32,10 +39,10 @@ final class ModWeaponModels {
     private static ItemModel.Unbaked appearance(Metal material, String kind) {
         // Fusion weapons have authored visuals; their unchanged tools retain the iron fallback.
         if (Set.of("pickaxe", "shovel", "hoe", "axe", "smith_hammer", "tongs").contains(kind)
-                && com.metallurgia.forging.Fusions.isFusion(material)) {
+                && Fusions.isFusion(material)) {
             return appearance(Metal.IRON, kind);
         }
-        if ((kind.equals("bow") || kind.equals("crossbow") || kind.equals("arrow") || (kind.equals("cleaver") || Set.of("pickaxe","shovel","hoe","axe","smith_hammer","tongs").contains(kind))) && !com.metallurgia.forging.ArrowAppearance.hasModel(material)) {
+        if ((kind.equals("bow") || kind.equals("crossbow") || kind.equals("arrow") || (kind.equals("cleaver") || Set.of("pickaxe","shovel","hoe","axe","smith_hammer","tongs").contains(kind))) && !ArrowAppearance.hasModel(material)) {
             return appearance(Metal.IRON, kind);
         }
         if (kind.equals("tongs")) return HeldTongsModels.appearance(material);
@@ -97,7 +104,7 @@ final class ModWeaponModels {
     private static final Set<String> ONE_PICTURE = Set.of("double_blade", "cleaver", "scythe", "lance", "trident", "tongs",
             "helmet", "boots", "mail_coif", "mail_boots", "samurai_helmet", "halo");
     /** Icon models already written in each datagen run (keyed by its model output): the basic copper hammer and tongs share them with the forged ones. */
-    private static final java.util.Map<Object, Set<Identifier>> WRITTEN = new java.util.WeakHashMap<>();
+    private static final Map<Object, Set<Identifier>> WRITTEN = new WeakHashMap<>();
 
     /**
      * Inventory and hotbar show the flat picture (handle as is, metal part in the metal color); in the hand, on the ground
@@ -116,7 +123,7 @@ final class ModWeaponModels {
     static ItemModel.Unbaked flatIcon(String kind, ItemModelGenerators itemModels, ItemTintSource metalTint) {
         Identifier icon = Identifier.fromNamespaceAndPath("metallurgia", "item/forged/" + kind + "_icon");
         String picture = "item/forged/" + kind;
-        boolean write = WRITTEN.computeIfAbsent(itemModels.modelOutput, output -> new java.util.HashSet<>()).add(icon);
+        boolean write = WRITTEN.computeIfAbsent(itemModels.modelOutput, output -> new HashSet<>()).add(icon);
         if (ONE_PICTURE.contains(kind)) {
             if (write) ModelTemplates.FLAT_ITEM.create(icon, TextureMapping.layer0(new Material(Identifier.fromNamespaceAndPath("metallurgia", picture))), itemModels.modelOutput);
             return ItemModelUtils.tintedModel(icon, metalTint);

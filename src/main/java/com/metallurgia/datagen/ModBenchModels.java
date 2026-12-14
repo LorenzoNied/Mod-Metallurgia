@@ -8,7 +8,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
-import com.metallurgia.forging.WeaponBenchBlock;
+import com.metallurgia.forging.station.WeaponBenchBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.resources.Identifier;
