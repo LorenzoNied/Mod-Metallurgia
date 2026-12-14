@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.metallurgia.forging.BenchStation;
 import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.MinigameTiming;
 import com.metallurgia.forging.SmithingBenchBlockEntity;
 import com.metallurgia.forging.WeaponBenchBlock;
 import com.metallurgia.forging.WeaponBenchMenu;
@@ -40,8 +41,7 @@ import org.jspecify.annotations.Nullable;
  * leaves the parts loose.
  */
 public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> {
-    private static final int PINS = 3, RIVETS = 6, RINGS = 8;
-    private static final float RING = 11F, START = 3.2F;
+    private static final float RING = 11F, START = MinigameTiming.CIRCLE_START;
 
     /** One part: its place loose on the bench and in the finished item (world points), and how well it was fitted. */
     private static final class Piece {
@@ -184,7 +184,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     }
 
     private int circleCount() {
-        return armor() ? (mail() ? RINGS : RIVETS) : PINS;
+        return MinigameTiming.benchCircles(armor(), mail());
     }
 
     /** Previews and tests: the parts already fitted, this many circles done. */
@@ -213,7 +213,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     // ---- circles ----
 
     private float goodBand() {
-        return Math.min(0.8F, Math.max(0.12F, 0.34F - 0.04F * (menu.difficulty() - 1)) * menu.zone()) * 0.8F;
+        return MinigameTiming.benchGoodBand(menu.difficulty(), menu.zone());
     }
 
     private float perfectBand() {
@@ -221,12 +221,12 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     }
 
     private float closeSeconds() {
-        return 1.5F / Math.max(0.1F, (1F + 0.3F * (menu.difficulty() - 1)) * menu.speed());
+        return MinigameTiming.benchCloseSeconds(menu.difficulty(), menu.speed());
     }
 
     /** A better smith (and hammer) gets the next circle sooner; so does a harder metal. */
     private long pauseMillis() {
-        return Math.round(600F * menu.speed() / (1F + 0.25F * (menu.difficulty() - 1)));
+        return MinigameTiming.benchPauseMillis(menu.difficulty(), menu.speed());
     }
 
     private float radius(long now) {

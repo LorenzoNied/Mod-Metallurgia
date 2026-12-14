@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Util;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -32,18 +33,23 @@ public final class CombatServer {
 
     /** Game time when each player can use a special move again (a short pause after one). */
     private static final Map<UUID, Long> READY_AT = new HashMap<>();
+    /** Real time of each player's last release: a release can't claim a longer hold than the time since the one before. */
+    private static final Map<UUID, Long> LAST_RELEASE = new HashMap<>();
 
     private CombatServer() {}
 
     static void register() {
-        ServerPlayNetworking.registerGlobalReceiver(Release.TYPE, (payload, context) -> special(context.player(), payload.held()));
+        ServerPlayNetworking.registerGlobalReceiver(Release.TYPE, (payload, context) -> special(context.player(), honestHold(context.player(), payload.held())));
         AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             if (player instanceof ServerPlayer server && hand == InteractionHand.MAIN_HAND && entity instanceof LivingEntity target && target.isAlive()) {
                 hit(server, target);
             }
             return InteractionResult.PASS; // the attack itself stays Minecraft's
         });
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> READY_AT.remove(handler.player.getUUID()));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            READY_AT.remove(handler.player.getUUID());
+            LAST_RELEASE.remove(handler.player.getUUID());
+        });
     }
 
     // ---- hits ----
@@ -77,6 +83,18 @@ public final class CombatServer {
     }
 
     // ---- special move ----
+
+    /**
+     * The hold the client claims, cut down to the ticks since its previous release (a modified client could claim a full
+     * charge at once). An honest client sends a release only after holding the button, so this never shortens a real one.
+     */
+    public static int honestHold(ServerPlayer player, int held) {
+        long now = Util.getMillis();
+        Long last = LAST_RELEASE.put(player.getUUID(), now);
+        if (last == null) return held;
+        long ticks = (now - last) / 50 + 2; // + 2: a client's ticks are not exactly 50 ms
+        return (int) Math.min(held, ticks);
+    }
 
     /** The attack button was let go after {@code held} ticks: the special move, if held long enough. */
     public static void special(ServerPlayer player, int held) {

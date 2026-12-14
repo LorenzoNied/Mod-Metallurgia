@@ -37,6 +37,8 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
 
     private final @Nullable SmithingBenchBlockEntity bench;
     private final SimpleContainer shown = new SimpleContainer(SmithingBenchBlockEntity.MAX_PARTS + 1);
+    /** A score sent sooner than its circles could be struck is cut down (see MinigameGuard). */
+    private final MinigameGuard guard = new MinigameGuard();
     private final ContainerData data;
 
     // Client side
@@ -146,7 +148,7 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
         if (buttonId == STRIKE) {
-            if (bench != null && player.level() instanceof ServerLevel level) {
+            if (bench != null && guard.cosmetic() && player.level() instanceof ServerLevel level) {
                 player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
                 level.playSound(player, bench.getBlockPos(), net.minecraft.sounds.SoundEvents.ANVIL_USE, net.minecraft.sounds.SoundSource.BLOCKS, 0.3F, 1.4F);
             }
@@ -154,11 +156,23 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
         }
         if (buttonId < 0 || buttonId > 100) return false;
         if (bench == null || !(player.level() instanceof ServerLevel level)) return true;
+        if (!stillValid(player)) return false;
         ItemStack hammer = player.getMainHandItem();
         if (!SmithHammerItem.isHammer(hammer)) return false;
-        if (bench.assemble(level, player, buttonId)) hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
+        if (bench.assemble(level, player, Math.min(buttonId, honestScoreCap()))) hammer.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
         if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) serverPlayer.closeContainer();
         return true;
+    }
+
+    /**
+     * Highest score the time spent allows: half the score is fitting the parts (no pace to check),
+     * the other half needs every circle struck, and each takes at least its pause and closing.
+     */
+    private int honestScoreCap() {
+        boolean mail = result().getItem() instanceof ForgedItem forged && forged.kind().isMail();
+        int circles = MinigameTiming.benchCircles(station() == BenchStation.ARMOR, mail);
+        long fastest = circles * MinigameTiming.benchFastestCircle(difficulty(), zone(), speed());
+        return 50 + Math.round(50 * guard.share(fastest));
     }
 
     @Override

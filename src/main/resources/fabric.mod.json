@@ -24,7 +24,8 @@
       "com.metallurgia.gametest.ModGameTests",
       "com.metallurgia.gametest.SamuraiGameTests",
       "com.metallurgia.gametest.LookGameTests",
-      "com.metallurgia.gametest.NetherGameTests"
+      "com.metallurgia.gametest.NetherGameTests",
+      "com.metallurgia.gametest.SecurityGameTests"
     ],
     "fabric-client-gametest": [
       "com.metallurgia.gametest.ModClientGameTests",

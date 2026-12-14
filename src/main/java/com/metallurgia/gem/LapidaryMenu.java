@@ -1,5 +1,7 @@
 package com.metallurgia.gem;
 
+import com.metallurgia.forging.MinigameGuard;
+import com.metallurgia.forging.MinigameTiming;
 import com.metallurgia.forging.SmithSkill;
 import com.metallurgia.registry.ModItems;
 import com.metallurgia.registry.ModMenus;
@@ -33,6 +35,8 @@ public class LapidaryMenu extends AbstractContainerMenu {
 
     private final @Nullable LapidaryTableBlockEntity table;
     private final SimpleContainer shown = new SimpleContainer(1);
+    /** A cut finished sooner than the table allows is refused (see MinigameGuard). */
+    private final MinigameGuard guard = new MinigameGuard();
     private final ContainerData data;
 
     // Client side
@@ -97,15 +101,17 @@ public class LapidaryMenu extends AbstractContainerMenu {
         if (buttonId < 0 || buttonId > CHIP) return false;
         if (table == null || !(player.level() instanceof ServerLevel level)) return true;
         if (buttonId == CHIP) {
+            if (!guard.cosmetic()) return true;
             player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             Vec3 top = Vec3.atCenterOf(table.getBlockPos()).add(0, 0.55, 0);
             if (!stone().isEmpty()) level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(net.minecraft.core.particles.ParticleTypes.ITEM, stone().getItem()),
                     top.x, top.y, top.z, 2, 0.1, 0.02, 0.1, 0.05);
             return true;
         }
+        if (!stillValid(player)) return false;
         if (buttonId == BROKE) {
             player.sendOverlayMessage(table.breakCut(level, player));
-        } else if (buttonId <= 100 * 101 + 100) {
+        } else if (buttonId <= 100 * 101 + 100 && guard.playedFor(MinigameTiming.fastestCutMillis())) {
             var message = table.finishCut(level, player, buttonId / 101, buttonId % 101);
             if (message != null) {
                 player.sendOverlayMessage(message);

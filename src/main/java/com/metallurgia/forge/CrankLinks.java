@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
@@ -24,6 +25,11 @@ public final class CrankLinks {
     private static final Map<UUID, GlobalPos> PENDING = new HashMap<>();
 
     private CrankLinks() {}
+
+    /** A player who leaves forgets the crank they clicked. */
+    public static void register() {
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> PENDING.remove(handler.player.getUUID()));
+    }
 
     /** Clicked a crank with a chain: now the pulley. */
     public static void start(ServerLevel level, Player player, BlockPos crank) {

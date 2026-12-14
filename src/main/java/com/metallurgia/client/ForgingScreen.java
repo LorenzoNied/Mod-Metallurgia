@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.metallurgia.forging.ForgingAnvilBlockEntity;
 import com.metallurgia.forging.ForgingMenu;
+import com.metallurgia.forging.MinigameTiming;
 import com.metallurgia.forging.Quality;
 import com.metallurgia.forging.SmithSkill;
 
@@ -36,7 +37,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     /** Radius of the ring, in GUI pixels; the circle starts START times bigger. */
-    private static final float RING = 12F, START = 3.2F;
+    private static final float RING = 12F, START = MinigameTiming.CIRCLE_START;
     private static final int PANEL_W = 250, PANEL_H = 40;
     private final RandomSource random = RandomSource.create();
     private final List<Vec3> spots = new ArrayList<>();
@@ -99,9 +100,7 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
 
     /** Half-width of the "good" band around the ring, as a fraction of the ring's radius. */
     private float goodBand() {
-        float base = Math.max(0.12F, 0.36F - 0.05F * (difficulty() - 1));
-        float width = Math.min(0.8F, base * (1 + menu.get(ForgingMenu.DATA_HAMMER_BONUS) / 1000F) * SmithSkill.anvilZone(skill()));
-        return width * 0.8F;
+        return MinigameTiming.anvilGoodBand(difficulty(), menu.get(ForgingMenu.DATA_HAMMER_BONUS) / 1000F, skill());
     }
 
     /** Half-width of the ring itself: right on it is a perfect strike. */
@@ -112,13 +111,12 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     /** Seconds a circle takes to close completely; harder metals close faster, a better hammer and skill slower. */
     private float closeSeconds() {
         int hammerSpeed = menu.get(ForgingMenu.DATA_HAMMER_SPEED);
-        float speed = (1F + 0.33F * (difficulty() - 1)) * (hammerSpeed > 0 ? hammerSpeed / 1000F : 1F) * SmithSkill.anvilSpeed(skill());
-        return 1.6F / Math.max(0.1F, speed);
+        return MinigameTiming.anvilCloseSeconds(difficulty(), hammerSpeed > 0 ? hammerSpeed / 1000F : 1F, skill());
     }
 
     /** Pause before the next circle: shorter for a skilled smith (level 50: half) and for a hard metal. */
     private long pauseMillis() {
-        return Math.round(600F * (1F - SmithSkill.ease(skill())) / (1F + 0.25F * (difficulty() - 1)));
+        return MinigameTiming.anvilPauseMillis(difficulty(), skill());
     }
 
     /** Radius of the closing circle now, in GUI pixels. */

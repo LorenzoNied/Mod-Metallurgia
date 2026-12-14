@@ -1,6 +1,7 @@
 package com.metallurgia.client;
 
 import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.MinigameTiming;
 import com.metallurgia.forging.SharpeningMenu;
 import com.metallurgia.registry.ModDataComponents;
 
@@ -171,7 +172,7 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
         if (pressing && WorkFocus.zoomedIn()) {
             float off = Math.abs(position - bandCenter(0));
             boolean good = off <= bandHalf();
-            if (good) edge += 1.6F * (1 - 0.4F * off / bandHalf());
+            if (good) edge += MinigameTiming.SHARPEN_EDGE_PER_TICK * (1 - 0.4F * off / bandHalf());
             else edge -= 0.6F;
             edge = Mth.clamp(edge, 0F, 100F);
             heat += 1.8F;

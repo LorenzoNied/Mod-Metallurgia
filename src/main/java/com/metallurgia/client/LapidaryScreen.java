@@ -1,5 +1,6 @@
 package com.metallurgia.client;
 
+import com.metallurgia.forging.MinigameTiming;
 import com.metallurgia.gem.LapidaryMenu;
 import com.metallurgia.gem.LapidaryTableBlockEntity;
 
@@ -134,7 +135,7 @@ public class LapidaryScreen extends AbstractContainerScreen<LapidaryMenu> {
         Vec3 at = stoneAt(0);
         if (good) {
             goodTicks++;
-            progress = Math.min(100F, progress + 1.1F * (1 - 0.4F * off / bandHalf()));
+            progress = Math.min(100F, progress + MinigameTiming.CUT_PER_TICK * (1 - 0.4F * off / bandHalf()));
         } else if (++offTicks >= OFF_TICKS_PER_CHIP) {
             // Out of the green: the stone chips.
             offTicks = 0;

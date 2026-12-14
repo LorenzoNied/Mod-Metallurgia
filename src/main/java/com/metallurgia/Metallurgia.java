@@ -59,6 +59,7 @@ public class Metallurgia implements ModInitializer {
         com.metallurgia.accessory.Accessories.register(); // the 3 look slots: hair, cape and wings (the wings glide)
         com.metallurgia.skill.ToolSkills.register(); // area mining, tree felling, harvest
         com.metallurgia.skill.WeaponSkills.register(); // weapon skills (hold the attack button)
+        com.metallurgia.forge.CrankLinks.register();
         com.metallurgia.skill.Movesets.register(); // move sets of forged weapons (Metallurgia Combat)
         com.metallurgia.processing.Crushing.register();
     }

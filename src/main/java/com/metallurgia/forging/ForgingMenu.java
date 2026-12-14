@@ -42,6 +42,10 @@ public class ForgingMenu extends AbstractContainerMenu {
     private final int skill;
     /** Which craft this piece belongs to (its experience and level). */
     private final SmithSkill.Craft craft;
+    /** The hammer the minigame opened with: its zone and speed set the pace the server expects. */
+    private final SmithHammerItem.Bonus hammerBonus;
+    /** Strikes that come faster than the circles allow are cut down (see MinigameGuard). */
+    private final MinigameGuard guard = new MinigameGuard();
     private final ContainerData data;
 
     // Client side
@@ -50,6 +54,7 @@ public class ForgingMenu extends AbstractContainerMenu {
         this.anvil = null;
         this.skill = 1;
         this.craft = SmithSkill.Craft.WEAPONS;
+        this.hammerBonus = SmithHammerItem.Bonus.NONE;
         this.data = new SimpleContainerData(DATA_COUNT);
         addDataSlots(data);
     }
@@ -60,6 +65,7 @@ public class ForgingMenu extends AbstractContainerMenu {
         this.anvil = anvil;
         this.craft = SmithSkill.Craft.ofPiece(anvil.piece());
         this.skill = SmithSkill.level(inventory.player, craft);
+        this.hammerBonus = hammer;
         ServerLevel level = (ServerLevel) anvil.getLevel();
         this.data = new ContainerData() {
             @Override
@@ -111,15 +117,21 @@ public class ForgingMenu extends AbstractContainerMenu {
         if (anvil == null || button < 0 || button > MAX_BUTTON || !(player.level() instanceof ServerLevel level)) {
             return button >= 0 && button <= MAX_BUTTON;
         }
-        int buttonId = button % 3, spot = button / 3;
+        // The anvil must still be there, near, with the hammer in hand: a strike may come in before the menu closes.
+        if (!stillValid(player)) return false;
+        ItemStack hammer = player.getMainHandItem();
+        int skill = SmithSkill.level(player, craft);
+        int difficulty = anvil.difficulty(level);
+        int buttonId = guard.beat(button % 3,
+                MinigameTiming.anvilFastestHit(difficulty, hammerBonus.zone(), hammerBonus.speed(), skill),
+                MinigameTiming.anvilPauseMillis(difficulty, skill));
+        if (buttonId < 0) return true; // faster than any real strike: ignored
+        int spot = button / 3;
         if (spot > 0) {
             int cell = spot - 1;
             net.minecraft.core.BlockPos pos = anvil.getBlockPos();
             anvil.aimStrike(new net.minecraft.world.phys.Vec3(pos.getX() + (cell % 32 + 0.5) / 32.0, pos.getY() + 11.0 / 16.0 + 0.02, pos.getZ() + (cell / 32 + 0.5) / 32.0));
         }
-        ItemStack hammer = player.getMainHandItem();
-        if (!SmithHammerItem.isHammer(hammer)) return false;
-        int skill = SmithSkill.level(player, craft);
         int extra = SmithHammerItem.bonus(hammer, level.registryAccess()).extraPurity() + SmithSkill.perfectBonus(skill);
         boolean critical = buttonId == 2 && skill >= 30 && !anvil.refining() && level.getRandom().nextFloat() < 0.15F; // skill level 30 perk
         if (critical) extra += com.metallurgia.config.FurnaceConfig.PURITY_PERFECT.get();

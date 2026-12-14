@@ -11,6 +11,7 @@ import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.skill.SkillEffectEntity.Shape;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -49,6 +50,12 @@ public final class WeaponSkills {
                 });
             }
             due.forEach(task -> task.run.run());
+        });
+        // A closed world drops its pending effects: they hold its levels, and must not run in the next world opened.
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            synchronized (TASKS) {
+                TASKS.clear();
+            }
         });
     }
 

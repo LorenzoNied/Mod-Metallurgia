@@ -37,6 +37,8 @@ public class SharpeningMenu extends AbstractContainerMenu {
     private final @Nullable InteractionHand hand;
     private final @Nullable BlockPos grindstone;
     private final SimpleContainer shown = new SimpleContainer(1);
+    /** An edge that grew faster than the grindstone allows is cut down (see MinigameGuard). */
+    private final MinigameGuard guard = new MinigameGuard();
     private final ContainerData data;
 
     // Client side
@@ -106,7 +108,7 @@ public class SharpeningMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
         if (buttonId == GRIND) {
-            if (grindstone != null && hand != null && player.level() instanceof net.minecraft.server.level.ServerLevel level) {
+            if (grindstone != null && hand != null && guard.cosmetic() && player.level() instanceof net.minecraft.server.level.ServerLevel level) {
                 player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, grindstone.getX() + 0.5, grindstone.getY() + 1.02,
                         grindstone.getZ() + 0.5, 3, 0.08, 0.02, 0.08, 0.1);
@@ -115,14 +117,16 @@ public class SharpeningMenu extends AbstractContainerMenu {
         }
         if (buttonId < 0 || buttonId >= 2 * OVERHEATED) return false;
         if (hand == null || !(player instanceof ServerPlayer serverPlayer)) return true;
+        if (!stillValid(player)) return false;
         boolean overheated = buttonId >= OVERHEATED;
+        int edge = guard.capGrowth(buttonId - (overheated ? OVERHEATED : 0), MinigameTiming.SHARPEN_EDGE_PER_TICK);
         ItemStack blade = player.getItemInHand(hand);
         // The very blade the minigame was set up for (its metal set the difficulty), not another of the same kind.
         if (Sharpening.canSharpen(blade) && ItemStack.isSameItemSameComponents(blade, shown.getItem(0))) {
             // A stack of loose blades: only one is sharpened.
             ItemStack target = blade;
             if (blade.getCount() > 1) target = blade.split(1);
-            player.sendOverlayMessage(Sharpening.apply(target, buttonId - (overheated ? OVERHEATED : 0), overheated, player, hand));
+            player.sendOverlayMessage(Sharpening.apply(target, edge, overheated, player, hand));
             if (target != blade) player.getInventory().placeItemBackInInventory(target, net.minecraft.util.Prediction.SERVER_ONLY);
             player.level().playSound(null, grindstone, net.minecraft.sounds.SoundEvents.GRINDSTONE_USE, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.2F);
         }
