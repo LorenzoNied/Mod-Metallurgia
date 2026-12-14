@@ -3,6 +3,7 @@ package com.metallurgia.skill;
 import java.util.List;
 
 import com.metallurgia.forging.Fusions;
+import com.metallurgia.forging.power.EndPowers;
 import com.metallurgia.forging.power.NetherPowers;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.skill.SkillEffectEntity.Shape;
@@ -39,6 +40,10 @@ public final class Signatures {
         if (material == null || !material.hasPowers()) return;
         if (material.isNether()) { // the Nether metals' skills
             NetherPowers.signature(level, user, at, material, power);
+            return;
+        }
+        if (material.isEnd()) { // the End metals' skills
+            EndPowers.signature(level, user, at, material, power);
             return;
         }
         Metal metal = Fusions.primary(material); // a fusion uses the signature of its first material

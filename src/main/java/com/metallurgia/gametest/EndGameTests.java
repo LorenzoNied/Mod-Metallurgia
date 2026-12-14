@@ -5,7 +5,10 @@ import java.util.List;
 import com.metallurgia.forge.CrucibleContents;
 import com.metallurgia.forge.CrucibleSize;
 import com.metallurgia.forge.Crucibles;
+import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.forging.ForgedStats;
+import com.metallurgia.forging.power.EndPowers;
+import com.metallurgia.forging.power.LegendaryPowers;
 import com.metallurgia.forging.SmithSkill;
 import com.metallurgia.metal.EndOres;
 import com.metallurgia.metal.Metal;
@@ -14,17 +17,25 @@ import com.metallurgia.metal.OreBase;
 import com.metallurgia.registry.ModBlocks;
 import com.metallurgia.registry.ModDataComponents;
 import com.metallurgia.registry.ModItems;
+import com.metallurgia.skill.Element;
+import com.metallurgia.skill.Signatures;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** The 8 End metals: their ladder between the Nether and the legendary metals, the End forge, and the draconite seal. */
+/** The 8 End metals: their ladder between the Nether and the legendary metals, the End forge, the draconite seal and their powers. */
+@SuppressWarnings("removal") // makeMockServerPlayerInLevel: no replacement yet that puts the mock player in the level
 public class EndGameTests {
     /** Each one stronger than the one before, all above tartarite and below the legendary metals; ores in end stone. */
     @GameTest
@@ -46,7 +57,7 @@ public class EndGameTests {
             helper.assertTrue(metal.tier() == (metal.endRank() <= 4 ? MiningTier.ASTRAL : MiningTier.LEGENDARY), "Ore pickaxe level: " + metal.id());
             MiningTier tool = metal.endRank() >= 4 ? MiningTier.LEGENDARY : MiningTier.ASTRAL;
             helper.assertTrue(stats.incorrectBlocks().equals(tool.incorrect()), "Its pickaxe (from nebulite on, it mines the End ores 5 to 8): " + metal.id());
-            helper.assertTrue(metal.isEnd() && !metal.isNether() && !metal.isLegendary(), "An End metal: " + metal.id());
+            helper.assertTrue(metal.isEnd() && !metal.isNether() && !metal.isLegendary() && metal.hasPowers(), "An End metal with powers: " + metal.id());
             int smith = SmithSkill.requiredLevel(metal);
             helper.assertTrue(smith == (metal.endRank() <= 4 ? 25 : SmithSkill.LEGENDARY_LEVEL), "Smith level " + smith + ": " + metal.id());
             lastDurability = stats.durability();
@@ -87,6 +98,34 @@ public class EndGameTests {
         var fight = end.getDragonFight();
         helper.assertTrue(EndOres.mayBreak(end, draconite) == (fight == null || fight.hasPreviouslyKilledDragon()),
                 "Draconite: only after the dragon (this End has a dragon fight: " + (fight != null) + ")");
+        helper.succeed();
+    }
+
+    /** Every End metal has a named weapon skill that runs and an element; its hit and armor powers work. */
+    @GameTest
+    public void endSignatures(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        LivingEntity zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 0));
+        for (Metal metal : Metal.END_METALS) {
+            helper.assertTrue(Signatures.key(metal) != null && Element.of(metal) != Element.NONE, "A skill name and an element: " + metal.id());
+            Signatures.trigger(level, player, zombie.position(), metal, 6F);
+        }
+        LivingEntity enderman = helper.spawn(EntityTypes.ENDERMAN, new BlockPos(0, 1, 2));
+        LivingEntity pig = helper.spawn(EntityTypes.PIG, new BlockPos(2, 1, 2));
+        helper.assertTrue(EndPowers.onHit(player, enderman, Metal.DRACONITE, 10F) == 12.5F && EndPowers.onHit(player, pig, Metal.DRACONITE, 10F) == 10F,
+                "Draconite: +25% on End creatures only");
+        // A full gravitite set: no knockback.
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        ForgedKind[] kinds = {ForgedKind.HELMET, ForgedKind.CHESTPLATE, ForgedKind.LEGGINGS, ForgedKind.BOOTS};
+        for (int i = 0; i < 4; i++) {
+            ItemStack piece = new ItemStack(ModItems.FORGED.get(kinds[i]).get());
+            piece.set(ModDataComponents.CAST_METAL.get(), Metal.GRAVITITE);
+            player.setItemSlot(slots[i], piece);
+        }
+        helper.assertTrue(LegendaryPowers.pieces(player, Metal.GRAVITITE) == 4, "Wears the full set");
+        EndPowers.armorTick(player);
+        helper.assertTrue(player.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) >= 1.0, "Gravitite: no knockback");
         helper.succeed();
     }
 }

@@ -4,6 +4,7 @@ import com.metallurgia.Metallurgia;
 import com.metallurgia.forging.item.ForgedArrowEntity;
 import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.forging.power.Bleeding;
+import com.metallurgia.forging.power.EndPowers;
 import com.metallurgia.forging.power.FusionArmor;
 import com.metallurgia.forging.power.LegendaryPowers;
 import com.metallurgia.forging.power.NetherPowers;
@@ -53,6 +54,7 @@ public final class ForgedEvents {
             updateTwoHanded(player);
             LegendaryPowers.shadowTick(player); // shadow sets: invisible only while sneaking
             NetherPowers.tick(player); // magmarite set: lava under the feet turns to magma
+            EndPowers.tick(player); // draconite set: a push at the start of a glide
                         if (server.getTickCount() % 20 == 0) metalEffects(player);
         }));
     }
@@ -64,7 +66,8 @@ public final class ForgedEvents {
     /** Changes the damage a living entity is about to take (called from LivingEntityMixin). */
         public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
         // Esperite armor may save the target from a deadly hit (after every other change).
-        return LegendaryPowers.onHurt(target, NetherPowers.onHurt(target, source, GemPowers.onHurt(target, source, changeDamage(target, source, amount))));
+        return LegendaryPowers.onHurt(target, EndPowers.onHurt(target, source,
+                NetherPowers.onHurt(target, source, GemPowers.onHurt(target, source, changeDamage(target, source, amount)))));
     }
 
     private static float changeDamage(LivingEntity target, DamageSource source, float amount) {

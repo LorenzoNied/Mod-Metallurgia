@@ -62,6 +62,7 @@ public final class LegendaryPowers {
         if (metal == null) return amount;
         if (metal.isLegendary()) amount = onHit(attacker, target, metal, amount);
         if (metal.isNether()) amount = NetherPowers.onHit(attacker, target, metal, amount);
+        if (metal.isEnd()) amount = EndPowers.onHit(attacker, target, metal, amount);
         for (Metal power : Fusions.powers(metal)) {
             amount = power.isGem() ? GemPowers.onHit(attacker, target, power, amount) : onHit(attacker, target, power, amount);
         }
@@ -186,6 +187,7 @@ public final class LegendaryPowers {
         }
         if (pieces(player, Metal.ESPERITE) >= 4) effect(player, MobEffects.REGENERATION, 0);
         NetherPowers.armorTick(player); // the Nether metals' full sets
+        EndPowers.armorTick(player); // the End metals' full sets
         ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
         if (head.getItem() instanceof ForgedItem forged) {
             if (forged.kind() == ForgedKind.HALO) effect(player, MobEffects.REGENERATION, 0);

@@ -235,9 +235,9 @@ public enum Metal {
         return END_METALS.indexOf(this) + 1;
     }
 
-    /** Metals with powers of their own (a weapon skill, hit powers, a full-set bonus): the legendary and the Nether ones. */
+    /** Metals with powers of their own (a weapon skill, hit powers, a full-set bonus): the legendary, the Nether and the End ones. */
     public boolean hasPowers() {
-        return isLegendary() || isNether();
+        return isLegendary() || isNether() || isEnd();
     }
 
     /** Legendary metals (elements, their alloys and feelings): only a level 30 smith can forge them. */

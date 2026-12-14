@@ -213,7 +213,12 @@ public final class ModMechanicTexts {
                 {"magmarite", "Erupção", "Eruption"}, {"crimsonite", "Florescer Carmesim", "Crimson Bloom"},
                 {"warpite", "Salto Distorcido", "Warp Strike"}, {"lamentite", "Lamento", "Lament"},
                 {"pyrolite", "Chuva de Brasas", "Ember Rain"}, {"necrosite", "Toque Necrótico", "Necrotic Touch"},
-                {"spectrite", "Grito Espectral", "Spectral Shriek"}, {"tartarite", "Juízo do Tártaro", "Tartarus' Judgment"}};
+                {"spectrite", "Grito Espectral", "Spectral Shriek"}, {"tartarite", "Juízo do Tártaro", "Tartarus' Judgment"},
+                // the End metals
+                {"purpurite", "Lâmina Púrpura", "Purple Blade"}, {"chorusite", "Passo do Coro", "Chorus Step"},
+                {"levitite", "Projétil Levitante", "Levitating Shot"}, {"nebulite", "Névoa", "Nebula"},
+                {"gravitite", "Poço Gravitacional", "Gravity Well"}, {"stellarite", "Chuva Estelar", "Star Rain"},
+                {"chronite", "Parar o Tempo", "Time Stop"}, {"draconite", "Sopro do Dragão", "Dragon's Breath"}};
         for (String[] s : signatures) k("signature.metallurgia." + s[0], s[1], s[2]);
         g("combat.title", "Combate", "Combat");
         g("combat.1", "Clique para golpear. O golpe forte sai com a barra de ataque cheia. Acerto forte deixa rastro na cor do elemento.",
