@@ -578,6 +578,8 @@ public class GuideScreen extends Screen {
     private void layoutMaterial(Layout layout, Metal metal) {
         List<ItemStack> icons = materialPictures(metal);
         layout.place(36, y -> new IconsElement(icons, 2, y));
+        List<ItemStack> made = materialProducts(metal);
+        if (!made.isEmpty()) layout.place(36, y -> new IconsElement(made, 2, y));
         String place = foundAt.get(metal.id());
         if (place != null) {
             layout.text(foundAtText(place).withColor(LINK_COLOR).withStyle(ChatFormatting.ITALIC));
@@ -606,6 +608,17 @@ public class GuideScreen extends Screen {
         }
         pictures.add(materialIcon(metal));
         return pictures;
+    }
+
+    /** What the material becomes besides the ingot: its dust, its block and its showcase (the second row of its page). */
+    private static List<ItemStack> materialProducts(Metal metal) {
+        List<ItemStack> made = new ArrayList<>();
+        if (ModItems.CRUSHED.get(metal) != null) made.add(ModItems.CRUSHED.get(metal).toStack());
+        var block = com.metallurgia.registry.ModBlocks.STORAGE_BLOCKS.get(metal);
+        if (block != null) made.add(new ItemStack(block.get()));
+        var showcase = com.metallurgia.registry.ModSpecimens.LARGE_ITEMS.get(metal);
+        if (showcase != null) made.add(showcase.toStack());
+        return made;
     }
 
     /** "Found in: Overworld · Plains · height 12" from "minecraft:overworld|minecraft:plains|12". */

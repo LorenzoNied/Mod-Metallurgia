@@ -244,6 +244,7 @@ public final class GuideBook {
             chapter("orders", () -> new ItemStack(Items.EMERALD), text("orders.1"), new Diagram("order"), text("orders.2")),
             chapter("nether_metals", () -> ModItems.INGOTS.get(Metal.MAGMARITE).toStack(),
                     text("nether_metals.1"), text("nether_metals.2"), text("nether_metals.3"), text("nether_metals.4"),
+                    heading("nether_metals.items"), text("nether_metals.7"), recipe("magmarite_block"), recipe("magmarite_showcase"),
                     heading("nether_metals.skills"), text("nether_metals.5"), text("nether_metals.6")),
             chapter("legendary", () -> ModItems.INGOTS.get(Metal.SOLARITE).toStack(),
                     text("legendary.1"), animation("anim_legendary", 4, 94, 79), text("legendary.2"), note("legendary", 28),
