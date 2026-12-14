@@ -134,8 +134,8 @@ public final class ModGuideTexts {
                 "Looks only: hair, cape and wings go in the 3 slots under crafting. Wings glide like an elytra. Hair and capes take dye. They stay when you die.");
         t("cosmetics.2", "Mesa de trabalho: 2 do material, 2 do item do adorno e 1 ametista no meio. Cabelo: barbante + 2 anéis. Capa: lã + 1 fecho.",
                 "Crafting table: 2 of the material, 2 of the adornment item and 1 amethyst in the middle. Hair: string + 2 rings. Cape: wool + 1 clasp.");
-        t("cosmetics.3", "O Fecho sai de um molde (45 mB). Anéis: lingote → 4 arames na Fieira → cada arame, 2 anéis.",
-                "The Clasp comes from a mold (45 mB). Rings: ingot → 4 wires at the Drawplate → each wire, 2 rings.");
+        t("cosmetics.3", "O Fecho sai de um molde (45 mB). Anéis: Molde de Anéis, 1 lingote = 8 anéis.",
+                "The Clasp comes from a mold (45 mB). Rings: Mail Rings mold, 1 ingot = 8 rings.");
         t("cosmetics.4", "Asas: na Bancada de Armadura. 2 placas do metal, 2 membranas de phantom e 4 rebites. As de cristal levam placas de metal lendário e 2 cristais brutos.",
                 "Wings: at the Armor Bench. 2 plates of the metal, 2 phantom membranes and 4 rivets. Crystal wings take plates of a legendary metal and 2 rough crystals.");
 

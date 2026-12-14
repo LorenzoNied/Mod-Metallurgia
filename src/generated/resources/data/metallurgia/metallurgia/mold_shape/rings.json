@@ -1,6 +1,6 @@
 {
-  "amount": 11,
+  "amount": 90,
   "clay_cost": 1,
-  "drawn": true,
-  "order": 330
+  "order": 330,
+  "pieces": 8
 }

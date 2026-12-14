@@ -235,7 +235,7 @@ public final class GuideBook {
                     new BenchRecipes(List.of(() -> ModItems.FORGED_ARROW.get()))),
             chapter("archery", () -> ModItems.FORGED_BOW.toStack(), text("archery.1"), animation("anim_archery", 3, 64, 68), recipe("archery_bench"), text("archery.2"),
                     new BenchRecipes(List.of(() -> ModItems.FORGED_BOW.get(), () -> ModItems.FORGED_CROSSBOW.get()))),
-            chapter("chainmail", () -> ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).toStack(), text("chainmail.1"), animation("anim_chainmail", 3, 72, 66), recipe("drawplate"),
+            chapter("chainmail", () -> ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).toStack(), text("chainmail.1"),
                     text("chainmail.2")),
             chapter("gems", () -> ModItems.GEMS.get(com.metallurgia.metal.Metal.RUBY).toStack(), text("gems.0"), text("gems.1"), recipe("lapidary_table"), recipe("chisel"),
                     text("gems.2"), new GemRecipes(), note("gems", 12)),
@@ -269,7 +269,7 @@ public final class GuideBook {
                     recipe("small_refractory_crucible"), recipe("medium_refractory_crucible"), recipe("large_refractory_crucible"),
                     recipe("forge_grill"), recipe("forge_pulley"), recipe("forge_crank"), recipe("tuyere"),
                     recipe("bellows"), recipe("tongs"),
-                    recipe("smith_hammer"), recipe("forging_anvil"), recipe("smithing_bench"), recipe("archery_bench"), recipe("drawplate"),
+                    recipe("smith_hammer"), recipe("forging_anvil"), recipe("smithing_bench"), recipe("archery_bench"),
                     recipe("crusher"), recipe("lapidary_table"), recipe("chisel"), recipe("brasanium_dust"))
     ));
 

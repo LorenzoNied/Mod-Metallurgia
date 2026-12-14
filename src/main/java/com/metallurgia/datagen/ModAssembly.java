@@ -111,7 +111,7 @@ public final class ModAssembly {
                     new AssemblyRecipe(ModRegistries.shapeKey("plate"), 2, extras, ModItems.ACCESSORIES.get(effect).get(), 1,
                             metal.isGem() ? Optional.empty() : Optional.of(metal)));
         }
-        // Chainmail: mail rings (drawplate) + leather lining.
+        // Chainmail: mail rings (rings mold, 8 per ingot) + leather lining.
         add(context, ForgedKind.MAIL_COIF, "rings", 10, item(Items.LEATHER, 1));
         add(context, ForgedKind.MAIL_SHIRT, "rings", 16, item(Items.LEATHER, 2));
         add(context, ForgedKind.MAIL_LEGGINGS, "rings", 14, item(Items.LEATHER, 2));

@@ -14,7 +14,6 @@ import com.metallurgia.forge.HearthBlock;
 import com.metallurgia.forge.PulleyBlock;
 import com.metallurgia.forge.TuyereBlock;
 import com.metallurgia.forging.BenchStation;
-import com.metallurgia.forging.DrawplateBlock;
 import com.metallurgia.forging.ForgingAnvilBlock;
 import com.metallurgia.forging.SmithingBenchBlock;
 import com.metallurgia.forging.WeaponBenchBlock;
@@ -168,10 +167,6 @@ public final class ModBlocks {
     // Slag bricks: a building block made of furnace slag.
     public static final DeferredBlock<Block> SLAG_BRICKS = BLOCKS.registerSimpleBlock("slag_bricks", () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F));
-
-    // Drawplate: ingot -> wire -> mail rings (chainmail).
-    public static final DeferredBlock<DrawplateBlock> DRAWPLATE = BLOCKS.registerBlock("drawplate", DrawplateBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
 
     static {
         ModDecor.registerBlocks(); // bars, chains, lanterns and gates in every metal

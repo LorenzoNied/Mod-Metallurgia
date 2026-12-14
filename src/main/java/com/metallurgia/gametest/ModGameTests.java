@@ -1411,20 +1411,34 @@ public class ModGameTests {
         helper.succeed();
     }
 
-    /** Chainmail: ingot -> 4 wires -> 2 rings each; 16 rings + 2 leather = mail shirt, lighter than the plate chestplate. */
-    @GameTest
+    /** Chainmail: the rings mold makes 8 finished rings per ingot; 16 rings + 2 leather = mail shirt, lighter than the plate chestplate. */
+    @GameTest(maxTicks = 400)
     public void chainmail(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
-        ItemStack wires = com.metallurgia.forging.DrawplateBlock.draw(new ItemStack(Items.IRON_INGOT));
-        helper.assertTrue(wires.getCount() == 4 && ModRegistries.shapeKey("wire").equals(wires.get(ModDataComponents.MOLD_SHAPE.get())), "1 ingot = 4 wires");
-        ItemStack rings = com.metallurgia.forging.DrawplateBlock.draw(wires.copyWithCount(1));
-        helper.assertTrue(rings.getCount() == 2 && rings.get(ModDataComponents.CAST_METAL.get()) == Metal.IRON, "1 wire = 2 iron rings");
-        ItemStack shirt = AssemblyRecipe.find(List.of(rings.copyWithCount(16), new ItemStack(Items.LEATHER, 2)), registries);
-        helper.assertTrue(shirt != null && shirt.is(ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).get()), "16 rings + 2 leather = mail shirt");
-        ItemStack plate = ModItems.FORGED.get(ForgedKind.CHESTPLATE).toStack();
-        ForgedStats.apply(plate, ForgedKind.CHESTPLATE, Metal.IRON, 30, false, registries);
-        helper.assertTrue(armor(shirt) < armor(plate) && armor(shirt) > 0, "Mail protects less than plate: " + armor(shirt) + " vs " + armor(plate));
-        helper.succeed();
+        var shapes = registries.lookupOrThrow(ModRegistries.MOLD_SHAPE);
+        var wire = shapes.getOrThrow(ModRegistries.shapeKey("wire")).value();
+        var ringsShape = shapes.getOrThrow(ModRegistries.shapeKey("rings")).value();
+        helper.assertTrue(wire.amount() == 90 && wire.pieces() == 4 && ringsShape.amount() == 90 && ringsShape.pieces() == 8, "1 ingot = 4 wires or 8 rings");
+        BlockPos moldPos = new BlockPos(1, 1, 1);
+        helper.setBlock(moldPos, ModBlocks.CASTING_MOLD.get().defaultBlockState());
+        var mold = helper.getBlockEntity(moldPos, CastingMoldBlockEntity.class);
+        mold.setMold(ModItems.CERAMIC_MOLD.get().withShape(ModRegistries.shapeKey("rings")));
+        mold.fill(helper.getLevel(), Metal.IRON, 90);
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(mold.phase() == CastingMoldBlockEntity.Phase.HOT, "Waiting for the rings: " + mold.phase()))
+                .thenExecute(() -> {
+                    ItemStack rings = mold.takePiece(helper.getLevel());
+                    helper.assertTrue(rings.getCount() == 8 && rings.get(ModDataComponents.CAST_METAL.get()) == Metal.IRON && CastPieces.isForged(rings),
+                            "One cast = 8 finished iron rings, got " + rings);
+                    var melt = Crucibles.componentMelting(rings.copyWithCount(1), registries);
+                    helper.assertTrue(melt != null && melt.amount() == 11, "One ring melts back into its own share (11 mB), not the whole cast");
+                    ItemStack shirt = AssemblyRecipe.find(List.of(rings.copyWithCount(16), new ItemStack(Items.LEATHER, 2)), registries);
+                    helper.assertTrue(shirt != null && shirt.is(ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).get()), "16 rings + 2 leather = mail shirt");
+                    ItemStack plate = ModItems.FORGED.get(ForgedKind.CHESTPLATE).toStack();
+                    ForgedStats.apply(plate, ForgedKind.CHESTPLATE, Metal.IRON, 30, false, registries);
+                    helper.assertTrue(armor(shirt) < armor(plate) && armor(shirt) > 0, "Mail protects less than plate: " + armor(shirt) + " vs " + armor(plate));
+                })
+                .thenSucceed();
     }
 
     private static double armor(ItemStack stack) {

@@ -886,7 +886,8 @@ public class GuideScreen extends Screen {
             Component name = com.metallurgia.mold.MoldItem.shapeName(key);
             MutableComponent line = gemCut(key)
                     ? Component.translatable("guide.metallurgia.part.cut", name, com.metallurgia.gem.Gems.cost(registries, key.identifier().getPath()))
-                    : shapes.get().get(key).map(h -> h.value().drawn() ? Component.translatable("guide.metallurgia.part.drawn", name)
+                    : shapes.get().get(key).map(h -> h.value().pieces() > 1
+                            ? Component.translatable("guide.metallurgia.part.small", name, h.value().clayCost(), h.value().amount(), h.value().pieces())
                             : Component.translatable("guide.metallurgia.part.mold", name, h.value().clayCost(), h.value().amount())).orElse(null);
             if (line == null) return;
             if (suffix != null) line.append(Component.translatable(suffix));
@@ -929,7 +930,8 @@ public class GuideScreen extends Screen {
                 shapes.get().get(key).ifPresent(holder -> {
                     var shape = holder.value();
                     Component name = com.metallurgia.mold.MoldItem.shapeName(key);
-                    MutableComponent line = shape.drawn() ? Component.translatable("guide.metallurgia.part.drawn", name)
+                    MutableComponent line = shape.pieces() > 1
+                            ? Component.translatable("guide.metallurgia.part.small", name, shape.clayCost(), shape.amount(), shape.pieces())
                             : Component.translatable(moldKey, name, shape.clayCost(), shape.amount());
                     if (suffix != null) line.append(Component.translatable(suffix));
                     notes.add(line);

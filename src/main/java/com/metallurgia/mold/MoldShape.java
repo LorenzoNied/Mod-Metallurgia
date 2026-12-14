@@ -12,18 +12,23 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
  * @param clayCost how many clay balls the shaping table consumes to make it
  * @param amount   how much molten metal (mB) fills the mold; 90 = one ingot
  * @param order    position in the shaping table list (lower comes first)
- * @param drawn    made at the drawplate (wire, rings), not as a mold: the shaping table does not list it
+ * @param pieces   how many pieces one cast makes: more than 1 for small pieces (wire, mail rings), which come out finished
  */
-public record MoldShape(int clayCost, int amount, int order, boolean drawn) {
-    /** A normal mold shape (made at the shaping table). */
+public record MoldShape(int clayCost, int amount, int order, int pieces) {
+    /** A mold that makes one piece. */
     public MoldShape(int clayCost, int amount, int order) {
-        this(clayCost, amount, order, false);
+        this(clayCost, amount, order, 1);
+    }
+
+    /** The metal in one piece (mB): what melting it gives back. */
+    public int amountPerPiece() {
+        return amount / pieces;
     }
 
     public static final Codec<MoldShape> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.intRange(1, 64).fieldOf("clay_cost").forGetter(MoldShape::clayCost),
             Codec.intRange(1, 100_000).fieldOf("amount").forGetter(MoldShape::amount),
             Codec.INT.optionalFieldOf("order", 1000).forGetter(MoldShape::order),
-            Codec.BOOL.optionalFieldOf("drawn", false).forGetter(MoldShape::drawn)
+            Codec.intRange(1, 64).optionalFieldOf("pieces", 1).forGetter(MoldShape::pieces)
     ).apply(instance, MoldShape::new));
 }

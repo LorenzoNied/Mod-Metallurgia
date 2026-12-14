@@ -58,7 +58,7 @@ public enum ForgedKind {
     HORSE_ARMOR(Category.GEAR, "horse_armor"),
     HORSESHOES(Category.GEAR, "horseshoes"),
 
-    // ---- chainmail: rings from the drawplate; lighter armor (65% protection) that makes you faster ----
+    // ---- chainmail: rings from the rings mold; lighter armor (65% protection) that makes you faster ----
     MAIL_COIF(EquipmentSlot.HEAD, "mail_coif", 0, 11),
     MAIL_SHIRT(EquipmentSlot.CHEST, "mail_shirt", 1, 16),
     MAIL_LEGGINGS(EquipmentSlot.LEGS, "mail_leggings", 2, 15),

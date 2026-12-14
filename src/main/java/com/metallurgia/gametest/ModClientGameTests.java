@@ -376,7 +376,7 @@ public class ModClientGameTests implements FabricClientGameTest {
                 for (BlockPos p : BlockPos.betweenClosed(base.offset(-12, -1, -2), base.offset(12, 4, 8))) {
                     level.setBlockAndUpdate(p, p.getY() == base.getY() - 1 ? Blocks.SPRUCE_PLANKS.defaultBlockState() : Blocks.AIR.defaultBlockState());
                 }
-                var row = List.of(ModBlocks.SMITHING_BENCH, ModBlocks.ARCHERY_BENCH, ModBlocks.METALWORKING_TABLE, ModBlocks.SHAPING_TABLE, ModBlocks.CRUSHER, ModBlocks.DRAWPLATE, ModBlocks.LAPIDARY_TABLE);
+                var row = List.of(ModBlocks.SMITHING_BENCH, ModBlocks.ARCHERY_BENCH, ModBlocks.METALWORKING_TABLE, ModBlocks.SHAPING_TABLE, ModBlocks.CRUSHER, ModBlocks.LAPIDARY_TABLE);
                 for (int i = 1; i < row.size(); i++) level.setBlockAndUpdate(base.offset(-6 + i * 2, 0, 2), row.get(i).get().defaultBlockState());
                 // The Weapon and Tool Bench is two blocks wide: its front to the camera, the right half to the east.
                 BlockState bench = ModBlocks.SMITHING_BENCH.get().defaultBlockState().setValue(WeaponBenchBlock.FACING, Direction.SOUTH);

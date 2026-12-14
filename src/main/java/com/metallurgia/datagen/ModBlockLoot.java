@@ -52,7 +52,6 @@ public class ModBlockLoot extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.SHAPING_TABLE.get());
         dropSelf(ModBlocks.CRUSHER.get());
         dropSelf(ModBlocks.SLAG_BRICKS.get());
-        dropSelf(ModBlocks.DRAWPLATE.get());
         dropSelf(ModBlocks.ARCHERY_BENCH.get());
         ModDecor.TAPESTRIES.values().forEach(block -> dropSelf(block.get()));
         ModDecor.BLOCKS.values().forEach(map -> map.values().forEach(block -> dropSelf(block.get())));

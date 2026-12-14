@@ -1,7 +1,7 @@
 package com.metallurgia.datagen;
 
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
 
 import com.metallurgia.mold.MoldShape;
 import com.metallurgia.registry.ModRegistries;
@@ -51,9 +51,9 @@ public final class ModMoldShapes {
             new Entry("double_blade", 3, 360, "Double Blade", "Lâmina Dupla"),
             new Entry("bow_limb", 2, 90, "Bow Limb", "Braço de Arco"),
             new Entry("clasp", 1, 45, "Clasp", "Fecho"), // capes
-            // Drawn at the drawplate (not molds): 1 ingot = 4 wires, 1 wire = 2 rings.
-            new Entry("wire", 1, 22, "Wire", "Arame"),
-            new Entry("rings", 1, 11, "Mail Rings", "Anéis de Malha"),
+            // Small pieces, several per cast (PIECES): 1 ingot = 4 wires or 8 mail rings.
+            new Entry("wire", 1, 90, "Wire", "Arame"),
+            new Entry("rings", 1, 90, "Mail Rings", "Anéis de Malha"),
             // Decorative metalwork (assembled into bars, chains, lanterns and gates of the same metal).
             new Entry("bars", 2, 90, "Bars", "Grade"),
             new Entry("chain_link", 1, 30, "Chain Link", "Elo de Corrente"),
@@ -61,13 +61,13 @@ public final class ModMoldShapes {
             new Entry("gate", 3, 180, "Gate", "Portão")
     );
 
-    /** Shapes made at the drawplate instead of in a mold. */
-    public static final Set<String> DRAWN = Set.of("wire", "rings");
+    /** Shapes that make several small pieces per cast; they come out finished, without the anvil. */
+    public static final Map<String, Integer> PIECES = Map.of("wire", 4, "rings", 8);
 
     public static void bootstrap(BootstrapContext<MoldShape> context) {
         for (int i = 0; i < SHAPES.size(); i++) {
             Entry shape = SHAPES.get(i);
-            context.register(ModRegistries.shapeKey(shape.id()), new MoldShape(shape.clayCost(), shape.amount(), (i + 1) * 10, DRAWN.contains(shape.id())));
+            context.register(ModRegistries.shapeKey(shape.id()), new MoldShape(shape.clayCost(), shape.amount(), (i + 1) * 10, PIECES.getOrDefault(shape.id(), 1)));
         }
     }
 

@@ -156,9 +156,7 @@ public class CastingMoldBlockEntity extends BlockEntity {
             reset();
             return result;
         }
-        ItemStack piece = phase == Phase.HOT
-                ? CastPieces.hot(metal, shape(), new Heat(phaseStart, meltingPoint(level)))
-                : CastPieces.airCooled(metal, shape());
+        ItemStack piece = piece(level, phase == Phase.HOT);
         reset();
         mold.setDamageValue(mold.getDamageValue() + 1);
         if (mold.getDamageValue() >= mold.getMaxDamage()) {
@@ -167,6 +165,13 @@ public class CastingMoldBlockEntity extends BlockEntity {
             level.removeBlock(worldPosition, false);
         }
         return piece;
+    }
+
+    /** What the mold holds: small pieces (wire, rings) several at once and finished; anything else one piece, hot or cold. */
+    private ItemStack piece(ServerLevel level, boolean hot) {
+        int pieces = level.registryAccess().lookupOrThrow(ModRegistries.MOLD_SHAPE).get(shape()).map(h -> h.value().pieces()).orElse(1);
+        if (pieces > 1) return CastPieces.finishedSmall(metal, shape(), pieces);
+        return hot ? CastPieces.hot(metal, shape(), new Heat(phaseStart, meltingPoint(level))) : CastPieces.airCooled(metal, shape());
     }
 
     private int meltingPoint(ServerLevel level) {
@@ -208,9 +213,7 @@ public class CastingMoldBlockEntity extends BlockEntity {
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level instanceof ServerLevel serverLevel) {
             if (phase == Phase.HOT || phase == Phase.COLD) {
-                ItemStack piece = phase == Phase.HOT && metal != null && shape() != null
-                        ? CastPieces.hot(metal, shape(), new Heat(phaseStart, meltingPoint(serverLevel)))
-                        : metal != null && shape() != null ? CastPieces.airCooled(metal, shape()) : ItemStack.EMPTY;
+                ItemStack piece = metal != null && shape() != null ? piece(serverLevel, phase == Phase.HOT) : ItemStack.EMPTY;
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, piece);
             }
             if (!mold.isEmpty()) {

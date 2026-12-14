@@ -113,7 +113,7 @@ public final class ModForgingTexts {
                 : "Each recipe: the parts, the bench they go on and the item. Put the parts on the bench and click it with the hammer. Below it, where each metal part comes from.");
         add.accept("guide.metallurgia.part.mold", pt ? "• %s: molde %s argila · %s mB · bigorna" : "• %s: %s-clay mold · %s mB · anvil");
         add.accept("guide.metallurgia.part.cast", pt ? "• %s: molde %s argila · %s mB" : "• %s: %s-clay mold · %s mB");
-        add.accept("guide.metallurgia.part.drawn", pt ? "• %s: Fieira" : "• %s: Drawplate");
+        add.accept("guide.metallurgia.part.small", pt ? "• %s: molde %s argila · %s mB = %s, já prontos" : "• %s: %s-clay mold · %s mB = %s, ready to use");
         add.accept("guide.metallurgia.part.same_metal", pt ? " · mesmo metal" : " · one metal");
         add.accept("guide.metallurgia.part.any_metal", pt ? " · qualquer metal" : " · any metal");
         add.accept("guide.metallurgia.search", pt ? "Pesquisar…" : "Search…");

@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * The workbenches as detailed 3D models (models/block/bench/*.json): tables of thick oak with their tools,
- * the crusher with its hopper and crank, the drawplate on its stand. (The lapidary table's model is
+ * the crusher with its hopper and crank. (The lapidary table's model is
  * models/block/lapidary_table.json, set up with the gems.)
  */
 public final class ModBenchModels {
@@ -29,7 +29,6 @@ public final class ModBenchModels {
         bench(blockModels, itemModels, ModBlocks.METALWORKING_TABLE.get(), "metalworking_table");
         bench(blockModels, itemModels, ModBlocks.SHAPING_TABLE.get(), "shaping_table");
         bench(blockModels, itemModels, ModBlocks.CRUSHER.get(), "crusher");
-        bench(blockModels, itemModels, ModBlocks.DRAWPLATE.get(), "drawplate");
     }
 
     /** The two-block benches (weapons, armor): two halves made facing north (the HEAD half to the west), turned by facing; the item shows both. */

@@ -166,7 +166,6 @@ public final class ModItems {
 
     public static final DeferredItem<com.metallurgia.forging.ForgedArrowItem> FORGED_ARROW = ITEMS.registerItem("forged_arrow", com.metallurgia.forging.ForgedArrowItem::new, p -> p);
 
-    public static final DeferredItem<BlockItem> DRAWPLATE = ITEMS.registerSimpleBlockItem(ModBlocks.DRAWPLATE);
 
     static {
         ModDecor.registerItems();

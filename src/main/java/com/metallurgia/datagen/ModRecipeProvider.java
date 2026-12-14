@@ -179,7 +179,6 @@ public class ModRecipeProvider extends RecipeProvider {
 
         forgeRecipes();
         metalworking(ModItems.SLAG_BRICKS.get(), 1).row("SS").row("SS").key('S', ModItems.SLAG.get()).save("slag_bricks");
-        metalworking(ModItems.DRAWPLATE.get(), 1).row("IIII").row("I  I").row("IIII").key('I', Items.IRON_INGOT).save("drawplate");
                 displayRecipes();
         mannequinRecipe();
         // Tapestries: 5 wool + 1 nugget of the metal = 2 wall banners with its emblem.

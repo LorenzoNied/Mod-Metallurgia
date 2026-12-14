@@ -57,20 +57,15 @@ public final class ModMechanicTexts {
                 "3. Ponta de brasânio: flecha de fogo!", "3. Brasanium head: fire arrow!");
 
         // ---- chainmail ----
-        k("block.metallurgia.drawplate", "Fieira", "Drawplate");
         k("guide.metallurgia.special.mail_coif", "Leve: +2% de velocidade", "Light: +2% speed");
         k("guide.metallurgia.special.mail_shirt", "Leve: +2% de velocidade", "Light: +2% speed");
         k("guide.metallurgia.special.mail_leggings", "Leve: +2% de velocidade", "Light: +2% speed");
         k("guide.metallurgia.special.mail_boots", "Leve: +2% de velocidade", "Light: +2% speed");
         g("chainmail.title", "Cota de Malha", "Chainmail");
-        g("chainmail.1", "Clique na Fieira com um lingote: 4 arames. Clique com um arame: 2 anéis de malha. Funciona com qualquer metal.",
-                "Click the Drawplate with an ingot: 4 wires. Click it with a wire: 2 mail rings. Works with any metal.");
+        g("chainmail.1", "Faça o Molde de Anéis na Mesa de Moldar. 1 lingote (90 mB) dá 8 anéis de malha, já prontos, sem bigorna. O Molde de Arame dá 4 arames. Funciona com qualquer metal.",
+                "Make the Mail Rings mold at the Shaping Table. 1 ingot (90 mB) makes 8 mail rings, ready to use, no anvil. The Wire mold makes 4 wires. Works with any metal.");
         g("chainmail.2", "Na Bancada de Armadura, anéis + couro fazem a cota de malha. Protege 65% da armadura de placas. Cada peça dá +2% de velocidade.",
                 "At the Armor Bench, rings + leather make chainmail. It protects 65% as much as plate. Each piece gives +2% speed.");
-        steps("anim_chainmail",
-                "1. Lingote na Fieira", "1. Ingot on the Drawplate",
-                "2. Sai arame", "2. Out comes wire",
-                "3. Arame vira anéis de malha", "3. Wire becomes mail rings");
 
         // ---- temper colors ----
         k("temper.metallurgia.straw", "Palha", "Straw");

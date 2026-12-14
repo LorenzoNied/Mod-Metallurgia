@@ -56,6 +56,14 @@ public final class CastPieces {
         return stack;
     }
 
+    /** Small pieces (wire, mail rings), several from one cast: thin enough to come out finished, with no anvil work. */
+    public static ItemStack finishedSmall(Metal metal, ResourceKey<MoldShape> shape, int count) {
+        ItemStack stack = cold(metal, shape).copyWithCount(count);
+        stack.set(ModDataComponents.PURITY.get(), FurnaceConfig.START_PURITY.get());
+        stack.set(ModDataComponents.PIECE_STAGE.get(), PieceStage.FORGED);
+        return stack;
+    }
+
     /** A fresh cast that went cold in its mold: rough, and stressed by the slow cooling. */
     public static ItemStack airCooled(Metal metal, ResourceKey<MoldShape> shape) {
         ItemStack stack = cold(metal, shape);
@@ -70,7 +78,7 @@ public final class CastPieces {
         return piece.getOrDefault(ModDataComponents.PIECE_STAGE.get(), PieceStage.ROUGH);
     }
 
-    /** Beaten on the anvil (or drawn through the drawplate): ready to be assembled. */
+    /** Beaten on the anvil (or cast as a small piece): ready to be assembled. */
     public static boolean isForged(ItemStack piece) {
         return stage(piece) == PieceStage.FORGED;
     }

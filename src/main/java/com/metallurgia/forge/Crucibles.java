@@ -140,13 +140,13 @@ public final class Crucibles {
         var shapes = registries.lookupOrThrow(ModRegistries.MOLD_SHAPE);
         if (stack.is(ModItems.HOT_PIECE.get()) || stack.is(ModItems.CAST_PIECE.get())) {
             var shape = stack.get(ModDataComponents.MOLD_SHAPE.get());
-            return shape == null ? null : shapes.get(shape).map(h -> new Melt(metal, h.value().amount())).orElse(null);
+            return shape == null ? null : shapes.get(shape).map(h -> new Melt(metal, h.value().amountPerPiece())).orElse(null);
         }
         if (stack.getItem() instanceof ForgedItem) {
             for (var holder : registries.lookupOrThrow(ModRegistries.ASSEMBLY).listElements().toList()) {
                 AssemblyRecipe recipe = holder.value();
                 if (recipe.result() != stack.getItem()) continue;
-                int used = shapes.get(recipe.mainShape()).map(h -> h.value().amount()).orElse(0) * recipe.mainCount() / recipe.count();
+                int used = shapes.get(recipe.mainShape()).map(h -> h.value().amountPerPiece()).orElse(0) * recipe.mainCount() / recipe.count();
                 return new Melt(metal, (int) (used * FurnaceConfig.RECYCLE_RATIO.get()));
             }
         }

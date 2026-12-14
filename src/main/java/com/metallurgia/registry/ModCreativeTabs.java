@@ -116,7 +116,6 @@ public final class ModCreativeTabs {
             .icon(() -> ModItems.SMITH_HAMMER.toStack())
             .displayItems((parameters, output) -> {
                 output.accept(ModItems.SMITH_HAMMER);
-                output.accept(ModItems.DRAWPLATE);
                 output.accept(ModItems.TONGS);
                 output.accept(ModItems.WOODEN_HANDLE);
                 output.accept(ModItems.LONG_SHAFT);
