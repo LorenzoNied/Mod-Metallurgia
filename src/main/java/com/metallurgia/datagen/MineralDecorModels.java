@@ -20,13 +20,7 @@ public final class MineralDecorModels {
     }
 
     public static JsonObject ore(Metal metal, OreBase base) {
-        String rock = switch (base) {
-            case STONE -> "stone";
-            case DEEPSLATE -> "deepslate";
-            case NETHERRACK -> "netherrack";
-            case END_STONE -> "end_stone";
-        };
-        return model("metallurgia:block/mineral_v51/ore", "base", "minecraft:block/" + rock,
+        return model("metallurgia:block/mineral_v51/ore", "base", base.rockTexture(),
                 "overlay", "metallurgia:block/mineral_v51/ores/" + metal.id());
     }
 

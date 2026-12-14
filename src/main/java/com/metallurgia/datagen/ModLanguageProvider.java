@@ -37,12 +37,7 @@ public class ModLanguageProvider extends LanguageProvider {
         for (Metal metal : Metal.oreMetals()) {
             if (portuguese) {
                 String n = metal.portugueseName();
-                ModBlocks.ORES.get(metal).forEach((base, ore) -> addBlock(ore, "Minério de " + n + switch (base) {
-                    case STONE -> "";
-                    case DEEPSLATE -> " de Ardosiabissal";
-                    case NETHERRACK -> " do Nether";
-                    case END_STONE -> " do End";
-                }));
+                ModBlocks.ORES.get(metal).forEach((base, ore) -> addBlock(ore, "Minério de " + n + base.portugueseSuffix()));
                 addItem(ModItems.RAW.get(metal), n + " Bruto");
                 addBlock(ModBlocks.RAW_BLOCKS.get(metal), "Bloco de " + n + " Bruto");
                 addItem(ModItems.NUGGETS.get(metal), "Pepita de " + n);
@@ -50,12 +45,7 @@ public class ModLanguageProvider extends LanguageProvider {
                 addBlock(ModBlocks.STORAGE_BLOCKS.get(metal), "Bloco de " + n);
             } else {
                 String n = metal.englishName();
-                ModBlocks.ORES.get(metal).forEach((base, ore) -> addBlock(ore, switch (base) {
-                    case STONE -> "";
-                    case DEEPSLATE -> "Deepslate ";
-                    case NETHERRACK -> "Nether ";
-                    case END_STONE -> "End ";
-                } + n + " Ore"));
+                ModBlocks.ORES.get(metal).forEach((base, ore) -> addBlock(ore, base.englishPrefix() + n + " Ore"));
                 addItem(ModItems.RAW.get(metal), "Raw " + n);
                 addBlock(ModBlocks.RAW_BLOCKS.get(metal), "Block of Raw " + n);
                 addItem(ModItems.NUGGETS.get(metal), n + " Nugget");
@@ -68,17 +58,7 @@ public class ModLanguageProvider extends LanguageProvider {
         for (Metal gem : Metal.gemOres()) {
             String n = portuguese ? gem.portugueseName() : gem.englishName();
             addItem(ModItems.GEMS.get(gem), n);
-            ModBlocks.ORES.get(gem).forEach((base, ore) -> addBlock(ore, portuguese ? "Minério de " + n + switch (base) {
-                case STONE -> "";
-                case DEEPSLATE -> " de Ardosiabissal";
-                case NETHERRACK -> " do Nether";
-                case END_STONE -> " do End";
-            } : switch (base) {
-                case STONE -> "";
-                case DEEPSLATE -> "Deepslate ";
-                case NETHERRACK -> "Nether ";
-                case END_STONE -> "End ";
-            } + n + " Ore"));
+            ModBlocks.ORES.get(gem).forEach((base, ore) -> addBlock(ore, portuguese ? "Minério de " + n + base.portugueseSuffix() : base.englishPrefix() + n + " Ore"));
         }
 
         // Alloys (phase 7): nugget, ingot and block.

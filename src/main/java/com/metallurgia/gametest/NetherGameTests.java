@@ -54,7 +54,8 @@ public class NetherGameTests {
                     "Below the legendary metals: " + metal.id());
             int melting = Crucibles.meltingPoint(registries, metal);
             helper.assertTrue(melting > lastMelting && melting < Crucibles.meltingPoint(registries, Metal.IGNITE), "Melts hotter than the one before, below ignite: " + metal.id());
-            helper.assertTrue(metal.oreBases().equals(List.of(OreBase.NETHERRACK)) && ModBlocks.ORES.get(metal).containsKey(OreBase.NETHERRACK), "Ore in netherrack: " + metal.id());
+            helper.assertTrue(metal.oreBases().equals(metal == Metal.BASALTIUM ? List.of(OreBase.NETHERRACK, OreBase.BASALT, OreBase.BLACKSTONE) : List.of(OreBase.NETHERRACK))
+                    && ModBlocks.ORES.get(metal).containsKey(OreBase.NETHERRACK), "Ore in netherrack (basaltium also in basalt and blackstone): " + metal.id());
             helper.assertTrue(metal.tier() == (metal.netherRank() <= 5 ? MiningTier.ADAMANTITE : MiningTier.ASTRAL), "Pickaxe level: " + metal.id());
             helper.assertTrue(metal.isNether() && metal.hasPowers() && !metal.isLegendary() && Element.of(metal) != Element.NONE, "Powers and element: " + metal.id());
             int smith = SmithSkill.requiredLevel(metal);

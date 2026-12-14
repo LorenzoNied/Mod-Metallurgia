@@ -195,7 +195,10 @@ public final class ModMechanicTexts {
         k("skill.metallurgia.crossbow", "Virote Explosivo", "Exploding Bolt");
         k("tooltip.metallurgia.signature", "Poder exclusivo: %s", "Exclusive power: %s");
         k("tooltip.metallurgia.bow_charge", "Segure 3 s: círculo mágico e tiro de %s", "Hold 3 s: magic circle and a %s shot");
-        k("tooltip.metallurgia.tool_area", "Em pé: minera em área (agachado: 1 bloco)", "Standing: mines an area (sneaking: 1 block)");
+        k("tooltip.metallurgia.tool_area.pickaxe", "Em pé: minera %s e o veio inteiro (agachado: 1 bloco)", "Standing: mines %s and whole veins (sneaking: 1 block)");
+        k("tooltip.metallurgia.tool_area.shovel", "Em pé: cava %s (agachado: 1 bloco)", "Standing: digs %s (sneaking: 1 block)");
+        k("tooltip.metallurgia.tool_area.axe", "Em pé: derruba a árvore inteira (agachado: 1 tronco)", "Standing: fells the whole tree (sneaking: 1 log)");
+        k("tooltip.metallurgia.tool_area.hoe", "Em pé: colhe %s de plantas maduras (agachado: 1)", "Standing: harvests %s of ripe crops (sneaking: 1)");
         String[][] signatures = {
                 {"ignite", "Meteoro", "Meteor"}, {"glacite", "Prisão de Gelo", "Ice Prison"}, {"umbrite", "Buraco Negro", "Black Hole"},
                 {"solarite", "Pilar Solar", "Solar Pillar"}, {"fulgurite", "Raio em Cadeia", "Chain Lightning"}, {"abyssite", "Maremoto", "Tidal Wave"},

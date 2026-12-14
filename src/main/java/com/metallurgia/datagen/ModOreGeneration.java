@@ -75,47 +75,49 @@ public final class ModOreGeneration {
             b.getOrThrow(Biomes.END_HIGHLANDS), b.getOrThrow(Biomes.END_MIDLANDS),
             b.getOrThrow(Biomes.SMALL_END_ISLANDS), b.getOrThrow(Biomes.END_BARRENS));
 
-    // The stronger the ore (the pickaxe level it needs), the rarer and smaller its veins. For comparison, vanilla iron is 10 veins of 9, diamond 7 of 4.
+    // The stronger the ore (the pickaxe level it needs), the rarer and smaller its veins. For comparison, vanilla iron is 10 veins of 9, diamond 7 of 4;
+    // the starting ores are a bit richer than iron, since everything early in the mod is made from them.
     // A very small vein places almost nothing (size 2: not one block in hundreds of chunks), so the rare ores use size 5 and stay rare by how seldom they spawn.
     private static final List<OreSpec> SPECS = List.of(
             // Level 1.
-            ore(Metal.TIN, 12, 10, 0, 96, OVERWORLD),
-            ore(Metal.ZINC, 10, 9, 0, 80, OVERWORLD),
-            ore(Metal.LEAD, 8, 9, -32, 48, OVERWORLD),
-            ore(Metal.BISMUTH, 10, 9, 20, 72, OVERWORLD),      // swamps (the biome itself is chosen in registry/ModOreGeneration)
-            ore(Metal.JADE, 5, 5, -16, 96, OVERWORLD),         // jungles
+            ore(Metal.TIN, 12, 16, 0, 96, OVERWORLD),
+            ore(Metal.ZINC, 10, 16, 0, 80, OVERWORLD),
+            ore(Metal.LEAD, 8, 16, -32, 48, OVERWORLD),
+            ore(Metal.BISMUTH, 10, 16, 20, 72, OVERWORLD),     // swamps (the biome itself is chosen in registry/ModOreGeneration)
+            ore(Metal.JADE, 5, 8, -16, 96, OVERWORLD),         // jungles
             // Level 2.
-            ore(Metal.NICKEL, 6, 8, -48, 16, OVERWORLD),
-            ore(Metal.SILVER, 5, 8, -48, 32, OVERWORLD),
-            ore(Metal.CHROMIUM, 6, 8, 0, 96, OVERWORLD),       // badlands
-            ore(Metal.RUBY, 4, 5, -32, 80, OVERWORLD),         // deserts and badlands
-            ore(Metal.SAPPHIRE, 4, 5, -32, 64, OVERWORLD),     // oceans and beaches
-            ore(Metal.TOPAZ, 4, 5, -16, 96, OVERWORLD),        // savannas and windswept hills
+            ore(Metal.NICKEL, 6, 12, -48, 16, OVERWORLD),
+            ore(Metal.SILVER, 5, 12, -48, 32, OVERWORLD),
+            ore(Metal.CHROMIUM, 6, 12, 0, 96, OVERWORLD),      // badlands
+            ore(Metal.RUBY, 4, 7, -32, 80, OVERWORLD),         // deserts and badlands
+            ore(Metal.SAPPHIRE, 4, 7, -32, 64, OVERWORLD),     // oceans and beaches
+            ore(Metal.TOPAZ, 4, 7, -16, 96, OVERWORLD),        // savannas and windswept hills
             // Level 3.
-            ore(Metal.COBALT, 3, 5, -64, -16, OVERWORLD),
-            ore(Metal.PLATINUM, 2, 5, -64, -40, OVERWORLD),
-            ore(Metal.TITANIUM, 2, 4, -64, -32, OVERWORLD),
-            ore(Metal.ORICHALCUM, 3, 5, -32, 40, OVERWORLD),   // deep ocean
-            ore(Metal.MITHRIL, 3, 4, 96, 256, OVERWORLD),      // snowy peaks, high up
-            ore(Metal.LUMINIUM, 3, 5, -48, 40, OVERWORLD),     // lush caves
+            ore(Metal.COBALT, 3, 8, -64, -16, OVERWORLD),
+            ore(Metal.PLATINUM, 2, 8, -64, -40, OVERWORLD),
+            ore(Metal.TITANIUM, 2, 7, -64, -32, OVERWORLD),
+            ore(Metal.ORICHALCUM, 3, 8, -32, 40, OVERWORLD),   // deep ocean
+            ore(Metal.MITHRIL, 3, 7, 96, 256, OVERWORLD),      // snowy peaks, high up
+            ore(Metal.LUMINIUM, 3, 8, -48, 40, OVERWORLD),     // lush caves
             // Level 4.
-            ore(Metal.BRASANIUM, 2, 4, 10, 40, NETHER),
-            ore(Metal.UMBRALIUM, 2, 4, -64, -20, DEEP_DARK),
-            ore(Metal.ADAMANTITE, 2, 5, -64, -24, OVERWORLD),  // dark forest, deep
-            ore(Metal.TUNGSTEN, 1, 4, -64, -48, OVERWORLD),
+            ore(Metal.BRASANIUM, 2, 7, 10, 40, NETHER),
+            ore(Metal.UMBRALIUM, 2, 7, -64, -20, DEEP_DARK),
+            ore(Metal.ADAMANTITE, 2, 7, -64, -24, OVERWORLD),  // dark forest, deep
+            ore(Metal.TUNGSTEN, 1, 6, -64, -48, OVERWORLD),
             // Level 5.
-            ore(Metal.ASTRALIUM, 1, 3, 0, 96, OUTER_END),
-            // Nether metals (biomes in registry/ModOreGeneration): 1-5 in every chunk of their biome, 6-8 every 2 chunks, 9-10 every 3.
-            ore(Metal.CINDRITE, 2, 5, 10, 70, NETHER),         // nether wastes
-            ore(Metal.BASALTIUM, 2, 5, 10, 90, NETHER),        // basalt deltas
-            ore(Metal.MAGMARITE, 2, 5, 10, 32, NETHER),        // low, by the lava sea
-            ore(Metal.CRIMSONITE, 1, 5, 10, 90, NETHER),       // crimson forest
-            ore(Metal.WARPITE, 1, 5, 10, 90, NETHER),          // warped forest
-            rare(Metal.LAMENTITE, 2, 5, 20, 90, NETHER),       // soul sand valley
-            rare(Metal.PYROLITE, 2, 5, 20, 40, NETHER),
-            rare(Metal.NECROSITE, 2, 5, 10, 40, NETHER),       // soul sand valley, deep
-            rare(Metal.SPECTRITE, 3, 5, 100, 120, NETHER),     // the ceiling
-            rare(Metal.TARTARITE, 3, 5, 10, 20, NETHER),       // just above the lava sea
+            ore(Metal.ASTRALIUM, 1, 5, 0, 96, OUTER_END),
+            // Nether metals (biomes in registry/ModOreGeneration). Measured in 3600 chunks of a real Nether, ore blocks per chunk of
+            // their biome: 1-5 about 4-5, 6-8 about 1.5-2, 9-10 about 1 (the legendary ores about 0.5-0.8, in one biome each).
+            ore(Metal.CINDRITE, 2, 7, 10, 70, NETHER),         // nether wastes
+            ore(Metal.BASALTIUM, 2, 7, 10, 90, NETHER),        // basalt deltas: in netherrack, basalt and blackstone
+            ore(Metal.MAGMARITE, 2, 5, 10, 32, NETHER),        // low, by the lava sea, in the whole Nether
+            ore(Metal.CRIMSONITE, 2, 7, 10, 90, NETHER),       // crimson forest
+            ore(Metal.WARPITE, 2, 7, 10, 90, NETHER),          // warped forest
+            ore(Metal.LAMENTITE, 1, 9, 20, 90, NETHER),        // soul sand valley (mostly soul sand: a bigger vein)
+            rare(Metal.PYROLITE, 2, 7, 20, 40, NETHER),        // the whole Nether
+            ore(Metal.NECROSITE, 1, 5, 10, 40, NETHER),        // soul sand valley, deep
+            rare(Metal.SPECTRITE, 3, 6, 100, 120, NETHER),     // the ceiling, the whole Nether
+            rare(Metal.TARTARITE, 3, 6, 10, 20, NETHER),       // just above the lava sea, the whole Nether
             // Level 6: legendary ores (Nether and End only), 1 vein every 2 chunks of their biome.
             rare(Metal.IGNITE, 2, 5, 10, 100, NETHER),
             rare(Metal.GLACITE, 2, 5, 10, 100, NETHER),
@@ -142,6 +144,8 @@ public final class ModOreGeneration {
         RuleTest deepslate = RuleTest.either(new TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES), HeightMatchTest.max(8), new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES));
         RuleTest netherrack = new BlockMatchTest(Blocks.NETHERRACK);
         RuleTest endStone = new BlockMatchTest(Blocks.END_STONE);
+        RuleTest basalt = new BlockMatchTest(Blocks.BASALT);
+        RuleTest blackstone = new BlockMatchTest(Blocks.BLACKSTONE);
 
         for (OreSpec spec : SPECS) {
             List<BlockReplacement> targets = new ArrayList<>();
@@ -152,6 +156,8 @@ public final class ModOreGeneration {
                     case DEEPSLATE -> spec.metal().oreBases().contains(OreBase.STONE) ? deepslate : new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
                     case NETHERRACK -> netherrack;
                     case END_STONE -> endStone;
+                    case BASALT -> basalt;
+                    case BLACKSTONE -> blackstone;
                 };
                 targets.add(BlockReplacement.replace(rule, ore.get().defaultBlockState()));
             });

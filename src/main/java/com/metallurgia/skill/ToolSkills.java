@@ -252,13 +252,13 @@ public final class ToolSkills {
     }
 
     /** The tool's level: its metal's mining level (1-6), 6 for legendary metals, 0 if it has no metal. */
-    public static int level(ServerLevel level, ItemStack tool) {
+    public static int level(Level level, ItemStack tool) {
         Metal metal = tool.get(ModDataComponents.CAST_METAL.get());
         return metal == null ? 0 : metalLevel(level, metal);
     }
 
     /** A metal's level: its mining level (1-6), 6 for legendary metals, 0 if it has no stats. */
-    public static int metalLevel(ServerLevel level, Metal metal) {
+    public static int metalLevel(Level level, Metal metal) {
         if (metal.isLegendary()) return 6;
         MetalStats stats = ForgedStats.stats(level.registryAccess(), metal);
         if (stats == null) return 0;
@@ -269,9 +269,23 @@ public final class ToolSkills {
     }
 
     /** Area size of a tool: 0 = one block, 1 = 3x3, 2 = 5x5. */
-    public static int radius(ServerLevel level, ItemStack tool) {
+    public static int radius(Level level, ItemStack tool) {
         int toolLevel = level(level, tool);
         return toolLevel >= 6 ? 2 : toolLevel >= 3 ? 1 : 0;
+    }
+
+    /**
+     * The tooltip line for what the tool takes when used standing, or null when it takes only the block hit (pickaxe,
+     * shovel and axe below level 3). Works on both sides: the metal levels are synced to the client.
+     */
+    public static Component areaTooltip(Level level, ItemStack tool, ForgedKind kind) {
+        int radius = radius(level, tool);
+        return switch (kind) {
+            case PICKAXE, SHOVEL -> radius > 0 ? Component.translatable("tooltip.metallurgia.tool_area." + kind.id, side(radius)) : null;
+            case AXE -> radius > 0 ? Component.translatable("tooltip.metallurgia.tool_area.axe") : null;
+            case HOE -> Component.translatable("tooltip.metallurgia.tool_area.hoe", side(Math.max(1, radius)));
+            default -> null;
+        };
     }
 
     /** How many blocks deep a pickaxe or shovel digs. */

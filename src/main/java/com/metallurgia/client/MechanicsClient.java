@@ -60,10 +60,8 @@ public class MechanicsClient implements ClientModInitializer {
                     lines.add(Component.translatable("tooltip.metallurgia.skill",
                             Component.translatable(com.metallurgia.skill.WeaponSkills.skillKey(kind)), elementName).withStyle(ChatFormatting.AQUA));
                 }
-                if (kind.category == com.metallurgia.forging.ForgedKind.Category.TOOL && kind != com.metallurgia.forging.ForgedKind.TONGS
-                        && kind != com.metallurgia.forging.ForgedKind.HAMMER) {
-                    lines.add(Component.translatable("tooltip.metallurgia.tool_area").withStyle(ChatFormatting.AQUA));
-                }
+                Component area = level == null ? null : com.metallurgia.skill.ToolSkills.areaTooltip(level, stack, kind);
+                if (area != null) lines.add(area.copy().withStyle(ChatFormatting.AQUA));
             }
             if (stack.getItem() instanceof com.metallurgia.forging.ForgedBowItem) {
                 lines.add(Component.translatable("tooltip.metallurgia.bow_charge", elementName).withStyle(ChatFormatting.AQUA));

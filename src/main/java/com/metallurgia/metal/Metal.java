@@ -103,7 +103,7 @@ public enum Metal {
     // ---- Nether metals: only in the Nether, and they only melt in a crucible in the Nether (see Crucibles).
     // Above adamantite, below the legendary metals; each one a little better than the one before.
     CINDRITE("cindrite", "Cindrite", "Cinzarita", 0x6B625C, MiningTier.ADAMANTITE, OreBase.NETHERRACK),     // ash: nether wastes
-    BASALTIUM("basaltium", "Basaltium", "Basáltio", 0x45434E, MiningTier.ADAMANTITE, OreBase.NETHERRACK),  // basalt deltas
+    BASALTIUM("basaltium", "Basaltium", "Basáltio", 0x45434E, MiningTier.ADAMANTITE, OreBase.NETHERRACK, OreBase.BASALT, OreBase.BLACKSTONE),  // basalt deltas
     MAGMARITE("magmarite", "Magmarite", "Magmarita", 0xE0561B, MiningTier.ADAMANTITE, OreBase.NETHERRACK), // low, by the lava sea
     CRIMSONITE("crimsonite", "Crimsonite", "Carmesita", 0xB3123A, MiningTier.ADAMANTITE, OreBase.NETHERRACK), // crimson forest
     WARPITE("warpite", "Warpite", "Distorcita", 0x169C8C, MiningTier.ADAMANTITE, OreBase.NETHERRACK),      // warped forest

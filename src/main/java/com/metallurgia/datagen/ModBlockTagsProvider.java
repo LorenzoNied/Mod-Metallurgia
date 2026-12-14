@@ -13,6 +13,7 @@ import com.metallurgia.registry.ModSpecimens;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
@@ -65,6 +66,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
             for (DeferredBlock<?> block : ModBlocks.ORES.get(metal).values()) {
                 tierTag.add(block.key());
                 pickaxe.add(block.key());
+                builder(ConventionalBlockTags.ORES).add(block.key()); // the pickaxe mines whole veins and adds Fortune only on c:ores
             }
             for (DeferredBlock<?> block : new DeferredBlock<?>[]{ModBlocks.RAW_BLOCKS.get(metal), ModBlocks.STORAGE_BLOCKS.get(metal)}) {
                 tierTag.add(block.key());
@@ -75,6 +77,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
             for (DeferredBlock<?> block : ModBlocks.ORES.get(gem).values()) {
                 builder(gem.tier().tag()).add(block.key());
                 builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.key());
+                builder(ConventionalBlockTags.ORES).add(block.key());
             }
         }
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.LAPIDARY_TABLE.key());

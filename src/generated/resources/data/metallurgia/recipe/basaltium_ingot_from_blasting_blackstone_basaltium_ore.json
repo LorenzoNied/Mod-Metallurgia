@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:blackstone_basaltium_ore",
+  "result": {
+    "id": "metallurgia:basaltium_ingot"
+  }
+}

@@ -1699,6 +1699,16 @@ public class ModGameTests {
         helper.assertTrue(com.metallurgia.skill.ToolSkills.radius(helper.getLevel(), iron) == 0, "Iron: 1 block");
         helper.assertTrue(com.metallurgia.skill.ToolSkills.radius(helper.getLevel(), steel) == 1, "Steel: 3x3");
         helper.assertTrue(com.metallurgia.skill.ToolSkills.radius(helper.getLevel(), ignite) == 2, "Legendary: 5x5");
+        // The mod's ores are ores for the pickaxe too: whole veins and Fortune.
+        for (Metal metal : List.of(Metal.TIN, Metal.BASALTIUM, Metal.RUBY))
+            for (var ore : ModBlocks.ORES.get(metal).values())
+                helper.assertTrue(ore.get().defaultBlockState().is(net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags.ORES), "In c:ores: " + ore.key());
+        // The tooltip promises an area only when there is one, and says its size.
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.areaTooltip(helper.getLevel(), iron, ForgedKind.PICKAXE) == null, "Iron pickaxe: no area line");
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.areaTooltip(helper.getLevel(), steel, ForgedKind.PICKAXE).getContents()
+                instanceof net.minecraft.network.chat.contents.TranslatableContents t && "3x3".equals(t.getArgs()[0]), "Steel pickaxe: 3x3 line");
+        helper.assertTrue(com.metallurgia.skill.ToolSkills.areaTooltip(helper.getLevel(), ignite, ForgedKind.PICKAXE).getContents()
+                instanceof net.minecraft.network.chat.contents.TranslatableContents t && "5x5".equals(t.getArgs()[0]), "Legendary pickaxe: 5x5 line");
         // A wall of stone across x at z = 3; the player stands at z = 1 looking at it.
         for (int x = 1; x <= 5; x++) for (int y = 1; y <= 5; y++) helper.setBlock(new BlockPos(x, y, 3), Blocks.STONE.defaultBlockState());
         var player = helper.makeMockServerPlayerInLevel();
