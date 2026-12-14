@@ -1,12 +1,1078 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "metallurgia:item/forged/horse_armor",
-    "tints": [
+    "type": "minecraft:select",
+    "cases": [
       {
-        "type": "minecraft:custom_model_data",
-        "default": 10526880
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/tin"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tin/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "tin"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/lead"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/lead/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "lead"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/zinc"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/zinc/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "zinc"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/silver"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/silver/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "silver"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/nickel"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/nickel/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "nickel"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/cobalt"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/cobalt/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "cobalt"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/titanium"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/titanium/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "titanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/platinum"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/platinum/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "platinum"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/brasanium"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/brasanium/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "brasanium"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/umbralium"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/umbralium/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "umbralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/tungsten"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tungsten/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "tungsten"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/astralium"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/astralium/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "astralium"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/chromium"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/chromium/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "chromium"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/bismuth"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/bismuth/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "bismuth"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/orichalcum"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/orichalcum/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "orichalcum"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/mithril"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/mithril/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "mithril"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/adamantite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/adamantite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "adamantite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/luminium"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/luminium/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "luminium"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/ignite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/ignite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "ignite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/glacite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/glacite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "glacite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/umbrite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/umbrite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "umbrite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/solarite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/solarite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "solarite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/fulgurite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/fulgurite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "fulgurite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/abyssite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/abyssite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "abyssite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/resolvite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/resolvite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "resolvite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/couragite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/couragite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "couragite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/furorite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/furorite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "furorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/esperite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/esperite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "esperite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/gold"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/gold/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/copper"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/copper/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/iron"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/iron/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "iron"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/bronze"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/bronze/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "bronze"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/brass"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/brass/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "brass"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/electrum"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/electrum/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "electrum"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/steel"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/steel/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/nickel_steel"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/nickel_steel/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "nickel_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/tungsten_carbide"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tungsten_carbide/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "tungsten_carbide"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/aurorite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/aurorite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "aurorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/stainless_steel"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/stainless_steel/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "stainless_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/damascus_steel"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/damascus_steel/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "damascus_steel"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/vaporite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/vaporite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "vaporite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/eclipsite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/eclipsite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "eclipsite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/tempestite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/tempestite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "tempestite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/astral_crystal"
+        },
+        "when": "astral_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/animic_crystal"
+        },
+        "when": "animic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/prismatic_crystal"
+        },
+        "when": "prismatic_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/ascendite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/resolvite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "ascendite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/valorite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/couragite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "valorite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/cataclysmite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/vaporite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "cataclysmite"
+      },
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/horse_v48/infernite"
+              },
+              "when": "gui"
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/eclipsite/horse_armor"
+          },
+          "property": "minecraft:display_context"
+        },
+        "when": "infernite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/jade"
+        },
+        "when": "jade"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/ruby"
+        },
+        "when": "ruby"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/sapphire"
+        },
+        "when": "sapphire"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/topaz"
+        },
+        "when": "topaz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/emerald"
+        },
+        "when": "emerald"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/amethyst"
+        },
+        "when": "amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/quartz"
+        },
+        "when": "quartz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/ethereal_crystal"
+        },
+        "when": "ethereal_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/blood_crystal"
+        },
+        "when": "blood_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/void_crystal"
+        },
+        "when": "void_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/solar_crystal"
+        },
+        "when": "solar_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/glacial_crystal"
+        },
+        "when": "glacial_crystal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/horse_v48/spirit_crystal"
+        },
+        "when": "spirit_crystal"
       }
-    ]
+    ],
+    "component": "metallurgia:cast_metal",
+    "fallback": {
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/horse_v48/iron"
+          },
+          "when": "gui"
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "metallurgia:item/voxel_v4/iron/horse_armor"
+      },
+      "property": "minecraft:display_context"
+    },
+    "property": "minecraft:component"
   }
 }

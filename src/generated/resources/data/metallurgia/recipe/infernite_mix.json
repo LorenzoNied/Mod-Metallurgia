@@ -1,0 +1,10 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:eclipsite_ingot",
+    "metallurgia:ignite_ingot"
+  ],
+  "result": {
+    "id": "metallurgia:infernite_mix"
+  }
+}

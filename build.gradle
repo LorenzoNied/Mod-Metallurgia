@@ -33,6 +33,26 @@ loom {
             vmArg "-Dfabric.client.gametest"
             runDir "build/clientgametest"
         }
+        weaponGallery {
+            client()
+            name = "Weapon Gallery"
+            vmArg '-Dfabric.client.gametest'
+            vmArg '-Dmetallurgia.weaponGallery=true'
+            if (project.hasProperty('focusGrip')) vmArg '-Dmetallurgia.focusGrip=true'
+            if (project.hasProperty('focusKatana')) vmArg '-Dmetallurgia.focusKatana=true'
+            if (project.hasProperty('focusGreatsword')) vmArg '-Dmetallurgia.focusGreatsword=true'
+            if (project.hasProperty('focusLongsword')) vmArg '-Dmetallurgia.focusLongsword=true'
+            if (project.hasProperty('focusRapier')) vmArg '-Dmetallurgia.focusRapier=true'
+            if (project.hasProperty('focusDagger')) vmArg '-Dmetallurgia.focusDagger=true'
+            if (project.hasProperty('focusStiletto')) vmArg '-Dmetallurgia.focusStiletto=true'
+            if (project.hasProperty('focusTrident')) vmArg '-Dmetallurgia.focusTrident=true'
+            if (project.hasProperty('focusScythe')) vmArg '-Dmetallurgia.focusScythe=true'
+            if (project.hasProperty('focusMace')) vmArg '-Dmetallurgia.focusMace=true'
+            if (project.hasProperty('focusGlaive')) vmArg '-Dmetallurgia.focusGlaive=true'
+            if (project.hasProperty('focusHalberd')) vmArg '-Dmetallurgia.focusHalberd=true'
+            if (project.hasProperty('focusPike')) vmArg '-Dmetallurgia.focusPike=true'
+            runDir 'build/weapon-gallery'
+        }
     }
 }
 

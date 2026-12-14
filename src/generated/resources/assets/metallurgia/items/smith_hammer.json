@@ -22,17 +22,7 @@
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "metallurgia:item/forged3d/smith_hammer",
-      "tints": [
-        {
-          "type": "minecraft:constant",
-          "value": -1
-        },
-        {
-          "type": "minecraft:constant",
-          "value": -1606570
-        }
-      ]
+      "model": "metallurgia:item/weapons/copper/smith_hammer"
     },
     "property": "minecraft:display_context"
   }

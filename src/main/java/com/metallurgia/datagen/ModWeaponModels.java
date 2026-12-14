@@ -30,24 +30,47 @@ final class ModWeaponModels {
     }
 
     private static ItemModel.Unbaked appearance(Metal material, String kind) {
+        // Fusion weapons have authored visuals; their unchanged tools retain the iron fallback.
+        if (Set.of("pickaxe", "shovel", "hoe", "axe", "smith_hammer", "tongs").contains(kind)
+                && com.metallurgia.forging.Fusions.isFusion(material)) {
+            return appearance(Metal.IRON, kind);
+        }
+        if ((kind.equals("bow") || kind.equals("crossbow") || kind.equals("arrow") || (kind.equals("cleaver") || Set.of("pickaxe","shovel","hoe","axe","smith_hammer","tongs").contains(kind))) && !com.metallurgia.forging.ArrowAppearance.hasModel(material)) {
+            return appearance(Metal.IRON, kind);
+        }
+        if (kind.equals("tongs")) return HeldTongsModels.appearance(material);
+        if (kind.equals("shield")) {
+            return ItemModelUtils.conditional(ItemModelUtils.isUsingItem(),
+                    plain(material, "shield_blocking"), plain(material, "shield"));
+        }
         if (kind.equals("bow") || kind.equals("crossbow")) {
             boolean bow = kind.equals("bow");
             var pulling = bow
-                    ? ItemModelUtils.rangeSelect(new ForgedBowDraw(), plain(material, kind + "_pulling_0"),
-                        ItemModelUtils.override(plain(material, kind + "_pulling_1"), 1F/7),
-                        ItemModelUtils.override(plain(material, kind + "_pulling_2"), 2F/7),
-                        ItemModelUtils.override(plain(material, kind + "_pulling_3"), 3F/7),
-                        ItemModelUtils.override(plain(material, kind + "_pulling_4"), 4F/7),
-                        ItemModelUtils.override(plain(material, kind + "_pulling_5"), 5F/7),
-                        ItemModelUtils.override(plain(material, kind + "_pulling_6"), 6F/7),
-                        ItemModelUtils.override(plain(material, kind + "_pulling_7"), 1F))
+                    ? ItemModelUtils.rangeSelect(new ForgedBowDraw(), BowAmmunitionModels.loaded(material, 0),
+                        ItemModelUtils.override(BowAmmunitionModels.loaded(material, 1), 1F/7),
+                        ItemModelUtils.override(BowAmmunitionModels.loaded(material, 2), 2F/7),
+                        ItemModelUtils.override(BowAmmunitionModels.loaded(material, 3), 3F/7),
+                        ItemModelUtils.override(BowAmmunitionModels.loaded(material, 4), 4F/7),
+                        ItemModelUtils.override(BowAmmunitionModels.loaded(material, 5), 5F/7),
+                        ItemModelUtils.override(BowAmmunitionModels.loaded(material, 6), 6F/7),
+                        ItemModelUtils.override(BowAmmunitionModels.loaded(material, 7), 1F))
                     : ItemModelUtils.rangeSelect(new CrossbowPull(), plain(material, kind + "_pulling_0"),
                         ItemModelUtils.override(plain(material, kind + "_pulling_1"), .58F),
                         ItemModelUtils.override(plain(material, kind + "_pulling_2"), 1F));
             var using = ItemModelUtils.conditional(ItemModelUtils.isUsingItem(), pulling, plain(material, kind));
             return bow ? using : ItemModelUtils.select(new Charge(), using,
-                    ItemModelUtils.when(CrossbowItem.ChargeType.ARROW, plain(material, "crossbow_arrow")),
+                    ItemModelUtils.when(CrossbowItem.ChargeType.ARROW, CrossbowAmmunitionModels.loaded(material)),
                     ItemModelUtils.when(CrossbowItem.ChargeType.ROCKET, plain(material, "crossbow_firework")));
+        }
+        if (kind.equals("trident")) {
+            ItemModel.Unbaked resting = material.id().endsWith("_crystal")
+                    ? ItemModelUtils.rangeSelect(new ForgedVisualCycle(), plain(material, kind),
+                        ItemModelUtils.override(plain(material, kind + "_phase0"), 0F),
+                        ItemModelUtils.override(plain(material, kind + "_phase1"), 4F),
+                        ItemModelUtils.override(plain(material, kind + "_phase2"), 8F),
+                        ItemModelUtils.override(plain(material, kind + "_phase3"), 12F))
+                    : plain(material, kind);
+            return ItemModelUtils.conditional(ItemModelUtils.isUsingItem(), plain(material, "trident_throwing"), resting);
         }
         if (material.id().endsWith("_crystal") && !kind.equals("arrow")) {
             return ItemModelUtils.rangeSelect(new ForgedVisualCycle(), plain(material, kind),

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "metallurgia:item/display_icons_v70/dark_oak_shield_mount"
+  }
+}

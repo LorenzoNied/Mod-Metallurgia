@@ -50,6 +50,9 @@ public class MetallurgiaClient implements ClientModInitializer {
         com.metallurgia.client.ShaderDefaults.apply(); // Complementary reads the mod's reflection maps only in labPBR mode
         com.metallurgia.client.WeaponMeshModel.register();
         com.metallurgia.client.ForgedBowDraw.register();
+        com.metallurgia.client.ForgedBowAmmo.register();
+        com.metallurgia.client.ForgedCrossbowAmmo.register();
+        com.metallurgia.client.TongsHeldCrucible.register();
         registerFluidModels();
         registerScreens();
         registerRenderers();

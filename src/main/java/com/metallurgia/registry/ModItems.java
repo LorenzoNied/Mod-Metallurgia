@@ -193,6 +193,21 @@ public final class ModItems {
     public static final DeferredItem<com.metallurgia.forging.ForgedCrossbowItem> FORGED_CROSSBOW = ITEMS.registerItem("forged_crossbow", com.metallurgia.forging.ForgedCrossbowItem::new,
             p -> p.durability(465).component(net.minecraft.core.component.DataComponents.CHARGED_PROJECTILES, net.minecraft.world.item.component.ChargedProjectiles.EMPTY));
 
+    /**
+     * Fusion mixes ("Mistura de Infernita"): one ingot (or rough crystal) of each material of a fusion, mixed on the
+     * Metalworking Table. In the crucible it melts into both materials half and half (90 + 90 mB); the fusion still
+     * needs its catalyst and its heat, and gives 90 mB (one ingot).
+     */
+    public static final Map<Metal, DeferredItem<Item>> FUSION_MIXES = registerFusionMixes();
+
+    private static Map<Metal, DeferredItem<Item>> registerFusionMixes() {
+        Map<Metal, DeferredItem<Item>> map = new EnumMap<>(Metal.class);
+        for (Metal metal : Metal.alloys()) {
+            if (com.metallurgia.forging.Fusions.isFusion(metal)) map.put(metal, ITEMS.registerSimpleItem(metal.id() + "_mix"));
+        }
+        return map;
+    }
+
     // ---- guide ----
 
     public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book", GuideBookItem::new, p -> p.stacksTo(1));

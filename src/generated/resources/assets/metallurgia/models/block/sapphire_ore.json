@@ -1,7 +1,7 @@
 {
-  "parent": "metallurgia:block/ore_template",
+  "parent": "metallurgia:block/mineral_v51/ore",
   "textures": {
     "base": "minecraft:block/stone",
-    "overlay": "metallurgia:block/ore_overlay/sapphire"
+    "overlay": "metallurgia:block/mineral_v51/ores/sapphire"
   }
 }

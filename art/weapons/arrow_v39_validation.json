@@ -1,0 +1,419 @@
+{
+  "status": "PASS",
+  "revision": 39,
+  "materials": 56,
+  "unique_arrows": 56,
+  "normal_length": 14,
+  "intermediate_length": 9,
+  "long_length": 33,
+  "physical_length_range": [
+    18,
+    44
+  ],
+  "shared_item_nocked_and_projectile_atlas": true,
+  "rigid_nocked_arrows": true,
+  "ammunition_draw_pairings": 26432,
+  "actual_ammunition_property": "metallurgia:bow_ammunition",
+  "native_projectile_selection": "LivingEntity.getProjectile",
+  "restored_empty_and_vanilla_variants": true,
+  "unchanged_bow_body_and_hand_models": 504,
+  "synced_visual_item": "SynchedEntityData / ITEM_STACK",
+  "pickup_components_preserved": true,
+  "preserved_other_weapon_files": 7780,
+  "shields_v38_preserved": true,
+  "in_game_tests": "Manual pelo usu\u00e1rio, conforme solicitado",
+  "profiles": [
+    {
+      "material": "tin",
+      "length": 18,
+      "point": "bodkin",
+      "fletching": "square",
+      "frames": 1
+    },
+    {
+      "material": "lead",
+      "length": 28,
+      "point": "broad",
+      "fletching": "barb",
+      "frames": 1
+    },
+    {
+      "material": "zinc",
+      "length": 19,
+      "point": "ridge",
+      "fletching": "fork",
+      "frames": 1
+    },
+    {
+      "material": "silver",
+      "length": 23,
+      "point": "moon",
+      "fletching": "wing",
+      "frames": 1
+    },
+    {
+      "material": "nickel",
+      "length": 21,
+      "point": "ridge",
+      "fletching": "square",
+      "frames": 1
+    },
+    {
+      "material": "cobalt",
+      "length": 30,
+      "point": "leaf",
+      "fletching": "wing",
+      "frames": 1
+    },
+    {
+      "material": "titanium",
+      "length": 25,
+      "point": "bodkin",
+      "fletching": "razor",
+      "frames": 1
+    },
+    {
+      "material": "platinum",
+      "length": 27,
+      "point": "royal",
+      "fletching": "crown",
+      "frames": 1
+    },
+    {
+      "material": "brasanium",
+      "length": 36,
+      "point": "fang",
+      "fletching": "barb",
+      "frames": 8
+    },
+    {
+      "material": "umbralium",
+      "length": 33,
+      "point": "moon",
+      "fletching": "crescent",
+      "frames": 8
+    },
+    {
+      "material": "tungsten",
+      "length": 35,
+      "point": "broad",
+      "fletching": "square",
+      "frames": 1
+    },
+    {
+      "material": "astralium",
+      "length": 43,
+      "point": "star",
+      "fletching": "wing",
+      "frames": 8
+    },
+    {
+      "material": "chromium",
+      "length": 23,
+      "point": "bodkin",
+      "fletching": "razor",
+      "frames": 1
+    },
+    {
+      "material": "bismuth",
+      "length": 26,
+      "point": "terrace",
+      "fletching": "fork",
+      "frames": 1
+    },
+    {
+      "material": "orichalcum",
+      "length": 31,
+      "point": "trident",
+      "fletching": "wave",
+      "frames": 8
+    },
+    {
+      "material": "mithril",
+      "length": 38,
+      "point": "leaf",
+      "fletching": "wing",
+      "frames": 8
+    },
+    {
+      "material": "adamantite",
+      "length": 38,
+      "point": "fang",
+      "fletching": "barb",
+      "frames": 8
+    },
+    {
+      "material": "luminium",
+      "length": 28,
+      "point": "leaf",
+      "fletching": "leaf",
+      "frames": 8
+    },
+    {
+      "material": "ignite",
+      "length": 40,
+      "point": "flame",
+      "fletching": "barb",
+      "frames": 8
+    },
+    {
+      "material": "glacite",
+      "length": 39,
+      "point": "prism",
+      "fletching": "prism",
+      "frames": 8
+    },
+    {
+      "material": "umbrite",
+      "length": 36,
+      "point": "moon",
+      "fletching": "crescent",
+      "frames": 8
+    },
+    {
+      "material": "solarite",
+      "length": 37,
+      "point": "royal",
+      "fletching": "crown",
+      "frames": 8
+    },
+    {
+      "material": "fulgurite",
+      "length": 35,
+      "point": "bolt",
+      "fletching": "razor",
+      "frames": 8
+    },
+    {
+      "material": "abyssite",
+      "length": 39,
+      "point": "trident",
+      "fletching": "wave",
+      "frames": 8
+    },
+    {
+      "material": "resolvite",
+      "length": 33,
+      "point": "ridge",
+      "fletching": "square",
+      "frames": 8
+    },
+    {
+      "material": "couragite",
+      "length": 32,
+      "point": "royal",
+      "fletching": "crown",
+      "frames": 8
+    },
+    {
+      "material": "furorite",
+      "length": 41,
+      "point": "fang",
+      "fletching": "barb",
+      "frames": 8
+    },
+    {
+      "material": "esperite",
+      "length": 34,
+      "point": "leaf",
+      "fletching": "leaf",
+      "frames": 8
+    },
+    {
+      "material": "gold",
+      "length": 20,
+      "point": "royal",
+      "fletching": "crown",
+      "frames": 1
+    },
+    {
+      "material": "copper",
+      "length": 18.5,
+      "point": "leaf",
+      "fletching": "leaf",
+      "frames": 1
+    },
+    {
+      "material": "iron",
+      "length": 21,
+      "point": "broad",
+      "fletching": "square",
+      "frames": 1
+    },
+    {
+      "material": "bronze",
+      "length": 22,
+      "point": "leaf",
+      "fletching": "wave",
+      "frames": 1
+    },
+    {
+      "material": "brass",
+      "length": 23,
+      "point": "ridge",
+      "fletching": "fork",
+      "frames": 1
+    },
+    {
+      "material": "electrum",
+      "length": 28,
+      "point": "star",
+      "fletching": "crown",
+      "frames": 1
+    },
+    {
+      "material": "steel",
+      "length": 26,
+      "point": "broad",
+      "fletching": "razor",
+      "frames": 1
+    },
+    {
+      "material": "nickel_steel",
+      "length": 30,
+      "point": "ridge",
+      "fletching": "fork",
+      "frames": 1
+    },
+    {
+      "material": "tungsten_carbide",
+      "length": 40,
+      "point": "terrace",
+      "fletching": "square",
+      "frames": 1
+    },
+    {
+      "material": "aurorite",
+      "length": 42,
+      "point": "star",
+      "fletching": "wing",
+      "frames": 8
+    },
+    {
+      "material": "stainless_steel",
+      "length": 24,
+      "point": "bodkin",
+      "fletching": "razor",
+      "frames": 1
+    },
+    {
+      "material": "damascus_steel",
+      "length": 32,
+      "point": "leaf",
+      "fletching": "wing",
+      "frames": 1
+    },
+    {
+      "material": "vaporite",
+      "length": 39,
+      "point": "prism",
+      "fletching": "prism",
+      "frames": 8
+    },
+    {
+      "material": "eclipsite",
+      "length": 40,
+      "point": "moon",
+      "fletching": "crescent",
+      "frames": 8
+    },
+    {
+      "material": "tempestite",
+      "length": 41,
+      "point": "bolt",
+      "fletching": "wave",
+      "frames": 8
+    },
+    {
+      "material": "jade",
+      "length": 24,
+      "point": "leaf",
+      "fletching": "leaf",
+      "frames": 1
+    },
+    {
+      "material": "ruby",
+      "length": 28,
+      "point": "royal",
+      "fletching": "crown",
+      "frames": 1
+    },
+    {
+      "material": "sapphire",
+      "length": 30,
+      "point": "trident",
+      "fletching": "wave",
+      "frames": 1
+    },
+    {
+      "material": "topaz",
+      "length": 26,
+      "point": "star",
+      "fletching": "wing",
+      "frames": 1
+    },
+    {
+      "material": "emerald",
+      "length": 29,
+      "point": "terrace",
+      "fletching": "leaf",
+      "frames": 1
+    },
+    {
+      "material": "amethyst",
+      "length": 31,
+      "point": "prism",
+      "fletching": "prism",
+      "frames": 1
+    },
+    {
+      "material": "quartz",
+      "length": 23,
+      "point": "prism",
+      "fletching": "fork",
+      "frames": 1
+    },
+    {
+      "material": "ethereal_crystal",
+      "length": 43.5,
+      "point": "leaf",
+      "fletching": "wing",
+      "frames": 8
+    },
+    {
+      "material": "blood_crystal",
+      "length": 44,
+      "point": "fang",
+      "fletching": "barb",
+      "frames": 8
+    },
+    {
+      "material": "void_crystal",
+      "length": 42,
+      "point": "moon",
+      "fletching": "crescent",
+      "frames": 8
+    },
+    {
+      "material": "solar_crystal",
+      "length": 42.5,
+      "point": "royal",
+      "fletching": "crown",
+      "frames": 8
+    },
+    {
+      "material": "glacial_crystal",
+      "length": 44,
+      "point": "prism",
+      "fletching": "prism",
+      "frames": 8
+    },
+    {
+      "material": "spirit_crystal",
+      "length": 40,
+      "point": "ridge",
+      "fletching": "fork",
+      "frames": 8
+    }
+  ]
+}

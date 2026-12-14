@@ -1,6 +1,19 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "metallurgia:block/oak_wall_mount"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/display_icons_v70/oak_wall_mount"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "metallurgia:block/oak_wall_mount"
+    }
   }
 }

@@ -1,0 +1,11 @@
+{
+  "id": "metallurgia-weapon-textures",
+  "name": "Ateliê de Texturas de Armas",
+  "version": "1.0.0",
+  "host": "metallurgia-project-tools",
+  "entrypoint": "studio.py",
+  "description": "Gerador procedural de atlas de armas, com prévia, resource pack e aplicação reversível.",
+  "minecraft": "26.3",
+  "dependencies": ["Pillow", "numpy", "shapely"],
+  "geometry_policy": "preserve-existing-models"
+}

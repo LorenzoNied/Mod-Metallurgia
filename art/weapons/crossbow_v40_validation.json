@@ -1,0 +1,407 @@
+{
+  "status": "PASS",
+  "materials": 56,
+  "unique_crossbows": 56,
+  "states": 336,
+  "continuous_symmetric_limbs": 984,
+  "thirdperson_palm_checks": 672,
+  "ammunition_variants": 59,
+  "loaded_combinations": 3304,
+  "preserved_other_assets": 8954,
+  "native_bow_and_arrow_v39_preserved": true,
+  "shields_v38_preserved": true,
+  "profiles": [
+    {
+      "material": "tin",
+      "span": 22,
+      "stock": 24,
+      "arms": 2,
+      "theme": "rivets"
+    },
+    {
+      "material": "lead",
+      "span": 30,
+      "stock": 29,
+      "arms": 2,
+      "theme": "bastion"
+    },
+    {
+      "material": "zinc",
+      "span": 24,
+      "stock": 25,
+      "arms": 2,
+      "theme": "fork"
+    },
+    {
+      "material": "silver",
+      "span": 30,
+      "stock": 28,
+      "arms": 2,
+      "theme": "moon"
+    },
+    {
+      "material": "nickel",
+      "span": 27,
+      "stock": 27,
+      "arms": 2,
+      "theme": "rails"
+    },
+    {
+      "material": "cobalt",
+      "span": 34,
+      "stock": 30,
+      "arms": 2,
+      "theme": "wing"
+    },
+    {
+      "material": "titanium",
+      "span": 31,
+      "stock": 28,
+      "arms": 4,
+      "theme": "fins"
+    },
+    {
+      "material": "platinum",
+      "span": 32,
+      "stock": 29,
+      "arms": 2,
+      "theme": "crown"
+    },
+    {
+      "material": "brasanium",
+      "span": 40,
+      "stock": 33,
+      "arms": 2,
+      "theme": "dragon"
+    },
+    {
+      "material": "umbralium",
+      "span": 35,
+      "stock": 31,
+      "arms": 4,
+      "theme": "moon"
+    },
+    {
+      "material": "tungsten",
+      "span": 37,
+      "stock": 34,
+      "arms": 2,
+      "theme": "bastion"
+    },
+    {
+      "material": "astralium",
+      "span": 45,
+      "stock": 36,
+      "arms": 4,
+      "theme": "star"
+    },
+    {
+      "material": "chromium",
+      "span": 29,
+      "stock": 27,
+      "arms": 2,
+      "theme": "fins"
+    },
+    {
+      "material": "bismuth",
+      "span": 33,
+      "stock": 29,
+      "arms": 4,
+      "theme": "terrace"
+    },
+    {
+      "material": "orichalcum",
+      "span": 35,
+      "stock": 31,
+      "arms": 2,
+      "theme": "tide"
+    },
+    {
+      "material": "mithril",
+      "span": 39,
+      "stock": 32,
+      "arms": 2,
+      "theme": "wing"
+    },
+    {
+      "material": "adamantite",
+      "span": 39,
+      "stock": 34,
+      "arms": 4,
+      "theme": "dragon"
+    },
+    {
+      "material": "luminium",
+      "span": 30,
+      "stock": 28,
+      "arms": 2,
+      "theme": "leaf"
+    },
+    {
+      "material": "ignite",
+      "span": 43,
+      "stock": 35,
+      "arms": 4,
+      "theme": "flame"
+    },
+    {
+      "material": "glacite",
+      "span": 41,
+      "stock": 34,
+      "arms": 4,
+      "theme": "prism"
+    },
+    {
+      "material": "umbrite",
+      "span": 38,
+      "stock": 33,
+      "arms": 2,
+      "theme": "moon"
+    },
+    {
+      "material": "solarite",
+      "span": 39,
+      "stock": 33,
+      "arms": 4,
+      "theme": "sun"
+    },
+    {
+      "material": "fulgurite",
+      "span": 37,
+      "stock": 32,
+      "arms": 4,
+      "theme": "bolt"
+    },
+    {
+      "material": "abyssite",
+      "span": 42,
+      "stock": 35,
+      "arms": 2,
+      "theme": "tide"
+    },
+    {
+      "material": "resolvite",
+      "span": 36,
+      "stock": 32,
+      "arms": 4,
+      "theme": "bastion"
+    },
+    {
+      "material": "couragite",
+      "span": 37,
+      "stock": 31,
+      "arms": 2,
+      "theme": "crown"
+    },
+    {
+      "material": "furorite",
+      "span": 44,
+      "stock": 35,
+      "arms": 2,
+      "theme": "dragon"
+    },
+    {
+      "material": "esperite",
+      "span": 38,
+      "stock": 32,
+      "arms": 4,
+      "theme": "leaf"
+    },
+    {
+      "material": "gold",
+      "span": 25,
+      "stock": 25,
+      "arms": 2,
+      "theme": "sun"
+    },
+    {
+      "material": "copper",
+      "span": 23,
+      "stock": 24,
+      "arms": 2,
+      "theme": "leaf"
+    },
+    {
+      "material": "iron",
+      "span": 26,
+      "stock": 26,
+      "arms": 2,
+      "theme": "rivets"
+    },
+    {
+      "material": "bronze",
+      "span": 28,
+      "stock": 27,
+      "arms": 2,
+      "theme": "tide"
+    },
+    {
+      "material": "brass",
+      "span": 29,
+      "stock": 28,
+      "arms": 2,
+      "theme": "cage"
+    },
+    {
+      "material": "electrum",
+      "span": 33,
+      "stock": 30,
+      "arms": 4,
+      "theme": "sun"
+    },
+    {
+      "material": "steel",
+      "span": 32,
+      "stock": 30,
+      "arms": 2,
+      "theme": "knight"
+    },
+    {
+      "material": "nickel_steel",
+      "span": 34,
+      "stock": 31,
+      "arms": 2,
+      "theme": "rails"
+    },
+    {
+      "material": "tungsten_carbide",
+      "span": 43,
+      "stock": 36,
+      "arms": 4,
+      "theme": "terrace"
+    },
+    {
+      "material": "aurorite",
+      "span": 46,
+      "stock": 36,
+      "arms": 4,
+      "theme": "star"
+    },
+    {
+      "material": "stainless_steel",
+      "span": 30,
+      "stock": 28,
+      "arms": 2,
+      "theme": "fork"
+    },
+    {
+      "material": "damascus_steel",
+      "span": 36,
+      "stock": 31,
+      "arms": 2,
+      "theme": "wing"
+    },
+    {
+      "material": "vaporite",
+      "span": 42,
+      "stock": 35,
+      "arms": 4,
+      "theme": "prism"
+    },
+    {
+      "material": "eclipsite",
+      "span": 41,
+      "stock": 34,
+      "arms": 4,
+      "theme": "moon"
+    },
+    {
+      "material": "tempestite",
+      "span": 44,
+      "stock": 35,
+      "arms": 4,
+      "theme": "bolt"
+    },
+    {
+      "material": "jade",
+      "span": 29,
+      "stock": 28,
+      "arms": 2,
+      "theme": "leaf"
+    },
+    {
+      "material": "ruby",
+      "span": 32,
+      "stock": 29,
+      "arms": 2,
+      "theme": "crown"
+    },
+    {
+      "material": "sapphire",
+      "span": 35,
+      "stock": 31,
+      "arms": 4,
+      "theme": "tide"
+    },
+    {
+      "material": "topaz",
+      "span": 31,
+      "stock": 28,
+      "arms": 2,
+      "theme": "wing"
+    },
+    {
+      "material": "emerald",
+      "span": 34,
+      "stock": 30,
+      "arms": 4,
+      "theme": "terrace"
+    },
+    {
+      "material": "amethyst",
+      "span": 33,
+      "stock": 30,
+      "arms": 4,
+      "theme": "prism"
+    },
+    {
+      "material": "quartz",
+      "span": 28,
+      "stock": 27,
+      "arms": 2,
+      "theme": "prism"
+    },
+    {
+      "material": "ethereal_crystal",
+      "span": 47,
+      "stock": 37,
+      "arms": 4,
+      "theme": "wing"
+    },
+    {
+      "material": "blood_crystal",
+      "span": 46,
+      "stock": 37,
+      "arms": 4,
+      "theme": "dragon"
+    },
+    {
+      "material": "void_crystal",
+      "span": 45,
+      "stock": 36,
+      "arms": 4,
+      "theme": "moon"
+    },
+    {
+      "material": "solar_crystal",
+      "span": 46,
+      "stock": 36,
+      "arms": 4,
+      "theme": "sun"
+    },
+    {
+      "material": "glacial_crystal",
+      "span": 44,
+      "stock": 35,
+      "arms": 4,
+      "theme": "prism"
+    },
+    {
+      "material": "spirit_crystal",
+      "span": 43,
+      "stock": 35,
+      "arms": 4,
+      "theme": "ritual"
+    }
+  ]
+}

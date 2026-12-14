@@ -1964,6 +1964,9 @@ public class ModGameTests {
         int t = com.metallurgia.client.WeaponMesh.FLOATS_PER_FACE;
         helper.assertTrue(d[t + 9] == d[t + 6] && d[t + 11] == d[t + 8] && d[t + 18] == d[t + 16], "A triangle repeats its last corner and UV");
         helper.assertTrue(mesh.texture(1).equals("glass") && mesh.light(1) == 15 && mesh.light(0) == 0, "Texture and glow are kept per face");
+        var plain = com.metallurgia.client.WeaponMesh.read(com.google.gson.JsonParser.parseString(
+                "[{\"vertices\":[[0,0,0],[16,0,0],[16,16,0],[0,16,0]],\"uv\":[[0,0],[16,0],[16,16],[0,16]]}]").getAsJsonArray());
+        helper.assertTrue(plain.texture(0).equals("atlas") && plain.light(0) == 0, "Without texture and glow: the atlas, no glow");
         var again = com.metallurgia.client.WeaponMesh.read(com.google.gson.JsonParser.parseString(json).getAsJsonArray());
         helper.assertTrue(again == mesh, "The same faces in another file share one mesh");
         String error = "";

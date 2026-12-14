@@ -1,1 +1,23 @@
-{"sources":[{"type":"minecraft:filter","pattern":{"namespace":"metallurgia","path":"item/weapons/.+_[ns]$"}}]}
+{
+  "sources": [
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "metallurgia",
+        "path": "item/weapons/.+_[ns]$"
+      }
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/projectiles/arrow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/projectiles/tipped_arrow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:entity/projectiles/spectral_arrow"
+    }
+  ]
+}

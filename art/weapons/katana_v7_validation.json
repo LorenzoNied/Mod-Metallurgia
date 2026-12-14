@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "katanas": 56,
+  "pierced_materials": 17,
+  "glyph_openings": 34,
+  "translucent_blades": 13,
+  "emissive_blades": 24,
+  "upper_tips_verified": 56,
+  "connected_blades": true
+}

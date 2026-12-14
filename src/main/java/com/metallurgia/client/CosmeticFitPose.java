@@ -110,27 +110,45 @@ final class CosmeticFitPose {
  }
  /** The cloth's first hinge contacts the actual chest, independently of the lower hem clearance. */
  static float capeAnchor(HumanoidRenderState state){
+  return capeAnchor(state,false);
+ }
+ static float capeAnchor(HumanoidRenderState state,boolean fitted){
   float z=2;var p=profile(state.chestEquipment);if(p==null)return z+.25F;
   var parts=p.slots().get("chest");if(parts==null)return z+.25F;
   for(var e:parts.entrySet())if(e.getKey().startsWith("body#")){
-   var b=e.getValue();if(b.min()[1]<=2&&b.max()[1]>=0&&b.min()[0]<=4&&b.max()[0]>=-4)z=Math.max(z,b.max()[2]);
+   var b=e.getValue();
+   if(fitted){
+    // Attach to the continuous upper cuirass, never an outer wing/shoulder spur.
+    if(b.min()[1]<=1.5F&&b.max()[1]>=3&&b.min()[0]<=-2&&b.max()[0]>=2&&b.max()[0]-b.min()[0]<=12&&b.max()[2]<=8)
+     z=Math.max(z,b.max()[2]);
+   }else if(b.min()[1]<=2&&b.max()[1]>=0&&b.min()[0]<=4&&b.max()[0]>=-4)z=Math.max(z,b.max()[2]);
   }return z+.25F;
  }
- private static float foldRequirement(Box box,ModelPart bone,float anchor){
-  matrix(TRANSFORM,bone);BODY_INVERSE.mul(TRANSFORM,TRANSFORM);float angle=.14F;
+ private static float foldRequirement(Box box,ModelPart bone,float anchor,boolean fitted){
+  matrix(TRANSFORM,bone);BODY_INVERSE.mul(TRANSFORM,TRANSFORM);float angle=fitted?.10F:.14F;
   for(int i=0;i<8;i++){
    POINT.set((i&1)==0?box.min()[0]:box.max()[0],(i&2)==0?box.min()[1]:box.max()[1],(i&4)==0?box.min()[2]:box.max()[2]);TRANSFORM.transformPosition(POINT);
-   float width=POINT.y<7?4.5F:7.0F;if(POINT.y<1.8F||Math.abs(POINT.x)>width)continue;
-   angle=Math.max(angle,(float)Math.atan2(POINT.z-anchor+.5F,POINT.y-1));
+   float width=fitted?(POINT.y<12?2.75F:5.5F):(POINT.y<7?4.5F:7.0F);
+   float pivot=fitted?3:1;if(POINT.y<pivot+.8F||Math.abs(POINT.x)>width)continue;
+   angle=Math.max(angle,(float)Math.atan2(POINT.z-anchor+(fitted?.25F:.5F),POINT.y-pivot));
   }return angle;
  }
  static float capeFold(HumanoidModel<?> model,ModelPart waist,HumanoidRenderState state,float anchor){
-  long signature=key(model,waist,state)^0x7CA9E61FL;float saved=BACK_CACHE.getOrDefault(signature,Float.NaN);if(Float.isFinite(saved))return saved;
-  matrix(BODY_INVERSE,model.body).invert();float total=.14F;
-  total=Math.max(total,foldRequirement(SKIN_BODY,model.body,anchor));total=Math.max(total,foldRequirement(SKIN_LEG,model.rightLeg,anchor));total=Math.max(total,foldRequirement(SKIN_LEG,model.leftLeg,anchor));
+  return capeFold(model,waist,state,anchor,false);
+ }
+ private static float relaxedFusionFold(float collisionAngle,HumanoidRenderState state){
+  float speed=Math.min(1,Math.abs(state.walkAnimationSpeed)*2.5F);
+  // A distant skirt/spur must not turn the entire resting mantle into a ramp.
+  float limit=(state.isFallFlying?.25F:state.isCrouching?.10F:.02F)+speed*.10F;
+  return Math.min(collisionAngle,limit);
+ }
+ static float capeFold(HumanoidModel<?> model,ModelPart waist,HumanoidRenderState state,float anchor,boolean fitted){
+  long signature=key(model,waist,state)^0x7CA9E61FL^(fitted?0x61C0A7L:0);float saved=BACK_CACHE.getOrDefault(signature,Float.NaN);if(Float.isFinite(saved))return fitted?relaxedFusionFold(saved,state):saved;
+  matrix(BODY_INVERSE,model.body).invert();float total=fitted?.10F:.14F;
+  total=Math.max(total,foldRequirement(SKIN_BODY,model.body,anchor,fitted));total=Math.max(total,foldRequirement(SKIN_LEG,model.rightLeg,anchor,fitted));total=Math.max(total,foldRequirement(SKIN_LEG,model.leftLeg,anchor,fitted));
   for(var slot:EQUIPMENT){var p=profile(equipped(state,slot));if(p==null)continue;var parts=p.slots().get(slot.getName());if(parts==null)continue;
-   for(var e:parts.entrySet()){if(e.getKey().startsWith("covered_")||e.getKey().startsWith("banner_"))continue;total=Math.max(total,foldRequirement(e.getValue(),bone(model,waist,e.getKey()),anchor));}}
-  float extra=Math.max(.04F,Math.min(.90F,total-.14F));if(BACK_CACHE.size()>=512)BACK_CACHE.clear();BACK_CACHE.put(signature,extra);return extra;
+   for(var e:parts.entrySet()){if(e.getKey().startsWith("covered_")||e.getKey().startsWith("banner_"))continue;total=Math.max(total,foldRequirement(e.getValue(),bone(model,waist,e.getKey()),anchor,fitted));}}
+  float extra=fitted?Math.max(.015F,Math.min(.65F,total-.10F)):Math.max(.04F,Math.min(.90F,total-.14F));if(BACK_CACHE.size()>=512)BACK_CACHE.clear();BACK_CACHE.put(signature,extra);return fitted?relaxedFusionFold(extra,state):extra;
  }
  static void apply(HumanoidModel<?> model,ModelPart waist,HumanoidRenderState state,String category,String sourceMetal,List<Node> nodes,float floatMinZ){
   if(nodes.isEmpty()||category==null)return;
@@ -143,7 +161,8 @@ final class CosmeticFitPose {
    }return;
   }
   if(!category.equals("cape"))return;
-  float anchor=capeAnchor(state),shift=anchor-floatMinZ,angle=capeFold(model,waist,state,anchor),sine=(float)Math.sin(angle),cosine=(float)Math.cos(angle);
+  boolean fitted=nodes.getFirst().name().startsWith("cape60_");
+  float anchor=capeAnchor(state,fitted),shift=anchor-floatMinZ,angle=capeFold(model,waist,state,anchor,fitted),sine=(float)Math.sin(angle),cosine=(float)Math.cos(angle);
   for(var n:nodes){
    if(n.linkIndex()>=0){n.part().visible=false;continue;}
    if(n.name().contains("fur")){
@@ -155,11 +174,12 @@ final class CosmeticFitPose {
     }continue;
    }
    if(n.name().contains("clasp")||n.name().contains("mount")||n.name().contains("fixed_")||n.name().contains("hinge")||n.name().contains("connected_bridge")){n.part().z+=shift;continue;}
-   var part=n.part();float y=part.y-1,z=part.z-floatMinZ;
-   part.y=1+y*cosine-z*sine;part.z=anchor+y*sine+z*cosine;
+   if(fitted&&n.centerY()<=3){n.part().z+=shift;continue;}
+   float hinge=fitted?3:1;var part=n.part();float y=part.y-hinge,z=part.z-floatMinZ;
+   part.y=hinge+y*cosine-z*sine;part.z=anchor+y*sine+z*cosine;
    ROTATION.rotationX(angle).rotateZYX(part.zRot,part.yRot,part.xRot).getEulerAnglesZYX(POINT);part.setRotation(POINT.x,POINT.y,POINT.z);
   }
-  CapeClothPose.apply(nodes,state,anchor,angle,floatMinZ);
+  CapeClothPose.apply(nodes,state,anchor,angle,floatMinZ,fitted);
  }
  private CosmeticFitPose() { }
 }

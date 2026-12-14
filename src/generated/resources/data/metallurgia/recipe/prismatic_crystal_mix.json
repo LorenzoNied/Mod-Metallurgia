@@ -1,0 +1,10 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:solar_crystal",
+    "metallurgia:glacial_crystal"
+  ],
+  "result": {
+    "id": "metallurgia:prismatic_crystal_mix"
+  }
+}

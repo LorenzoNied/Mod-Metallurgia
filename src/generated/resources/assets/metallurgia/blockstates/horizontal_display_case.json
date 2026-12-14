@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/horizontal_display_case",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/horizontal_display_case"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/horizontal_display_case",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/horizontal_display_case",
+      "y": 270
+    }
+  }
+}

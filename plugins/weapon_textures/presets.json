@@ -1,0 +1,8 @@
+{
+  "minecraft": {"name": "Minecraft clássico", "contrast": 1.0, "saturation": 1.0, "shade": 1.0, "detail": 0, "tint": 0.0},
+  "fantasy": {"name": "RPG fantasy", "contrast": 1.08, "saturation": 1.08, "shade": 1.0, "detail": 2, "tint": 0.12},
+  "elven": {"name": "Élfico / filigrana", "contrast": 1.04, "saturation": 0.95, "shade": 1.06, "detail": 3, "tint": 0.16},
+  "ancient": {"name": "Antigo / desgastado", "contrast": 1.12, "saturation": 0.74, "shade": 0.88, "detail": 1, "tint": 0.10},
+  "abyssal": {"name": "Abissal / rúnico", "contrast": 1.14, "saturation": 1.12, "shade": 0.78, "detail": 4, "tint": 0.22},
+  "crystal": {"name": "Cristal facetado", "contrast": 1.06, "saturation": 1.08, "shade": 1.08, "detail": 5, "tint": 0.18}
+}

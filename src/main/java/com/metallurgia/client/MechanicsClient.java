@@ -16,6 +16,7 @@ public class MechanicsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRenderers.register(ModEntities.FORGED_ARROW.get(), ForgedArrowRenderer::new);
+        EntityRenderers.register(ModEntities.FORGED_TRIDENT.get(), ForgedTridentRenderer::new);
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.metallurgia.registry.ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
         DisplayHud.register();
         // Smith's Manual: a toast when a material gets its page.
@@ -35,6 +36,7 @@ public class MechanicsClient implements ClientModInitializer {
                 @SuppressWarnings("unchecked") // every avatar renderer draws an AvatarRenderState with a PlayerModel
                 var parent = (net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) avatar;
                 helper.register(new AccessoryLayer(parent));
+                helper.register(new WeaponCarryLayer(parent, context));
             }
         });
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.metallurgia.registry.ModBlockEntities.SMITHING_BENCH.get(), SmithingBenchRenderer::new);

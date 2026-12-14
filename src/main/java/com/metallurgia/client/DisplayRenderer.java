@@ -3,6 +3,15 @@ package com.metallurgia.client;
 import com.metallurgia.display.DisplayBlock;
 import com.metallurgia.display.DisplayBlockEntity;
 import com.metallurgia.display.DisplayType;
+import com.metallurgia.forging.ForgedItem;
+import com.metallurgia.forging.ForgedKind;
+import com.metallurgia.registry.ModDisplay;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
@@ -22,18 +31,25 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Draws the items on display blocks. Positions are worked out for a block facing north (front
- * towards -z) and then turned with the block. In this pose a +45° turn lays a sword flat and a
- * -45° turn stands it up.
+ * towards -z) and then turned with the block. Authored weapons use their measured hand scale
+ * and actual model bounds; other exhibits retain their original display poses.
  */
 public class DisplayRenderer implements BlockEntityRenderer<DisplayBlockEntity, DisplayRenderer.State> {
     private final ItemModelResolver itemModelResolver;
+    private final ItemStackRenderState heldReference=new ItemStackRenderState();
 
     public static class State extends BlockEntityRenderState {
         final ItemStackRenderState[] items = new ItemStackRenderState[DisplayBlockEntity.MAX_SLOTS];
         final boolean[] has = new boolean[DisplayBlockEntity.MAX_SLOTS];
         DisplayType type = DisplayType.WALL_MOUNT;
         Direction facing = Direction.NORTH;
+        final DisplayItemPose.Profile[] profiles=new DisplayItemPose.Profile[DisplayBlockEntity.MAX_SLOTS];
+        DisplayItemPose.Layout layout;
+        java.util.List<DisplayCaseGeometry.Part> cabinet=java.util.List.of();
+        Identifier wood=Identifier.withDefaultNamespace("textures/block/oak_planks.png");
         int rotation;
+        int slots;
+        boolean wideOak, horizontal;
         float time;
 
         State() {
@@ -55,27 +71,108 @@ public class DisplayRenderer implements BlockEntityRenderer<DisplayBlockEntity, 
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(display, state, partialTicks, cameraPosition, breakProgress);
         state.type = display.type();
+        state.wideOak = display.getBlockState().getBlock() instanceof DisplayBlock block && block.wideOak();
+        state.horizontal = state.type == DisplayType.HORIZONTAL_CASE;
+        state.slots = state.wideOak ? (display.item(3).isEmpty() ? 3 : 4) : state.type.slots;
+        boolean linked = !state.wideOak || display.getBlockState().getValue(DisplayBlock.LINKED);
         state.facing = display.getBlockState().hasProperty(DisplayBlock.FACING) ? display.getBlockState().getValue(DisplayBlock.FACING) : Direction.NORTH;
         state.rotation = display.rotation();
         state.time = display.getLevel() == null ? 0 : (display.getLevel().getGameTime() + partialTicks);
         for (int i = 0; i < DisplayBlockEntity.MAX_SLOTS; i++) {
-            state.has[i] = i < state.type.slots && !display.item(i).isEmpty();
-            if (state.has[i]) itemModelResolver.updateForTopItem(state.items[i], display.item(i), state.type.stacking() ? ItemDisplayContext.NONE : ItemDisplayContext.FIXED, display.getLevel(), null, i);
+            state.has[i] = i < state.slots && (linked || i == 1 || i == 3) && !display.item(i).isEmpty();
+            state.profiles[i]=null;
+            if (state.has[i]) {
+                ItemStack stack=display.item(i);
+                boolean fit=!state.type.stacking()&&(state.wideOak || state.horizontal || fitted(stack));
+                itemModelResolver.updateForTopItem(state.items[i],stack,fit||state.type.stacking()?ItemDisplayContext.NONE:ItemDisplayContext.FIXED,display.getLevel(),null,i);
+                if(fit) {
+                    itemModelResolver.updateForTopItem(heldReference,stack,ItemDisplayContext.THIRD_PERSON_RIGHT_HAND,display.getLevel(),null,i);
+                    boolean authored=stack.getItem() instanceof ForgedItem||stack.getItem() instanceof com.metallurgia.forging.ForgedBowItem||stack.getItem() instanceof com.metallurgia.forging.ForgedCrossbowItem;
+                    float upright=authored||stack.getItem() instanceof ShieldItem||stack.getItem() instanceof TridentItem?0:-45;
+                    state.profiles[i]=DisplayItemPose.measure(state.items[i],heldReference,upright,pointDown(stack));
+                    if(state.profiles[i]==null)itemModelResolver.updateForTopItem(state.items[i],stack,ItemDisplayContext.FIXED,display.getLevel(),null,i);
+                }
+            }
         }
+        if (state.horizontal) {
+            var fit=HorizontalCaseGeometry.fit(state.profiles[0]);
+            var placements=new DisplayItemPose.Placement[DisplayBlockEntity.MAX_SLOTS];
+            placements[0]=fit.item();
+            state.layout=new DisplayItemPose.Layout(placements,new float[]{.5f},java.util.List.of(),null);
+            state.cabinet=HorizontalCaseGeometry.build(fit);
+        } else {
+            state.layout=state.wideOak ? OakArmoryPose.arrange(state.profiles) : DisplayItemPose.arrange(state.type,state.profiles,state.rotation,state.time);
+            if(state.type==DisplayType.KATANA_RACK)state.layout=KatanaRackContact.adjust(state.layout,state.profiles,display::item);
+            state.cabinet=state.layout.enclosure()==null?java.util.List.of():DisplayCaseGeometry.build(state.layout.enclosure());
+        }
+        var wood=ModDisplay.MATERIALS.get(BuiltInRegistries.BLOCK.getKey(display.getBlockState().getBlock()).getPath());
+        state.wood=wood!=null&&state.type==DisplayType.KATANA_RACK?Identifier.fromNamespaceAndPath("metallurgia","textures/block/display_v70/"+(wood.id().equals("spruce")?"iron":"brass")+".png"):
+            wood!=null&&!state.type.stacking()?Identifier.fromNamespaceAndPath("metallurgia","textures/block/display_v70/"+wood.id()+"_planks.png"):
+            Identifier.withDefaultNamespace("textures/block/"+(wood==null?"oak_planks":wood.planksTexture())+".png");
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen(){return true;}
+
+    private static boolean fitted(ItemStack stack) {
+        if(stack.getItem() instanceof ForgedItem forged)return forged.kind().category==ForgedKind.Category.WEAPON
+            ||forged.kind().category==ForgedKind.Category.TOOL||forged.kind()==ForgedKind.SHIELD||forged.kind()==ForgedKind.SCEPTER;
+        return stack.getItem() instanceof BowItem||stack.getItem() instanceof CrossbowItem||stack.getItem() instanceof ShieldItem
+            ||stack.getItem() instanceof TridentItem||stack.has(DataComponents.KINETIC_WEAPON)||stack.is(ItemTags.SWORDS);
+    }
+    private static boolean pointDown(ItemStack stack) {
+        if(stack.getItem() instanceof ForgedItem forged)return java.util.Set.of("longsword","katana","rapier","greatsword","dagger","stiletto","pike","glaive","cleaver","trident","lance","double_blade").contains(forged.kind().id);
+        return stack.is(ItemTags.SWORDS)||stack.getItem() instanceof TridentItem||stack.has(DataComponents.KINETIC_WEAPON);
     }
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-        for (int i = 0; i < state.type.slots; i++) {
+        pose.pushPose();
+        pose.translate(.5,0,.5);pose.rotateDegrees(Axis.YP,180-state.facing.toYRot());pose.translate(-.5,0,-.5);
+        if(state.layout!=null&&!state.layout.supports().isEmpty()) {
+            var boxes=state.layout.supports();int light=state.lightCoords;
+            collector.submitCustomGeometry(pose,RenderTypes.entitySolid(state.wood),(p,b)->{
+                for(var box:boxes)support(p,b,box,light);
+            });
+        }
+        if(!state.cabinet.isEmpty()) {
+            var cabinet=state.cabinet;int light=state.lightCoords;
+            for(String material:DisplayCaseGeometry.MATERIALS) {
+                var texture=Identifier.fromNamespaceAndPath("metallurgia",state.horizontal&&material.equals("velvet") ? "textures/block/display_v71/velvet_wine.png" : "textures/block/display_v70/"+material+".png");
+                collector.submitCustomGeometry(pose,material.equals("glass")?RenderTypes.entityTranslucent(texture):RenderTypes.entitySolid(texture),(p,b)->{
+                    for(var part:cabinet)if(part.material().equals(material)) {
+                        var box=part.box();
+                        // A continuous glass pane has no internal tile faces or painted seams.
+                        if(material.equals("glass"))ForgeDraw.box(p,b,box.x0(),box.y0(),box.z0(),box.x1(),box.y1(),box.z1(),0xFFFFFFFF,light,0);
+                        else support(p,b,box,light);
+                    }
+                });
+            }
+        }
+        pose.popPose();
+        for (int i = 0; i < state.slots; i++) {
             if (!state.has[i]) continue;
             pose.pushPose();
             pose.translate(0.5, 0, 0.5);
             pose.rotateDegrees(Axis.YP, 180 - state.facing.toYRot()); // turn the north layout with the block
             pose.translate(-0.5, 0, -0.5);
-            place(state, i, pose);
+            var fitted=state.layout==null?null:state.layout.items()[i];
+            if(fitted!=null)pose.mulPose(fitted.matrix());
+            else place(state,i,pose);
             state.items[i].submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
+    }
+
+    /** Tile long support rails in block-sized sections so the original wood keeps its pixel density. */
+    private static void support(PoseStack.Pose pose,com.mojang.blaze3d.vertex.VertexConsumer vertices,DisplayItemPose.Box box,int light) {
+        for(int x=(int)Math.floor(box.x0());x<Math.ceil(box.x1());x++)
+            for(int y=(int)Math.floor(box.y0());y<Math.ceil(box.y1());y++)
+                for(int z=(int)Math.floor(box.z0());z<Math.ceil(box.z1());z++) {
+                    var section=pose.copy();section.translate(x,y,z);
+                    ForgeDraw.box(section,vertices,Math.max(0,box.x0()-x),Math.max(0,box.y0()-y),Math.max(0,box.z0()-z),
+                        Math.min(1,box.x1()-x),Math.min(1,box.y1()-y),Math.min(1,box.z1()-z),0xFFFFFFFF,light,0);
+                }
     }
 
     /** Moves and turns the pose to where item number i sits on this kind of block. */
@@ -100,6 +197,13 @@ public class DisplayRenderer implements BlockEntityRenderer<DisplayBlockEntity, 
                 pose.rotateDegrees(Axis.YP, state.time * 1.5F);
                 pose.scale(0.6F, 0.6F, 0.6F);
             }
+            case HORIZONTAL_CASE -> {
+                pose.translate(.5, .295, .5);
+                pose.rotateDegrees(Axis.XP, 90);
+                pose.rotateDegrees(Axis.ZP, 90);
+                pose.rotateDegrees(Axis.YP, 180);
+                pose.scale(.72f,.72f,.72f);
+            }
             case PEDESTAL -> { // standing in the stone, point down
                 pose.translate(0.5, 0.95, 0.5);
                 pose.rotateDegrees(Axis.YP, 45 * state.rotation);
@@ -107,7 +211,7 @@ public class DisplayRenderer implements BlockEntityRenderer<DisplayBlockEntity, 
                 pose.scale(0.9F, 0.9F, 0.9F);
             }
             case ARMORY_RACK -> { // four standing side by side against the back board
-                pose.translate(0.125 + 0.25 * i, 0.55, 0.72);
+                pose.translate(state.layout==null?0.125+0.25*i:state.layout.centers()[i], 0.55, state.wideOak && i==3 ? .38 : .72);
                 pose.rotateDegrees(Axis.ZP, -45);
                 pose.scale(0.62F, 0.62F, 0.62F);
             }

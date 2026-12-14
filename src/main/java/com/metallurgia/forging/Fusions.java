@@ -108,6 +108,22 @@ public final class Fusions {
         return null;
     }
 
+    /** The item a fusion material goes into the mix as: the rough crystal, or the ingot of a mineral / alloy. */
+    public static Item materialItem(Metal material) {
+        return material.isGem() ? Gems.rough(material) : com.metallurgia.registry.ModItems.INGOTS.get(material).get();
+    }
+
+    /** The fusion whose mix this is ("Mistura de Infernita"), or null. */
+    public static @Nullable Fusion mixOf(ItemStack stack) {
+        for (var entry : com.metallurgia.registry.ModItems.FUSION_MIXES.entrySet()) {
+            if (stack.is(entry.getValue().get())) return FUSIONS.get(entry.getKey());
+        }
+        return null;
+    }
+
+    /** mB of each material in a mix (one ingot or rough crystal of each). */
+    public static final int MIX_SHARE = 90;
+
     /**
      * Whether a fusion can be cast into this shape. Only the main parts of forged items are restricted (to its armor,
      * weapons, scepter and shield); ingots, nuggets, decor and parts any metal takes (a guard) are always fine.

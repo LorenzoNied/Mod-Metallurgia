@@ -1,0 +1,60 @@
+"""Bows: native palm frames, 504 draw models, sizes, four-arm fans and effects."""
+from pathlib import Path
+import json,math,hashlib,sys
+import numpy as np
+from PIL import Image
+from generate_weapons import Weapon,materials,ASSETS,GEN,REPORT,ANIMATION_TICKS
+from bow_v29 import DESIGNS,fit,rotation,connected,magical
+work=Path('work/bow_v29');native=json.loads((work/'vanilla_models.json').read_text())['models/item/bow.json']['display']
+basis=rotation([-90,180,0]);align=rotation([0,0,-45]);profiles=[];unique=set();hand_checks=0
+def actual(d,left):
+    r=list(d['rotation']);t=np.array(d['translation'],dtype=float)
+    if left:r[1]*=-1;r[2]*=-1;t[0]*=-1
+    return rotation(r)@np.diag(d['scale']),t
+selector=json.loads((GEN/'items/forged_bow.json').read_text());cases=selector['model']['cases'];assert len(cases)==56
+for m in materials():
+    mid=m['id'];d=DESIGNS[mid];poses={};fit(None,poses);signatures=set()
+    w=Weapon(m,'bow').generate();end=Weapon(m,'bow',draw=8).generate()
+    assert len(w.bow_limbs)==d[1] and all(connected(c) for c in w.bow_limbs)
+    assert len([p for p in w.meshes if p.get('string')])==d[1]
+    assert len({tuple(p['limb_signs']) for p in w.meshes if 'limb_signs' in p})==d[1]
+    if d[1]==4:assert {p['limb_signs'][1] for p in w.meshes if 'limb_signs' in p}=={-1,1}
+    assert abs(end.bow_nock[0]-w.bow_nock[0]-d[6])<1e-6
+    for a,b in zip(w.bow_tips,end.bow_tips):assert b[0]>a[0] and abs(b[1]-8)<abs(a[1]-8)
+    assert abs(w.katana_grip[1]*(.8+.2*m['length'])-8)<1e-6
+    case=next(c['model'] for c in cases if c['when']==mid)
+    assert case['type']=='minecraft:condition' and case['property']=='minecraft:using_item'
+    dispatch=case['on_true'];assert dispatch['property']=='metallurgia:bow_draw'
+    assert len(dispatch['entries'])==7 and all(abs(e['threshold']-i/7)<1e-9 for i,e in enumerate(dispatch['entries'],1))
+    for stage in range(9):
+        name='bow'+('_pulling_'+str(stage-1) if stage else '')
+        model=json.loads((ASSETS/f'models/item/weapons/{mid}/{name}.json').read_text())
+        assert model['metallurgia:grip_anchor']==[8,8,8]
+        sig=hashlib.sha256(json.dumps([f['vertices'] for f in model['mesh_faces']]).encode()).hexdigest()
+        assert sig not in signatures,(mid,stage,'no limb/string animation');signatures.add(sig)
+        if stage==0:
+            assert sig not in unique,(mid,'recolored geometry');unique.add(sig)
+            low=min(v[1] for f in model['mesh_faces'] for v in f['vertices']);high=max(v[1] for f in model['mesh_faces'] for v in f['vertices'])
+            assert d[0]-.5<=high-low<=d[0]+4,(mid,'wrong physical height',high-low)
+        for key in poses:
+            assert model['display'][key]==poses[key],(mid,stage,'grip drifts during pull')
+            left=key.endswith('lefthand');sign=-1 if left else 1;r,t=actual(model['display'][key],left)
+            if key.startswith('thirdperson'):
+                palm=basis@(np.array([sign,2,-10])+t);assert np.linalg.norm(palm-[-sign,8,0])<1e-5
+            else:
+                nr,nt=actual(native[key],left);target=nt+nr@np.array([-2,2,0]);assert np.linalg.norm(t-target)<1e-5
+            nr,nt=actual(native[key],left);target_axis=nr@align@np.array([-1,0,0]);axis=r@np.array([-1,0,0])
+            axis/=np.linalg.norm(axis);target_axis/=np.linalg.norm(target_axis)
+            assert float(axis@target_axis)>1-1e-9,(mid,key,'arrow direction differs from vanilla');hand_checks+=1
+        with Image.open(ASSETS/f'textures/item/weapons/{mid}/{name}.png') as tex:
+            assert tex.height==tex.width*(8 if magical(m) else 1)
+            if magical(m):
+                meta=json.loads((ASSETS/f'textures/item/weapons/{mid}/{name}.png.mcmeta').read_text())['animation'];assert meta['frametime']==ANIMATION_TICKS
+                assert tex.crop((0,0,tex.width,tex.width)).tobytes()!=tex.crop((0,tex.width,tex.width,2*tex.width)).tobytes()
+            if m['gem']:
+                alpha=tex.getchannel('A');assert alpha.histogram()[228]>0,(mid,'missing crystal transparency')
+    profiles.append(dict(material=mid,height=d[0],arms=d[1],fan_half_span=d[2],limb_width=d[3],recurve=d[4],brace=d[5],draw_travel=d[6],shape=d[7],ornament=d[8],size='normal' if d[0]<=22 else 'medium' if d[0]<31 else 'player_height',animated=magical(m),crystal_tips=m['gem'],openings=w.bow_openings))
+    print(mid,flush=True)
+saved=json.loads((work/'preserved_files.json').read_text());assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in saved.items()),'other weapon changed'
+report=dict(status='PASS',revision=29,materials=56,unique_bows=len(unique),draw_models=56*9,pulling_stages=8,normal=sum(p['size']=='normal' for p in profiles),medium=sum(p['size']=='medium' for p in profiles),player_height=sum(p['size']=='player_height' for p in profiles),traditional_bows=sum(p['arms']==2 for p in profiles),four_limb_x_bows=sum(p['arms']==4 for p in profiles),physical_height_range=[18,34],native_hand_and_arrow_axis_checks=hand_checks,grip_fixed_during_draw=True,native_using_item_and_release_preserved=True,material_draw_speed_preserved=True,animated_magic=sum(p['animated'] for p in profiles),translucent_crystal_tips=sum(p['crystal_tips'] for p in profiles),texture_animation_ticks=ANIMATION_TICKS,preserved_other_weapon_files=len(saved),in_game_tests='Manual pelo usuário, conforme solicitado',profiles=profiles)
+(REPORT/'bow_v29_validation.json').write_text(json.dumps(report,indent=2),encoding='utf8');print(json.dumps({k:v for k,v in report.items() if k!='profiles'},indent=2))

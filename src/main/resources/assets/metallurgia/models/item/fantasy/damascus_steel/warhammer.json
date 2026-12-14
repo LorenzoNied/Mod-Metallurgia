@@ -1,0 +1,76 @@
+{
+  "parent": "metallurgia:item/weapon_display/warhammer",
+  "textures": {
+    "layer0": "metallurgia:item/fantasy/damascus_steel/warhammer"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        -3,
+        1.5,
+        1.13
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        -3,
+        1.5,
+        1.13
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        125
+      ],
+      "translation": [
+        0,
+        0.893,
+        -7.899
+      ],
+      "scale": [
+        1.56,
+        1.56,
+        1.56
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -125
+      ],
+      "translation": [
+        0,
+        0.893,
+        -7.899
+      ],
+      "scale": [
+        1.56,
+        1.56,
+        1.56
+      ]
+    }
+  }
+}

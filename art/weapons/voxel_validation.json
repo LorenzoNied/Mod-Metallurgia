@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "appearances": 1083,
+  "materials": 56,
+  "weapon_families": 20,
+  "orthogonal_mesh_faces": 1055072,
+  "real_glyphs_and_slots": 1483,
+  "max_grip_width": 1.5,
+  "max_grip_depth": 1.01,
+  "connected_blades": true
+}

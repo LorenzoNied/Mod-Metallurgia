@@ -24,10 +24,11 @@ public class TapestryBlock extends Block {
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
 
     static {
-        SHAPES.put(Direction.NORTH, Block.box(1, 0, 15, 15, 16, 16));
-        SHAPES.put(Direction.SOUTH, Block.box(1, 0, 0, 15, 16, 1));
-        SHAPES.put(Direction.EAST, Block.box(0, 0, 1, 1, 16, 15));
-        SHAPES.put(Direction.WEST, Block.box(15, 0, 1, 16, 16, 15));
+        // The rod stays at the original wall anchor; the longer cloth hangs below.
+        SHAPES.put(Direction.NORTH, Block.box(-2, -12, 13.75, 18, 19, 16));
+        SHAPES.put(Direction.SOUTH, Block.box(-2, -12, 0, 18, 19, 2.25));
+        SHAPES.put(Direction.EAST, Block.box(0, -12, -2, 2.25, 19, 18));
+        SHAPES.put(Direction.WEST, Block.box(13.75, -12, -2, 16, 19, 18));
     }
 
     public TapestryBlock(Properties properties) {

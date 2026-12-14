@@ -1,0 +1,76 @@
+{
+  "parent": "metallurgia:item/weapon_display/glaive",
+  "textures": {
+    "layer0": "metallurgia:item/fantasy/electrum/glaive"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        -3,
+        1.5,
+        1.13
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        -3,
+        1.5,
+        1.13
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        138
+      ],
+      "translation": [
+        0,
+        -1.061,
+        -4.879
+      ],
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -138
+      ],
+      "translation": [
+        0,
+        -1.061,
+        -4.879
+      ],
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    }
+  }
+}

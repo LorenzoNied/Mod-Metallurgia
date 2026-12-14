@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "metallurgia:armor_v4/void_crystal/plate"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "metallurgia:armor_v4/void_crystal/plate"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "metallurgia:armor_v4/void_crystal/plate"
+      }
+    ]
+  }
+}

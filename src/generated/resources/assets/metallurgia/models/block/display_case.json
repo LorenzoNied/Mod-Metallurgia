@@ -1,7 +1,9 @@
 {
   "parent": "metallurgia:block/display/display_case",
   "textures": {
-    "base": "minecraft:block/smooth_stone",
-    "glass": "minecraft:block/glass"
+    "stone": "metallurgia:block/display_v70/stone",
+    "top": "metallurgia:block/display_v70/stone",
+    "base": "metallurgia:block/display_v70/stone",
+    "glass": "metallurgia:block/display_v70/glass"
   }
 }

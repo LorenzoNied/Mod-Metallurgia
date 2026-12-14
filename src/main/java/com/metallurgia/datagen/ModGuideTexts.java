@@ -95,6 +95,8 @@ public final class ModGuideTexts {
                 "Each fusion makes the full armor and only 2 or 3 weapons. Astral: glaive, katana · Animic: double blade, trident · Prismatic: cleaver, lance, dagger · Ascendite: pike, warhammer, rapier · Valorite: halberd, scythe · Cataclysmite: greatsword, longsword, stiletto · Infernite: flanged mace, war axe, dagger.");
         t("fusions.6", "Uma fusão tem os poderes dos seus dois materiais e é cerca de 30% mais forte que o melhor lendário.",
                 "A fusion has the powers of its two materials and is about 30% stronger than the best legendary.");
+        t("fusions.mix", "Para não errar a proporção, faça a Mistura na Bancada de Metalurgia: 1 lingote (ou cristal bruto) de cada material. No cadinho ela vira os dois, meio a meio; o catalisador e o calor continuam valendo.",
+                "To get the proportion right, make the Mix on the Metalworking Table: 1 ingot (or rough crystal) of each material. In the crucible it becomes both, half and half; the catalyst and the heat still apply.");
 
         t("anvil.title", "Bigorna e Qualidade", "Anvil and Quality");
         t("anvil.1", "Reaqueça a Peça Bruta nas brasas até ficar vermelha. Ponha na bigorna e clique com o martelo.", "Reheat the Raw Piece on the embers until it glows red. Put it on the anvil and click with the hammer.");

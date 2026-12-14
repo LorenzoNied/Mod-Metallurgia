@@ -80,7 +80,8 @@ public final class WeaponSkills {
 
     /** Whether this kind has a skill (weapons and the shield; tools have theirs when mining). */
     public static boolean hasSkill(ForgedKind kind) {
-        return kind.category == ForgedKind.Category.WEAPON || kind == ForgedKind.SHIELD;
+        // The lance's attack/use buttons belong to the native spear components.
+        return (kind.category == ForgedKind.Category.WEAPON && kind != ForgedKind.LANCE) || kind == ForgedKind.SHIELD;
     }
 
     /** Uses the skill of the weapon in hand; true if it was done (false if resting or nothing to hit). */

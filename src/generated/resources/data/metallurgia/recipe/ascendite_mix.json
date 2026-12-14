@@ -1,0 +1,10 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:resolvite_ingot",
+    "metallurgia:esperite_ingot"
+  ],
+  "result": {
+    "id": "metallurgia:ascendite_mix"
+  }
+}

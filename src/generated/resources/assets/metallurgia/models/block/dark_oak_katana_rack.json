@@ -1,7 +1,8 @@
 {
   "parent": "metallurgia:block/display/katana_rack",
   "textures": {
-    "log": "minecraft:block/dark_oak_log",
-    "planks": "minecraft:block/dark_oak_planks"
+    "planks": "metallurgia:block/display_v70/dark_oak_planks",
+    "log": "metallurgia:block/display_v70/dark_oak_log",
+    "trim": "metallurgia:block/display_v70/brass"
   }
 }

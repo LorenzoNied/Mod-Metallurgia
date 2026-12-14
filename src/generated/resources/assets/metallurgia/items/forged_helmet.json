@@ -4,14 +4,91 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged/helmet_icon",
-          "tints": [
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged/helmet_icon",
+            "tints": [
+              {
+                "type": "minecraft:custom_model_data",
+                "default": 10526880
+              }
+            ]
+          },
+          "property": "minecraft:component",
+          "component": "metallurgia:cast_metal",
+          "cases": [
             {
-              "type": "minecraft:custom_model_data",
-              "default": 10526880
+              "when": "cindrite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/cindrite/helmet"
+              }
+            },
+            {
+              "when": "basaltium",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/basaltium/helmet"
+              }
+            },
+            {
+              "when": "magmarite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/magmarite/helmet"
+              }
+            },
+            {
+              "when": "crimsonite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/crimsonite/helmet"
+              }
+            },
+            {
+              "when": "warpite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/warpite/helmet"
+              }
+            },
+            {
+              "when": "lamentite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/lamentite/helmet"
+              }
+            },
+            {
+              "when": "pyrolite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/pyrolite/helmet"
+              }
+            },
+            {
+              "when": "necrosite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/necrosite/helmet"
+              }
+            },
+            {
+              "when": "spectrite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/spectrite/helmet"
+              }
+            },
+            {
+              "when": "tartarite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/tartarite/helmet"
+              }
             }
-          ]
+          ],
+          "type": "minecraft:select"
         },
         "when": "gui"
       }

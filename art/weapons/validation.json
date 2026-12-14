@@ -1,0 +1,17 @@
+{
+  "appearances": 1531,
+  "materials": 56,
+  "families": 28,
+  "models": 3363,
+  "animated_models": 1675,
+  "glass_faces": 13212,
+  "emissive_elements": 9893,
+  "reachable_models": 3159,
+  "physical_texel_density": 1,
+  "material_silhouettes_unique": true,
+  "status": "PASS",
+  "mesh_faces": 5099922,
+  "pbr_models": 3003,
+  "actual_pierced_glyphs": 1564,
+  "pbr_format": "lab-pbr/1.3"
+}

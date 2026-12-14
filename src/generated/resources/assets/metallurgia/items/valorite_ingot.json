@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/valorite_ingot",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -2598870
-      }
-    ]
+    "model": "metallurgia:item/valorite_ingot"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "metallurgia:armor_v4/aurorite/mail"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "metallurgia:armor_v4/aurorite/mail"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "metallurgia:armor_v4/aurorite/mail"
+      }
+    ]
+  }
+}

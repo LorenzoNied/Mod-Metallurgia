@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/display/horizontal_display_case",
+  "textures": {
+    "base": "metallurgia:block/display_v70/stone",
+    "glass": "metallurgia:block/display_v70/glass"
+  }
+}

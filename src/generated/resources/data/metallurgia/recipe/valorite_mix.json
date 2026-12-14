@@ -1,0 +1,10 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:couragite_ingot",
+    "metallurgia:furorite_ingot"
+  ],
+  "result": {
+    "id": "metallurgia:valorite_mix"
+  }
+}

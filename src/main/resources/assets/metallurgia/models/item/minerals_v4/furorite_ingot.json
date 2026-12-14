@@ -1,0 +1,287 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "metal": "metallurgia:item/materials_v4/furorite/metal",
+    "trim": "metallurgia:item/materials_v4/furorite/trim",
+    "accent": "metallurgia:item/materials_v4/furorite/accent",
+    "particle": "metallurgia:item/materials_v4/furorite/metal"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        4.5,
+        4.5
+      ],
+      "to": [
+        14,
+        8.3,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        8.2,
+        5.2
+      ],
+      "to": [
+        13,
+        9.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#trim",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#trim",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        8.3,
+        7.4
+      ],
+      "to": [
+        8.6,
+        9.5,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#accent",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#accent",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#accent",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#accent",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#accent",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#accent",
+          "uv": [
+            1,
+            1,
+            10,
+            6
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          8.9,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "light_emission": 15
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        -35,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -30,
+        10
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        30,
+        -10
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

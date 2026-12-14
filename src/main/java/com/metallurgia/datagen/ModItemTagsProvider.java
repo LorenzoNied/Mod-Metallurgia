@@ -37,6 +37,7 @@ public class ModItemTagsProvider extends FabricTagsProvider<Item> {
                 case BOOTS, MAIL_BOOTS -> ItemTags.FOOT_ARMOR;
                                                 case TONGS, SHIELD, HORSE_ARMOR, HORSESHOES, SCEPTER -> null;
                 case FORGED_TRIDENT -> ItemTags.TRIDENT_ENCHANTABLE;
+                case LANCE -> ItemTags.SPEARS;
                 default -> ItemTags.SWORDS; // every other weapon takes sword enchantments (sharpness, looting...)
             };
             if (tag != null) builder(tag).add(ModItems.FORGED.get(kind).key());

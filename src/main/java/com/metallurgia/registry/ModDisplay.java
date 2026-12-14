@@ -51,10 +51,10 @@ public final class ModDisplay {
     }
 
     private static void add(String name, DisplayType type, Material wood) {
-        BLOCKS.put(name, ModBlocks.BLOCKS.registerBlock(name, p -> new DisplayBlock(p, type), () -> {
+        BLOCKS.put(name, ModBlocks.BLOCKS.registerBlock(name, p -> new DisplayBlock(p, type, name.equals("oak_armory_rack")), () -> {
             BlockBehaviour.Properties p = BlockBehaviour.Properties.of().noOcclusion();
             if (wood != null) return p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).ignitedByLava();
-            if (type == DisplayType.DISPLAY_CASE) return p.mapColor(MapColor.STONE).strength(1.5F).sound(SoundType.GLASS);
+            if (type == DisplayType.DISPLAY_CASE || type == DisplayType.HORIZONTAL_CASE) return p.mapColor(MapColor.STONE).strength(1.5F).sound(SoundType.GLASS);
             return p.mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops();
         }));
         TYPES.put(name, type);

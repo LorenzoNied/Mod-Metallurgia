@@ -48,7 +48,7 @@ public final class WeaponMesh {
     }
 
     /**
-     * Reads the "mesh_faces" array. A triangle repeats its last corner; a face whose corners are all on one line
+     * Reads the "mesh_faces" array. "texture" defaults to "atlas" and "light_emission" to 0. A triangle repeats its last corner; a face whose corners are all on one line
      * (no area) is dropped here, since turning the model never gives it one. A broken face names its index.
      */
     public static WeaponMesh read(JsonArray array) {
@@ -71,7 +71,8 @@ public final class WeaponMesh {
                     data[o + 13 + i * 2] = uv.get(1).getAsFloat() / 16;
                 }
                 if (degenerate(data, o)) continue;
-                textures[kept] = face.get("texture").getAsString().intern(); // few texture names, millions of faces
+                // few texture names, millions of faces; no "texture" = the weapon's atlas (the generator leaves the default out)
+                textures[kept] = face.has("texture") ? face.get("texture").getAsString().intern() : "atlas";
                 light[kept] = face.has("light_emission") ? face.get("light_emission").getAsInt() : 0;
                 kept++;
             } catch (RuntimeException e) {

@@ -1,0 +1,10 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:blood_crystal",
+    "metallurgia:spirit_crystal"
+  ],
+  "result": {
+    "id": "metallurgia:animic_crystal_mix"
+  }
+}

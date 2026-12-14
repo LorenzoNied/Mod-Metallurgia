@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "unique_guards": 56,
+  "unique_hilts": 56,
+  "sharper_centered_colossal_tips": 28,
+  "blade_root_ornaments": 28,
+  "palm_clear": true,
+  "unchanged_lower_blades": true,
+  "short_blades_preserved": true,
+  "reference": "User annotated colossal sword screenshot; square Minecraft geometry"
+}

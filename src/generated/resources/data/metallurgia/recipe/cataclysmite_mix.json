@@ -1,0 +1,10 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:vaporite_ingot",
+    "metallurgia:tempestite_ingot"
+  ],
+  "result": {
+    "id": "metallurgia:cataclysmite_mix"
+  }
+}

@@ -59,7 +59,7 @@ final class HairTipMesh {
         try {
             var original=(List<ModelPart.Cube>)CUBES.get(part);
             var replacement=new ArrayList<ModelPart.Cube>(original.size());
-            for(var cube:original)replacement.add(cube instanceof AuthoredCube?cube:new AuthoredCube(cube));
+            for(var cube:original)replacement.add(cube instanceof AuthoredCube || cube instanceof WingPanelMesh.FlexCube ?cube:new AuthoredCube(cube));
             CUBES.set(part,replacement);
         } catch(IllegalAccessException e){throw new IllegalStateException("Cannot retain authored armor geometry",e);}
     }

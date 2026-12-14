@@ -51,6 +51,8 @@ public final class ModCreativeTabs {
                     output.accept(ModItems.INGOTS.get(metal));
                     output.accept(ModBlocks.STORAGE_BLOCKS.get(metal));
                     output.accept(ModFluids.MOLTEN.get(metal).bucket);
+                    var mix = ModItems.FUSION_MIXES.get(metal); // fusions: their mix too
+                    if (mix != null) output.accept(mix);
                 }
                 output.accept(ModItems.COKE);
                 output.accept(ModItems.BRASANIUM_DUST);

@@ -1,0 +1,10 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:ethereal_crystal",
+    "metallurgia:void_crystal"
+  ],
+  "result": {
+    "id": "metallurgia:astral_crystal_mix"
+  }
+}

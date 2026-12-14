@@ -14,6 +14,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -22,6 +26,8 @@ import org.jspecify.annotations.Nullable;
  * the archer, luminium makes the target glow, and light mithril falls less (flies farther).
  */
 public class ForgedArrowEntity extends AbstractArrow {
+    private static final EntityDataAccessor<ItemStack> DATA_VISUAL_ITEM =
+            SynchedEntityData.defineId(ForgedArrowEntity.class, EntityDataSerializers.ITEM_STACK);
     private double forgedDamage = 2.0; // base damage set from the metal (the game keeps no getter for it)
 
     /** Base damage of this arrow (2 for a vanilla arrow). */
@@ -35,16 +41,34 @@ public class ForgedArrowEntity extends AbstractArrow {
 
     public ForgedArrowEntity(Level level, LivingEntity owner, ItemStack pickup, @Nullable ItemStack weapon) {
         super(ModEntities.FORGED_ARROW.get(), owner, level, pickup, weapon);
+        entityData.set(DATA_VISUAL_ITEM, pickup.copyWithCount(1));
         applyMetal();
     }
 
     public ForgedArrowEntity(Level level, double x, double y, double z, ItemStack pickup, @Nullable ItemStack weapon) {
         super(ModEntities.FORGED_ARROW.get(), x, y, z, level, pickup, weapon);
+        entityData.set(DATA_VISUAL_ITEM, pickup.copyWithCount(1));
         applyMetal();
     }
 
     public @Nullable Metal metal() {
-        return getPickupItemStackOrigin().get(ModDataComponents.CAST_METAL.get());
+        return visualItem().get(ModDataComponents.CAST_METAL.get());
+    }
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_VISUAL_ITEM, ItemStack.EMPTY);
+    }
+
+    /** Full ammunition components reach all observing clients. */
+    public ItemStack visualItem() {
+        ItemStack visual = entityData.get(DATA_VISUAL_ITEM);
+        return visual.isEmpty() ? getPickupItemStackOrigin() : visual;
+    }
+
+    @Override protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        entityData.set(DATA_VISUAL_ITEM, getPickupItemStackOrigin().copyWithCount(1));
     }
 
     /** Base damage 2 (like a vanilla arrow) plus 40% of the metal's attack bonus. */

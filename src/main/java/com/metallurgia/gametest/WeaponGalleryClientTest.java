@@ -162,7 +162,7 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
     }
     private static void swordHiltStudy(ClientGameTestContext context, TestSingleplayerContext world, Metal metal, ForgedKind kind, String family, String prefix, String gripName, boolean replace) {
         double center=world.getServer().computeOnServer(server->{
-            double exhibitY=(family.equals("scythe") || family.equals("pike") || family.equals("halberd") || family.equals("glaive"))?62:67;
+            double exhibitY=(family.equals("scythe") || family.equals("pike") || family.equals("halberd") || (family.equals("glaive") || family.equals("trident")))?62:67;
             if(replace)command(server,"kill @e[type=minecraft:item_display,tag=rapier_guard_study]");
             var low=BOUNDS.getAsJsonArray(metal.id()+"/"+family).get(0).getAsJsonArray();
             float bottom=(8-low.get(1).getAsFloat())/16;
@@ -170,7 +170,7 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
             try(var stream=WeaponGalleryClientTest.class.getResourceAsStream("/assets/metallurgia/models/item/weapons/"+metal.id()+"/"+family+".json")) {
                 if(stream==null)throw new IllegalStateException("Missing hilt study model");
                 var model=JSON.fromJson(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8),com.google.gson.JsonObject.class);
-                if((family.equals("pike") || family.equals("halberd") || family.equals("glaive") || family.equals("flanged_mace") || family.equals("scythe"))) {
+                if((family.equals("pike") || family.equals("halberd") || (family.equals("glaive") || family.equals("trident")) || family.equals("flanged_mace") || family.equals("scythe"))) {
                     // Pikes are custom meshes throughout; study the head rather
                     // than searching native elements for the lower shaft grip.
                     double high=BOUNDS.getAsJsonArray(metal.id()+"/"+family).get(1).getAsJsonArray().get(1).getAsDouble();
@@ -190,9 +190,9 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
         if(family.equals("scythe")) {
             var b=BOUNDS.getAsJsonArray(metal.id()+"/scythe");
             double cx=(b.get(0).getAsJsonArray().get(0).getAsDouble()+b.get(1).getAsJsonArray().get(0).getAsDouble()-16)/32;
-            look(world,cx-2.3,center-1.62,-2,-30,-6);
+            look(world,cx-1,center-1.62,0,-27,0);
         }
-        else if((family.equals("pike") || family.equals("halberd") || family.equals("glaive")))look(world,-1.1,center-1.62,.1,-30,-6);
+        else if((family.equals("pike") || family.equals("halberd") || (family.equals("glaive") || family.equals("trident"))))look(world,-1.1,center-1.62,.1,-30,-6);
         else if(family.equals("flanged_mace"))look(world,-.8,center-1.62,.7,-30,-6);
         else look(world,-.65,center-1.62,.9,-30,-6);
         context.runOnClient(mc->{mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);if(family.equals("scythe"))mc.options.fov().set(70);mc.gui.toastManager().clear();});
@@ -202,7 +202,7 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
         context.runOnClient(mc->{mc.gui.hud.getChat().clearMessages(true);mc.gui.toastManager().clear();});
     }
     private static void swordSizeStudy(ClientGameTestContext context, TestSingleplayerContext world, Metal metal, ForgedKind kind, String family, String prefix) {
-        double exhibitY=family.equals("scythe")?65.3:(family.equals("pike") || family.equals("halberd") || family.equals("glaive"))?66:65.5;
+        double exhibitY=family.equals("scythe")?65.3:(family.equals("pike") || family.equals("halberd") || (family.equals("glaive") || family.equals("trident")))?66:65.5;
         world.getServer().runOnServer(server->{
             var player=server.getPlayerList().getPlayers().getFirst();
             player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,ItemStack.EMPTY);
@@ -223,8 +223,8 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
                     +nbt(server.overworld(),forged(server.overworld(),metal,kind))
                     +",item_display:\"none\",transformation:{translation:[0f,"+daggerShift+"f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[1f,1f,1f]}}");
         });
-        if(family.equals("scythe"))look(world,-1,65,-8.5,0,0);
-        else if((family.equals("pike") || family.equals("halberd") || family.equals("glaive")))look(world,0,65.73,-4.4,0,0);
+        if(family.equals("scythe"))look(world,-1,65,-5,0,0);
+        else if((family.equals("pike") || family.equals("halberd") || (family.equals("glaive") || family.equals("trident"))))look(world,0,65.73,-4.4,0,0);
         else look(world,0,64.48,-.4,0,0);
         context.runOnClient(mc->{mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);if(family.equals("scythe"))mc.options.fov().set(70);mc.gui.toastManager().clear();});
         context.waitTicks(24);clearStudyHud(context);context.takeScreenshot(prefix+"vanilla_comparison_"+metal.name().toLowerCase(java.util.Locale.ROOT));
@@ -241,10 +241,11 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
         boolean glaive=kind==ForgedKind.GLAIVE;
         boolean mace=kind==ForgedKind.FLANGED_MACE;
         boolean scythe=kind==ForgedKind.SCYTHE;
-        boolean pole=pike || halberd || glaive;
-        String prefix = scythe ? "scythe_v19_" : mace ? "mace_v18_" : glaive ? "glaive_v17_" : halberd ? "halberd_v16_" : pike ? "pike_v15_" : stiletto ? "stiletto_v14_" : dagger ? "dagger_v13_" : rapier ? "rapier_v12_" : longsword ? "longsword_v11_" : greatsword ? "greatsword_v10_" : "katana_v6_";
-        String nightPrefix = scythe ? "scythe_v19_shader_night_" : mace ? "mace_v18_shader_night_" : glaive ? "glaive_v17_shader_night_" : halberd ? "halberd_v16_shader_night_" : pike ? "pike_v15_shader_night_" : stiletto ? "stiletto_v14_shader_night_" : dagger ? "dagger_v13_shader_night_" : rapier ? "rapier_v12_shader_night_" : longsword ? "longsword_v11_shader_night_" : greatsword ? "greatsword_v10_shader_night_" : "katana_v7_shader_night_";
-        try(var world=context.worldBuilder().adjustSettings(settings->{settings.setName(scythe ? "Metallurgia Foices V19" : mace ? "Metallurgia Macas V18" : glaive ? "Metallurgia Glaives V17" : halberd ? "Metallurgia Alabardas V16" : pike ? "Metallurgia Piques V15" : stiletto ? "Metallurgia Estiletes V14" : dagger ? "Metallurgia Adagas V13" : rapier ? "Metallurgia Rapieiras V12" : longsword ? "Metallurgia Espadas Longas V11" : greatsword ? "Metallurgia Espadas Grandes V10" : "Metallurgia Katanas V6");settings.setAllowCommands(true);}).create()) {
+        boolean trident=kind==ForgedKind.FORGED_TRIDENT;
+        boolean pole=pike || halberd || glaive || trident;
+        String prefix = trident ? "trident_v23_" : scythe ? "scythe_v19_" : mace ? "mace_v18_" : glaive ? "glaive_v17_" : halberd ? "halberd_v16_" : pike ? "pike_v15_" : stiletto ? "stiletto_v14_" : dagger ? "dagger_v13_" : rapier ? "rapier_v12_" : longsword ? "longsword_v11_" : greatsword ? "greatsword_v10_" : "katana_v6_";
+        String nightPrefix = trident ? "trident_v23_shader_night_" : scythe ? "scythe_v19_shader_night_" : mace ? "mace_v18_shader_night_" : glaive ? "glaive_v17_shader_night_" : halberd ? "halberd_v16_shader_night_" : pike ? "pike_v15_shader_night_" : stiletto ? "stiletto_v14_shader_night_" : dagger ? "dagger_v13_shader_night_" : rapier ? "rapier_v12_shader_night_" : longsword ? "longsword_v11_shader_night_" : greatsword ? "greatsword_v10_shader_night_" : "katana_v7_shader_night_";
+        try(var world=context.worldBuilder().adjustSettings(settings->{settings.setName(trident ? "Metallurgia Tridentes V23" : scythe ? "Metallurgia Foices V19" : mace ? "Metallurgia Macas V18" : glaive ? "Metallurgia Glaives V17" : halberd ? "Metallurgia Alabardas V16" : pike ? "Metallurgia Piques V15" : stiletto ? "Metallurgia Estiletes V14" : dagger ? "Metallurgia Adagas V13" : rapier ? "Metallurgia Rapieiras V12" : longsword ? "Metallurgia Espadas Longas V11" : greatsword ? "Metallurgia Espadas Grandes V10" : "Metallurgia Katanas V6");settings.setAllowCommands(true);}).create()) {
             world.getServer().runCommand("time set day");
             world.getServer().runCommand("weather clear");
             world.getServer().runCommand("gamemode creative @a");
@@ -276,7 +277,7 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
                     });
                     look(world,0,65,0,180,0);
                     for(var camera:List.of(net.minecraft.client.CameraType.FIRST_PERSON,net.minecraft.client.CameraType.THIRD_PERSON_FRONT)) {
-                        context.runOnClient(mc->{mc.options.setCameraType(camera);if(scythe)mc.options.fov().set(70);mc.gui.toastManager().clear();});
+                        context.runOnClient(mc->{mc.options.setCameraType(camera);if(scythe || trident)mc.options.fov().set(70);mc.gui.toastManager().clear();});
                         context.waitTicks(20);
                         clearStudyHud(context);context.takeScreenshot(prefix+label+"_"+hand.name().toLowerCase(java.util.Locale.ROOT)+"_"+camera.name().toLowerCase(java.util.Locale.ROOT));
                     }
@@ -308,9 +309,9 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
                 });
                 context.getInput().pressKey(options -> options.keyToggleGui);
                 var guards=List.of(Metal.IRON,mace?Metal.TUNGSTEN:Metal.BRASS,Metal.SILVER,Metal.MITHRIL,Metal.BRASANIUM,Metal.ASTRALIUM,Metal.AMETHYST,Metal.GLACIAL_CRYSTAL,Metal.VOID_CRYSTAL,Metal.SOLAR_CRYSTAL,Metal.SPIRIT_CRYSTAL,Metal.ESPERITE);
-                for(int i=0;i<guards.size();i++)swordHiltStudy(context,world,guards.get(i),kind,scythe?"scythe":mace?"flanged_mace":glaive?"glaive":halberd?"halberd":pike?"pike":stiletto?"stiletto":dagger?"dagger":"rapier",prefix,scythe?"__scythe_head__":mace?"__head_study__":glaive?"v17_grip":halberd?"h16_grip":pike?"p15_grip":stiletto?"s14_grip":dagger?"d13_grip":"r12_grip",i>0);
+                for(int i=0;i<guards.size();i++)swordHiltStudy(context,world,guards.get(i),kind,trident?"trident":scythe?"scythe":mace?"flanged_mace":glaive?"glaive":halberd?"halberd":pike?"pike":stiletto?"stiletto":dagger?"dagger":"rapier",prefix,trident?"__trident_head__":scythe?"__scythe_head__":mace?"__head_study__":glaive?"v17_grip":halberd?"h16_grip":pike?"p15_grip":stiletto?"s14_grip":dagger?"d13_grip":"r12_grip",i>0);
                 world.getServer().runCommand("kill @e[type=minecraft:item_display,tag=rapier_guard_study]");
-                if(dagger || stiletto || pole || mace || scythe)for(var metal:List.of(Metal.IRON,Metal.BRASANIUM,Metal.VOID_CRYSTAL,Metal.ETHEREAL_CRYSTAL))swordSizeStudy(context,world,metal,kind,scythe?"scythe":mace?"flanged_mace":glaive?"glaive":halberd?"halberd":pike?"pike":stiletto?"stiletto":"dagger",prefix);
+                if(dagger || stiletto || pole || mace || scythe)for(var metal:List.of(Metal.IRON,Metal.BRASANIUM,Metal.VOID_CRYSTAL,Metal.ETHEREAL_CRYSTAL))swordSizeStudy(context,world,metal,kind,trident?"trident":scythe?"scythe":mace?"flanged_mace":glaive?"glaive":halberd?"halberd":pike?"pike":stiletto?"stiletto":"dagger",prefix);
                 context.getInput().pressKey(options -> options.keyToggleGui);
                 for(var metal:List.of(Metal.IRON,mace?Metal.BRASANIUM:Metal.BRASS,Metal.MITHRIL,Metal.SPIRIT_CRYSTAL)) {
                     for(var hand:List.of(net.minecraft.world.entity.EquipmentSlot.MAINHAND,net.minecraft.world.entity.EquipmentSlot.OFFHAND)) {
@@ -323,7 +324,7 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
                         });
                         look(world,0,65,0,180,0);
                         for(var camera:List.of(net.minecraft.client.CameraType.FIRST_PERSON,net.minecraft.client.CameraType.THIRD_PERSON_FRONT)) {
-                            context.runOnClient(mc->{mc.options.setCameraType(camera);if(scythe)mc.options.fov().set(70);mc.gui.toastManager().clear();});
+                            context.runOnClient(mc->{mc.options.setCameraType(camera);if(scythe || trident)mc.options.fov().set(70);mc.gui.toastManager().clear();});
                             context.waitTicks(24);clearStudyHud(context);context.takeScreenshot(prefix+"steve_diamond_"+metal.name().toLowerCase(java.util.Locale.ROOT)+"_"+hand.name().toLowerCase(java.util.Locale.ROOT)+"_"+camera.name().toLowerCase(java.util.Locale.ROOT));
                         }
                     }
@@ -339,16 +340,17 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
                 });
                 look(world,0,65,0,180,0);
                 for(var camera:List.of(net.minecraft.client.CameraType.FIRST_PERSON,net.minecraft.client.CameraType.THIRD_PERSON_FRONT)) {
-                    context.runOnClient(mc->{mc.options.setCameraType(camera);if(scythe)mc.options.fov().set(70);mc.gui.toastManager().clear();});
+                    context.runOnClient(mc->{mc.options.setCameraType(camera);if(scythe || trident)mc.options.fov().set(70);mc.gui.toastManager().clear();});
                     context.waitTicks(24);
                     clearStudyHud(context);context.takeScreenshot(nightPrefix+metal.name().toLowerCase(java.util.Locale.ROOT)+"_"+camera.name().toLowerCase(java.util.Locale.ROOT));
                 }
             }
-            context.runOnClient(mc->{mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);if(scythe)mc.options.fov().set(70);});
+            context.runOnClient(mc->{mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);if(scythe || trident)mc.options.fov().set(70);});
         }
     }
     @Override public void runTest(ClientGameTestContext context) {
         if(!Boolean.getBoolean("metallurgia.weaponGallery")) return;
+        if(Boolean.getBoolean("metallurgia.focusTrident")){swordStudy(context,ForgedKind.FORGED_TRIDENT);return;}
         if(Boolean.getBoolean("metallurgia.focusScythe")){swordStudy(context,ForgedKind.SCYTHE);return;}
         if(Boolean.getBoolean("metallurgia.focusMace")){swordStudy(context,ForgedKind.FLANGED_MACE);return;}
         if(Boolean.getBoolean("metallurgia.focusGlaive")){swordStudy(context,ForgedKind.GLAIVE);return;}

@@ -130,7 +130,7 @@ public final class ForgedStats {
                 }
                 // Relative to a vanilla sword of the same metal: damage 3 + bonus, speed 1.6.
                 double damage = (3 + stats.attackBonus()) * kind.damageMultiplier * bonus + master;
-                double speed = 1.6 * (1 + kind.speedChange);
+                double speed = kind == ForgedKind.LANCE ? 1.0F / NativeLance.ATTACK_DURATION : 1.6 * (1 + kind.speedChange);
                 attributes.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
                 attributes.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, speed - 4.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
                 if (kind.reach > 0) {

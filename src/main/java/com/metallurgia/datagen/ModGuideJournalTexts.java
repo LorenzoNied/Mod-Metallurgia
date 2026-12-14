@@ -58,8 +58,23 @@ public final class ModGuideJournalTexts {
                 {"stainless_steel", "Aço com um pouco de um metal brilhante das terras vermelhas.", "Steel with a little of a shiny metal from the red lands."},
                 {"vaporite", "Fogo e gelo, em partes iguais.", "Fire and ice, in equal parts."},
                 {"eclipsite", "Sombra e sol, em partes iguais.", "Shadow and sun, in equal parts."},
-                {"tempestite", "Raio e abismo, em partes iguais.", "Lightning and abyss, in equal parts."}};
+                {"tempestite", "Raio e abismo, em partes iguais.", "Lightning and abyss, in equal parts."},
+                // fusions: the two materials, half and half, with a catalyst
+                {"astral_crystal", "O cristal do vento com o cristal do vazio, em partes iguais, e o sopro de um dragão.", "The wind crystal with the void crystal, in equal parts, and a dragon's breath."},
+                {"animic_crystal", "O cristal de sangue com o cristal do espírito, em partes iguais, e o sopro de um dragão.", "The blood crystal with the spirit crystal, in equal parts, and a dragon's breath."},
+                {"prismatic_crystal", "O cristal do sol com o cristal do gelo, em partes iguais, e o sopro de um dragão.", "The sun crystal with the ice crystal, in equal parts, and a dragon's breath."},
+                {"ascendite", "Vontade e esperança, em partes iguais, e a estrela de um chefe do Nether.", "Willpower and hope, in equal parts, and the star of a Nether boss."},
+                {"valorite", "Coragem e fúria, em partes iguais, e a estrela de um chefe do Nether.", "Courage and fury, in equal parts, and the star of a Nether boss."},
+                {"cataclysmite", "Duas ligas lendárias, vapor e tormenta, em partes iguais, e a estrela de um chefe do Nether.", "Two legendary alloys, vapor and storm, in equal parts, and the star of a Nether boss."},
+                {"infernite", "O eclipse e o fogo, em partes iguais, e a estrela de um chefe do Nether.", "The eclipse and fire, in equal parts, and the star of a Nether boss."}};
         for (String[] h : hints) g("alloy." + h[0] + ".hint", h[1], h[2]);
+        g("alloy.catalyst", "+ %s (catalisador)", "+ %s (catalyst)");
+
+        // ---- fusions chapter: one entry per fusion once both materials are found ----
+        g("fusion.crucible", "No cadinho refratário a %s °C, com %s: vira a fusão (metade do que entrou). Faz:",
+                "In a refractory crucible at %s °C, with %s: it becomes the fusion (half of what went in). It makes:");
+        g("fusion.unknown", "??? Há fusões que você ainda não conhece: encontre os dois materiais de cada uma.",
+                "??? There are fusions you do not know yet: find both materials of each one.");
 
         // ---- toasts ----
         g("toast.recipe", "Nova receita: %s", "New recipe: %s");

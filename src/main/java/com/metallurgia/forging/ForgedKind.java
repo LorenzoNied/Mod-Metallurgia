@@ -40,7 +40,7 @@ public enum ForgedKind {
     // ---- fantasy weapons ----
     SCYTHE("scythe", 1.30F, -0.30F, 1.0F, true, Special.REAP),           // wide sweep, steals a little life
     FORGED_TRIDENT("trident", 1.20F, -0.15F, 0.5F, false, Special.NONE), // thrown and comes back (ForgedTridentItem)
-    LANCE("lance", 1.20F, -0.35F, 2.0F, true, Special.CHARGE),           // much stronger on horseback
+    LANCE("lance", 1.20F, -0.35F, 0F, false, Special.NONE),            // native spear handles range, jabs and mounted momentum
     DOUBLE_BLADE("double_blade", 1.10F, 0.10F, 0.5F, true, Special.DOUBLE), // two blades: sometimes hits twice
 
     // ---- armor (phase 12) ----

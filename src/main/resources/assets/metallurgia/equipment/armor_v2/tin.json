@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "metallurgia:armor_v2/tin"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "metallurgia:armor_v2/tin"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "metallurgia:armor_v2/tin"
+      }
+    ]
+  }
+}

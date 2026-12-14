@@ -13,7 +13,7 @@
         "dyeable": {
           "color_when_undyed": -6250336
         },
-        "texture": "metallurgia:forged"
+        "texture": "metallurgia:forged_fantasy"
       }
     ],
     "humanoid_baby": [
@@ -21,7 +21,7 @@
         "dyeable": {
           "color_when_undyed": -6250336
         },
-        "texture": "metallurgia:forged"
+        "texture": "metallurgia:forged_fantasy"
       }
     ],
     "humanoid_leggings": [
@@ -29,7 +29,7 @@
         "dyeable": {
           "color_when_undyed": -6250336
         },
-        "texture": "metallurgia:forged"
+        "texture": "metallurgia:forged_fantasy"
       }
     ]
   }

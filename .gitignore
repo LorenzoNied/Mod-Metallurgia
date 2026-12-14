@@ -42,3 +42,6 @@ repo/
 ### Art work files and Python caches (not part of the mod) ###
 work/
 __pycache__/
+
+### Game logs ###
+logs/

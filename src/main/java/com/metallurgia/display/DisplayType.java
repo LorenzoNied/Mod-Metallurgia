@@ -23,7 +23,9 @@ public enum DisplayType {
     ARMORY_RACK("armory_rack", 4, false, Shapes.or(Block.box(0, 0, 4, 16, 2, 16), Block.box(0, 0, 13, 16, 16, 16))),
     /** A wooden shelf with two boards; ingots of any metal are stacked on them, 8 per board (2 layers of 4). */
     INGOT_SHELF("ingot_shelf", 16, false, Shapes.or(Block.box(0, 0, 0, 16, 1, 16), Block.box(0, 8, 0, 16, 9, 16), Block.box(0, 15, 0, 16, 16, 16),
-            Block.box(0, 0, 0, 1, 16, 16), Block.box(15, 0, 0, 16, 16, 16), Block.box(0, 0, 15, 16, 16, 16)));
+            Block.box(0, 0, 0, 1, 16, 16), Block.box(15, 0, 0, 16, 16, 16), Block.box(0, 0, 15, 16, 16, 16))),
+    /** A low glass showcase with the item resting face-up on a velvet cushion. */
+    HORIZONTAL_CASE("horizontal_display_case", 1, false, Block.box(0, 0, 0, 16, 11.7, 16));
 
     public final String id;
     public final int slots;

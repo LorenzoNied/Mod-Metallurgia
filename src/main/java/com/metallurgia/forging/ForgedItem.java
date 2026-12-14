@@ -17,7 +17,7 @@ public class ForgedItem extends Item {
     private final ForgedKind kind;
 
     public ForgedItem(Properties properties, ForgedKind kind) {
-        super(properties);
+        super(kind == ForgedKind.LANCE ? NativeLance.configure(properties) : properties);
         this.kind = kind;
     }
 

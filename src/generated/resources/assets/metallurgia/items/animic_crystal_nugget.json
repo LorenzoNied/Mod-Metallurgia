@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallurgia:item/animic_crystal_nugget",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -5230486
-      }
-    ]
+    "model": "metallurgia:item/animic_crystal_nugget"
   }
 }

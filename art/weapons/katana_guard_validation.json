@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "unique_ornate_guards": 34,
+  "common_materials_unchanged": 22,
+  "blades_handles_grip_preserved": 56,
+  "preserved_files_verified": 12973,
+  "all_guard_outlines_distinct": true,
+  "blueprints_match_actual_geometry": true,
+  "tang_bore_clear": true,
+  "hand_clearance_verified": true
+}

@@ -7,7 +7,7 @@ import net.minecraft.world.entity.MobCategory;
 import com.metallurgia.platform.DeferredHolder;
 import com.metallurgia.platform.DeferredRegister;
 
-/** Entity types: forged arrows and skill effects. */
+/** Entity types: forged arrows, thrown forged tridents and skill effects. */
 public final class ModEntities {
     public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(Metallurgia.MODID);
 
@@ -22,6 +22,11 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.metallurgia.skill.SkillProjectile>> SKILL_PROJECTILE =
             ENTITIES.registerEntityType("skill_projectile", com.metallurgia.skill.SkillProjectile::new, MobCategory.MISC,
                     builder -> builder.sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(1).noLootTable());
+
+    /** A thrown forged trident: drawn with its own forged model, bursts with the element of its metal. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.metallurgia.forging.ForgedTridentEntity>> FORGED_TRIDENT =
+            ENTITIES.registerEntityType("forged_trident", com.metallurgia.forging.ForgedTridentEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).noLootTable());
 
     private ModEntities() {}
 }

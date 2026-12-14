@@ -1,0 +1,76 @@
+{
+  "parent": "metallurgia:item/weapon_display/pike",
+  "textures": {
+    "layer0": "metallurgia:item/fantasy/mithril/pike"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        -3,
+        1.5,
+        1.13
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        -3,
+        1.5,
+        1.13
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        145
+      ],
+      "translation": [
+        0,
+        -1.897,
+        -5.253
+      ],
+      "scale": [
+        1.72,
+        1.72,
+        1.72
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -145
+      ],
+      "translation": [
+        0,
+        -1.897,
+        -5.253
+      ],
+      "scale": [
+        1.72,
+        1.72,
+        1.72
+      ]
+    }
+  }
+}

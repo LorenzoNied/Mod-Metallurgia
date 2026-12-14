@@ -1,0 +1,11 @@
+{
+  "animation": {
+    "frametime": 8,
+    "interpolate": false,
+    "width": 256,
+    "height": 256,
+    "frames": [
+      0
+    ]
+  }
+}

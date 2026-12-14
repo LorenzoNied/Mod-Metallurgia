@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "explicitly_animated_blade_materials": 18,
+  "frame_count": 8,
+  "frame_ticks": 4,
+  "cycle_seconds": 1.6,
+  "longer_handles": 24,
+  "nodachi_handle_multiplier": 1.3,
+  "maximum_unscaled_handle_length": 20.25
+}

@@ -83,6 +83,13 @@ public class ModRecipeProvider extends RecipeProvider {
             nineBlockStorageRecipes(RecipeCategory.MISC, ModItems.INGOTS.get(metal).get(), RecipeCategory.BUILDING_BLOCKS, ModBlocks.STORAGE_BLOCKS.get(metal).get(),
                     id(m + "_block"), null, id(m + "_ingot_from_block"), null);
         }
+        // Fusion mixes: one ingot (or rough crystal) of each material, on the Metalworking Table.
+        for (var fusion : com.metallurgia.forging.Fusions.all()) {
+            metalworking(ModItems.FUSION_MIXES.get(fusion.result()).get(), 1)
+                    .add(com.metallurgia.forging.Fusions.materialItem(fusion.a()), 1)
+                    .add(com.metallurgia.forging.Fusions.materialItem(fusion.b()), 1)
+                    .save(fusion.result().id() + "_mix");
+        }
 
         moldRecipes();
         furnaceRecipes();
@@ -307,6 +314,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 case ARMORY_RACK -> metalworking(item, 1).row("PPPP").row("LLLL").row("PPPP").key('P', wood.planks()).key('L', wood.log()).save(name);
                 case INGOT_SHELF -> metalworking(item, 1).row("LPPL").row("L  L").row("LPPL").key('P', wood.planks()).key('L', wood.log()).save(name);
                 case DISPLAY_CASE -> metalworking(item, 1).row("GGGG").row("G  G").row("SSSS").key('G', Items.GLASS).key('S', Items.SMOOTH_STONE).save(name);
+                case HORIZONTAL_CASE -> metalworking(item, 1).row("GGGG").row("GWWG").row("SSSS").key('G', Items.GLASS)
+                        .key('W', Items.WOOL.red()).key('S', Items.SMOOTH_STONE).save(name);
                 case PEDESTAL -> metalworking(item, 1).row(" BB ").row("BBBB").key('B', Items.STONE_BRICKS).save(name);
             }
         });

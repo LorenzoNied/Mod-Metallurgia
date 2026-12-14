@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "materials": 56,
+  "hand_and_camera_anchors_checked": 224,
+  "maximum_anchor_error_model_units": 4.693789517118693e-05,
+  "reference": "Minecraft 26.3 item/handheld + iron_sword handle center",
+  "non_katana_files_unchanged": 12879,
+  "nodachi_variants": 24,
+  "constant_voxel_body_width_no_belly": true,
+  "maximum_lateral_curve_ratio": 0.021249999999999998
+}

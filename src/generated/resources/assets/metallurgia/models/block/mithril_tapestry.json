@@ -1,7 +1,7 @@
 {
-  "parent": "metallurgia:block/display/tapestry",
+  "parent": "metallurgia:block/mineral_v51/tapestry_7",
   "textures": {
-    "cloth": "metallurgia:block/mithril_tapestry",
-    "rod": "metallurgia:block/mithril_block"
+    "cloth": "metallurgia:block/mineral_v51/banners/mithril",
+    "rod": "metallurgia:block/mineral_v51/storage/mithril"
   }
 }

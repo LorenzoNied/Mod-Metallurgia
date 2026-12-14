@@ -68,23 +68,14 @@ public class ModModelProvider extends FabricModelProvider {
 
     private void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         for (Metal metal : Metal.oreMetals()) {
-            // Ores: the vanilla stone texture with the ore drawn on top (models/block/ore_template.json).
+            // V51: native rock plus individually faceted mineral veins and PBR maps.
             ModBlocks.ORES.get(metal).forEach((base, ore) -> {
-                String rock = switch (base) {
-                    case STONE -> "stone";
-                    case DEEPSLATE -> "deepslate";
-                    case NETHERRACK -> "netherrack";
-                    case END_STONE -> "end_stone";
-                };
-                Identifier model = ORE_TEMPLATE.create(ore.get(), new TextureMapping()
-                        .put(ORE_BASE, new Material(Identifier.withDefaultNamespace("block/" + rock)))
-                        .put(ORE_OVERLAY, new Material(id("block/ore_overlay/" + (base == OreBase.DEEPSLATE ? "deepslate_" : "") + metal.id()))),
-                        blockModels.modelOutput);
+                Identifier model = MineralDecorModels.write(blockModels, base.oreId(metal), MineralDecorModels.ore(metal, base));
                 blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ore.get(), BlockModelGenerators.plainVariant(model)));
                 blockModels.registerSimpleItemModel(ore.get(), model);
             });
             blockModels.createTrivialCube(ModBlocks.RAW_BLOCKS.get(metal).get());
-            blockModels.createTrivialCube(ModBlocks.STORAGE_BLOCKS.get(metal).get());
+            MineralDecorModels.storage(blockModels, ModBlocks.STORAGE_BLOCKS.get(metal).get(), metal);
 
             itemModels.generateFlatItem(ModItems.RAW.get(metal).get(), ModelTemplates.FLAT_ITEM);
             itemModels.generateFlatItem(ModItems.NUGGETS.get(metal).get(), ModelTemplates.FLAT_ITEM);
@@ -92,15 +83,10 @@ public class ModModelProvider extends FabricModelProvider {
         }
 
         for (Metal metal : Metal.alloys()) {
-            blockModels.createTrivialCube(ModBlocks.STORAGE_BLOCKS.get(metal).get());
+            MineralDecorModels.storage(blockModels, ModBlocks.STORAGE_BLOCKS.get(metal).get(), metal);
             if (com.metallurgia.forging.Fusions.isFusion(metal)) {
-                // Fusions have no pictures yet: the iron ingot and nugget, painted in the fusion's color.
-                for (var item : List.of(Map.entry(ModItems.INGOTS.get(metal).get(), "iron_ingot"), Map.entry(ModItems.NUGGETS.get(metal).get(), "iron_nugget"))) {
-                    Identifier model = ModelTemplates.FLAT_ITEM.create(item.getKey(),
-                            TextureMapping.layer0(new Material(Identifier.withDefaultNamespace("item/" + item.getValue()))), itemModels.modelOutput);
-                    itemModels.itemModelOutput.accept(item.getKey(), ItemModelUtils.tintedModel(model, ItemModelUtils.constantTint(metal.color())));
-                }
-                continue;
+                // Fusions: their own ingot and nugget, and the mix (tools/generate_fusion_textures.py).
+                itemModels.generateFlatItem(ModItems.FUSION_MIXES.get(metal).get(), ModelTemplates.FLAT_ITEM);
             }
             itemModels.generateFlatItem(ModItems.NUGGETS.get(metal).get(), ModelTemplates.FLAT_ITEM);
             itemModels.generateFlatItem(ModItems.INGOTS.get(metal).get(), ModelTemplates.FLAT_ITEM);
@@ -139,8 +125,8 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.itemModelOutput.accept(ModItems.FORGING_ANVIL.get(), ItemModelUtils.plainModel(id("block/forging_anvil")));
         // (The workbenches are 3D models: ModBenchModels.)
         // 3D models (tools/GenerateModels.java): tint 0 = wood/leather as is, tint 1 = the metal part.
-        itemModels.itemModelOutput.accept(ModItems.SMITH_HAMMER.get(), ModWeaponModels.flatInGui("smith_hammer", ItemModelUtils.tintedModel(id("item/forged3d/smith_hammer"),
-                ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(COPPER)), itemModels, ItemModelUtils.constantTint(COPPER)));
+        itemModels.itemModelOutput.accept(ModItems.SMITH_HAMMER.get(), ModWeaponModels.flatInGui("smith_hammer",
+                ItemModelUtils.plainModel(id("item/weapons/copper/smith_hammer")), itemModels, ItemModelUtils.constantTint(COPPER)));
 
         // Forged items: the metal part takes the color stored in custom_model_data (set when assembled).
         ItemTintSource metalTint = METAL_TINT;
@@ -151,9 +137,15 @@ public class ModModelProvider extends FabricModelProvider {
                 ItemModelUtils.tintedModel(arrowModel, ItemModelUtils.constantTint(0xFFFFFF), metalTint)));
         for (ForgedKind kind : ForgedKind.values()) {
             Item item = ModItems.FORGED.get(kind).get();
-            if (kind.category == ForgedKind.Category.WEAPON || kind == ForgedKind.SHIELD || kind == ForgedKind.SCEPTER) {
+            if (kind == ForgedKind.HORSE_ARMOR) {
+                itemModels.itemModelOutput.accept(item, HorseArmorModels.create());
+                continue;
+            }
+            if (kind.category == ForgedKind.Category.TOOL || kind.category == ForgedKind.Category.WEAPON || kind == ForgedKind.SHIELD || kind == ForgedKind.SCEPTER) {
                 ItemModel.Unbaked model = ModWeaponModels.create(kind.id);
-                itemModels.itemModelOutput.accept(item, ModWeaponModels.flatInGui(kind.id, model, itemModels, metalTint));
+                ItemModel.Unbaked flat = ModWeaponModels.flatIcon(kind.id, itemModels, metalTint);
+                if (kind == ForgedKind.TONGS) flat = HeldTongsModels.flat(flat, itemModels, metalTint); // holding a crucible shows it
+                itemModels.itemModelOutput.accept(item, ModWeaponModels.inGui(model, flat));
                 continue;
             }
             if (kind.category == ForgedKind.Category.ARMOR) {
@@ -183,20 +175,11 @@ public class ModModelProvider extends FabricModelProvider {
         }
     }
 
-    /** Gems: ores like the metal ores (the gem drawn over the rock), flat gem items, the chisel and the Lapidary Table (hand-made model). */
+    /** Gems: ores like the metal ores (the gem drawn over the rock), original 2D gem sprites, the chisel and the Lapidary Table (hand-made model). */
     private void gemModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         for (Metal gem : Metal.gemOres()) {
             ModBlocks.ORES.get(gem).forEach((base, ore) -> {
-                String rock = switch (base) {
-                    case STONE -> "stone";
-                    case DEEPSLATE -> "deepslate";
-                    case NETHERRACK -> "netherrack";
-                    case END_STONE -> "end_stone";
-                };
-                Identifier model = ORE_TEMPLATE.create(ore.get(), new TextureMapping()
-                        .put(ORE_BASE, new Material(Identifier.withDefaultNamespace("block/" + rock)))
-                        .put(ORE_OVERLAY, new Material(id("block/ore_overlay/" + (base == OreBase.DEEPSLATE ? "deepslate_" : "") + gem.id()))),
-                        blockModels.modelOutput);
+                Identifier model = MineralDecorModels.write(blockModels, base.oreId(gem), MineralDecorModels.ore(gem, base));
                 blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ore.get(), BlockModelGenerators.plainVariant(model)));
                 blockModels.registerSimpleItemModel(ore.get(), model);
             });
@@ -209,29 +192,43 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     /** Display blocks: hand-made parent models (models/block/display) filled with vanilla wood, glass and stone textures, turned by facing. */
-    private void displayModels(BlockModelGenerators blockModels) {
-        TextureSlot planks = TextureSlot.create("planks"), log = TextureSlot.create("log"), base = TextureSlot.create("base"),
+    private void displayModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        TextureSlot trim = TextureSlot.create("trim"), planks = TextureSlot.create("planks"), log = TextureSlot.create("log"), base = TextureSlot.create("base"),
                 glass = TextureSlot.create("glass"), stone = TextureSlot.create("stone"), top = TextureSlot.create("top");
         com.metallurgia.registry.ModDisplay.BLOCKS.forEach((name, block) -> {
             var type = com.metallurgia.registry.ModDisplay.TYPES.get(name);
             var wood = com.metallurgia.registry.ModDisplay.MATERIALS.get(name);
-            String parent = type == com.metallurgia.display.DisplayType.PEDESTAL ? "pedestal" : type.id;
+            boolean oakWide = name.equals("oak_armory_rack");
+            boolean horizontal = type == com.metallurgia.display.DisplayType.HORIZONTAL_CASE;
+            String parent = oakWide ? "oak_armory_v71" : type == com.metallurgia.display.DisplayType.PEDESTAL ? "pedestal" : type.id;
             TextureMapping textures = new TextureMapping();
             ModelTemplate template;
             if (wood != null) {
-                textures.put(planks, new Material(Identifier.withDefaultNamespace("block/" + wood.planksTexture())))
-                        .put(log, new Material(Identifier.withDefaultNamespace("block/" + wood.logTexture())));
-                template = new ModelTemplate(Optional.of(id("block/display/" + parent)), Optional.empty(), planks, log);
-            } else if (type == com.metallurgia.display.DisplayType.DISPLAY_CASE) {
-                textures.put(base, new Material(Identifier.withDefaultNamespace("block/smooth_stone"))).put(glass, new Material(Identifier.withDefaultNamespace("block/glass")));
+                textures.put(planks, new Material(id("block/display_v70/"+wood.id()+"_planks")))
+                        .put(log, new Material(id("block/display_v70/"+wood.id()+"_log")))
+                        .put(trim, new Material(id("block/display_v70/"+(wood.id().equals("spruce")?"iron":"brass"))));
+                template = new ModelTemplate(Optional.of(id("block/display/" + parent)), Optional.empty(), planks, log, trim);
+            } else if (type == com.metallurgia.display.DisplayType.DISPLAY_CASE || horizontal) {
+                textures.put(base, new Material(id("block/display_v70/stone"))).put(glass, new Material(id("block/display_v70/glass")));
                 template = new ModelTemplate(Optional.of(id("block/display/" + parent)), Optional.empty(), base, glass);
             } else {
-                textures.put(stone, new Material(Identifier.withDefaultNamespace("block/stone_bricks"))).put(top, new Material(Identifier.withDefaultNamespace("block/mossy_stone_bricks")));
+                textures.put(stone, new Material(id("block/display_v70/stone"))).put(top, new Material(id("block/display_v70/stone")));
                 template = new ModelTemplate(Optional.of(id("block/display/" + parent)), Optional.empty(), stone, top);
             }
             Identifier model = template.create(block.get(), textures, blockModels.modelOutput);
-            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block.get(), BlockModelGenerators.plainVariant(model))
-                    .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+            var states = oakWide ? MultiVariantGenerator.dispatch(block.get()).with(
+                    net.minecraft.client.data.models.blockstates.PropertyDispatch.initial(com.metallurgia.display.DisplayBlock.PART,
+                            com.metallurgia.display.DisplayBlock.LINKED).generate((part, linked) ->
+                            BlockModelGenerators.plainVariant(part != com.metallurgia.display.DisplayPart.CENTER ? id("block/display/empty_v71") :
+                                    linked ? model : id("block/display/oak_armory_unlinked_v71"))))
+                    : MultiVariantGenerator.dispatch(block.get(), BlockModelGenerators.plainVariant(model));
+            blockModels.blockStateOutput.accept(states.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+            Identifier fallback = horizontal ? id("item/horizontal_display_case_v71") :
+                    type == com.metallurgia.display.DisplayType.DISPLAY_CASE ? id("item/display_case_v70") : model;
+            Identifier icon = id("item/display_icons_" + (oakWide || horizontal ? "v71/" : "v70/") + name);
+            ModelTemplates.FLAT_ITEM.create(icon, TextureMapping.layer0(new Material(icon)), itemModels.modelOutput);
+            itemModels.itemModelOutput.accept(block.get().asItem(), ItemModelUtils.select(new DisplayContext(),
+                    ItemModelUtils.plainModel(fallback), ItemModelUtils.when(ItemDisplayContext.GUI, ItemModelUtils.plainModel(icon))));
         });
     }
 
@@ -254,8 +251,8 @@ public class ModModelProvider extends FabricModelProvider {
                         .select(false, BlockModelGenerators.plainVariant(id("block/casting_mold_ceramic")))
                         .select(true, BlockModelGenerators.plainVariant(id("block/casting_mold_refractory")))));
 
-        itemModels.itemModelOutput.accept(ModItems.TONGS.get(), ModWeaponModels.flatInGui("tongs", ItemModelUtils.tintedModel(id("item/forged3d/tongs"),
-                ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(COPPER)), itemModels, ItemModelUtils.constantTint(COPPER)));
+        itemModels.itemModelOutput.accept(ModItems.TONGS.get(), ModWeaponModels.inGui(HeldTongsModels.appearance(Metal.COPPER),
+                HeldTongsModels.flat(ModWeaponModels.flatIcon("tongs", itemModels, ItemModelUtils.constantTint(COPPER)), itemModels, ItemModelUtils.constantTint(COPPER))));
         itemModels.generateFlatItem(ModItems.GUIDE_BOOK.get(), ModelTemplates.FLAT_ITEM);
 
         // Pieces: one picture per shape (item/piece/<shape>.png). Hot pieces glow orange;
@@ -288,11 +285,6 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.itemModelOutput.accept(item, byShape);
     }
 
-    private static final TextureSlot ORE_BASE = TextureSlot.create("base");
-    private static final TextureSlot ORE_OVERLAY = TextureSlot.create("overlay");
-    private static final ModelTemplate ORE_TEMPLATE = new ModelTemplate(Optional.of(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/ore_template")),
-            Optional.empty(), ORE_BASE, ORE_OVERLAY);
-
     /** Metals whose tools and weapons have their own design (art/sprites/&lt;metal&gt;). */
     private static final List<Metal> DESIGNED_METALS = List.of(Metal.IRON, Metal.SILVER, Metal.BRASANIUM, Metal.ASTRALIUM);
 
@@ -307,7 +299,7 @@ public class ModModelProvider extends FabricModelProvider {
         // Crusher: millstone on top, wooden frame with a crank on the sides.
         blockModels.createTrivialCube(ModBlocks.SLAG_BRICKS.get());
         ModDecorModels.register(blockModels, itemModels); // bars, chains, lanterns and gates: each metal its own
-                displayModels(blockModels);
+                displayModels(blockModels, itemModels);
         ModForgeModels.register(blockModels, itemModels); // the forge: hearth, crucibles, grill, pulley, crank, tuyere
         gemModels(blockModels, itemModels);
         // Accessories: flat icons (textures/item/accessory_*.png).
@@ -318,11 +310,8 @@ public class ModModelProvider extends FabricModelProvider {
             itemModels.itemModelOutput.accept(entry.get(),ItemModelUtils.tintedModel(model,new net.minecraft.client.color.item.Dye(effect.defaultDyeColor()),ItemModelUtils.constantTint(0xFFFFFF)));
         });
         // Tapestries: a cloth panel with the metal's emblem, hung on a rod of the metal block.
-        TextureSlot cloth = TextureSlot.create("cloth"), rod = TextureSlot.create("rod");
-        ModelTemplate tapestry = new ModelTemplate(Optional.of(id("block/display/tapestry")), Optional.empty(), cloth, rod);
         com.metallurgia.registry.ModDecor.TAPESTRIES.forEach((metal, block) -> {
-            Identifier model = tapestry.create(block.get(), new TextureMapping().put(cloth, new Material(id("block/" + metal.id() + "_tapestry")))
-                    .put(rod, new Material(id("block/" + metal.id() + "_block"))), blockModels.modelOutput);
+            Identifier model = MineralDecorModels.write(blockModels, metal.id() + "_tapestry", MineralDecorModels.tapestry(metal));
             blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block.get(), BlockModelGenerators.plainVariant(model))
                     .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         });

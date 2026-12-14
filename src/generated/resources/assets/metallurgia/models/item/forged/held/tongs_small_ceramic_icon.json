@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "metallurgia:item/forged/held/tongs_small_ceramic_tongs",
+    "layer1": "metallurgia:item/forged/held/tongs_small_ceramic_crucible"
+  }
+}

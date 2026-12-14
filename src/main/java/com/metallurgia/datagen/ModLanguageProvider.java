@@ -87,6 +87,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.NUGGETS.get(metal), portuguese ? "Pepita de " + n : n + " Nugget");
             addItem(ModItems.INGOTS.get(metal), portuguese ? "Lingote de " + n : n + " Ingot");
             addBlock(ModBlocks.STORAGE_BLOCKS.get(metal), portuguese ? "Bloco de " + n : "Block of " + n);
+            var mix = ModItems.FUSION_MIXES.get(metal);
+            if (mix != null) addItem(mix, portuguese ? "Mistura de " + n : n + " Mix");
         }
 
         // Molten metals (all 22). The block key is also the fluid's name (FluidType descriptionId).

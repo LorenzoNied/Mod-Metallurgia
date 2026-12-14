@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "metallurgia:item/armor_v4/tungsten_carbide/mail_coif"
+  }
+}

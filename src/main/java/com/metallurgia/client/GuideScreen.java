@@ -508,6 +508,8 @@ public class GuideScreen extends Screen {
                     case GuideBook.GemRecipes gems -> layoutGemRecipes(layout);
                     case GuideBook.WingRecipes wings -> layoutWings(layout);
                     case GuideBook.AlloyHints hints -> layoutAlloys(layout);
+                    case GuideBook.FusionRecipes fusions -> layoutFusions(layout);
+                    case GuideBook.BenchRecipes bench -> layoutBench(layout, bench.items());
                 }
             }
         }
@@ -645,12 +647,14 @@ public class GuideScreen extends Screen {
 
     /**
      * The alloys: hidden until one of an alloy's metals is found, then a hint (not the recipe), and once the
-     * player has made the alloy, its proportions. The hidden ones are one line at the end, not counted.
+     * player has found all of its metals (or made the alloy), its proportions; a fusion also tells its catalyst.
+     * The hidden ones are one line at the end, not counted.
      */
     private void layoutAlloys(Layout layout) {
         boolean hidden = false;
         for (Alloy alloy : ModAlloys.ALLOYS) {
-            boolean made = creative || discovered.contains(alloy.result().id());
+            boolean made = creative || discovered.contains(alloy.result().id())
+                    || alloy.ingredients().stream().allMatch(i -> discovered.contains(i.metal().id()));
             boolean hinted = made || alloy.ingredients().stream().anyMatch(i -> discovered.contains(i.metal().id()));
             if (!hinted) {
                 hidden = true;
@@ -664,6 +668,9 @@ public class GuideScreen extends Screen {
                     if (i > 0) parts.append(" · ");
                     parts.append(part.min() + "–" + part.max() + "% ").append(Component.translatable("metal.metallurgia." + part.metal().id()));
                 }
+                var fusion = com.metallurgia.forging.Fusions.of(alloy.result());
+                if (fusion != null) parts.append(" · ").append(Component.translatable("guide.metallurgia.alloy.catalyst",
+                        Component.translatable(fusion.catalyst().getDescriptionId())));
                 body = parts;
             } else {
                 body = Component.translatable("guide.metallurgia.alloy." + alloy.result().id() + ".hint").withColor(NOTE_COLOR).withStyle(ChatFormatting.ITALIC);
@@ -676,6 +683,70 @@ public class GuideScreen extends Screen {
         if (hidden) {
             layout.y += 4;
             layout.text(Component.translatable("guide.metallurgia.alloy.unknown").withColor(LOCKED_COLOR).withStyle(ChatFormatting.ITALIC));
+        }
+    }
+
+    /**
+     * The fusions the player knows (both materials found, or the fusion made; creative: all): the mix on the
+     * Metalworking Table, the crucible (heat, catalyst) and the 4 armor pieces and 3 weapons it makes.
+     */
+    private void layoutFusions(Layout layout) {
+        if (minecraft.level == null) return;
+        var registries = minecraft.level.registryAccess();
+        boolean hidden = false;
+        for (var fusion : com.metallurgia.forging.Fusions.all()) {
+            Metal metal = fusion.result();
+            boolean known = creative || discovered.contains(metal.id())
+                    || discovered.contains(fusion.a().id()) && discovered.contains(fusion.b().id());
+            if (!known) {
+                hidden = true;
+                continue;
+            }
+            layout.y += 4;
+            RecipeDisplay mix = recipes.get(GuideBook.mixRecipe(metal));
+            layout.keep(LINE + 4 + (mix == null ? 0 : recipeHeight(mix) + 8)); // the name stays with its mix
+            layout.place(LINE + 4, y -> new HeadingLine(Component.translatable("metal.metallurgia." + metal.id()), y));
+            if (mix != null) layout.place(recipeHeight(mix) + 8, y -> new RecipeElement(mix, y));
+            layout.text(Component.translatable("guide.metallurgia.fusion.crucible",
+                    com.metallurgia.forge.Crucibles.meltingPoint(registries, metal), Component.translatable(fusion.catalyst().getDescriptionId())));
+            layout.y += 3;
+            // Its armor, weapons, scepter and shield as bench recipes, each once known (same rules as every metal).
+            if (ForgedStats.stats(registries, metal) != null) {
+                List<ForgedKind> kinds = new ArrayList<>(com.metallurgia.forging.Fusions.ARMOR);
+                kinds.addAll(fusion.weapons());
+                kinds.addAll(com.metallurgia.forging.Fusions.GEAR);
+                for (ForgedKind kind : kinds) placeKnownIn(layout, kind, metal);
+            }
+        }
+        if (hidden) {
+            layout.y += 4;
+            layout.text(Component.translatable("guide.metallurgia.fusion.unknown").withColor(LOCKED_COLOR).withStyle(ChatFormatting.ITALIC));
+        }
+    }
+
+    /** Bench recipes of bows, crossbows and arrows, in the usual metals (their parts drawn with the real pieces). */
+    private void layoutBench(Layout layout, List<java.util.function.Supplier<net.minecraft.world.item.Item>> items) {
+        if (minecraft.level == null) return;
+        assemblyIntro(layout);
+        var registries = minecraft.level.registryAccess();
+        for (var supplier : items) {
+            net.minecraft.world.item.Item result = supplier.get();
+            AssemblyRecipe recipe = com.metallurgia.guide.GuideRecipes.recipe(registries, result);
+            if (recipe == null) continue;
+            List<List<Cell>> variants = new ArrayList<>();
+            List<ItemStack> results = new ArrayList<>();
+            for (Metal metal : shownMetals()) {
+                ItemStack stack = new ItemStack(result, recipe.count());
+                if (result instanceof com.metallurgia.forging.ForgedArrowItem) com.metallurgia.forging.ForgedArrowItem.setMetal(stack, metal);
+                else com.metallurgia.forging.ForgedBows.apply(stack, metal, 30, registries);
+                List<Cell> cells = assemblyCells(result, metal);
+                if (cells.isEmpty()) continue;
+                variants.add(cells);
+                results.add(stack);
+            }
+            if (variants.isEmpty()) continue;
+            layout.y += 2;
+            placeAssembly(layout, Component.translatable(result.getDescriptionId()), result, variants, results);
         }
     }
 

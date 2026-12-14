@@ -4,14 +4,91 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged/boots_icon",
-          "tints": [
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged/boots_icon",
+            "tints": [
+              {
+                "type": "minecraft:custom_model_data",
+                "default": 10526880
+              }
+            ]
+          },
+          "property": "minecraft:component",
+          "component": "metallurgia:cast_metal",
+          "cases": [
             {
-              "type": "minecraft:custom_model_data",
-              "default": 10526880
+              "when": "cindrite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/cindrite/boots"
+              }
+            },
+            {
+              "when": "basaltium",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/basaltium/boots"
+              }
+            },
+            {
+              "when": "magmarite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/magmarite/boots"
+              }
+            },
+            {
+              "when": "crimsonite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/crimsonite/boots"
+              }
+            },
+            {
+              "when": "warpite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/warpite/boots"
+              }
+            },
+            {
+              "when": "lamentite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/lamentite/boots"
+              }
+            },
+            {
+              "when": "pyrolite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/pyrolite/boots"
+              }
+            },
+            {
+              "when": "necrosite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/necrosite/boots"
+              }
+            },
+            {
+              "when": "spectrite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/spectrite/boots"
+              }
+            },
+            {
+              "when": "tartarite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/tartarite/boots"
+              }
             }
-          ]
+          ],
+          "type": "minecraft:select"
         },
         "when": "gui"
       }

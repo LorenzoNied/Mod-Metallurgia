@@ -18,14 +18,17 @@ final class CapeClothPose {
   return node.centerY()>=15.4F?2:node.centerY()>=8.2F?1:0;
  }
  static void apply(List<CosmeticFitPose.Node> nodes,HumanoidRenderState state,float anchor,float fold,float minZ){
+  apply(nodes,state,anchor,fold,minZ,false);
+ }
+ static void apply(List<CosmeticFitPose.Node> nodes,HumanoidRenderState state,float anchor,float fold,float minZ,boolean fitted){
   float speed=Math.min(1,Math.abs(state.walkAnimationSpeed)*2.5F);
   float gait=state.ageInTicks*.48F,wind=state.ageInTicks*.055F,s=(float)Math.sin(fold),c=(float)Math.cos(fold);
   DELTA[0].identity();TURN[0].identity();
   for(int k=1;k<4;k++){
-   float x=.012F*k+speed*(.035F+k*.012F+(.024F+k*.009F)*(float)Math.sin(gait-k*.65F));
-   x+=(float)Math.sin(wind-k*.8F)*.004F*(state.isFallFlying?2:1);
+   float x=(fitted?0:.012F*k)+speed*(.035F+k*.012F+(.024F+k*.009F)*(float)Math.sin(gait-k*.65F));
+   x+=(float)Math.sin(wind-k*.8F)*(fitted?.001F:.004F)*(state.isFallFlying?2:1);
    float sway=speed*.018F*(float)Math.sin(gait*.5F-k*.9F);
-   float y=Y[k]-1,z=Z[k]-minZ;PIVOT.set(0,1+y*c-z*s,anchor+y*s+z*c);
+   float hinge=fitted?3:1,y=Y[k]-hinge,z=(fitted?4.1F+Math.max(0,Y[k]-3)*.1F:Z[k])-minZ;PIVOT.set(0,hinge+y*c-z*s,anchor+y*s+z*c);
    DELTA[k].set(DELTA[k-1]).translate(PIVOT).rotateX(x).rotateZ(sway).translate(-PIVOT.x,-PIVOT.y,-PIVOT.z);
    DELTA[k].getUnnormalizedRotation(TURN[k]);
   }

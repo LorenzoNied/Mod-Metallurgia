@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "metallurgia:item/accessory_armor_wings_ascendite"
-  }
-}
+{"parent":"minecraft:item/generated","textures":{"layer0":"metallurgia:item/accessory_armor_wings_ascendite"}}

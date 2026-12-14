@@ -10,6 +10,7 @@ import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModItems;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -26,7 +27,7 @@ import net.minecraft.world.item.Items;
  */
 public final class GuideBook {
     public sealed interface Block permits Heading, Text, Recipe, Diagram, Image, Showcase, Assembly, Animation, Note, MaterialPage, Progress, Locked,
-            Recipes, AlloyHints, GemRecipes, WingRecipes, Crafts {}
+            Recipes, AlloyHints, FusionRecipes, BenchRecipes, GemRecipes, WingRecipes, Crafts {}
 
     /** A smith's note written by hand in the margin: it shows once the player reaches that smith level ("guide.metallurgia.note.&lt;key&gt;"). */
     public record Note(String key, int level) implements Block {}
@@ -48,6 +49,15 @@ public final class GuideBook {
 
     /** The player's crafts and their levels. */
     public record Crafts() implements Block {}
+
+    /**
+     * The fusions, each once the player has found both of its materials (or made it): the mix recipe, the crucible
+     * (heat and catalyst) and the 4 armor pieces and 3 weapons it makes. The others are one "???" line.
+     */
+    public record FusionRecipes() implements Block {}
+
+    /** Bench recipes of items that are not forged kinds (bows, crossbows, arrows), drawn in the usual metals. */
+    public record BenchRecipes(List<Supplier<Item>> items) implements Block {}
 
     /** How much of the manual the player has filled: materials found, chapters open. */
     public record Progress() implements Block {}
@@ -221,8 +231,10 @@ public final class GuideBook {
             chapter("mark", () -> new ItemStack(Items.NAME_TAG), text("mark.1"), animation("anim_masterwork", 3, 49, 53), text("mark.2"), text("mark.variation")),
             chapter("combat", () -> ModItems.FORGED.get(ForgedKind.LONGSWORD).toStack(), text("combat.1"), text("combat.2"), note("combat", 5)),
             chapter("skills", () -> ModItems.FORGED.get(ForgedKind.KATANA).toStack(), text("skills.1"), text("skills.2"), text("skills.3"), text("skills.5"), text("skills.6"), text("skills.7")),
-            chapter("arrows", () -> ModItems.FORGED_ARROW.toStack(), text("arrows.1"), animation("anim_arrows", 3, 105, 71), text("arrows.2"), text("arrows.3")),
-            chapter("archery", () -> ModItems.FORGED_BOW.toStack(), text("archery.1"), animation("anim_archery", 3, 64, 68), recipe("archery_bench"), text("archery.2")),
+            chapter("arrows", () -> ModItems.FORGED_ARROW.toStack(), text("arrows.1"), animation("anim_arrows", 3, 105, 71), text("arrows.2"), text("arrows.3"),
+                    new BenchRecipes(List.of(() -> ModItems.FORGED_ARROW.get()))),
+            chapter("archery", () -> ModItems.FORGED_BOW.toStack(), text("archery.1"), animation("anim_archery", 3, 64, 68), recipe("archery_bench"), text("archery.2"),
+                    new BenchRecipes(List.of(() -> ModItems.FORGED_BOW.get(), () -> ModItems.FORGED_CROSSBOW.get()))),
             chapter("chainmail", () -> ModItems.FORGED.get(ForgedKind.MAIL_SHIRT).toStack(), text("chainmail.1"), animation("anim_chainmail", 3, 72, 66), recipe("drawplate"),
                     text("chainmail.2")),
             chapter("gems", () -> ModItems.GEMS.get(com.metallurgia.metal.Metal.RUBY).toStack(), text("gems.0"), text("gems.1"), recipe("lapidary_table"), recipe("chisel"),
@@ -237,7 +249,8 @@ public final class GuideBook {
                     text("legendary.1"), animation("anim_legendary", 4, 94, 79), text("legendary.2"), note("legendary", 28),
                     new Recipes(GuideRecipes.kinds(GuideRecipes.Family.FANTASY))),
             chapter("fusions", () -> ModItems.INGOTS.get(Metal.CATACLYSMITE).toStack(),
-                    text("fusions.1"), text("fusions.2"), text("fusions.3"), text("fusions.4"), text("fusions.5"), text("fusions.6"), text("fusions.armor"), text("fusions.armor.2"), text("fusions.gear")),
+                    text("fusions.1"), text("fusions.2"), text("fusions.3"), text("fusions.4"), text("fusions.5"), text("fusions.6"), text("fusions.armor"), text("fusions.armor.2"), text("fusions.gear"),
+                    text("fusions.mix"), new FusionRecipes()),
             chapter("cosmetics", () -> ModItems.ACCESSORIES.get(com.metallurgia.accessory.AccessoryEffect.ARMOR_CAPE_GOLD).toStack(),
                     text("cosmetics.1"), text("cosmetics.2"), recipe("accessory_armor_hair_cobalt"), recipe("accessory_armor_cape_gold"),
                     text("cosmetics.3"), text("cosmetics.4"), new WingRecipes(),
@@ -247,7 +260,7 @@ public final class GuideBook {
                     text("decor.specimens"), recipe("amethyst_specimen"), recipe("amethyst_showcase")),
             chapter("display", () -> com.metallurgia.registry.ModDisplay.ITEMS.get("oak_katana_rack").toStack(),
                     text("display.1"), animation("anim_display", 5, 72, 72), text("display.2"), text("display.3"), recipe("mannequin"), text("display.4"), recipe("oak_ingot_shelf"),
-                    recipe("oak_wall_mount"), recipe("oak_katana_rack"), recipe("oak_armory_rack"), recipe("display_case"), recipe("stone_pedestal")),
+                    recipe("oak_wall_mount"), recipe("oak_katana_rack"), recipe("oak_armory_rack"), recipe("display_case"), recipe("horizontal_display_case"), recipe("stone_pedestal")),
             chapter("recycling", () -> new ItemStack(Items.IRON_PICKAXE), text("recycling.1")),
             chapter("all_recipes", () -> ModItems.METALWORKING_TABLE.toStack(),
                     text("all_recipes.1"),
@@ -269,6 +282,12 @@ public final class GuideBook {
         for (Chapter chapter : CHAPTERS) {
             for (Block block : chapter.blocks()) {
                 if (block instanceof Recipe recipe && !ids.contains(recipe.id())) ids.add(recipe.id());
+                if (block instanceof FusionRecipes) { // the mix of each fusion (Metalworking Table)
+                    for (var fusion : com.metallurgia.forging.Fusions.all()) {
+                        Identifier id = mixRecipe(fusion.result());
+                        if (!ids.contains(id)) ids.add(id);
+                    }
+                }
             }
         }
         return ids;
@@ -292,6 +311,11 @@ public final class GuideBook {
 
     private static Animation animation(String name, int frames, int width, int height) {
         return new Animation(name, frames, width, height);
+    }
+
+    /** The Metalworking Table recipe of a fusion's mix. */
+    public static Identifier mixRecipe(Metal fusion) {
+        return Identifier.fromNamespaceAndPath(Metallurgia.MODID, fusion.id() + "_mix");
     }
 
     private static Recipe recipe(String path) {

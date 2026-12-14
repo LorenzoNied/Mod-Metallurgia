@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "metallurgia:block/tungsten_carbide_block"
+    "all": "metallurgia:block/mineral_v51/storage/tungsten_carbide"
   }
 }

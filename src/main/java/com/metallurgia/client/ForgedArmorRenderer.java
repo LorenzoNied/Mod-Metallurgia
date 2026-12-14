@@ -54,25 +54,45 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
 public final class ForgedArmorRenderer implements ArmorRenderer {
     private record Motion(String axis, float amplitude, float speed, float phase) { }
     private record Plate(String slot, String part, String name, float[] from, float[] to,
-                         String material, float[] origin, float[] rotation, int u, int v, Motion motion, float inflate, boolean mirror, boolean uvFloor, float uvDensity, float[][] uvFaces, boolean tapered, boolean taperMin,int[] glowUv,float[][] glowFaces,int wingSide,int wingSegment) { }
+                         String material, float[] origin, float[] rotation, int u, int v, Motion motion, float inflate, boolean mirror, boolean uvFloor, float uvDensity, float[][] uvFaces, boolean tapered, boolean taperMin,int[] glowUv,float[][] glowFaces,int wingSide,int wingSegment,float[][] panel) { }
     private record Design(List<Plate> plates, Map<String, List<Plate>> variants,
                           int width, int height, float uvScale, int frames, int ticksPerFrame, boolean uvAbsolute,int glowWidth,int glowHeight,boolean compactGlow,String texture,String framePrefix,String cosmeticCategory,java.util.Set<String> dyeMaterials,Map<Integer,float[][]> wingJoints,String sourceMetal) { }
     private final EquipmentLayerRenderer equipment;
-    private final Map<Metal, Design> designs = new EnumMap<>(Metal.class);
-    private final Map<Metal, Identifier[]> frames = new EnumMap<>(Metal.class);
-    private final Map<Metal,Map<String,String[]>> keys=new EnumMap<>(Metal.class);
-    private final Map<String,CachedLayers> layers=new HashMap<>();
+    /*
+     * Fabric makes one renderer per armor item (15 of them), so the designs are kept here, shared by all, and each
+     * one is read only the first time its metal is drawn (a design is ~1 MB of JSON; reading all 56 for each of the
+     * 15 renderers froze the game for seconds on every resource reload). Emptied on resource reload.
+     */
+    private static final Map<Metal, java.util.Optional<Design>> designs = new EnumMap<>(Metal.class);
+    private static final Map<Metal, Identifier[]> frames = new EnumMap<>(Metal.class);
+    private static final Map<Metal,Map<String,String[]>> keys=new EnumMap<>(Metal.class);
+    private static final Map<String,CachedLayers> layers=new HashMap<>();
 
 
     public ForgedArmorRenderer(EntityRendererProvider.Context context) {
         equipment = context.getEquipmentRenderer();
         ArmorSkinCoverage.ensureLoaded(context.getResourceManager());
         CosmeticFitPose.ensureLoaded(context.getResourceManager());
-        // Fabric rebuilds the factory on resource reload, invalidating textures and geometry together.
-        for (Metal metal : Metal.values()) if (metal.hasFluid() || metal.isGem()) {
+        // Fabric rebuilds the renderers on resource reload: the designs are read again, when first drawn.
+        clearDesigns();
+    }
+
+    private static void clearDesigns() {
+        designs.clear();
+        frames.clear();
+        keys.clear();
+        layers.clear();
+    }
+
+    /** A metal's armor design, read the first time it is needed (null: none, the default equipment model is drawn). */
+    private static Design design(Metal metal) {
+        var known = designs.get(metal);
+        if (known != null) return known.orElse(null);
+        Design design = null;
+        if (metal.hasFluid() || metal.isGem()) {
             try {
-                Design design = read(context.getResourceManager(), metal);
-                designs.put(metal, design);keys.put(metal,new HashMap<>());
+                design = read(net.minecraft.client.Minecraft.getInstance().getResourceManager(), metal);
+                keys.put(metal, new HashMap<>());
                 Identifier[] images = new Identifier[design.frames()];
                 for (int i = 0; i < images.length; i++) images[i] = id("textures/entity/armor_fx_v4/" + metal.id() + "/" + i + ".png");
                 frames.put(metal, images);
@@ -80,13 +100,15 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
                 Metallurgia.LOGGER.warn("Could not load armor appearance for {}; using its default equipment model", metal.id(), error);
             }
         }
+        designs.put(metal, java.util.Optional.ofNullable(design)); // a missing design is not looked for again until the next reload
+        return design;
     }
 
     public static void register() {
         Metallurgia.LOGGER.info("ARMOR_VISUAL_REVISION prints-oni-wing-waist-v2");
         net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(net.minecraft.server.packs.PackType.CLIENT_RESOURCES).registerReloadListener(id("armor_profiles"),new net.minecraft.server.packs.resources.SimplePreparableReloadListener<Boolean>() {
             @Override protected Boolean prepare(ResourceManager resources,net.minecraft.util.profiling.ProfilerFiller profiler){return true;}
-            @Override protected void apply(Boolean prepared,ResourceManager resources,net.minecraft.util.profiling.ProfilerFiller profiler){ArmorSkinCoverage.reload(resources);CosmeticFitPose.reload(resources);}
+            @Override protected void apply(Boolean prepared,ResourceManager resources,net.minecraft.util.profiling.ProfilerFiller profiler){ArmorSkinCoverage.reload(resources);CosmeticFitPose.reload(resources);clearDesigns();}
         });
         ForgedVisualCycle.register();
         Item[] items = Arrays.stream(ForgedKind.values())
@@ -106,7 +128,7 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
         boolean baby = state.isBaby && state.entityType != EntityTypes.ARMOR_STAND;
         var type = baby ? EquipmentClientInfo.LayerType.HUMANOID_BABY
                 : slot == EquipmentSlot.LEGS ? EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS : EquipmentClientInfo.LayerType.HUMANOID;
-        Design design = designs.get(metal);
+        Design design = design(metal);
         if (design == null || !(stack.getItem() instanceof ForgedItem forged)) {
             equipment.renderLayers(type, equippable.assetId().orElseThrow(), contextModel, state,
                     stack, poses, collector, light, state.outlineColor);
@@ -154,7 +176,7 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
             if(glow!=null&&glowSlots.contains(slot)){int frame=Math.floorMod((int)Math.floor(state.ageInTicks/ticksPerFrame),frames.length);collector.order(5).submitModel(glow.get(slot),state,pose,RenderTypes.entityTranslucentEmissive(frames[frame]),15728880,OverlayTexture.NO_OVERLAY,-1,null,state.outlineColor);}
         }
     }
-    private static Plate glowPlate(Plate p){return new Plate(p.slot(),p.part(),p.name(),p.from(),p.to(),p.material(),p.origin(),p.rotation(),p.glowUv()[0],p.glowUv()[1],p.motion(),p.inflate(),p.mirror(),p.uvFloor(),p.uvDensity(),p.glowFaces(),p.tapered(),p.taperMin(),p.glowUv(),p.glowFaces(),p.wingSide(),p.wingSegment());}
+    private static Plate glowPlate(Plate p){return new Plate(p.slot(),p.part(),p.name(),p.from(),p.to(),p.material(),p.origin(),p.rotation(),p.glowUv()[0],p.glowUv()[1],p.motion(),p.inflate(),p.mirror(),p.uvFloor(),p.uvDensity(),p.glowFaces(),p.tapered(),p.taperMin(),p.glowUv(),p.glowFaces(),p.wingSide(),p.wingSegment(),p.panel());}
     private static Design glowDesign(Design d){return new Design(d.plates(),d.variants(),d.glowWidth(),d.glowHeight(),d.uvScale(),d.frames(),d.ticksPerFrame(),d.uvAbsolute(),d.glowWidth(),d.glowHeight(),true,d.texture(),d.framePrefix(),d.cosmeticCategory(),d.dyeMaterials(),d.wingJoints(),d.sourceMetal());}
     private static float[][] glowFaces(JsonObject p){if(!p.has("emissive_uv_faces"))return null;var holder=new JsonObject();holder.add("uv_faces",p.get("emissive_uv_faces"));return PixelUvMapper.read(holder);}
     private static int[] glowUv(JsonObject p){return p.has("emissive_uv")?new int[]{p.getAsJsonArray("emissive_uv").get(0).getAsInt(),p.getAsJsonArray("emissive_uv").get(1).getAsInt()}:null;}
@@ -215,7 +237,7 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
                     from, to, p.get("material").getAsString(), vector(p, "origin"), vector(p, "rotation"),
                     p.getAsJsonArray("uv").get(0).getAsInt(), p.getAsJsonArray("uv").get(1).getAsInt(), motion,
                     p.has("inflate") ? p.get("inflate").getAsFloat() : 0F,
-                    p.has("mirror") && p.get("mirror").getAsBoolean(), p.has("uv_floor") && p.get("uv_floor").getAsBoolean(), p.has("uv_density") ? p.get("uv_density").getAsFloat() : 1F, PixelUvMapper.read(p),p.has("shape") && p.get("shape").getAsString().equals("hair_taper"),p.has("taper_min") && p.get("taper_min").getAsBoolean(),glowUv(p),glowFaces(p),p.has("wing_side")?p.get("wing_side").getAsInt():0,p.has("wing_segment")?p.get("wing_segment").getAsInt():-1));
+                    p.has("mirror") && p.get("mirror").getAsBoolean(), p.has("uv_floor") && p.get("uv_floor").getAsBoolean(), p.has("uv_density") ? p.get("uv_density").getAsFloat() : 1F, PixelUvMapper.read(p),p.has("shape") && p.get("shape").getAsString().equals("hair_taper"),p.has("taper_min") && p.get("taper_min").getAsBoolean(),glowUv(p),glowFaces(p),p.has("wing_side")?p.get("wing_side").getAsInt():0,p.has("wing_segment")?p.get("wing_segment").getAsInt():-1,WingPanelMesh.read(p)));
         }
         return List.copyOf(result);
     }
@@ -285,8 +307,10 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
     private static final class AnimatedArmorModel extends HumanoidModel<HumanoidRenderState> {
         private final MotionAnimator animator=new MotionAnimator();
         private final List<FlexibleWingPose.Joint> wingJoints=new ArrayList<>();
+        private final List<WingPanelMesh.FlexCube> wingPanels=new ArrayList<>();
         private final List<ModelPart> voidRearSkirt=new ArrayList<>();
         private final List<ModelPart> coveredBackNodes=new ArrayList<>();
+        private final List<ModelPart> integratedWingNodes=new ArrayList<>();
         private final List<CosmeticFitPose.Node> fitNodes=new ArrayList<>();
         private final List<ModelPart> bannerNodes=new ArrayList<>();
         private final String cosmeticCategory,sourceMetal;
@@ -327,7 +351,10 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
             super(root);
             waist=root.getChild("waist");cosmeticCategory=design.cosmeticCategory();sourceMetal=design.sourceMetal();
             float min=Float.POSITIVE_INFINITY;
-            if("cape".equals(cosmeticCategory))for(var p:plates){
+            // All render passes of a fusion mantle share the same rear reference.
+            // Computing it per subset buries embroidery/glow inside the dyed cloth.
+            var capeReference="cape".equals(cosmeticCategory)&&design.plates().stream().anyMatch(p->p.name().startsWith("cape60_"))?design.plates():plates;
+            if("cape".equals(cosmeticCategory))for(var p:capeReference){
                 if(p.name().contains("fixed_")||p.name().contains("adaptive_link")||p.name().contains("clasp")||p.name().contains("mount")||p.name().contains("bridge")||p.name().contains("hinge")||p.name().contains("fur"))continue;
                 var rot=new Quaternionf().rotationZYX((float)Math.toRadians(p.rotation()[2]),(float)Math.toRadians(p.rotation()[1]),(float)Math.toRadians(p.rotation()[0]));var point=new Vector3f();
                 for(int mask=0;mask<8;mask++){
@@ -350,6 +377,7 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
                 if (!parent.hasChild(p.name())) continue;
                 var child=parent.getChild(p.name());
                 if(p.name().contains("sashimono"))bannerNodes.add(child);
+                if(p.name().contains("wing55_"))integratedWingNodes.add(child);
                 if(p.part().equals("waist")&&(p.name().contains("void_U_rear_skirt")||p.name().contains("void_rear_skirt_")||p.name().contains("void_U_corner_join")||p.name().contains("void_U_hem")))voidRearSkirt.add(child);
                 if(cosmeticCategory==null&&p.part().equals("body")&&(p.name().contains("dorsal_spur")||p.name().contains("dorsal_spine")||p.name().contains("back_spike")||p.name().contains("spinal_blade")))coveredBackNodes.add(child);
                 if(cosmeticCategory!=null){
@@ -363,7 +391,10 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
                 }
                 if (p.uvFaces()!=null) PixelUvMapper.apply(child,p.from(),p.to(),p.u(),p.v(),p.uvDensity(),p.uvFaces(),design.width(),design.height());
                 else if (p.uvFloor() || p.uvDensity()!=1F) restoreSourceUv(child,p,design);
-                if(p.tapered())HairTipMesh.apply(child,design.width(),design.height(),p.taperMin());HairTipMesh.retainAuthoredMesh(child);
+                if(p.tapered())HairTipMesh.apply(child,design.width(),design.height(),p.taperMin());
+                if(p.panel()!=null)WingPanelMesh.apply(child,p.panel(),p.from(),p.to(),p.origin(),p.u(),p.v(),design.width(),design.height(),p.name().startsWith("wing67_")&&p.wingSegment()>=0);
+                HairTipMesh.retainAuthoredMesh(child);
+                WingPanelMesh.collect(child,wingPanels);
                 if(p.motion()!=null&&!(p.wingSegment()>=0&&p.motion().axis().equals("wing"))){var m=p.motion();animator.add(child,m.axis(),m.amplitude(),m.speed(),m.phase());}
             }
         }
@@ -384,10 +415,15 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
             waist.z=(leftLeg.z+rightLeg.z)*.5F;
             waist.setRotation(0,0,0);
             animator.apply(state.ageInTicks);
-            FlexibleWingPose.apply(wingJoints,state);
+            if("wings".equals(cosmeticCategory)&&!wingPanels.isEmpty()){
+                float flight=FusionWingPose.apply(wingJoints,state);
+                WingPanelMesh.flex(wingPanels,state.ageInTicks,flight);
+            }else if("wings".equals(cosmeticCategory)&&fitNodes.stream().anyMatch(n->n.name().startsWith("wing66_")))FusionWingPose.apply(wingJoints,state);
+            else FlexibleWingPose.apply(wingJoints,state);
             VoidRearSkirtPose.apply(voidRearSkirt,rightLeg,leftLeg);
             CosmeticFitPose.apply(this,waist,state,cosmeticCategory,sourceMetal,fitNodes,capeMinZ);
             if(!coveredBackNodes.isEmpty()){boolean show=!CosmeticFitPose.cosmeticEquipped(state,com.metallurgia.accessory.Accessories.CAPE_SLOT);for(var part:coveredBackNodes)part.visible=show;}
+            if(!integratedWingNodes.isEmpty()){boolean show=!CosmeticFitPose.wingEquipped(state);for(var part:integratedWingNodes)part.visible=show;}
             if(!bannerNodes.isEmpty()){boolean show=!CosmeticFitPose.hairEquipped(state)&&!CosmeticFitPose.cosmeticEquipped(state,com.metallurgia.accessory.Accessories.CAPE_SLOT);for(var part:bannerNodes)part.visible=show;}
         }
     }

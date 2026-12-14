@@ -4,18 +4,95 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged/leggings_icon",
-          "tints": [
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged/leggings_icon",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "default": 10526880
+              }
+            ]
+          },
+          "property": "minecraft:component",
+          "component": "metallurgia:cast_metal",
+          "cases": [
             {
-              "type": "minecraft:constant",
-              "value": -1
+              "when": "cindrite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/cindrite/leggings"
+              }
             },
             {
-              "type": "minecraft:custom_model_data",
-              "default": 10526880
+              "when": "basaltium",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/basaltium/leggings"
+              }
+            },
+            {
+              "when": "magmarite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/magmarite/leggings"
+              }
+            },
+            {
+              "when": "crimsonite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/crimsonite/leggings"
+              }
+            },
+            {
+              "when": "warpite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/warpite/leggings"
+              }
+            },
+            {
+              "when": "lamentite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/lamentite/leggings"
+              }
+            },
+            {
+              "when": "pyrolite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/pyrolite/leggings"
+              }
+            },
+            {
+              "when": "necrosite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/necrosite/leggings"
+              }
+            },
+            {
+              "when": "spectrite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/spectrite/leggings"
+              }
+            },
+            {
+              "when": "tartarite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/tartarite/leggings"
+              }
             }
-          ]
+          ],
+          "type": "minecraft:select"
         },
         "when": "gui"
       }

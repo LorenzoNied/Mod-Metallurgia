@@ -120,6 +120,8 @@ public final class Crucibles {
         if (stack.isEmpty() || stack.getItem() instanceof BlockItem || isCrucible(stack)) return null;
         Melt component = componentMelting(stack, level.registryAccess());
         if (component != null) return component;
+        var mix = com.metallurgia.forging.Fusions.mixOf(stack); // a fusion mix: both materials, melting at the fusion's heat
+        if (mix != null) return new Melt(mix.result(), com.metallurgia.forging.Fusions.MIX_SHARE * 2);
         Metal crystal = com.metallurgia.forging.Fusions.crystalOf(stack);
         if (crystal != null) return new Melt(crystal, 90); // the six crystals: only for a fusion
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
@@ -244,7 +246,13 @@ public final class Crucibles {
             if (progress >= meltTicks(solid.amount(), above)) {
                 progress = 0;
                 solids.remove(meltable);
-                liquid.merge(solid.metal(), solid.amount(), Integer::sum);
+                var mix = com.metallurgia.forging.Fusions.mixOf(solid.stack());
+                if (mix != null) { // a fusion mix turns into its two materials, half and half; mixAlloys makes the fusion
+                    liquid.merge(mix.a(), solid.amount() / 2, Integer::sum);
+                    liquid.merge(mix.b(), solid.amount() - solid.amount() / 2, Integer::sum);
+                } else {
+                    liquid.merge(solid.metal(), solid.amount(), Integer::sum);
+                }
                 if (solid.raw() && ++slag >= 4) { // raw ore is dirty: its slag rises out of the crucible
                     slag -= 4;
                     Block.popResource(level, pos.above(), ModItems.SLAG.toStack());

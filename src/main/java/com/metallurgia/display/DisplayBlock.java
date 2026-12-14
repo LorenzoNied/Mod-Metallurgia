@@ -5,6 +5,13 @@ import java.util.Map;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.storage.loot.LootParams;
+import java.util.List;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
@@ -39,14 +46,25 @@ import org.jspecify.annotations.Nullable;
  */
 public class DisplayBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<DisplayPart> PART = EnumProperty.create("rack_part", DisplayPart.class);
+    public static final BooleanProperty LINKED = BooleanProperty.create("linked");
+    private static final VoxelShape OAK_BAY = Shapes.or(Block.box(0, 0, 6.5, 16, 3.08, 16),
+            Block.box(0, 3, 12, 16, 16, 16));
     private final DisplayType type;
+    private final boolean wideOak;
     private final Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
 
     public DisplayBlock(Properties properties, DisplayType type) {
+        this(properties, type, false);
+    }
+
+    public DisplayBlock(Properties properties, DisplayType type, boolean wideOak) {
         super(properties);
         this.type = type;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-        for (Direction dir : Direction.Plane.HORIZONTAL) shapes.put(dir, rotate(type.northShape, dir));
+        this.wideOak = wideOak;
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
+                .setValue(PART, DisplayPart.CENTER).setValue(LINKED, false));
+        for (Direction dir : Direction.Plane.HORIZONTAL) shapes.put(dir, rotate(wideOak ? OAK_BAY : type.northShape, dir));
     }
 
     public DisplayType type() {
@@ -55,7 +73,7 @@ public class DisplayBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, PART, LINKED);
     }
 
     @Override
@@ -65,7 +83,85 @@ public class DisplayBlock extends BaseEntityBlock {
             if (face.getAxis().isVertical()) return null; // only on the side of a block
             return defaultBlockState().setValue(FACING, face);
         }
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        if (wideOak && !hasBaySpace(context.getLevel(), context.getClickedPos(), state)) return null;
+        return state;
+    }
+
+    public boolean wideOak() { return wideOak; }
+
+    private static BlockPos bay(BlockPos pos, BlockState state, int offset) {
+        return pos.relative(state.getValue(FACING).getClockWise(), offset);
+    }
+
+    private static BlockPos center(BlockPos pos, BlockState state) {
+        return bay(pos, state, -state.getValue(PART).offset);
+    }
+
+    private boolean matches(BlockState other, BlockState state, DisplayPart part) {
+        return other.is(this) && other.getValue(PART) == part && other.getValue(FACING) == state.getValue(FACING);
+    }
+
+    private boolean hasBaySpace(Level level, BlockPos pos, BlockState state) {
+        for (DisplayPart part : new DisplayPart[]{DisplayPart.LEFT, DisplayPart.RIGHT}) {
+            BlockPos neighbor = bay(pos, state, part.offset);
+            if (!level.getWorldBorder().isWithinBounds(neighbor) || !level.hasChunkAt(neighbor)) return false;
+            BlockState there = level.getBlockState(neighbor);
+            if (!matches(there, state, part) && (!there.canBeReplaced() || !there.getFluidState().isEmpty()
+                    || there.hasBlockEntity())) return false;
+        }
+        return true;
+    }
+
+    /** An old rack is expanded on its first interaction, provided both sides are clear. */
+    private void linkBays(Level level, BlockPos pos, BlockState state) {
+        if (!wideOak || level.isClientSide() || state.getValue(LINKED) || !hasBaySpace(level, pos, state)) return;
+        BlockState linked = state.setValue(LINKED, true);
+        // Suppress shape checks during assembly, then publish a complete rack to the neighbors.
+        int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+        for (DisplayPart part : new DisplayPart[]{DisplayPart.LEFT, DisplayPart.RIGHT})
+            level.setBlock(bay(pos, state, part.offset), linked.setValue(PART, part), flags);
+        level.setBlock(pos, linked, Block.UPDATE_ALL);
+        level.updateNeighborsAt(bay(pos, state, -1), this);
+        level.updateNeighborsAt(bay(pos, state, 1), this);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        linkBays(level, pos, state);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks,
+                                     BlockPos pos, Direction direction, BlockPos neighborPos,
+                                     BlockState neighbor, RandomSource random) {
+        if (wideOak && state.getValue(LINKED)) {
+            Direction right = state.getValue(FACING).getClockWise();
+            DisplayPart part = state.getValue(PART);
+            if (part == DisplayPart.CENTER) {
+                DisplayPart expected = direction == right ? DisplayPart.RIGHT :
+                        direction == right.getOpposite() ? DisplayPart.LEFT : null;
+                if (expected != null && !matches(neighbor, state, expected)) return Blocks.AIR.defaultBlockState();
+            } else if (direction == (part == DisplayPart.LEFT ? right : right.getOpposite())
+                    && !matches(neighbor, state, DisplayPart.CENTER)) return Blocks.AIR.defaultBlockState();
+        }
+        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighbor, random);
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return wideOak && state.getValue(PART) != DisplayPart.CENTER ? List.of() : super.getDrops(state, params);
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (wideOak && state.getValue(PART) != DisplayPart.CENTER && !level.isClientSide() && player.isCreative()) {
+            BlockPos anchor = center(pos, state);
+            if (matches(level.getBlockState(anchor), state, DisplayPart.CENTER))
+                level.setBlock(anchor, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+        }
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
@@ -82,12 +178,20 @@ public class DisplayBlock extends BaseEntityBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new DisplayBlockEntity(pos, state);
+        return wideOak && state.getValue(PART) != DisplayPart.CENTER ? null : new DisplayBlockEntity(pos, state);
     }
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
+        if (wideOak && state.getValue(PART) != DisplayPart.CENTER) {
+            BlockPos anchor = center(pos, state);
+            BlockState master = level.getBlockState(anchor);
+            return matches(master, state, DisplayPart.CENTER) ? useItemOn(stack, master, level, anchor, player, hand, hit) : InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+        linkBays(level, pos, state);
+        if (wideOak && !level.getBlockState(pos).getValue(LINKED) && slotAt(state, pos, hit.getLocation()) != 1)
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof DisplayBlockEntity display)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (type.stacking() && !isIngot(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND; // the shelf only takes ingots
         int slot = type.stacking() ? display.firstEmpty(type.slots) : slotAt(state, pos, hit.getLocation());
@@ -102,6 +206,12 @@ public class DisplayBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (wideOak && state.getValue(PART) != DisplayPart.CENTER) {
+            BlockPos anchor = center(pos, state);
+            BlockState master = level.getBlockState(anchor);
+            return matches(master, state, DisplayPart.CENTER) ? useWithoutItem(master, level, anchor, player, hit) : InteractionResult.PASS;
+        }
+        linkBays(level, pos, state);
         if (!(level.getBlockEntity(pos) instanceof DisplayBlockEntity display)) return InteractionResult.PASS;
         int slot = type.stacking() ? display.lastFilled(type.slots) : slotAt(state, pos, hit.getLocation());
         if (player.isShiftKeyDown() && type.rotatable) {
@@ -110,6 +220,12 @@ public class DisplayBlock extends BaseEntityBlock {
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
+        }
+        // Keep the former fourth item's data and let players retrieve it after upgrading.
+        if (wideOak && player.isShiftKeyDown()) {
+            if (!display.item(3).isEmpty()) slot = 3;
+            else if (!level.getBlockState(pos).getValue(LINKED) && display.item(slot).isEmpty())
+                slot = display.lastFilled(3);
         }
         if (slot < 0 || display.item(slot).isEmpty()) return InteractionResult.PASS;
         if (!level.isClientSide()) {
@@ -135,7 +251,7 @@ public class DisplayBlock extends BaseEntityBlock {
             case WEST -> 1 - z;
             default -> x;
         };
-        return type.slotAt(lx, y);
+        return wideOak ? Math.max(0, Math.min(2, (int)Math.floor(lx + 1))) : type.slotAt(lx, y);
     }
 
     /** Turns a north-facing shape to face the given direction. */

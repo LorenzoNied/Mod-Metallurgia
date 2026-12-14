@@ -1,7 +1,7 @@
 {
-  "parent": "metallurgia:block/ore_template",
+  "parent": "metallurgia:block/mineral_v51/ore",
   "textures": {
     "base": "minecraft:block/deepslate",
-    "overlay": "metallurgia:block/ore_overlay/deepslate_platinum"
+    "overlay": "metallurgia:block/mineral_v51/ores/platinum"
   }
 }

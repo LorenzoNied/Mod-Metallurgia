@@ -1,46 +1,7 @@
 {
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "parts": "metallurgia:item/forged/parts",
-    "particle": "metallurgia:item/forged/parts"
-  },
-  "gui_light": "front",
-  "display": {
-    "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 4, 0.5], "scale": [0.85, 0.85, 0.85]},
-    "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 4, 0.5], "scale": [0.85, 0.85, 0.85]},
-    "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
-    "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
-    "gui": {"rotation": [15, -25, 0], "scale": [1, 1, 1]},
-    "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
-    "fixed": {"rotation": [0, 180, 0]},
-    "head": {"rotation": [0, 180, 0], "translation": [0, 13, 7]}
-  },
-  "elements": [
-    {"from": [6, 0, 7.5], "to": [7, 11, 8.5],
-     "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8], "rescale": true},
-     "faces": {"north": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "south": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "east": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "west": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "up": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "down": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}}},
-    {"from": [9, 0, 7.5], "to": [10, 11, 8.5],
-     "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8], "rescale": true},
-     "faces": {"north": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "south": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "east": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "west": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "up": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "down": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}}},
-    {"from": [5.5, 6, 7], "to": [10.5, 7, 9],
-     "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8], "rescale": true},
-     "faces": {"north": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "south": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "east": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "west": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "up": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "down": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}}},
-    {"from": [5, 11, 7.5], "to": [7, 14, 8.5],
-     "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8], "rescale": true},
-     "faces": {"north": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "south": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "east": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "west": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "up": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "down": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}}},
-    {"from": [9, 11, 7.5], "to": [11, 14, 8.5],
-     "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8], "rescale": true},
-     "faces": {"north": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "south": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "east": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "west": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "up": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "down": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}}},
-    {"from": [5, 14, 7.6], "to": [6.5, 15, 8.4],
-     "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8], "rescale": true},
-     "faces": {"north": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "south": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "east": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "west": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "up": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "down": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}}},
-    {"from": [9.5, 14, 7.6], "to": [11, 15, 8.4],
-     "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8], "rescale": true},
-     "faces": {"north": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "south": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "east": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "west": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "up": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}, "down": {"uv": [0, 8, 16, 14], "texture": "#parts", "tintindex": 1}}},
-    {"from": [5.8, 0, 7.4], "to": [7.2, 3, 8.6],
-     "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8], "rescale": true},
-     "faces": {"north": {"uv": [0, 4, 16, 8], "texture": "#parts"}, "south": {"uv": [0, 4, 16, 8], "texture": "#parts"}, "east": {"uv": [0, 4, 16, 8], "texture": "#parts"}, "west": {"uv": [0, 4, 16, 8], "texture": "#parts"}, "up": {"uv": [0, 4, 16, 8], "texture": "#parts"}, "down": {"uv": [0, 4, 16, 8], "texture": "#parts"}}},
-    {"from": [8.8, 0, 7.4], "to": [10.2, 3, 8.6],
-     "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8], "rescale": true},
-     "faces": {"north": {"uv": [0, 4, 16, 8], "texture": "#parts"}, "south": {"uv": [0, 4, 16, 8], "texture": "#parts"}, "east": {"uv": [0, 4, 16, 8], "texture": "#parts"}, "west": {"uv": [0, 4, 16, 8], "texture": "#parts"}, "up": {"uv": [0, 4, 16, 8], "texture": "#parts"}, "down": {"uv": [0, 4, 16, 8], "texture": "#parts"}}}
-  ]
+    "layer0": "metallurgia:item/forged/tongs_handle",
+    "layer1": "metallurgia:item/forged/tongs_head"
+  }
 }

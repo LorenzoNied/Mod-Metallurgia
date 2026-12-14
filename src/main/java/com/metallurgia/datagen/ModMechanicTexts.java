@@ -43,6 +43,7 @@ public final class ModMechanicTexts {
         k("item.metallurgia.forged_arrow", "Flecha Forjada", "Forged Arrow");
         k("item.metallurgia.forged_arrow.named", "Flecha de %s", "%s Arrow");
         k("entity.metallurgia.forged_arrow", "Flecha Forjada", "Forged Arrow");
+        k("entity.metallurgia.forged_trident", "Tridente Forjado", "Forged Trident");
         g("arrows.title", "Flechas Forjadas", "Forged Arrows");
         g("arrows.1", "Funda uma Ponta de Flecha (20 mB). Na Bancada de Armas e Ferramentas: 1 ponta + 1 graveto + 1 pena = 4 flechas.",
                 "Cast an Arrowhead (20 mB). At the Weapon and Tool Bench: 1 head + 1 stick + 1 feather = 4 arrows.");
@@ -421,6 +422,7 @@ public final class ModMechanicTexts {
                 case ARMORY_RACK -> "Armeiro de " + wood.portuguese();
                 case INGOT_SHELF -> "Estante de Barras de " + wood.portuguese();
                 case DISPLAY_CASE -> "Vitrine";
+                case HORIZONTAL_CASE -> "Vitrine Horizontal";
                 case PEDESTAL -> "Pedestal de Pedra";
             };
             String en = switch (type) {
@@ -430,6 +432,7 @@ public final class ModMechanicTexts {
                 case ARMORY_RACK -> wood.english() + " Armory Rack";
                 case INGOT_SHELF -> wood.english() + " Ingot Shelf";
                 case DISPLAY_CASE -> "Display Case";
+                case HORIZONTAL_CASE -> "Horizontal Display Case";
                 case PEDESTAL -> "Stone Pedestal";
             };
             k("block.metallurgia." + name, pt, en);
@@ -443,8 +446,8 @@ public final class ModMechanicTexts {
                 "Ingot Shelf: click with one of the mod's bars. It holds 16, and metals can be mixed. An empty hand takes the top one.");
         g("display.1", "Clique com um item para expor; mão vazia tira. Agachado com a mão vazia, gira. Olhe o item para ver nome e qualidade.",
                 "Click with an item to display it; an empty hand takes it. Sneaking with an empty hand turns it. Look at the item to see its name and quality.");
-        g("display.2", "Suporte de Parede (1 item, na parede) · Suporte de Katana (2 espadas deitadas) · Armeiro (4 em pé) · Vitrine (o item flutua girando) · Pedestal de Pedra (espada cravada).",
-                "Wall Mount (1 item, on a wall) · Katana Rack (2 swords lying) · Armory Rack (4 standing) · Display Case (the item floats, turning) · Stone Pedestal (sword in the stone).");
+        g("display.2", "Suporte de Parede (1 item, na parede) · Suporte de Katana (2 espadas deitadas) · Armeiro (4 em pé) · Vitrine (o item flutua girando) · Vitrine Horizontal (o item deitado no veludo, debaixo do vidro) · Pedestal de Pedra (espada cravada).",
+                "Wall Mount (1 item, on a wall) · Katana Rack (2 swords lying) · Armory Rack (4 standing) · Display Case (the item floats, turning) · Horizontal Display Case (the item lying on velvet, under glass) · Stone Pedestal (sword in the stone).");
         steps("anim_display",
                 "Suporte de Parede", "Wall Mount",
                 "Suporte de Katana", "Katana Rack",

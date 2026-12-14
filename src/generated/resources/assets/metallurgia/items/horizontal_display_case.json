@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "metallurgia:item/display_icons_v71/horizontal_display_case"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "metallurgia:item/horizontal_display_case_v71"
+    }
+  }
+}
