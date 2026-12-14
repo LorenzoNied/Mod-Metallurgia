@@ -324,14 +324,16 @@ Trazer comigo antes da fase indicada.
 - **Manual do Ferreiro** (antes previsto para a fase 13, pedido agora): item `guide_book` (livro + argila; dado 1x no primeiro login, config `giveGuideOnFirstJoin`). Capítulos em `guide/GuideBook.java`, texto em `datagen/ModGuideTexts.java`, receitas reais enviadas pelo servidor ao abrir (pacote `OpenGuidePayload`). **A cada fase nova: acrescentar capítulo.**
 
 ## Estrutura do código
-- `metal/` — `Metal` (enum dos 22 metais: ORE, VANILLA, ALLOY), `OreBase` (rocha do minério), `MiningTier`, `MetalProperties` (record + Codec do JSON).
-- `registry/` — `ModBlocks`, `ModItems`, `ModFluids`, `ModDataComponents`, `ModMenus`, `ModRecipes`, `ModBlockEntities`, `ModDataMaps`, `ModCreativeTabs`, `ModRegistries` (registros de datapack).
-- `mold/` — `MoldShape`, `MoldItem`, `MoldFiringRecipe`, `ShapingTableBlock`, `ShapingTableMenu`. Tela em `client/ShapingTableScreen`.
-- `config/` — `StartupConfig` (usos dos moldes), `FurnaceConfig` (forno, fundição, livro).
-- `casting/` — `FaucetBlock`, `CastingMoldBlock(Entity)`, `Heat`, `CastPieces`, `HotPieceItem`, `CastPieceItem`, `TongsItem`. Renderizador em `client/CastingMoldRenderer`.
-- `guide/` — `GuideBook` (capítulos), `GuideBookItem`, `OpenGuidePayload`, `GuideEvents`. Tela em `client/GuideScreen`.
-- `furnace/` — `FurnaceStructure` (validação), `FurnaceControllerBlock(Entity)`, `FireboxBlock(Entity)`, `FurnaceMenu`, `MeltingRecipe`, `FurnaceWall`/`FurnaceFuel` (data maps). Tela em `client/FurnaceScreen`.
-- `fluid/` — `MoltenMetal` (agrupa tipo, fluidos, bloco e balde de um metal) e `MoltenMetalFluid` (comportamento de lava).
-- `datagen/` — gera os JSONs em `src/generated/resources` (`runDatagen`). Valores padrão de balanceamento ficam aqui (`ModMetalProperties`, `ModOreGeneration`).
-- `gametest/` — `ModGameTests` (funções em `Registries.TEST_FUNCTION` + instâncias via `RegisterGameTestsEvent`).
+
+O mapa completo está em **[MAPA.md](MAPA.md)**: o ciclo do ferreiro classe por classe, para que serve cada pacote, a tabela "Quero mudar…" e as regras de rede e segurança. Leia antes de alterar o mod e atualize quando criar, mover ou renomear uma classe listada lá.
+
+Resumo dos pacotes (`src/main/java/com/metallurgia/`):
+- `metal/`, `registry/`, `platform/`, `config/` — metais, registros, camada de registro e configuração.
+- `forge/`, `furnace/`, `fluid/`, `mold/`, `casting/` — forja, cadinho, metal líquido, moldes e peças quentes.
+- `forging/`, `gem/`, `skill/` — bigorna, bancadas, item forjado, poderes, lapidação e habilidades.
+- `guide/`, `display/`, `accessory/`, `processing/`, `crafting/` — livro, expositores, visuais, britador e mesa 4x4.
+- `client/`, `mixin/client/` — só cliente. `datagen/` — gera os JSONs. `gametest/` — testes.
+- `combat/` (módulo à parte) — golpe especial segurando o ataque.
+
+Segurança: todo número vindo do cliente (pacote ou botão de menu) é conferido no servidor. Os minigames passam pelo `forging/MinigameGuard`, e as fórmulas de ritmo ficam em `forging/MinigameTiming`, compartilhadas pela tela e pelo servidor.
 - `tools/GenerateTextures.java` — texturas provisórias: `java tools/GenerateTextures.java`.
