@@ -23,6 +23,11 @@ public final class ForgeHeat {
         return level.dimension() == Level.NETHER;
     }
 
+    /** The End: the only place where the End metals melt. */
+    public static boolean end(Level level) {
+        return level.dimension() == Level.END;
+    }
+
     /** The temperature of the air here: hotter in the Nether. */
     public static int ambient(Level level) {
         return FurnaceConfig.AMBIENT_TEMPERATURE.get() + (nether(level) ? FurnaceConfig.NETHER_AMBIENT_BONUS.get() : 0);

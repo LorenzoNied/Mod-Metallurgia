@@ -92,7 +92,7 @@ final class ModWeaponModels {
     static ItemModel.Unbaked create(String kind) {
         var cases = new ArrayList<SelectItemModel.SwitchCase<Metal>>();
         for (Metal material : Metal.values()) {
-            if (!material.hasFluid() && !material.isGem()) continue;
+            if (!material.hasFluid() && !material.isGem() || !AuthoredArt.weapons(material)) continue;
             if (kind.equals("scepter") && !material.isLegendary()) continue;
             cases.add(ItemModelUtils.when(material, appearance(material, kind)));
         }

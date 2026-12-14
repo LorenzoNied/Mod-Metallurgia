@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_gravitite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:raw_gravitite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:gravitite_ingot_from_blasting_raw_gravitite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_gravitite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:gravitite_ingot_from_blasting_raw_gravitite"
+    ]
+  }
+}

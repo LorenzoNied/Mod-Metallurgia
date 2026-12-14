@@ -56,6 +56,14 @@
     "metallurgia:pyrolite_gate",
     "metallurgia:necrosite_gate",
     "metallurgia:spectrite_gate",
-    "metallurgia:tartarite_gate"
+    "metallurgia:tartarite_gate",
+    "metallurgia:purpurite_gate",
+    "metallurgia:chorusite_gate",
+    "metallurgia:levitite_gate",
+    "metallurgia:nebulite_gate",
+    "metallurgia:gravitite_gate",
+    "metallurgia:stellarite_gate",
+    "metallurgia:chronite_gate",
+    "metallurgia:draconite_gate"
   ]
 }

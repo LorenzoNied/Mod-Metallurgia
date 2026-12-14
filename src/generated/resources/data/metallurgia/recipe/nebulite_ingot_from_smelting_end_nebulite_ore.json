@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:end_nebulite_ore",
+  "result": {
+    "id": "metallurgia:nebulite_ingot"
+  }
+}

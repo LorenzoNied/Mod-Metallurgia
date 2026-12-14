@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "metallurgia:raw_nebulite",
+  "result": {
+    "id": "metallurgia:nebulite_ingot"
+  }
+}

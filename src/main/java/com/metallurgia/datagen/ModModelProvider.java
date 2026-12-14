@@ -159,7 +159,7 @@ public class ModModelProvider extends FabricModelProvider {
             }
             if (kind.category == ForgedKind.Category.ARMOR) {
                 List<SelectItemModel.SwitchCase<Metal>> appearances = new ArrayList<>();
-                for (Metal material : Metal.values()) if (material.hasFluid() || material.isGem())
+                for (Metal material : Metal.values()) if ((material.hasFluid() || material.isGem()) && AuthoredArt.armor(material))
                     if (!kind.isFantasy() || material.isLegendary())
                         appearances.add(ItemModelUtils.when(material, ItemModelUtils.plainModel(id("item/voxel_v4/" + material.id() + "/" + kind.id))));
                 ItemModel.Unbaked flat = ModWeaponModels.flatIcon(kind.id, itemModels, metalTint);

@@ -119,6 +119,22 @@
     "metallurgia:molten_spectrite",
     "metallurgia:flowing_molten_spectrite",
     "metallurgia:molten_tartarite",
-    "metallurgia:flowing_molten_tartarite"
+    "metallurgia:flowing_molten_tartarite",
+    "metallurgia:molten_purpurite",
+    "metallurgia:flowing_molten_purpurite",
+    "metallurgia:molten_chorusite",
+    "metallurgia:flowing_molten_chorusite",
+    "metallurgia:molten_levitite",
+    "metallurgia:flowing_molten_levitite",
+    "metallurgia:molten_nebulite",
+    "metallurgia:flowing_molten_nebulite",
+    "metallurgia:molten_gravitite",
+    "metallurgia:flowing_molten_gravitite",
+    "metallurgia:molten_stellarite",
+    "metallurgia:flowing_molten_stellarite",
+    "metallurgia:molten_chronite",
+    "metallurgia:flowing_molten_chronite",
+    "metallurgia:molten_draconite",
+    "metallurgia:flowing_molten_draconite"
   ]
 }

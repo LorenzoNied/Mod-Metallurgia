@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "metallurgia:end_gravitite_ore",
+  "result": {
+    "id": "metallurgia:gravitite_ingot"
+  }
+}

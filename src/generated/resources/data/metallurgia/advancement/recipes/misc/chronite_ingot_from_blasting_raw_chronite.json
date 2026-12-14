@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_chronite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:raw_chronite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:chronite_ingot_from_blasting_raw_chronite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_chronite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:chronite_ingot_from_blasting_raw_chronite"
+    ]
+  }
+}

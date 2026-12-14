@@ -81,7 +81,7 @@ public class DecorGameTests {
         helper.assertBlockPresent(showcase, pos);
         helper.setBlock(pos.above(), Blocks.AIR.defaultBlockState());
         helper.assertBlockNotPresent(showcase, pos);
-        helper.assertTrue(ModSpecimens.MINERALS.size() == 54, "54 minerals have specimens (with the 10 Nether metals), got " + ModSpecimens.MINERALS.size());
+        helper.assertTrue(ModSpecimens.MINERALS.size() == 62, "62 minerals have specimens (with the 10 Nether and 8 End metals), got " + ModSpecimens.MINERALS.size());
         helper.succeed();
     }
 

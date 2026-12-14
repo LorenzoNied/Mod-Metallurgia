@@ -113,6 +113,17 @@ public enum Metal {
     SPECTRITE("spectrite", "Spectrite", "Espectrita", 0xD8E6F0, MiningTier.ASTRAL, OreBase.NETHERRACK),    // the Nether's ceiling
     TARTARITE("tartarite", "Tartarite", "Tartarita", 0x7A0F0F, MiningTier.ASTRAL, OreBase.NETHERRACK),     // just above the lava sea, very rare
 
+    // ---- End metals: only in the End, and they only melt in a crucible in the End (see Crucibles).
+    // Above the Nether metals, below the legendary metals; each one a little better than the one before.
+    PURPURITE("purpurite", "Purpurite", "Purpurita", 0xA66CC2, MiningTier.ASTRAL, OreBase.END_STONE),          // outer End, where the cities are
+    CHORUSITE("chorusite", "Chorusite", "Corusita", 0xD39AD6, MiningTier.ASTRAL, OreBase.END_STONE),           // chorus forests (End highlands)
+    LEVITITE("levitite", "Levitite", "Levitita", 0xE6DFC0, MiningTier.ASTRAL, OreBase.END_STONE),              // outer End, high up
+    NEBULITE("nebulite", "Nebulite", "Nebulita", 0x5546B0, MiningTier.ASTRAL, OreBase.END_STONE),              // End midlands
+    GRAVITITE("gravitite", "Gravitite", "Gravitita", 0x26223A, MiningTier.LEGENDARY, OreBase.END_STONE),       // End barrens, under the islands
+    STELLARITE("stellarite", "Stellarite", "Estelarita", 0xF5DE86, MiningTier.LEGENDARY, OreBase.END_STONE),   // small islands and island tops
+    CHRONITE("chronite", "Chronite", "Cronita", 0x3FBFAE, MiningTier.LEGENDARY, OreBase.END_STONE),            // outer End, very rare
+    DRACONITE("draconite", "Draconite", "Draconita", 0xC93FC6, MiningTier.LEGENDARY, OreBase.END_STONE),       // the main island, sealed until the dragon dies
+
     // ---- additives: go into the furnace tank to make alloys, but have no fluid or items of their own ----
     CARBON(Kind.ADDITIVE, "carbon", "Carbon", "Carbono", 0x2B2B2B);
 
@@ -209,6 +220,19 @@ public enum Metal {
     /** Its place among the Nether metals, 1 (cindrite) to 10 (tartarite); 0 for any other metal. */
     public int netherRank() {
         return NETHER_METALS.indexOf(this) + 1;
+    }
+
+    /** The 8 End metals, weakest first. */
+    public static final List<Metal> END_METALS = List.of(PURPURITE, CHORUSITE, LEVITITE, NEBULITE, GRAVITITE, STELLARITE, CHRONITE, DRACONITE);
+
+    /** An End metal: it only melts in a crucible that is in the End. */
+    public boolean isEnd() {
+        return END_METALS.contains(this);
+    }
+
+    /** Its place among the End metals, 1 (purpurite) to 8 (draconite); 0 for any other metal. */
+    public int endRank() {
+        return END_METALS.indexOf(this) + 1;
     }
 
     /** Metals with powers of their own (a weapon skill, hit powers, a full-set bonus): the legendary and the Nether ones. */

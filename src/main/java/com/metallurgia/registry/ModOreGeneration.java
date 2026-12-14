@@ -59,6 +59,15 @@ public final class ModOreGeneration {
             , Map.entry(Metal.LAMENTITE, BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY))
             , Map.entry(Metal.NECROSITE, BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY))
             , Map.entry(Metal.SPECTRITE, NETHER), Map.entry(Metal.TARTARITE, NETHER)
+            // End metals.
+            , Map.entry(Metal.PURPURITE, BiomeSelectors.includeByKey(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS))
+            , Map.entry(Metal.CHORUSITE, BiomeSelectors.includeByKey(Biomes.END_HIGHLANDS))
+            , Map.entry(Metal.LEVITITE, OUTER_END)
+            , Map.entry(Metal.NEBULITE, BiomeSelectors.includeByKey(Biomes.END_MIDLANDS))
+            , Map.entry(Metal.GRAVITITE, BiomeSelectors.includeByKey(Biomes.END_BARRENS))
+            , Map.entry(Metal.STELLARITE, BiomeSelectors.includeByKey(Biomes.SMALL_END_ISLANDS, Biomes.END_HIGHLANDS))
+            , Map.entry(Metal.CHRONITE, OUTER_END)
+            , Map.entry(Metal.DRACONITE, BiomeSelectors.includeByKey(Biomes.THE_END))
             // Gems and crystals.
             , Map.entry(Metal.JADE, BiomeSelectors.tag(BiomeTags.IS_JUNGLE))
             , Map.entry(Metal.RUBY, BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS))

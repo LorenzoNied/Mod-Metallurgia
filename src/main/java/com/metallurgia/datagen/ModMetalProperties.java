@@ -53,6 +53,11 @@ public final class ModMetalProperties {
             Map.entry(Metal.WARPITE, new MetalProperties(3030, 4)), Map.entry(Metal.LAMENTITE, new MetalProperties(3120, 5)),
             Map.entry(Metal.PYROLITE, new MetalProperties(3200, 5)), Map.entry(Metal.NECROSITE, new MetalProperties(3280, 5)),
             Map.entry(Metal.SPECTRITE, new MetalProperties(3370, 5)), Map.entry(Metal.TARTARITE, new MetalProperties(3450, 5)),
+            // End metals: a refractory crucible, and it must be in the End.
+            Map.entry(Metal.PURPURITE, new MetalProperties(3460, 5)), Map.entry(Metal.CHORUSITE, new MetalProperties(3470, 5)),
+            Map.entry(Metal.LEVITITE, new MetalProperties(3480, 5)), Map.entry(Metal.NEBULITE, new MetalProperties(3490, 5)),
+            Map.entry(Metal.GRAVITITE, new MetalProperties(3500, 5)), Map.entry(Metal.STELLARITE, new MetalProperties(3510, 5)),
+            Map.entry(Metal.CHRONITE, new MetalProperties(3520, 5)), Map.entry(Metal.DRACONITE, new MetalProperties(3540, 5)),
             // Legendary metals: only the level 5 furnace with a strong fire gets this hot (brasanium dust + blower + bellows + chimney).
             Map.entry(Metal.IGNITE, new MetalProperties(3550, 5)),
             Map.entry(Metal.GLACITE, new MetalProperties(3550, 5)),

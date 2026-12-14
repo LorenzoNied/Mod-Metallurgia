@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_chorusite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:raw_chorusite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:chorusite_ingot_from_blasting_raw_chorusite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_chorusite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:chorusite_ingot_from_blasting_raw_chorusite"
+    ]
+  }
+}

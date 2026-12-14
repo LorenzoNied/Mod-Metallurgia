@@ -9,6 +9,7 @@ import com.metallurgia.forging.ForgedEvents;
 import com.metallurgia.forging.WeaponCarry;
 import com.metallurgia.guide.GuideEvents;
 import com.metallurgia.guide.GuideProgress;
+import com.metallurgia.metal.EndOres;
 import com.metallurgia.processing.Crushing;
 import com.metallurgia.registry.ModArmorParticles;
 import com.metallurgia.registry.ModBlockEntities;
@@ -62,6 +63,7 @@ public class Metallurgia implements ModInitializer {
         ModDataMaps.register();
         ModArmorParticles.register();
         ModOreGeneration.register();
+        EndOres.register(); // draconite stays in its ore until the dragon dies
         GuideEvents.register();
         GuideProgress.register(); // the manual grows: found materials, read chapters
         ForgedEvents.register();

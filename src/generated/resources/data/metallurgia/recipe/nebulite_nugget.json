@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "metallurgia:nebulite_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallurgia:nebulite_nugget"
+  }
+}

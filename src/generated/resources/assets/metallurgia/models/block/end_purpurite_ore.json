@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/mineral_v51/ore",
+  "textures": {
+    "base": "minecraft:block/end_stone",
+    "overlay": "metallurgia:block/mineral_v51/ores/purpurite"
+  }
+}

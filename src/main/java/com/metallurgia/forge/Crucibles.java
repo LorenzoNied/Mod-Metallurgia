@@ -113,9 +113,11 @@ public final class Crucibles {
     /** What a piece melts into. */
     public record Melt(Metal metal, int amount) {}
 
-    /** The Nether metals only melt in a crucible that is in the Nether; the others melt anywhere. */
+    /** The Nether metals only melt in a crucible that is in the Nether, the End metals only in the End; the others melt anywhere. */
     public static boolean meltsHere(Level level, Metal metal) {
-        return !metal.isNether() || ForgeHeat.nether(level);
+        if (metal.isNether()) return ForgeHeat.nether(level);
+        if (metal.isEnd()) return ForgeHeat.end(level);
+        return true;
     }
 
     /**

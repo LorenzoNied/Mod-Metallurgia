@@ -29,6 +29,7 @@
       "com.metallurgia.gametest.SamuraiGameTests",
       "com.metallurgia.gametest.LookGameTests",
       "com.metallurgia.gametest.NetherGameTests",
+      "com.metallurgia.gametest.EndGameTests",
       "com.metallurgia.gametest.SecurityGameTests"
     ],
     "fabric-client-gametest": [

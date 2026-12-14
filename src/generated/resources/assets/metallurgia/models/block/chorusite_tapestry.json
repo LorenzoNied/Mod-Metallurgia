@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/mineral_v51/tapestry_2",
+  "textures": {
+    "cloth": "metallurgia:block/mineral_v51/banners/chorusite",
+    "rod": "metallurgia:block/mineral_v51/storage/chorusite"
+  }
+}

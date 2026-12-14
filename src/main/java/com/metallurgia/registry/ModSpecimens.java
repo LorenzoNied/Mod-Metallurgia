@@ -31,7 +31,8 @@ public final class ModSpecimens {
     public static final Map<Metal, DeferredItem<BlockItem>> SMALL_ITEMS = new EnumMap<>(Metal.class);
     public static final Map<Metal, DeferredItem<BlockItem>> LARGE_ITEMS = new EnumMap<>(Metal.class);
     /** Minerals that glow a little (their specimens give light). */
-    private static final List<Metal> GLOWING = List.of(Metal.LUMINIUM, Metal.SOLARITE, Metal.IGNITE, Metal.BRASANIUM, Metal.SOLAR_CRYSTAL, Metal.ESPERITE, Metal.ASTRALIUM);
+    private static final List<Metal> GLOWING = List.of(Metal.LUMINIUM, Metal.SOLARITE, Metal.IGNITE, Metal.BRASANIUM, Metal.SOLAR_CRYSTAL, Metal.ESPERITE, Metal.ASTRALIUM,
+            Metal.STELLARITE, Metal.DRACONITE);
 
     static {
         for (Metal metal : Metal.values()) {

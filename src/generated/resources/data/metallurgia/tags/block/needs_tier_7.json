@@ -1,5 +1,17 @@
 {
   "values": [
+    "metallurgia:end_gravitite_ore",
+    "metallurgia:raw_gravitite_block",
+    "metallurgia:gravitite_block",
+    "metallurgia:end_stellarite_ore",
+    "metallurgia:raw_stellarite_block",
+    "metallurgia:stellarite_block",
+    "metallurgia:end_chronite_ore",
+    "metallurgia:raw_chronite_block",
+    "metallurgia:chronite_block",
+    "metallurgia:end_draconite_ore",
+    "metallurgia:raw_draconite_block",
+    "metallurgia:draconite_block",
     "metallurgia:end_ethereal_crystal_ore",
     "metallurgia:nether_blood_crystal_ore",
     "metallurgia:end_void_crystal_ore",

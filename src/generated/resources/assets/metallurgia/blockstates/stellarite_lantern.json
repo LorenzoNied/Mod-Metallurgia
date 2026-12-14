@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "metallurgia:block/decor/stellarite_lantern"
+    },
+    "hanging=true": {
+      "model": "metallurgia:block/decor/stellarite_lantern_hanging"
+    }
+  }
+}

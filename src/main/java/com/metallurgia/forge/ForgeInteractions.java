@@ -101,7 +101,7 @@ public final class ForgeInteractions {
             if (put > 0) {
                 holder.setCrucible(current);
                 level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.8F, 1.0F);
-                if (melt != null && !Crucibles.meltsHere(level, melt.metal())) tell(player, "metallurgia.crucible.nether_only");
+                if (melt != null && !Crucibles.meltsHere(level, melt.metal())) tell(player, melt.metal().isEnd() ? "metallurgia.crucible.end_only" : "metallurgia.crucible.nether_only");
             } else {
                 tell(player, result == Crucibles.Insert.FULL ? "metallurgia.crucible.full" : "metallurgia.crucible.not_meltable");
             }

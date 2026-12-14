@@ -1,0 +1,7 @@
+{
+  "parent": "metallurgia:block/mineral_v51/tapestry_0",
+  "textures": {
+    "cloth": "metallurgia:block/mineral_v51/banners/draconite",
+    "rod": "metallurgia:block/mineral_v51/storage/draconite"
+  }
+}

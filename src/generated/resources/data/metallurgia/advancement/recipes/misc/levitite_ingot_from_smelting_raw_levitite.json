@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_levitite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:raw_levitite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:levitite_ingot_from_smelting_raw_levitite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_levitite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:levitite_ingot_from_smelting_raw_levitite"
+    ]
+  }
+}

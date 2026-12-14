@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stellarite_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:stellarite_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:stellarite_ingot_from_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_stellarite_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:stellarite_ingot_from_block"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+package com.metallurgia.gametest;
+
+import java.util.List;
+
+import com.metallurgia.forge.CrucibleContents;
+import com.metallurgia.forge.CrucibleSize;
+import com.metallurgia.forge.Crucibles;
+import com.metallurgia.forging.ForgedStats;
+import com.metallurgia.forging.SmithSkill;
+import com.metallurgia.metal.EndOres;
+import com.metallurgia.metal.Metal;
+import com.metallurgia.metal.MiningTier;
+import com.metallurgia.metal.OreBase;
+import com.metallurgia.registry.ModBlocks;
+import com.metallurgia.registry.ModDataComponents;
+import com.metallurgia.registry.ModItems;
+
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** The 8 End metals: their ladder between the Nether and the legendary metals, the End forge, and the draconite seal. */
+public class EndGameTests {
+    /** Each one stronger than the one before, all above tartarite and below the legendary metals; ores in end stone. */
+    @GameTest
+    public void endOreTiers(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        helper.assertTrue(Metal.END_METALS.size() == 8, "8 End metals");
+        var tartarite = ForgedStats.stats(registries, Metal.TARTARITE);
+        var ignite = ForgedStats.stats(registries, Metal.IGNITE);
+        int lastDurability = tartarite.durability();
+        float lastAttack = tartarite.attackBonus();
+        int lastMelting = Crucibles.meltingPoint(registries, Metal.TARTARITE);
+        for (Metal metal : Metal.END_METALS) {
+            var stats = ForgedStats.stats(registries, metal);
+            helper.assertTrue(stats != null && stats.durability() > lastDurability && stats.attackBonus() > lastAttack, "Better than the one before: " + metal.id());
+            helper.assertTrue(stats.durability() < ignite.durability() && stats.attackBonus() < ignite.attackBonus(), "Below the legendary metals: " + metal.id());
+            int melting = Crucibles.meltingPoint(registries, metal);
+            helper.assertTrue(melting > lastMelting && melting < Crucibles.meltingPoint(registries, Metal.IGNITE), "Melts hotter than the one before, below ignite: " + metal.id());
+            helper.assertTrue(metal.oreBases().equals(List.of(OreBase.END_STONE)) && ModBlocks.ORES.get(metal).containsKey(OreBase.END_STONE), "Ore in end stone: " + metal.id());
+            helper.assertTrue(metal.tier() == (metal.endRank() <= 4 ? MiningTier.ASTRAL : MiningTier.LEGENDARY), "Ore pickaxe level: " + metal.id());
+            MiningTier tool = metal.endRank() >= 4 ? MiningTier.LEGENDARY : MiningTier.ASTRAL;
+            helper.assertTrue(stats.incorrectBlocks().equals(tool.incorrect()), "Its pickaxe (from nebulite on, it mines the End ores 5 to 8): " + metal.id());
+            helper.assertTrue(metal.isEnd() && !metal.isNether() && !metal.isLegendary(), "An End metal: " + metal.id());
+            int smith = SmithSkill.requiredLevel(metal);
+            helper.assertTrue(smith == (metal.endRank() <= 4 ? 25 : SmithSkill.LEGENDARY_LEVEL), "Smith level " + smith + ": " + metal.id());
+            lastDurability = stats.durability();
+            lastAttack = stats.attackBonus();
+            lastMelting = melting;
+        }
+        helper.succeed();
+    }
+
+    /** An End metal never melts outside the End, however hot; in a crucible in the End it melts. */
+    @GameTest
+    public void endOnlyMelting(GameTestHelper helper) {
+        ServerLevel overworld = helper.getLevel(), end = overworld.getServer().getLevel(Level.END);
+        helper.assertTrue(end != null, "The test server has an End");
+        BlockPos pos = helper.absolutePos(BlockPos.ZERO);
+        ItemStack raw = new ItemStack(ModItems.RAW.get(Metal.PURPURITE).get());
+        for (ServerLevel level : List.of(overworld, end)) {
+            ItemStack crucible = ModItems.REFRACTORY_CRUCIBLES.get(CrucibleSize.SMALL).toStack();
+            crucible.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(new CrucibleContents.Solid(raw.copy(), Metal.PURPURITE, 90, true)),
+                    List.of(), 3600, level.getGameTime(), 0, 0, 0, 0));
+            for (int i = 0; i < 20 * 60 && !Crucibles.contents(crucible).solids().isEmpty(); i++) Crucibles.tick(level, pos, crucible, 3600);
+            boolean melted = Crucibles.contents(crucible).solids().isEmpty();
+            helper.assertTrue(melted == (level == end), (level == end ? "Melts in the End" : "Does not melt outside the End") + ": " + Crucibles.contents(crucible));
+        }
+        ServerLevel nether = overworld.getServer().getLevel(Level.NETHER);
+        helper.assertTrue(!Crucibles.meltsHere(nether, Metal.DRACONITE) && !Crucibles.meltsHere(end, Metal.TARTARITE) && Crucibles.meltsHere(end, Metal.IRON),
+                "The End metals need the End, the Nether metals the Nether; the others melt anywhere");
+        helper.succeed();
+    }
+
+    /** Draconite ore does not come loose while the dragon has never been killed; every other block breaks as usual. */
+    @GameTest
+    public void draconiteSeal(GameTestHelper helper) {
+        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
+        BlockState draconite = ModBlocks.ORES.get(Metal.DRACONITE).get(OreBase.END_STONE).get().defaultBlockState();
+        BlockState chronite = ModBlocks.ORES.get(Metal.CHRONITE).get(OreBase.END_STONE).get().defaultBlockState();
+        helper.assertTrue(EndOres.mayBreak(end, chronite) && EndOres.mayBreak(end, Blocks.END_STONE.defaultBlockState()), "Other blocks break");
+        var fight = end.getDragonFight();
+        helper.assertTrue(EndOres.mayBreak(end, draconite) == (fight == null || fight.hasPreviouslyKilledDragon()),
+                "Draconite: only after the dragon (this End has a dragon fight: " + (fight != null) + ")");
+        helper.succeed();
+    }
+}

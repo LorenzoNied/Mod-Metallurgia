@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_nebulite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:nebulite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:nebulite_nugget"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_nebulite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:nebulite_nugget"
+    ]
+  }
+}

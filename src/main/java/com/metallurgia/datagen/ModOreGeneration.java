@@ -118,6 +118,17 @@ public final class ModOreGeneration {
             ore(Metal.NECROSITE, 1, 5, 10, 40, NETHER),        // soul sand valley, deep
             rare(Metal.SPECTRITE, 3, 6, 100, 120, NETHER),     // the ceiling, the whole Nether
             rare(Metal.TARTARITE, 3, 6, 10, 20, NETHER),       // just above the lava sea, the whole Nether
+            // End metals (biomes in registry/ModOreGeneration): the End islands stand at about Y 10 to 80. Measured in 3200 chunks of a real
+            // outer End and the main island, ore blocks per chunk of their biome: 1-4 about 3-5, gravitite about 2, stellarite about 1.2, chronite about 0.9,
+            // draconite about 440 blocks on the whole main island.
+            ore(Metal.PURPURITE, 2, 7, 40, 80, OUTER_END),     // highlands and midlands, where the End cities are
+            ore(Metal.CHORUSITE, 2, 7, 40, 80, OUTER_END),     // chorus forests (End highlands)
+            ore(Metal.LEVITITE, 2, 7, 45, 85, OUTER_END),      // the whole outer End, high up
+            ore(Metal.NEBULITE, 2, 7, 20, 70, OUTER_END),      // End midlands
+            ore(Metal.GRAVITITE, 3, 8, 0, 60, OUTER_END),      // End barrens, under the islands (thin land: more veins)
+            ore(Metal.STELLARITE, 1, 5, 50, 80, OUTER_END),    // the tops of the highlands (and the few small islands)
+            rare(Metal.CHRONITE, 2, 6, 10, 70, OUTER_END),     // the whole outer End, very rare
+            ore(Metal.DRACONITE, 1, 6, 20, 70, b -> HolderSet.direct(b.getOrThrow(Biomes.THE_END))),  // only the main island (sealed until the dragon dies)
             // Level 6: legendary ores (Nether and End only), 1 vein every 2 chunks of their biome.
             rare(Metal.IGNITE, 2, 5, 10, 100, NETHER),
             rare(Metal.GLACITE, 2, 5, 10, 100, NETHER),

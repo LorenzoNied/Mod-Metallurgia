@@ -57,6 +57,10 @@ public final class ModForgeTexts {
         k("metallurgia.crucible.hot", "Está quente! Pegue com a Tenaz.", "It is hot! Take it with Tongs.");
         k("metallurgia.crucible.nether_only", "Este metal só derrete no calor do Nether: leve o cadinho para uma forja de lá.",
                 "This metal only melts in the heat of the Nether: take the crucible to a forge there.");
+        k("metallurgia.crucible.end_only", "Este metal só derrete no End: leve o cadinho para uma forja de lá.",
+                "This metal only melts in the End: take the crucible to a forge there.");
+        k("metallurgia.draconite.dragon_alive", "A draconita não se solta: o dragão do End ainda vive.",
+                "The draconite will not come loose: the Ender Dragon still lives.");
         k("metallurgia.crucible.need_tongs", "Está quente! Tenha uma Tenaz no inventário para tirar a peça.", "It is hot! Keep Tongs in your inventory to take the piece out.");
         k("metallurgia.hearth.full", "Está cheio (8 peças num Chão da Forja, 64 num leito 3x3).", "It is full (8 pieces on a hearth, 64 on a 3x3 bed).");
         k("metallurgia.hearth.crucible_taken", "O leito já tem um cadinho no meio.", "The bed already has a crucible in its middle.");

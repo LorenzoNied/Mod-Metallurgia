@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 90,
+  "ingredient": "metallurgia:levitite_ingot",
+  "metal": "metallurgia:levitite"
+}

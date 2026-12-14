@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_levitite_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:levitite_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:levitite_ingot_from_nuggets"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_levitite_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:levitite_ingot_from_nuggets"
+    ]
+  }
+}

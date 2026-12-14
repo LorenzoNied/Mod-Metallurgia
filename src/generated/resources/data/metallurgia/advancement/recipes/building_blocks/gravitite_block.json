@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gravitite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallurgia:gravitite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "metallurgia:gravitite_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gravitite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallurgia:gravitite_block"
+    ]
+  }
+}

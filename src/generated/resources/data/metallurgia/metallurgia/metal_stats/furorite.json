@@ -5,9 +5,9 @@
     7,
     4
   ],
-  "armor_durability": 28,
-  "attack_bonus": 7.0,
-  "durability": 1110,
+  "armor_durability": 30,
+  "attack_bonus": 7.7,
+  "durability": 1206,
   "enchantability": 18,
   "incorrect_blocks": "#metallurgia:incorrect_for_tier_7",
   "knockback_resistance": 0.1,

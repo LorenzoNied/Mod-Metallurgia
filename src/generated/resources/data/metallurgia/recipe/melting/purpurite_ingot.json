@@ -1,0 +1,6 @@
+{
+  "type": "metallurgia:melting",
+  "amount": 90,
+  "ingredient": "metallurgia:purpurite_ingot",
+  "metal": "metallurgia:purpurite"
+}

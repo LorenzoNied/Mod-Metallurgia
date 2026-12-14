@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "metallurgia:block/gravitite_tapestry",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "metallurgia:block/gravitite_tapestry"
+    },
+    "facing=south": {
+      "model": "metallurgia:block/gravitite_tapestry",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "metallurgia:block/gravitite_tapestry",
+      "y": 270
+    }
+  }
+}

@@ -66,7 +66,15 @@
         "metallurgia:pyrolite_nugget",
         "metallurgia:necrosite_nugget",
         "metallurgia:spectrite_nugget",
-        "metallurgia:tartarite_nugget"
+        "metallurgia:tartarite_nugget",
+        "metallurgia:purpurite_nugget",
+        "metallurgia:chorusite_nugget",
+        "metallurgia:levitite_nugget",
+        "metallurgia:nebulite_nugget",
+        "metallurgia:gravitite_nugget",
+        "metallurgia:stellarite_nugget",
+        "metallurgia:chronite_nugget",
+        "metallurgia:draconite_nugget"
       ]
     }
   ],

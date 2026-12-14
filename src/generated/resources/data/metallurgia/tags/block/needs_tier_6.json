@@ -44,6 +44,18 @@
     "metallurgia:spectrite_block",
     "metallurgia:nether_tartarite_ore",
     "metallurgia:raw_tartarite_block",
-    "metallurgia:tartarite_block"
+    "metallurgia:tartarite_block",
+    "metallurgia:end_purpurite_ore",
+    "metallurgia:raw_purpurite_block",
+    "metallurgia:purpurite_block",
+    "metallurgia:end_chorusite_ore",
+    "metallurgia:raw_chorusite_block",
+    "metallurgia:chorusite_block",
+    "metallurgia:end_levitite_ore",
+    "metallurgia:raw_levitite_block",
+    "metallurgia:levitite_block",
+    "metallurgia:end_nebulite_ore",
+    "metallurgia:raw_nebulite_block",
+    "metallurgia:nebulite_block"
   ]
 }
