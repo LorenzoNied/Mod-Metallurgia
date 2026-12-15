@@ -163,12 +163,9 @@ public class ModModelProvider extends FabricModelProvider {
                     if (!kind.isFantasy() || material.isLegendary())
                         appearances.add(ItemModelUtils.when(material, ItemModelUtils.plainModel(id("item/voxel_v4/" + material.id() + "/" + kind.id))));
                 ItemModel.Unbaked flat = ModWeaponModels.flatIcon(kind.id, itemModels, metalTint);
-                if (NETHER_ARMOR_IN_3D.contains(kind)) {
-                    // The Nether armors keep their 3D model in the inventory too.
-                    List<SelectItemModel.SwitchCase<Metal>> nether = new ArrayList<>();
-                    for (Metal material : Metal.NETHER_METALS)
-                        nether.add(ItemModelUtils.when(material, ItemModelUtils.plainModel(id("item/voxel_v4/" + material.id() + "/" + kind.id))));
-                    flat = ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()), flat, nether);
+                if (ARMOR_IN_3D.contains(kind)) {
+                    // Every drawn armor keeps its 3D model in the inventory too (a metal not drawn yet: the flat icon in its color).
+                    flat = ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()), flat, appearances);
                 }
                 itemModels.itemModelOutput.accept(item, ModWeaponModels.inGui(ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()),
                         ItemModelUtils.plainModel(id("item/voxel_v4/iron/" + (kind.isFantasy() ? "helmet" : kind.id))), appearances), flat));
@@ -303,7 +300,7 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     /** Metals whose tools and weapons have their own design (art/sprites/&lt;metal&gt;). */
-    private static final List<ForgedKind> NETHER_ARMOR_IN_3D = List.of(ForgedKind.HELMET, ForgedKind.CHESTPLATE, ForgedKind.LEGGINGS, ForgedKind.BOOTS);
+    private static final List<ForgedKind> ARMOR_IN_3D = List.of(ForgedKind.HELMET, ForgedKind.CHESTPLATE, ForgedKind.LEGGINGS, ForgedKind.BOOTS);
     private static final List<Metal> DESIGNED_METALS = List.of(Metal.IRON, Metal.SILVER, Metal.BRASANIUM, Metal.ASTRALIUM);
 
     /** The copper of the basic hammer and tongs. */
