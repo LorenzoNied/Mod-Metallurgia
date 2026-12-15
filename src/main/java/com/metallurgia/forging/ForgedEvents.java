@@ -89,6 +89,7 @@ public final class ForgedEvents {
         if (!(source.getDirectEntity() instanceof LivingEntity attacker)) {
             return amount;
         }
+        if (EndPowers.splashing()) return amount; // a purpurite splash is not a new swing of the weapon
         ItemStack weapon = attacker.getMainHandItem();
         ForgedKind kind = kindOf(weapon);
         if (kind != null && kind.category == ForgedKind.Category.WEAPON) {

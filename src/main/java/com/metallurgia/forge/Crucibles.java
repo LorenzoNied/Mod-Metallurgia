@@ -387,7 +387,7 @@ public final class Crucibles {
 
     /**
      * Pours into a mold as much as it takes. Returns null if it poured, else why not ("empty", "solid",
-     * "mold_busy", "fusion_shape", "needs_refractory").
+     * "mold_busy", "fusion_shape", "metal_shape", "needs_refractory").
      */
     public static @Nullable String pour(ServerLevel level, ItemStack crucible, CastingMoldBlockEntity mold) {
         Metal metal = pourMetal(crucible);
@@ -395,7 +395,7 @@ public final class Crucibles {
         if (!isMolten(level, crucible)) return "solid";
         if (metal.isGem()) return "crystal_alone";
         if (!mold.accepts(metal)) return "mold_busy";
-        if (mold.shape() != null && !Fusions.allowsShape(metal, mold.shape(), level.registryAccess())) return "fusion_shape";
+        if (mold.shape() != null && !Fusions.allowsShape(metal, mold.shape(), level.registryAccess())) return Fusions.isFusion(metal) ? "fusion_shape" : "metal_shape";
         if (meltingPoint(level.registryAccess(), metal) > 2000 && !mold.isRefractory()) return "needs_refractory";
         CrucibleContents c = contents(crucible);
         int available = c.liquid().stream().filter(l -> l.metal() == metal).mapToInt(CrucibleContents.Liquid::amount).sum();

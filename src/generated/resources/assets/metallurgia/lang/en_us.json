@@ -2607,6 +2607,7 @@
   "metallurgia.order.wants": "Order: %s of %s quality or better. I pay %s emeralds.",
   "metallurgia.pour.crystal_alone": "A molten crystal alone cannot be poured: fuse it with its pair and the catalyst.",
   "metallurgia.pour.empty": "The crucible has no molten metal.",
+  "metallurgia.pour.metal_shape": "Nether and End metals make no chainmail: this mold is not for them.",
   "metallurgia.pour.mold_busy": "The mold already holds another metal or a piece.",
   "metallurgia.pour.needs_refractory": "This metal is above 2,000 °C: use a refractory mold.",
   "metallurgia.pour.solid": "The metal cooled down and set: heat the crucible again.",

@@ -146,7 +146,7 @@ public final class Fusions {
      */
     public static boolean allowsShape(Metal metal, ResourceKey<MoldShape> shape,
                                       HolderLookup.Provider registries) {
-        if (!isFusion(metal)) return true;
+        if (!isFusion(metal) && !metal.isNether() && !metal.isEnd()) return true; // (ForgedKind#madeOf: no Nether / End chainmail rings)
         Set<ForgedKind> kinds = forgedMains(registries).get(shape);
         return kinds == null || kinds.stream().anyMatch(kind -> allows(metal, kind));
     }

@@ -73,6 +73,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider<Block> {
                 pickaxe.add(block.key());
             }
         }
+        // Draconite is sealed until the dragon dies (EndOres); explosions cannot break it (blast proof), and neither can a wither.
+        for (DeferredBlock<?> block : ModBlocks.ORES.get(Metal.DRACONITE).values()) builder(BlockTags.WITHER_IMMUNE).add(block.key());
         for (Metal gem : Metal.gemOres()) {
             for (DeferredBlock<?> block : ModBlocks.ORES.get(gem).values()) {
                 builder(gem.tier().tag()).add(block.key());

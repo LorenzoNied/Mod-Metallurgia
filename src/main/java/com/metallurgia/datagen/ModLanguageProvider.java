@@ -133,6 +133,7 @@ public class ModLanguageProvider extends LanguageProvider {
             add(f + "mold_busy", "O molde já tem outro metal ou uma peça dentro.");
             add(f + "needs_refractory", "Esse metal passa de 2.000 °C: use um molde refratário.");
             add(f + "crystal_alone", "Cristal derretido sozinho não se despeja: funda com o seu par e o catalisador.");
+            add(f + "metal_shape", "Os metais do Nether e do End não viram cota de malha: este molde não serve para eles.");
         } else {
             addBlock(ModBlocks.CASTING_MOLD, "Mold");
             addItem(ModItems.TONGS, "Tongs");
@@ -146,6 +147,7 @@ public class ModLanguageProvider extends LanguageProvider {
             add(f + "mold_busy", "The mold already holds another metal or a piece.");
             add(f + "needs_refractory", "This metal is above 2,000 °C: use a refractory mold.");
             add(f + "crystal_alone", "A molten crystal alone cannot be poured: fuse it with its pair and the catalyst.");
+            add(f + "metal_shape", "Nether and End metals make no chainmail: this mold is not for them.");
         }
     }
 

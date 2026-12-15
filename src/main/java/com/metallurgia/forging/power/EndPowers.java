@@ -62,7 +62,14 @@ public final class EndPowers {
     private static final int GLIDE_BOOST_TICKS = 100;
     private static final double GLIDE_BOOST = 0.05, GLIDE_MAX_SPEED = 1.5;
 
+    /** True while a purpurite splash is landing: those hits are not new swings of the weapon (see ForgedEvents). */
+    private static boolean splashing;
+
     private EndPowers() {}
+
+    public static boolean splashing() {
+        return splashing;
+    }
 
     // ---- every hit ----
 
@@ -72,9 +79,15 @@ public final class EndPowers {
         var random = attacker.getRandom();
         switch (metal) {
             case PURPURITE -> { // the arc also cuts whoever stands next to the target
+                if (splashing) return amount; // a splash does not splash again
                 float splash = amount * 0.3F;
-                level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(2), e -> e != target && enemy(attacker, e))
-                        .forEach(e -> ElementEffects.hit(attacker, e, Element.ARCANE, splash));
+                List<LivingEntity> near = level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(2), e -> e != target && enemy(attacker, e));
+                splashing = true;
+                try {
+                    near.forEach(e -> ElementEffects.hit(attacker, e, Element.ARCANE, splash));
+                } finally {
+                    splashing = false;
+                }
             }
             case CHORUSITE -> {
                 if (random.nextFloat() < 0.2F) attacker.heal(2F);
@@ -133,7 +146,7 @@ public final class EndPowers {
     /** Every tick: a full draconite set pushes the first 5 seconds of an elytra glide. */
     public static void tick(Player player) {
         if (!player.isFallFlying() || player.getFallFlyingTicks() > GLIDE_BOOST_TICKS || !full(player, Metal.DRACONITE)) return;
-        Vec3 speed = player.getDeltaMovement();
+        Vec3 speed = player.getKnownMovement(); // the player moves on the client: the server's own motion is stale
         if (speed.length() >= GLIDE_MAX_SPEED) return;
         player.setDeltaMovement(speed.add(player.getLookAngle().scale(GLIDE_BOOST)));
         player.needsSync = true;
@@ -142,10 +155,10 @@ public final class EndPowers {
     /** Full sets, refreshed every second (from LegendaryPowers#armorTick). */
     public static void armorTick(Player player) {
         modifier(player, Attributes.FALL_DAMAGE_MULTIPLIER, SOFT_FALL, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, full(player, Metal.PURPURITE));
-        if (full(player, Metal.LEVITITE) && !player.onGround() && player.getDeltaMovement().y < -0.3 && !player.isShiftKeyDown()) {
+        if (full(player, Metal.LEVITITE) && !player.onGround() && player.getKnownMovement().y < -0.3 && !player.isShiftKeyDown()) {
             effect(player, MobEffects.SLOW_FALLING, 0);
         }
-        if (full(player, Metal.NEBULITE) && player.onGround() && player.getDeltaMovement().horizontalDistanceSqr() < 1.0E-4) {
+        if (full(player, Metal.NEBULITE) && player.onGround() && player.getKnownMovement().horizontalDistanceSqr() < 1.0E-4) {
             effect(player, MobEffects.INVISIBILITY, 0);
         }
         modifier(player, Attributes.KNOCKBACK_RESISTANCE, NO_KNOCKBACK, 1.0, AttributeModifier.Operation.ADD_VALUE, full(player, Metal.GRAVITITE));
@@ -179,7 +192,7 @@ public final class EndPowers {
         Element element = Element.of(metal);
         switch (metal) {
             case PURPURITE -> { // Purple Blade: a wide arc in front cuts everything within 5 blocks
-                Vec3 look = user.getLookAngle(), ahead = new Vec3(look.x, 0, look.z).normalize();
+                Vec3 ahead = Vec3.directionFromRotation(0, user.getYRot()); // flat, even when looking straight up or down
                 for (LivingEntity e : enemies(level, user, user.position(), 5)) {
                     Vec3 to = e.position().subtract(user.position());
                     Vec3 flat = new Vec3(to.x, 0, to.z);
@@ -236,7 +249,8 @@ public final class EndPowers {
             case GRAVITITE -> { // Gravity Well: everything within 8 blocks is pulled in, then crushed
                 for (LivingEntity e : enemies(level, user, at, 8)) {
                     Vec3 in = at.subtract(e.position());
-                    e.push(in.x * 0.25, 0.2, in.z * 0.25);
+                    Vec3 pull = in.lengthSqr() < 1.0E-4 ? Vec3.ZERO : in.normalize().scale(Math.min(in.length(), 8) * 0.12); // lands near the middle, not past it
+                    e.push(pull.x, 0.2, pull.z);
                     e.needsSync = true;
                     e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 2));
                 }

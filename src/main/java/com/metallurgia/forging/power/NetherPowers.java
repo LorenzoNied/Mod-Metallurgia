@@ -133,7 +133,7 @@ public final class NetherPowers {
         }
         if (full(player, Metal.PYROLITE)) effect(player, MobEffects.STRENGTH, 0);
         if (full(player, Metal.NECROSITE)) player.removeEffect(MobEffects.WITHER);
-        if (full(player, Metal.SPECTRITE) && !player.onGround() && player.getDeltaMovement().y < -0.3 && !player.isShiftKeyDown()) {
+        if (full(player, Metal.SPECTRITE) && !player.onGround() && player.getKnownMovement().y < -0.3 && !player.isShiftKeyDown()) {
             effect(player, MobEffects.SLOW_FALLING, 0);
         }
         if (full(player, Metal.TARTARITE) && player.level().dimension() == Level.NETHER) effect(player, MobEffects.STRENGTH, 1);

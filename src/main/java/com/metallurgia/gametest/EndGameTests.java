@@ -7,6 +7,7 @@ import com.metallurgia.forge.CrucibleSize;
 import com.metallurgia.forge.Crucibles;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.forging.ForgedStats;
+import com.metallurgia.registry.ModRegistries;
 import com.metallurgia.forging.Fusions;
 import com.metallurgia.forging.power.EndPowers;
 import com.metallurgia.forging.power.LegendaryPowers;
@@ -97,6 +98,11 @@ public class EndGameTests {
                     && Fusions.allows(metal, ForgedKind.SHIELD), "Its plate armor and shield: " + metal.id());
         }
         for (ForgedKind kind : skipped) helper.assertTrue(Fusions.allows(Metal.IRON, kind), "Iron still makes " + kind.id);
+        var registries = helper.getLevel().registryAccess();
+        helper.assertFalse(Fusions.allowsShape(Metal.MAGMARITE, ModRegistries.shapeKey("rings"), registries)
+                || Fusions.allowsShape(Metal.DRACONITE, ModRegistries.shapeKey("rings"), registries), "No Nether / End mail rings");
+        helper.assertTrue(Fusions.allowsShape(Metal.DRACONITE, ModRegistries.shapeKey("plate"), registries)
+                && Fusions.allowsShape(Metal.IRON, ModRegistries.shapeKey("rings"), registries), "Plates for them, rings for iron");
         helper.succeed();
     }
 
@@ -158,6 +164,22 @@ public class EndGameTests {
         helper.assertTrue(LegendaryPowers.pieces(player, Metal.GRAVITITE) == 4, "Wears the full set");
         EndPowers.armorTick(player);
         helper.assertTrue(player.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) >= 1.0, "Gravitite: no knockback");
+        helper.succeed();
+    }
+
+    /** A purpurite splash hits the target's neighbours once; it does not splash on from them through a crowd. */
+    @GameTest
+    public void purpuriteSplashStops(GameTestHelper helper) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ItemStack sword = new ItemStack(ModItems.FORGED.get(ForgedKind.LONGSWORD).get());
+        ForgedStats.apply(sword, ForgedKind.LONGSWORD, Metal.PURPURITE, 60, false, helper.getLevel().registryAccess());
+        player.setItemSlot(EquipmentSlot.MAINHAND, sword);
+        LivingEntity first = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
+        LivingEntity second = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(3, 1, 1)); // 2 blocks from the first
+        LivingEntity third = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(5, 1, 1));  // 2 from the second, 4 from the first
+        EndPowers.onHit(player, first, Metal.PURPURITE, 10F);
+        helper.assertTrue(second.getHealth() < second.getMaxHealth(), "The neighbour takes the splash");
+        helper.assertTrue(third.getHealth() == third.getMaxHealth(), "The splash does not splash again");
         helper.succeed();
     }
 }
