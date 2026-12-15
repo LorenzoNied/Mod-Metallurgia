@@ -37,7 +37,7 @@ import net.minecraft.world.item.Items;
  */
 public final class GuideBook {
     public sealed interface Block permits Heading, Text, Recipe, Diagram, Image, Showcase, Assembly, Animation, Note, MaterialPage, Progress, Locked,
-            Recipes, AlloyHints, FusionRecipes, BenchRecipes, GemRecipes, WingRecipes, Crafts {}
+            Recipes, AlloyHints, FusionRecipes, BenchRecipes, GemRecipes, WingRecipes, Crafts, SmithTitle {}
 
     /** A smith's note written by hand in the margin: it shows once the player reaches that smith level ("guide.metallurgia.note.&lt;key&gt;"). */
     public record Note(String key, int level) implements Block {}
@@ -59,6 +59,8 @@ public final class GuideBook {
 
     /** The player's crafts and their levels. */
     public record Crafts() implements Block {}
+    /** The smith's title (SmithSkill.Rank) from their best craft's level, and the titles still to come. */
+    public record SmithTitle() implements Block {}
 
     /**
      * The fusions, each once the player has found both of its materials (or made it): the mix recipe, the crucible
@@ -156,7 +158,7 @@ public final class GuideBook {
             new Section("anvil", List.of("molds", "casting", "anvil", "tempering", "damascus", "sharpening", "repair")),
             new Section("assembly", List.of("parts", "assembly", "armor_bench", "chainmail", "skill", "crafts", "mark")),
             new Section("items", List.of("tools", "weapons", "armor", "gear", "arrows", "archery", "gems", "cosmetics", "runes", "combat", "skills")),
-            new Section("extras", List.of("orders", "decor", "display", "recycling", "all_recipes")));
+            new Section("extras", List.of("orders", "decor", "display", "recycling", "all_recipes", "smith_title")));
 
     /** Which section a chapter (or a material's page, which hangs under Materials) belongs to. */
     public static int sectionOf(String chapter) {
@@ -285,7 +287,9 @@ public final class GuideBook {
                     recipe("forge_grill"), recipe("forge_pulley"), recipe("forge_crank"), recipe("tuyere"),
                     recipe("bellows"), recipe("tongs"),
                     recipe("smith_hammer"), recipe("forging_anvil"), recipe("smithing_bench"), recipe("archery_bench"),
-                    recipe("crusher"), recipe("lapidary_table"), recipe("chisel"), recipe("brasanium_dust"))
+                    recipe("crusher"), recipe("lapidary_table"), recipe("chisel"), recipe("brasanium_dust")),
+            // The last page of the book: the smith's title.
+            chapter("smith_title", () -> new ItemStack(Items.GOLD_INGOT), new SmithTitle(), text("smith_title.1"))
     ));
 
     /** Every recipe id the book shows (the server sends these when the book opens). */

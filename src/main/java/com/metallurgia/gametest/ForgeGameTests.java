@@ -1,5 +1,6 @@
 package com.metallurgia.gametest;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -41,6 +42,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
@@ -479,7 +481,22 @@ public class ForgeGameTests {
         // Three pieces to reheat fit in the middle of a bed.
         for (int i = 0; i < 3; i++) helper.assertTrue(middle.addPiece(part(Metal.TIN, "plate", 42, false, 1)), "Piece " + (i + 1) + " in the bed");
         helper.assertFalse(middle.addPiece(part(Metal.TIN, "plate", 42, false, 1)), "Three is the most");
+        apart(helper, middle.spots(), "Three pieces in the bed");
+        // Taking one off leaves the others where they lie; the next one finds room of its own.
+        float[] first = middle.spots().get(0), last = middle.spots().get(2);
+        middle.takePiece(1);
+        helper.assertTrue(middle.spots().get(0) == first && middle.spots().get(1) == last, "The others stay where they lie");
+        helper.assertTrue(middle.addPiece(part(Metal.TIN, "plate", 42, false, 1)), "A piece goes back");
+        apart(helper, middle.spots(), "After taking one off");
         for (int i = 0; i < 3; i++) middle.takePiece();
+        // Many tries: any pieces, taken off in any order, never lie on each other.
+        RandomSource random = RandomSource.create(7);
+        List<float[]> spots = new ArrayList<>();
+        for (int round = 0; round < 2000; round++) {
+            if (spots.size() == 3 || spots.size() > 0 && random.nextBoolean()) spots.remove(random.nextInt(spots.size()));
+            else spots.add(HearthBlockEntity.newSpot(spots, random));
+            apart(helper, spots, "Round " + round);
+        }
         ItemStack large = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack();
         helper.assertTrue(middle.fits(large) && !west.fits(large), "Any crucible in the middle");
         middle.setCrucible(large);
@@ -490,6 +507,20 @@ public class ForgeGameTests {
         helper.assertTrue(helper.getBlockState(center).getValue(HearthBlock.PART) == com.metallurgia.forge.BedPart.SINGLE, "No bed without nine hearths");
         helper.assertTrue(middle.fuel().size() == 8 && middle.crucible().isEmpty(), "Back to 8 pieces and no large crucible: " + middle.fuel().size());
         helper.succeed();
+    }
+
+    /** No two of these spots (pixels from the middle) closer than a piece is wide across its corners: they never overlap. */
+    private static void apart(GameTestHelper helper, List<float[]> spots, String when) {
+        for (int i = 0; i < spots.size(); i++) {
+            float[] a = spots.get(i);
+            float r = (float) Math.hypot(a[0], a[1]);
+            helper.assertTrue(r >= HearthBlockEntity.SPOT_NEAR - 0.01F && r <= HearthBlockEntity.SPOT_FAR + 0.01F, when + ": a spot in the middle of the bed, " + r);
+            for (int j = i + 1; j < spots.size(); j++) {
+                float[] b = spots.get(j);
+                double d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+                helper.assertTrue(d >= 6.4 * Math.sqrt(2), when + ": two pieces too close, " + d + " pixels");
+            }
+        }
     }
 
     /**

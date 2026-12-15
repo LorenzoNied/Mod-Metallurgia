@@ -36,6 +36,12 @@ public abstract class WorkCameraMixin {
         float zoom = WorkFocus.zoom();
         setPosition(position().lerp(WorkFocus.eye(), zoom));
         setRotation(Mth.rotLerp(zoom, yRot(), WorkFocus.yaw()), Mth.lerp(zoom, xRot(), 90F));
+        // A blow on the anvil: a short jolt (looking straight down, a turn twists the picture).
+        float[] shake = WorkFocus.shakeOffset();
+        if (shake[3] != 0F || shake[0] != 0F) {
+            setPosition(position().add(shake[0], shake[1], shake[2]));
+            setRotation(yRot() + shake[3], xRot());
+        }
     }
 
     @Inject(method = "calculateFov", at = @At("RETURN"), cancellable = true)

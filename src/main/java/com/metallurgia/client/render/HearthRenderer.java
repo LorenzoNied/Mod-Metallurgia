@@ -65,6 +65,8 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
         float lava; // buckets of lava on the fire (the one burning counts for what is left of it)
         BedPart part = BedPart.SINGLE;
         final List<ItemStackRenderState> reheating = new ArrayList<>();
+        /** Where each reheating piece lies (HearthBlockEntity.spots): x, z in pixels from the middle, and its turn. */
+        final List<float[]> spots = new ArrayList<>();
         final CrucibleRenderer.View crucible = new CrucibleRenderer.View();
     }
 
@@ -116,20 +118,29 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
             resolver.updateForTopItem(item, hearth.pieces().get(i), ItemDisplayContext.FIXED, hearth.getLevel(), null, 50 + i);
             state.reheating.add(item);
         }
+        state.spots.clear();
+        state.spots.addAll(hearth.spots());
     }
 
-    /** Cast pieces lying flat on the embers (with some thickness), around a point. */
-    private static void submitPieces(State state, PoseStack pose, SubmitNodeCollector collector, float x, float y, float z, float spread) {
-        for (int i = 0; i < state.reheating.size(); i++) {
-            double a = Math.toRadians(i * 120 + 30);
-            pose.pushPose();
-            pose.translate(x + (state.reheating.size() > 1 ? spread * (float) Math.cos(a) : 0), y, z + (state.reheating.size() > 1 ? spread * (float) Math.sin(a) : 0));
-            pose.rotateDegrees(Axis.YP, 25 + i * 120);
-            pose.rotateDegrees(Axis.XP, 90);
-            pose.scale(0.4F, 0.4F, 0.4F * 4);
-            state.reheating.get(i).submit(pose, collector, ForgeDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
-            pose.popPose();
-        }
+    /** A cast piece lying flat on the embers (with some thickness), at this point and turn. */
+    private static void submitPiece(ItemStackRenderState piece, PoseStack pose, SubmitNodeCollector collector, float x, float y, float z, float turn) {
+        pose.pushPose();
+        pose.translate(x, y, z);
+        pose.rotateDegrees(Axis.YP, turn);
+        pose.rotateDegrees(Axis.XP, 90);
+        pose.scale(0.4F, 0.4F, 0.4F * 4);
+        piece.submit(pose, collector, ForgeDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+        pose.popPose();
+    }
+
+    /** The spot of a reheating piece (x, z in pixels from the middle, turn); the middle if it has none yet. */
+    private static float[] spot(State state, int i) {
+        return i < state.spots.size() ? state.spots.get(i) : new float[]{0, 0, 25 + i * 120};
+    }
+
+    /** The heap cell under a point (blocks from the middle block's corner), kept inside the heap. */
+    private static int cell(float at, int n) {
+        return Math.min(n - 1, Math.max(0, (int) Math.floor((at * 16 - INSIDE_FROM) / CELL)));
     }
 
     private static boolean isLava(ItemStack fuel) {
@@ -201,7 +212,7 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
             CrucibleRenderer.draw(state.crucible, pose, collector, state.lightCoords);
             pose.popPose();
         }
-        submitPieces(state, pose, collector, 0.5F, onTop + 0.02F, 0.5F, 0);
+        for (int i = 0; i < state.reheating.size(); i++) submitPiece(state.reheating.get(i), pose, collector, 0.5F, onTop + 0.02F, 0.5F, spot(state, i)[2]);
     }
 
     // ---- the heap of a 3x3 bed ----
@@ -307,7 +318,16 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
             CrucibleRenderer.draw(state.crucible, pose, collector, state.lightCoords);
             pose.popPose();
         }
-        submitPieces(state, pose, collector, 0.5F, Math.max(base + (peak * 0.8F + 0.3F) / 16F, lavaFloat + 0.04F), 0.5F, 0.3F);
+        // The pieces to reheat, each on its own spot, lying on the heap where it is (sunk a fifth of its height).
+        for (int i = 0; i < state.reheating.size(); i++) {
+            float[] spot = spot(state, i);
+            float x = 0.5F + spot[0] / 16F, z = 0.5F + spot[1] / 16F;
+            int under = 0;
+            for (float dx = -3 / 16F; dx <= 3 / 16F; dx += 3 / 16F) {
+                for (float dz = -3 / 16F; dz <= 3 / 16F; dz += 3 / 16F) under = Math.max(under, h[cell(x + dx, n)][cell(z + dz, n)]);
+            }
+            submitPiece(state.reheating.get(i), pose, collector, x, Math.max(base + (under * 0.8F + 0.3F) / 16F, lavaFloat + 0.04F), z, spot[2]);
+        }
     }
 
     /**

@@ -26,6 +26,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The player's crafts ({@link Craft}): weaponsmith, armorsmith, bowyer, sharpener and lapidary, each with its own level
@@ -40,6 +41,47 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class SmithSkill {
     public static final int MAX_LEVEL = 50;
+
+    /**
+     * Registers the crafts' attachments now, while the game starts. A world's saved player data naming an attachment
+     * not registered yet is dropped as it loads: the levels were lost on every reload when this class was only
+     * loaded later, by the first strike or book.
+     */
+    public static void register() {}
+
+    /** The smith's title, from their best craft's level: a new one every 10 levels (the book's last page shows it). */
+    public enum Rank {
+        BRONZE("bronze", 1), SILVER("silver", 10), GOLD("gold", 20), MITHRIL("mithril", 30), ADAMANTITE("adamantite", 40), GRANDMASTER("grandmaster", MAX_LEVEL);
+
+        public final String id;
+        /** The first level with this title. */
+        public final int from;
+
+        Rank(String id, int from) {
+            this.id = id;
+            this.from = from;
+        }
+
+        public Component displayName() {
+            return Component.translatable("metallurgia.rank." + id);
+        }
+
+        /** The last level with this title. */
+        public int to() {
+            Rank next = next();
+            return next == null ? MAX_LEVEL : next.from - 1;
+        }
+
+        public @Nullable Rank next() {
+            return ordinal() + 1 < values().length ? values()[ordinal() + 1] : null;
+        }
+
+        public static Rank of(int level) {
+            Rank rank = BRONZE;
+            for (Rank r : values()) if (level >= r.from) rank = r;
+            return rank;
+        }
+    }
 
     /** The old single smithing skill: kept registered so old saves load quietly; no longer used (every craft starts at 1). */
     public static final AttachmentType<Integer> XP = AttachmentRegistry.create(

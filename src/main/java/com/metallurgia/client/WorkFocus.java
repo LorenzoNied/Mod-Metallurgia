@@ -42,6 +42,11 @@ public final class WorkFocus {
     private static @Nullable CameraType previous;
     private static long strikeAt = -1;
     private static float strikeX, strikeY;
+    /** A hammer blow on the anvil shakes the camera this long, fading. */
+    private static final float SHAKE_MILLIS = 220F;
+    private static final float[] NO_SHAKE = {0F, 0F, 0F, 0F};
+    private static long shakeAt = -1;
+    private static float shakeStrength;
 
     /** Looks down at this point from this high, the screen's top towards yaw. */
     public static void begin(Vec3 lookAt, double above, float viewYaw, float viewFov, boolean hand) {
@@ -77,6 +82,7 @@ public final class WorkFocus {
         hiddenBench = null;
         WorkItems.clear();
         strikeAt = -1;
+        shakeAt = -1;
         if (previous != null) Minecraft.getInstance().options.setCameraType(previous);
         previous = null;
     }
@@ -117,6 +123,22 @@ public final class WorkFocus {
         strikeAt = Util.getMillis();
         strikeX = ndcX;
         strikeY = ndcY;
+    }
+
+    /** The hammer hits the piece on the anvil: the camera shakes a moment (strength 0-1: harder for a better strike). */
+    public static void shake(float strength) {
+        shakeAt = Util.getMillis();
+        shakeStrength = strength;
+    }
+
+    /** How the shake moves the camera now: x, y and z in blocks, then the turn in degrees (all 0 once it has died down). */
+    public static float[] shakeOffset() {
+        if (target == null || shakeAt < 0) return NO_SHAKE;
+        float t = (Util.getMillis() - shakeAt) / SHAKE_MILLIS;
+        if (t >= 1F) return NO_SHAKE;
+        float fade = (1F - t) * (1F - t) * shakeStrength, wave = t * 40F; // a few quick jolts, dying away
+        return new float[]{0.03F * fade * (float) Math.sin(wave), -0.025F * fade * (float) Math.abs(Math.sin(wave * 0.5F)),
+                0.03F * fade * (float) Math.cos(wave * 1.3F), 1.5F * fade * (float) Math.sin(wave * 0.9F + 1F)};
     }
 
     /** Moves the hammer in hand (right hand, first person) towards the strike point and back. */

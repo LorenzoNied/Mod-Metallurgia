@@ -210,6 +210,7 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
         resultX = screen == null ? width / 2F : screen[0];
         resultY = screen == null ? height / 2F : screen[1];
         if (screen != null) WorkFocus.strike(screen[2], screen[3]);
+        WorkFocus.shake(quality == 2 ? 1F : quality == 1 ? 0.75F : 0.5F); // the hammer hits the piece: the camera jolts
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, quality + 3 * (spot == null ? 0 : cell(spot)));
         lastSpot = spot;
         spot = null;

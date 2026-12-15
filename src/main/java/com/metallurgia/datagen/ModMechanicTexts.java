@@ -135,6 +135,21 @@ public final class ModMechanicTexts {
         g("crafts.title", "Ofícios", "Crafts");
         g("crafts.1", "Cada ofício tem seu nível, de 1 a 50. Armeiro de Armas: armas e ferramentas. Armeiro de Armaduras: armaduras, malha e acessórios. Arqueiro: arcos e bestas. Na bigorna conta o ofício da peça (placas e anéis: armaduras; braços de arco: arqueiro). Afiador: sobe afiando; faixa verde maior e mais lenta. Lapidador: sobe lapidando; a pedra perde menos vida e nasce mais pura.",
                 "Each craft has its own level, 1 to 50. Weaponsmith: weapons and tools. Armorsmith: armor, mail and accessories. Bowyer: bows and crossbows. On the anvil the piece's craft counts (plates and rings: armor; bow limbs: bowyer). Sharpener: rises by sharpening; a wider, slower green band. Lapidary: rises by cutting; the stone loses less life and comes out purer.");
+        // The smith's title (the book's last page): a new one every 10 levels of the best craft.
+        k("metallurgia.rank.bronze", "Ferreiro de Bronze", "Bronze Smith");
+        k("metallurgia.rank.silver", "Ferreiro de Prata", "Silver Smith");
+        k("metallurgia.rank.gold", "Ferreiro de Ouro", "Gold Smith");
+        k("metallurgia.rank.mithril", "Ferreiro de Mithril", "Mithril Smith");
+        k("metallurgia.rank.adamantite", "Ferreiro de Adamantita", "Adamantite Smith");
+        k("metallurgia.rank.grandmaster", "Grão-Mestre Ferreiro", "Grandmaster Smith");
+        g("smith_title.title", "Seu Título", "Your Title");
+        g("smith_title.1", "Seu título de ferreiro vem do nível do seu melhor ofício (veja Ofícios). A cada 10 níveis você ganha um título novo.",
+                "Your smith title comes from the level of your best craft (see Crafts). Every 10 levels you earn a new title.");
+        k("guide.metallurgia.smith_title.level", "Nível %s no seu melhor ofício", "Level %s in your best craft");
+        k("guide.metallurgia.smith_title.next", "Próximo título: %s, no nível %s.", "Next title: %s, at level %s.");
+        k("guide.metallurgia.smith_title.all", "Os títulos", "The titles");
+        k("guide.metallurgia.smith_title.range", "%s: nível %s a %s", "%s: level %s to %s");
+        k("guide.metallurgia.smith_title.from", "%s: nível %s", "%s: level %s");
         k("metallurgia.skill.level_up", "Você subiu para %s nível %s!", "You reached %s level %s!");
         k("metallurgia.skill.critical", "Golpe crítico! Pureza em dobro", "Critical strike! Double purity");
         k("metallurgia.skill.perk.10", "Nível 10: às vezes o conserto não gasta pepita.", "Level 10: repairs sometimes use no nugget.");

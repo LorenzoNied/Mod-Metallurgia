@@ -11,6 +11,7 @@ import com.metallurgia.config.FurnaceConfig;
 import com.metallurgia.furnace.FurnaceFuel;
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModDataMaps;
+import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,6 +23,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -65,6 +67,20 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     private ItemStack crucible = ItemStack.EMPTY;
     private final List<ItemStack> pieces = new ArrayList<>();
     private final int[] reheat = new int[MAX_BED_PIECES];
+    /**
+     * Where each piece lies on a bed's heap: x and z (pixels from the middle) and its turn (degrees). Chosen at random
+     * when it is laid down and kept until it is taken off, so taking one off never moves the others (a lone hearth
+     * draws its one piece in the middle, turned the same).
+     */
+    private final List<float[]> spots = new ArrayList<>();
+    /**
+     * The spots lie this far from the middle (pixels), at least a quarter turn apart: two pieces (6.4 pixels wide, 9.1
+     * across the corners, however turned) are then at least 9.6 pixels apart and never overlap.
+     */
+    public static final float SPOT_NEAR = 6.8F, SPOT_FAR = 8F;
+    /** The fewest degrees between two spots; the second one also stays within SPOT_MOST of the first, leaving room for a third. */
+    private static final int SPOT_GAP = 90, SPOT_MOST = 150;
+    private static final Codec<List<List<Float>>> SPOTS_CODEC = Codec.FLOAT.listOf().listOf();
     private int lastLook = Integer.MIN_VALUE;
 
     public HearthBlockEntity(BlockPos pos, BlockState state) {
@@ -235,6 +251,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         if (!side.crucible.isEmpty()) Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, side.crucible);
         for (ItemStack piece : side.pieces) Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, piece);
         side.pieces.clear();
+        side.spots.clear();
         ash = Math.min(MAX_ASH, ash + side.ash);
         lit |= side.lit && !fuel.isEmpty();
         temperature = Math.max(temperature(), side.temperature());
@@ -259,6 +276,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         while (pieces.size() > MAX_PIECES) {
             Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, pieces.remove(pieces.size() - 1));
         }
+        matchSpots();
         changed();
     }
 
@@ -277,6 +295,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         if (!crucible.isEmpty() || pieces.size() >= maxPieces()) return false;
         pieces.add(piece);
         reheat[pieces.size() - 1] = 0;
+        spots.add(newSpot(spots, level == null ? RandomSource.create() : level.getRandom()));
         changed();
         return true;
     }
@@ -288,19 +307,67 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     /** Takes this piece off (the ones after it move up, each keeping how far it has reheated). */
     public ItemStack takePiece(int index) {
         ItemStack piece = pieces.remove(index);
+        spots.remove(index); // the others stay where they lie
         System.arraycopy(reheat, index + 1, reheat, index, MAX_BED_PIECES - index - 1);
         reheat[MAX_BED_PIECES - 1] = 0;
         changed();
         return piece;
     }
 
-    /** The piece drawn closest to this line of sight (see HearthRenderer: three around the middle of a bed), 0 if there is only one. */
+    /** Where each piece lies (see {@link #spots}): x and z in pixels from the middle, and its turn. */
+    public List<float[]> spots() {
+        return spots;
+    }
+
+    /**
+     * A spot for one more piece, at random, clear of the ones taken: SPOT_NEAR to SPOT_FAR from the middle and at least
+     * SPOT_GAP degrees from each other spot (with only one, at most SPOT_MOST from it, so a third always fits).
+     */
+    public static float[] newSpot(List<float[]> taken, RandomSource random) {
+        List<Integer> free = new ArrayList<>();
+        int bestGap = -1;
+        List<Integer> widest = new ArrayList<>();
+        for (int angle = 0; angle < 360; angle++) {
+            int nearest = 180;
+            boolean ok = true;
+            for (float[] spot : taken) {
+                int gap = gap(angle, Math.round((float) Math.toDegrees(Math.atan2(spot[1], spot[0]))));
+                nearest = Math.min(nearest, gap);
+                if (gap < SPOT_GAP || taken.size() == 1 && gap > SPOT_MOST) ok = false;
+            }
+            if (ok) free.add(angle);
+            if (nearest > bestGap) {
+                bestGap = nearest;
+                widest.clear();
+            }
+            if (nearest == bestGap) widest.add(angle);
+        }
+        List<Integer> from = free.isEmpty() ? widest : free; // (never empty with up to three pieces)
+        double angle = Math.toRadians(from.get(random.nextInt(from.size())));
+        float radius = SPOT_NEAR + random.nextFloat() * (SPOT_FAR - SPOT_NEAR);
+        return new float[]{radius * (float) Math.cos(angle), radius * (float) Math.sin(angle), random.nextFloat() * 360F};
+    }
+
+    /** Degrees between two directions, 0 to 180. */
+    private static int gap(int a, int b) {
+        int d = Math.floorMod(a - b, 360);
+        return Math.min(d, 360 - d);
+    }
+
+    /** One spot for each piece: extra ones dropped, missing ones (a world saved before spots) chosen now. */
+    private void matchSpots() {
+        while (spots.size() > pieces.size()) spots.remove(spots.size() - 1);
+        RandomSource random = RandomSource.create(worldPosition.asLong());
+        while (spots.size() < pieces.size()) spots.add(newSpot(spots, random));
+    }
+
+    /** The piece drawn closest to this line of sight (see HearthRenderer: each on its spot in the middle of a bed), 0 if there is only one. */
     public int pieceAimed(Vec3 eye, Vec3 look) {
         int best = 0;
         double bestOff = Double.MAX_VALUE, y = worldPosition.getY() + pieceHeight();
         for (int i = 0; i < pieces.size() && pieces.size() > 1; i++) {
-            double a = Math.toRadians(i * 120 + 30);
-            double off = Grills.offAim(eye, look, worldPosition.getX() + 0.5 + 0.3 * Math.cos(a), y, worldPosition.getZ() + 0.5 + 0.3 * Math.sin(a));
+            float[] spot = spots.get(i);
+            double off = Grills.offAim(eye, look, worldPosition.getX() + 0.5 + spot[0] / 16.0, y, worldPosition.getZ() + 0.5 + spot[1] / 16.0);
             if (off < bestOff) {
                 bestOff = off;
                 best = i;
@@ -483,6 +550,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         crucible = ItemStack.EMPTY;
         for (ItemStack piece : pieces) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, piece);
         pieces.clear();
+        spots.clear();
     }
 
     // ---- saving and client sync ----
@@ -503,6 +571,11 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         crucible = input.read("crucible", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         pieces.clear();
         pieces.addAll(input.read("pieces", ItemStack.CODEC.listOf()).orElse(List.of()));
+        spots.clear();
+        for (List<Float> spot : input.read("piece_spots", SPOTS_CODEC).orElse(List.of())) {
+            if (spot.size() == 3) spots.add(new float[]{spot.get(0), spot.get(1), spot.get(2)});
+        }
+        matchSpots();
     }
 
     @Override
@@ -519,6 +592,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         output.putInt("ash", ash);
         if (!crucible.isEmpty()) output.store("crucible", ItemStack.CODEC, crucible);
         if (!pieces.isEmpty()) output.store("pieces", ItemStack.CODEC.listOf(), List.copyOf(pieces));
+        if (!spots.isEmpty()) output.store("piece_spots", SPOTS_CODEC, spots.stream().map(s -> List.of(s[0], s[1], s[2])).toList());
     }
 
     @Override

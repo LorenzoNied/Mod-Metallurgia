@@ -6,6 +6,7 @@ import com.metallurgia.config.StartupConfig;
 import com.metallurgia.forge.CrankLinks;
 import com.metallurgia.forging.Achievements;
 import com.metallurgia.forging.ForgedEvents;
+import com.metallurgia.forging.SmithSkill;
 import com.metallurgia.forging.WeaponCarry;
 import com.metallurgia.guide.GuideEvents;
 import com.metallurgia.guide.GuideProgress;
@@ -68,6 +69,7 @@ public class Metallurgia implements ModInitializer {
         GuideProgress.register(); // the manual grows: found materials, read chapters
         ForgedEvents.register();
         Achievements.register(); // achievements (mined ores) and the Grand Smith title
+        SmithSkill.register(); // the crafts' levels: known before a world loads, or the saved ones are dropped
         WeaponCarry.register();
         Accessories.register(); // the 3 look slots: hair, cape and wings (the wings glide)
         ToolSkills.register(); // area mining, tree felling, harvest

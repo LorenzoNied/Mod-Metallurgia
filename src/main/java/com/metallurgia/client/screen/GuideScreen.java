@@ -534,6 +534,7 @@ public class GuideScreen extends Screen {
                     case GuideBook.Locked locked -> layoutLocked(layout, locked.chapter());
                     case GuideBook.Progress progress -> layoutProgress(layout);
                     case GuideBook.Crafts crafts -> layoutCrafts(layout);
+                    case GuideBook.SmithTitle title -> layoutSmithTitle(layout);
                     case GuideBook.MaterialPage page -> layoutMaterial(layout, page.metal());
                     case GuideBook.Recipes list -> layoutRecipes(layout, list.kinds());
                     case GuideBook.GemRecipes gems -> layoutGemRecipes(layout);
@@ -576,6 +577,41 @@ public class GuideScreen extends Screen {
             layout.text(Component.translatable("guide.metallurgia.crafts.level", craftLevel, progress));
             layout.y += 3;
         }
+    }
+
+    /** The smith's title, big, from their best craft's level; then every title and the levels it covers (this one marked). */
+    private void layoutSmithTitle(Layout layout) {
+        int smithLevel = Math.min(level, SmithSkill.MAX_LEVEL);
+        SmithSkill.Rank rank = SmithSkill.Rank.of(smithLevel);
+        layout.place(40, y -> new IconsElement(List.of(rankIcon(rank)), 2, y));
+        layout.place(22, y -> new Title(rank.displayName(), y));
+        layout.text(Component.translatable("guide.metallurgia.smith_title.level", smithLevel));
+        SmithSkill.Rank next = rank.next();
+        if (next != null) {
+            layout.y += 3;
+            layout.text(Component.translatable("guide.metallurgia.smith_title.next", next.displayName(), next.from).withColor(NOTE_COLOR).withStyle(ChatFormatting.ITALIC));
+        }
+        layout.y += 8;
+        layout.place(LINE + 4, y -> new HeadingLine(Component.translatable("guide.metallurgia.smith_title.all"), y));
+        for (SmithSkill.Rank each : SmithSkill.Rank.values()) {
+            Component line = each.next() == null
+                    ? Component.translatable("guide.metallurgia.smith_title.from", each.displayName(), each.from)
+                    : Component.translatable("guide.metallurgia.smith_title.range", each.displayName(), each.from, each.to());
+            layout.text(each == rank ? Component.literal("» ").append(line).withColor(LINK_COLOR).withStyle(ChatFormatting.BOLD) : line);
+            layout.y += 1;
+        }
+    }
+
+    /** The metal of each title: bronze, silver, gold, mithril, adamantite; a Grandmaster gets a star. */
+    private static ItemStack rankIcon(SmithSkill.Rank rank) {
+        return switch (rank) {
+            case BRONZE -> ModItems.INGOTS.get(Metal.BRONZE).toStack();
+            case SILVER -> ModItems.INGOTS.get(Metal.SILVER).toStack();
+            case GOLD -> new ItemStack(Items.GOLD_INGOT);
+            case MITHRIL -> ModItems.INGOTS.get(Metal.MITHRIL).toStack();
+            case ADAMANTITE -> ModItems.INGOTS.get(Metal.ADAMANTITE).toStack();
+            case GRANDMASTER -> new ItemStack(Items.NETHER_STAR);
+        };
     }
 
     private void layoutProgress(Layout layout) {

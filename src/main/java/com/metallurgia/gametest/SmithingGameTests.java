@@ -384,6 +384,10 @@ public class SmithingGameTests {
                 && SmithSkill.Craft.ofPiece(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("bow_limb"))) == SmithSkill.Craft.ARCHERY
                 && SmithSkill.Craft.ofPiece(CastPieces.cold(Metal.IRON, ModRegistries.shapeKey("katana_blade"))) == weapons, "The anvil counts the piece's craft");
         helper.assertTrue(SmithSkill.levelOf(1_000_000) == SmithSkill.MAX_LEVEL, "The level stops at 50");
+        helper.assertTrue(SmithSkill.Rank.of(1) == SmithSkill.Rank.BRONZE && SmithSkill.Rank.of(9) == SmithSkill.Rank.BRONZE
+                && SmithSkill.Rank.of(10) == SmithSkill.Rank.SILVER && SmithSkill.Rank.of(29) == SmithSkill.Rank.GOLD
+                && SmithSkill.Rank.of(49) == SmithSkill.Rank.ADAMANTITE && SmithSkill.Rank.of(50) == SmithSkill.Rank.GRANDMASTER
+                && SmithSkill.Rank.SILVER.to() == 19 && SmithSkill.Rank.GRANDMASTER.next() == null, "A new title every 10 levels");
         var registries = helper.getLevel().registryAccess();
         List<ItemStack> grid = List.of(part(Metal.IRON, "longsword_blade", 30, false, 1), part(Metal.COPPER, "guard", 10, false, 1), new ItemStack(ModItems.LEATHER_GRIP.get()));
         ItemStack novice = AssemblyRecipe.find(grid, registries, 1);
