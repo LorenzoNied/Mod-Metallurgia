@@ -19,6 +19,7 @@ import com.metallurgia.forge.Crucibles;
 import com.metallurgia.forge.ForgeBeds;
 import com.metallurgia.forge.ForgeHeat;
 import com.metallurgia.forge.ForgeInteractions;
+import com.metallurgia.forge.GrillBlock;
 import com.metallurgia.forge.GrillBlockEntity;
 import com.metallurgia.forge.Grills;
 import com.metallurgia.forge.HearthBlock;
@@ -292,6 +293,34 @@ public class ForgeGameTests {
             helper.assertTrue(s >= 125 && s <= 145, "It cools at 10 °C/s: " + s);
             helper.succeed();
         });
+    }
+
+    /**
+     * A player standing beside the grill (eyes above it, looking down at a slant) takes the piece they look at, where it
+     * is drawn (GrillRenderer: a grill along Z is one along X turned a quarter), from any side and either way round.
+     */
+    @GameTest
+    public void grillAimFromTheSide(GameTestHelper helper) {
+        int place = 0;
+        for (Direction.Axis axis : List.of(Direction.Axis.X, Direction.Axis.Z)) {
+            for (double[] stand : new double[][]{{-1.7, -1.1}, {1.6, 1.3}, {-0.4, 1.8}, {1.8, -0.6}}) {
+                BlockPos pos = new BlockPos(1 + 3 * place++, 1, 2);
+                helper.setBlock(pos, ModBlocks.FORGE_GRILL.get().defaultBlockState().setValue(GrillBlock.AXIS, axis));
+                var grill = helper.getBlockEntity(pos, GrillBlockEntity.class);
+                for (int i = 0; i < 3; i++) grill.addPiece(new ItemStack(Items.IRON_INGOT));
+                BlockPos world = helper.absolutePos(pos);
+                Vec3 eye = new Vec3(world.getX() + 0.5 + stand[0], world.getY() + 1.6, world.getZ() + 0.5 + stand[1]);
+                for (int i = 0; i < 3; i++) {
+                    float[] spot = GrillBlockEntity.PIECE_SPOTS[grill.pieceSlot(i)];
+                    float x = axis == Direction.Axis.Z ? 8 - spot[1] : spot[0] - 8, z = axis == Direction.Axis.Z ? spot[0] - 8 : spot[1] - 8;
+                    Vec3 piece = new Vec3(world.getX() + 0.5 + x / 16.0, world.getY() + 2.5 / 16.0, world.getZ() + 0.5 + z / 16.0);
+                    var aim = grill.aimed(eye, piece.subtract(eye).normalize(), false);
+                    helper.assertTrue(aim != null && aim.piece() && aim.index() == i,
+                            "Along " + axis + ", standing at " + stand[0] + "/" + stand[1] + ": looking at piece " + i + " picks " + aim);
+                }
+            }
+        }
+        helper.succeed();
     }
 
     /** A click on the grill takes what the player looks at, whichever it is. */
