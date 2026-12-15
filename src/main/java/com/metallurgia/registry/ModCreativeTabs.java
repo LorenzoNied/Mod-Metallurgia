@@ -160,7 +160,7 @@ public final class ModCreativeTabs {
             for (Metal metal : Metal.values()) {
                 if (ForgedStats.stats(registries, metal) == null) continue;
                 if (kind.isFantasy() && !metal.isLegendary()) continue; // fantasy pieces: legendary metals only
-                if (!Fusions.allows(metal, kind)) continue; // fusions: their armor and 3 weapons
+                if (!Fusions.allows(metal, kind)) continue; // fusions: their armor and 3 weapons; no Nether / End chainmail, samurai or horse armor
                 ItemStack stack = ModItems.FORGED.get(kind).toStack();
                 ForgedStats.apply(stack, kind, metal, CREATIVE_PURITY, false, registries);
                 output.accept(stack);

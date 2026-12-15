@@ -1,5 +1,7 @@
 package com.metallurgia.forging;
 
+import com.metallurgia.metal.Metal;
+
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -77,6 +79,11 @@ public enum ForgedKind {
 
     public boolean isFantasy() {
         return this == CROWN || this == HALO || this == HORNS || this == SCEPTER;
+    }
+
+    /** Chainmail, the samurai head pieces and horse armor are not made of the Nether and End metals; everything else is. */
+    public boolean madeOf(Metal metal) {
+        return !((isMail() || isSamurai() || this == HORSE_ARMOR) && (metal.isNether() || metal.isEnd()));
     }
 
     /** Chainmail pieces: less armor, more speed, their own look. */

@@ -132,6 +132,7 @@ public record AssemblyRecipe(ResourceKey<MoldShape> mainShape, int mainCount, Li
         if (this.metal.isPresent() && this.metal.get() != metal) return null;
         if (this.result instanceof ForgedItem forged && forged.kind().isFantasy() && !metal.isLegendary()) return null; // fantasy pieces: legendary metals only
         if (this.result instanceof AccessoryItem && !metal.isLegendary()) return null; // wings too
+        if (this.result instanceof ForgedItem forged && !forged.kind().madeOf(metal)) return null; // no Nether / End chainmail, samurai or horse armor
         // Fusions: only their armor, weapons, scepter and shield, and their own wings (looks).
         if (Fusions.isFusion(metal) && !(this.result instanceof AccessoryItem accessory && accessory.effect().armorMetal == metal
                 || this.result instanceof ForgedItem forged && Fusions.allows(metal, forged.kind()))) return null;

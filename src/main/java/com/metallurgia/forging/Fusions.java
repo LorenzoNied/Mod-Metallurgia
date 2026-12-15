@@ -80,8 +80,12 @@ public final class Fusions {
         return of(metal) != null;
     }
 
-    /** What a fusion can be made into: its 4 armor pieces, its weapons, the scepter and the shield. Any other metal: anything. */
+    /**
+     * What a metal can be made into. A fusion: its 4 armor pieces, its weapons, the scepter and the shield. Any other metal:
+     * anything it is made of (ForgedKind#madeOf: no chainmail, samurai helmets or horse armor of the Nether and End metals).
+     */
     public static boolean allows(Metal metal, ForgedKind kind) {
+        if (!kind.madeOf(metal)) return false;
         Fusion fusion = of(metal);
         return fusion == null || ARMOR.contains(kind) || GEAR.contains(kind) || fusion.weapons().contains(kind);
     }

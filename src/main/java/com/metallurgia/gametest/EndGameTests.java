@@ -7,6 +7,7 @@ import com.metallurgia.forge.CrucibleSize;
 import com.metallurgia.forge.Crucibles;
 import com.metallurgia.forging.ForgedKind;
 import com.metallurgia.forging.ForgedStats;
+import com.metallurgia.forging.Fusions;
 import com.metallurgia.forging.power.EndPowers;
 import com.metallurgia.forging.power.LegendaryPowers;
 import com.metallurgia.forging.SmithSkill;
@@ -68,6 +69,23 @@ public class EndGameTests {
     }
 
     /** An End metal never melts outside the End, however hot; in a crucible in the End it melts. */
+    /** The Nether and End metals make no chainmail, samurai head pieces or horse armor; the rest of the armor, yes. */
+    @GameTest
+    public void noMailSamuraiOrHorseArmor(GameTestHelper helper) {
+        List<ForgedKind> skipped = List.of(ForgedKind.MAIL_COIF, ForgedKind.MAIL_SHIRT, ForgedKind.MAIL_LEGGINGS, ForgedKind.MAIL_BOOTS,
+                ForgedKind.SAMURAI_HELMET, ForgedKind.SAMURAI_MASK, ForgedKind.SAMURAI_HELMET_MASK, ForgedKind.HORSE_ARMOR);
+        List<Metal> metals = new java.util.ArrayList<>(Metal.NETHER_METALS);
+        metals.addAll(Metal.END_METALS);
+        helper.assertTrue(metals.size() == 18, "18 Nether and End metals");
+        for (Metal metal : metals) {
+            for (ForgedKind kind : skipped) helper.assertFalse(Fusions.allows(metal, kind), "No " + kind.id + " of " + metal.id());
+            helper.assertTrue(Fusions.allows(metal, ForgedKind.HELMET) && Fusions.allows(metal, ForgedKind.CHESTPLATE)
+                    && Fusions.allows(metal, ForgedKind.SHIELD), "Its plate armor and shield: " + metal.id());
+        }
+        for (ForgedKind kind : skipped) helper.assertTrue(Fusions.allows(Metal.IRON, kind), "Iron still makes " + kind.id);
+        helper.succeed();
+    }
+
     @GameTest
     public void endOnlyMelting(GameTestHelper helper) {
         ServerLevel overworld = helper.getLevel(), end = overworld.getServer().getLevel(Level.END);
