@@ -10,6 +10,7 @@ import java.util.Set;
 import com.metallurgia.Metallurgia;
 import com.metallurgia.casting.TongsItem;
 import com.metallurgia.forge.Crucibles;
+import com.metallurgia.forge.ForgeHeat;
 import com.metallurgia.forging.item.ForgedItem;
 import com.metallurgia.metal.Metal;
 import com.metallurgia.registry.ModBlocks;
@@ -140,6 +141,7 @@ public final class GuideProgress {
     public static void scan(ServerPlayer player) {
         List<String> known = discovered(player);
         List<String> found = new ArrayList<>();
+        if (ForgeHeat.end(player.level())) add(known, found, "flag:end"); // reaching the End opens its metals' chapter
         var inventory = player.getInventory();
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);
@@ -151,6 +153,7 @@ public final class GuideProgress {
                 if (metal.isGem()) add(known, found, "flag:gem");
                 if (metal.isLegendary()) add(known, found, "flag:legendary");
                 if (metal.isNether()) add(known, found, "flag:nether");
+                if (metal.isEnd()) add(known, found, "flag:end");
             }
             // A piece out of a mold: its shape's recipes, in its metal.
             var shape = stack.get(ModDataComponents.MOLD_SHAPE.get());

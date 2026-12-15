@@ -10,6 +10,8 @@ import com.metallurgia.forging.ForgedStats;
 import com.metallurgia.forging.Fusions;
 import com.metallurgia.forging.power.EndPowers;
 import com.metallurgia.forging.power.LegendaryPowers;
+import com.metallurgia.guide.GuideBook;
+import com.metallurgia.guide.GuideProgress;
 import com.metallurgia.forging.SmithSkill;
 import com.metallurgia.metal.EndOres;
 import com.metallurgia.metal.Metal;
@@ -69,6 +71,18 @@ public class EndGameTests {
     }
 
     /** An End metal never melts outside the End, however hot; in a crucible in the End it melts. */
+    /** The book's End chapter: closed at the start, opened by an End metal in the inventory (or by reaching the End). */
+    @GameTest
+    public void endChapter(GameTestHelper helper) {
+        helper.assertFalse(GuideBook.unlocked("end_metals", 0, List.of(), false), "Closed at the start");
+        helper.assertTrue(GuideBook.unlocked("end_metals", 25, List.of(), false), "Open at smith level 25");
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        player.getInventory().add(new ItemStack(ModItems.INGOTS.get(Metal.PURPURITE).get()));
+        GuideProgress.scan(player);
+        helper.assertTrue(GuideBook.unlocked("end_metals", 0, GuideProgress.discovered(player), false), "An End metal opens it");
+        helper.succeed();
+    }
+
     /** The Nether and End metals make no chainmail, samurai head pieces or horse armor; the rest of the armor, yes. */
     @GameTest
     public void noMailSamuraiOrHorseArmor(GameTestHelper helper) {

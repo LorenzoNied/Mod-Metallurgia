@@ -102,7 +102,7 @@ public final class GuideBook {
             Map.entry("orders", new Unlock(8, null)), Map.entry("tempering", new Unlock(10, null)),
             Map.entry("gems", new Unlock(10, "flag:gem")),
             Map.entry("damascus", new Unlock(20, null)), Map.entry("runes", new Unlock(20, null)),
-            Map.entry("nether_metals", new Unlock(15, "flag:nether")),
+            Map.entry("nether_metals", new Unlock(15, "flag:nether")), Map.entry("end_metals", new Unlock(25, "flag:end")),
             Map.entry("legendary", new Unlock(30, "flag:legendary")), Map.entry("fusions", new Unlock(40, "flag:legendary")));
 
     /** Whether a chapter is open for a player with this smith level and these discoveries. */
@@ -152,7 +152,7 @@ public final class GuideBook {
     public static final List<Section> SECTIONS = List.of(
             new Section("history", List.of("history")),
             new Section("start", List.of("intro", "progress", "ores", "materials", "crushing")),
-            new Section("forge", List.of("forge", "heat", "crucible", "forges", "netherite_forge", "bellows", "alloys", "nether_metals", "legendary", "fusions")),
+            new Section("forge", List.of("forge", "heat", "crucible", "forges", "netherite_forge", "bellows", "alloys", "nether_metals", "end_metals", "legendary", "fusions")),
             new Section("anvil", List.of("molds", "casting", "anvil", "tempering", "damascus", "sharpening", "repair")),
             new Section("assembly", List.of("parts", "assembly", "armor_bench", "chainmail", "skill", "crafts", "mark")),
             new Section("items", List.of("tools", "weapons", "armor", "gear", "arrows", "archery", "gems", "cosmetics", "runes", "combat", "skills")),
@@ -256,6 +256,10 @@ public final class GuideBook {
                     text("nether_metals.1"), text("nether_metals.2"), text("nether_metals.3"), text("nether_metals.4"),
                     heading("nether_metals.items"), text("nether_metals.7"), recipe("magmarite_block"), recipe("magmarite_showcase"),
                     heading("nether_metals.skills"), text("nether_metals.5"), text("nether_metals.6")),
+            chapter("end_metals", () -> ModItems.INGOTS.get(Metal.STELLARITE).toStack(),
+                    text("end_metals.1"), text("end_metals.dragon"), text("end_metals.2"), text("end_metals.3"), text("end_metals.4"),
+                    heading("end_metals.items"), text("end_metals.7"), recipe("stellarite_block"), recipe("stellarite_showcase"),
+                    heading("end_metals.skills"), text("end_metals.5"), text("end_metals.6")),
             chapter("legendary", () -> ModItems.INGOTS.get(Metal.SOLARITE).toStack(),
                     text("legendary.1"), animation("anim_legendary", 4, 94, 79), text("legendary.2"), note("legendary", 28),
                     new Recipes(GuideRecipes.kinds(GuideRecipes.Family.FANTASY))),
