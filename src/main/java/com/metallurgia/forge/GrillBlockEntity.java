@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModBlocks;
+import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,6 +17,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -47,6 +49,8 @@ public class GrillBlockEntity extends BlockEntity {
 
     private final List<ItemStack> crucibles = new ArrayList<>();
     private final List<ItemStack> pieces = new ArrayList<>();
+    /** The spot (PIECE_SPOTS) each piece lies on: a free one at random when it is laid down, kept until it is taken off, so taking one never moves the others. */
+    private final List<Integer> slots = new ArrayList<>();
     private final int[] progress = new int[MAX_PIECES];
     private @Nullable BlockPos pulley;
     private float heat;
@@ -123,7 +127,9 @@ public class GrillBlockEntity extends BlockEntity {
 
     public boolean addPiece(ItemStack piece) {
         if (pieces.size() >= MAX_PIECES) return false;
+        List<Integer> free = freeSlots();
         pieces.add(piece);
+        slots.add(free.get((level == null ? RandomSource.create() : level.getRandom()).nextInt(free.size())));
         progress[pieces.size() - 1] = 0;
         changed();
         return true;
@@ -132,10 +138,31 @@ public class GrillBlockEntity extends BlockEntity {
     /** Takes this piece off (the ones after it move up, each keeping how far it has reheated). */
     public ItemStack takePiece(int index) {
         ItemStack piece = pieces.remove(index);
+        slots.remove(index); // the others stay where they lie
         System.arraycopy(progress, index + 1, progress, index, MAX_PIECES - index - 1);
         progress[MAX_PIECES - 1] = 0;
         changed();
         return piece;
+    }
+
+    /** The spot (index in PIECE_SPOTS) this piece lies on. */
+    public int pieceSlot(int index) {
+        return slots.get(index);
+    }
+
+    private List<Integer> freeSlots() {
+        List<Integer> free = new ArrayList<>();
+        for (int s = 0; s < PIECE_SPOTS.length; s++) if (!slots.contains(s)) free.add(s);
+        return free;
+    }
+
+    /** One spot of its own for each piece: bad or repeated ones dropped, missing ones (a world saved before spots) given the free ones in order. */
+    private void matchSlots() {
+        List<Integer> kept = new ArrayList<>();
+        for (int s : slots) if (kept.size() < pieces.size() && s >= 0 && s < PIECE_SPOTS.length && !kept.contains(s)) kept.add(s);
+        slots.clear();
+        slots.addAll(kept);
+        while (slots.size() < pieces.size()) slots.add(freeSlots().get(0));
     }
 
     // ---- crucibles ----
@@ -185,7 +212,7 @@ public class GrillBlockEntity extends BlockEntity {
             }
         }
         for (int i = 0; !cruciblesOnly && i < pieces.size(); i++) {
-            double off = offAim(eye, look, PIECE_SPOTS[i], 3) - 4 / 16.0;
+            double off = offAim(eye, look, PIECE_SPOTS[slots.get(i)], 3) - 4 / 16.0;
             if (off < bestOff) {
                 bestOff = off;
                 best = new Aim(true, i);
@@ -240,9 +267,10 @@ public class GrillBlockEntity extends BlockEntity {
 
     /** Takes everything out (when the grill moves along its chain), to put it in the new grill. */
     public Contents take() {
-        Contents contents = new Contents(List.copyOf(crucibles), List.copyOf(pieces), heat, pulley);
+        Contents contents = new Contents(List.copyOf(crucibles), List.copyOf(pieces), List.copyOf(slots), heat, pulley);
         crucibles.clear();
         pieces.clear();
+        slots.clear();
         setChanged();
         return contents;
     }
@@ -252,6 +280,9 @@ public class GrillBlockEntity extends BlockEntity {
         crucibles.addAll(contents.crucibles());
         pieces.clear();
         pieces.addAll(contents.pieces());
+        slots.clear();
+        slots.addAll(contents.slots());
+        matchSlots();
         heat = contents.heat();
         pulley = contents.pulley();
         changed();
@@ -273,7 +304,7 @@ public class GrillBlockEntity extends BlockEntity {
         changed();
     }
 
-    public record Contents(List<ItemStack> crucibles, List<ItemStack> pieces, float heat, @Nullable BlockPos pulley) {}
+    public record Contents(List<ItemStack> crucibles, List<ItemStack> pieces, List<Integer> slots, float heat, @Nullable BlockPos pulley) {}
 
     private void changed() {
         setChanged();
@@ -289,6 +320,7 @@ public class GrillBlockEntity extends BlockEntity {
         for (ItemStack piece : pieces) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, piece);
         for (ItemStack crucible : crucibles) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, crucible);
         pieces.clear();
+        slots.clear();
         crucibles.clear();
     }
 
@@ -299,6 +331,9 @@ public class GrillBlockEntity extends BlockEntity {
         crucibles.addAll(input.read("crucibles", ItemStack.CODEC.listOf()).orElse(List.of()));
         pieces.clear();
         pieces.addAll(input.read("pieces", ItemStack.CODEC.listOf()).orElse(List.of()));
+        slots.clear();
+        slots.addAll(input.read("piece_slots", Codec.INT.listOf()).orElse(List.of()));
+        matchSlots();
         pulley = input.read("pulley", BlockPos.CODEC).orElse(null);
         heat = input.getFloatOr("heat", 0F);
         slideFrom = input.getFloatOr("slide_from", 0F);
@@ -310,6 +345,7 @@ public class GrillBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         output.store("crucibles", ItemStack.CODEC.listOf(), List.copyOf(crucibles));
         output.store("pieces", ItemStack.CODEC.listOf(), List.copyOf(pieces));
+        output.store("piece_slots", Codec.INT.listOf(), List.copyOf(slots));
         if (pulley != null) output.store("pulley", BlockPos.CODEC, pulley);
         output.putFloat("heat", heat);
         output.putFloat("slide_from", slideFrom);

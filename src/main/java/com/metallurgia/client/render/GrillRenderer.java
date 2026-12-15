@@ -46,6 +46,8 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
 
     public static class State extends BlockEntityRenderState {
         final List<ItemStackRenderState> pieces = new ArrayList<>();
+        /** The spot each piece lies on (GrillBlockEntity.PIECE_SPOTS). */
+        final List<Integer> slots = new ArrayList<>();
         final List<CrucibleRenderer.View> crucibles = new ArrayList<>();
         boolean alongZ;
         /** How far above the grill the pulley is, in blocks (0: no pulley). */
@@ -83,11 +85,12 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(grill, state, partialTicks, cameraPosition, breakProgress);
         state.pieces.clear();
-        int seed = 0;
-        for (ItemStack piece : grill.pieces()) {
+        state.slots.clear();
+        for (int i = 0; i < grill.pieces().size(); i++) {
             ItemStackRenderState item = new ItemStackRenderState();
-            resolver.updateForTopItem(item, piece, ItemDisplayContext.FIXED, grill.getLevel(), null, seed++);
+            resolver.updateForTopItem(item, grill.pieces().get(i), ItemDisplayContext.FIXED, grill.getLevel(), null, i);
             state.pieces.add(item);
+            state.slots.add(grill.pieceSlot(i));
         }
         state.crucibles.clear();
         for (ItemStack crucible : grill.crucibles()) {
@@ -135,10 +138,11 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
             pose.rotateDegrees(Axis.YP, -90);
             pose.translate(-0.5, 0, -0.5);
         }
-        for (int i = 0; i < state.pieces.size() && i < GrillBlockEntity.PIECE_SPOTS.length; i++) {
+        for (int i = 0; i < state.pieces.size() && i < state.slots.size(); i++) {
+            int slot = state.slots.get(i); // each piece on its own spot, turned its way
             pose.pushPose();
-            pose.translate(GrillBlockEntity.PIECE_SPOTS[i][0] / 16F, TOP + 0.01F, GrillBlockEntity.PIECE_SPOTS[i][1] / 16F);
-            pose.rotateDegrees(Axis.YP, 20 + i * 70);
+            pose.translate(GrillBlockEntity.PIECE_SPOTS[slot][0] / 16F, TOP + 0.01F, GrillBlockEntity.PIECE_SPOTS[slot][1] / 16F);
+            pose.rotateDegrees(Axis.YP, 20 + slot * 70);
             pose.rotateDegrees(Axis.XP, 90);
             pose.scale(0.48F, 0.48F, 0.48F * 4); // lying flat, with some thickness
             state.pieces.get(i).submit(pose, collector, ForgeDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);

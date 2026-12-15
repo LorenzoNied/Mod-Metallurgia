@@ -311,11 +311,16 @@ public class ForgeGameTests {
         helper.assertTrue(new GrillBlockEntity.Aim(false, 1).equals(grill.aimed(above.apply(GrillBlockEntity.CORNERS[1]), down, false)), "Looking at the second crucible");
         var picked = Grills.pick(helper.getLevel(), above.apply(GrillBlockEntity.PIECE_SPOTS[1]), down, 5);
         helper.assertTrue(picked != null && picked.getBlockPos().equals(world), "A piece at the edge of the grill can be aimed at");
-        var third = grill.aimed(above.apply(GrillBlockEntity.PIECE_SPOTS[2]), down, false);
+        int ironSlot = grill.pieceSlot(0), goldSlot = grill.pieceSlot(1), copperSlot = grill.pieceSlot(2);
+        helper.assertTrue(ironSlot != goldSlot && goldSlot != copperSlot && ironSlot != copperSlot, "Each piece on a spot of its own");
+        var third = grill.aimed(above.apply(GrillBlockEntity.PIECE_SPOTS[copperSlot]), down, false);
         helper.assertTrue(new GrillBlockEntity.Aim(true, 2).equals(third), "Looking at the third piece");
         helper.assertTrue(grill.takePiece(third.index()).is(Items.COPPER_INGOT), "That piece is the one taken");
-        var gold = grill.aimed(above.apply(GrillBlockEntity.PIECE_SPOTS[1]), down, false);
-        helper.assertTrue(grill.takePiece(gold.index()).is(Items.GOLD_INGOT), "And then the one in the middle");
+        var iron = grill.aimed(above.apply(GrillBlockEntity.PIECE_SPOTS[ironSlot]), down, false);
+        helper.assertTrue(grill.takePiece(iron.index()).is(Items.IRON_INGOT), "Then the first one, where it lay");
+        helper.assertTrue(grill.pieceSlot(0) == goldSlot, "Taking pieces off never moves the others");
+        var gold = grill.aimed(above.apply(GrillBlockEntity.PIECE_SPOTS[goldSlot]), down, false);
+        helper.assertTrue(grill.takePiece(gold.index()).is(Items.GOLD_INGOT), "And the gold, still on its spot");
         helper.assertFalse(grill.aimed(above.apply(GrillBlockEntity.PIECE_SPOTS[0]), down, true).piece(), "With an item in hand only crucibles count");
         helper.succeed();
     }
