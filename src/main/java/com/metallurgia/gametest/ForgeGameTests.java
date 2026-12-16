@@ -295,61 +295,86 @@ public class ForgeGameTests {
         });
     }
 
+    /** Half the width of a lying piece at its turn (a piece is 7.68 pixels square), for telling that two never overlap. */
+    private static double pieceReach(float turn) {
+        double a = Math.toRadians(turn);
+        return 3.84 * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
+    }
+
     /**
-     * A player standing beside the grill (eyes above it, looking down at a slant) takes the piece they look at, where it
-     * is drawn (GrillRenderer: a grill along Z is one along X turned a quarter), from any side and either way round.
+     * Whatever is on the grill, from 1 to 4 crucibles (large ones, the widest) and 0 to 3 pieces: nothing lies on anything
+     * else, and all stays on the grate. Alone things sit in the middle.
+     */
+    @GameTest
+    public void grillLayoutNeverOverlaps(GameTestHelper helper) {
+        float inside = GrillBlockEntity.HALF - 2, large = 6;
+        for (int crucibles = 0; crucibles <= GrillBlockEntity.MAX_CRUCIBLES; crucibles++) {
+            for (int pieces = 0; pieces <= GrillBlockEntity.MAX_PIECES; pieces++) {
+                String what = crucibles + " crucibles and " + pieces + " pieces";
+                for (int i = 0; i < crucibles; i++) {
+                    float[] a = GrillBlockEntity.crucibleSpot(i, crucibles, pieces);
+                    helper.assertTrue(Math.abs(a[0]) + large <= inside + 0.6 && Math.abs(a[1]) + large <= inside + 0.6, what + ": crucible " + i + " on the grate");
+                    for (int j = i + 1; j < crucibles; j++) {
+                        float[] b = GrillBlockEntity.crucibleSpot(j, crucibles, pieces);
+                        helper.assertTrue(Math.hypot(a[0] - b[0], a[1] - b[1]) >= 2 * large, what + ": crucibles " + i + " and " + j + " apart");
+                    }
+                    for (int p = 0; p < pieces; p++) {
+                        float[] piece = GrillBlockEntity.pieceSpot(p, pieces, crucibles);
+                        helper.assertTrue(Math.hypot(a[0] - piece[0], a[1] - piece[1]) >= large + pieceReach(piece[2]) - 0.3, what + ": piece " + p + " clear of crucible " + i);
+                    }
+                }
+                for (int p = 0; p < pieces; p++) {
+                    float[] a = GrillBlockEntity.pieceSpot(p, pieces, crucibles);
+                    helper.assertTrue(Math.abs(a[0]) + pieceReach(a[2]) <= inside && Math.abs(a[1]) + pieceReach(a[2]) <= inside, what + ": piece " + p + " on the grate");
+                    for (int q = p + 1; q < pieces; q++) {
+                        float[] b = GrillBlockEntity.pieceSpot(q, pieces, crucibles);
+                        helper.assertTrue(Math.hypot(a[0] - b[0], a[1] - b[1]) >= pieceReach(a[2]) + pieceReach(b[2]), what + ": pieces " + p + " and " + q + " apart");
+                    }
+                }
+            }
+        }
+        helper.assertTrue(GrillBlockEntity.crucibleSpot(0, 1, 0)[0] == 0 && GrillBlockEntity.pieceSpot(0, 1, 0)[0] == 0, "Alone, a crucible or a piece lies in the middle");
+        helper.assertTrue(GrillBlockEntity.crucibleSpot(0, 2, 0)[0] < 0 && GrillBlockEntity.crucibleSpot(1, 2, 0)[0] > 0, "Two crucibles go to the sides");
+        helper.succeed();
+    }
+
+    /**
+     * A player standing beside the grill (eyes above it, looking down at a slant) takes what they look at, where it is drawn
+     * (GrillRenderer: a grill along Z is one along X turned a quarter), from any side, either way round, however many there are.
      */
     @GameTest
     public void grillAimFromTheSide(GameTestHelper helper) {
-        int place = 0;
+        BlockPos pos = new BlockPos(2, 1, 2);
         for (Direction.Axis axis : List.of(Direction.Axis.X, Direction.Axis.Z)) {
-            for (double[] stand : new double[][]{{-1.7, -1.1}, {1.6, 1.3}, {-0.4, 1.8}, {1.8, -0.6}}) {
-                BlockPos pos = new BlockPos(1 + 3 * place++, 1, 2);
-                helper.setBlock(pos, ModBlocks.FORGE_GRILL.get().defaultBlockState().setValue(GrillBlock.AXIS, axis));
-                var grill = helper.getBlockEntity(pos, GrillBlockEntity.class);
-                for (int i = 0; i < 3; i++) grill.addPiece(new ItemStack(Items.IRON_INGOT));
-                BlockPos world = helper.absolutePos(pos);
-                Vec3 eye = new Vec3(world.getX() + 0.5 + stand[0], world.getY() + 1.6, world.getZ() + 0.5 + stand[1]);
-                for (int i = 0; i < 3; i++) {
-                    float[] spot = GrillBlockEntity.PIECE_SPOTS[grill.pieceSlot(i)];
-                    float x = axis == Direction.Axis.Z ? 8 - spot[1] : spot[0] - 8, z = axis == Direction.Axis.Z ? spot[0] - 8 : spot[1] - 8;
-                    Vec3 piece = new Vec3(world.getX() + 0.5 + x / 16.0, world.getY() + 2.5 / 16.0, world.getZ() + 0.5 + z / 16.0);
-                    var aim = grill.aimed(eye, piece.subtract(eye).normalize(), false);
-                    helper.assertTrue(aim != null && aim.piece() && aim.index() == i,
-                            "Along " + axis + ", standing at " + stand[0] + "/" + stand[1] + ": looking at piece " + i + " picks " + aim);
+            helper.setBlock(pos, ModBlocks.FORGE_GRILL.get().defaultBlockState().setValue(GrillBlock.AXIS, axis));
+            var grill = helper.getBlockEntity(pos, GrillBlockEntity.class);
+            for (int crucibles = 0; crucibles <= GrillBlockEntity.MAX_CRUCIBLES; crucibles++) {
+                for (int pieces = crucibles == 0 ? 1 : 0; pieces <= GrillBlockEntity.MAX_PIECES; pieces++) {
+                    while (!grill.crucibles().isEmpty()) grill.slot(0).setCrucible(ItemStack.EMPTY);
+                    while (!grill.pieces().isEmpty()) grill.takePiece(0);
+                    for (int i = 0; i < crucibles; i++) grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack());
+                    for (int i = 0; i < pieces; i++) grill.addPiece(new ItemStack(Items.IRON_INGOT));
+                    BlockPos world = helper.absolutePos(pos);
+                    for (double[] stand : new double[][]{{-1.7, -1.1}, {1.6, 1.3}, {-0.4, 1.8}, {1.8, -0.6}}) {
+                        Vec3 eye = new Vec3(world.getX() + 0.5 + stand[0], world.getY() + 1.6, world.getZ() + 0.5 + stand[1]);
+                        String where = "Along " + axis + ", " + crucibles + " crucibles and " + pieces + " pieces, standing at " + stand[0] + "/" + stand[1];
+                        for (int i = 0; i < crucibles + pieces; i++) {
+                            boolean isPiece = i >= crucibles;
+                            int index = isPiece ? i - crucibles : i;
+                            float[] spot = isPiece ? GrillBlockEntity.pieceSpot(index, pieces, crucibles) : GrillBlockEntity.crucibleSpot(index, crucibles, pieces);
+                            float x = axis == Direction.Axis.Z ? -spot[1] : spot[0], z = axis == Direction.Axis.Z ? spot[0] : spot[1];
+                            Vec3 at = new Vec3(world.getX() + 0.5 + x / 16.0, world.getY() + (isPiece ? 2.5 : 5) / 16.0, world.getZ() + 0.5 + z / 16.0);
+                            var aim = grill.aimed(eye, at.subtract(eye).normalize(), false);
+                            helper.assertTrue(aim != null && aim.piece() == isPiece && aim.index() == index, where + ": looking at " + (isPiece ? "piece " : "crucible ") + index + " picks " + aim);
+                        }
+                    }
                 }
             }
         }
         helper.succeed();
     }
 
-    /** Taking a crucible off the grill leaves the others in their corners; the next one goes in the first free corner, and the look finds each where it sits. */
-    @GameTest
-    public void grillCruciblesKeepTheirCorners(GameTestHelper helper) {
-        BlockPos pos = new BlockPos(1, 1, 1);
-        helper.setBlock(pos, ModBlocks.FORGE_GRILL.get().defaultBlockState());
-        var grill = helper.getBlockEntity(pos, GrillBlockEntity.class);
-        BlockPos world = helper.absolutePos(pos);
-        Vec3 eye = new Vec3(world.getX() + 0.5 - 1.7, world.getY() + 1.6, world.getZ() + 0.5 - 1.1);
-        Function<Integer, GrillBlockEntity.Aim> lookAt = corner -> {
-            float[] spot = GrillBlockEntity.CORNERS[corner];
-            Vec3 at = new Vec3(world.getX() + spot[0] / 16.0, world.getY() + 5 / 16.0, world.getZ() + spot[1] / 16.0);
-            return grill.aimed(eye, at.subtract(eye).normalize(), false);
-        };
-        for (int i = 0; i < 3; i++) grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
-        helper.assertTrue(grill.crucibleCorner(0) == 0 && grill.crucibleCorner(1) == 1 && grill.crucibleCorner(2) == 2, "Three crucibles, three corners");
-        var left = lookAt.apply(0);
-        helper.assertTrue(left != null && !left.piece() && left.index() == 0, "Looking at the first corner: its crucible, " + left);
-        grill.slot(left.index()).setCrucible(ItemStack.EMPTY);
-        helper.assertTrue(grill.crucibleCorner(0) == 1 && grill.crucibleCorner(1) == 2, "The other two stay in their corners");
-        var right = lookAt.apply(2);
-        helper.assertTrue(right != null && right.index() == 1, "The look still finds the third where it sits, " + right);
-        grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
-        helper.assertTrue(grill.crucibleCorner(2) == 0, "A new one goes in the free corner");
-        helper.succeed();
-    }
-
-    /** A click on the grill takes what the player looks at, whichever it is. */
+    /** A click on the grill takes what the player looks at, whichever it is; the rest then lies the way the new count lays it. */
     @GameTest
     public void grillTakesWhatYouAimAt(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 1, 1);
@@ -357,26 +382,23 @@ public class ForgeGameTests {
         var grill = helper.getBlockEntity(pos, GrillBlockEntity.class);
         BlockPos world = helper.absolutePos(pos);
         var down = new Vec3(0, -1, 0);
-        Function<float[], Vec3> above = spot -> new Vec3(world.getX() + spot[0] / 16.0, world.getY() + 2, world.getZ() + spot[1] / 16.0);
+        Function<float[], Vec3> above = spot -> new Vec3(world.getX() + 0.5 + spot[0] / 16.0, world.getY() + 2, world.getZ() + 0.5 + spot[1] / 16.0);
         grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
         grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
         grill.addPiece(new ItemStack(Items.IRON_INGOT));
         grill.addPiece(new ItemStack(Items.GOLD_INGOT));
         grill.addPiece(new ItemStack(Items.COPPER_INGOT));
-        helper.assertTrue(new GrillBlockEntity.Aim(false, 1).equals(grill.aimed(above.apply(GrillBlockEntity.CORNERS[1]), down, false)), "Looking at the second crucible");
-        var picked = Grills.pick(helper.getLevel(), above.apply(GrillBlockEntity.PIECE_SPOTS[1]), down, 5);
-        helper.assertTrue(picked != null && picked.getBlockPos().equals(world), "A piece at the edge of the grill can be aimed at");
-        int ironSlot = grill.pieceSlot(0), goldSlot = grill.pieceSlot(1), copperSlot = grill.pieceSlot(2);
-        helper.assertTrue(ironSlot != goldSlot && goldSlot != copperSlot && ironSlot != copperSlot, "Each piece on a spot of its own");
-        var third = grill.aimed(above.apply(GrillBlockEntity.PIECE_SPOTS[copperSlot]), down, false);
+        helper.assertTrue(new GrillBlockEntity.Aim(false, 1).equals(grill.aimed(above.apply(GrillBlockEntity.crucibleSpot(1, 2, 3)), down, false)), "Looking at the second crucible");
+        var picked = Grills.pick(helper.getLevel(), above.apply(GrillBlockEntity.crucibleSpot(0, 2, 3)), down, 5);
+        helper.assertTrue(picked != null && picked.getBlockPos().equals(world), "A crucible at the edge of the grill can be aimed at");
+        var third = grill.aimed(above.apply(GrillBlockEntity.pieceSpot(2, 3, 2)), down, false);
         helper.assertTrue(new GrillBlockEntity.Aim(true, 2).equals(third), "Looking at the third piece");
         helper.assertTrue(grill.takePiece(third.index()).is(Items.COPPER_INGOT), "That piece is the one taken");
-        var iron = grill.aimed(above.apply(GrillBlockEntity.PIECE_SPOTS[ironSlot]), down, false);
-        helper.assertTrue(grill.takePiece(iron.index()).is(Items.IRON_INGOT), "Then the first one, where it lay");
-        helper.assertTrue(grill.pieceSlot(0) == goldSlot, "Taking pieces off never moves the others");
-        var gold = grill.aimed(above.apply(GrillBlockEntity.PIECE_SPOTS[goldSlot]), down, false);
-        helper.assertTrue(grill.takePiece(gold.index()).is(Items.GOLD_INGOT), "And the gold, still on its spot");
-        helper.assertFalse(grill.aimed(above.apply(GrillBlockEntity.PIECE_SPOTS[0]), down, true).piece(), "With an item in hand only crucibles count");
+        var first = grill.aimed(above.apply(GrillBlockEntity.pieceSpot(0, 2, 2)), down, false);
+        helper.assertTrue(grill.takePiece(first.index()).is(Items.IRON_INGOT), "Then the first one");
+        var gold = grill.aimed(above.apply(GrillBlockEntity.pieceSpot(0, 1, 2)), down, false);
+        helper.assertTrue(grill.takePiece(gold.index()).is(Items.GOLD_INGOT), "And the gold, now alone in the middle");
+        helper.assertFalse(grill.aimed(above.apply(GrillBlockEntity.pieceSpot(0, 1, 2)), down, true).piece(), "With an item in hand only crucibles count");
         helper.succeed();
     }
 
@@ -614,14 +636,9 @@ public class ForgeGameTests {
         helper.assertTrue(Grills.hang(level, pulleyAbs, Direction.Axis.X) == null, "Hung on the pulley");
         helper.assertBlockPresent(ModBlocks.FORGE_GRILL.get(), center.above(4));
         GrillBlockEntity grill = helper.getBlockEntity(center.above(4), GrillBlockEntity.class);
-        // Three medium crucibles, or two large ones.
-        ItemStack largeA = ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack(), largeB = largeA.copy();
-        helper.assertTrue(grill.addCrucible(largeA) && grill.addCrucible(largeB), "Two large crucibles fit");
-        helper.assertFalse(grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack()), "...and nothing beside them");
-        grill.slot(1).setCrucible(ItemStack.EMPTY);
-        grill.slot(0).setCrucible(ItemStack.EMPTY);
-        for (int i = 0; i < 3; i++) helper.assertTrue(grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.MEDIUM).toStack()), "Medium crucible " + (i + 1) + " fits");
-        helper.assertFalse(grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack()), "Three is the most");
+        // Four crucibles of any size: four large ones too.
+        for (int i = 0; i < 4; i++) helper.assertTrue(grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.LARGE).toStack()), "Large crucible " + (i + 1) + " fits");
+        helper.assertFalse(grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack()), "Four is the most");
         float high = ForgeHeat.grill(level, helper.absolutePos(center.above(4))); // 4 blocks up: too far from the embers
         helper.assertTrue(Math.abs(high - 20) < 2, "4 blocks up: no heat, got " + high);
         helper.assertTrue(HearthBlock.contactDamage(250) == 0 && HearthBlock.contactDamage(300) == 1
@@ -631,7 +648,7 @@ public class ForgeGameTests {
         helper.assertBlockPresent(Blocks.AIR, center.above(2));
         helper.assertTrue(Math.abs(ForgeHeat.grill(level, helper.absolutePos(center.above(1))) - 1100) < 2, "Right over the embers: 110%");
         helper.assertTrue("metallurgia.grill.bottom".equals(Grills.move(level, pulleyAbs, true)), "It cannot go into the hearths");
-        helper.assertTrue(helper.getBlockEntity(center.above(1), GrillBlockEntity.class).crucibles().size() == 3, "The crucibles moved with the grill");
+        helper.assertTrue(helper.getBlockEntity(center.above(1), GrillBlockEntity.class).crucibles().size() == 4, "The crucibles moved with the grill");
         helper.assertTrue(Grills.move(level, pulleyAbs, false) == null, "Sneaking raises it");
         helper.assertBlockPresent(ModBlocks.FORGE_GRILL.get(), center.above(2));
         helper.assertTrue(Math.abs(ForgeHeat.grill(level, helper.absolutePos(center.above(2))) - (20 + (1100 - 20) * 0.4F)) < 2, "One block higher: 40%");

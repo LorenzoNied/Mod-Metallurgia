@@ -36,7 +36,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Draws the grill itself (its block model, which the world does not draw, so it can slide along the chain when it moves),
- * what is on the grill (a crucible in each of three corners, the pieces in the fourth) and its chain: from
+ * what is on the grill (laid out by how many crucibles and pieces there are: GrillBlockEntity) and its chain: from
  * the pulley straight down to a ring above the grill, and from the ring to the grill's four corners.
  */
 public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, GrillRenderer.State> {
@@ -46,11 +46,7 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
 
     public static class State extends BlockEntityRenderState {
         final List<ItemStackRenderState> pieces = new ArrayList<>();
-        /** The spot each piece lies on (GrillBlockEntity.PIECE_SPOTS). */
-        final List<Integer> slots = new ArrayList<>();
         final List<CrucibleRenderer.View> crucibles = new ArrayList<>();
-        /** The corner each crucible sits in (GrillBlockEntity.CORNERS). */
-        final List<Integer> corners = new ArrayList<>();
         boolean alongZ;
         /** How far above the grill the pulley is, in blocks (0: no pulley). */
         int pulleyHeight;
@@ -87,20 +83,16 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(grill, state, partialTicks, cameraPosition, breakProgress);
         state.pieces.clear();
-        state.slots.clear();
         for (int i = 0; i < grill.pieces().size(); i++) {
             ItemStackRenderState item = new ItemStackRenderState();
             resolver.updateForTopItem(item, grill.pieces().get(i), ItemDisplayContext.FIXED, grill.getLevel(), null, i);
             state.pieces.add(item);
-            state.slots.add(grill.pieceSlot(i));
         }
         state.crucibles.clear();
-        state.corners.clear();
-        for (int i = 0; i < grill.crucibles().size(); i++) {
+        for (ItemStack crucible : grill.crucibles()) {
             CrucibleRenderer.View view = new CrucibleRenderer.View();
-            CrucibleRenderer.extract(grill.getLevel(), grill.crucibles().get(i), resolver, view);
+            CrucibleRenderer.extract(grill.getLevel(), crucible, resolver, view);
             state.crucibles.add(view);
-            state.corners.add(grill.crucibleCorner(i));
         }
         state.alongZ = grill.getBlockState().getValue(GrillBlock.AXIS) == Direction.Axis.Z;
         BlockPos pulley = grill.pulley();
@@ -142,20 +134,22 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
             pose.rotateDegrees(Axis.YP, -90);
             pose.translate(-0.5, 0, -0.5);
         }
-        for (int i = 0; i < state.pieces.size() && i < state.slots.size(); i++) {
-            int slot = state.slots.get(i); // each piece on its own spot, turned its way
+        // Laid out by how many there are (GrillBlockEntity.crucibleSpot and pieceSpot): alone in the middle, or sharing the grill.
+        int pieces = Math.min(state.pieces.size(), GrillBlockEntity.MAX_PIECES), crucibles = Math.min(state.crucibles.size(), GrillBlockEntity.MAX_CRUCIBLES);
+        for (int i = 0; i < pieces; i++) {
+            float[] spot = GrillBlockEntity.pieceSpot(i, pieces, crucibles);
             pose.pushPose();
-            pose.translate(GrillBlockEntity.PIECE_SPOTS[slot][0] / 16F, TOP + 0.01F, GrillBlockEntity.PIECE_SPOTS[slot][1] / 16F);
-            pose.rotateDegrees(Axis.YP, 20 + slot * 70);
+            pose.translate(0.5F + spot[0] / 16F, TOP + 0.01F, 0.5F + spot[1] / 16F);
+            pose.rotateDegrees(Axis.YP, spot[2]);
             pose.rotateDegrees(Axis.XP, 90);
             pose.scale(0.48F, 0.48F, 0.48F * 4); // lying flat, with some thickness
             state.pieces.get(i).submit(pose, collector, ForgeDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
-        for (int i = 0; i < state.crucibles.size() && i < state.corners.size(); i++) {
-            int corner = state.corners.get(i); // each crucible in its own corner
+        for (int i = 0; i < crucibles; i++) {
+            float[] spot = GrillBlockEntity.crucibleSpot(i, crucibles, pieces);
             pose.pushPose();
-            pose.translate(GrillBlockEntity.CORNERS[corner][0] / 16F, TOP, GrillBlockEntity.CORNERS[corner][1] / 16F);
+            pose.translate(0.5F + spot[0] / 16F, TOP, 0.5F + spot[1] / 16F);
             CrucibleRenderer.draw(state.crucibles.get(i), pose, collector, state.lightCoords);
             pose.popPose();
         }

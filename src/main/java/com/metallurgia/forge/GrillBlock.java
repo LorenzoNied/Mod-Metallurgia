@@ -35,8 +35,8 @@ import org.jspecify.annotations.Nullable;
  * It is only placed by clicking a pulley with it (it hangs right under it, already on its chain); the
  * crank linked to the pulley lowers it towards the embers (hotter) or raises it (cooler). The chain is
  * not a block: it is drawn from the pulley down to a ring, and from the ring to the four corners.
- * It holds up to 3 crucibles, one in each of three corners (three medium or two large), and 3 cast pieces
- * in the fourth corner; AXIS turns it to the player who hung it. A click takes what the player is looking at.
+ * It holds up to 4 crucibles of any size and 3 cast pieces, laid out by how many there are (GrillBlockEntity);
+ * AXIS turns it to the player who hung it. A click takes what the player is looking at.
  */
 public class GrillBlock extends BaseEntityBlock {
     /** How the grill is turned (to face the player who hung it). */
@@ -120,7 +120,7 @@ public class GrillBlock extends BaseEntityBlock {
         if (placing) {
             ItemStack crucible = Crucibles.isCrucible(stack) ? stack : TongsItem.heldCrucible(stack);
             if (!grill.fits(crucible)) {
-                ForgeInteractions.tell(player, grill.crucibles().size() >= GrillBlockEntity.MAX_CRUCIBLES ? "metallurgia.grill.full" : "metallurgia.grill.no_room");
+                ForgeInteractions.tell(player, "metallurgia.grill.full");
                 return InteractionResult.SUCCESS;
             }
             InteractionResult result = ForgeInteractions.useItem(grill.slot(grill.crucibles().size()), stack, level, pos, player, hand);
