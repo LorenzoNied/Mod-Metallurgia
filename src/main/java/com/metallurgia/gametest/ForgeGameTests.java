@@ -323,6 +323,32 @@ public class ForgeGameTests {
         helper.succeed();
     }
 
+    /** Taking a crucible off the grill leaves the others in their corners; the next one goes in the first free corner, and the look finds each where it sits. */
+    @GameTest
+    public void grillCruciblesKeepTheirCorners(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.FORGE_GRILL.get().defaultBlockState());
+        var grill = helper.getBlockEntity(pos, GrillBlockEntity.class);
+        BlockPos world = helper.absolutePos(pos);
+        Vec3 eye = new Vec3(world.getX() + 0.5 - 1.7, world.getY() + 1.6, world.getZ() + 0.5 - 1.1);
+        Function<Integer, GrillBlockEntity.Aim> lookAt = corner -> {
+            float[] spot = GrillBlockEntity.CORNERS[corner];
+            Vec3 at = new Vec3(world.getX() + spot[0] / 16.0, world.getY() + 5 / 16.0, world.getZ() + spot[1] / 16.0);
+            return grill.aimed(eye, at.subtract(eye).normalize(), false);
+        };
+        for (int i = 0; i < 3; i++) grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
+        helper.assertTrue(grill.crucibleCorner(0) == 0 && grill.crucibleCorner(1) == 1 && grill.crucibleCorner(2) == 2, "Three crucibles, three corners");
+        var left = lookAt.apply(0);
+        helper.assertTrue(left != null && !left.piece() && left.index() == 0, "Looking at the first corner: its crucible, " + left);
+        grill.slot(left.index()).setCrucible(ItemStack.EMPTY);
+        helper.assertTrue(grill.crucibleCorner(0) == 1 && grill.crucibleCorner(1) == 2, "The other two stay in their corners");
+        var right = lookAt.apply(2);
+        helper.assertTrue(right != null && right.index() == 1, "The look still finds the third where it sits, " + right);
+        grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
+        helper.assertTrue(grill.crucibleCorner(2) == 0, "A new one goes in the free corner");
+        helper.succeed();
+    }
+
     /** A click on the grill takes what the player looks at, whichever it is. */
     @GameTest
     public void grillTakesWhatYouAimAt(GameTestHelper helper) {

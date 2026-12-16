@@ -49,6 +49,8 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
         /** The spot each piece lies on (GrillBlockEntity.PIECE_SPOTS). */
         final List<Integer> slots = new ArrayList<>();
         final List<CrucibleRenderer.View> crucibles = new ArrayList<>();
+        /** The corner each crucible sits in (GrillBlockEntity.CORNERS). */
+        final List<Integer> corners = new ArrayList<>();
         boolean alongZ;
         /** How far above the grill the pulley is, in blocks (0: no pulley). */
         int pulleyHeight;
@@ -93,10 +95,12 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
             state.slots.add(grill.pieceSlot(i));
         }
         state.crucibles.clear();
-        for (ItemStack crucible : grill.crucibles()) {
+        state.corners.clear();
+        for (int i = 0; i < grill.crucibles().size(); i++) {
             CrucibleRenderer.View view = new CrucibleRenderer.View();
-            CrucibleRenderer.extract(grill.getLevel(), crucible, resolver, view);
+            CrucibleRenderer.extract(grill.getLevel(), grill.crucibles().get(i), resolver, view);
             state.crucibles.add(view);
+            state.corners.add(grill.crucibleCorner(i));
         }
         state.alongZ = grill.getBlockState().getValue(GrillBlock.AXIS) == Direction.Axis.Z;
         BlockPos pulley = grill.pulley();
@@ -148,9 +152,10 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity, Gril
             state.pieces.get(i).submit(pose, collector, ForgeDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
-        for (int i = 0; i < state.crucibles.size() && i < GrillBlockEntity.MAX_CRUCIBLES; i++) {
+        for (int i = 0; i < state.crucibles.size() && i < state.corners.size(); i++) {
+            int corner = state.corners.get(i); // each crucible in its own corner
             pose.pushPose();
-            pose.translate(GrillBlockEntity.CORNERS[i][0] / 16F, TOP, GrillBlockEntity.CORNERS[i][1] / 16F);
+            pose.translate(GrillBlockEntity.CORNERS[corner][0] / 16F, TOP, GrillBlockEntity.CORNERS[corner][1] / 16F);
             CrucibleRenderer.draw(state.crucibles.get(i), pose, collector, state.lightCoords);
             pose.popPose();
         }

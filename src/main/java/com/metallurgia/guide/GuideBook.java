@@ -152,13 +152,14 @@ public final class GuideBook {
 
     /** The table of contents, in reading order (a chapter that is not listed goes to the last section). */
     public static final List<Section> SECTIONS = List.of(
-            new Section("history", List.of("history")),
             new Section("start", List.of("intro", "progress", "ores", "materials", "crushing")),
             new Section("forge", List.of("forge", "heat", "crucible", "forges", "netherite_forge", "bellows", "alloys", "nether_metals", "end_metals", "legendary", "fusions")),
             new Section("anvil", List.of("molds", "casting", "anvil", "tempering", "damascus", "sharpening", "repair")),
             new Section("assembly", List.of("parts", "assembly", "armor_bench", "chainmail", "skill", "crafts", "mark")),
             new Section("items", List.of("tools", "weapons", "armor", "gear", "arrows", "archery", "gems", "cosmetics", "runes", "combat", "skills")),
-            new Section("extras", List.of("orders", "decor", "display", "recycling", "all_recipes", "smith_title")));
+            new Section("extras", List.of("orders", "decor", "display", "recycling", "all_recipes")),
+            // At the end: the story of the first smith, then the reader's own title (the last page).
+            new Section("history", List.of("history", "smith_title")));
 
     /** Which section a chapter (or a material's page, which hangs under Materials) belongs to. */
     public static int sectionOf(String chapter) {

@@ -48,6 +48,8 @@ public class GrillBlockEntity extends BlockEntity {
     public static final float[][] PIECE_SPOTS = {{FAR - 4.75F, FAR - 4.75F}, {FAR + 2.75F, FAR - 3.25F}, {FAR - 1.75F, FAR + 2.75F}};
 
     private final List<ItemStack> crucibles = new ArrayList<>();
+    /** The corner (CORNERS, one of the first three) each crucible sits in: the first free one when it is put there, kept until it is taken off, so taking one never moves the others. */
+    private final List<Integer> corners = new ArrayList<>();
     private final List<ItemStack> pieces = new ArrayList<>();
     /** The spot (PIECE_SPOTS) each piece lies on: a free one at random when it is laid down, kept until it is taken off, so taking one never moves the others. */
     private final List<Integer> slots = new ArrayList<>();
@@ -87,7 +89,7 @@ public class GrillBlockEntity extends BlockEntity {
         }
         int speed = ForgeHeat.meltSpeed(level, pos);
         for (int i = grill.crucibles.size() - 1; i >= 0; i--) {
-            if (Crucibles.tick(server, pos, grill.crucibles.get(i), grill.heat, speed)) grill.crucibles.remove(i);
+            if (Crucibles.tick(server, pos, grill.crucibles.get(i), grill.heat, speed)) grill.removeCrucible(i);
         }
         ItemStack[] hot = new ItemStack[1];
         for (int i = 0; i < grill.pieces.size(); i++) {
@@ -186,12 +188,43 @@ public class GrillBlockEntity extends BlockEntity {
         return crucibles.size() < MAX_CRUCIBLES && width <= WIDTH;
     }
 
-    /** Puts a crucible at the end of the row; false if it does not fit. */
+    /** Puts a crucible in the first free corner; false if it does not fit. */
     public boolean addCrucible(ItemStack crucible) {
         if (!fits(crucible)) return false;
-        crucibles.add(crucible);
+        appendCrucible(crucible);
         changed();
         return true;
+    }
+
+    /** The corner (index in CORNERS) this crucible sits in. */
+    public int crucibleCorner(int index) {
+        return corners.get(index);
+    }
+
+    private void appendCrucible(ItemStack crucible) {
+        crucibles.add(crucible);
+        corners.add(freeCorners().get(0));
+    }
+
+    private void removeCrucible(int index) {
+        crucibles.remove(index);
+        corners.remove(index); // the others stay in their corners
+    }
+
+    private List<Integer> freeCorners() {
+        List<Integer> free = new ArrayList<>();
+        for (int c = 0; c < MAX_CRUCIBLES; c++) if (!corners.contains(c)) free.add(c);
+        return free;
+    }
+
+    /** A corner of its own for each crucible: bad or repeated ones dropped, missing ones (a world saved before corners) given the free ones in order. */
+    private void matchCorners() {
+        while (crucibles.size() > MAX_CRUCIBLES) crucibles.remove(crucibles.size() - 1);
+        List<Integer> kept = new ArrayList<>();
+        for (int c : corners) if (kept.size() < crucibles.size() && c >= 0 && c < MAX_CRUCIBLES && !kept.contains(c)) kept.add(c);
+        corners.clear();
+        corners.addAll(kept);
+        while (corners.size() < crucibles.size()) corners.add(freeCorners().get(0));
     }
 
     /** What a look lands on: a crucible, or (if {@code piece}) one of the pieces. */
@@ -205,7 +238,7 @@ public class GrillBlockEntity extends BlockEntity {
         Aim best = null;
         double bestOff = Double.MAX_VALUE;
         for (int i = 0; i < crucibles.size(); i++) {
-            double off = offAim(eye, look, CORNERS[i], 5) - Crucibles.size(crucibles.get(i)).width / 32.0;
+            double off = offAim(eye, look, CORNERS[corners.get(i)], 5) - Crucibles.size(crucibles.get(i)).width / 32.0;
             if (off < bestOff) {
                 bestOff = off;
                 best = new Aim(false, i);
@@ -236,7 +269,7 @@ public class GrillBlockEntity extends BlockEntity {
         return Math.abs(x) <= HALF / 16.0 && Math.abs(z) <= HALF / 16.0;
     }
 
-    /** One crucible of the row (an index past the end: a new one at the end), as a place a crucible sits in, for the clicks the forge shares. */
+    /** One crucible of the grill (an index past the end: a new one, in the first free corner), as a place a crucible sits in, for the clicks the forge shares. */
     public CrucibleHolder slot(int index) {
         return new CrucibleHolder() {
             @Override
@@ -247,9 +280,9 @@ public class GrillBlockEntity extends BlockEntity {
             @Override
             public void setCrucible(ItemStack crucible) {
                 if (index >= crucibles.size()) {
-                    if (!crucible.isEmpty()) crucibles.add(crucible);
+                    if (!crucible.isEmpty()) appendCrucible(crucible);
                 } else if (crucible.isEmpty()) {
-                    crucibles.remove(index);
+                    removeCrucible(index);
                 } else {
                     crucibles.set(index, crucible);
                 }
@@ -267,8 +300,9 @@ public class GrillBlockEntity extends BlockEntity {
 
     /** Takes everything out (when the grill moves along its chain), to put it in the new grill. */
     public Contents take() {
-        Contents contents = new Contents(List.copyOf(crucibles), List.copyOf(pieces), List.copyOf(slots), heat, pulley);
+        Contents contents = new Contents(List.copyOf(crucibles), List.copyOf(corners), List.copyOf(pieces), List.copyOf(slots), heat, pulley);
         crucibles.clear();
+        corners.clear();
         pieces.clear();
         slots.clear();
         setChanged();
@@ -278,6 +312,9 @@ public class GrillBlockEntity extends BlockEntity {
     public void put(Contents contents) {
         crucibles.clear();
         crucibles.addAll(contents.crucibles());
+        corners.clear();
+        corners.addAll(contents.corners());
+        matchCorners();
         pieces.clear();
         pieces.addAll(contents.pieces());
         slots.clear();
@@ -304,7 +341,7 @@ public class GrillBlockEntity extends BlockEntity {
         changed();
     }
 
-    public record Contents(List<ItemStack> crucibles, List<ItemStack> pieces, List<Integer> slots, float heat, @Nullable BlockPos pulley) {}
+    public record Contents(List<ItemStack> crucibles, List<Integer> corners, List<ItemStack> pieces, List<Integer> slots, float heat, @Nullable BlockPos pulley) {}
 
     private void changed() {
         setChanged();
@@ -322,6 +359,7 @@ public class GrillBlockEntity extends BlockEntity {
         pieces.clear();
         slots.clear();
         crucibles.clear();
+        corners.clear();
     }
 
     @Override
@@ -329,6 +367,9 @@ public class GrillBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         crucibles.clear();
         crucibles.addAll(input.read("crucibles", ItemStack.CODEC.listOf()).orElse(List.of()));
+        corners.clear();
+        corners.addAll(input.read("crucible_corners", Codec.INT.listOf()).orElse(List.of()));
+        matchCorners();
         pieces.clear();
         pieces.addAll(input.read("pieces", ItemStack.CODEC.listOf()).orElse(List.of()));
         slots.clear();
@@ -344,6 +385,7 @@ public class GrillBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.store("crucibles", ItemStack.CODEC.listOf(), List.copyOf(crucibles));
+        output.store("crucible_corners", Codec.INT.listOf(), List.copyOf(corners));
         output.store("pieces", ItemStack.CODEC.listOf(), List.copyOf(pieces));
         output.store("piece_slots", Codec.INT.listOf(), List.copyOf(slots));
         if (pulley != null) output.store("pulley", BlockPos.CODEC, pulley);
