@@ -99,7 +99,11 @@ public class GrillBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof GrillBlockEntity grill)) return InteractionResult.PASS;
         InteractionResult result = takeFrom(grill, level, player);
-        return result == InteractionResult.TRY_WITH_EMPTY_HAND ? InteractionResult.PASS : result;
+        if (result != InteractionResult.TRY_WITH_EMPTY_HAND) return result;
+        // Not at anything on the grill: lowered onto a bed, the look goes through to what lies on the bed.
+        BlockState below = level.getBlockState(pos.below());
+        if (below.getBlock() instanceof HearthBlock) return below.useWithoutItem(level, player, hit.withPosition(pos.below()));
+        return InteractionResult.PASS;
     }
 
     /**
@@ -111,8 +115,8 @@ public class GrillBlock extends BaseEntityBlock {
         BlockPos pos = grill.getBlockPos();
         if (Reheat.canReheat(stack)) {
             if (!level.isClientSide()) {
-                if (grill.pieces().size() < GrillBlockEntity.MAX_PIECES) grill.addPiece(stack.split(1));
-                else ForgeInteractions.tell(player, "metallurgia.grill.full");
+                if (!grill.addPiece(stack.copyWithCount(1))) ForgeInteractions.tell(player, "metallurgia.grill.full");
+                else stack.shrink(1);
             }
             return InteractionResult.SUCCESS;
         }

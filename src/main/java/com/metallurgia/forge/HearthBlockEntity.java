@@ -249,7 +249,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
             else Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, piece);
         }
         if (!side.crucible.isEmpty()) Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, side.crucible);
-        for (ItemStack piece : side.pieces) Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, piece);
+        for (ItemStack piece : side.pieces) Containers.dropItemStack(level, side.worldPosition.getX() + 0.5, side.worldPosition.getY() + 1, side.worldPosition.getZ() + 0.5, Reheat.offFire(piece, level));
         side.pieces.clear();
         side.spots.clear();
         ash = Math.min(MAX_ASH, ash + side.ash);
@@ -274,7 +274,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
             crucible = ItemStack.EMPTY;
         }
         while (pieces.size() > MAX_PIECES) {
-            Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, pieces.remove(pieces.size() - 1));
+            Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, Reheat.offFire(pieces.remove(pieces.size() - 1), level));
         }
         matchSpots();
         changed();
@@ -306,7 +306,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
 
     /** Takes this piece off (the ones after it move up, each keeping how far it has reheated). */
     public ItemStack takePiece(int index) {
-        ItemStack piece = pieces.remove(index);
+        ItemStack piece = Reheat.offFire(pieces.remove(index), level);
         spots.remove(index); // the others stay where they lie
         System.arraycopy(reheat, index + 1, reheat, index, MAX_BED_PIECES - index - 1);
         reheat[MAX_BED_PIECES - 1] = 0;
@@ -548,7 +548,7 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         fuel.clear();
         if (!crucible.isEmpty()) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, crucible);
         crucible = ItemStack.EMPTY;
-        for (ItemStack piece : pieces) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, piece);
+        for (ItemStack piece : pieces) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, Reheat.offFire(piece, level));
         pieces.clear();
         spots.clear();
     }

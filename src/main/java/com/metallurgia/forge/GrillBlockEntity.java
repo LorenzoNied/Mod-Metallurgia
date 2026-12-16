@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The grill over a 3x3 bed: a grate one block and a third of each block around it wide (26 pixels). It holds up to 4
- * crucibles of any size and up to 3 cast pieces to reheat, laid out by what is on it ({@link #layout}): pieces alone
+ * crucibles of any size and up to 4 cast pieces to reheat, laid out by what is on it ({@link #layout}): pieces alone
  * lie in the middle, a lone crucible sits in the middle; with crucibles the pieces go to the corners, and two or more
  * crucibles go to the middle of the sides (left, right, back, front). When it is too full for all that at full size,
  * everything on it is drawn just small enough to fit, never one thing on another. The grill's axis turns it to face
@@ -37,7 +37,7 @@ import org.jspecify.annotations.Nullable;
  * it hangs ({@link ForgeHeat#grill}).
  */
 public class GrillBlockEntity extends BlockEntity {
-    public static final int MAX_CRUCIBLES = 4, MAX_PIECES = 3;
+    public static final int MAX_CRUCIBLES = 4, MAX_PIECES = 4;
     /** Half the grill's width in pixels (it reaches a third into the blocks beside it): nothing on it reaches past this. */
     public static final float HALF = 8 + 16 / 3F;
     /** How wide a piece lies on the grill at full size (pixels): drawn at 0.48 of a block. */
@@ -49,15 +49,16 @@ public class GrillBlockEntity extends BlockEntity {
     /** The middle of each side (x, z directions from the grill's middle), in the order crucibles take them: left, right, back, front. */
     private static final int[][] SIDES = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
     /** The corners the pieces take beside crucibles (x, z directions) and each one's turn (degrees). */
-    private static final int[][] CORNERS = {{1, 1, 25}, {-1, -1, 25}, {-1, 1, -25}};
+    private static final int[][] CORNERS = {{1, 1, 25}, {-1, -1, 25}, {-1, 1, -25}, {1, -1, -25}};
     /**
-     * Pieces alone, around the middle, for 1, 2 and 3 of them: x, z (pixels) and turn (degrees). A piece is 7.7 pixels
+     * Pieces alone, around the middle, for 1 to 4 of them: x, z (pixels) and turn (degrees). A piece is 7.7 pixels
      * wide, 8.9 across at a turn of 10 degrees, so these never lie on each other (grillLayoutNeverOverlaps).
      */
     private static final float[][][] PIECE_LAYOUTS = {
             {{0, 0, 20}},
             {{-3.6F, -3.6F, 10}, {3.6F, 3.6F, 100}},
-            {{0, -5.7F, 10}, {4.95F, 2.9F, 100}, {-4.95F, 2.9F, -10}}};
+            {{0, -5.7F, 10}, {4.95F, 2.9F, 100}, {-4.95F, 2.9F, -10}},
+            {{-4.6F, -4.6F, 10}, {4.6F, -4.6F, -10}, {-4.6F, 4.6F, -10}, {4.6F, 4.6F, 10}}};
 
     /**
      * Where everything lies: how big it is drawn (1: full size), each crucible's middle {x, z} and each piece's {x, z, turn},
@@ -151,7 +152,7 @@ public class GrillBlockEntity extends BlockEntity {
 
     /** Takes this piece off (the ones after it move up, each keeping how far it has reheated). */
     public ItemStack takePiece(int index) {
-        ItemStack piece = pieces.remove(index);
+        ItemStack piece = Reheat.offFire(pieces.remove(index), level);
         System.arraycopy(progress, index + 1, progress, index, MAX_PIECES - index - 1);
         progress[MAX_PIECES - 1] = 0;
         changed();
@@ -295,9 +296,13 @@ public class GrillBlockEntity extends BlockEntity {
     /** What a look lands on: a crucible, or (if {@code piece}) one of the pieces. */
     public record Aim(boolean piece, int index) {}
 
+    /** How far past the edge of a thing a look may pass and still be at it (blocks): a pixel and a half. */
+    public static final double AIM_SLACK = 1.5 / 16;
+
     /**
      * What this line of sight points at: whatever is drawn closest to it (the size of the thing counted, so the edge of a
-     * big crucible still is that crucible). Null if the grill holds nothing it could be.
+     * big crucible still is that crucible), if the look is on it. Null if it is on nothing the grill holds (it may be
+     * at something under the grill: a lowered grill lets a look at the bed through).
      */
     public @Nullable Aim aimed(Vec3 eye, Vec3 look, boolean cruciblesOnly) {
         Aim best = null;
@@ -317,7 +322,7 @@ public class GrillBlockEntity extends BlockEntity {
                 best = new Aim(true, i);
             }
         }
-        return best;
+        return bestOff <= AIM_SLACK ? best : null;
     }
 
     /** How far a spot of the grill (pixels from its middle, in the grill's own turn) is from the line of sight. A grill along Z is one along X turned a quarter. */
@@ -412,7 +417,7 @@ public class GrillBlockEntity extends BlockEntity {
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level == null) return;
-        for (ItemStack piece : pieces) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, piece);
+        for (ItemStack piece : pieces) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, Reheat.offFire(piece, level));
         for (ItemStack crucible : crucibles) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, crucible);
         pieces.clear();
         crucibles.clear();

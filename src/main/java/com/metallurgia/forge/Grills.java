@@ -36,7 +36,7 @@ public final class Grills {
     }
 
     /**
-     * The grill with something on it that this line of sight crosses first, if any. Only the middle of a grill is a block, so
+     * The grill this line of sight crosses first on its way to something on it, if any. Only the middle of a grill is a block, so
      * its corners cannot be hit like one: the place returned is inside the block, as the server wants a click to be.
      */
     public static @Nullable BlockHitResult pick(Level level, Vec3 eye, Vec3 look, double reach) {
@@ -47,7 +47,7 @@ public final class Grills {
         for (double along = 0; along <= reach; along += 0.5) {
             BlockPos at = BlockPos.containing(eye.add(look.scale(along)));
             for (BlockPos pos : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 0, 1))) {
-                if (!seen.add(pos.asLong()) || !(level.getBlockEntity(pos) instanceof GrillBlockEntity grill) || grill.isEmpty()) continue;
+                if (!seen.add(pos.asLong()) || !(level.getBlockEntity(pos) instanceof GrillBlockEntity grill) || grill.aimed(eye, look, false) == null) continue;
                 double x = pos.getX() + 0.5, z = pos.getZ() + 0.5;
                 var crossed = new AABB(x - side, pos.getY(), z - side, x + side, pos.getY() + 0.75, z + side).clip(eye, end);
                 if (crossed.isEmpty() || eye.distanceToSqr(crossed.get()) >= nearest) continue;

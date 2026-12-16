@@ -231,7 +231,10 @@ public class HearthBlock extends BaseEntityBlock {
         HearthBlockEntity hearth = clicked.master();
         pos = hearth.getBlockPos();
         GrillBlockEntity grill = grillFor(level, hearth, player);
-        if (grill != null && !grill.isEmpty()) return GrillBlock.takeFrom(grill, level, player);
+        if (grill != null && !grill.isEmpty()) { // the grill first, if the look is on something on it
+            InteractionResult onGrill = GrillBlock.takeFrom(grill, level, player);
+            if (onGrill != InteractionResult.TRY_WITH_EMPTY_HAND) return onGrill;
+        }
         // A piece first, the one the player is looking at (a hot one needs tongs in the inventory).
         if (!hearth.pieces().isEmpty()) {
             if (!level.isClientSide()) {

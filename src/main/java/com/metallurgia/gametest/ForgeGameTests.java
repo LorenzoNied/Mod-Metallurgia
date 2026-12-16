@@ -423,7 +423,14 @@ public class ForgeGameTests {
         float[] goldSpot = grill.layout().pieces()[0];
         var gold = grill.aimed(above.apply(goldSpot), down, false);
         helper.assertTrue(grill.takePiece(gold.index()).is(Items.GOLD_INGOT), "And the gold, in its corner");
-        helper.assertFalse(grill.aimed(above.apply(goldSpot), down, true).piece(), "With an item in hand only crucibles count");
+        helper.assertTrue(grill.aimed(above.apply(goldSpot), down, true) == null, "With an item in hand only crucibles count");
+        // A look at nothing on the grill (through a gap, at the bed under it) is at nothing on it.
+        grill.addPiece(new ItemStack(Items.IRON_INGOT));
+        float[] corner = grill.layout().pieces()[0], crucible = grill.layout().crucibles()[0];
+        helper.assertTrue(grill.aimed(above.apply(new float[]{corner[0], -corner[1]}), down, false) == null, "A look at an empty corner takes nothing");
+        helper.assertTrue(grill.aimed(above.apply(new float[]{crucible[0] + 2.5F, crucible[1] + 2.5F}), down, false) != null, "The edge of a crucible is still that crucible");
+        for (int i = 0; i < 3; i++) grill.addPiece(new ItemStack(Items.IRON_INGOT));
+        helper.assertTrue(grill.pieces().size() == 4 && !grill.addPiece(new ItemStack(Items.IRON_INGOT)), "Four pieces fit, not five");
         helper.succeed();
     }
 
@@ -566,7 +573,11 @@ public class ForgeGameTests {
         hotter.set(ModDataComponents.HEAT.get(), new Heat(now - 1, work - 5));
         Reheat.tick(level, helper.absolutePos(BlockPos.ZERO), cooler, work - 10, 0, new ItemStack[1]);
         Reheat.tick(level, helper.absolutePos(BlockPos.ZERO), hotter, work - 10, 0, new ItemStack[1]);
-        helper.assertTrue(cooler.get(ModDataComponents.HEAT.get()).castTime() == now, "A piece cooler than the fire stops cooling while it lies there");
+        helper.assertTrue(cooler.get(ModDataComponents.HEAT.get()).castTime() == now + Reheat.HOLD_AHEAD && cooler.get(ModDataComponents.HEAT.get()).temperature(now + Reheat.HOLD_AHEAD) == work - 30,
+                "A piece cooler than the fire stops cooling while it lies there (its heat set ahead, so the players see it hold)");
+        Reheat.offFire(cooler, level);
+        helper.assertTrue(cooler.get(ModDataComponents.HEAT.get()).castTime() == now && cooler.get(ModDataComponents.HEAT.get()).temperature(now + 200) < work - 30,
+                "Taken off the fire it starts to cool at once, from the heat it had");
         helper.assertTrue(hotter.get(ModDataComponents.HEAT.get()).castTime() == now - 1, "A piece hotter than the fire goes on cooling down to it");
         helper.succeed();
     }
