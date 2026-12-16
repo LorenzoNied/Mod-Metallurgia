@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.metallurgia.Metallurgia;
 import com.metallurgia.client.mesh.ForgeDraw;
+import com.metallurgia.forge.BedHeap;
 import com.metallurgia.forge.BedPart;
 import com.metallurgia.forge.HearthBlockEntity;
 import com.metallurgia.forge.HeatColor;
@@ -48,8 +49,8 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
     /** Where each piece lies: x, z (pixels) and turn; the second layer sits on the gaps of the first. */
     private static final float[][] SPOTS = {{5, 5, 20}, {11, 5, 110}, {5, 11, 200}, {11, 11, 290}, {8, 8, 65}, {8, 4, 150}, {4, 8, 240}, {12, 9, 330}};
     /** The floor of a 3x3 bed (see models/block/forge_bed_*.json) and its inside, in pixels from the middle block's corner. */
-    private static final float BED_FLOOR = 9 / 16F;
-    private static final int INSIDE_FROM = -12, INSIDE_TO = 28, CELL = 2;
+    private static final float BED_FLOOR = BedHeap.FLOOR / 16F;
+    private static final int INSIDE_FROM = BedHeap.INSIDE_FROM, INSIDE_TO = BedHeap.INSIDE_TO, CELL = BedHeap.CELL;
     /** The game's lava: a strip of frames, each shown for 2 ticks, played forwards and backwards. */
     private static final Identifier LAVA = Identifier.withDefaultNamespace("textures/block/lava_still.png");
     private static final int LAVA_FRAMES = 20, LAVA_FRAME_TICKS = 2;
@@ -138,11 +139,6 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
         return i < state.spots.size() ? state.spots.get(i) : new float[]{0, 0, 25 + i * 120};
     }
 
-    /** The heap cell under a point (blocks from the middle block's corner), kept inside the heap. */
-    private static int cell(float at, int n) {
-        return Math.min(n - 1, Math.max(0, (int) Math.floor((at * 16 - INSIDE_FROM) / CELL)));
-    }
-
     private static boolean isLava(ItemStack fuel) {
         return fuel.is(Items.LAVA_BUCKET);
     }
@@ -217,49 +213,16 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
 
     // ---- the heap of a 3x3 bed ----
 
-    /** A fixed "random" number 0..1 for a cell of the heap, so the heap looks the same every frame. */
     private static float noise(int x, int z, int salt) {
-        int h = x * 73856093 ^ z * 19349663 ^ salt * 83492791;
-        h ^= h >>> 13;
-        h *= 0x5bd1e995;
-        h ^= h >>> 15;
-        return (h & 0xFFFF) / 65535F;
+        return BedHeap.noise(x, z, salt);
     }
 
-    /** The heap's radius and height in blocks for this many pieces: it grows wider and taller as the pile does. */
     private static float radius(int pieces) {
-        return pieces <= 0 ? 0 : 0.35F + 0.95F * (float) Math.sqrt(pieces / (float) HearthBlockEntity.MAX_BED_FUEL);
+        return BedHeap.radius(pieces);
     }
-
-    private static float height(int pieces) {
-        return HearthBlockEntity.heapHeight(pieces);
-    }
-
-    /** The heap for each amount of fuel, worked out once. */
-    private static final int[][][] HEIGHTS = new int[HearthBlockEntity.MAX_BED_FUEL + 1][][];
 
     private static int[][] heights(int pieces) {
-        int i = Math.max(0, Math.min(HearthBlockEntity.MAX_BED_FUEL, pieces));
-        if (HEIGHTS[i] == null) HEIGHTS[i] = computeHeights(i);
-        return HEIGHTS[i];
-    }
-
-    /** Height of the heap (pixels over the floor) in each 2-pixel cell of the bed's inside. */
-    private static int[][] computeHeights(int pieces) {
-        int n = (INSIDE_TO - INSIDE_FROM) / CELL;
-        int[][] h = new int[n][n];
-        float radius = radius(pieces) * 16, top = height(pieces) * 16;
-        if (radius <= 0) return h;
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                float cx = INSIDE_FROM + i * CELL + CELL / 2F - 8, cz = INSIDE_FROM + j * CELL + CELL / 2F - 8;
-                float d = (float) Math.sqrt(cx * cx + cz * cz) / radius;
-                if (d >= 1) continue;
-                float y = top * (float) Math.pow(1 - d * d, 0.8) + (noise(i, j, 1) - 0.5F) * 1.6F;
-                h[i][j] = Math.max(1, Math.round(y));
-            }
-        }
-        return h;
+        return BedHeap.heights(pieces);
     }
 
     private void submitBed(State state, PoseStack pose, SubmitNodeCollector collector) {
@@ -318,15 +281,10 @@ public class HearthRenderer implements BlockEntityRenderer<HearthBlockEntity, He
             CrucibleRenderer.draw(state.crucible, pose, collector, state.lightCoords);
             pose.popPose();
         }
-        // The pieces to reheat, each on its own spot, lying on the heap where it is (sunk a fifth of its height).
+        // The pieces to reheat, each on its own spot, lying on the heap where it is (BedHeap.pieceY: where the server aims too).
         for (int i = 0; i < state.reheating.size(); i++) {
             float[] spot = spot(state, i);
-            float x = 0.5F + spot[0] / 16F, z = 0.5F + spot[1] / 16F;
-            int under = 0;
-            for (float dx = -3 / 16F; dx <= 3 / 16F; dx += 3 / 16F) {
-                for (float dz = -3 / 16F; dz <= 3 / 16F; dz += 3 / 16F) under = Math.max(under, h[cell(x + dx, n)][cell(z + dz, n)]);
-            }
-            submitPiece(state.reheating.get(i), pose, collector, x, Math.max(base + (under * 0.8F + 0.3F) / 16F, lavaFloat + 0.04F), z, spot[2]);
+            submitPiece(state.reheating.get(i), pose, collector, 0.5F + spot[0] / 16F, BedHeap.pieceY(state.pieces, state.ash, lavaTop, spot[0], spot[1]), 0.5F + spot[1] / 16F, spot[2]);
         }
     }
 

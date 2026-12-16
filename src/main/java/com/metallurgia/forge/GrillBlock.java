@@ -35,7 +35,7 @@ import org.jspecify.annotations.Nullable;
  * It is only placed by clicking a pulley with it (it hangs right under it, already on its chain); the
  * crank linked to the pulley lowers it towards the embers (hotter) or raises it (cooler). The chain is
  * not a block: it is drawn from the pulley down to a ring, and from the ring to the four corners.
- * It holds up to 4 crucibles of any size and 3 cast pieces, laid out by how many there are (GrillBlockEntity);
+ * It holds up to 4 crucibles of any size and 4 cast pieces, laid out by how many there are (GrillBlockEntity);
  * AXIS turns it to the player who hung it. A click takes what the player is looking at.
  */
 public class GrillBlock extends BaseEntityBlock {
@@ -100,9 +100,11 @@ public class GrillBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof GrillBlockEntity grill)) return InteractionResult.PASS;
         InteractionResult result = takeFrom(grill, level, player);
         if (result != InteractionResult.TRY_WITH_EMPTY_HAND) return result;
-        // Not at anything on the grill: lowered onto a bed, the look goes through to what lies on the bed.
-        BlockState below = level.getBlockState(pos.below());
-        if (below.getBlock() instanceof HearthBlock) return below.useWithoutItem(level, player, hit.withPosition(pos.below()));
+        // Not at anything on the grill: lowered onto a bed, the look may be on a piece lying on the bed (never the fuel).
+        if (level.getBlockEntity(pos.below()) instanceof HearthBlockEntity hearth && hearth.isBedCenter()) {
+            InteractionResult bed = HearthBlock.takeBedPiece(hearth, level, player, true);
+            if (bed != null) return bed;
+        }
         return InteractionResult.PASS;
     }
 

@@ -313,28 +313,21 @@ public class ForgeGameTests {
         }
         loads.add(new int[]{12, 6, 9});
         loads.add(new int[]{6, 12, 9, 12});
-        float half = GrillBlockEntity.HALF;
         for (int[] widths : loads) {
             for (int pieces = 0; pieces <= GrillBlockEntity.MAX_PIECES; pieces++) {
-                var layout = GrillBlockEntity.layout(widths, pieces);
-                String what = Arrays.toString(widths) + " and " + pieces + " pieces";
-                List<float[][]> shapes = new ArrayList<>();
-                for (int i = 0; i < widths.length; i++) {
-                    shapes.add(GrillBlockEntity.square(layout.crucibles()[i][0], layout.crucibles()[i][1], widths[i] * layout.scale(), 0));
+                checkLayout(helper, Arrays.toString(widths) + " and " + pieces + " pieces", widths, GrillBlockEntity.layout(widths, pieces), 0.1F);
+            }
+        }
+        // Things keep their places, so any sides and corners can be taken, in any order: large and mixed crucibles.
+        for (int sideSet = 1; sideSet < 1 << GrillBlockEntity.MAX_CRUCIBLES; sideSet++) {
+            for (int slotSet = 0; slotSet < 1 << GrillBlockEntity.MAX_PIECES; slotSet++) {
+                int[] sides = bits(sideSet), slots = bits(slotSet);
+                for (int mix = 0; mix < 2; mix++) {
+                    int[] widths = new int[sides.length];
+                    for (int i = 0; i < widths.length; i++) widths[i] = mix == 0 ? 12 : new int[]{6, 12, 9}[i % 3];
+                    checkLayout(helper, "sides " + Arrays.toString(sides) + " " + Arrays.toString(widths) + ", pieces at " + Arrays.toString(slots), widths,
+                            GrillBlockEntity.layout(widths, sides, slots), 0.25F);
                 }
-                for (float[] piece : layout.pieces()) shapes.add(GrillBlockEntity.square(piece[0], piece[1], GrillBlockEntity.PIECE * layout.scale(), piece[2]));
-                helper.assertTrue(shapes.size() == widths.length + pieces, what + ": everything has a place");
-                for (float[][] shape : shapes) {
-                    for (float[] corner : shape) helper.assertTrue(Math.abs(corner[0]) <= half + 0.01 && Math.abs(corner[1]) <= half + 0.01, what + ": on the grate");
-                }
-                for (float x = -half; x <= half; x += 0.1F) {
-                    for (float z = -half; z <= half; z += 0.1F) {
-                        int under = 0;
-                        for (float[][] shape : shapes) if (inside(shape, x, z)) under++;
-                        if (under > 1) helper.fail(what + ": two things over " + x + "/" + z);
-                    }
-                }
-                helper.assertTrue(layout.scale() >= 0.6F, what + ": drawn at " + layout.scale());
             }
         }
         var piecesAlone = GrillBlockEntity.layout(new int[0], 1);
@@ -347,6 +340,33 @@ public class ForgeGameTests {
         var two = GrillBlockEntity.layout(new int[]{9, 9}, 0);
         helper.assertTrue(two.scale() == 1 && two.crucibles()[0][0] < 0 && two.crucibles()[1][0] > 0 && two.crucibles()[0][1] == 0, "Two crucibles: one to each side, full size");
         helper.succeed();
+    }
+
+    /** The set bits of a number, lowest first: the places taken. */
+    private static int[] bits(int set) {
+        return java.util.stream.IntStream.range(0, 8).filter(i -> (set >> i & 1) != 0).toArray();
+    }
+
+    /** Everything in this layout has a place, stays on the grate, lies on nothing else (checked on a grid this fine) and is not shrunk past 0.6. */
+    private static void checkLayout(GameTestHelper helper, String what, int[] widths, GrillBlockEntity.Layout layout, float step) {
+        float half = GrillBlockEntity.HALF;
+        List<float[][]> shapes = new ArrayList<>();
+        for (int i = 0; i < widths.length; i++) {
+            shapes.add(GrillBlockEntity.square(layout.crucibles()[i][0], layout.crucibles()[i][1], widths[i] * layout.scale(), 0));
+        }
+        for (float[] piece : layout.pieces()) shapes.add(GrillBlockEntity.square(piece[0], piece[1], GrillBlockEntity.PIECE * layout.scale(), piece[2]));
+        helper.assertTrue(shapes.size() == widths.length + layout.pieces().length, what + ": everything has a place");
+        for (float[][] shape : shapes) {
+            for (float[] corner : shape) helper.assertTrue(Math.abs(corner[0]) <= half + 0.01 && Math.abs(corner[1]) <= half + 0.01, what + ": on the grate");
+        }
+        for (float x = -half; x <= half; x += step) {
+            for (float z = -half; z <= half; z += step) {
+                int under = 0;
+                for (float[][] shape : shapes) if (inside(shape, x, z)) under++;
+                if (under > 1) helper.fail(what + ": two things over " + x + "/" + z);
+            }
+        }
+        helper.assertTrue(layout.scale() >= 0.6F, what + ": drawn at " + layout.scale());
     }
 
     /** Whether a point lies inside a square given by its corners in turn. */
@@ -389,7 +409,14 @@ public class ForgeGameTests {
                             float x = axis == Direction.Axis.Z ? -spot[1] : spot[0], z = axis == Direction.Axis.Z ? spot[0] : spot[1];
                             Vec3 at = new Vec3(world.getX() + 0.5 + x / 16.0, world.getY() + (isPiece ? 2.5 : 5 * layout.scale()) / 16.0, world.getZ() + 0.5 + z / 16.0);
                             var aim = grill.aimed(eye, at.subtract(eye).normalize(), false);
-                            helper.assertTrue(aim != null && aim.piece() == isPiece && aim.index() == index, where + ": looking at " + (isPiece ? "piece " : "crucible ") + index + " picks " + aim);
+                            boolean right = aim != null && aim.piece() == isPiece && aim.index() == index;
+                            if (!right && aim != null && !aim.piece()) { // a crucible standing in front hides it: the look is on that crucible
+                                float[] front = layout.crucibles()[aim.index()];
+                                float fx = axis == Direction.Axis.Z ? -front[1] : front[0], fz = axis == Direction.Axis.Z ? front[0] : front[1];
+                                Vec3 frontAt = new Vec3(world.getX() + 0.5 + fx / 16.0, at.y, world.getZ() + 0.5 + fz / 16.0);
+                                right = eye.distanceTo(frontAt) < eye.distanceTo(at);
+                            }
+                            helper.assertTrue(right, where + ": looking at " + (isPiece ? "piece " : "crucible ") + index + " picks " + aim);
                         }
                     }
                 }

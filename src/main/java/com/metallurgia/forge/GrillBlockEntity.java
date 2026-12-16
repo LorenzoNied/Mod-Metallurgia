@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -73,6 +74,12 @@ public class GrillBlockEntity extends BlockEntity {
     private final List<ItemStack> pieces = new ArrayList<>();
     /** The place (CORNERS) each piece lies at: the first free one when it is laid down, kept until it is taken off, so taking one never moves the others. */
     private final List<Integer> slots = new ArrayList<>();
+    /**
+     * How the things lie (layout()), worked out once until something is put on, taken off or loaded. Pieces in these lists
+     * are held hot by the fire with their heat set ahead in time (Reheat): every way off the grill goes through
+     * Reheat.offFire (takePiece, the drops when it breaks).
+     */
+    private @Nullable Layout laidOut;
     private final int[] progress = new int[MAX_PIECES];
     private @Nullable BlockPos pulley;
     private float heat;
@@ -178,6 +185,11 @@ public class GrillBlockEntity extends BlockEntity {
 
     /** How what is on this grill lies now. */
     public Layout layout() {
+        if (laidOut == null) laidOut = layOut();
+        return laidOut;
+    }
+
+    private Layout layOut() {
         int[] widths = new int[crucibles.size()];
         for (int i = 0; i < widths.length; i++) widths[i] = Crucibles.size(crucibles.get(i)).width;
         return layout(widths, sides.stream().mapToInt(Integer::intValue).toArray(), slots.stream().mapToInt(Integer::intValue).toArray());
@@ -343,45 +355,58 @@ public class GrillBlockEntity extends BlockEntity {
     private void removeCrucible(int index) {
         crucibles.remove(index);
         sides.remove(index); // the others stay at their sides
+        laidOut = null;
     }
 
     /** What a look lands on: a crucible, or (if {@code piece}) one of the pieces. */
     public record Aim(boolean piece, int index) {}
 
-    /** How far past the edge of a thing a look may pass and still be at it (blocks): a pixel and a half. */
-    public static final double AIM_SLACK = 1.5 / 16;
+    /** How far past the edge of a thing a look may pass and still be at it (pixels). */
+    public static final float AIM_SLACK = 1.5F;
+    /** How far a look reaches when finding what it is on (blocks). */
+    private static final double AIM_REACH = 8;
+    /** Where things stand on the grill and how thick a lying piece is taken to be (pixels over the grill's block). */
+    private static final float ON_GRILL = 2, PIECE_BOTTOM = 1.5F, PIECE_TOP = 3.5F;
 
     /**
-     * What this line of sight points at: whatever is drawn closest to it (the size of the thing counted, so the edge of a
-     * big crucible still is that crucible), if the look is on it. Null if it is on nothing the grill holds (it may be
-     * at something under the grill: a lowered grill lets a look at the bed through).
+     * What this line of sight is on: the first thing it goes into, each taken as the box it is drawn in (a crucible its
+     * width and height, a piece a thin plate), a little wider (AIM_SLACK). Null if it is on nothing the grill holds (it
+     * may be at something under the grill: a lowered grill lets a look at the bed through).
      */
     public @Nullable Aim aimed(Vec3 eye, Vec3 look, boolean cruciblesOnly) {
         Aim best = null;
-        double bestOff = Double.MAX_VALUE;
+        double nearest = Double.MAX_VALUE;
         Layout layout = layout();
+        float scale = layout.scale();
+        Vec3 end = eye.add(look.scale(AIM_REACH));
         for (int i = 0; i < crucibles.size() && i < layout.crucibles().length; i++) {
-            double off = offAim(eye, look, layout.crucibles()[i], 5 * layout.scale()) - Crucibles.size(crucibles.get(i)).width * layout.scale() / 32.0;
-            if (off < bestOff) {
-                bestOff = off;
+            CrucibleSize size = Crucibles.size(crucibles.get(i));
+            double at = hit(eye, end, layout.crucibles()[i], size.width * scale / 2 + AIM_SLACK, ON_GRILL, ON_GRILL + size.height() * scale);
+            if (at < nearest) {
+                nearest = at;
                 best = new Aim(false, i);
             }
         }
         for (int i = 0; !cruciblesOnly && i < pieces.size() && i < layout.pieces().length; i++) {
-            double off = offAim(eye, look, layout.pieces()[i], 3) - 4 * layout.scale() / 16.0;
-            if (off < bestOff) {
-                bestOff = off;
+            double at = hit(eye, end, layout.pieces()[i], PIECE * scale / 2 + AIM_SLACK, PIECE_BOTTOM, PIECE_TOP);
+            if (at < nearest) {
+                nearest = at;
                 best = new Aim(true, i);
             }
         }
-        return bestOff <= AIM_SLACK ? best : null;
+        return best;
     }
 
-    /** How far a spot of the grill (pixels from its middle, in the grill's own turn) is from the line of sight. A grill along Z is one along X turned a quarter. */
-    private double offAim(Vec3 eye, Vec3 look, float[] spot, float height) {
+    /**
+     * How far (squared, blocks) along the line of sight it goes into the box standing on this spot of the grill (pixels from
+     * its middle, in the grill's own turn; a grill along Z is one along X turned a quarter); MAX_VALUE if it misses it.
+     */
+    private double hit(Vec3 eye, Vec3 end, float[] spot, float half, float bottom, float top) {
         boolean alongZ = getBlockState().getValue(GrillBlock.AXIS) == Direction.Axis.Z;
-        float x = (alongZ ? -spot[1] : spot[0]) / 16F, z = (alongZ ? spot[0] : spot[1]) / 16F;
-        return Grills.offAim(eye, look, worldPosition.getX() + 0.5 + x, worldPosition.getY() + height / 16.0, worldPosition.getZ() + 0.5 + z);
+        double x = worldPosition.getX() + 0.5 + (alongZ ? -spot[1] : spot[0]) / 16.0, z = worldPosition.getZ() + 0.5 + (alongZ ? spot[0] : spot[1]) / 16.0;
+        double y = worldPosition.getY();
+        var crossed = new AABB(x - half / 16.0, y + bottom / 16.0, z - half / 16.0, x + half / 16.0, y + top / 16.0, z + half / 16.0).clip(eye, end);
+        return crossed.isPresent() ? eye.distanceToSqr(crossed.get()) : Double.MAX_VALUE;
     }
 
     /** Whether this line of sight goes through the grill on its way down (the grill is wider than its block). */
@@ -428,6 +453,7 @@ public class GrillBlockEntity extends BlockEntity {
         sides.clear();
         pieces.clear();
         slots.clear();
+        laidOut = null;
         setChanged();
         return contents;
     }
@@ -467,6 +493,7 @@ public class GrillBlockEntity extends BlockEntity {
     public record Contents(List<ItemStack> crucibles, List<Integer> sides, List<ItemStack> pieces, List<Integer> slots, float heat, @Nullable BlockPos pulley) {}
 
     private void changed() {
+        laidOut = null;
         setChanged();
         if (level != null && !level.isClientSide()) {
             lastLook = Integer.MIN_VALUE;
@@ -483,6 +510,7 @@ public class GrillBlockEntity extends BlockEntity {
         slots.clear();
         crucibles.clear();
         sides.clear();
+        laidOut = null;
     }
 
     @Override
@@ -500,6 +528,7 @@ public class GrillBlockEntity extends BlockEntity {
         slots.clear();
         slots.addAll(input.read("piece_slots", Codec.INT.listOf()).orElse(List.of()));
         match(slots, pieces.size(), MAX_PIECES);
+        laidOut = null;
         pulley = input.read("pulley", BlockPos.CODEC).orElse(null);
         heat = input.getFloatOr("heat", 0F);
         slideFrom = input.getFloatOr("slide_from", 0F);

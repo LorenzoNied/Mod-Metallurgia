@@ -28,10 +28,13 @@ import org.jspecify.annotations.Nullable;
  * Purity and forging progress are kept; past freeReheats each reheat costs a little purity, but there is no limit.
  */
 public final class Reheat {
-    /** How far ahead (ticks) a held piece's heat is set: longer than the time between two updates sent to the players. */
-    public static final int HOLD_AHEAD = 120;
     /** How often (ticks) a held piece is sent to the players again. */
-    private static final int RESEND = 100;
+    private static final int RESEND = 40;
+    /**
+     * How far ahead (ticks) a held piece's heat is set: a little longer than the time between two updates sent to the
+     * players, and no more, so that a piece that leaves the fire without {@link #offFire} keeps its heat only that long.
+     */
+    public static final int HOLD_AHEAD = RESEND + 10;
 
     private Reheat() {}
 

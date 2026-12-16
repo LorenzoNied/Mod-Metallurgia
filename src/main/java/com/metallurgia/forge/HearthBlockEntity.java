@@ -65,6 +65,10 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
     private float bellows;
     private int ash;
     private ItemStack crucible = ItemStack.EMPTY;
+    /**
+     * Pieces lying here to reheat, held hot by the fire with their heat set ahead in time (Reheat): every way off the
+     * hearth goes through Reheat.offFire (takePiece, absorb, leftAlone, the drops when it breaks).
+     */
     private final List<ItemStack> pieces = new ArrayList<>();
     private final int[] reheat = new int[MAX_BED_PIECES];
     /**
@@ -361,28 +365,35 @@ public class HearthBlockEntity extends BlockEntity implements CrucibleHolder {
         while (spots.size() < pieces.size()) spots.add(newSpot(spots, random));
     }
 
+    /** Half the width of a piece lying on a bed (drawn at 0.4 of a block), plus the slack a look may miss it by (blocks). */
+    private static final double PIECE_REACH = (3.2 + 1.5) / 16;
+
     /** The piece drawn closest to this line of sight (see HearthRenderer: each on its spot in the middle of a bed), 0 if there is only one. */
     public int pieceAimed(Vec3 eye, Vec3 look) {
-        int best = 0;
-        double bestOff = Double.MAX_VALUE, y = worldPosition.getY() + pieceHeight();
-        for (int i = 0; i < pieces.size() && pieces.size() > 1; i++) {
+        return pieceAimed(eye, look, false);
+    }
+
+    /**
+     * The piece drawn closest to this line of sight, each measured where HearthRenderer draws it (BedHeap.pieceY). If
+     * {@code strict}, -1 unless the look is on that piece (a look through a grill over the bed that is on nothing).
+     */
+    public int pieceAimed(Vec3 eye, Vec3 look, boolean strict) {
+        int lava = (int) fuel.stream().filter(piece -> piece.is(Items.LAVA_BUCKET)).count();
+        boolean burningLava = burning.is(Items.LAVA_BUCKET);
+        int heap = fuel.size() - lava + (burning.isEmpty() || burningLava ? 0 : 1);
+        float lavaTop = bedLavaTop(lava + (burningLava ? burnLeft() : 0));
+        int best = pieces.isEmpty() ? -1 : 0;
+        double bestOff = Double.MAX_VALUE;
+        for (int i = 0; i < pieces.size() && i < spots.size(); i++) {
             float[] spot = spots.get(i);
+            double y = worldPosition.getY() + BedHeap.pieceY(heap, ash, lavaTop, spot[0], spot[1]);
             double off = Grills.offAim(eye, look, worldPosition.getX() + 0.5 + spot[0] / 16.0, y, worldPosition.getZ() + 0.5 + spot[1] / 16.0);
             if (off < bestOff) {
                 bestOff = off;
                 best = i;
             }
         }
-        return best;
-    }
-
-    /** How high over a bed's block its pieces lie, in blocks: on the heap, or floating on the lava (where HearthRenderer draws them). */
-    private double pieceHeight() {
-        int lava = (int) fuel.stream().filter(piece -> piece.is(Items.LAVA_BUCKET)).count();
-        boolean burningLava = burning.is(Items.LAVA_BUCKET);
-        int heap = fuel.size() - lava + (burning.isEmpty() || burningLava ? 0 : 1);
-        float onHeap = 9 + ash * 0.12F + heapHeight(heap) * 16 * 0.8F + 0.3F, onLava = bedLavaTop(lava + (burningLava ? burnLeft() : 0)) + 0.14F;
-        return Math.max(onHeap, onLava) / 16.0;
+        return strict && bestOff > PIECE_REACH ? -1 : best;
     }
 
     /** Height in blocks of a bed's heap with this many pieces: it grows as the pile does. */

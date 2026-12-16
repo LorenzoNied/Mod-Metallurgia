@@ -234,26 +234,39 @@ public class HearthBlock extends BaseEntityBlock {
         if (grill != null && !grill.isEmpty()) { // the grill first, if the look is on something on it
             InteractionResult onGrill = GrillBlock.takeFrom(grill, level, player);
             if (onGrill != InteractionResult.TRY_WITH_EMPTY_HAND) return onGrill;
+            // On nothing of the grill: only a piece of the bed the look is on, never the fuel under a grill.
+            InteractionResult bed = takeBedPiece(hearth, level, player, true);
+            return bed != null ? bed : InteractionResult.PASS;
         }
         // A piece first, the one the player is looking at (a hot one needs tongs in the inventory).
-        if (!hearth.pieces().isEmpty()) {
-            if (!level.isClientSide()) {
-                ItemStack piece = hearth.takePiece(hearth.pieceAimed(player.getEyePosition(), player.getViewVector(1F)));
-                if (piece.getItem() instanceof HotPieceItem && !player.isCreative() && !TongsItem.hasTongs(player)) {
-                    HotPieceItem.burn(player);
-                    Block.popResource(level, pos.above(), piece);
-                } else {
-                    player.getInventory().placeItemBackInInventory(piece, Prediction.SERVER_ONLY);
-                }
-            }
-            return InteractionResult.SUCCESS;
-        }
+        InteractionResult piece = takeBedPiece(hearth, level, player, false);
+        if (piece != null) return piece;
         InteractionResult crucible = ForgeInteractions.useEmpty(hearth, level, pos, player);
         if (crucible != null) return crucible;
         if (!level.isClientSide()) {
             ItemStack fuel = hearth.takeFuel();
             if (!fuel.isEmpty()) player.getInventory().placeItemBackInInventory(fuel, Prediction.SERVER_ONLY);
             else if (hearth.isLit()) ForgeInteractions.tell(player, "metallurgia.hearth.burning");
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * Takes the piece on this bed the player is looking at (a hot one needs tongs in the inventory): with {@code strict},
+     * only if the look is on it. Null if no piece was taken.
+     */
+    static @Nullable InteractionResult takeBedPiece(HearthBlockEntity hearth, Level level, Player player, boolean strict) {
+        if (hearth.pieces().isEmpty()) return null;
+        int index = hearth.pieceAimed(player.getEyePosition(), player.getViewVector(1F), strict);
+        if (index < 0) return null;
+        if (!level.isClientSide()) {
+            ItemStack piece = hearth.takePiece(index);
+            if (piece.getItem() instanceof HotPieceItem && !player.isCreative() && !TongsItem.hasTongs(player)) {
+                HotPieceItem.burn(player);
+                Block.popResource(level, hearth.getBlockPos().above(), piece);
+            } else {
+                player.getInventory().placeItemBackInInventory(piece, Prediction.SERVER_ONLY);
+            }
         }
         return InteractionResult.SUCCESS;
     }
