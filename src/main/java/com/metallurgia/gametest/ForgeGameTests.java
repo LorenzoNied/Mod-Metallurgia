@@ -398,6 +398,39 @@ public class ForgeGameTests {
         helper.succeed();
     }
 
+    /**
+     * Taking a piece or a crucible off the grill never moves the others to where it was (that looked like the wrong one was
+     * taken): each keeps its place. Only a change of the grill's way (pieces alone, or beside crucibles) moves them.
+     */
+    @GameTest
+    public void grillThingsKeepTheirPlaces(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.FORGE_GRILL.get().defaultBlockState());
+        var grill = helper.getBlockEntity(pos, GrillBlockEntity.class);
+        Function<Integer, String> piece = i -> Arrays.toString(grill.layout().pieces()[i]);
+        Function<Integer, String> crucible = i -> Arrays.toString(grill.layout().crucibles()[i]);
+        // Pieces alone.
+        for (int i = 0; i < 3; i++) grill.addPiece(new ItemStack(Items.IRON_INGOT));
+        String second = piece.apply(1), third = piece.apply(2);
+        grill.takePiece(0);
+        helper.assertTrue(piece.apply(0).equals(second) && piece.apply(1).equals(third), "Pieces alone: taking one leaves the others where they lie");
+        grill.addPiece(new ItemStack(Items.GOLD_INGOT));
+        helper.assertTrue(grill.pieceSlot(2) == 0, "A new piece goes to the free place");
+        // Beside crucibles.
+        for (int i = 0; i < 3; i++) grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.MEDIUM).toStack());
+        String[] pieces = {piece.apply(0), piece.apply(1), piece.apply(2)};
+        String[] crucibles = {crucible.apply(0), crucible.apply(1), crucible.apply(2)};
+        grill.takePiece(1);
+        helper.assertTrue(piece.apply(0).equals(pieces[0]) && piece.apply(1).equals(pieces[2]), "Beside crucibles: taking a piece leaves the others in their corners");
+        helper.assertTrue(crucible.apply(0).equals(crucibles[0]), "...and the crucibles where they are");
+        grill.slot(0).setCrucible(ItemStack.EMPTY);
+        helper.assertTrue(grill.crucibleSide(0) == 1 && grill.crucibleSide(1) == 2, "Taking a crucible leaves the others at their sides");
+        helper.assertTrue(crucible.apply(0).equals(crucibles[1]) || grill.layout().scale() != 1, "...drawn where they were");
+        grill.addCrucible(ModItems.CERAMIC_CRUCIBLES.get(CrucibleSize.SMALL).toStack());
+        helper.assertTrue(grill.crucibleSide(2) == 0, "A new crucible goes to the free side");
+        helper.succeed();
+    }
+
     /** A click on the grill takes what the player looks at, whichever it is; the rest then lies the way the new count lays it. */
     @GameTest
     public void grillTakesWhatYouAimAt(GameTestHelper helper) {

@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.metallurgia.registry.ModBlockEntities;
 import com.metallurgia.registry.ModBlocks;
+import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -48,17 +49,17 @@ public class GrillBlockEntity extends BlockEntity {
     private static final float GAP = 0.2F;
     /** The middle of each side (x, z directions from the grill's middle), in the order crucibles take them: left, right, back, front. */
     private static final int[][] SIDES = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
-    /** The corners the pieces take beside crucibles (x, z directions) and each one's turn (degrees). */
-    private static final int[][] CORNERS = {{1, 1, 25}, {-1, -1, 25}, {-1, 1, -25}, {1, -1, -25}};
     /**
-     * Pieces alone, around the middle, for 1 to 4 of them: x, z (pixels) and turn (degrees). A piece is 7.7 pixels
-     * wide, 8.9 across at a turn of 10 degrees, so these never lie on each other (grillLayoutNeverOverlaps).
+     * The four places of the pieces (x, z directions from the middle), in the order new pieces take them: in a corner of
+     * the grill beside crucibles (turned 25 degrees), in a square around the middle when the pieces are alone (turned 10).
+     * A piece keeps its place while it lies there; it only moves when the grill changes from one way to the other.
      */
-    private static final float[][][] PIECE_LAYOUTS = {
-            {{0, 0, 20}},
-            {{-3.6F, -3.6F, 10}, {3.6F, 3.6F, 100}},
-            {{0, -5.7F, 10}, {4.95F, 2.9F, 100}, {-4.95F, 2.9F, -10}},
-            {{-4.6F, -4.6F, 10}, {4.6F, -4.6F, -10}, {-4.6F, 4.6F, -10}, {4.6F, 4.6F, 10}}};
+    private static final int[][] CORNERS = {{1, 1}, {-1, -1}, {-1, 1}, {1, -1}};
+    /**
+     * How far from the middle the pieces alone lie (pixels, along each side). A piece is 7.7 pixels wide, 8.9 across at a
+     * turn of 10 degrees, so they never lie on each other (grillLayoutNeverOverlaps). A lone piece lies right in the middle.
+     */
+    private static final float MIDDLE_SQUARE = 4.6F, CORNER_TURN = 25, MIDDLE_TURN = 10, LONE_TURN = 20;
 
     /**
      * Where everything lies: how big it is drawn (1: full size), each crucible's middle {x, z} and each piece's {x, z, turn},
@@ -67,7 +68,11 @@ public class GrillBlockEntity extends BlockEntity {
     public record Layout(float scale, float[][] crucibles, float[][] pieces) {}
 
     private final List<ItemStack> crucibles = new ArrayList<>();
+    /** The side (SIDES) each crucible sits at when there are others: the first free one when it is put there, kept until it is taken off. */
+    private final List<Integer> sides = new ArrayList<>();
     private final List<ItemStack> pieces = new ArrayList<>();
+    /** The place (CORNERS) each piece lies at: the first free one when it is laid down, kept until it is taken off, so taking one never moves the others. */
+    private final List<Integer> slots = new ArrayList<>();
     private final int[] progress = new int[MAX_PIECES];
     private @Nullable BlockPos pulley;
     private float heat;
@@ -104,7 +109,7 @@ public class GrillBlockEntity extends BlockEntity {
         }
         int speed = ForgeHeat.meltSpeed(level, pos);
         for (int i = grill.crucibles.size() - 1; i >= 0; i--) {
-            if (Crucibles.tick(server, pos, grill.crucibles.get(i), grill.heat, speed)) grill.crucibles.remove(i);
+            if (Crucibles.tick(server, pos, grill.crucibles.get(i), grill.heat, speed)) grill.removeCrucible(i);
         }
         ItemStack[] hot = new ItemStack[1];
         for (int i = 0; i < grill.pieces.size(); i++) {
@@ -144,6 +149,7 @@ public class GrillBlockEntity extends BlockEntity {
 
     public boolean addPiece(ItemStack piece) {
         if (pieces.size() >= MAX_PIECES) return false;
+        slots.add(free(slots, MAX_PIECES));
         pieces.add(piece);
         progress[pieces.size() - 1] = 0;
         changed();
@@ -153,56 +159,92 @@ public class GrillBlockEntity extends BlockEntity {
     /** Takes this piece off (the ones after it move up, each keeping how far it has reheated). */
     public ItemStack takePiece(int index) {
         ItemStack piece = Reheat.offFire(pieces.remove(index), level);
+        slots.remove(index); // the others stay where they lie
         System.arraycopy(progress, index + 1, progress, index, MAX_PIECES - index - 1);
         progress[MAX_PIECES - 1] = 0;
         changed();
         return piece;
     }
 
+    /** The side (index in SIDES) this crucible sits at when there are others. */
+    public int crucibleSide(int index) {
+        return sides.get(index);
+    }
+
+    /** The place (index in CORNERS) this piece lies at. */
+    public int pieceSlot(int index) {
+        return slots.get(index);
+    }
+
     /** How what is on this grill lies now. */
     public Layout layout() {
         int[] widths = new int[crucibles.size()];
         for (int i = 0; i < widths.length; i++) widths[i] = Crucibles.size(crucibles.get(i)).width;
-        return layout(widths, pieces.size());
+        return layout(widths, sides.stream().mapToInt(Integer::intValue).toArray(), slots.stream().mapToInt(Integer::intValue).toArray());
+    }
+
+    /** As {@link #layout(int[], int[], int[])}, with the crucibles and pieces in the first places, in order. */
+    public static Layout layout(int[] widths, int pieces) {
+        int[] sides = new int[Math.min(widths.length, MAX_CRUCIBLES)], slots = new int[Math.min(pieces, MAX_PIECES)];
+        for (int i = 0; i < sides.length; i++) sides[i] = i;
+        for (int i = 0; i < slots.length; i++) slots[i] = i;
+        return layout(widths, sides, slots);
     }
 
     /**
-     * How crucibles this wide (pixels) and this many pieces lie on the grill: the biggest size, from full size down,
-     * at which all stays on the grate and nothing touches anything else.
+     * How crucibles this wide (pixels) at these sides and pieces at these places lie on the grill: the biggest size, from
+     * full size down, at which all stays on the grate and nothing touches anything else.
      */
-    public static Layout layout(int[] widths, int pieces) {
-        int count = Math.min(widths.length, MAX_CRUCIBLES);
-        pieces = Math.min(pieces, MAX_PIECES);
+    public static Layout layout(int[] widths, int[] sides, int[] slots) {
         Layout layout = null;
         for (float scale = 1; scale >= SMALLEST - 1e-4F; scale -= SHRINK) {
-            layout = layoutAt(widths, count, pieces, scale);
+            layout = layoutAt(widths, sides, slots, scale);
             if (fitsOnGrate(layout, widths)) return layout;
         }
-        return layout == null ? layoutAt(widths, count, pieces, SMALLEST) : layout;
+        return layout == null ? layoutAt(widths, sides, slots, SMALLEST) : layout;
     }
 
-    private static Layout layoutAt(int[] widths, int count, int pieceCount, float scale) {
+    private static Layout layoutAt(int[] widths, int[] sides, int[] slots, float scale) {
+        int count = sides.length;
         float[][] crucibles = new float[count][];
         for (int i = 0; i < count; i++) {
             if (count == 1) {
                 crucibles[i] = new float[]{0, 0}; // alone: in the middle
-            } else { // beside others: in the middle of a side, against the edge
+            } else { // beside others: in the middle of its side, against the edge
                 float out = HALF - widths[i] / 2F * scale;
-                crucibles[i] = new float[]{SIDES[i][0] * out, SIDES[i][1] * out};
+                int[] side = SIDES[sides[i]];
+                crucibles[i] = new float[]{side[0] * out, side[1] * out};
             }
         }
-        float[][] pieces = new float[pieceCount][];
-        for (int i = 0; i < pieceCount; i++) {
-            if (count == 0) { // alone: around the middle
-                float[] spot = PIECE_LAYOUTS[pieceCount - 1][i];
-                pieces[i] = new float[]{spot[0] * scale, spot[1] * scale, spot[2]};
-            } else { // beside crucibles: in a corner, against the edge
-                int[] corner = CORNERS[i];
-                float out = HALF - reach(corner[2]) * scale;
-                pieces[i] = new float[]{corner[0] * out, corner[1] * out, corner[2]};
+        float[][] pieces = new float[slots.length][];
+        for (int i = 0; i < slots.length; i++) {
+            int[] corner = CORNERS[slots[i]];
+            int sign = corner[0] * corner[1];
+            if (count == 0 && slots.length == 1) { // a lone piece: right in the middle
+                pieces[i] = new float[]{0, 0, LONE_TURN};
+            } else if (count == 0) { // pieces alone: in a square around the middle
+                pieces[i] = new float[]{corner[0] * MIDDLE_SQUARE * scale, corner[1] * MIDDLE_SQUARE * scale, MIDDLE_TURN * sign};
+            } else { // beside crucibles: in its corner, against the edge
+                float out = HALF - reach(CORNER_TURN) * scale;
+                pieces[i] = new float[]{corner[0] * out, corner[1] * out, CORNER_TURN * sign};
             }
         }
         return new Layout(scale, crucibles, pieces);
+    }
+
+    /** The first of these places (0 to {@code count} - 1) nobody holds. */
+    private static int free(List<Integer> taken, int count) {
+        for (int i = 0; i < count; i++) if (!taken.contains(i)) return i;
+        return 0;
+    }
+
+    /** One place of its own for each thing: bad or repeated ones dropped, missing ones (a world saved before places) given the free ones in order. */
+    private static void match(List<Integer> places, int things, int count) {
+        List<Integer> kept = new ArrayList<>();
+        for (int p : places) if (kept.size() < things && p >= 0 && p < count && !kept.contains(p)) kept.add(p);
+        places.clear();
+        places.addAll(kept);
+        while (places.size() < things) places.add(free(places, count));
     }
 
     /** How far a piece at full size lying at this turn reaches from its middle along the grill's sides (pixels). */
@@ -288,9 +330,19 @@ public class GrillBlockEntity extends BlockEntity {
     /** Puts a crucible on the grill; false if there is no room. */
     public boolean addCrucible(ItemStack crucible) {
         if (!fits(crucible)) return false;
-        crucibles.add(crucible);
+        appendCrucible(crucible);
         changed();
         return true;
+    }
+
+    private void appendCrucible(ItemStack crucible) {
+        sides.add(free(sides, MAX_CRUCIBLES));
+        crucibles.add(crucible);
+    }
+
+    private void removeCrucible(int index) {
+        crucibles.remove(index);
+        sides.remove(index); // the others stay at their sides
     }
 
     /** What a look lands on: a crucible, or (if {@code piece}) one of the pieces. */
@@ -351,9 +403,9 @@ public class GrillBlockEntity extends BlockEntity {
             @Override
             public void setCrucible(ItemStack crucible) {
                 if (index >= crucibles.size()) {
-                    if (!crucible.isEmpty()) crucibles.add(crucible);
+                    if (!crucible.isEmpty()) appendCrucible(crucible);
                 } else if (crucible.isEmpty()) {
-                    crucibles.remove(index);
+                    removeCrucible(index);
                 } else {
                     crucibles.set(index, crucible);
                 }
@@ -371,9 +423,11 @@ public class GrillBlockEntity extends BlockEntity {
 
     /** Takes everything out (when the grill moves along its chain), to put it in the new grill. */
     public Contents take() {
-        Contents contents = new Contents(List.copyOf(crucibles), List.copyOf(pieces), heat, pulley);
+        Contents contents = new Contents(List.copyOf(crucibles), List.copyOf(sides), List.copyOf(pieces), List.copyOf(slots), heat, pulley);
         crucibles.clear();
+        sides.clear();
         pieces.clear();
+        slots.clear();
         setChanged();
         return contents;
     }
@@ -381,8 +435,14 @@ public class GrillBlockEntity extends BlockEntity {
     public void put(Contents contents) {
         crucibles.clear();
         crucibles.addAll(contents.crucibles());
+        sides.clear();
+        sides.addAll(contents.sides());
+        match(sides, crucibles.size(), MAX_CRUCIBLES);
         pieces.clear();
         pieces.addAll(contents.pieces());
+        slots.clear();
+        slots.addAll(contents.slots());
+        match(slots, pieces.size(), MAX_PIECES);
         heat = contents.heat();
         pulley = contents.pulley();
         changed();
@@ -404,7 +464,7 @@ public class GrillBlockEntity extends BlockEntity {
         changed();
     }
 
-    public record Contents(List<ItemStack> crucibles, List<ItemStack> pieces, float heat, @Nullable BlockPos pulley) {}
+    public record Contents(List<ItemStack> crucibles, List<Integer> sides, List<ItemStack> pieces, List<Integer> slots, float heat, @Nullable BlockPos pulley) {}
 
     private void changed() {
         setChanged();
@@ -420,7 +480,9 @@ public class GrillBlockEntity extends BlockEntity {
         for (ItemStack piece : pieces) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, Reheat.offFire(piece, level));
         for (ItemStack crucible : crucibles) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, crucible);
         pieces.clear();
+        slots.clear();
         crucibles.clear();
+        sides.clear();
     }
 
     @Override
@@ -429,8 +491,15 @@ public class GrillBlockEntity extends BlockEntity {
         crucibles.clear();
         crucibles.addAll(input.read("crucibles", ItemStack.CODEC.listOf()).orElse(List.of()));
         while (crucibles.size() > MAX_CRUCIBLES) crucibles.remove(crucibles.size() - 1);
+        sides.clear();
+        sides.addAll(input.read("crucible_sides", Codec.INT.listOf()).orElse(List.of()));
+        match(sides, crucibles.size(), MAX_CRUCIBLES);
         pieces.clear();
         pieces.addAll(input.read("pieces", ItemStack.CODEC.listOf()).orElse(List.of()));
+        while (pieces.size() > MAX_PIECES) pieces.remove(pieces.size() - 1);
+        slots.clear();
+        slots.addAll(input.read("piece_slots", Codec.INT.listOf()).orElse(List.of()));
+        match(slots, pieces.size(), MAX_PIECES);
         pulley = input.read("pulley", BlockPos.CODEC).orElse(null);
         heat = input.getFloatOr("heat", 0F);
         slideFrom = input.getFloatOr("slide_from", 0F);
@@ -441,7 +510,9 @@ public class GrillBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.store("crucibles", ItemStack.CODEC.listOf(), List.copyOf(crucibles));
+        output.store("crucible_sides", Codec.INT.listOf(), List.copyOf(sides));
         output.store("pieces", ItemStack.CODEC.listOf(), List.copyOf(pieces));
+        output.store("piece_slots", Codec.INT.listOf(), List.copyOf(slots));
         if (pulley != null) output.store("pulley", BlockPos.CODEC, pulley);
         output.putFloat("heat", heat);
         output.putFloat("slide_from", slideFrom);
