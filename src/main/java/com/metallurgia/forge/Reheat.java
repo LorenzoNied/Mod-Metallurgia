@@ -18,7 +18,8 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Reheating a cast piece in the forge (on the embers of a hearth or bed, or on the grill): when the piece is below
  * its working temperature and the forge is above it, it becomes hot again after a few seconds
- * (reheatTicks). It stays hot while it lies in the fire and starts to cool the moment it leaves.
+ * (reheatTicks). It stays hot while it lies in the fire and starts to cool the moment it leaves. On a fire too cool to
+ * reheat it, a piece cools only down to the fire's own heat and is kept there: each piece keeps its own temperature.
  * Purity and forging progress are kept; past freeReheats each reheat costs a little purity, but there is no limit.
  */
 public final class Reheat {
@@ -46,6 +47,10 @@ public final class Reheat {
             piece.set(ModDataComponents.HEAT.get(), new Heat(level.getGameTime(), temperature));
             if (level.getGameTime() % 100 == 0) out[0] = piece; // now and then, so that the players see it still glowing
             return 0;
+        }
+        if (current != null && temperature <= heat) {
+            // The fire does not let it cool below its own heat: it keeps the temperature it has (it only cools in the open air).
+            piece.set(ModDataComponents.HEAT.get(), new Heat(level.getGameTime(), temperature));
         }
         if (temperature >= work || heat < work) return 0; // still hot enough to hammer, or the forge is too cold
         if (level.getGameTime() % 10 == 0) {

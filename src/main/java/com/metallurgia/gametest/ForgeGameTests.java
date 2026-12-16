@@ -512,6 +512,15 @@ public class ForgeGameTests {
         Heat heat = out[0].get(ModDataComponents.HEAT.get());
         long now = level.getGameTime();
         helper.assertTrue(heat.temperature(now) == heat.startTemperature() && heat.temperature(now + 200) < heat.startTemperature(), "Out of the fire it starts to cool at once");
+        // On a fire too cool to reheat it, a piece cools only down to the fire's heat, then keeps its temperature (each its own).
+        int work = (int) Math.round(Crucibles.meltingPoint(level.registryAccess(), Metal.TIN) * FurnaceConfig.WORK_TEMPERATURE.get());
+        ItemStack cooler = out[0].copy(), hotter = out[0].copy();
+        cooler.set(ModDataComponents.HEAT.get(), new Heat(now - 1, work - 30));
+        hotter.set(ModDataComponents.HEAT.get(), new Heat(now - 1, work - 5));
+        Reheat.tick(level, helper.absolutePos(BlockPos.ZERO), cooler, work - 10, 0, new ItemStack[1]);
+        Reheat.tick(level, helper.absolutePos(BlockPos.ZERO), hotter, work - 10, 0, new ItemStack[1]);
+        helper.assertTrue(cooler.get(ModDataComponents.HEAT.get()).castTime() == now, "A piece cooler than the fire stops cooling while it lies there");
+        helper.assertTrue(hotter.get(ModDataComponents.HEAT.get()).castTime() == now - 1, "A piece hotter than the fire goes on cooling down to it");
         helper.succeed();
     }
 
