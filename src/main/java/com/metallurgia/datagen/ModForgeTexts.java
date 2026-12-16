@@ -167,8 +167,8 @@ public final class ModForgeTexts {
         g("forges.grill", "Forja 3x3: a Grelha", "3x3 Forge: the Grill");
         g("forges.grill.text", "Coloque a Roldana no teto, até 8 blocos acima do leito. Clique nela com a Grelha. Ligue a Manivela à Roldana com corrente de ferro. Cada volta desce 1 bloco; agachado, sobe.",
                 "Put the Pulley on the ceiling, up to 8 blocks above the bed. Click it with the Grill. Link the Crank to the Pulley with an iron chain. Each turn lowers it 1 block; sneaking raises it.");
-        g("forges.grill.heat", "Logo acima da brasa: 110% do calor. Um bloco acima: 40%. Mais alto: nada. Máximo: 4.000 °C. Cabem 4 cadinhos de qualquer tamanho e 3 peças: sozinhos ficam no meio; juntos, os cadinhos vão para os lados e as peças para o meio. Tire o cadinho do leito antes de descer a grelha.",
-                "Right over the embers: 110% of the heat. One block up: 40%. Higher: none. Maximum: 4,000 °C. It holds 4 crucibles of any size and 3 pieces: alone they sit in the middle; together, the crucibles go to the sides and the pieces to the middle. Take the crucible off the bed before lowering the grill.");
+        g("forges.grill.heat", "Logo acima da brasa: 110% do calor. Um bloco acima: 40%. Mais alto: nada. Máximo: 4.000 °C. Cabem 4 cadinhos de qualquer tamanho e 3 peças: sozinhos ficam no meio; com cadinhos, as peças vão para os cantos e os cadinhos para os lados. Cheia, tudo encolhe um pouco para caber. Tire o cadinho do leito antes de descer a grelha.",
+                "Right over the embers: 110% of the heat. One block up: 40%. Higher: none. Maximum: 4,000 °C. It holds 4 crucibles of any size and 3 pieces: alone they sit in the middle; with crucibles, the pieces go to the corners and the crucibles to the sides. When full, everything shrinks a little to fit. Take the crucible off the bed before lowering the grill.");
         g("material.crucible_ceramic", "de cerâmica", "ceramic");
         g("material.crucible_refractory", "refratário", "refractory");
     }

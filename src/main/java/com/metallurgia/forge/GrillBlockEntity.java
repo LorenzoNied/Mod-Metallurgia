@@ -27,34 +27,43 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The grill over a 3x3 bed: a grate nearly as wide as the bed (46 pixels). It holds up to 4 crucibles of any size and
- * up to 3 cast pieces to reheat, laid out by how many there are: things alone go in the middle; a lone crucible with
- * pieces sits to one side and the pieces to the other; two or more crucibles go to the middle of the sides (left,
- * right, back, front), the pieces between them. The grill's axis turns it to face the player who hung it.
+ * The grill over a 3x3 bed: a grate one block and a third of each block around it wide (26 pixels). It holds up to 4
+ * crucibles of any size and up to 3 cast pieces to reheat, laid out by what is on it ({@link #layout}): pieces alone
+ * lie in the middle, a lone crucible sits in the middle; with crucibles the pieces go to the corners, and two or more
+ * crucibles go to the middle of the sides (left, right, back, front). When it is too full for all that at full size,
+ * everything on it is drawn just small enough to fit, never one thing on another. The grill's axis turns it to face
+ * the player who hung it.
  * It knows the pulley it hangs from (if the pulley goes, the grill falls). Its heat depends on how low
  * it hangs ({@link ForgeHeat#grill}).
  */
 public class GrillBlockEntity extends BlockEntity {
     public static final int MAX_CRUCIBLES = 4, MAX_PIECES = 3;
-    /** Half the grill's width in pixels: it covers nearly the whole 3x3 bed (models/block/forge_grill.json). */
-    public static final float HALF = 23;
+    /** Half the grill's width in pixels (it reaches a third into the blocks beside it): nothing on it reaches past this. */
+    public static final float HALF = 8 + 16 / 3F;
+    /** How wide a piece lies on the grill at full size (pixels): drawn at 0.48 of a block. */
+    public static final float PIECE = 16 * 0.48F;
+    /** The smallest things on a full grill are drawn, and the step the size shrinks by until they fit. */
+    private static final float SMALLEST = 0.4F, SHRINK = 0.01F;
+    /** The room kept between two things on the grill (pixels). */
+    private static final float GAP = 0.2F;
+    /** The middle of each side (x, z directions from the grill's middle), in the order crucibles take them: left, right, back, front. */
+    private static final int[][] SIDES = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+    /** The corners the pieces take beside crucibles (x, z directions) and each one's turn (degrees). */
+    private static final int[][] CORNERS = {{1, 1, 25}, {-1, -1, 25}, {-1, 1, -25}};
     /**
-     * How far from the middle crucibles beside others sit (pixels), in the middle of a side: four large ones (12 pixels)
-     * fit, with room between them for the pieces.
-     */
-    public static final float SIDE = 15.5F;
-    /** A lone crucible with pieces beside it: the crucible this far to one side, the pieces this far to the other (pixels). */
-    public static final float LONE_CRUCIBLE = 8F, LONE_PIECES = 7F;
-    /** The middle of each side (x, z in pixels from the grill's middle), in the order crucibles take them: left, right, back, front. */
-    private static final float[][] SIDES = {{-SIDE, 0}, {SIDE, 0}, {0, -SIDE}, {0, SIDE}};
-    /**
-     * The pieces around their middle, for 1, 2 and 3 of them: x, z (pixels) and turn (degrees). A piece is 7.7 pixels wide,
-     * 8.9 across at a turn of 10 degrees, so these never lie on each other, and stay clear of four large crucibles.
+     * Pieces alone, around the middle, for 1, 2 and 3 of them: x, z (pixels) and turn (degrees). A piece is 7.7 pixels
+     * wide, 8.9 across at a turn of 10 degrees, so these never lie on each other (grillLayoutNeverOverlaps).
      */
     private static final float[][][] PIECE_LAYOUTS = {
             {{0, 0, 20}},
-            {{-3.4F, -3.4F, 10}, {3.4F, 3.4F, 100}},
-            {{0, -4F, 10}, {4.59F, 3.95F, 100}, {-4.59F, 3.95F, -10}}};
+            {{-3.6F, -3.6F, 10}, {3.6F, 3.6F, 100}},
+            {{0, -5.7F, 10}, {4.95F, 2.9F, 100}, {-4.95F, 2.9F, -10}}};
+
+    /**
+     * Where everything lies: how big it is drawn (1: full size), each crucible's middle {x, z} and each piece's {x, z, turn},
+     * in pixels from the grill's middle, in the grill's own turn.
+     */
+    public record Layout(float scale, float[][] crucibles, float[][] pieces) {}
 
     private final List<ItemStack> crucibles = new ArrayList<>();
     private final List<ItemStack> pieces = new ArrayList<>();
@@ -149,16 +158,111 @@ public class GrillBlockEntity extends BlockEntity {
         return piece;
     }
 
-    /** Where crucible {@code i} of {@code count} sits, with {@code pieces} pieces beside: x, z in pixels from the grill's middle. */
-    public static float[] crucibleSpot(int i, int count, int pieces) {
-        if (count == 1) return pieces == 0 ? new float[]{0, 0} : new float[]{-LONE_CRUCIBLE, 0};
-        return SIDES[Math.min(i, SIDES.length - 1)];
+    /** How what is on this grill lies now. */
+    public Layout layout() {
+        int[] widths = new int[crucibles.size()];
+        for (int i = 0; i < widths.length; i++) widths[i] = Crucibles.size(crucibles.get(i)).width;
+        return layout(widths, pieces.size());
     }
 
-    /** Where piece {@code i} of {@code count} lies, with {@code crucibles} crucibles beside: x, z in pixels from the grill's middle, and its turn. */
-    public static float[] pieceSpot(int i, int count, int crucibles) {
-        float[] spot = PIECE_LAYOUTS[Math.min(count, MAX_PIECES) - 1][Math.min(i, MAX_PIECES - 1)];
-        return new float[]{spot[0] + (crucibles == 1 ? LONE_PIECES : 0), spot[1], spot[2]};
+    /**
+     * How crucibles this wide (pixels) and this many pieces lie on the grill: the biggest size, from full size down,
+     * at which all stays on the grate and nothing touches anything else.
+     */
+    public static Layout layout(int[] widths, int pieces) {
+        int count = Math.min(widths.length, MAX_CRUCIBLES);
+        pieces = Math.min(pieces, MAX_PIECES);
+        Layout layout = null;
+        for (float scale = 1; scale >= SMALLEST - 1e-4F; scale -= SHRINK) {
+            layout = layoutAt(widths, count, pieces, scale);
+            if (fitsOnGrate(layout, widths)) return layout;
+        }
+        return layout == null ? layoutAt(widths, count, pieces, SMALLEST) : layout;
+    }
+
+    private static Layout layoutAt(int[] widths, int count, int pieceCount, float scale) {
+        float[][] crucibles = new float[count][];
+        for (int i = 0; i < count; i++) {
+            if (count == 1) {
+                crucibles[i] = new float[]{0, 0}; // alone: in the middle
+            } else { // beside others: in the middle of a side, against the edge
+                float out = HALF - widths[i] / 2F * scale;
+                crucibles[i] = new float[]{SIDES[i][0] * out, SIDES[i][1] * out};
+            }
+        }
+        float[][] pieces = new float[pieceCount][];
+        for (int i = 0; i < pieceCount; i++) {
+            if (count == 0) { // alone: around the middle
+                float[] spot = PIECE_LAYOUTS[pieceCount - 1][i];
+                pieces[i] = new float[]{spot[0] * scale, spot[1] * scale, spot[2]};
+            } else { // beside crucibles: in a corner, against the edge
+                int[] corner = CORNERS[i];
+                float out = HALF - reach(corner[2]) * scale;
+                pieces[i] = new float[]{corner[0] * out, corner[1] * out, corner[2]};
+            }
+        }
+        return new Layout(scale, crucibles, pieces);
+    }
+
+    /** How far a piece at full size lying at this turn reaches from its middle along the grill's sides (pixels). */
+    private static float reach(float turn) {
+        double a = Math.toRadians(turn);
+        return (float) (PIECE / 2 * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a))));
+    }
+
+    /** Whether everything in this layout stays on the grate and nothing touches anything else. */
+    private static boolean fitsOnGrate(Layout layout, int[] widths) {
+        List<float[][]> shapes = new ArrayList<>();
+        for (int i = 0; i < layout.crucibles().length; i++) {
+            shapes.add(square(layout.crucibles()[i][0], layout.crucibles()[i][1], widths[i] * layout.scale(), 0));
+        }
+        for (float[] piece : layout.pieces()) shapes.add(square(piece[0], piece[1], PIECE * layout.scale(), piece[2]));
+        for (int i = 0; i < shapes.size(); i++) {
+            for (float[] corner : shapes.get(i)) if (Math.abs(corner[0]) > HALF + 1e-3F || Math.abs(corner[1]) > HALF + 1e-3F) return false;
+            for (int j = i + 1; j < shapes.size(); j++) if (!apart(shapes.get(i), shapes.get(j))) return false;
+        }
+        return true;
+    }
+
+    /**
+     * The corners of a square this wide lying at this middle, turned like the renderer turns things round the Y axis
+     * (x' = x cos + z sin, z' = z cos - x sin).
+     */
+    public static float[][] square(float x, float z, float width, float turn) {
+        double a = Math.toRadians(turn), c = Math.cos(a), s = Math.sin(a);
+        float h = width / 2;
+        float[][] corners = new float[4][];
+        int[][] signs = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
+        for (int k = 0; k < 4; k++) {
+            float u = signs[k][0] * h, v = signs[k][1] * h;
+            corners[k] = new float[]{(float) (x + u * c + v * s), (float) (z + v * c - u * s)};
+        }
+        return corners;
+    }
+
+    /** Whether two squares (their corners) are at least GAP apart along some side of either (they never overlap). */
+    private static boolean apart(float[][] a, float[][] b) {
+        for (float[][] shape : List.of(a, b)) {
+            for (int k = 0; k < 2; k++) {
+                float ax = shape[k + 1][0] - shape[k][0], az = shape[k + 1][1] - shape[k][1];
+                float length = (float) Math.sqrt(ax * ax + az * az);
+                ax /= length;
+                az /= length;
+                float aMin = Float.MAX_VALUE, aMax = -Float.MAX_VALUE, bMin = Float.MAX_VALUE, bMax = -Float.MAX_VALUE;
+                for (float[] p : a) {
+                    float d = p[0] * ax + p[1] * az;
+                    aMin = Math.min(aMin, d);
+                    aMax = Math.max(aMax, d);
+                }
+                for (float[] p : b) {
+                    float d = p[0] * ax + p[1] * az;
+                    bMin = Math.min(bMin, d);
+                    bMax = Math.max(bMax, d);
+                }
+                if (aMax + GAP <= bMin || bMax + GAP <= aMin) return true;
+            }
+        }
+        return false;
     }
 
     // ---- crucibles ----
@@ -198,15 +302,16 @@ public class GrillBlockEntity extends BlockEntity {
     public @Nullable Aim aimed(Vec3 eye, Vec3 look, boolean cruciblesOnly) {
         Aim best = null;
         double bestOff = Double.MAX_VALUE;
-        for (int i = 0; i < crucibles.size(); i++) {
-            double off = offAim(eye, look, crucibleSpot(i, crucibles.size(), pieces.size()), 5) - Crucibles.size(crucibles.get(i)).width / 32.0;
+        Layout layout = layout();
+        for (int i = 0; i < crucibles.size() && i < layout.crucibles().length; i++) {
+            double off = offAim(eye, look, layout.crucibles()[i], 5 * layout.scale()) - Crucibles.size(crucibles.get(i)).width * layout.scale() / 32.0;
             if (off < bestOff) {
                 bestOff = off;
                 best = new Aim(false, i);
             }
         }
-        for (int i = 0; !cruciblesOnly && i < pieces.size(); i++) {
-            double off = offAim(eye, look, pieceSpot(i, pieces.size(), crucibles.size()), 3) - 4 / 16.0;
+        for (int i = 0; !cruciblesOnly && i < pieces.size() && i < layout.pieces().length; i++) {
+            double off = offAim(eye, look, layout.pieces()[i], 3) - 4 * layout.scale() / 16.0;
             if (off < bestOff) {
                 bestOff = off;
                 best = new Aim(true, i);

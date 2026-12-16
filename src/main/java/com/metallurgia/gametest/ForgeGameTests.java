@@ -1,6 +1,7 @@
 package com.metallurgia.gametest;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -295,47 +296,69 @@ public class ForgeGameTests {
         });
     }
 
-    /** Half the width of a lying piece at its turn (a piece is 7.68 pixels square), for telling that two never overlap. */
-    private static double pieceReach(float turn) {
-        double a = Math.toRadians(turn);
-        return 3.84 * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
-    }
-
     /**
-     * Whatever is on the grill, from 1 to 4 crucibles (large ones, the widest) and 0 to 3 pieces: nothing lies on anything
-     * else, and all stays on the grate. Alone things sit in the middle.
+     * Whatever is on the grill (0 to 4 crucibles, small, medium, large or mixed, and 0 to 3 pieces): drawn on a fine grid,
+     * no point is under two things, and nothing reaches past the grate. Alone things lie in the middle; with crucibles the
+     * pieces go to the corners; it only shrinks when it must.
      */
     @GameTest
     public void grillLayoutNeverOverlaps(GameTestHelper helper) {
-        float inside = GrillBlockEntity.HALF - 2, large = 6;
-        for (int crucibles = 0; crucibles <= GrillBlockEntity.MAX_CRUCIBLES; crucibles++) {
-            for (int pieces = 0; pieces <= GrillBlockEntity.MAX_PIECES; pieces++) {
-                String what = crucibles + " crucibles and " + pieces + " pieces";
-                for (int i = 0; i < crucibles; i++) {
-                    float[] a = GrillBlockEntity.crucibleSpot(i, crucibles, pieces);
-                    helper.assertTrue(Math.abs(a[0]) + large <= inside + 0.6 && Math.abs(a[1]) + large <= inside + 0.6, what + ": crucible " + i + " on the grate");
-                    for (int j = i + 1; j < crucibles; j++) {
-                        float[] b = GrillBlockEntity.crucibleSpot(j, crucibles, pieces);
-                        helper.assertTrue(Math.hypot(a[0] - b[0], a[1] - b[1]) >= 2 * large, what + ": crucibles " + i + " and " + j + " apart");
-                    }
-                    for (int p = 0; p < pieces; p++) {
-                        float[] piece = GrillBlockEntity.pieceSpot(p, pieces, crucibles);
-                        helper.assertTrue(Math.hypot(a[0] - piece[0], a[1] - piece[1]) >= large + pieceReach(piece[2]) - 0.3, what + ": piece " + p + " clear of crucible " + i);
-                    }
-                }
-                for (int p = 0; p < pieces; p++) {
-                    float[] a = GrillBlockEntity.pieceSpot(p, pieces, crucibles);
-                    helper.assertTrue(Math.abs(a[0]) + pieceReach(a[2]) <= inside && Math.abs(a[1]) + pieceReach(a[2]) <= inside, what + ": piece " + p + " on the grate");
-                    for (int q = p + 1; q < pieces; q++) {
-                        float[] b = GrillBlockEntity.pieceSpot(q, pieces, crucibles);
-                        helper.assertTrue(Math.hypot(a[0] - b[0], a[1] - b[1]) >= pieceReach(a[2]) + pieceReach(b[2]), what + ": pieces " + p + " and " + q + " apart");
-                    }
-                }
+        List<int[]> loads = new ArrayList<>();
+        for (int count = 0; count <= GrillBlockEntity.MAX_CRUCIBLES; count++) {
+            for (int width : new int[]{6, 9, 12}) {
+                int[] widths = new int[count];
+                Arrays.fill(widths, width);
+                loads.add(widths);
             }
         }
-        helper.assertTrue(GrillBlockEntity.crucibleSpot(0, 1, 0)[0] == 0 && GrillBlockEntity.pieceSpot(0, 1, 0)[0] == 0, "Alone, a crucible or a piece lies in the middle");
-        helper.assertTrue(GrillBlockEntity.crucibleSpot(0, 2, 0)[0] < 0 && GrillBlockEntity.crucibleSpot(1, 2, 0)[0] > 0, "Two crucibles go to the sides");
+        loads.add(new int[]{12, 6, 9});
+        loads.add(new int[]{6, 12, 9, 12});
+        float half = GrillBlockEntity.HALF;
+        for (int[] widths : loads) {
+            for (int pieces = 0; pieces <= GrillBlockEntity.MAX_PIECES; pieces++) {
+                var layout = GrillBlockEntity.layout(widths, pieces);
+                String what = Arrays.toString(widths) + " and " + pieces + " pieces";
+                List<float[][]> shapes = new ArrayList<>();
+                for (int i = 0; i < widths.length; i++) {
+                    shapes.add(GrillBlockEntity.square(layout.crucibles()[i][0], layout.crucibles()[i][1], widths[i] * layout.scale(), 0));
+                }
+                for (float[] piece : layout.pieces()) shapes.add(GrillBlockEntity.square(piece[0], piece[1], GrillBlockEntity.PIECE * layout.scale(), piece[2]));
+                helper.assertTrue(shapes.size() == widths.length + pieces, what + ": everything has a place");
+                for (float[][] shape : shapes) {
+                    for (float[] corner : shape) helper.assertTrue(Math.abs(corner[0]) <= half + 0.01 && Math.abs(corner[1]) <= half + 0.01, what + ": on the grate");
+                }
+                for (float x = -half; x <= half; x += 0.1F) {
+                    for (float z = -half; z <= half; z += 0.1F) {
+                        int under = 0;
+                        for (float[][] shape : shapes) if (inside(shape, x, z)) under++;
+                        if (under > 1) helper.fail(what + ": two things over " + x + "/" + z);
+                    }
+                }
+                helper.assertTrue(layout.scale() >= 0.6F, what + ": drawn at " + layout.scale());
+            }
+        }
+        var piecesAlone = GrillBlockEntity.layout(new int[0], 1);
+        helper.assertTrue(piecesAlone.scale() == 1 && piecesAlone.pieces()[0][0] == 0 && piecesAlone.pieces()[0][1] == 0, "A piece alone lies in the middle");
+        helper.assertTrue(GrillBlockEntity.layout(new int[0], 3).scale() == 1, "Three pieces alone: full size");
+        var crucibleAlone = GrillBlockEntity.layout(new int[]{12}, 0);
+        helper.assertTrue(crucibleAlone.scale() == 1 && crucibleAlone.crucibles()[0][0] == 0 && crucibleAlone.crucibles()[0][1] == 0, "A crucible alone sits in the middle");
+        var withCrucible = GrillBlockEntity.layout(new int[]{9}, 2);
+        for (float[] piece : withCrucible.pieces()) helper.assertTrue(Math.abs(piece[0]) > 6 && Math.abs(piece[1]) > 6, "Beside a crucible the pieces go to the corners");
+        var two = GrillBlockEntity.layout(new int[]{9, 9}, 0);
+        helper.assertTrue(two.scale() == 1 && two.crucibles()[0][0] < 0 && two.crucibles()[1][0] > 0 && two.crucibles()[0][1] == 0, "Two crucibles: one to each side, full size");
         helper.succeed();
+    }
+
+    /** Whether a point lies inside a square given by its corners in turn. */
+    private static boolean inside(float[][] square, float x, float z) {
+        boolean positive = false, negative = false;
+        for (int k = 0; k < 4; k++) {
+            float[] a = square[k], b = square[(k + 1) % 4];
+            float cross = (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]);
+            if (cross > 0) positive = true;
+            if (cross < 0) negative = true;
+        }
+        return !(positive && negative);
     }
 
     /**
@@ -361,9 +384,10 @@ public class ForgeGameTests {
                         for (int i = 0; i < crucibles + pieces; i++) {
                             boolean isPiece = i >= crucibles;
                             int index = isPiece ? i - crucibles : i;
-                            float[] spot = isPiece ? GrillBlockEntity.pieceSpot(index, pieces, crucibles) : GrillBlockEntity.crucibleSpot(index, crucibles, pieces);
+                            var layout = grill.layout();
+                            float[] spot = isPiece ? layout.pieces()[index] : layout.crucibles()[index];
                             float x = axis == Direction.Axis.Z ? -spot[1] : spot[0], z = axis == Direction.Axis.Z ? spot[0] : spot[1];
-                            Vec3 at = new Vec3(world.getX() + 0.5 + x / 16.0, world.getY() + (isPiece ? 2.5 : 5) / 16.0, world.getZ() + 0.5 + z / 16.0);
+                            Vec3 at = new Vec3(world.getX() + 0.5 + x / 16.0, world.getY() + (isPiece ? 2.5 : 5 * layout.scale()) / 16.0, world.getZ() + 0.5 + z / 16.0);
                             var aim = grill.aimed(eye, at.subtract(eye).normalize(), false);
                             helper.assertTrue(aim != null && aim.piece() == isPiece && aim.index() == index, where + ": looking at " + (isPiece ? "piece " : "crucible ") + index + " picks " + aim);
                         }
@@ -388,17 +412,18 @@ public class ForgeGameTests {
         grill.addPiece(new ItemStack(Items.IRON_INGOT));
         grill.addPiece(new ItemStack(Items.GOLD_INGOT));
         grill.addPiece(new ItemStack(Items.COPPER_INGOT));
-        helper.assertTrue(new GrillBlockEntity.Aim(false, 1).equals(grill.aimed(above.apply(GrillBlockEntity.crucibleSpot(1, 2, 3)), down, false)), "Looking at the second crucible");
-        var picked = Grills.pick(helper.getLevel(), above.apply(GrillBlockEntity.crucibleSpot(0, 2, 3)), down, 5);
+        helper.assertTrue(new GrillBlockEntity.Aim(false, 1).equals(grill.aimed(above.apply(grill.layout().crucibles()[1]), down, false)), "Looking at the second crucible");
+        var picked = Grills.pick(helper.getLevel(), above.apply(grill.layout().crucibles()[0]), down, 5);
         helper.assertTrue(picked != null && picked.getBlockPos().equals(world), "A crucible at the edge of the grill can be aimed at");
-        var third = grill.aimed(above.apply(GrillBlockEntity.pieceSpot(2, 3, 2)), down, false);
+        var third = grill.aimed(above.apply(grill.layout().pieces()[2]), down, false);
         helper.assertTrue(new GrillBlockEntity.Aim(true, 2).equals(third), "Looking at the third piece");
         helper.assertTrue(grill.takePiece(third.index()).is(Items.COPPER_INGOT), "That piece is the one taken");
-        var first = grill.aimed(above.apply(GrillBlockEntity.pieceSpot(0, 2, 2)), down, false);
+        var first = grill.aimed(above.apply(grill.layout().pieces()[0]), down, false);
         helper.assertTrue(grill.takePiece(first.index()).is(Items.IRON_INGOT), "Then the first one");
-        var gold = grill.aimed(above.apply(GrillBlockEntity.pieceSpot(0, 1, 2)), down, false);
-        helper.assertTrue(grill.takePiece(gold.index()).is(Items.GOLD_INGOT), "And the gold, now alone in the middle");
-        helper.assertFalse(grill.aimed(above.apply(GrillBlockEntity.pieceSpot(0, 1, 2)), down, true).piece(), "With an item in hand only crucibles count");
+        float[] goldSpot = grill.layout().pieces()[0];
+        var gold = grill.aimed(above.apply(goldSpot), down, false);
+        helper.assertTrue(grill.takePiece(gold.index()).is(Items.GOLD_INGOT), "And the gold, in its corner");
+        helper.assertFalse(grill.aimed(above.apply(goldSpot), down, true).piece(), "With an item in hand only crucibles count");
         helper.succeed();
     }
 
