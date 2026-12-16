@@ -57,7 +57,7 @@ import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -1085,8 +1085,8 @@ public class GuideScreen extends Screen {
     // ---- drawing ----
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         // Leather cover with a lighter rim.
         graphics.fill(bookX - 3, bookY - 3, bookX + bookW + 3, bookY + bookH + 3, COVER_EDGE);
         graphics.fill(bookX - 1, bookY - 1, bookX + bookW + 1, bookY + bookH + 1, COVER_LIGHT);
@@ -1138,9 +1138,9 @@ public class GuideScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         placeNoteBoxes(); // before the widgets are drawn
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
         hovered = null;
         markSeen(currentChapterLeft());
         markSeen(currentChapter());
@@ -1294,7 +1294,7 @@ public class GuideScreen extends Screen {
                     GuideBook.Image img = image.image();
                     int iw = img.width() * image.scale(), ih = img.height() * image.scale();
                     Identifier texture = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/gui/guide/" + img.name() + ".png");
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x0 + (w - iw) / 2, y0 + image.y() + 4,
+                    graphics.blit(GuiPipeline.TEXTURED, texture, x0 + (w - iw) / 2, y0 + image.y() + 4,
                             0.0F, 0.0F, iw, ih, img.width(), img.height(), img.width(), img.height());
                 }
             }
@@ -1418,7 +1418,7 @@ public class GuideScreen extends Screen {
         int iw = anim.width() * element.scale(), ih = anim.height() * element.scale();
         int ix = x0 + (w - iw) / 2, iy = y0 + element.y() + 4;
         Identifier texture = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/gui/guide/" + anim.name() + "_" + frame + ".png");
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, ix, iy, 0.0F, 0.0F, iw, ih, anim.width(), anim.height(), anim.width(), anim.height());
+        graphics.blit(GuiPipeline.TEXTURED, texture, ix, iy, 0.0F, 0.0F, iw, ih, anim.width(), anim.height(), anim.width(), anim.height());
         // Step dots: the current step is filled.
         int dotsX = x0 + (w - n * 8) / 2, dotsY = iy + ih + 3;
         for (int i = 0; i < n; i++) {
@@ -1603,13 +1603,13 @@ public class GuideScreen extends Screen {
                 if (!(element instanceof NoteElement note)) continue;
                 MultiLineEditBox box = noteBoxes.computeIfAbsent(note.material(), this::noteBox);
                 box.setRectangle(textW() + 4, note.height(), pageX + PAD - 2, pageY + PAD + note.y());
-                box.visible = true;
+                box.setVisible(true);
                 visible.add(note.material());
             }
         }
         noteBoxes.forEach((material, box) -> {
             if (visible.contains(material)) return;
-            box.visible = false;
+            box.setVisible(false);
             if (getFocused() == box) setFocused(null);
         });
     }

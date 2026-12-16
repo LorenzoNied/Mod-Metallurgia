@@ -1,6 +1,6 @@
 package com.metallurgia.metal;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -58,11 +58,11 @@ public enum OreBase {
                 .strength(hardness, blast);
         return switch (this) {
             case STONE -> p.mapColor(MapColor.STONE);
-            case DEEPSLATE -> p.mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE);
-            case NETHERRACK -> p.mapColor(MapColor.NETHER).sound(SoundType.NETHER_ORE);
+            case DEEPSLATE -> p.mapColor(MapColor.DEEPSLATE).sound(BlockSoundSets.DEEPSLATE);
+            case NETHERRACK -> p.mapColor(MapColor.NETHER).sound(BlockSoundSets.NETHER_ORE);
             case END_STONE -> p.mapColor(MapColor.SAND);
-            case BASALT -> p.mapColor(MapColor.COLOR_BLACK).sound(SoundType.BASALT);
-            case BLACKSTONE -> p.mapColor(MapColor.COLOR_BLACK).sound(SoundType.GILDED_BLACKSTONE);
+            case BASALT -> p.mapColor(MapColor.COLOR_BLACK).sound(BlockSoundSets.BASALT);
+            case BLACKSTONE -> p.mapColor(MapColor.COLOR_BLACK).sound(BlockSoundSets.GILDED_BLACKSTONE);
         };
     }
 }

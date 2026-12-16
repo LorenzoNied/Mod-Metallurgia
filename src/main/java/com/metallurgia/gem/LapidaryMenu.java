@@ -68,7 +68,7 @@ public class LapidaryMenu extends AbstractContainerMenu {
 
     // The slot only sends the stone to the client: never drawn, never clicked.
     private void addSlots() {
-        addSlot(new Slot(shown, 0, -1000, -1000) {
+        addSlot(new Slot(shown, 0, -1000, -1000, net.minecraft.world.inventory.Slot.Section.CONTAINER) {
             @Override
             public boolean mayPickup(Player player) {
                 return false;

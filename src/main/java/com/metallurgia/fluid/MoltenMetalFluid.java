@@ -42,54 +42,25 @@ import org.jspecify.annotations.Nullable;
  * Like every fluid, it exists in two versions: Source (a full block, what a bucket
  * places) and Flowing (the spreading part, with a LEVEL from 1 to 8).
  */
-public abstract class MoltenMetalFluid extends FlowingFluid {
+public class MoltenMetalFluid extends FlowingFluid {
     protected final MoltenMetal molten;
 
-    protected MoltenMetalFluid(MoltenMetal molten) {
+    public MoltenMetalFluid(MoltenMetal molten, Fluid.Properties properties) {
+        super(properties);
         this.molten = molten;
     }
 
     // ---- which fluid, block and bucket belong together ----
 
     @Override
-    public Fluid getFlowing() {
-        return molten.flowing.get();
-    }
-
-    @Override
-    public Fluid getSource() {
-        return molten.source.get();
-    }
-
-    @Override
-    public Item getBucket() {
-        return molten.bucket.get();
-    }
-
-    @Override
     public BlockState createLegacyBlock(FluidState state) {
         return molten.block.get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
-    }
-
-    @Override
-    public boolean isSame(Fluid other) {
-        return other == molten.source.get() || other == molten.flowing.get();
     }
 
     // Metal does not make new sources by itself (like lava in the Overworld).
     @Override
     protected boolean canConvertToSource(ServerLevel level) {
         return false;
-    }
-
-    @Override
-    protected float getExplosionResistance() {
-        return 100.0F;
-    }
-
-    @Override
-    public Optional<SoundEvent> getPickupSound() {
-        return Optional.of(SoundEvents.BUCKET_FILL_LAVA);
     }
 
     // ---- spreading: same numbers as lava ----
@@ -115,8 +86,8 @@ public abstract class MoltenMetalFluid extends FlowingFluid {
 
     // Water may flow into thin molten metal (where the interaction then makes stone/cobblestone).
     @Override
-    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid other, Direction direction) {
-        return state.getHeight(level, pos) >= 0.44444445F && other.defaultFluidState().is(FluidTags.WATER);
+    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
+        return state.getHeight(level, pos) >= 0.44444445F && other.is(FluidTags.WATER);
     }
 
     // Flowing down onto water: the water becomes stone and the metal is lost.
@@ -148,11 +119,6 @@ public abstract class MoltenMetalFluid extends FlowingFluid {
         effectApplier.apply(InsideBlockEffectType.CLEAR_FREEZE);
         effectApplier.apply(InsideBlockEffectType.LAVA_IGNITE);
         effectApplier.runAfter(InsideBlockEffectType.LAVA_IGNITE, Entity::lavaHurt);
-    }
-
-    @Override
-    protected boolean isRandomlyTicking() {
-        return true;
     }
 
     /** Now and then, tries to light fire on flammable blocks around (exactly like lava). */
@@ -227,52 +193,6 @@ public abstract class MoltenMetalFluid extends FlowingFluid {
                 level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), SoundEvents.LAVA_AMBIENT, SoundSource.AMBIENT,
                         0.2F + random.nextFloat() * 0.2F, 0.9F + random.nextFloat() * 0.15F, false);
             }
-        }
-    }
-
-    @Override
-    public @Nullable ParticleOptions getDripParticle() {
-        return ParticleTypes.DRIPPING_LAVA;
-    }
-
-    // ---- the two versions ----
-
-    public static class Source extends MoltenMetalFluid {
-        public Source(MoltenMetal molten) {
-            super(molten);
-        }
-
-        @Override
-        public int getAmount(FluidState state) {
-            return 8;
-        }
-
-        @Override
-        public boolean isSource(FluidState state) {
-            return true;
-        }
-    }
-
-    public static class Flowing extends MoltenMetalFluid {
-        public Flowing(MoltenMetal molten) {
-            super(molten);
-            registerDefaultState(getStateDefinition().any().setValue(LEVEL, 7));
-        }
-
-        @Override
-        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
-        }
-
-        @Override
-        public int getAmount(FluidState state) {
-            return state.getValue(LEVEL);
-        }
-
-        @Override
-        public boolean isSource(FluidState state) {
-            return false;
         }
     }
 }

@@ -18,8 +18,8 @@ public class MetalworkingScreen extends AbstractContainerScreen<MetalworkingMenu
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         int x = leftPos, y = topPos;
         graphics.fill(x, y, x + imageWidth, y + imageHeight, PANEL);
         graphics.fill(x, y, x + imageWidth, y + 1, EDGE_LIGHT);
@@ -43,7 +43,7 @@ public class MetalworkingScreen extends AbstractContainerScreen<MetalworkingMenu
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(font, title, titleLabelX, titleLabelY, 0xFFE8E8E8, false);
         graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFE8E8E8, false);
     }

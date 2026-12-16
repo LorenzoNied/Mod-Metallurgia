@@ -360,8 +360,8 @@ public class ModClientGameTests implements FabricClientGameTest {
                 ItemStack shown = legend.get(i);
                 context.setScreen(() -> new Screen(Component.literal("names")) {
                     @Override
-                    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-                        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                    public void extractRenderState(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+                        super.extractRenderState(graphics);
                         graphics.setTooltipForNextFrame(font, shown, 40, 40);
                     }
                 });

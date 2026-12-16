@@ -75,13 +75,13 @@ public class ShapingTableMenu extends AbstractContainerMenu {
                 .toList();
         this.selectedShape.set(-1);
 
-        this.inputSlot = addSlot(new Slot(container, 0, 20, 33) {
+        this.inputSlot = addSlot(new Slot(container, 0, 20, 33, net.minecraft.world.inventory.Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return isClay(stack);
             }
         });
-        this.resultSlot = addSlot(new Slot(resultContainer, 1, 143, 33) {
+        this.resultSlot = addSlot(new Slot(resultContainer, 1, 143, 33, net.minecraft.world.inventory.Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;

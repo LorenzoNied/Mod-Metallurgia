@@ -176,7 +176,7 @@ public final class NetherPowers {
                     e.needsSync = true;
                     level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, e.getX(), e.getY(), e.getZ(), 6, 0.2, 0.5, 0.2, 0.02);
                 }
-                level.playSound(null, BlockPos.containing(at), SoundEvents.BASALT_BREAK, SoundSource.PLAYERS, 1.5F, 0.6F);
+                level.playSound(null, BlockPos.containing(at), SoundEvents.BASALT.breakSound().get().value(), SoundSource.PLAYERS, 1.5F, 0.6F);
             }
             case MAGMARITE -> { // Eruption: three waves of fire from the ground
                 for (int wave = 0; wave < 3; wave++) {

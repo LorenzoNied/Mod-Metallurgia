@@ -110,7 +110,7 @@ public class LapidaryTableBlockEntity extends BlockEntity {
         piece.set(ModDataComponents.PURITY.get(), purity);
         piece.set(ModDataComponents.PIECE_STAGE.get(), PieceStage.FORGED); // cutting works a gem like the anvil works metal
         Containers.dropItemStack(level, x, y, z, piece);
-        level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 1.2F);
+        level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER.breakSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.2F);
         Component done = Component.translatable("lapidary.metallurgia.done", cutName(), purity);
         SmithSkill.addXp(player, SmithSkill.Craft.LAPIDARY, 2 + purity / 10);
         if (player instanceof ServerPlayer serverPlayer) {
@@ -142,7 +142,7 @@ public class LapidaryTableBlockEntity extends BlockEntity {
         gems -= cost;
         if (gems == 0) gem = null;
         if (back > 0) player.getInventory().placeItemBackInInventory(new ItemStack(Gems.rough(kind), back), Prediction.SERVER_ONLY);
-        level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 0.6F);
+        level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER.breakSound().get().value(), SoundSource.BLOCKS, 1.0F, 0.6F);
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Gems.rough(kind)), worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
                 worldPosition.getZ() + 0.5, 16, 0.2, 0.05, 0.2, 0.12);
         SmithSkill.addXp(player, SmithSkill.Craft.LAPIDARY, 1);
@@ -185,7 +185,7 @@ public class LapidaryTableBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 }

@@ -296,7 +296,7 @@ public final class ForgedArmorRenderer implements ArmorRenderer {
         addPlates(meshes.legs(), "legs", design, plates); addPlates(meshes.feet(), "feet", design, plates);
         return meshes.map(mesh -> {
             var layer = LayerDefinition.create(mesh, design.width(), design.height());
-            if (baby) layer = layer.apply(HumanoidModel.BABY_TRANSFORMER);
+            if (baby) layer = layer.apply(net.minecraft.client.model.geom.builders.MeshTransformer.scaling(0.5F)); // 26.4 removed BABY_TRANSFORMER
             return new AnimatedArmorModel(layer.bakeRoot(), plates, design);
         });
     }

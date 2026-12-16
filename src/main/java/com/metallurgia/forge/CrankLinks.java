@@ -35,7 +35,7 @@ public final class CrankLinks {
     /** Clicked a crank with a chain: now the pulley. */
     public static void start(ServerLevel level, Player player, BlockPos crank) {
         PENDING.put(player.getUUID(), GlobalPos.of(level.dimension(), crank.immutable()));
-        level.playSound(null, crank, SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.7F, 1.3F);
+        level.playSound(null, crank, SoundEvents.CHAIN.hitSound().get().value(), SoundSource.BLOCKS, 0.7F, 1.3F);
         ForgeInteractions.tell(player, "metallurgia.crank.link_start");
     }
 
@@ -55,7 +55,7 @@ public final class CrankLinks {
         if (crank.pulley() != null && !player.isCreative()) player.getInventory().placeItemBackInInventory(new ItemStack(Items.IRON_CHAIN), Prediction.SERVER_ONLY);
         if (!player.isCreative()) chain.shrink(1);
         crank.setPulley(pulley);
-        level.playSound(null, pulley, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, pulley, SoundEvents.CHAIN.placeSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
         ForgeInteractions.tell(player, "metallurgia.crank.linked");
     }
 }

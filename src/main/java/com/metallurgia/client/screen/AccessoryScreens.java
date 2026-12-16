@@ -7,7 +7,7 @@ import com.metallurgia.mixin.client.AbstractContainerScreenAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.Slot;
 
@@ -20,11 +20,11 @@ public final class AccessoryScreens {
     public static void drawSlot(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen, Slot slot) {
         var pos = (AbstractContainerScreenAccessor) screen;
         int x = pos.metallurgia$leftPos() + slot.x - 1, y = pos.metallurgia$topPos() + slot.y - 1;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, x, y, 18, 18);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, x, y, 18, 18);
         if (!slot.hasItem()){
             int i=slot instanceof AccessorySlot?slot.getContainerSlot():creativeAccessoryIndex(slot);
             var icon=Identifier.fromNamespaceAndPath("metallurgia","container/slot/"+switch(i){case Accessories.HAIR_SLOT->"hair";case Accessories.CAPE_SLOT->"cape";default->"wings";});
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED,icon,x+1,y+1,16,16);
+            graphics.blitSprite(GuiPipeline.TEXTURED,icon,x+1,y+1,16,16);
         }
     }
 

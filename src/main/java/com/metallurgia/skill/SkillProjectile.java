@@ -57,7 +57,7 @@ public class SkillProjectile extends ThrowableProjectile {
         shot.setPos(eye.x, eye.y - 0.1, eye.z);
         shot.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot() + yaw, 0, speed, 0.5F);
         level.addFreshEntity(shot);
-        level.playSound(null, shooter.blockPosition(), element == Element.FIRE ? SoundEvents.BLAZE_SHOOT : SoundEvents.ILLUSIONER_CAST_SPELL,
+        level.playSound(null, shooter.blockPosition(), element == Element.FIRE ? SoundEvents.BLAZE_SHOOT.value() : SoundEvents.ILLUSIONER_CAST_SPELL,
                 SoundSource.PLAYERS, 0.8F, 1.2F);
         return shot;
     }

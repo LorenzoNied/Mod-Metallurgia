@@ -64,7 +64,7 @@ public class CrucibleItem extends Item {
     public static void place(ServerLevel level, BlockPos pos, ItemStack crucible) {
         level.setBlockAndUpdate(pos, Crucibles.size(crucible).block().defaultBlockState());
         if (level.getBlockEntity(pos) instanceof CrucibleBlockEntity entity) entity.setCrucible(crucible);
-        level.playSound(null, pos, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, pos, SoundEvents.DECORATED_POT.placeSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
     @Override

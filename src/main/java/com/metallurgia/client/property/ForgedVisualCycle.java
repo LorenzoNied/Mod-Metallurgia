@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 public record ForgedVisualCycle() implements RangeSelectItemModelProperty {
     public static final MapCodec<ForgedVisualCycle> CODEC = MapCodec.unit(ForgedVisualCycle::new);
     public static void register() {
-        RangeSelectItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath("metallurgia", "visual_cycle"), CODEC);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, Identifier.fromNamespaceAndPath("metallurgia", "visual_cycle"), CODEC);
     }
     @Override public float get(ItemStack stack, ClientLevel level, ItemOwner owner, int seed) {
         return level == null ? 0F : (level.getGameTime() % 32L) / 2F;

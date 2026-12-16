@@ -87,7 +87,7 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
         this.edge = edge;
         this.heat = heat;
         this.ticks = 60;
-        this.position = Mth.clamp(bandCenter(0) + offAngle / 45F, 0F, 1F);
+        this.position = com.metallurgia.platform.Clamp.clamp(bandCenter(0) + offAngle / 45F, 0F, 1F);
         this.pressing = true;
     }
 
@@ -120,7 +120,7 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
         // A skilled sharpener: the band wanders slower (level 50: about half as fast).
         float speed = (1F + 0.25F * (menu.difficulty() - 1)) * (1F - 0.01F * (menu.skill() - 1));
         float t = (ticks + partialTick) * speed;
-        return Mth.clamp(0.5F + 0.24F * Mth.sin(t * 0.045F) + 0.11F * Mth.sin(t * 0.13F + 1F), 0.05F, 0.95F);
+        return com.metallurgia.platform.Clamp.clamp(0.5F + 0.24F * Mth.sin(t * 0.045F) + 0.11F * Mth.sin(t * 0.13F + 1F), 0.05F, 0.95F);
     }
 
     private float bandHalf() {
@@ -144,7 +144,7 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
 
     @Override
     public void mouseMoved(double x, double y) {
-        position = Mth.clamp(1F - (float) (y - gaugeTop()) / gaugeHeight(), 0F, 1F);
+        position = com.metallurgia.platform.Clamp.clamp(1F - (float) (y - gaugeTop()) / gaugeHeight(), 0F, 1F);
     }
 
     @Override
@@ -180,7 +180,7 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
             boolean good = off <= bandHalf();
             if (good) edge += MinigameTiming.SHARPEN_EDGE_PER_TICK * (1 - 0.4F * off / bandHalf());
             else edge -= 0.6F;
-            edge = Mth.clamp(edge, 0F, 100F);
+            edge = com.metallurgia.platform.Clamp.clamp(edge, 0F, 100F);
             heat += 1.8F;
             // Sparks where the blade meets the stone.
             var random = minecraft.level.getRandom();
@@ -218,7 +218,7 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
     // ---- drawing ----
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         // The blade lies across the wheel, the point it touches right on the stone.
         // The real blade, 3D, lying on the wheel: its middle placed so that the touching point of its edge is on the stone.
         if (!menu.blade().isEmpty()) {
@@ -240,7 +240,7 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
         graphics.fill(gx - 1, top - 1, gx + GAUGE_W + 1, top + h + 1, 0xFF1A100A);
         graphics.fill(gx, top, gx + GAUGE_W, top + h, 0xFF7A2A2A);
         float center = bandCenter(partialTick), half = bandHalf();
-        int bandTop = top + Math.round((1 - Mth.clamp(center + half, 0F, 1F)) * h), bandBottom = top + Math.round((1 - Mth.clamp(center - half, 0F, 1F)) * h);
+        int bandTop = top + Math.round((1 - com.metallurgia.platform.Clamp.clamp(center + half, 0F, 1F)) * h), bandBottom = top + Math.round((1 - com.metallurgia.platform.Clamp.clamp(center - half, 0F, 1F)) * h);
         graphics.fill(gx, bandTop, gx + GAUGE_W, bandBottom, 0xFF3A8A3A);
         int line = top + Math.round((1 - position) * h);
         graphics.fill(gx - 4, line - 1, gx + GAUGE_W + 4, line + 1, 0xFFFFFFFF);
@@ -264,5 +264,5 @@ public class SharpeningScreen extends AbstractContainerScreen<SharpeningMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
+    protected void extractLabels(GuiGraphicsExtractor graphics) {}
 }

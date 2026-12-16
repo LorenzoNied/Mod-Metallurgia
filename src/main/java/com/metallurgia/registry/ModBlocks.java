@@ -30,7 +30,7 @@ import com.metallurgia.processing.CrusherBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -88,7 +88,7 @@ public final class ModBlocks {
     // Wooden table, like a crafting table (axe, burns).
     public static final DeferredBlock<ShapingTableBlock> SHAPING_TABLE = BLOCKS.registerBlock("shaping_table", ShapingTableBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-                    .strength(2.5F).sound(SoundType.WOOD).ignitedByLava().noOcclusion());
+                    .strength(2.5F).sound(BlockSoundSets.WOOD).ignitedByLava().noOcclusion());
 
     // ---- the forge: hearths with fuel, crucibles, the grill on its chain, the tuyere for the bellows ----
 
@@ -100,19 +100,19 @@ public final class ModBlocks {
     public static final DeferredBlock<HearthBlock> NETHERITE_HEARTH = BLOCKS.registerBlock("netherite_forge_hearth",
             p -> new HearthBlock(p, true),
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
-                    .strength(50.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(HearthBlock::light));
+                    .strength(50.0F, 1200.0F).sound(BlockSoundSets.NETHERITE_BLOCK).noOcclusion().lightLevel(HearthBlock::light));
     // Placed crucibles (the crucible items place them): no loot table, the block entity drops the crucible with what is inside.
     public static final DeferredBlock<CrucibleBlock> SMALL_CRUCIBLE = crucible("small_crucible", CrucibleSize.SMALL);
     public static final DeferredBlock<CrucibleBlock> MEDIUM_CRUCIBLE = crucible("medium_crucible", CrucibleSize.MEDIUM);
     public static final DeferredBlock<CrucibleBlock> LARGE_CRUCIBLE = crucible("large_crucible", CrucibleSize.LARGE);
     // The grill hangs from the pulley (click the pulley with it); the crank linked to the pulley by a chain lowers and raises it.
     public static final DeferredBlock<GrillBlock> FORGE_GRILL = BLOCKS.registerBlock("forge_grill", GrillBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().noOcclusion()
                     .lightLevel(GrillBlock::light));
     public static final DeferredBlock<PulleyBlock> FORGE_PULLEY = BLOCKS.registerBlock("forge_pulley", PulleyBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<CrankBlock> FORGE_CRANK = BLOCKS.registerBlock("forge_crank", CrankBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F).sound(BlockSoundSets.WOOD).noOcclusion());
     // Tuyere: a stone block with a pipe that takes the air of the bellows into the hearths it touches.
     public static final DeferredBlock<TuyereBlock> TUYERE = BLOCKS.registerBlock("tuyere", TuyereBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.5F, 6.0F));
@@ -120,7 +120,7 @@ public final class ModBlocks {
     private static DeferredBlock<CrucibleBlock> crucible(String name, CrucibleSize size) {
         return BLOCKS.registerBlock(name, p -> new CrucibleBlock(p, size),
                 () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
-                        .strength(0.6F).sound(SoundType.DECORATED_POT).noOcclusion().noLootTable());
+                        .strength(0.6F).sound(BlockSoundSets.DECORATED_POT).noOcclusion().noLootTable());
     }
 
     // ---- casting (phase 5) ----
@@ -128,41 +128,41 @@ public final class ModBlocks {
     // Placed mold: no loot table, its block entity drops the mold item (and the piece) itself.
     public static final DeferredBlock<CastingMoldBlock> CASTING_MOLD = BLOCKS.registerBlock("casting_mold", CastingMoldBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
-                    .strength(0.5F).sound(SoundType.DECORATED_POT).noOcclusion().noLootTable());
+                    .strength(0.5F).sound(BlockSoundSets.DECORATED_POT).noOcclusion().noLootTable());
 
     // ---- forging (phase 9) ----
 
     public static final DeferredBlock<ForgingAnvilBlock> FORGING_ANVIL = BLOCKS.registerBlock("forging_anvil", ForgingAnvilBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 1200.0F)
-                    .sound(SoundType.ANVIL).noOcclusion());
+                    .sound(BlockSoundSets.ANVIL).noOcclusion());
 
     // The Metalworking Table: every block and tool of the mod is made in its 4x4 grid.
     public static final DeferredBlock<MetalworkingTableBlock> METALWORKING_TABLE = BLOCKS.registerBlock("metalworking_table", MetalworkingTableBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASS).strength(3.0F).sound(SoundType.METAL).noOcclusion());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASS).strength(3.0F).sound(BlockSoundSets.METAL).noOcclusion());
 
     // ---- assembly (phase 10) ----
 
     // The Weapon and Tool Bench (two blocks wide; it kept the old smithing bench id).
     public static final DeferredBlock<WeaponBenchBlock> SMITHING_BENCH = BLOCKS.registerBlock("smithing_bench", WeaponBenchBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(BlockSoundSets.WOOD).noOcclusion());
 
     // ---- bellows (phase 6) ----
 
     public static final DeferredBlock<BellowsBlock> BELLOWS = BLOCKS.registerBlock("bellows", BellowsBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).ignitedByLava().noOcclusion());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(BlockSoundSets.WOOD).ignitedByLava().noOcclusion());
     // Mechanical bellows: iron-bound, pumps by itself once a second while powered by redstone.
     public static final DeferredBlock<MechanicalBellowsBlock> MECHANICAL_BELLOWS = BLOCKS.registerBlock("mechanical_bellows",
             MechanicalBellowsBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).noOcclusion());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(BlockSoundSets.METAL).noOcclusion());
 
     // ---- gems: the Lapidary Table cuts rough gems into pieces ----
 
     public static final DeferredBlock<LapidaryTableBlock> LAPIDARY_TABLE = BLOCKS.registerBlock("lapidary_table", LapidaryTableBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F).sound(SoundType.STONE).noOcclusion());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5F).sound(BlockSoundSets.STONE).noOcclusion());
 
     // Ore crusher (ore processing): raw ore -> 2 crushed ore, by hand crank.
     public static final DeferredBlock<CrusherBlock> CRUSHER = BLOCKS.registerBlock("crusher", CrusherBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops().noOcclusion());
 
     // Slag bricks: a building block made of furnace slag.
     public static final DeferredBlock<Block> SLAG_BRICKS = BLOCKS.registerSimpleBlock("slag_bricks", () -> BlockBehaviour.Properties.of()
@@ -179,10 +179,10 @@ public final class ModBlocks {
     /** The Armor Bench: the Weapon Bench's table with a wooden torso, for armor, chainmail, horse gear and accessories. */
     public static final DeferredBlock<WeaponBenchBlock> ARMOR_BENCH = BLOCKS.registerBlock("armor_bench",
             p -> new WeaponBenchBlock(p, BenchStation.ARMOR),
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(BlockSoundSets.WOOD).noOcclusion());
 
     public static final DeferredBlock<SmithingBenchBlock> ARCHERY_BENCH = BLOCKS.registerBlock("archery_bench",
-            p -> new SmithingBenchBlock(p, true), () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
+            p -> new SmithingBenchBlock(p, true), () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(BlockSoundSets.WOOD).noOcclusion());
 
     private ModBlocks() {}
 }

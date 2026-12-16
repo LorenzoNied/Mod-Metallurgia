@@ -25,7 +25,7 @@ public class ModFluidTagsProvider extends FabricTagsProvider<Fluid> {
     protected void addTags(HolderLookup.Provider registries) {
         var lava = builder(FluidTags.LAVA);
         for (MoltenMetal molten : ModFluids.MOLTEN.values()) {
-            lava.add(molten.source.key()).add(molten.flowing.key());
+            lava.add(molten.source.key());
         }
     }
 }

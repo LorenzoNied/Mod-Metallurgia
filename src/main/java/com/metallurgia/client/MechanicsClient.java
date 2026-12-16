@@ -44,17 +44,17 @@ import net.minecraft.network.chat.Component;
 public class MechanicsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        EntityRenderers.register(ModEntities.FORGED_ARROW.get(), ForgedArrowRenderer::new);
-        EntityRenderers.register(ModEntities.FORGED_TRIDENT.get(), ForgedTridentRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
+        com.metallurgia.client.ClientRegs.entity(ModEntities.FORGED_ARROW.get(), ForgedArrowRenderer::new);
+        com.metallurgia.client.ClientRegs.entity(ModEntities.FORGED_TRIDENT.get(), ForgedTridentRenderer::new);
+        com.metallurgia.client.ClientRegs.blockEntity(ModBlockEntities.DISPLAY.get(), DisplayRenderer::new);
         DisplayHud.register();
         // Smith's Manual: a toast when a material gets its page.
         ClientPlayNetworking.registerGlobalReceiver(GuideProgress.ToastPayload.TYPE, (payload, context) -> {
             GuideToasts.show(context.client(), payload); // a new material, recipe or step in the Smith's Manual
         });
         ArmorParticleVisuals.register();
-        EntityRenderers.register(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);
-        EntityRenderers.register(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
+        com.metallurgia.client.ClientRegs.entity(ModEntities.SKILL_EFFECT.get(), SkillEffectRenderer::new);
+        com.metallurgia.client.ClientRegs.entity(ModEntities.SKILL_PROJECTILE.get(), SkillEffectRenderer::new);
         ForgeClient.register(); // the forge: hearths with their embers, crucibles, the grill
         // The looks (hair, capes and wings) are drawn on every player and on armor stands.
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
@@ -68,7 +68,7 @@ public class MechanicsClient implements ClientModInitializer {
                 helper.register(new WeaponCarryLayer(parent, context));
             }
         });
-        BlockEntityRenderers.register(ModBlockEntities.SMITHING_BENCH.get(), SmithingBenchRenderer::new);
+        com.metallurgia.client.ClientRegs.blockEntity(ModBlockEntities.SMITHING_BENCH.get(), SmithingBenchRenderer::new);
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             // Temper: changing color (with a hint to lock it), or the locked color and what it does.
             Long start = stack.get(ModDataComponents.TEMPER_START.get());

@@ -110,9 +110,9 @@ public class GrillBlockEntity extends BlockEntity {
         // While it slides the chain rattles over the pulley; it stops with a jolt.
         long sliding = level.getGameTime() - grill.slideStart;
         if (sliding >= 0 && sliding < SLIDE_TICKS && sliding % 3 == 0) {
-            level.playSound(null, pos, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.7F, grill.slideFrom > 0 ? 0.8F : 1.2F);
+            level.playSound(null, pos, SoundEvents.CHAIN.stepSound().get().value(), SoundSource.BLOCKS, 0.7F, grill.slideFrom > 0 ? 0.8F : 1.2F);
         } else if (sliding == SLIDE_TICKS) {
-            level.playSound(null, pos, SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.6F, grill.slideFrom > 0 ? 0.7F : 1.1F);
+            level.playSound(null, pos, SoundEvents.CHAIN.hitSound().get().value(), SoundSource.BLOCKS, 0.6F, grill.slideFrom > 0 ? 0.7F : 1.1F);
         }
         int speed = ForgeHeat.meltSpeed(level, pos);
         for (int i = grill.crucibles.size() - 1; i >= 0; i--) {
@@ -554,7 +554,7 @@ public class GrillBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 }

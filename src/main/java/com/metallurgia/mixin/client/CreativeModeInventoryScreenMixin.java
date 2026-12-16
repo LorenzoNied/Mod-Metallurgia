@@ -33,7 +33,7 @@ public abstract class CreativeModeInventoryScreenMixin {
     }
 
     @Inject(method = "extractBackground", at = @At("TAIL"))
-    private void metallurgia$drawAccessorySlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void metallurgia$drawAccessorySlots(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
         for (Slot slot : screen.getMenu().slots) {
             if (AccessoryScreens.creativeAccessoryIndex(slot) >= 0) AccessoryScreens.drawSlot(graphics, screen, slot);

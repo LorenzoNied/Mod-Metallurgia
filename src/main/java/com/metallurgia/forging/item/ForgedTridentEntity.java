@@ -229,7 +229,7 @@ public class ForgedTridentEntity extends AbstractArrow {
 
     private byte loyaltyOf(ItemStack stack) {
         return level() instanceof ServerLevel server
-                ? (byte) Mth.clamp(EnchantmentHelper.getTridentReturnToOwnerAcceleration(server, stack, this), 0, 127)
+                ? (byte) com.metallurgia.platform.Clamp.clamp(EnchantmentHelper.getTridentReturnToOwnerAcceleration(server, stack, this), 0, 127)
                 : 0;
     }
 

@@ -12,7 +12,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -54,13 +54,13 @@ public class ShapingTableScreen extends AbstractContainerScreen<ShapingTableMenu
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
 
         int scrollerX = leftPos + 119;
         int scrollerY = topPos + 15;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, isScrollBarActive() ? SCROLLER : SCROLLER_DISABLED,
+        graphics.blitSprite(GuiPipeline.TEXTURED, isScrollBarActive() ? SCROLLER : SCROLLER_DISABLED,
                 scrollerX, scrollerY + (int) (41.0F * scrollOffs), 12, 15);
         if (mouseX >= scrollerX && mouseY >= scrollerY && mouseX < scrollerX + 12 && mouseY < scrollerY + 54) {
             graphics.requestCursor(isScrollBarActive()
@@ -78,7 +78,7 @@ public class ShapingTableScreen extends AbstractContainerScreen<ShapingTableMenu
             int y = buttonY(index);
             boolean hovered = mouseX >= x && mouseY >= y - 1 && mouseX < x + BUTTON_W && mouseY < y - 1 + BUTTON_H;
             Identifier sprite = index == menu.selectedShape() ? BUTTON_SELECTED : hovered ? BUTTON_HIGHLIGHTED : BUTTON;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y - 1, BUTTON_W, BUTTON_H);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y - 1, BUTTON_W, BUTTON_H);
             if (hovered) {
                 graphics.requestCursor(CursorTypes.POINTING_HAND);
             }
@@ -88,8 +88,12 @@ public class ShapingTableScreen extends AbstractContainerScreen<ShapingTableMenu
 
     /** Tooltip over a button: mold name + clay cost (red if there is not enough clay). */
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractTooltip(graphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        moldTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+    }
+
+    private void moldTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (!showShapes) {
             return;
         }
@@ -116,7 +120,7 @@ public class ShapingTableScreen extends AbstractContainerScreen<ShapingTableMenu
                 double dx = event.x() - buttonX(index);
                 double dy = event.y() - (buttonY(index) - 2);
                 if (dx >= 0 && dy >= 0 && dx < BUTTON_W && dy < BUTTON_H && menu.clickMenuButton(minecraft.player, index)) {
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F, 1.0F));
                     // Sends "button N clicked" to the server, which runs clickMenuButton there too.
                     minecraft.gameMode.handleInventoryButtonClick(menu.containerId, index);
                     return true;
@@ -135,7 +139,7 @@ public class ShapingTableScreen extends AbstractContainerScreen<ShapingTableMenu
     public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
         if (scrolling && isScrollBarActive()) {
             int top = topPos + GRID_Y;
-            scrollOffs = Mth.clamp(((float) event.y() - top - 7.5F) / (54 - 15.0F), 0.0F, 1.0F);
+            scrollOffs = com.metallurgia.platform.Clamp.clamp(((float) event.y() - top - 7.5F) / (54 - 15.0F), 0.0F, 1.0F);
             startIndex = (int) (scrollOffs * offscreenRows() + 0.5) * COLUMNS;
             return true;
         }
@@ -154,7 +158,7 @@ public class ShapingTableScreen extends AbstractContainerScreen<ShapingTableMenu
             return true;
         }
         if (isScrollBarActive()) {
-            scrollOffs = Mth.clamp(scrollOffs - (float) scrollY / offscreenRows(), 0.0F, 1.0F);
+            scrollOffs = com.metallurgia.platform.Clamp.clamp(scrollOffs - (float) scrollY / offscreenRows(), 0.0F, 1.0F);
             startIndex = (int) (scrollOffs * offscreenRows() + 0.5) * COLUMNS;
         }
         return true;

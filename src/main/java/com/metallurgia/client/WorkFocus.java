@@ -97,7 +97,7 @@ public final class WorkFocus {
 
     /** 0 → 1 while the camera flies down to the work. */
     public static float zoom() {
-        return Mth.smoothstep(Mth.clamp((Util.getMillis() - since) / ZOOM_MILLIS, 0F, 1F));
+        return Mth.smoothstep(com.metallurgia.platform.Clamp.clamp((Util.getMillis() - since) / ZOOM_MILLIS, 0F, 1F));
     }
 
     public static boolean zoomedIn() {

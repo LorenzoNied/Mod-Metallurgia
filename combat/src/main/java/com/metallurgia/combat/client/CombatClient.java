@@ -27,7 +27,7 @@ public class CombatClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        EntityRenderers.register(MetallurgiaCombat.TRAIL, TrailRenderer::new);
+        EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, MetallurgiaCombat.TRAIL, TrailRenderer::new);
         CombatHud.register();
         ClientPlayNetworking.registerGlobalReceiver(Feedback.TYPE, (payload, context) -> {
             if (payload.kind() == Feedback.HEAVY_HIT) shake(1.8F, 8);

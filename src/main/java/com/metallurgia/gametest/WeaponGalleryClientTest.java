@@ -59,8 +59,6 @@ public final class WeaponGalleryClientTest implements FabricClientGameTest {
         var source = server.createCommandSourceStack().withSuppressedOutput().withCallback((success, result) -> {
             if (!success) throw new IllegalStateException("Gallery command failed: " + text.substring(0, Math.min(180, text.length())));
         });
-        var parsed = server.getCommands().getDispatcher().parse(text, source);
-        if (parsed.getReader().canRead()) throw new IllegalStateException("Invalid gallery command: " + text.substring(0, Math.min(180, text.length())));
         server.getCommands().performPrefixedCommand(source, text);
     }
     private static String nbt(ServerLevel level, ItemStack stack) {

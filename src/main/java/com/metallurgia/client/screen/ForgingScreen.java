@@ -182,7 +182,7 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     /** Which 1/32 of the block the strike landed on (0 = unknown), for the sparks the server shows. */
     private int cell(Vec3 at) {
         if (anvil == null) return 0;
-        int gx = Mth.clamp((int) Math.floor((at.x - anvil.getX()) * 32), 0, 31), gz = Mth.clamp((int) Math.floor((at.z - anvil.getZ()) * 32), 0, 31);
+        int gx = com.metallurgia.platform.Clamp.clamp((int) Math.floor((at.x - anvil.getX()) * 32), 0, 31), gz = com.metallurgia.platform.Clamp.clamp((int) Math.floor((at.z - anvil.getZ()) * 32), 0, 31);
         return 1 + gx + 32 * gz;
     }
 
@@ -251,7 +251,7 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
     // ---- drawing ----
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         long now = Util.getMillis();
         // The circle on the piece: the ring (yellow = perfect, faint green = good) and the white circle closing on it.
         float[] screen = spot == null ? null : WorkFocus.project(spot, width, height);
@@ -321,19 +321,19 @@ public class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
 
     private static void bar(GuiGraphicsExtractor graphics, int x, int y, int w, float fill, int color) {
         graphics.fill(x, y, x + w, y + 5, 0xFF222222);
-        graphics.fill(x, y, x + Math.round(w * Mth.clamp(fill, 0F, 1F)), y + 5, color);
+        graphics.fill(x, y, x + Math.round(w * com.metallurgia.platform.Clamp.clamp(fill, 0F, 1F)), y + 5, color);
     }
 
     /** The smith's level and a thin bar towards the next one. */
     private void drawSkill(GuiGraphicsExtractor graphics, int x, int y, int w) {
         int skill = menu.get(ForgingMenu.DATA_SKILL_LEVEL), progress = menu.get(ForgingMenu.DATA_SKILL_PROGRESS);
         if (skill <= 0) return;
-        int craft = Mth.clamp(menu.get(ForgingMenu.DATA_CRAFT), 0, SmithSkill.Craft.values().length - 1);
+        int craft = com.metallurgia.platform.Clamp.clamp(menu.get(ForgingMenu.DATA_CRAFT), 0, SmithSkill.Craft.values().length - 1);
         graphics.text(font, Component.translatable("gui.metallurgia.forging.craft_skill", SmithSkill.Craft.values()[craft].displayName(), skill), x, y, 0xFFFFD060, false);
         graphics.fill(x, y + 10, x + w, y + 12, 0xFF222222);
         graphics.fill(x, y + 10, x + w * progress / 1000, y + 12, 0xFFFFD060);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
+    protected void extractLabels(GuiGraphicsExtractor graphics) {}
 }

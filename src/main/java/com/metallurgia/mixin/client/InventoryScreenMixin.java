@@ -17,7 +17,7 @@ import net.minecraft.world.inventory.Slot;
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin {
     @Inject(method = "extractBackground", at = @At("TAIL"))
-    private void metallurgia$drawAccessorySlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void metallurgia$drawAccessorySlots(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
         for (Slot slot : screen.getMenu().slots) {
             if (slot instanceof AccessorySlot) AccessoryScreens.drawSlot(graphics, screen, slot);

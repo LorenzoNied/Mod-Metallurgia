@@ -19,7 +19,7 @@ import net.minecraft.world.phys.HitResult;
 public final class DisplayHud {
     public static void register() {
         HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath(Metallurgia.MODID, "display_label"),
-                (graphics, delta) -> {
+                graphics -> {
                     Minecraft mc = Minecraft.getInstance();
                     if (mc.level == null || mc.gui.screen() != null || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return;
                     var state = mc.level.getBlockState(hit.getBlockPos());

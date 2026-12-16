@@ -70,7 +70,7 @@ public final class Grills {
         if (!level.getBlockState(below).isAir()) return "metallurgia.grill.no_space";
         level.setBlockAndUpdate(below, ModBlocks.FORGE_GRILL.get().defaultBlockState().setValue(GrillBlock.AXIS, axis));
         if (level.getBlockEntity(below) instanceof GrillBlockEntity grill) grill.setPulley(pulley);
-        level.playSound(null, pulley, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, pulley, SoundEvents.CHAIN.placeSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
         return null;
     }
 
@@ -110,7 +110,7 @@ public final class Grills {
             moved.put(contents);
             moved.slideIn(down, drawnAt, level.getGameTime()); // the chain rattles until it stops (GrillBlockEntity)
         }
-        level.playSound(null, pulley, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 1.0F, down ? 0.8F : 1.2F);
+        level.playSound(null, pulley, SoundEvents.CHAIN.stepSound().get().value(), SoundSource.BLOCKS, 1.0F, down ? 0.8F : 1.2F);
         return null;
     }
 }

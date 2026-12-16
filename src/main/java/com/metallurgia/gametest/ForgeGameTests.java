@@ -72,9 +72,9 @@ public class ForgeGameTests {
             if (!metal.hasFluid()) continue; // carbon lives only inside the furnace tank
             var molten = ModFluids.MOLTEN.get(metal);
             helper.assertTrue(molten != null, "No molten fluid for " + metal.id());
-            helper.assertTrue(molten.source.get().getBucket() == molten.bucket.get(), "Wrong bucket for " + metal.id());
+            helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(molten.source.get().getBucket()) == molten.bucket.get(), "Wrong bucket for " + metal.id());
             helper.assertTrue(molten.block.get().defaultBlockState().getFluidState().getType() == molten.source.get(), "Wrong block fluid for " + metal.id());
-            helper.assertTrue(molten.flowing.get().isSame(molten.source.get()), "Flowing and source should be the same fluid for " + metal.id());
+            helper.assertTrue(!molten.source.get().getFlowing(7).isSource() && molten.source.get().getFlowing(7).getType() == molten.source.get(), "Flowing part should belong to the same fluid for " + metal.id());
             helper.assertTrue(molten.block.get().defaultBlockState().getLightEmission() == 15, "Molten " + metal.id() + " should glow like lava");
             helper.assertTrue(molten.source.get().defaultFluidState().is(FluidTags.LAVA), "Molten " + metal.id() + " should act like lava (lava tag)");
         }

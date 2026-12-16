@@ -83,8 +83,8 @@ public class MetallurgiaClient implements ClientModInitializer {
     }
 
     private static void registerRenderers() {
-        BlockEntityRenderers.register(ModBlockEntities.CASTING_MOLD.get(), context -> new CastingMoldRenderer());
-        BlockEntityRenderers.register(ModBlockEntities.FORGING_ANVIL.get(), ForgingAnvilRenderer::new);
+        com.metallurgia.client.ClientRegs.blockEntity(ModBlockEntities.CASTING_MOLD.get(), context -> new CastingMoldRenderer());
+        com.metallurgia.client.ClientRegs.blockEntity(ModBlockEntities.FORGING_ANVIL.get(), ForgingAnvilRenderer::new);
     }
 
     /** Hot pieces show their current temperature (calculated from the world clock). */
@@ -148,19 +148,19 @@ public class MetallurgiaClient implements ClientModInitializer {
 
     /** Links each menu type to the screen class that draws it. */
     private static void registerScreens() {
-        MenuScreens.register(ModMenus.SHAPING_TABLE.get(), ShapingTableScreen::new);
-        MenuScreens.register(ModMenus.FORGING.get(), ForgingScreen::new);
-        MenuScreens.register(ModMenus.SMITHING_BENCH.get(), WeaponBenchScreen::new);
-        MenuScreens.register(ModMenus.SHARPENING.get(), SharpeningScreen::new);
-        MenuScreens.register(ModMenus.LAPIDARY.get(), LapidaryScreen::new);
-        MenuScreens.register(ModMenus.METALWORKING.get(), MetalworkingScreen::new);
+        com.metallurgia.client.ClientRegs.screen(ModMenus.SHAPING_TABLE.get(), ShapingTableScreen::new);
+        com.metallurgia.client.ClientRegs.screen(ModMenus.FORGING.get(), ForgingScreen::new);
+        com.metallurgia.client.ClientRegs.screen(ModMenus.SMITHING_BENCH.get(), WeaponBenchScreen::new);
+        com.metallurgia.client.ClientRegs.screen(ModMenus.SHARPENING.get(), SharpeningScreen::new);
+        com.metallurgia.client.ClientRegs.screen(ModMenus.LAPIDARY.get(), LapidaryScreen::new);
+        com.metallurgia.client.ClientRegs.screen(ModMenus.METALWORKING.get(), MetalworkingScreen::new);
     }
 
     /** Tells the renderer which textures and color to use for each molten fluid. */
     private static void registerFluidModels() {
         for (MoltenMetal molten : ModFluids.MOLTEN.values()) {
             int argb = 0xFF000000 | molten.metal.color(); // fully opaque
-            FluidRenderingRegistry.register(molten.source.get(), molten.flowing.get(),
+            FluidRenderingRegistry.register(molten.source.get(),
                     new FluidModel.Unbaked(STILL, FLOW, null, BlockTintSources.constant(argb)));
         }
     }

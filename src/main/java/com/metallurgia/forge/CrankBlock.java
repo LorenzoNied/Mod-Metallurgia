@@ -90,7 +90,7 @@ public class CrankBlock extends BaseEntityBlock {
             BlockPos pulley = pulley(level, pos, state);
             boolean down = !player.isSecondaryUseActive();
             String problem = pulley == null ? "metallurgia.crank.no_pulley" : Grills.move(server, pulley, down);
-            level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.8F, 0.9F + level.getRandom().nextFloat() * 0.2F);
+            level.playSound(null, pos, SoundEvents.WOOD.hitSound().get().value(), SoundSource.BLOCKS, 0.8F, 0.9F + level.getRandom().nextFloat() * 0.2F);
             if (problem != null) ForgeInteractions.tell(player, problem);
             else if (level.getBlockEntity(pos) instanceof CrankBlockEntity crank) crank.turn(down, level.getGameTime());
         }

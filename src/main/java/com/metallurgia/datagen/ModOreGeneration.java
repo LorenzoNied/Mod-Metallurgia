@@ -149,10 +149,15 @@ public final class ModOreGeneration {
             rare(Metal.GLACIAL_CRYSTAL, 3, 5, -64, -16, OVERWORLD)
     );
 
+    /** RuleTest.either was removed in 26.4: (cond and ifTrue) or (not cond and ifFalse). */
+    private static RuleTest either(RuleTest cond, RuleTest ifTrue, RuleTest ifFalse) {
+        return RuleTest.anyOf(RuleTest.allOf(cond, ifTrue), RuleTest.allOf(RuleTest.not(cond), ifFalse));
+    }
+
     public static void features(BootstrapContext<Feature> context) {
         // Same rules vanilla uses: stone ores above Y 8, deepslate ores below Y 0, a mix in between.
-        RuleTest stone = RuleTest.either(new TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES), HeightMatchTest.min(0), new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES));
-        RuleTest deepslate = RuleTest.either(new TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES), HeightMatchTest.max(8), new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES));
+        RuleTest stone = either(new TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES), HeightMatchTest.min(0), new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES));
+        RuleTest deepslate = either(new TagMatchTest(BlockTags.HEIGHT_SPECIFIC_ORE_REPLACEABLES), HeightMatchTest.max(8), new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES));
         RuleTest netherrack = new BlockMatchTest(Blocks.NETHERRACK);
         RuleTest endStone = new BlockMatchTest(Blocks.END_STONE);
         RuleTest basalt = new BlockMatchTest(Blocks.BASALT);

@@ -102,7 +102,7 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
     // The slots are only there to send the parts to the client: never drawn, never clicked.
     private void addSlots() {
         for (int i = 0; i < shown.getContainerSize(); i++) {
-            addSlot(new Slot(shown, i, -1000, -1000) {
+            addSlot(new Slot(shown, i, -1000, -1000, net.minecraft.world.inventory.Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPickup(Player player) {
                     return false;

@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 public record TongsHeldCrucible() implements RangeSelectItemModelProperty {
     public static final MapCodec<TongsHeldCrucible> CODEC=MapCodec.unit(TongsHeldCrucible::new);
     public static void register() {
-        RangeSelectItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath("metallurgia","held_crucible"),CODEC);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, Identifier.fromNamespaceAndPath("metallurgia","held_crucible"),CODEC);
     }
     public static int code(ItemStack crucible) {
         if (crucible.isEmpty() || !(crucible.getItem() instanceof CrucibleItem item)) return 0;

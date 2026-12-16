@@ -380,9 +380,12 @@ public class PowerGameTests {
         ItemStack katana = ModItems.FORGED.get(ForgedKind.KATANA).toStack();
         ForgedStats.apply(katana, ForgedKind.KATANA, Metal.IRON, 30, false, registries);
         player.setItemSlot(EquipmentSlot.MAINHAND, katana);
-        double before = player.getX() + player.getZ();
+        // Since 26.4 the mock player spawns with a random yaw: face into the test area (+x, +z) so the dash is not stopped at its edge.
+        player.setYRot(-45F);
+        player.setXRot(0F);
+        Vec3 before = player.position();
         WeaponSkills.use(player, 0);
-        double moved = Math.abs(player.getX() + player.getZ() - before);
+        double moved = player.position().subtract(before).horizontalDistance();
         helper.getLevel().getServer().getPlayerList().remove(player);
         helper.assertTrue(moved > 2, "The katana dashed forward");
         helper.succeed();
@@ -521,7 +524,8 @@ public class PowerGameTests {
                 "A strength 6 lightning arrow always calls lightning");
         var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(1, 2, 1));
         ArrowPowers.onHitEntity(arrow(level, Metal.GLACITE, zombie.blockPosition()), zombie);
-        helper.assertTrue(zombie.getTicksFrozen() > 0 && zombie.hasEffect(MobEffects.SLOWNESS), "The ice arrow freezes and slows");
+        // Since 26.4 zombies cannot freeze (canFreeze is false), so only creatures that can are frozen.
+        helper.assertTrue((!zombie.canFreeze() || zombie.getTicksFrozen() > 0) && zombie.hasEffect(MobEffects.SLOWNESS), "The ice arrow freezes and slows");
         // Will: one arrow leaving the bow becomes five.
         var player = helper.makeMockServerPlayerInLevel();
         BlockPos sky = helper.absolutePos(new BlockPos(1, 14, 1));

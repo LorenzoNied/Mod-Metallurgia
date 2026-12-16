@@ -286,7 +286,7 @@ public final class Crucibles {
             if (++crackTimer >= FurnaceConfig.CRACK_INTERVAL.get() * 20) {
                 crackTimer = 0;
                 cracks++;
-                level.playSound(null, pos, SoundEvents.DECORATED_POT_HIT, SoundSource.BLOCKS, 1.0F, 0.6F);
+                level.playSound(null, pos, SoundEvents.DECORATED_POT.hitSound().get().value(), SoundSource.BLOCKS, 1.0F, 0.6F);
                 level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 6, 0.2, 0.1, 0.2, 0.02);
                 if (cracks > MAX_CRACKS) {
                     burst(level, pos, liquid);

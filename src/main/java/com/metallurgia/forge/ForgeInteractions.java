@@ -52,7 +52,7 @@ public final class ForgeInteractions {
                 if (!level.isClientSide()) {
                     holder.setCrucible(held);
                     TongsItem.setHeldCrucible(stack, ItemStack.EMPTY);
-                    level.playSound(null, pos, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    level.playSound(null, pos, SoundEvents.DECORATED_POT.placeSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -61,7 +61,7 @@ public final class ForgeInteractions {
                 if (Crucibles.isHot(current, level.getGameTime())) stack.hurtAndBreak(1, player, hand);
                 TongsItem.setHeldCrucible(stack, current);
                 holder.setCrucible(ItemStack.EMPTY);
-                level.playSound(null, pos, SoundEvents.CHAIN_HIT, SoundSource.PLAYERS, 0.8F, 1.2F);
+                level.playSound(null, pos, SoundEvents.CHAIN.hitSound().get().value(), SoundSource.PLAYERS, 0.8F, 1.2F);
             }
             return InteractionResult.SUCCESS;
         }
@@ -74,7 +74,7 @@ public final class ForgeInteractions {
             if (!level.isClientSide()) {
                 holder.setCrucible(stack.copyWithCount(1));
                 if (!player.isCreative()) stack.shrink(1);
-                level.playSound(null, pos, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.DECORATED_POT.placeSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
         }

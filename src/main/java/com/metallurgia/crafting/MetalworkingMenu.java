@@ -52,10 +52,10 @@ public class MetalworkingMenu extends AbstractContainerMenu {
         this.level = inventory.player.level();
         for (int row = 0; row < MetalworkingRecipe.SIZE; row++) {
             for (int col = 0; col < MetalworkingRecipe.SIZE; col++) {
-                addSlot(new Slot(grid, col + row * MetalworkingRecipe.SIZE, 20 + col * 18, 18 + row * 18));
+                addSlot(new Slot(grid, col + row * MetalworkingRecipe.SIZE, 20 + col * 18, 18 + row * 18, net.minecraft.world.inventory.Slot.Section.INPUT));
             }
         }
-        addSlot(new Slot(result, 0, 134, 45) {
+        addSlot(new Slot(result, 0, 134, 45, net.minecraft.world.inventory.Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;

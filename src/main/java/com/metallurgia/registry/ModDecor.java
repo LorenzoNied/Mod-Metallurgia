@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.ChainBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
@@ -71,7 +71,7 @@ public final class ModDecor {
     static void registerTapestries() {
         for (Metal metal : Metal.ingotMetals()) {
             TAPESTRIES.put(metal, ModBlocks.BLOCKS.registerBlock(metal.id() + "_tapestry", TapestryBlock::new,
-                    () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.8F).sound(SoundType.WOOL).noOcclusion().ignitedByLava()));
+                    () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.8F).sound(BlockSoundSets.WOOL).noOcclusion().ignitedByLava()));
         }
     }
 
@@ -96,10 +96,10 @@ public final class ModDecor {
     private static BlockBehaviour.Properties properties(Kind kind, Metal metal) {
         BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F);
         return switch (kind) {
-            case BARS -> p.sound(SoundType.IRON).noOcclusion();
-            case CHAIN -> p.forceSolidOn().sound(SoundType.CHAIN).noOcclusion();
-            case LANTERN -> p.forceSolidOn().strength(3.5F).sound(SoundType.LANTERN).lightLevel(state -> 15).noOcclusion();
-            case GATE -> p.forceSolidOn().sound(SoundType.IRON);
+            case BARS -> p.sound(BlockSoundSets.IRON).noOcclusion();
+            case CHAIN -> p.forceSolidOn().sound(BlockSoundSets.CHAIN).noOcclusion();
+            case LANTERN -> p.forceSolidOn().strength(3.5F).sound(BlockSoundSets.LANTERN).lightLevel(state -> 15).noOcclusion();
+            case GATE -> p.forceSolidOn().sound(BlockSoundSets.IRON);
         };
     }
 

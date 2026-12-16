@@ -433,7 +433,7 @@ public final class ToolSkills {
             level.setBlock(pos, ((CropBlock) state.getBlock()).getStateForAge(0), Block.UPDATE_ALL);
         } else {
             level.destroyBlock(pos, false, player);
-            if (element != Element.SHADOW || !state.is(ConventionalBlockTags.ORES)) state.spawnAfterBreak(level, pos, dropTool, true); // experience
+            if (element != Element.SHADOW || !state.is(ConventionalBlockTags.ORES)) state.spawnAfterBreak(level, pos, dropTool, true, player); // experience
         }
         for (ItemStack drop : drops) if (!drop.isEmpty()) Block.popResource(level, pos, drop);
         if (!player.isCreative()) tool.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);

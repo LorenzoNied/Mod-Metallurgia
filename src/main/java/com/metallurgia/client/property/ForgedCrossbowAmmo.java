@@ -16,7 +16,7 @@ import net.minecraft.world.item.component.ChargedProjectiles;
 public record ForgedCrossbowAmmo() implements RangeSelectItemModelProperty {
     public static final MapCodec<ForgedCrossbowAmmo> CODEC=MapCodec.unit(ForgedCrossbowAmmo::new);
     public static void register() {
-        RangeSelectItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath("metallurgia","crossbow_ammunition"),CODEC);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, Identifier.fromNamespaceAndPath("metallurgia","crossbow_ammunition"),CODEC);
     }
     @Override public float get(ItemStack crossbow,ClientLevel level,ItemOwner owner,int seed) {
         return ArrowAppearance.code(crossbow.getOrDefault(DataComponents.CHARGED_PROJECTILES,ChargedProjectiles.EMPTY)

@@ -14,7 +14,7 @@ import com.metallurgia.platform.DeferredItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -48,9 +48,9 @@ public final class ModSpecimens {
         for (Metal metal : MINERALS) {
             int light = GLOWING.contains(metal) ? 6 : 0;
             SMALL.put(metal, ModBlocks.BLOCKS.registerBlock(metal.id() + "_specimen", SpecimenBlock::new,
-                    () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.STONE).noOcclusion().lightLevel(s -> light)));
+                    () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(BlockSoundSets.STONE).noOcclusion().lightLevel(s -> light)));
             LARGE.put(metal, ModBlocks.BLOCKS.registerBlock(metal.id() + "_showcase", ShowcaseBlock::new,
-                    () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.STONE).noOcclusion().lightLevel(s -> light)));
+                    () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(BlockSoundSets.STONE).noOcclusion().lightLevel(s -> light)));
         }
     }
 

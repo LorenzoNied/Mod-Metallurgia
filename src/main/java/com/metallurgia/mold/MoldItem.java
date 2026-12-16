@@ -73,7 +73,7 @@ public class MoldItem extends Item {
             if (level.getBlockEntity(pos) instanceof CastingMoldBlockEntity mold) {
                 mold.setMold(stack);
             }
-            level.playSound(null, pos, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.DECORATED_POT.placeSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             if (context.getPlayer() == null || !context.getPlayer().isCreative()) {
                 stack.shrink(1);
             }

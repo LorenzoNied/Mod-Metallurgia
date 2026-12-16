@@ -253,7 +253,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
         resultX = at == null ? width / 2F : at[0];
         resultY = at == null ? height / 2F : at[1];
         if (at != null) WorkFocus.strike(at[0] / width * 2 - 1, 1 - at[1] / height * 2);
-        minecraft.level.playLocalSound(minecraft.player.blockPosition(), mail() ? SoundEvents.CHAIN_PLACE : SoundEvents.ANVIL_USE, SoundSource.BLOCKS,
+        minecraft.level.playLocalSound(minecraft.player.blockPosition(), mail() ? SoundEvents.CHAIN.placeSound().get().value() : SoundEvents.ANVIL_USE, SoundSource.BLOCKS,
                 0.4F, quality == 2 ? 1.6F : quality == 1 ? 1.2F : 0.7F, false);
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, WeaponBenchMenu.STRIKE); // the arm comes down, for everyone to see
         circle = null;
@@ -270,7 +270,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
         float fitScore = Math.max(0F, fit / Math.max(1, pieces.size()) - 0.15F * errors);
         int score = Math.round(100 * (0.5F * fitScore + 0.5F * done / circleCount()));
         sent = true;
-        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, Mth.clamp(score, 0, 100));
+        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, com.metallurgia.platform.Clamp.clamp(score, 0, 100));
     }
 
     // ---- input ----
@@ -371,7 +371,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     // ---- drawing ----
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         long now = Util.getMillis();
         float px = scale();
         String help;
@@ -400,7 +400,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
             help = armor() ? (mail() ? "gui.metallurgia.bench.rings" : "gui.metallurgia.bench.rivets")
                     : menu.station() == BenchStation.ARCHERY ? "gui.metallurgia.bench.tension" : "gui.metallurgia.bench.pins";
             // The real item now lies where the parts were.
-            float grow = fittedAt < 0 ? 1F : Mth.clamp((now - fittedAt) / 250F, 0F, 1F);
+            float grow = fittedAt < 0 ? 1F : com.metallurgia.platform.Clamp.clamp((now - fittedAt) / 250F, 0F, 1F);
             boolean wide = twoBlocks && menu.station() != BenchStation.ARMOR;
             WorkItems.set(List.of(new WorkItems.Piece(menu.result(), center.add(0, 0.012, 0), (wide ? 0.85F : 0.62F) * Math.max(0.05F, grow), away)));
             float[] at = circleOnScreen();
@@ -432,5 +432,5 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
+    protected void extractLabels(GuiGraphicsExtractor graphics) {}
 }

@@ -20,7 +20,7 @@ final class CombatHud {
     private CombatHud() {}
 
     static void register() {
-        HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath(MetallurgiaCombat.MODID, "combat"), (graphics, delta) -> {
+        HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath(MetallurgiaCombat.MODID, "combat"), graphics -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.gui.screen() != null) return;
             int cx = mc.getWindow().getGuiScaledWidth() / 2, cy = mc.getWindow().getGuiScaledHeight() / 2;

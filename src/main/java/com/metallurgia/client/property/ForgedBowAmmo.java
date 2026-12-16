@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 public record ForgedBowAmmo() implements RangeSelectItemModelProperty {
     public static final MapCodec<ForgedBowAmmo> CODEC = MapCodec.unit(ForgedBowAmmo::new);
     public static void register() {
-        RangeSelectItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath("metallurgia", "bow_ammunition"), CODEC);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, Identifier.fromNamespaceAndPath("metallurgia", "bow_ammunition"), CODEC);
     }
     @Override public float get(ItemStack bow, ClientLevel level, ItemOwner owner, int seed) {
         var living = owner == null ? null : owner.asLivingEntity();

@@ -14,7 +14,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -53,9 +53,9 @@ public final class ModDisplay {
     private static void add(String name, DisplayType type, Material wood) {
         BLOCKS.put(name, ModBlocks.BLOCKS.registerBlock(name, p -> new DisplayBlock(p, type, name.equals("oak_armory_rack")), () -> {
             BlockBehaviour.Properties p = BlockBehaviour.Properties.of().noOcclusion();
-            if (wood != null) return p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).ignitedByLava();
-            if (type == DisplayType.DISPLAY_CASE || type == DisplayType.HORIZONTAL_CASE) return p.mapColor(MapColor.STONE).strength(1.5F).sound(SoundType.GLASS);
-            return p.mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops();
+            if (wood != null) return p.mapColor(MapColor.WOOD).strength(2.0F).sound(BlockSoundSets.WOOD).ignitedByLava();
+            if (type == DisplayType.DISPLAY_CASE || type == DisplayType.HORIZONTAL_CASE) return p.mapColor(MapColor.STONE).strength(1.5F).sound(BlockSoundSets.GLASS);
+            return p.mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops();
         }));
         TYPES.put(name, type);
         if (wood != null) MATERIALS.put(name, wood);

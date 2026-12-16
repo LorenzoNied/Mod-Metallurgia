@@ -14,10 +14,10 @@ public final class ForgeClient {
     private ForgeClient() {}
 
     public static void register() {
-        BlockEntityRenderers.register(ModBlockEntities.FORGE_HEARTH.get(), HearthRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.CRUCIBLE.get(), CrucibleRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.FORGE_GRILL.get(), GrillRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.FORGE_CRANK.get(), CrankRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
+        com.metallurgia.client.ClientRegs.blockEntity(ModBlockEntities.FORGE_HEARTH.get(), HearthRenderer::new);
+        com.metallurgia.client.ClientRegs.blockEntity(ModBlockEntities.CRUCIBLE.get(), CrucibleRenderer::new);
+        com.metallurgia.client.ClientRegs.blockEntity(ModBlockEntities.FORGE_GRILL.get(), GrillRenderer::new);
+        com.metallurgia.client.ClientRegs.blockEntity(ModBlockEntities.FORGE_CRANK.get(), CrankRenderer::new);
+        com.metallurgia.client.ClientRegs.blockEntity(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
     }
 }

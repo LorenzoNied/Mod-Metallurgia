@@ -78,7 +78,7 @@ public class LapidaryScreen extends AbstractContainerScreen<LapidaryMenu> {
     private float bandCenter(float partialTick) {
         float speed = 1F + 0.25F * (menu.difficulty() - 1);
         float t = (ticks + partialTick) * speed;
-        return Mth.clamp(0.5F + 0.26F * Mth.sin(t * 0.05F + 2F) + 0.1F * Mth.sin(t * 0.15F), 0.05F, 0.95F);
+        return com.metallurgia.platform.Clamp.clamp(0.5F + 0.26F * Mth.sin(t * 0.05F + 2F) + 0.1F * Mth.sin(t * 0.15F), 0.05F, 0.95F);
     }
 
     private float bandHalf() {
@@ -102,7 +102,7 @@ public class LapidaryScreen extends AbstractContainerScreen<LapidaryMenu> {
 
     @Override
     public void mouseMoved(double x, double y) {
-        position = Mth.clamp(1F - (float) (y - gaugeTop()) / gaugeHeight(), 0F, 1F);
+        position = com.metallurgia.platform.Clamp.clamp(1F - (float) (y - gaugeTop()) / gaugeHeight(), 0F, 1F);
     }
 
     @Override
@@ -146,25 +146,25 @@ public class LapidaryScreen extends AbstractContainerScreen<LapidaryMenu> {
             offTicks = 0;
             life = Math.max(0F, life - chipLoss());
             flash = 12;
-            minecraft.level.playLocalSound(minecraft.player.blockPosition(), SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.6F, 0.8F, false);
+            minecraft.level.playLocalSound(minecraft.player.blockPosition(), SoundEvents.STONE.hitSound().get().value(), SoundSource.BLOCKS, 0.6F, 0.8F, false);
         }
         if (!menu.stone().isEmpty() && ticks % 2 == 0) {
             minecraft.level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, menu.stone().getItem()), at.x, at.y + 0.05, at.z,
                     (random.nextDouble() - 0.5) * 0.1, 0.06, (random.nextDouble() - 0.5) * 0.1);
         }
         if (ticks % 6 == 0) {
-            minecraft.level.playLocalSound(minecraft.player.blockPosition(), good ? SoundEvents.AMETHYST_BLOCK_HIT : SoundEvents.GRINDSTONE_USE,
+            minecraft.level.playLocalSound(minecraft.player.blockPosition(), good ? SoundEvents.AMETHYST_BLOCK.hitSound().get().value() : SoundEvents.GRINDSTONE_USE,
                     SoundSource.BLOCKS, 0.3F, good ? 1.5F : 0.9F, false);
         }
         if (ticks % 8 == 0) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, LapidaryMenu.CHIP);
         if (life <= 0F) {
             sent = true;
-            minecraft.level.playLocalSound(minecraft.player.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1F, 0.6F, false);
+            minecraft.level.playLocalSound(minecraft.player.blockPosition(), SoundEvents.AMETHYST_CLUSTER.breakSound().get().value(), SoundSource.BLOCKS, 1F, 0.6F, false);
             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, LapidaryMenu.BROKE);
         } else if (progress >= 100F) {
             sent = true;
             int precision = Math.round(100F * goodTicks / Math.max(1, pressedTicks));
-            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, Math.round(life) * 101 + Mth.clamp(precision, 0, 100));
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, Math.round(life) * 101 + com.metallurgia.platform.Clamp.clamp(precision, 0, 100));
         }
     }
 
@@ -179,7 +179,7 @@ public class LapidaryScreen extends AbstractContainerScreen<LapidaryMenu> {
     // ---- drawing ----
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         if (!menu.stone().isEmpty()) {
             Direction upDir = Direction.fromYRot(WorkFocus.yaw());
             WorkItems.set(List.of(new WorkItems.Piece(menu.stone(), stoneAt(partialTick), 0.4F, Vec3.atLowerCornerOf(upDir.getUnitVec3i()))));
@@ -192,7 +192,7 @@ public class LapidaryScreen extends AbstractContainerScreen<LapidaryMenu> {
         graphics.fill(gx - 1, gtop - 1, gx + GAUGE_W + 1, gtop + h + 1, 0xFF1A100A);
         graphics.fill(gx, gtop, gx + GAUGE_W, gtop + h, 0xFF7A2A2A);
         float center = bandCenter(partialTick), half = bandHalf();
-        graphics.fill(gx, gtop + Math.round((1 - Mth.clamp(center + half, 0F, 1F)) * h), gx + GAUGE_W, gtop + Math.round((1 - Mth.clamp(center - half, 0F, 1F)) * h), 0xFF3A8A3A);
+        graphics.fill(gx, gtop + Math.round((1 - com.metallurgia.platform.Clamp.clamp(center + half, 0F, 1F)) * h), gx + GAUGE_W, gtop + Math.round((1 - com.metallurgia.platform.Clamp.clamp(center - half, 0F, 1F)) * h), 0xFF3A8A3A);
         int line = gtop + Math.round((1 - position) * h);
         graphics.fill(gx - 4, line - 1, gx + GAUGE_W + 4, line + 1, 0xFFFFFFFF);
 
@@ -209,5 +209,5 @@ public class LapidaryScreen extends AbstractContainerScreen<LapidaryMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
+    protected void extractLabels(GuiGraphicsExtractor graphics) {}
 }

@@ -288,7 +288,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         if (temperature(level) < workTemperature(level)) return Component.translatable("metallurgia.anvil.too_cold");
         int folds = piece.getOrDefault(ModDataComponents.FOLDS.get(), 0) + 1;
         ingot.shrink(1);
-        level.playSound(null, worldPosition, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4F, 1.3F);
+        level.playSound(null, worldPosition, SoundEvents.ANVIL.placeSound().get().value(), SoundSource.BLOCKS, 0.4F, 1.3F);
         level.sendParticles(ParticleTypes.LAVA, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5, 8, 0.2, 0.05, 0.2, 0.02);
         if (folds >= DAMASCUS_FOLDS) {
             piece.remove(ModDataComponents.FOLDS.get());
@@ -345,7 +345,7 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 }

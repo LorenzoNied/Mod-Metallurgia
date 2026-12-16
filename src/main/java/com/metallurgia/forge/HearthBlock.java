@@ -155,7 +155,7 @@ public class HearthBlock extends BaseEntityBlock {
                 if (!hearth.crucible().isEmpty()) ForgeInteractions.tell(player, "metallurgia.hearth.crucible_there");
                 else if (hearth.addPiece(stack.copyWithCount(1))) {
                     if (!player.isCreative()) stack.shrink(1);
-                    level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.6F, 1.3F);
+                    level.playSound(null, pos, SoundEvents.CHAIN.placeSound().get().value(), SoundSource.BLOCKS, 0.6F, 1.3F);
                 } else ForgeInteractions.tell(player, "metallurgia.hearth.pieces_full");
             }
             return InteractionResult.SUCCESS;
@@ -183,7 +183,7 @@ public class HearthBlock extends BaseEntityBlock {
                     if (!player.isCreative()) stack.shrink(1);
                     added++;
                 } while (player.isSecondaryUseActive() && !stack.isEmpty());
-                if (added > 0) level.playSound(null, pos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
+                if (added > 0) level.playSound(null, pos, SoundEvents.STONE.placeSound().get().value(), SoundSource.BLOCKS, 0.6F, 1.4F);
                 else ForgeInteractions.tell(player, "metallurgia.hearth.full");
             }
             return InteractionResult.SUCCESS;
@@ -203,7 +203,7 @@ public class HearthBlock extends BaseEntityBlock {
         if (stack.is(ItemTags.SHOVELS) && hearth.ash() > 0) {
             if (!level.isClientSide()) {
                 hearth.clearAsh();
-                level.playSound(null, pos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.8F, 1.2F);
+                level.playSound(null, pos, SoundEvents.SAND.breakSound().get().value(), SoundSource.BLOCKS, 0.8F, 1.2F);
                 ((ServerLevel) level).sendParticles(ParticleTypes.ASH, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 12, 0.3, 0.1, 0.3, 0.02);
             }
             return InteractionResult.SUCCESS;
