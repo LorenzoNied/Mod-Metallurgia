@@ -21,7 +21,7 @@ public final class ArrowAppearance {
             "quartz", "ethereal_crystal", "blood_crystal", "void_crystal", "solar_crystal", "glacial_crystal", "spirit_crystal",
             "astral_crystal", "animic_crystal", "prismatic_crystal", "ascendite", "valorite", "cataclysmite", "infernite");
 
-    public static boolean hasModel(Metal metal) { return metal.isNether() || AUTHORED.contains(metal.id()); }
+    public static boolean hasModel(Metal metal) { return metal.isNether() || metal.isEnd() || AUTHORED.contains(metal.id()); }
     public static int materialCode(Metal metal) { return 100 + metal.ordinal(); }
     public static int code(ItemStack ammunition) {
         if (ammunition.isEmpty()) return 0;
