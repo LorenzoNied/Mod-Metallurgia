@@ -4,18 +4,543 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged/shovel_icon",
-          "tints": [
+          "type": "minecraft:select",
+          "cases": [
             {
-              "type": "minecraft:constant",
-              "value": -1
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tin/shovel"
+              },
+              "when": "tin"
             },
             {
-              "type": "minecraft:custom_model_data",
-              "default": 10526880
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/lead/shovel"
+              },
+              "when": "lead"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/zinc/shovel"
+              },
+              "when": "zinc"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/silver/shovel"
+              },
+              "when": "silver"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nickel/shovel"
+              },
+              "when": "nickel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cobalt/shovel"
+              },
+              "when": "cobalt"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/titanium/shovel"
+              },
+              "when": "titanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/platinum/shovel"
+              },
+              "when": "platinum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/brasanium/shovel"
+              },
+              "when": "brasanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/umbralium/shovel"
+              },
+              "when": "umbralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tungsten/shovel"
+              },
+              "when": "tungsten"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/astralium/shovel"
+              },
+              "when": "astralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chromium/shovel"
+              },
+              "when": "chromium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/bismuth/shovel"
+              },
+              "when": "bismuth"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/orichalcum/shovel"
+              },
+              "when": "orichalcum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/mithril/shovel"
+              },
+              "when": "mithril"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/adamantite/shovel"
+              },
+              "when": "adamantite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/luminium/shovel"
+              },
+              "when": "luminium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ignite/shovel"
+              },
+              "when": "ignite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/glacite/shovel"
+              },
+              "when": "glacite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/umbrite/shovel"
+              },
+              "when": "umbrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/solarite/shovel"
+              },
+              "when": "solarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/fulgurite/shovel"
+              },
+              "when": "fulgurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/abyssite/shovel"
+              },
+              "when": "abyssite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/resolvite/shovel"
+              },
+              "when": "resolvite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/couragite/shovel"
+              },
+              "when": "couragite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/furorite/shovel"
+              },
+              "when": "furorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/esperite/shovel"
+              },
+              "when": "esperite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/gold/shovel"
+              },
+              "when": "gold"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/copper/shovel"
+              },
+              "when": "copper"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/iron/shovel"
+              },
+              "when": "iron"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/bronze/shovel"
+              },
+              "when": "bronze"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/brass/shovel"
+              },
+              "when": "brass"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/electrum/shovel"
+              },
+              "when": "electrum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/steel/shovel"
+              },
+              "when": "steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nickel_steel/shovel"
+              },
+              "when": "nickel_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tungsten_carbide/shovel"
+              },
+              "when": "tungsten_carbide"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/aurorite/shovel"
+              },
+              "when": "aurorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/stainless_steel/shovel"
+              },
+              "when": "stainless_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/damascus_steel/shovel"
+              },
+              "when": "damascus_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/vaporite/shovel"
+              },
+              "when": "vaporite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/eclipsite/shovel"
+              },
+              "when": "eclipsite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tempestite/shovel"
+              },
+              "when": "tempestite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/jade/shovel"
+              },
+              "when": "jade"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ruby/shovel"
+              },
+              "when": "ruby"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/sapphire/shovel"
+              },
+              "when": "sapphire"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/topaz/shovel"
+              },
+              "when": "topaz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/emerald/shovel"
+              },
+              "when": "emerald"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/amethyst/shovel"
+              },
+              "when": "amethyst"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/quartz/shovel"
+              },
+              "when": "quartz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ethereal_crystal/shovel"
+              },
+              "when": "ethereal_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/blood_crystal/shovel"
+              },
+              "when": "blood_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/void_crystal/shovel"
+              },
+              "when": "void_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/solar_crystal/shovel"
+              },
+              "when": "solar_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/glacial_crystal/shovel"
+              },
+              "when": "glacial_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/spirit_crystal/shovel"
+              },
+              "when": "spirit_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cindrite/shovel"
+              },
+              "when": "cindrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/basaltium/shovel"
+              },
+              "when": "basaltium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/magmarite/shovel"
+              },
+              "when": "magmarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/crimsonite/shovel"
+              },
+              "when": "crimsonite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/warpite/shovel"
+              },
+              "when": "warpite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/lamentite/shovel"
+              },
+              "when": "lamentite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/pyrolite/shovel"
+              },
+              "when": "pyrolite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/necrosite/shovel"
+              },
+              "when": "necrosite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/spectrite/shovel"
+              },
+              "when": "spectrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tartarite/shovel"
+              },
+              "when": "tartarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/purpurite/shovel"
+              },
+              "when": "purpurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chorusite/shovel"
+              },
+              "when": "chorusite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/levitite/shovel"
+              },
+              "when": "levitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nebulite/shovel"
+              },
+              "when": "nebulite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/gravitite/shovel"
+              },
+              "when": "gravitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/stellarite/shovel"
+              },
+              "when": "stellarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chronite/shovel"
+              },
+              "when": "chronite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/draconite/shovel"
+              },
+              "when": "draconite"
             }
-          ]
+          ],
+          "component": "metallurgia:cast_metal",
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged/shovel_icon",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "default": 10526880
+              }
+            ]
+          },
+          "property": "minecraft:component"
         },
         "when": "gui"
       }
@@ -737,6 +1262,62 @@
             "model": "metallurgia:item/weapons/tartarite/shovel"
           },
           "when": "tartarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/purpurite/shovel"
+          },
+          "when": "purpurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chorusite/shovel"
+          },
+          "when": "chorusite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/levitite/shovel"
+          },
+          "when": "levitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nebulite/shovel"
+          },
+          "when": "nebulite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gravitite/shovel"
+          },
+          "when": "gravitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stellarite/shovel"
+          },
+          "when": "stellarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chronite/shovel"
+          },
+          "when": "chronite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/draconite/shovel"
+          },
+          "when": "draconite"
         }
       ],
       "component": "metallurgia:cast_metal",

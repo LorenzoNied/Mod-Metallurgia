@@ -4,18 +4,592 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged/war_axe_icon",
-          "tints": [
+          "type": "minecraft:select",
+          "cases": [
             {
-              "type": "minecraft:constant",
-              "value": -1
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tin/war_axe"
+              },
+              "when": "tin"
             },
             {
-              "type": "minecraft:custom_model_data",
-              "default": 10526880
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/lead/war_axe"
+              },
+              "when": "lead"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/zinc/war_axe"
+              },
+              "when": "zinc"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/silver/war_axe"
+              },
+              "when": "silver"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nickel/war_axe"
+              },
+              "when": "nickel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cobalt/war_axe"
+              },
+              "when": "cobalt"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/titanium/war_axe"
+              },
+              "when": "titanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/platinum/war_axe"
+              },
+              "when": "platinum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/brasanium/war_axe"
+              },
+              "when": "brasanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/umbralium/war_axe"
+              },
+              "when": "umbralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tungsten/war_axe"
+              },
+              "when": "tungsten"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/astralium/war_axe"
+              },
+              "when": "astralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chromium/war_axe"
+              },
+              "when": "chromium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/bismuth/war_axe"
+              },
+              "when": "bismuth"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/orichalcum/war_axe"
+              },
+              "when": "orichalcum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/mithril/war_axe"
+              },
+              "when": "mithril"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/adamantite/war_axe"
+              },
+              "when": "adamantite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/luminium/war_axe"
+              },
+              "when": "luminium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ignite/war_axe"
+              },
+              "when": "ignite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/glacite/war_axe"
+              },
+              "when": "glacite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/umbrite/war_axe"
+              },
+              "when": "umbrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/solarite/war_axe"
+              },
+              "when": "solarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/fulgurite/war_axe"
+              },
+              "when": "fulgurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/abyssite/war_axe"
+              },
+              "when": "abyssite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/resolvite/war_axe"
+              },
+              "when": "resolvite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/couragite/war_axe"
+              },
+              "when": "couragite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/furorite/war_axe"
+              },
+              "when": "furorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/esperite/war_axe"
+              },
+              "when": "esperite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/gold/war_axe"
+              },
+              "when": "gold"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/copper/war_axe"
+              },
+              "when": "copper"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/iron/war_axe"
+              },
+              "when": "iron"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/bronze/war_axe"
+              },
+              "when": "bronze"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/brass/war_axe"
+              },
+              "when": "brass"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/electrum/war_axe"
+              },
+              "when": "electrum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/steel/war_axe"
+              },
+              "when": "steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nickel_steel/war_axe"
+              },
+              "when": "nickel_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tungsten_carbide/war_axe"
+              },
+              "when": "tungsten_carbide"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/aurorite/war_axe"
+              },
+              "when": "aurorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/stainless_steel/war_axe"
+              },
+              "when": "stainless_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/damascus_steel/war_axe"
+              },
+              "when": "damascus_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/vaporite/war_axe"
+              },
+              "when": "vaporite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/eclipsite/war_axe"
+              },
+              "when": "eclipsite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tempestite/war_axe"
+              },
+              "when": "tempestite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/astral_crystal/war_axe"
+              },
+              "when": "astral_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/animic_crystal/war_axe"
+              },
+              "when": "animic_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/prismatic_crystal/war_axe"
+              },
+              "when": "prismatic_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ascendite/war_axe"
+              },
+              "when": "ascendite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/valorite/war_axe"
+              },
+              "when": "valorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cataclysmite/war_axe"
+              },
+              "when": "cataclysmite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/infernite/war_axe"
+              },
+              "when": "infernite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/jade/war_axe"
+              },
+              "when": "jade"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ruby/war_axe"
+              },
+              "when": "ruby"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/sapphire/war_axe"
+              },
+              "when": "sapphire"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/topaz/war_axe"
+              },
+              "when": "topaz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/emerald/war_axe"
+              },
+              "when": "emerald"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/amethyst/war_axe"
+              },
+              "when": "amethyst"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/quartz/war_axe"
+              },
+              "when": "quartz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ethereal_crystal/war_axe"
+              },
+              "when": "ethereal_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/blood_crystal/war_axe"
+              },
+              "when": "blood_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/void_crystal/war_axe"
+              },
+              "when": "void_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/solar_crystal/war_axe"
+              },
+              "when": "solar_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/glacial_crystal/war_axe"
+              },
+              "when": "glacial_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/spirit_crystal/war_axe"
+              },
+              "when": "spirit_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cindrite/war_axe"
+              },
+              "when": "cindrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/basaltium/war_axe"
+              },
+              "when": "basaltium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/magmarite/war_axe"
+              },
+              "when": "magmarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/crimsonite/war_axe"
+              },
+              "when": "crimsonite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/warpite/war_axe"
+              },
+              "when": "warpite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/lamentite/war_axe"
+              },
+              "when": "lamentite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/pyrolite/war_axe"
+              },
+              "when": "pyrolite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/necrosite/war_axe"
+              },
+              "when": "necrosite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/spectrite/war_axe"
+              },
+              "when": "spectrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tartarite/war_axe"
+              },
+              "when": "tartarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/purpurite/war_axe"
+              },
+              "when": "purpurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chorusite/war_axe"
+              },
+              "when": "chorusite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/levitite/war_axe"
+              },
+              "when": "levitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nebulite/war_axe"
+              },
+              "when": "nebulite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/gravitite/war_axe"
+              },
+              "when": "gravitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/stellarite/war_axe"
+              },
+              "when": "stellarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chronite/war_axe"
+              },
+              "when": "chronite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/draconite/war_axe"
+              },
+              "when": "draconite"
             }
-          ]
+          ],
+          "component": "metallurgia:cast_metal",
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged/war_axe_icon",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "default": 10526880
+              }
+            ]
+          },
+          "property": "minecraft:component"
         },
         "when": "gui"
       }
@@ -839,6 +1413,62 @@
             "model": "metallurgia:item/weapons/tartarite/war_axe"
           },
           "when": "tartarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/purpurite/war_axe"
+          },
+          "when": "purpurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chorusite/war_axe"
+          },
+          "when": "chorusite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/levitite/war_axe"
+          },
+          "when": "levitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nebulite/war_axe"
+          },
+          "when": "nebulite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gravitite/war_axe"
+          },
+          "when": "gravitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stellarite/war_axe"
+          },
+          "when": "stellarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chronite/war_axe"
+          },
+          "when": "chronite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/draconite/war_axe"
+          },
+          "when": "draconite"
         }
       ],
       "component": "metallurgia:cast_metal",

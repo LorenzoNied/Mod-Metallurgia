@@ -83,6 +83,13 @@ public class WeaponBenchMenu extends AbstractContainerMenu {
         data.set(DATA_SPEED, Math.round(SmithSkill.benchSpeed(skill, hammer) * 1000));
         addSlots();
         addDataSlots(data);
+        SmithingBenchBlock.setWorking(level, bench.getBlockPos(), true);
+    }
+
+    @Override
+    public void removed(Player player) {
+        super.removed(player);
+        if (bench != null && bench.getLevel() != null && !bench.getLevel().isClientSide()) SmithingBenchBlock.setWorking(bench.getLevel(), bench.getBlockPos(), false);
     }
 
     /** Main parts first, then the other cast parts (guard...), then the rest (grip, handle, shaft...). */

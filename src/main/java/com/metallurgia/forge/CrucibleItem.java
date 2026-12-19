@@ -21,19 +21,29 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * A crucible (small, medium or large; ceramic or refractory). Right-click a hearth, the heating slab
+ * A crucible (small, medium or large; ceramic, refractory or netherite: a refractory one lined with netherite, that no heat cracks). Right-click a hearth, the heating slab
  * or the grill to put it in the forge; anywhere else it is placed as a block on the ground. Click it
  * with ore or ingots to fill it. What is inside (and its heat) stays with the item.
  * The tooltip tells what is inside, but not the temperature: that is read from its color.
  */
 public class CrucibleItem extends Item {
     private final CrucibleSize size;
-    private final boolean refractory;
+    private final boolean refractory, netherite;
 
     public CrucibleItem(Properties properties, CrucibleSize size, boolean refractory) {
+        this(properties, size, refractory, false);
+    }
+
+    /** netherite: the refractory crucible lined with netherite (it counts as refractory: the iron band, no cracking in water). */
+    public CrucibleItem(Properties properties, CrucibleSize size, boolean refractory, boolean netherite) {
         super(properties);
         this.size = size;
-        this.refractory = refractory;
+        this.refractory = refractory || netherite;
+        this.netherite = netherite;
+    }
+
+    public boolean netherite() {
+        return netherite;
     }
 
     public CrucibleSize size() {
@@ -72,7 +82,7 @@ public class CrucibleItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
         CrucibleContents c = Crucibles.contents(stack);
         builder.accept(Component.translatable("tooltip.metallurgia.crucible.capacity", c.total(), size.capacity,
-                Component.translatable(refractory ? "tooltip.metallurgia.crucible.refractory" : "tooltip.metallurgia.crucible.ceramic")).withStyle(ChatFormatting.GRAY));
+                Component.translatable(netherite ? "tooltip.metallurgia.crucible.netherite" : refractory ? "tooltip.metallurgia.crucible.refractory" : "tooltip.metallurgia.crucible.ceramic")).withStyle(ChatFormatting.GRAY));
         if (c.isEmpty()) {
             builder.accept(Component.translatable("tooltip.metallurgia.crucible.empty").withStyle(ChatFormatting.DARK_GRAY));
         }

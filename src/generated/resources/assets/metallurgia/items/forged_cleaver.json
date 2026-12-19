@@ -4,14 +4,588 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged/cleaver_icon",
-          "tints": [
+          "type": "minecraft:select",
+          "cases": [
             {
-              "type": "minecraft:custom_model_data",
-              "default": 10526880
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tin/cleaver"
+              },
+              "when": "tin"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/lead/cleaver"
+              },
+              "when": "lead"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/zinc/cleaver"
+              },
+              "when": "zinc"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/silver/cleaver"
+              },
+              "when": "silver"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nickel/cleaver"
+              },
+              "when": "nickel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cobalt/cleaver"
+              },
+              "when": "cobalt"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/titanium/cleaver"
+              },
+              "when": "titanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/platinum/cleaver"
+              },
+              "when": "platinum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/brasanium/cleaver"
+              },
+              "when": "brasanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/umbralium/cleaver"
+              },
+              "when": "umbralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tungsten/cleaver"
+              },
+              "when": "tungsten"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/astralium/cleaver"
+              },
+              "when": "astralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chromium/cleaver"
+              },
+              "when": "chromium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/bismuth/cleaver"
+              },
+              "when": "bismuth"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/orichalcum/cleaver"
+              },
+              "when": "orichalcum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/mithril/cleaver"
+              },
+              "when": "mithril"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/adamantite/cleaver"
+              },
+              "when": "adamantite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/luminium/cleaver"
+              },
+              "when": "luminium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ignite/cleaver"
+              },
+              "when": "ignite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/glacite/cleaver"
+              },
+              "when": "glacite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/umbrite/cleaver"
+              },
+              "when": "umbrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/solarite/cleaver"
+              },
+              "when": "solarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/fulgurite/cleaver"
+              },
+              "when": "fulgurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/abyssite/cleaver"
+              },
+              "when": "abyssite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/resolvite/cleaver"
+              },
+              "when": "resolvite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/couragite/cleaver"
+              },
+              "when": "couragite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/furorite/cleaver"
+              },
+              "when": "furorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/esperite/cleaver"
+              },
+              "when": "esperite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/gold/cleaver"
+              },
+              "when": "gold"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/copper/cleaver"
+              },
+              "when": "copper"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/iron/cleaver"
+              },
+              "when": "iron"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/bronze/cleaver"
+              },
+              "when": "bronze"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/brass/cleaver"
+              },
+              "when": "brass"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/electrum/cleaver"
+              },
+              "when": "electrum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/steel/cleaver"
+              },
+              "when": "steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nickel_steel/cleaver"
+              },
+              "when": "nickel_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tungsten_carbide/cleaver"
+              },
+              "when": "tungsten_carbide"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/aurorite/cleaver"
+              },
+              "when": "aurorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/stainless_steel/cleaver"
+              },
+              "when": "stainless_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/damascus_steel/cleaver"
+              },
+              "when": "damascus_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/vaporite/cleaver"
+              },
+              "when": "vaporite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/eclipsite/cleaver"
+              },
+              "when": "eclipsite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tempestite/cleaver"
+              },
+              "when": "tempestite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/astral_crystal/cleaver"
+              },
+              "when": "astral_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/animic_crystal/cleaver"
+              },
+              "when": "animic_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/prismatic_crystal/cleaver"
+              },
+              "when": "prismatic_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ascendite/cleaver"
+              },
+              "when": "ascendite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/valorite/cleaver"
+              },
+              "when": "valorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cataclysmite/cleaver"
+              },
+              "when": "cataclysmite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/infernite/cleaver"
+              },
+              "when": "infernite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/jade/cleaver"
+              },
+              "when": "jade"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ruby/cleaver"
+              },
+              "when": "ruby"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/sapphire/cleaver"
+              },
+              "when": "sapphire"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/topaz/cleaver"
+              },
+              "when": "topaz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/emerald/cleaver"
+              },
+              "when": "emerald"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/amethyst/cleaver"
+              },
+              "when": "amethyst"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/quartz/cleaver"
+              },
+              "when": "quartz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ethereal_crystal/cleaver"
+              },
+              "when": "ethereal_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/blood_crystal/cleaver"
+              },
+              "when": "blood_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/void_crystal/cleaver"
+              },
+              "when": "void_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/solar_crystal/cleaver"
+              },
+              "when": "solar_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/glacial_crystal/cleaver"
+              },
+              "when": "glacial_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/spirit_crystal/cleaver"
+              },
+              "when": "spirit_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cindrite/cleaver"
+              },
+              "when": "cindrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/basaltium/cleaver"
+              },
+              "when": "basaltium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/magmarite/cleaver"
+              },
+              "when": "magmarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/crimsonite/cleaver"
+              },
+              "when": "crimsonite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/warpite/cleaver"
+              },
+              "when": "warpite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/lamentite/cleaver"
+              },
+              "when": "lamentite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/pyrolite/cleaver"
+              },
+              "when": "pyrolite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/necrosite/cleaver"
+              },
+              "when": "necrosite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/spectrite/cleaver"
+              },
+              "when": "spectrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tartarite/cleaver"
+              },
+              "when": "tartarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/purpurite/cleaver"
+              },
+              "when": "purpurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chorusite/cleaver"
+              },
+              "when": "chorusite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/levitite/cleaver"
+              },
+              "when": "levitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nebulite/cleaver"
+              },
+              "when": "nebulite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/gravitite/cleaver"
+              },
+              "when": "gravitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/stellarite/cleaver"
+              },
+              "when": "stellarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chronite/cleaver"
+              },
+              "when": "chronite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/draconite/cleaver"
+              },
+              "when": "draconite"
             }
-          ]
+          ],
+          "component": "metallurgia:cast_metal",
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged/cleaver_icon",
+            "tints": [
+              {
+                "type": "minecraft:custom_model_data",
+                "default": 10526880
+              }
+            ]
+          },
+          "property": "minecraft:component"
         },
         "when": "gui"
       }
@@ -835,6 +1409,62 @@
             "model": "metallurgia:item/weapons/tartarite/cleaver"
           },
           "when": "tartarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/purpurite/cleaver"
+          },
+          "when": "purpurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chorusite/cleaver"
+          },
+          "when": "chorusite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/levitite/cleaver"
+          },
+          "when": "levitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nebulite/cleaver"
+          },
+          "when": "nebulite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gravitite/cleaver"
+          },
+          "when": "gravitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stellarite/cleaver"
+          },
+          "when": "stellarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chronite/cleaver"
+          },
+          "when": "chronite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/draconite/cleaver"
+          },
+          "when": "draconite"
         }
       ],
       "component": "metallurgia:cast_metal",

@@ -1,0 +1,13 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:medium_refractory_crucible",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_ingot"
+  ],
+  "result": {
+    "id": "metallurgia:medium_netherite_crucible"
+  }
+}

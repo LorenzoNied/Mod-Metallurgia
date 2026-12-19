@@ -4,18 +4,592 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged_arrow",
-          "tints": [
+          "type": "minecraft:select",
+          "cases": [
             {
-              "type": "minecraft:constant",
-              "value": -1
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tin/arrow"
+              },
+              "when": "tin"
             },
             {
-              "type": "minecraft:custom_model_data",
-              "default": 10526880
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/lead/arrow"
+              },
+              "when": "lead"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/zinc/arrow"
+              },
+              "when": "zinc"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/silver/arrow"
+              },
+              "when": "silver"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nickel/arrow"
+              },
+              "when": "nickel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cobalt/arrow"
+              },
+              "when": "cobalt"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/titanium/arrow"
+              },
+              "when": "titanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/platinum/arrow"
+              },
+              "when": "platinum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/brasanium/arrow"
+              },
+              "when": "brasanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/umbralium/arrow"
+              },
+              "when": "umbralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tungsten/arrow"
+              },
+              "when": "tungsten"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/astralium/arrow"
+              },
+              "when": "astralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chromium/arrow"
+              },
+              "when": "chromium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/bismuth/arrow"
+              },
+              "when": "bismuth"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/orichalcum/arrow"
+              },
+              "when": "orichalcum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/mithril/arrow"
+              },
+              "when": "mithril"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/adamantite/arrow"
+              },
+              "when": "adamantite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/luminium/arrow"
+              },
+              "when": "luminium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ignite/arrow"
+              },
+              "when": "ignite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/glacite/arrow"
+              },
+              "when": "glacite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/umbrite/arrow"
+              },
+              "when": "umbrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/solarite/arrow"
+              },
+              "when": "solarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/fulgurite/arrow"
+              },
+              "when": "fulgurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/abyssite/arrow"
+              },
+              "when": "abyssite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/resolvite/arrow"
+              },
+              "when": "resolvite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/couragite/arrow"
+              },
+              "when": "couragite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/furorite/arrow"
+              },
+              "when": "furorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/esperite/arrow"
+              },
+              "when": "esperite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/gold/arrow"
+              },
+              "when": "gold"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/copper/arrow"
+              },
+              "when": "copper"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/iron/arrow"
+              },
+              "when": "iron"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/bronze/arrow"
+              },
+              "when": "bronze"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/brass/arrow"
+              },
+              "when": "brass"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/electrum/arrow"
+              },
+              "when": "electrum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/steel/arrow"
+              },
+              "when": "steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nickel_steel/arrow"
+              },
+              "when": "nickel_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tungsten_carbide/arrow"
+              },
+              "when": "tungsten_carbide"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/aurorite/arrow"
+              },
+              "when": "aurorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/stainless_steel/arrow"
+              },
+              "when": "stainless_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/damascus_steel/arrow"
+              },
+              "when": "damascus_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/vaporite/arrow"
+              },
+              "when": "vaporite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/eclipsite/arrow"
+              },
+              "when": "eclipsite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tempestite/arrow"
+              },
+              "when": "tempestite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/astral_crystal/arrow"
+              },
+              "when": "astral_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/animic_crystal/arrow"
+              },
+              "when": "animic_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/prismatic_crystal/arrow"
+              },
+              "when": "prismatic_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ascendite/arrow"
+              },
+              "when": "ascendite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/valorite/arrow"
+              },
+              "when": "valorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cataclysmite/arrow"
+              },
+              "when": "cataclysmite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/infernite/arrow"
+              },
+              "when": "infernite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/jade/arrow"
+              },
+              "when": "jade"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ruby/arrow"
+              },
+              "when": "ruby"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/sapphire/arrow"
+              },
+              "when": "sapphire"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/topaz/arrow"
+              },
+              "when": "topaz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/emerald/arrow"
+              },
+              "when": "emerald"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/amethyst/arrow"
+              },
+              "when": "amethyst"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/quartz/arrow"
+              },
+              "when": "quartz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ethereal_crystal/arrow"
+              },
+              "when": "ethereal_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/blood_crystal/arrow"
+              },
+              "when": "blood_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/void_crystal/arrow"
+              },
+              "when": "void_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/solar_crystal/arrow"
+              },
+              "when": "solar_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/glacial_crystal/arrow"
+              },
+              "when": "glacial_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/spirit_crystal/arrow"
+              },
+              "when": "spirit_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cindrite/arrow"
+              },
+              "when": "cindrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/basaltium/arrow"
+              },
+              "when": "basaltium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/magmarite/arrow"
+              },
+              "when": "magmarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/crimsonite/arrow"
+              },
+              "when": "crimsonite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/warpite/arrow"
+              },
+              "when": "warpite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/lamentite/arrow"
+              },
+              "when": "lamentite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/pyrolite/arrow"
+              },
+              "when": "pyrolite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/necrosite/arrow"
+              },
+              "when": "necrosite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/spectrite/arrow"
+              },
+              "when": "spectrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tartarite/arrow"
+              },
+              "when": "tartarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/purpurite/arrow"
+              },
+              "when": "purpurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chorusite/arrow"
+              },
+              "when": "chorusite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/levitite/arrow"
+              },
+              "when": "levitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nebulite/arrow"
+              },
+              "when": "nebulite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/gravitite/arrow"
+              },
+              "when": "gravitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/stellarite/arrow"
+              },
+              "when": "stellarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chronite/arrow"
+              },
+              "when": "chronite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/draconite/arrow"
+              },
+              "when": "draconite"
             }
-          ]
+          ],
+          "component": "metallurgia:cast_metal",
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged_arrow",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "default": 10526880
+              }
+            ]
+          },
+          "property": "minecraft:component"
         },
         "when": "gui"
       }
@@ -533,6 +1107,62 @@
             "model": "metallurgia:item/weapons/tartarite/arrow"
           },
           "when": "tartarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/purpurite/arrow"
+          },
+          "when": "purpurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chorusite/arrow"
+          },
+          "when": "chorusite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/levitite/arrow"
+          },
+          "when": "levitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nebulite/arrow"
+          },
+          "when": "nebulite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gravitite/arrow"
+          },
+          "when": "gravitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stellarite/arrow"
+          },
+          "when": "stellarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chronite/arrow"
+          },
+          "when": "chronite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/draconite/arrow"
+          },
+          "when": "draconite"
         }
       ],
       "component": "metallurgia:cast_metal",

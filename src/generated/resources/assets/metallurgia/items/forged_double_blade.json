@@ -4,14 +4,588 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged/double_blade_icon",
-          "tints": [
+          "type": "minecraft:select",
+          "cases": [
             {
-              "type": "minecraft:custom_model_data",
-              "default": 10526880
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tin/double_blade"
+              },
+              "when": "tin"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/lead/double_blade"
+              },
+              "when": "lead"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/zinc/double_blade"
+              },
+              "when": "zinc"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/silver/double_blade"
+              },
+              "when": "silver"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nickel/double_blade"
+              },
+              "when": "nickel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cobalt/double_blade"
+              },
+              "when": "cobalt"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/titanium/double_blade"
+              },
+              "when": "titanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/platinum/double_blade"
+              },
+              "when": "platinum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/brasanium/double_blade"
+              },
+              "when": "brasanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/umbralium/double_blade"
+              },
+              "when": "umbralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tungsten/double_blade"
+              },
+              "when": "tungsten"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/astralium/double_blade"
+              },
+              "when": "astralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chromium/double_blade"
+              },
+              "when": "chromium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/bismuth/double_blade"
+              },
+              "when": "bismuth"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/orichalcum/double_blade"
+              },
+              "when": "orichalcum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/mithril/double_blade"
+              },
+              "when": "mithril"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/adamantite/double_blade"
+              },
+              "when": "adamantite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/luminium/double_blade"
+              },
+              "when": "luminium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ignite/double_blade"
+              },
+              "when": "ignite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/glacite/double_blade"
+              },
+              "when": "glacite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/umbrite/double_blade"
+              },
+              "when": "umbrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/solarite/double_blade"
+              },
+              "when": "solarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/fulgurite/double_blade"
+              },
+              "when": "fulgurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/abyssite/double_blade"
+              },
+              "when": "abyssite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/resolvite/double_blade"
+              },
+              "when": "resolvite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/couragite/double_blade"
+              },
+              "when": "couragite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/furorite/double_blade"
+              },
+              "when": "furorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/esperite/double_blade"
+              },
+              "when": "esperite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/gold/double_blade"
+              },
+              "when": "gold"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/copper/double_blade"
+              },
+              "when": "copper"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/iron/double_blade"
+              },
+              "when": "iron"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/bronze/double_blade"
+              },
+              "when": "bronze"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/brass/double_blade"
+              },
+              "when": "brass"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/electrum/double_blade"
+              },
+              "when": "electrum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/steel/double_blade"
+              },
+              "when": "steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nickel_steel/double_blade"
+              },
+              "when": "nickel_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tungsten_carbide/double_blade"
+              },
+              "when": "tungsten_carbide"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/aurorite/double_blade"
+              },
+              "when": "aurorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/stainless_steel/double_blade"
+              },
+              "when": "stainless_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/damascus_steel/double_blade"
+              },
+              "when": "damascus_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/vaporite/double_blade"
+              },
+              "when": "vaporite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/eclipsite/double_blade"
+              },
+              "when": "eclipsite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tempestite/double_blade"
+              },
+              "when": "tempestite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/astral_crystal/double_blade"
+              },
+              "when": "astral_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/animic_crystal/double_blade"
+              },
+              "when": "animic_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/prismatic_crystal/double_blade"
+              },
+              "when": "prismatic_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ascendite/double_blade"
+              },
+              "when": "ascendite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/valorite/double_blade"
+              },
+              "when": "valorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cataclysmite/double_blade"
+              },
+              "when": "cataclysmite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/infernite/double_blade"
+              },
+              "when": "infernite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/jade/double_blade"
+              },
+              "when": "jade"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ruby/double_blade"
+              },
+              "when": "ruby"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/sapphire/double_blade"
+              },
+              "when": "sapphire"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/topaz/double_blade"
+              },
+              "when": "topaz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/emerald/double_blade"
+              },
+              "when": "emerald"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/amethyst/double_blade"
+              },
+              "when": "amethyst"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/quartz/double_blade"
+              },
+              "when": "quartz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/ethereal_crystal/double_blade"
+              },
+              "when": "ethereal_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/blood_crystal/double_blade"
+              },
+              "when": "blood_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/void_crystal/double_blade"
+              },
+              "when": "void_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/solar_crystal/double_blade"
+              },
+              "when": "solar_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/glacial_crystal/double_blade"
+              },
+              "when": "glacial_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/spirit_crystal/double_blade"
+              },
+              "when": "spirit_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/cindrite/double_blade"
+              },
+              "when": "cindrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/basaltium/double_blade"
+              },
+              "when": "basaltium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/magmarite/double_blade"
+              },
+              "when": "magmarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/crimsonite/double_blade"
+              },
+              "when": "crimsonite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/warpite/double_blade"
+              },
+              "when": "warpite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/lamentite/double_blade"
+              },
+              "when": "lamentite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/pyrolite/double_blade"
+              },
+              "when": "pyrolite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/necrosite/double_blade"
+              },
+              "when": "necrosite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/spectrite/double_blade"
+              },
+              "when": "spectrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/tartarite/double_blade"
+              },
+              "when": "tartarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/purpurite/double_blade"
+              },
+              "when": "purpurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chorusite/double_blade"
+              },
+              "when": "chorusite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/levitite/double_blade"
+              },
+              "when": "levitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/nebulite/double_blade"
+              },
+              "when": "nebulite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/gravitite/double_blade"
+              },
+              "when": "gravitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/stellarite/double_blade"
+              },
+              "when": "stellarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/chronite/double_blade"
+              },
+              "when": "chronite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/icons/draconite/double_blade"
+              },
+              "when": "draconite"
             }
-          ]
+          ],
+          "component": "metallurgia:cast_metal",
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged/double_blade_icon",
+            "tints": [
+              {
+                "type": "minecraft:custom_model_data",
+                "default": 10526880
+              }
+            ]
+          },
+          "property": "minecraft:component"
         },
         "when": "gui"
       }
@@ -835,6 +1409,62 @@
             "model": "metallurgia:item/weapons/tartarite/double_blade"
           },
           "when": "tartarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/purpurite/double_blade"
+          },
+          "when": "purpurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chorusite/double_blade"
+          },
+          "when": "chorusite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/levitite/double_blade"
+          },
+          "when": "levitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/nebulite/double_blade"
+          },
+          "when": "nebulite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/gravitite/double_blade"
+          },
+          "when": "gravitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/stellarite/double_blade"
+          },
+          "when": "stellarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/chronite/double_blade"
+          },
+          "when": "chronite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/weapons/draconite/double_blade"
+          },
+          "when": "draconite"
         }
       ],
       "component": "metallurgia:cast_metal",

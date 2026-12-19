@@ -516,6 +516,62 @@
                 "model": "metallurgia:item/voxel_v4/tartarite/leggings"
               },
               "when": "tartarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/purpurite/leggings"
+              },
+              "when": "purpurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/chorusite/leggings"
+              },
+              "when": "chorusite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/levitite/leggings"
+              },
+              "when": "levitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/nebulite/leggings"
+              },
+              "when": "nebulite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/gravitite/leggings"
+              },
+              "when": "gravitite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/stellarite/leggings"
+              },
+              "when": "stellarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/chronite/leggings"
+              },
+              "when": "chronite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/draconite/leggings"
+              },
+              "when": "draconite"
             }
           ],
           "component": "metallurgia:cast_metal",
@@ -1051,6 +1107,62 @@
             "model": "metallurgia:item/voxel_v4/tartarite/leggings"
           },
           "when": "tartarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/purpurite/leggings"
+          },
+          "when": "purpurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/chorusite/leggings"
+          },
+          "when": "chorusite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/levitite/leggings"
+          },
+          "when": "levitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/nebulite/leggings"
+          },
+          "when": "nebulite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/gravitite/leggings"
+          },
+          "when": "gravitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/stellarite/leggings"
+          },
+          "when": "stellarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/chronite/leggings"
+          },
+          "when": "chronite"
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/voxel_v4/draconite/leggings"
+          },
+          "when": "draconite"
         }
       ],
       "component": "metallurgia:cast_metal",

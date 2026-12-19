@@ -47,6 +47,7 @@ public final class ModForgeTexts {
             k("block.metallurgia." + s[0] + "_crucible", "Cadinho " + s[1], s[2] + " Crucible");
             k("item.metallurgia." + s[0] + "_ceramic_crucible", "Cadinho " + s[1] + " de Cerâmica", s[2] + " Ceramic Crucible");
             k("item.metallurgia." + s[0] + "_refractory_crucible", "Cadinho " + s[1] + " Refratário", s[2] + " Refractory Crucible");
+            k("item.metallurgia." + s[0] + "_netherite_crucible", "Cadinho " + s[1] + " de Netherita", s[2] + " Netherite Crucible");
         }
 
         // ---- messages (over the hotbar) ----
@@ -111,6 +112,7 @@ public final class ModForgeTexts {
         g("mark.variation", "Peças Excelentes e Obras-Primas variam até 8% em força e durabilidade. A Obra-Prima nasce com uma característica sorteada.",
                 "Excellent pieces and Masterworks vary up to 8% in strength and durability. A Masterwork is born with a random trait.");
         k("tooltip.metallurgia.crucible.refractory", "refratário, aguenta 5.000 °C", "refractory, holds 5,000 °C");
+        k("tooltip.metallurgia.crucible.netherite", "netherita, aguenta qualquer calor", "netherite, holds any heat");
         k("tooltip.metallurgia.crucible.empty", "Vazio", "Empty");
         k("tooltip.metallurgia.crucible.metal", "%s: %s mB", "%s: %s mB");
         k("tooltip.metallurgia.crucible.cracks", "Rachado: %s de %s", "Cracked: %s of %s");
@@ -148,6 +150,8 @@ public final class ModForgeTexts {
                 "When hot, use Tongs only. Click the crucible to hold it and the mold to pour. Out of the fire it cools and the metal hardens.");
         g("crucible.5", "Passou do limite? Ele racha 3 vezes e estoura: você perde o cadinho e o metal pega fogo. Água esfria na hora, mas pode rachar a cerâmica.",
                 "Past its limit? It cracks 3 times and bursts: you lose the crucible and the metal catches fire. Water cools it at once, but may crack ceramic.");
+        g("crucible.6", "Cadinho de Netherita: o refratário forrado de netherita (pequeno 2 lingotes, médio 4, grande 6, na Mesa de Metalurgia). Nenhum calor o racha, nem o de um leito de netherita no Nether, e ele não queima na lava.",
+                "Netherite Crucible: the refractory one lined with netherite (small 2 ingots, medium 4, large 6, at the Metalworking Table). No heat cracks it, not even a netherite bed in the Nether, and it does not burn in lava.");
 
         g("assembly.skill", "Do nível 25 de ferreiro em diante, montar fica um pouco mais fácil. Um martelo melhor também ajuda: faixa maior e tudo mais lento.",
                 "From smith level 25 on, assembling gets a little easier. A better hammer helps too: a bigger zone and everything slower.");

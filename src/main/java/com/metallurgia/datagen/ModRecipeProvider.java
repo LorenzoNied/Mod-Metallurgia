@@ -288,6 +288,11 @@ public class ModRecipeProvider extends RecipeProvider {
         metalworking(ModItems.FORGE_HEARTH.get(), 2).row("SSSS").row("SBBS").row("SSSS")
                 .key('S', Items.STONE_BRICKS).key('B', Items.IRON_BARS).save("forge_hearth");
         metalworking(ModItems.NETHERITE_HEARTH.get(), 1).add(ModItems.FORGE_HEARTH.get(), 1).add(Items.NETHERITE_INGOT, 4).save("netherite_forge_hearth");
+        // The netherite crucibles: the refractory one lined with netherite (2, 4, 6 ingots).
+        for (CrucibleSize size : CrucibleSize.values()) {
+            metalworking(ModItems.NETHERITE_CRUCIBLES.get(size).get(), 1).add(ModItems.REFRACTORY_CRUCIBLES.get(size).get(), 1)
+                    .add(Items.NETHERITE_INGOT, 2 * (size.ordinal() + 1)).save(size.id + "_netherite_crucible");
+        }
         for (boolean refractory : new boolean[]{false, true}) {
             var bricks = refractory ? ModItems.REFRACTORY_BRICK.get() : Items.BRICK;
             var crucibles = refractory ? ModItems.REFRACTORY_CRUCIBLES : ModItems.CERAMIC_CRUCIBLES;

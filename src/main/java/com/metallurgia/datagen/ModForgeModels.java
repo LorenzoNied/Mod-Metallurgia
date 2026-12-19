@@ -93,6 +93,7 @@ public final class ModForgeModels {
         for (CrucibleSize size : CrucibleSize.values()) {
             itemModels.itemModelOutput.accept(ModItems.CERAMIC_CRUCIBLES.get(size).get(), ItemModelUtils.plainModel(id("item/" + size.id + "_ceramic_crucible")));
             itemModels.itemModelOutput.accept(ModItems.REFRACTORY_CRUCIBLES.get(size).get(), ItemModelUtils.plainModel(id("item/" + size.id + "_refractory_crucible")));
+            itemModels.itemModelOutput.accept(ModItems.NETHERITE_CRUCIBLES.get(size).get(), ItemModelUtils.plainModel(id("item/" + size.id + "_netherite_crucible")));
         }
     }
 

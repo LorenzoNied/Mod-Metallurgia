@@ -33,7 +33,7 @@ final class HorseArmorModels {
     static ItemModel.Unbaked create() {
         var cases = new ArrayList<SelectItemModel.SwitchCase<Metal>>();
         for (Metal metal : Metal.values()) {
-            if ((metal.hasFluid() || metal.isGem()) && AuthoredArt.armor(metal)) cases.add(ItemModelUtils.when(metal, appearance(metal)));
+            if ((metal.hasFluid() || metal.isGem()) && !metal.isNether() && !metal.isEnd() && AuthoredArt.armor(metal)) cases.add(ItemModelUtils.when(metal, appearance(metal)));
         }
         return ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()), appearance(Metal.IRON), cases);
     }

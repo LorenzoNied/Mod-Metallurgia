@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * - Its temperature follows the heat of the forge; out of the forge it cools down.
  * - Pieces above their melting point melt one after the other into the liquid; metals in the right
  *   proportion turn into their alloy.
- * - Above its limit (ceramic 1800 °C, refractory 5000 °C) it cracks every few seconds; after 3
+ * - Above its limit (ceramic 1800 °C, refractory 5000 °C; netherite: none) it cracks every few seconds; after 3
  *   cracks it bursts: the crucible is lost and the metal sets things on fire.
  * - Water cools it at once, but a hot ceramic crucible may crack.
  */
@@ -81,9 +81,14 @@ public final class Crucibles {
         return crucible.getItem() instanceof CrucibleItem item && item.refractory();
     }
 
-    /** Above this temperature the crucible cracks. */
+    /** The netherite crucible: no heat cracks it. */
+    public static boolean netherite(ItemStack crucible) {
+        return crucible.getItem() instanceof CrucibleItem item && item.netherite();
+    }
+
+    /** Above this temperature the crucible cracks (the netherite one never does). */
     public static int limit(ItemStack crucible) {
-        return refractory(crucible) ? FurnaceConfig.REFRACTORY_LIMIT.get() : CERAMIC_LIMIT;
+        return netherite(crucible) ? Integer.MAX_VALUE : refractory(crucible) ? FurnaceConfig.REFRACTORY_LIMIT.get() : CERAMIC_LIMIT;
     }
 
     public static CrucibleContents contents(ItemStack crucible) {

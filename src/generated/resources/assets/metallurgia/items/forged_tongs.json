@@ -110,14 +110,539 @@
             }
           ],
           "fallback": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/forged/tongs_icon",
-            "tints": [
+            "type": "minecraft:select",
+            "cases": [
               {
-                "type": "minecraft:custom_model_data",
-                "default": 10526880
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/tin/tongs"
+                },
+                "when": "tin"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/lead/tongs"
+                },
+                "when": "lead"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/zinc/tongs"
+                },
+                "when": "zinc"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/silver/tongs"
+                },
+                "when": "silver"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/nickel/tongs"
+                },
+                "when": "nickel"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/cobalt/tongs"
+                },
+                "when": "cobalt"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/titanium/tongs"
+                },
+                "when": "titanium"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/platinum/tongs"
+                },
+                "when": "platinum"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/brasanium/tongs"
+                },
+                "when": "brasanium"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/umbralium/tongs"
+                },
+                "when": "umbralium"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/tungsten/tongs"
+                },
+                "when": "tungsten"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/astralium/tongs"
+                },
+                "when": "astralium"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/chromium/tongs"
+                },
+                "when": "chromium"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/bismuth/tongs"
+                },
+                "when": "bismuth"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/orichalcum/tongs"
+                },
+                "when": "orichalcum"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/mithril/tongs"
+                },
+                "when": "mithril"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/adamantite/tongs"
+                },
+                "when": "adamantite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/luminium/tongs"
+                },
+                "when": "luminium"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/ignite/tongs"
+                },
+                "when": "ignite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/glacite/tongs"
+                },
+                "when": "glacite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/umbrite/tongs"
+                },
+                "when": "umbrite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/solarite/tongs"
+                },
+                "when": "solarite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/fulgurite/tongs"
+                },
+                "when": "fulgurite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/abyssite/tongs"
+                },
+                "when": "abyssite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/resolvite/tongs"
+                },
+                "when": "resolvite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/couragite/tongs"
+                },
+                "when": "couragite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/furorite/tongs"
+                },
+                "when": "furorite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/esperite/tongs"
+                },
+                "when": "esperite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/gold/tongs"
+                },
+                "when": "gold"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/copper/tongs"
+                },
+                "when": "copper"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/iron/tongs"
+                },
+                "when": "iron"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/bronze/tongs"
+                },
+                "when": "bronze"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/brass/tongs"
+                },
+                "when": "brass"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/electrum/tongs"
+                },
+                "when": "electrum"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/steel/tongs"
+                },
+                "when": "steel"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/nickel_steel/tongs"
+                },
+                "when": "nickel_steel"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/tungsten_carbide/tongs"
+                },
+                "when": "tungsten_carbide"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/aurorite/tongs"
+                },
+                "when": "aurorite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/stainless_steel/tongs"
+                },
+                "when": "stainless_steel"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/damascus_steel/tongs"
+                },
+                "when": "damascus_steel"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/vaporite/tongs"
+                },
+                "when": "vaporite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/eclipsite/tongs"
+                },
+                "when": "eclipsite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/tempestite/tongs"
+                },
+                "when": "tempestite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/jade/tongs"
+                },
+                "when": "jade"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/ruby/tongs"
+                },
+                "when": "ruby"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/sapphire/tongs"
+                },
+                "when": "sapphire"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/topaz/tongs"
+                },
+                "when": "topaz"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/emerald/tongs"
+                },
+                "when": "emerald"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/amethyst/tongs"
+                },
+                "when": "amethyst"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/quartz/tongs"
+                },
+                "when": "quartz"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/ethereal_crystal/tongs"
+                },
+                "when": "ethereal_crystal"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/blood_crystal/tongs"
+                },
+                "when": "blood_crystal"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/void_crystal/tongs"
+                },
+                "when": "void_crystal"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/solar_crystal/tongs"
+                },
+                "when": "solar_crystal"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/glacial_crystal/tongs"
+                },
+                "when": "glacial_crystal"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/spirit_crystal/tongs"
+                },
+                "when": "spirit_crystal"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/cindrite/tongs"
+                },
+                "when": "cindrite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/basaltium/tongs"
+                },
+                "when": "basaltium"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/magmarite/tongs"
+                },
+                "when": "magmarite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/crimsonite/tongs"
+                },
+                "when": "crimsonite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/warpite/tongs"
+                },
+                "when": "warpite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/lamentite/tongs"
+                },
+                "when": "lamentite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/pyrolite/tongs"
+                },
+                "when": "pyrolite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/necrosite/tongs"
+                },
+                "when": "necrosite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/spectrite/tongs"
+                },
+                "when": "spectrite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/tartarite/tongs"
+                },
+                "when": "tartarite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/purpurite/tongs"
+                },
+                "when": "purpurite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/chorusite/tongs"
+                },
+                "when": "chorusite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/levitite/tongs"
+                },
+                "when": "levitite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/nebulite/tongs"
+                },
+                "when": "nebulite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/gravitite/tongs"
+                },
+                "when": "gravitite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/stellarite/tongs"
+                },
+                "when": "stellarite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/chronite/tongs"
+                },
+                "when": "chronite"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "metallurgia:item/icons/draconite/tongs"
+                },
+                "when": "draconite"
               }
-            ]
+            ],
+            "component": "metallurgia:cast_metal",
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/forged/tongs_icon",
+              "tints": [
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": 10526880
+                }
+              ]
+            },
+            "property": "minecraft:component"
           },
           "property": "metallurgia:held_crucible"
         },
@@ -8083,6 +8608,878 @@
             "property": "metallurgia:held_crucible"
           },
           "when": "tartarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/purpurite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 1.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/purpurite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_refractory"
+                    }
+                  ]
+                },
+                "threshold": 2.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/purpurite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 3.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/purpurite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_refractory"
+                    }
+                  ]
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/purpurite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 5.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/purpurite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_refractory"
+                    }
+                  ]
+                },
+                "threshold": 6.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/purpurite/tongs"
+            },
+            "property": "metallurgia:held_crucible"
+          },
+          "when": "purpurite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chorusite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 1.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chorusite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_refractory"
+                    }
+                  ]
+                },
+                "threshold": 2.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chorusite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 3.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chorusite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_refractory"
+                    }
+                  ]
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chorusite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 5.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chorusite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_refractory"
+                    }
+                  ]
+                },
+                "threshold": 6.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/chorusite/tongs"
+            },
+            "property": "metallurgia:held_crucible"
+          },
+          "when": "chorusite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/levitite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 1.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/levitite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_refractory"
+                    }
+                  ]
+                },
+                "threshold": 2.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/levitite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 3.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/levitite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_refractory"
+                    }
+                  ]
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/levitite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 5.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/levitite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_refractory"
+                    }
+                  ]
+                },
+                "threshold": 6.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/levitite/tongs"
+            },
+            "property": "metallurgia:held_crucible"
+          },
+          "when": "levitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/nebulite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 1.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/nebulite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_refractory"
+                    }
+                  ]
+                },
+                "threshold": 2.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/nebulite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 3.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/nebulite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_refractory"
+                    }
+                  ]
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/nebulite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 5.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/nebulite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_refractory"
+                    }
+                  ]
+                },
+                "threshold": 6.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/nebulite/tongs"
+            },
+            "property": "metallurgia:held_crucible"
+          },
+          "when": "nebulite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/gravitite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 1.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/gravitite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_refractory"
+                    }
+                  ]
+                },
+                "threshold": 2.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/gravitite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 3.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/gravitite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_refractory"
+                    }
+                  ]
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/gravitite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 5.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/gravitite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_refractory"
+                    }
+                  ]
+                },
+                "threshold": 6.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/gravitite/tongs"
+            },
+            "property": "metallurgia:held_crucible"
+          },
+          "when": "gravitite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/stellarite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 1.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/stellarite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_refractory"
+                    }
+                  ]
+                },
+                "threshold": 2.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/stellarite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 3.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/stellarite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_refractory"
+                    }
+                  ]
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/stellarite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 5.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/stellarite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_refractory"
+                    }
+                  ]
+                },
+                "threshold": 6.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/stellarite/tongs"
+            },
+            "property": "metallurgia:held_crucible"
+          },
+          "when": "stellarite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chronite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 1.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chronite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_refractory"
+                    }
+                  ]
+                },
+                "threshold": 2.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chronite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 3.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chronite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_refractory"
+                    }
+                  ]
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chronite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 5.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/chronite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_refractory"
+                    }
+                  ]
+                },
+                "threshold": 6.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/chronite/tongs"
+            },
+            "property": "metallurgia:held_crucible"
+          },
+          "when": "chronite"
+        },
+        {
+          "model": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/draconite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 1.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/draconite/tongs_small"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_small_refractory"
+                    }
+                  ]
+                },
+                "threshold": 2.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/draconite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 3.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/draconite/tongs_medium"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_medium_refractory"
+                    }
+                  ]
+                },
+                "threshold": 4.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/draconite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_ceramic"
+                    }
+                  ]
+                },
+                "threshold": 5.0
+              },
+              {
+                "model": {
+                  "type": "minecraft:composite",
+                  "models": [
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/weapons/draconite/tongs_large"
+                    },
+                    {
+                      "type": "minecraft:model",
+                      "model": "metallurgia:item/tool_accessories/tongs_large_refractory"
+                    }
+                  ]
+                },
+                "threshold": 6.0
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "metallurgia:item/weapons/draconite/tongs"
+            },
+            "property": "metallurgia:held_crucible"
+          },
+          "when": "draconite"
         }
       ],
       "component": "metallurgia:cast_metal",

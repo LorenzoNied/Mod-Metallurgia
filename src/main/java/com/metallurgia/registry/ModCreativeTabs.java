@@ -78,6 +78,7 @@ public final class ModCreativeTabs {
                 ModItems.CERAMIC_CRUCIBLES.values().forEach(output::accept);
                 output.accept(ModItems.REFRACTORY_BRICK);
                 ModItems.REFRACTORY_CRUCIBLES.values().forEach(output::accept);
+                ModItems.NETHERITE_CRUCIBLES.values().forEach(output::accept);
                 output.accept(ModItems.FORGE_GRILL);
                 output.accept(ModItems.FORGE_PULLEY);
                 output.accept(ModItems.FORGE_CRANK);

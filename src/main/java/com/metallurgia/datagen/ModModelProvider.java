@@ -143,7 +143,7 @@ public class ModModelProvider extends FabricModelProvider {
         Identifier arrowModel = ModelTemplates.TWO_LAYERED_ITEM.create(id("item/forged_arrow"),
                 TextureMapping.layered(new Material(id("item/forged/arrow_shaft")), new Material(id("item/forged/arrow_head"))), itemModels.modelOutput);
         itemModels.itemModelOutput.accept(ModItems.FORGED_ARROW.get(), ModWeaponModels.inGui(ModWeaponModels.create("arrow"),
-                ItemModelUtils.tintedModel(arrowModel, ItemModelUtils.constantTint(0xFFFFFF), metalTint)));
+                ModWeaponModels.metalIcons("arrow", ItemModelUtils.tintedModel(arrowModel, ItemModelUtils.constantTint(0xFFFFFF), metalTint), itemModels)));
         for (ForgedKind kind : ForgedKind.values()) {
             Item item = ModItems.FORGED.get(kind).get();
             if (kind == ForgedKind.HORSE_ARMOR) {
@@ -152,21 +152,19 @@ public class ModModelProvider extends FabricModelProvider {
             }
             if (kind.category == ForgedKind.Category.TOOL || kind.category == ForgedKind.Category.WEAPON || kind == ForgedKind.SHIELD || kind == ForgedKind.SCEPTER) {
                 ItemModel.Unbaked model = ModWeaponModels.create(kind.id);
-                ItemModel.Unbaked flat = ModWeaponModels.flatIcon(kind.id, itemModels, metalTint);
+                ItemModel.Unbaked flat = ModWeaponModels.metalIcons(kind.id, ModWeaponModels.flatIcon(kind.id, itemModels, metalTint), itemModels);
                 if (kind == ForgedKind.TONGS) flat = HeldTongsModels.flat(flat, itemModels, metalTint); // holding a crucible shows it
                 itemModels.itemModelOutput.accept(item, ModWeaponModels.inGui(model, flat));
                 continue;
             }
             if (kind.category == ForgedKind.Category.ARMOR) {
                 List<SelectItemModel.SwitchCase<Metal>> appearances = new ArrayList<>();
-                for (Metal material : Metal.values()) if ((material.hasFluid() || material.isGem()) && AuthoredArt.armor(material))
+                for (Metal material : Metal.values()) if ((material.hasFluid() || material.isGem()) && AuthoredArt.armor(material, kind.id))
                     if (!kind.isFantasy() || material.isLegendary())
                         appearances.add(ItemModelUtils.when(material, ItemModelUtils.plainModel(id("item/voxel_v4/" + material.id() + "/" + kind.id))));
                 ItemModel.Unbaked flat = ModWeaponModels.flatIcon(kind.id, itemModels, metalTint);
-                if (ARMOR_IN_3D.contains(kind)) {
-                    // Every drawn armor keeps its 3D model in the inventory too (a metal not drawn yet: the flat icon in its color).
-                    flat = ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()), flat, appearances);
-                }
+                // Every drawn piece shows its own picture in the inventory too (a metal not drawn yet: the flat icon in its color).
+                flat = ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()), flat, appearances);
                 itemModels.itemModelOutput.accept(item, ModWeaponModels.inGui(ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()),
                         ItemModelUtils.plainModel(id("item/voxel_v4/iron/" + (kind.isFantasy() ? "helmet" : kind.id))), appearances), flat));
                 continue;
@@ -300,7 +298,6 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     /** Metals whose tools and weapons have their own design (art/sprites/&lt;metal&gt;). */
-    private static final List<ForgedKind> ARMOR_IN_3D = List.of(ForgedKind.HELMET, ForgedKind.CHESTPLATE, ForgedKind.LEGGINGS, ForgedKind.BOOTS);
     private static final List<Metal> DESIGNED_METALS = List.of(Metal.IRON, Metal.SILVER, Metal.BRASANIUM, Metal.ASTRALIUM);
 
     /** The copper of the basic hammer and tongs. */
@@ -332,11 +329,12 @@ public class ModModelProvider extends FabricModelProvider {
         });
         // Archery: the bench and the forged bow and crossbow (with their pulling pictures).
         ModelTemplates.BOW.create(ModItems.FORGED_BOW.get(), TextureMapping.layer0(ModItems.FORGED_BOW.get()), itemModels.modelOutput);
-        itemModels.itemModelOutput.accept(ModItems.FORGED_BOW.get(), ModWeaponModels.flatInGui("bow", ModWeaponModels.create("bow"), itemModels, METAL_TINT));
+        itemModels.itemModelOutput.accept(ModItems.FORGED_BOW.get(), ModWeaponModels.inGui(ModWeaponModels.create("bow"),
+                ModWeaponModels.metalIcons("bow", ModWeaponModels.flatIcon("bow", itemModels, METAL_TINT), itemModels)));
         ModelTemplates.CROSSBOW.create(ModItems.FORGED_CROSSBOW.get(), TextureMapping.layer0(new Material(id("item/forged_crossbow_standby"))), itemModels.modelOutput);
         // In the inventory a loaded crossbow shows what it holds: an arrow or a firework.
         itemModels.itemModelOutput.accept(ModItems.FORGED_CROSSBOW.get(), ModWeaponModels.inGui(ModWeaponModels.create("crossbow"),
-                ItemModelUtils.select(new Charge(), ModWeaponModels.flatIcon("crossbow", itemModels, METAL_TINT),
+                ItemModelUtils.select(new Charge(), ModWeaponModels.metalIcons("crossbow", ModWeaponModels.flatIcon("crossbow", itemModels, METAL_TINT), itemModels),
                         ItemModelUtils.when(CrossbowItem.ChargeType.ARROW, ModWeaponModels.flatIcon("crossbow_loaded", itemModels, METAL_TINT)),
                         ItemModelUtils.when(CrossbowItem.ChargeType.ROCKET, ModWeaponModels.flatIcon("crossbow_firework", itemModels, METAL_TINT)))));
         // Mannequin: the vanilla armor stand picture.

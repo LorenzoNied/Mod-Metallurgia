@@ -584,6 +584,25 @@ public class ForgeGameTests {
         helper.succeed();
     }
 
+    /** The netherite crucible stands any heat: far above the refractory limit (a netherite bed in the Nether) it never cracks. */
+    @GameTest
+    public void netheriteCrucibleHolds(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        ItemStack netherite = ModItems.NETHERITE_CRUCIBLES.get(CrucibleSize.LARGE).toStack();
+        helper.assertTrue(Crucibles.refractory(netherite) && Crucibles.netherite(netherite), "It counts as refractory and as netherite");
+        netherite.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(), List.of(), 7000, level.getGameTime(), 0, 0, 0, 0));
+        for (int i = 0; i < 20 * 60; i++) helper.assertFalse(Crucibles.tick(level, pos, netherite, 7500), "A netherite crucible holds 7,500 °C");
+        helper.assertTrue(Crucibles.contents(netherite).cracks() == 0, "...without cracking");
+        ItemStack refractory = ModItems.REFRACTORY_CRUCIBLES.get(CrucibleSize.LARGE).toStack();
+        refractory.set(ModDataComponents.CRUCIBLE.get(), new CrucibleContents(List.of(), List.of(), 7000, level.getGameTime(), 0, 0, 0, 0));
+        boolean burst = false;
+        for (int i = 0; i < 20 * 60 && !burst; i++) burst = Crucibles.tick(level, pos, refractory, 7500);
+        helper.assertTrue(burst, "The refractory one bursts at that heat");
+        helper.assertTrue(netherite.getItem().components().has(net.minecraft.core.component.DataComponents.DAMAGE_RESISTANT), "It does not burn in lava");
+        helper.succeed();
+    }
+
     /** A cast piece reheats on the embers where a crucible would go (one on a lone hearth), never beside a crucible; purity is kept. */
     @GameTest(maxTicks = 600)
     public void hearthReheat(GameTestHelper helper) {

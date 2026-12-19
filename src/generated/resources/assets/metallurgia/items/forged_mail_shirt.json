@@ -4,18 +4,417 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "metallurgia:item/forged/mail_shirt_icon",
-          "tints": [
+          "type": "minecraft:select",
+          "cases": [
             {
-              "type": "minecraft:constant",
-              "value": -1
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/tin/mail_shirt"
+              },
+              "when": "tin"
             },
             {
-              "type": "minecraft:custom_model_data",
-              "default": 10526880
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/lead/mail_shirt"
+              },
+              "when": "lead"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/zinc/mail_shirt"
+              },
+              "when": "zinc"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/silver/mail_shirt"
+              },
+              "when": "silver"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/nickel/mail_shirt"
+              },
+              "when": "nickel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/cobalt/mail_shirt"
+              },
+              "when": "cobalt"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/titanium/mail_shirt"
+              },
+              "when": "titanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/platinum/mail_shirt"
+              },
+              "when": "platinum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/brasanium/mail_shirt"
+              },
+              "when": "brasanium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/umbralium/mail_shirt"
+              },
+              "when": "umbralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/tungsten/mail_shirt"
+              },
+              "when": "tungsten"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/astralium/mail_shirt"
+              },
+              "when": "astralium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/chromium/mail_shirt"
+              },
+              "when": "chromium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/bismuth/mail_shirt"
+              },
+              "when": "bismuth"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/orichalcum/mail_shirt"
+              },
+              "when": "orichalcum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/mithril/mail_shirt"
+              },
+              "when": "mithril"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/adamantite/mail_shirt"
+              },
+              "when": "adamantite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/luminium/mail_shirt"
+              },
+              "when": "luminium"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/ignite/mail_shirt"
+              },
+              "when": "ignite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/glacite/mail_shirt"
+              },
+              "when": "glacite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/umbrite/mail_shirt"
+              },
+              "when": "umbrite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/solarite/mail_shirt"
+              },
+              "when": "solarite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/fulgurite/mail_shirt"
+              },
+              "when": "fulgurite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/abyssite/mail_shirt"
+              },
+              "when": "abyssite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/resolvite/mail_shirt"
+              },
+              "when": "resolvite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/couragite/mail_shirt"
+              },
+              "when": "couragite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/furorite/mail_shirt"
+              },
+              "when": "furorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/esperite/mail_shirt"
+              },
+              "when": "esperite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/gold/mail_shirt"
+              },
+              "when": "gold"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/copper/mail_shirt"
+              },
+              "when": "copper"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/iron/mail_shirt"
+              },
+              "when": "iron"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/bronze/mail_shirt"
+              },
+              "when": "bronze"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/brass/mail_shirt"
+              },
+              "when": "brass"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/electrum/mail_shirt"
+              },
+              "when": "electrum"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/steel/mail_shirt"
+              },
+              "when": "steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/nickel_steel/mail_shirt"
+              },
+              "when": "nickel_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/tungsten_carbide/mail_shirt"
+              },
+              "when": "tungsten_carbide"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/aurorite/mail_shirt"
+              },
+              "when": "aurorite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/stainless_steel/mail_shirt"
+              },
+              "when": "stainless_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/damascus_steel/mail_shirt"
+              },
+              "when": "damascus_steel"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/vaporite/mail_shirt"
+              },
+              "when": "vaporite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/eclipsite/mail_shirt"
+              },
+              "when": "eclipsite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/tempestite/mail_shirt"
+              },
+              "when": "tempestite"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/jade/mail_shirt"
+              },
+              "when": "jade"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/ruby/mail_shirt"
+              },
+              "when": "ruby"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/sapphire/mail_shirt"
+              },
+              "when": "sapphire"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/topaz/mail_shirt"
+              },
+              "when": "topaz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/emerald/mail_shirt"
+              },
+              "when": "emerald"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/amethyst/mail_shirt"
+              },
+              "when": "amethyst"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/quartz/mail_shirt"
+              },
+              "when": "quartz"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/ethereal_crystal/mail_shirt"
+              },
+              "when": "ethereal_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/blood_crystal/mail_shirt"
+              },
+              "when": "blood_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/void_crystal/mail_shirt"
+              },
+              "when": "void_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/solar_crystal/mail_shirt"
+              },
+              "when": "solar_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/glacial_crystal/mail_shirt"
+              },
+              "when": "glacial_crystal"
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "metallurgia:item/voxel_v4/spirit_crystal/mail_shirt"
+              },
+              "when": "spirit_crystal"
             }
-          ]
+          ],
+          "component": "metallurgia:cast_metal",
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "metallurgia:item/forged/mail_shirt_icon",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "default": 10526880
+              }
+            ]
+          },
+          "property": "minecraft:component"
         },
         "when": "gui"
       }
@@ -327,55 +726,6 @@
         {
           "model": {
             "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/astral_crystal/mail_shirt"
-          },
-          "when": "astral_crystal"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/animic_crystal/mail_shirt"
-          },
-          "when": "animic_crystal"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/prismatic_crystal/mail_shirt"
-          },
-          "when": "prismatic_crystal"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/ascendite/mail_shirt"
-          },
-          "when": "ascendite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/valorite/mail_shirt"
-          },
-          "when": "valorite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/cataclysmite/mail_shirt"
-          },
-          "when": "cataclysmite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/infernite/mail_shirt"
-          },
-          "when": "infernite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
             "model": "metallurgia:item/voxel_v4/jade/mail_shirt"
           },
           "when": "jade"
@@ -463,76 +813,6 @@
             "model": "metallurgia:item/voxel_v4/spirit_crystal/mail_shirt"
           },
           "when": "spirit_crystal"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/cindrite/mail_shirt"
-          },
-          "when": "cindrite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/basaltium/mail_shirt"
-          },
-          "when": "basaltium"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/magmarite/mail_shirt"
-          },
-          "when": "magmarite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/crimsonite/mail_shirt"
-          },
-          "when": "crimsonite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/warpite/mail_shirt"
-          },
-          "when": "warpite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/lamentite/mail_shirt"
-          },
-          "when": "lamentite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/pyrolite/mail_shirt"
-          },
-          "when": "pyrolite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/necrosite/mail_shirt"
-          },
-          "when": "necrosite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/spectrite/mail_shirt"
-          },
-          "when": "spectrite"
-        },
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "metallurgia:item/voxel_v4/tartarite/mail_shirt"
-          },
-          "when": "tartarite"
         }
       ],
       "component": "metallurgia:cast_metal",

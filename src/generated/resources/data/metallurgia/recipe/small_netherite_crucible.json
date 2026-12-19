@@ -1,0 +1,11 @@
+{
+  "type": "metallurgia:metalworking",
+  "ingredients": [
+    "metallurgia:small_refractory_crucible",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_ingot"
+  ],
+  "result": {
+    "id": "metallurgia:small_netherite_crucible"
+  }
+}

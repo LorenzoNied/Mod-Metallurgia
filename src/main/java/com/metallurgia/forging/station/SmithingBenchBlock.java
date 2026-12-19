@@ -25,7 +25,10 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 import org.jspecify.annotations.Nullable;
@@ -37,6 +40,8 @@ import org.jspecify.annotations.Nullable;
  * - Right-click with an empty hand: takes the last part back; sneaking: takes them all.
  */
 public class SmithingBenchBlock extends BaseEntityBlock {
+    /** While the assembly minigame is played on it, the tools lying on top are put aside (the model without them). */
+    public static final BooleanProperty WORKING = BooleanProperty.create("working");
     private final BenchStation station;
 
     public SmithingBenchBlock(Properties properties) {
@@ -51,6 +56,24 @@ public class SmithingBenchBlock extends BaseEntityBlock {
     public SmithingBenchBlock(Properties properties, BenchStation station) {
         super(properties);
         this.station = station;
+        registerDefaultState(stateDefinition.any().setValue(WORKING, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(WORKING);
+    }
+
+    /** Puts the tools on top of this bench (both halves of a two-block one) aside, or back. */
+    public static void setWorking(Level level, BlockPos main, boolean working) {
+        BlockState state = level.getBlockState(main);
+        if (!(state.getBlock() instanceof SmithingBenchBlock) || !state.hasProperty(WORKING)) return;
+        if (state.getValue(WORKING) != working) level.setBlock(main, state.setValue(WORKING, working), Block.UPDATE_CLIENTS);
+        if (state.getBlock() instanceof WeaponBenchBlock) {
+            BlockPos head = main.relative(WeaponBenchBlock.toHead(state));
+            BlockState other = level.getBlockState(head);
+            if (other.is(state.getBlock()) && other.getValue(WORKING) != working) level.setBlock(head, other.setValue(WORKING, working), Block.UPDATE_CLIENTS);
+        }
     }
 
     public boolean archery() {

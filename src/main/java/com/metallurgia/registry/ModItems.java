@@ -104,6 +104,17 @@ public final class ModItems {
     /** Crucibles: 3 sizes, ceramic or refractory. They place a crucible block; what is inside travels with the item. */
     public static final Map<CrucibleSize, DeferredItem<CrucibleItem>> CERAMIC_CRUCIBLES = crucibles(false);
     public static final Map<CrucibleSize, DeferredItem<CrucibleItem>> REFRACTORY_CRUCIBLES = crucibles(true);
+    /** The netherite crucibles: a refractory crucible lined with netherite, that stands any heat (and does not burn in lava). */
+    public static final Map<CrucibleSize, DeferredItem<CrucibleItem>> NETHERITE_CRUCIBLES = netheriteCrucibles();
+
+    private static Map<CrucibleSize, DeferredItem<CrucibleItem>> netheriteCrucibles() {
+        Map<CrucibleSize, DeferredItem<CrucibleItem>> map = new EnumMap<>(CrucibleSize.class);
+        for (var size : CrucibleSize.values()) {
+            map.put(size, ITEMS.registerItem(size.id + "_netherite_crucible",
+                    p -> new CrucibleItem(p, size, true, true), p -> p.stacksTo(1).fireResistant()));
+        }
+        return map;
+    }
 
     private static Map<CrucibleSize, DeferredItem<CrucibleItem>> crucibles(boolean refractory) {
         Map<CrucibleSize, DeferredItem<CrucibleItem>> map = new EnumMap<>(CrucibleSize.class);

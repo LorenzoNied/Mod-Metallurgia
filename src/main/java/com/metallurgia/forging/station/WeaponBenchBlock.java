@@ -54,12 +54,12 @@ public class WeaponBenchBlock extends SmithingBenchBlock {
 
     public WeaponBenchBlock(Properties properties, BenchStation station) {
         super(properties, station);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, BedPart.FOOT));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, BedPart.FOOT).setValue(WORKING, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, PART);
+        builder.add(FACING, PART, WORKING);
     }
 
     /** From the FOOT half, where the HEAD half is: to the right of a smith standing at the front. */

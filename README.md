@@ -4,7 +4,7 @@ Mod de **metalurgia realista** para Minecraft **26.4 (Fabric)**. Fazer ferrament
 
 ## Download
 
-O jar pronto para jogar está em [`releases/metallurgia-0.1.0+mc26.4.jar`](releases/metallurgia-0.1.0+mc26.4.jar). Ele tem cerca de 190 MB e fica guardado com Git LFS. Para baixar pelo navegador, abra o arquivo no GitHub e clique em **Download raw file**.
+O jar pronto para jogar está em [`releases/metallurgia-0.1.1+mc26.4.jar`](releases/metallurgia-0.1.1+mc26.4.jar). Ele tem cerca de 200 MB e fica guardado com Git LFS. Para baixar pelo navegador, abra o arquivo no GitHub e clique em **Download raw file**.
 
 Coloque o jar na pasta `mods` do Minecraft, junto com o Fabric API.
 

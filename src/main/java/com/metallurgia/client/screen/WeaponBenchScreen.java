@@ -34,7 +34,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The assembly minigame of the Weapon and Tool Bench, the Armor Bench and the Archery Bench, played on the bench itself:
- * the camera zooms down on it (WorkFocus) and the parts lie loose at its front edge.
+ * the camera zooms down on it (WorkFocus), the tools lying on top are put aside (SmithingBenchBlock.WORKING) and the
+ * parts lie loose in a column at its left, clear of the hammer in hand and of the outlines.
  * 1. Fitting: click the right part, then its outline. Weapons and tools go grip → guard → blade (the main part last);
  *    armor and bows the main part first (the plates, the bow's body), then the rest (the string...). The wrong part
  *    costs fit; the closer to the middle of its outline, the better it sits.
@@ -45,6 +46,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> {
     private static final float RING = 11F, START = MinigameTiming.CIRCLE_START;
+    /** On a one-block work area the item goes this far right, to leave the left side to the loose parts. */
+    private static final double NARROW_SHIFT = 0.14;
 
     /** One part: its place loose on the bench and in the finished item (world points), and how well it was fitted. */
     private static final class Piece {
@@ -70,6 +73,8 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
     private final RandomSource random = RandomSource.create();
     private @Nullable BlockPos bench;
     private Vec3 center = Vec3.ZERO, right = new Vec3(1, 0, 0), away = new Vec3(0, 0, -1);
+    /** Where the item is put together (its outlines, then the item itself): the middle, a little to the right on a narrow bench. */
+    private Vec3 work = Vec3.ZERO;
     private boolean twoBlocks;
     // Step 2: the circles on the finished item.
     private WorkFocus.@Nullable Shape resultShape;
@@ -121,6 +126,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
             center = minecraft.player.position().add(away.scale(1.2));
         }
         boolean wide = twoBlocks && menu.station() != BenchStation.ARMOR;
+        work = wide ? center : center.add(right.scale(NARROW_SHIFT));
         WorkFocus.begin(center, wide ? 1.25 : 0.95, awayDir.toYRot(), 50F, false);
         nextAt = Util.getMillis() + 600;
     }
@@ -158,17 +164,17 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
         float spacing = wide ? 0.3F : 0.2F;
         for (int i = 0; i < n; i++) {
             Piece piece = new Piece(parts.get(i), i == 0 ? (wide ? 0.55F : 0.45F) : (wide ? 0.4F : 0.32F));
-            piece.target = center.add(diagonal.scale(((n - 1) / 2F - i) * spacing));
+            piece.target = work.add(diagonal.scale(((n - 1) / 2F - i) * spacing));
             pieces.add(piece);
         }
-        // Loose at the front edge, each in its own (shuffled) spot.
+        // Loose in a column at the left (the hammer in hand covers the bottom right), each in its own (shuffled) spot.
         List<Integer> spots = new ArrayList<>();
         for (int i = 0; i < n; i++) spots.add(i);
         Util.shuffle(spots, random);
-        float width = wide ? 1.5F : 0.85F;
+        double column = wide ? -0.72 : -0.38, reach = wide ? 0.36 : 0.32;
         for (int i = 0; i < n; i++) {
-            float along = n == 1 ? 0 : (spots.get(i) / (float) (n - 1) - 0.5F) * (width - 0.3F);
-            pieces.get(i).loose = center.add(right.scale(along)).add(away.scale(-(wide ? 0.32 : 0.3) + random.nextFloat() * 0.06));
+            double up = n == 1 ? 0 : reach - spots.get(i) * 2 * reach / (n - 1);
+            pieces.get(i).loose = center.add(right.scale(column + (random.nextFloat() - 0.5F) * 0.04)).add(away.scale(up));
         }
         // Weapons and tools: grip first, the main part last. Armor and bows: the main part first.
         for (int i = 0; i < n; i++) order.add(menu.station() == BenchStation.WEAPONS ? n - 1 - i : i);
@@ -238,7 +244,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
 
     /** Where the current circle is on the screen. */
     private float @Nullable [] circleOnScreen() {
-        float[] mid = screen(center);
+        float[] mid = screen(work);
         if (circle == null || mid == null) return null;
         float size = resultSize();
         return new float[]{mid[0] - size / 2 + circle[0] * size, mid[1] - size / 2 + circle[1] * size};
@@ -293,6 +299,8 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
             return true;
         }
         float px = scale();
+        // The chosen part on its outline first: the nearer the middle, the better it sits.
+        if (selected != null && place(selected, mx, my, px, now)) return true;
         // A loose part under the mouse?
         for (int i = pieces.size() - 1; i >= 0; i--) {
             Piece piece = pieces.get(i);
@@ -313,24 +321,26 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
             }
             return true;
         }
-        // The chosen part on its outline: the nearer the middle, the better it sits.
-        if (selected != null) {
-            float[] target = screen(selected.target);
-            float half = selected.size * px / 2;
-            float distance = target == null ? Float.MAX_VALUE : (float) Math.hypot(mx - target[0], my - target[1]) / half;
-            if (distance <= 1F) {
-                float perfect = Math.min(0.6F, 0.25F * menu.zone());
-                selected.fit = distance <= perfect ? 1F : 1F - (distance - perfect) / (1F - perfect) * 0.8F;
-                selected.placed = true;
-                next++;
-                minecraft.level.playLocalSound(minecraft.player.blockPosition(), SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.6F, 0.8F + selected.fit * 0.6F, false);
-                if (!fitting()) {
-                    fittedAt = now;
-                    nextAt = now + 700;
-                    resultShape = WorkFocus.shape(menu.result());
-                }
-            }
-            selected = null;
+        selected = null; // a click on nothing lets the part go
+        return true;
+    }
+
+    /** Puts the chosen part down if the click is on its outline; false if it is not. */
+    private boolean place(Piece piece, float mx, float my, float px, long now) {
+        float[] target = screen(piece.target);
+        float half = piece.size * px / 2;
+        float distance = target == null ? Float.MAX_VALUE : (float) Math.hypot(mx - target[0], my - target[1]) / half;
+        if (distance > 1F) return false;
+        float perfect = Math.min(0.6F, 0.25F * menu.zone());
+        piece.fit = distance <= perfect ? 1F : 1F - (distance - perfect) / (1F - perfect) * 0.8F;
+        piece.placed = true;
+        next++;
+        selected = null;
+        minecraft.level.playLocalSound(minecraft.player.blockPosition(), SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.6F, 0.8F + piece.fit * 0.6F, false);
+        if (!fitting()) {
+            fittedAt = now;
+            nextAt = now + 700;
+            resultShape = WorkFocus.shape(menu.result());
         }
         return true;
     }
@@ -402,7 +412,7 @@ public class WeaponBenchScreen extends AbstractContainerScreen<WeaponBenchMenu> 
             // The real item now lies where the parts were.
             float grow = fittedAt < 0 ? 1F : com.metallurgia.platform.Clamp.clamp((now - fittedAt) / 250F, 0F, 1F);
             boolean wide = twoBlocks && menu.station() != BenchStation.ARMOR;
-            WorkItems.set(List.of(new WorkItems.Piece(menu.result(), center.add(0, 0.012, 0), (wide ? 0.85F : 0.62F) * Math.max(0.05F, grow), away)));
+            WorkItems.set(List.of(new WorkItems.Piece(menu.result(), work.add(0, 0.012, 0), (wide ? 0.85F : 0.62F) * Math.max(0.05F, grow), away)));
             float[] at = circleOnScreen();
             if (at != null && !sent) {
                 float good = goodBand(), perfect = perfectBand();

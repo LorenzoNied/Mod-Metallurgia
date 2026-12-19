@@ -33,6 +33,9 @@ public final class AccessoryScreens {
      * same index: the look slot index (2..4) if this one wraps a look slot, else -1.
      */
     public static int creativeAccessoryIndex(Slot slot) {
+        if (slot instanceof com.metallurgia.mixin.client.CreativeSlotWrapperAccessor wrapper) {
+            return wrapper.metallurgia$target() instanceof AccessorySlot accessory ? accessory.getContainerSlot() : -1;
+        }
         var player = Minecraft.getInstance().player;
         if (player == null) return -1;
         int i = slot.getContainerSlot();

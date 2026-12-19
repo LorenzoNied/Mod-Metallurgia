@@ -22,7 +22,16 @@ import net.minecraft.world.item.CreativeModeTab;
 public abstract class CreativeModeInventoryScreenMixin {
     @Inject(method = "selectTab", at = @At("TAIL"))
     private void metallurgia$placeAccessorySlots(CreativeModeTab tab, CallbackInfo ci) {
-        if (tab.getType() != CreativeModeTab.Type.INVENTORY) return;
+        if (tab.getType() == CreativeModeTab.Type.INVENTORY) metallurgia$place();
+    }
+
+    /** Every frame too: switching between survival and creative, or another mod laying the slots out again, cannot leave them on the hotbar. */
+    @Inject(method = "extractBackground", at = @At("HEAD"))
+    private void metallurgia$keepAccessorySlots(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        metallurgia$place();
+    }
+
+    private void metallurgia$place() {
         for (Slot slot : ((AbstractContainerScreen<?>) (Object) this).getMenu().slots) {
             int accessory = AccessoryScreens.creativeAccessoryIndex(slot);
             if (accessory >= 0) {

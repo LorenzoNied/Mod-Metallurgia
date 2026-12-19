@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "working=false": {
       "model": "metallurgia:block/bench/archery_bench"
+    },
+    "working=true": {
+      "model": "metallurgia:block/bench/archery_bench_working"
     }
   }
 }

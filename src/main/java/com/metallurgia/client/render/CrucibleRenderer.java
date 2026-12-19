@@ -47,6 +47,7 @@ import org.jspecify.annotations.Nullable;
 public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity, CrucibleRenderer.State> {
     private static final Identifier CERAMIC = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/crucible_ceramic.png");
     private static final Identifier REFRACTORY = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/crucible_refractory.png");
+    private static final Identifier NETHERITE = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/crucible_netherite.png");
     private static final Identifier IRON = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/forge_iron.png");
     private static final Identifier METAL = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "textures/block/molten_metal_still.png");
     private static final int METAL_FRAMES = 32, METAL_FRAME_TICKS = 3;
@@ -93,7 +94,7 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
     public static class View {
         boolean present;
         CrucibleSize size = CrucibleSize.SMALL;
-        boolean refractory;
+        boolean refractory, netherite;
         float temperature;
         float fill;
         int liquidColor;
@@ -149,6 +150,7 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         CrucibleContents c = Crucibles.contents(crucible);
         view.size = Crucibles.size(crucible);
         view.refractory = Crucibles.refractory(crucible);
+        view.netherite = Crucibles.netherite(crucible);
         view.time = level.getGameTime();
         view.temperature = Crucibles.temperature(crucible, view.time);
         view.fill = Math.min(1F, c.liquidAmount() / (float) view.size.capacity);
@@ -229,7 +231,7 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         int heat = HeatColor.rgb(view.temperature);
         int wallColor = ForgeDraw.shade(HeatColor.mix(0xFFFFFF, heat, glow * 0.75F), 1F);
         int wallLight = glow > 0.4F ? ForgeDraw.FULL_BRIGHT : light;
-        Identifier texture = view.refractory ? REFRACTORY : CERAMIC;
+        Identifier texture = view.netherite ? NETHERITE : view.refractory ? REFRACTORY : CERAMIC;
         List<float[]> clay = CLAY.get(view.size);
         List<float[]> band = view.refractory ? BAND.get(view.size) : List.of();
         collector.submitCustomGeometry(pose, RenderTypes.entitySolid(texture), (p, b) -> {

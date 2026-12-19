@@ -19,6 +19,16 @@ final class AuthoredArt {
         return exists("models/item/voxel_v4/" + metal.id() + "/helmet.json");
     }
 
+    /** This armor piece of the metal is drawn (models/item/voxel_v4/<metal>/<piece>.json). */
+    static boolean armor(Metal metal, String piece) {
+        return exists("models/item/voxel_v4/" + metal.id() + "/" + piece + ".json");
+    }
+
+    /** Its inventory picture of this weapon or tool (tools/render_icons.mjs draws them from the hand models). */
+    static boolean icon(Metal metal, String kind) {
+        return exists("textures/item/icons/" + metal.id() + "/" + kind + ".png");
+    }
+
     private static boolean exists(String path) {
         return AuthoredArt.class.getResource("/assets/metallurgia/" + path) != null;
     }

@@ -13,11 +13,11 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "minecraft:entity/projectiles/tipped_arrow"
+      "resource": "minecraft:entity/projectiles/arrow_tipped"
     },
     {
       "type": "minecraft:single",
-      "resource": "minecraft:entity/projectiles/spectral_arrow"
+      "resource": "minecraft:entity/projectiles/arrow_spectral"
     }
   ]
 }

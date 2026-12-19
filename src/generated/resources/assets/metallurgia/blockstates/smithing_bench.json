@@ -1,33 +1,63 @@
 {
   "variants": {
-    "facing=east,part=foot": {
+    "facing=east,part=foot,working=false": {
       "model": "metallurgia:block/bench/weapon_bench_foot",
       "y": 90
     },
-    "facing=east,part=head": {
+    "facing=east,part=foot,working=true": {
+      "model": "metallurgia:block/bench/weapon_bench_foot_working",
+      "y": 90
+    },
+    "facing=east,part=head,working=false": {
       "model": "metallurgia:block/bench/weapon_bench_head",
       "y": 90
     },
-    "facing=north,part=foot": {
+    "facing=east,part=head,working=true": {
+      "model": "metallurgia:block/bench/weapon_bench_head_working",
+      "y": 90
+    },
+    "facing=north,part=foot,working=false": {
       "model": "metallurgia:block/bench/weapon_bench_foot"
     },
-    "facing=north,part=head": {
+    "facing=north,part=foot,working=true": {
+      "model": "metallurgia:block/bench/weapon_bench_foot_working"
+    },
+    "facing=north,part=head,working=false": {
       "model": "metallurgia:block/bench/weapon_bench_head"
     },
-    "facing=south,part=foot": {
+    "facing=north,part=head,working=true": {
+      "model": "metallurgia:block/bench/weapon_bench_head_working"
+    },
+    "facing=south,part=foot,working=false": {
       "model": "metallurgia:block/bench/weapon_bench_foot",
       "y": 180
     },
-    "facing=south,part=head": {
+    "facing=south,part=foot,working=true": {
+      "model": "metallurgia:block/bench/weapon_bench_foot_working",
+      "y": 180
+    },
+    "facing=south,part=head,working=false": {
       "model": "metallurgia:block/bench/weapon_bench_head",
       "y": 180
     },
-    "facing=west,part=foot": {
+    "facing=south,part=head,working=true": {
+      "model": "metallurgia:block/bench/weapon_bench_head_working",
+      "y": 180
+    },
+    "facing=west,part=foot,working=false": {
       "model": "metallurgia:block/bench/weapon_bench_foot",
       "y": 270
     },
-    "facing=west,part=head": {
+    "facing=west,part=foot,working=true": {
+      "model": "metallurgia:block/bench/weapon_bench_foot_working",
+      "y": 270
+    },
+    "facing=west,part=head,working=false": {
       "model": "metallurgia:block/bench/weapon_bench_head",
+      "y": 270
+    },
+    "facing=west,part=head,working=true": {
+      "model": "metallurgia:block/bench/weapon_bench_head_working",
       "y": 270
     }
   }

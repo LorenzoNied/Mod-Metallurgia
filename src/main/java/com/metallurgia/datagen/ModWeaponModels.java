@@ -119,6 +119,18 @@ final class ModWeaponModels {
         return ItemModelUtils.select(new DisplayContext(), model, ItemModelUtils.when(List.of(ItemDisplayContext.GUI), flat));
     }
 
+    /** Each metal's own picture of the weapon or tool (textures/item/icons/<metal>/<kind>.png); a metal without one shows the fallback. */
+    static ItemModel.Unbaked metalIcons(String kind, ItemModel.Unbaked fallback, ItemModelGenerators itemModels) {
+        var cases = new ArrayList<SelectItemModel.SwitchCase<Metal>>();
+        for (Metal metal : Metal.values()) {
+            if (!AuthoredArt.icon(metal, kind)) continue;
+            Identifier icon = Identifier.fromNamespaceAndPath("metallurgia", "item/icons/" + metal.id() + "/" + kind);
+            ModelTemplates.FLAT_ITEM.create(icon, TextureMapping.layer0(new Material(icon)), itemModels.modelOutput);
+            cases.add(ItemModelUtils.when(metal, ItemModelUtils.plainModel(icon)));
+        }
+        return ItemModelUtils.select(new ComponentContents<>(ModDataComponents.CAST_METAL.get()), fallback, cases);
+    }
+
     /** item/forged/<kind>_icon: <kind>.png in the metal color, or <kind>_handle.png as it is under <kind>_head.png in the metal color. */
     static ItemModel.Unbaked flatIcon(String kind, ItemModelGenerators itemModels, ItemTintSource metalTint) {
         Identifier icon = Identifier.fromNamespaceAndPath("metallurgia", "item/forged/" + kind + "_icon");

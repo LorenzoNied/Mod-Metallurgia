@@ -8,6 +8,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import com.metallurgia.forging.station.SmithingBenchBlock;
 import com.metallurgia.forging.station.WeaponBenchBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -23,21 +24,27 @@ public final class ModBenchModels {
     private ModBenchModels() {}
 
     public static void register(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        twoBlockBench(blockModels, itemModels, ModBlocks.SMITHING_BENCH.get(), "weapon_bench");
-        twoBlockBench(blockModels, itemModels, ModBlocks.ARMOR_BENCH.get(), "armor_bench");
-        bench(blockModels, itemModels, ModBlocks.ARCHERY_BENCH.get(), "archery_bench");
+        twoBlockBench(blockModels, itemModels, ModBlocks.SMITHING_BENCH.get(), "weapon_bench", true);
+        twoBlockBench(blockModels, itemModels, ModBlocks.ARMOR_BENCH.get(), "armor_bench", false);
+        workingBench(blockModels, itemModels, ModBlocks.ARCHERY_BENCH.get(), "archery_bench");
         bench(blockModels, itemModels, ModBlocks.METALWORKING_TABLE.get(), "metalworking_table");
         bench(blockModels, itemModels, ModBlocks.SHAPING_TABLE.get(), "shaping_table");
         bench(blockModels, itemModels, ModBlocks.CRUSHER.get(), "crusher");
     }
 
-    /** The two-block benches (weapons, armor): two halves made facing north (the HEAD half to the west), turned by facing; the item shows both. */
-    private static void twoBlockBench(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String name) {
+    /**
+     * The two-block benches (weapons, armor): two halves made facing north (the HEAD half to the west), turned by facing; the item shows both.
+     * While working (the assembly minigame), the halves the work lies on show without their tools (the *_working models):
+     * both on the Weapon Bench, the left one on the Armor Bench (its torso stays).
+     */
+    private static void twoBlockBench(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String name, boolean headWorks) {
         Identifier foot = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/" + name + "_foot");
         Identifier head = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/" + name + "_head");
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(WeaponBenchBlock.FACING, WeaponBenchBlock.PART)
-                .generate((facing, part) -> {
-                    MultiVariant variant = BlockModelGenerators.plainVariant(part == BedPart.HEAD ? head : foot);
+        Identifier footWorking = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/" + name + "_foot_working");
+        Identifier headWorking = headWorks ? Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/" + name + "_head_working") : head;
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(WeaponBenchBlock.FACING, WeaponBenchBlock.PART, SmithingBenchBlock.WORKING)
+                .generate((facing, part, working) -> {
+                    MultiVariant variant = BlockModelGenerators.plainVariant(part == BedPart.HEAD ? (working ? headWorking : head) : (working ? footWorking : foot));
                     return switch (facing) {
                         case EAST -> variant.with(BlockModelGenerators.Y_ROT_90);
                         case SOUTH -> variant.with(BlockModelGenerators.Y_ROT_180);
@@ -46,6 +53,15 @@ public final class ModBenchModels {
                     };
                 })));
         itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/" + name + "_item")));
+    }
+
+    /** A one-block bench with the assembly minigame: its tools put aside while working. */
+    private static void workingBench(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String name) {
+        Identifier model = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/" + name);
+        Identifier working = Identifier.fromNamespaceAndPath(Metallurgia.MODID, "block/bench/" + name + "_working");
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(SmithingBenchBlock.WORKING)
+                .generate(on -> BlockModelGenerators.plainVariant(on ? working : model))));
+        itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(model));
     }
 
     private static void bench(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String name) {
